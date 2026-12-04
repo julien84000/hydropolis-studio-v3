@@ -2200,7 +2200,8 @@ function renderCatalog(){
    const coalbrookActive=/^Coalbrook$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^coalbrook\\b/i.test(String(q).trim()));
    const coalbrookLauncher=coalbrookActive?`<section class="galassia-launcher coalbrook-explorer-launcher"><div><span class="eyebrow">COALBROOK · CONFIGURATEUR VISUEL · TARIF AOÛT 2026</span><h3>Explorer les collections Coalbrook</h3><p>Catégorie → collection → famille → modèle → finition. Références exactes, corps d’encastrement et prix en euros HT. Photos fabricant, avec provenance de finition indiquée.</p></div><button type="button" class="coalbrook-explorer-open">Explorer les collections</button></section>`:"";
    const vismaraActive=/^Vismaravetro$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^vismara(?:vetro)?\b/i.test(String(q).trim()));
-   const vismaraLauncher=vismaraActive?`<section class="galassia-launcher vismara-direct-launcher"><div><span class="eyebrow">VISMARAVETRO · TARIF 2027</span><h3>Configurer une paroi de douche</h3><p>Choisissez l’implantation sur un schéma, puis une collection compatible, les dimensions et les finitions.</p></div><button type="button" class="vismara-direct-open">Configurer Vismara</button></section>`:"";
+   const vismaraLauncher=$("#vismaraCatalogLauncher");
+   if(vismaraLauncher)vismaraLauncher.hidden=!vismaraActive;
    const radawayActive=/^Radaway$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^radaway\b/i.test(String(q).trim()));
    const radawayLauncher=radawayActive?`<section class="galassia-launcher radaway-direct-launcher"><div><span class="eyebrow">RADAWAY · PAROIS DE DOUCHE</span><h3>Configurer Radaway</h3><p>Modèles photographiés sur le site officiel · catégorie, collection, dimensions et lien configurateur fabricant. Tarifs à confirmer.</p></div><button type="button" class="radaway-direct-open">Configurer Radaway</button></section>`:"";
    const amphoraActive=/^Amphora$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^amphora\b/i.test(String(q).trim()));
@@ -2242,7 +2243,7 @@ function renderCatalog(){
      '<div><span class="eyebrow">RECOR · CATALOGUE 2026</span><h3>Configurer les baignoires Recor</h3>'+
      '<p>Famille → modèle → dimensions → pieds → couleur RAL ou matière → vidage. Photos et plans techniques officiels.</p></div>'+
      '<button class="btn primary recor-explorer-open" type="button">Explorer les collections Recor</button></section>':'';
-   results.innerHTML=vismaraLauncher+recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||`<div class="empty">Aucun résultat.</div>`);
+   results.innerHTML=recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||`<div class="empty">Aucun résultat.</div>`);
    results.querySelector(".recor-explorer-open")?.addEventListener("click",()=>{
      const room=$("#targetRoom")?.value||state.rooms[0]?.id||"";
      launchRecorGuidedConfigurator(null,room);
@@ -2273,7 +2274,6 @@ function renderCatalog(){
        return main.id;
      }).catch(e=>alert("Galassia : "+(e.message||e)));
    });
-   results.querySelector(".vismara-direct-open")?.addEventListener("click",()=>launchVismaraConfigurator(null,$("#targetRoom")?.value||state.rooms[0]?.id||""));
    results.querySelector(".radaway-direct-open")?.addEventListener("click",()=>launchRadawayConfigurator());
    results.querySelector(".amphora-direct-open")?.addEventListener("click",()=>launchAmphoraConfigurator());
    results.querySelector(".dornbracht-direct-open")?.addEventListener("click",()=>launchDornbrachtConfigurator());
@@ -7896,6 +7896,10 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
 
 ;
 /* SOURCE public/vismara-configurator.js — modular 2026 replacement */
+$("#vismaraCatalogLauncher .vismara-direct-open")?.addEventListener("click",()=>{
+ const target=$("#targetRoom")?.value||state.rooms[0]?.id||"";
+ launchVismaraConfigurator(null,target);
+});
 function launchVismaraConfigurator(p,roomId){
   if(!window.HydroVismara2026?.open){alert('Configurateur Vismaravetro non chargé.');return;}
   const target=normalizedRoomId(roomId);
