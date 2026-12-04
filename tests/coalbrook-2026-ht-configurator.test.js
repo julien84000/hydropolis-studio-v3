@@ -245,3 +245,23 @@ test('Coalbrook combination images are keyed by both the exact finished unit and
   }
  }
 });
+
+test('Coalbrook finish swatches and top tiles use manufacturer asset URLs and lighting is width-matched',()=>{
+ const d=JSON.parse(read('public/coalbrook-furniture-combinations.json'));
+ assert.equal(Object.keys(d.finishSwatches).length,74);
+ assert.equal(Object.keys(d.topThumbnails).length,74);
+ for(const [ref,tops] of Object.entries(d.topThumbnails)){
+  const menu=C.furnitureTops(byRef.get(ref),rows);
+  const variants=menu.groups.flatMap(g=>g.variants.map(x=>x.top.reference));
+  assert.deepEqual(Object.keys(tops).sort(),variants.sort(),ref);
+  for(const id of Object.values(tops)){
+   const u=new URL(d.thumbnails[id]);
+   assert.equal(u.protocol,'https:');
+   assert.equal(u.hostname,'coalbrook-bathrooms.transforms.svdcdn.com');
+  }
+  if(!menu.lightingConflict)assert.equal(menu.lighting?.reference,d.lighting[ref],ref);
+ }
+ assert.equal(C.furnitureTops(byRef.get('FV9120SO'),rows).lighting.price,195.84);
+ assert.equal(C.furnitureTops(byRef.get('FV906ESO'),rows).lighting,null);
+ assert.equal(C.furnitureTops(byRef.get('FV906ESO'),rows).lightingConflict,true);
+});

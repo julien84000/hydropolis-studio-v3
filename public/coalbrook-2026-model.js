@@ -101,7 +101,11 @@ function furnitureTops(product,rows){
    // Shepherd p. 202 prints CO9121T*. The standalone quartz list p. 135 uses
    // CO9120T*, and the installed price is 1125 + 776.66 = 1901.66 on both.
    ...quartz.map(f=>group(f,'Plan quartz '+furnitureTopLabels[f],[[stem+'0'+f,0]]))];
- return {width,required:extra,page:extra?(n===12?206:205):page,groups:groups.filter(Boolean)};
+ // The 600 mm extra-deep Farnolls page advertises LK9101 (the 1000 mm kit).
+ // The brochure p. 127 lists LK9601 for 600 mm. Do not select either by guess.
+ const lightingConflict=extra&&n===6;
+ const lightCode=cloak||lightingConflict?'':'LK'+{5:'950',6:'960',8:'980',10:'910',12:'912'}[n]+(range==='FV'?'1':'2');
+ return {width,required:extra,page:extra?(n===12?206:205):page,groups:groups.filter(Boolean),lighting:ids.get(lightCode)||null,lightingConflict};
 }
 function detail(p){
  const refBase=base(p).toUpperCase();
