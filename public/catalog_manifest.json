@@ -1,5 +1,5 @@
 {
-  "total": 109295,
+  "total": 109298,
   "chunks": [
     {
       "file": "alpi_catalog_2025.json",
@@ -94,7 +94,7 @@
     {
       "file": "catalog_vismaravetro_web.json",
       "label": "Vismaravetro · Parois de douche",
-      "count": 15
+      "count": 18
     },
     {
       "file": "catalog_tda_web.json",
