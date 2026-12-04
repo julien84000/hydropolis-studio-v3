@@ -38,12 +38,12 @@
     <form id="loginForm" class="auth-form hidden">
       <div class="eyebrow">Connexion</div>
       <h2>Accéder à mes projets</h2>
-      <label>Identifiant<input id="loginUsername" autocomplete="username" required></label>
-      <label>Mot de passe<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+      <label>Identifiant<input id="loginUsername" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+      <label>Mot de passe<input id="loginPassword" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
       <button class="btn primary wide" type="submit">Se connecter</button>
     </form>
 
-    <div id="authError" class="auth-error"></div>
+    <div id="authError" class="auth-error" role="status" aria-live="polite">Vérification de la connexion…</div>
   </div>
 </div>
 
