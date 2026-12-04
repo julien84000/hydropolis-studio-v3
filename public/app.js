@@ -73,8 +73,26 @@ function scheduleCatalogRender(){clearTimeout(scheduleCatalogRender.timer);sched
 
 
 
+const AUTH_TOKEN_KEY="hydropolis-auth-token";
+// Safari/PWA storage limits must never turn a valid server login into a failed login.
+function readOptionalStorage(key,kind="localStorage"){
+  try{return window[kind].getItem(key)||""}catch{return ""}
+}
+function writeOptionalStorage(key,value,kind="localStorage"){
+  try{window[kind].setItem(key,value);return true}catch{return false}
+}
+function removeOptionalStorage(key,kind="localStorage"){
+  try{window[kind].removeItem(key)}catch{}
+}
+function storeAuthToken(token){
+  if(writeOptionalStorage(AUTH_TOKEN_KEY,token)){
+    removeOptionalStorage(AUTH_TOKEN_KEY,"sessionStorage");
+    return "localStorage";
+  }
+  return writeOptionalStorage(AUTH_TOKEN_KEY,token,"sessionStorage")?"sessionStorage":"memory";
+}
 const cloud={
-  token:localStorage.getItem("hydropolis-auth-token")||"",
+  token:readOptionalStorage(AUTH_TOKEN_KEY,"sessionStorage")||readOptionalStorage(AUTH_TOKEN_KEY),
   user:null,
   currentProjectId:null,
   projects:[],
@@ -192,6 +210,16 @@ async function apiFetch(url,options={}){
   }
   return data;
 }
+async function authRequest(path,options={}){
+  const abort=new AbortController();
+  const timer=setTimeout(()=>abort.abort(),20000);
+  try{return await apiFetch(path,{...options,signal:abort.signal,cache:"no-store"})}
+  catch(error){
+    if(abort.signal.aborted)throw new Error("Le serveur met trop de temps à répondre. Vérifiez la connexion et réessayez.");
+    if(error instanceof TypeError)throw new Error("Le serveur n’est pas joignable. Vérifiez la connexion et réessayez.");
+    throw error;
+  }finally{clearTimeout(timer)}
+}
 function setAuthError(msg=""){
   const el=$("#authError");if(el)el.textContent=msg;
 }
@@ -229,19 +257,20 @@ function offlineProjectListKey(){return cloud.user?.id?`hydropolis-project-list:
 function cloudLogout(reload=true){
   cloud.token="";cloud.user=null;cloud.currentProjectId=null;cloud.currentProjectUpdatedAt=null;cloud.projects=[];
   cloudAssetTickets.clear();cloudAssetPending.clear();
-  localStorage.removeItem("hydropolis-auth-token");
-  localStorage.removeItem("hydropolis-last-project");
-  localStorage.removeItem(offlineUserKey());
+  removeOptionalStorage(AUTH_TOKEN_KEY);
+  removeOptionalStorage(AUTH_TOKEN_KEY,"sessionStorage");
+  removeOptionalStorage("hydropolis-last-project");
+  removeOptionalStorage(offlineUserKey());
   if(reload)location.reload();
   else showAuthMode("login");
 }
 async function checkAuth(){
   try{
-    const status=await apiFetch("/api/auth/status");
+    const status=await authRequest("/api/auth/status");
     cloud.persistentConfigured=!!status.persistentConfigured;
     if(status.user){
       cloud.user=status.user;
-      localStorage.setItem(offlineUserKey(),JSON.stringify(status.user));
+      writeOptionalStorage(offlineUserKey(),JSON.stringify(status.user));
       hideAuth();updateUserBox();
       return true;
     }
@@ -270,7 +299,7 @@ async function loadCloudProjects(){
   try{
     const data=await apiFetch("/api/projects");
     cloud.projects=data.projects||[];
-    if(cacheKey)localStorage.setItem(cacheKey,JSON.stringify(cloud.projects));
+    if(cacheKey)writeOptionalStorage(cacheKey,JSON.stringify(cloud.projects));
   }catch(e){
     if(!navigator.onLine && cacheKey){
       try{cloud.projects=JSON.parse(localStorage.getItem(cacheKey)||"[]")||[]}catch{cloud.projects=[]}
@@ -294,7 +323,7 @@ async function openCloudProject(id,{ignoreLocalDraft=false}={}){
       if(!payload)throw new Error("Ce projet n’est pas encore disponible dans le cache local. Ouvrez-le une fois avec une connexion avant de travailler hors ligne.");
       cloud.currentProjectId=id;
       cloud.currentProjectUpdatedAt=cloud.projects.find(p=>p.id===id)?.updatedAt||null;
-      localStorage.setItem("hydropolis-last-project",id);
+      writeOptionalStorage("hydropolis-last-project",id);
       applyProjectState(payload);
       await hydrateCustomAssets();
       cloud.dirty=!!localStorage.getItem(`hydropolis-draft-at:${cloud.user.id}:${id}`);
@@ -305,7 +334,7 @@ async function openCloudProject(id,{ignoreLocalDraft=false}={}){
     }
     const data=await apiFetch(`/api/projects/${encodeURIComponent(id)}`);
     const draftAtKey=cloud.user?.id?`hydropolis-draft-at:${cloud.user.id}:${id}`:"";
-    const draftAt=draftAtKey?Date.parse(localStorage.getItem(draftAtKey)||""):0;
+    const draftAt=draftAtKey?Date.parse(readOptionalStorage(draftAtKey)):0;
     const serverAt=Date.parse(data.project.updatedAt||"")||0;
     let payload=data.project.data||{};
     let restoredDraft=false;
@@ -327,7 +356,7 @@ async function openCloudProject(id,{ignoreLocalDraft=false}={}){
     cloud.currentProjectId=id;
     cloud.currentProjectUpdatedAt=data.project.updatedAt;
     cloudAssetTickets.clear();cloudAssetPending.clear();
-    localStorage.setItem("hydropolis-last-project",id);
+    writeOptionalStorage("hydropolis-last-project",id);
     applyProjectState(payload);
     await refreshProjectAssetHrefs().catch(e=>console.warn("[asset links]",e));
     saveState();
@@ -355,7 +384,7 @@ async function saveCloudProject(){
     });
     cloud.currentProjectId=created.project.id;
     cloud.currentProjectUpdatedAt=created.project.updatedAt;
-    localStorage.setItem("hydropolis-last-project",cloud.currentProjectId);
+    writeOptionalStorage("hydropolis-last-project",cloud.currentProjectId);
   }else{
     try{
       const saved=await apiFetch(`/api/projects/${encodeURIComponent(cloud.currentProjectId)}`,{
@@ -656,13 +685,23 @@ async function renderTeamAdmin(){
   }
 }
 async function afterAuthSuccess(payload){
+  if(!payload?.token||!payload?.user?.id)throw new Error("Le serveur n’a pas confirmé la connexion. Réessayez.");
   cloud.token=payload.token;
   cloud.user=payload.user;
-  localStorage.setItem("hydropolis-auth-token",cloud.token);
-  localStorage.setItem(offlineUserKey(),JSON.stringify(payload.user));
+  const persistence=storeAuthToken(cloud.token);
+  writeOptionalStorage(offlineUserKey(),JSON.stringify(payload.user));
   hideAuth();updateUserBox();
   loadFavorites();
-  await startHydropolisWorkspace();
+  if(persistence!=="localStorage"){
+    toast(persistence==="sessionStorage"?
+      "Connecté dans cet onglet. Le navigateur limite l’enregistrement de la session sur cet appareil.":
+      "Connecté pour le moment. Le navigateur demandera une nouvelle connexion si la page est rechargée.");
+  }
+  try{await startHydropolisWorkspace()}catch(error){
+    cloud.started=false;
+    console.warn("[Hydropolis] espace non chargé après connexion",error);
+    toast("Connexion réussie. Les projets n’ont pas pu se charger. Réessayez après avoir vérifié le réseau.");
+  }
 }
 
 const currencyFormatter=new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"});
@@ -5954,7 +5993,7 @@ async function startHydropolisWorkspace(){
 
   await loadCloudProjects();
 
-  const last=localStorage.getItem("hydropolis-last-project");
+  const last=readOptionalStorage("hydropolis-last-project");
   const existing=cloud.projects.find(p=>p.id===last) || cloud.projects[0] || null;
 
   if(existing){
@@ -6045,7 +6084,7 @@ $("#saveBtn").onclick=()=>saveCloudProject().catch(e=>alert(e.message));
 $("#setupForm").onsubmit=async e=>{
   e.preventDefault();setAuthError("");
   try{
-    const payload=await apiFetch("/api/auth/setup",{
+    const payload=await authRequest("/api/auth/setup",{
       method:"POST",
       body:JSON.stringify({
         name:$("#setupName").value,
@@ -6059,15 +6098,21 @@ $("#setupForm").onsubmit=async e=>{
     await afterAuthSuccess(payload);
   }catch(err){setAuthError(err.message)}
 };
+let loginPending=false;
 $("#loginForm").onsubmit=async e=>{
-  e.preventDefault();setAuthError("");
+  e.preventDefault();
+  if(loginPending)return;
+  loginPending=true;
+  const form=e.currentTarget,button=form.querySelector('button[type="submit"]');
+  button.disabled=true;form.setAttribute("aria-busy","true");setAuthError("Connexion en cours…");
   try{
-    const payload=await apiFetch("/api/auth/login",{
+    const payload=await authRequest("/api/auth/login",{
       method:"POST",
       body:JSON.stringify({username:$("#loginUsername").value,password:$("#loginPassword").value})
     });
     await afterAuthSuccess(payload);
   }catch(err){setAuthError(err.message)}
+  finally{loginPending=false;button.disabled=false;form.removeAttribute("aria-busy")}
 };
 $("#newCloudProjectBtn").onclick=()=>createCloudProject().catch(e=>alert(e.message));
 $("#importLocalProjectBtn").onclick=()=>importLegacyLocalProject().catch(e=>alert(e.message));
