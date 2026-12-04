@@ -31,7 +31,9 @@ const pause=ms=>new Promise(r=>setTimeout(r,ms));
   page.setDefaultTimeout(8000);
   await page.addInitScript(token=>localStorage.setItem('hydropolis-auth-token',token),auth.token);
   await page.goto(base,{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>typeof state!=='undefined'&&!!window.HydroRoomArticleDuplicate&&
+  // Catalogue hydration rebuilds the project and quote DOM. Wait for it before
+  // seeding the fixture, otherwise it can replace an input between fill and blur.
+  await page.waitForFunction(()=>typeof state!=='undefined'&&typeof catalogReady!=='undefined'&&catalogReady&&!!window.HydroRoomArticleDuplicate&&
    typeof window.HydroRoomArticleDuplicate.open==='function'&&
    typeof showView==='function'&&!!document.querySelector('#view-margin'),null,{timeout:60000});
 
