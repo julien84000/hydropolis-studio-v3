@@ -8,15 +8,14 @@
  'use strict';
  let tariffPromise=null;
  const version=root?new URL(root.document.currentScript?.src||root.location.href).search:'';
- let collectionPhotosPromise;
- function loadCollectionPhotos(){
-  if(!collectionPhotosPromise){
-   const atlas=root?.HydroVismaraPhotos?.atlas;
-   if(!atlas)return Promise.resolve('');
+ const illustrationPromises=new Map();
+ function loadIllustration(path){
+  if(!path)return Promise.resolve('');
+  if(!illustrationPromises.has(path)){
    const controller=new AbortController();
-   const timer=setTimeout(()=>controller.abort(),6500);
+   const timer=setTimeout(()=>controller.abort(),12000);
    let url='';
-   collectionPhotosPromise=fetch(atlas.src+version,{credentials:'same-origin',signal:controller.signal})
+   const promise=fetch(path+version,{credentials:'same-origin',signal:controller.signal})
     .then(r=>{if(!r.ok)throw Error('Visuels indisponibles');return r.blob()})
     .then(blob=>{
      url=root.URL.createObjectURL(blob);
@@ -26,10 +25,11 @@
       return url;
      });
     })
-    .catch(()=>{if(url)root.URL.revokeObjectURL(url);collectionPhotosPromise=null;return ''})
+    .catch(()=>{if(url)root.URL.revokeObjectURL(url);illustrationPromises.delete(path);return ''})
     .finally(()=>clearTimeout(timer));
+   illustrationPromises.set(path,promise);
   }
-  return collectionPhotosPromise;
+  return illustrationPromises.get(path);
  }
  const uniq=a=>[...new Set(a)];
  const euros=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n);
@@ -115,12 +115,78 @@
   return {ok:true,pct:band.pct,amount,price:(cent(base)+cent(amount))/100,pdfPage:rule.pdfPage,
    special:true,doorMax:band.doorMax,confirm:band.confirm,technicalPdfPage:band.pdfPage};
  }
+ // Options beyond the matrix are drawn only from checked lines of the 2027 tariff.
+ function finishGeometry(rule,row,width){
+  if(width>0&&((rule.minWidthMm&&width<rule.minWidthMm)||(rule.maxWidthMm&&width>rule.maxWidthMm)))return 'outside';
+  if(!rule.minRefCm&&!rule.maxRefCm)return 'ok';
+  const nominal=String(row.range||'').match(/^[A-Z][A-Z0-9]{0,3} (\d+)(?:\s*(?:…|\.\.\.)\s*[A-Z][A-Z0-9]{0,3} (\d+))?$/);
+  if(!nominal)return 'manual';
+  const lo=Number(nominal[1]),hi=Number(nominal[2]||nominal[1]);
+  if((rule.minRefCm&&hi<rule.minRefCm)||(rule.maxRefCm&&lo>rule.maxRefCm))return 'outside';
+  if((rule.minRefCm&&lo<rule.minRefCm)||(rule.maxRefCm&&hi>rule.maxRefCm))return 'manual';
+  return 'ok';
+ }
+ function verifiedFinishRows(rows,rules,width){
+  if(!rules)return rows;
+  const profiles=rules.profiles||[],extras=rules.glasses||[];
+  const restrictions=extras.filter(rule=>rule.kind==='restriction');
+  const originals=rows.flatMap(row=>{
+   if(!restrictions.length)return [row];
+   const safe=[],manual=[];
+   for(const g of row.glasses){
+    const rules=restrictions.filter(r=>r.codes.includes(g));
+    const checks=rules.map(r=>finishGeometry(r,row,width));
+    if(checks.includes('outside'))continue;
+    (checks.includes('manual')?manual:safe).push(g);
+   }
+   return [...(safe.length?[{...row,glasses:safe}]:[]),
+    ...(manual.length?[{...row,glasses:manual,unpriced:true,price:null}]:[])];
+  });
+  const result=[...originals], hasCustom=originals.some(r=>r.type!=='Standard');
+  const supplement=(r,rule,review)=>{
+   const specified=Number.isFinite(rule.pct)||Number.isFinite(rule.amount);
+   const disabled=review||!!rule.manual||!!rule.manualReview||!!rule.requiresSide||!specified||!Number.isFinite(r.price);
+   const amount=disabled?0:rule.amount??Math.round(cent(r.price)*rule.pct/100)/100;
+   return {disabled,amount,price:disabled?null:(cent(r.price)+cent(amount))/100};
+  };
+  for(const [kind,list] of [['profile',profiles],['glass',extras.filter(r=>r.kind!=='restriction')]]){
+   const axis=kind==='profile'?'profiles':'glasses',other=kind==='profile'?'glasses':'profiles';
+   for(const rule of list){
+    const rowsForRule=kind==='glass'&&rule.kind==='glass'?[...originals,...result.filter(row=>row.finishSupplement?.kind==='profile')]:originals;
+    for(const r of rowsForRule){
+     if(r.type==='Standard'&&hasCustom&&rule.mode!=='standard')continue;
+     const geometry=finishGeometry(rule,r,width);
+     if(geometry==='outside')continue;
+     // Keep a decoration with no explicit base visible but unpriced.
+     if(rule.kind==='tpa'&&/TPA inclus/i.test(r.note||''))continue;
+     const sources=rule.kind==='tpa'?r.glasses.filter(g=>!g.includes('TPA')&&!g.includes('D')&&g!=='05'&&!(rule.excluded||[]).includes(g)):
+      r[axis].filter(value=>value===(rule.base||(rule.kind==='quote'&&r[axis].includes('44')?'44':'04'))&&!(rule.excluded||[]).includes(value));
+     for(const base of sources){
+      const calc=supplement(r,rule,!!r.finishSupplement||geometry==='manual'||(!rule.base&&rule.kind!=='tpa'));
+      const codes=rule.kind==='tpa'?[base+'TPA']:(rule.codes||[]);
+      for(const finishCode of codes){
+       const code=['screenprint','personal','etched'].includes(rule.kind)?base+finishCode:finishCode;
+       // A direct price on the same tariff range takes precedence.
+       const options=r[other].filter(value=>!originals.some(d=>key(d)===key(r)&&d[axis].includes(code)&&d[other].includes(value)));
+       if(!options.length)continue;
+       result.push({...r,[axis]:[code],[other]:options,price:calc.price,unpriced:calc.disabled,
+        note:[r.note,rule.condition].filter(Boolean).join(' · '),
+        finishSupplement:{kind,code,base,percent:rule.pct,amount:calc.amount,pdfPage:rule.pdfPage,
+         label:rule.kind==='tpa'?'Traitement TPA':rule.labels?.[finishCode]||rule.label}});
+      }
+     }
+    }
+   }
+  }
+  return result;
+ }
  function choosePricing(p,range,profile,glass,selected){
   if(!p||!p.matrix.length)return {ok:false,manual:true};
   const rows=matches(p,range,profile,glass);
   const variants=[...new Map(rows.map(row=>[priceKey(row),row])).values()];
+  if(variants.length&&variants.every(row=>row.unpriced))return {ok:false,manual:true};
   if(variants.length===1)return {ok:true,row:variants[0],price:variants[0].price};
-  const chosen=variants.find(row=>priceKey(row)===selected);
+  const chosen=variants.find(row=>!row.unpriced&&priceKey(row)===selected);
   return chosen?{ok:true,row:chosen,price:chosen.price,variants}:{ok:false,variants};
  }
  // Simplified plan views: slate = walls, blue = glass; gaps suggest access.
@@ -206,7 +272,7 @@
   path(glass,'#00738a',3,kind==='special'?'5 4':'');
   return svg;
  }
- function ui(ov,data,source,roomId,save,opener,photos){
+ function ui(ov,data,source,roomId,save,opener,photos,assemblyArtwork){
   const doc=ov.ownerDocument;
   const make=(tag,label,cls)=>{const a=doc.createElement(tag);if(label!==undefined)a.textContent=label;if(cls)a.className=cls;return a};
   const frame=make('div',undefined,'v1153-modal vismara-modal');
@@ -315,13 +381,19 @@
   }
   function diagram(option){
    const index=root.HydroVismaraDiagrams, match=index?.recipes?.[option.id];
-   if(!match)return plan(doc,installation);
    const tile=make('span',undefined,'vismara-diagram-tile');
-   tile.style.backgroundImage='url("/vismara-2027-media/assemblages.webp'+version+'")';
+   tile.append(plan(doc,option.type),make('small',match?'Vue de dessus en attendant le plan':'Implantation indicative'));
+   if(!match)return tile;
    const [id]=match;
-   tile.style.backgroundSize=(index.columns*100)+'% '+(index.rows*100)+'%';
-   tile.style.backgroundPosition=(id%index.columns*100/(index.columns-1))+'% '+(Math.floor(id/index.columns)*100/(index.rows-1))+'%';
-   tile.setAttribute('aria-hidden','true');
+   assemblyArtwork.then(url=>{
+    if(!tile.isConnected)return;
+    if(!url){tile.lastElementChild.textContent='Plan fabricant à ouvrir avec le lien du tarif';return}
+    tile.style.backgroundImage='url("'+url+'")';
+    tile.style.backgroundSize=(index.columns*100)+'% '+(index.rows*100)+'%';
+    tile.style.backgroundPosition=(id%index.columns*100/(index.columns-1))+'% '+(Math.floor(id/index.columns)*100/(index.rows-1))+'%';
+    tile.replaceChildren();
+    tile.setAttribute('aria-hidden','true');
+   });
    return tile;
   }
   function choiceCard(kind,label,detail,visual){
@@ -459,6 +531,8 @@
       {model,reference:ref.value.trim(),price:Number(amount.value),finish:finish.value.trim(),...d,pdfPage:p.pdfPage,manual:true}:null;
     };
    }
+   let eligibleKeys=[],finishRows=allowed,manualRange='';
+   const finishRules=root.HydroVismaraFinishRules?.[model];
    const page={...p,matrix:allowed};
    const range=select('Plage tarifaire · '+name,[],fields);
    const widthConfirm=make('input');widthConfirm.type='checkbox';
@@ -482,6 +556,9 @@
     const priorStandard=relevant.find(v=>v.k===prior&&v.mode==='Standard');
     const standard=relevant.find(v=>v.mode==='Standard');
     const keep=(priorStandard||standard||relevant.find(v=>v.k===prior))?.k;
+    manualRange='';eligibleKeys=relevant.map(v=>v.k);
+    finishRows=verifiedFinishRows(allowed.filter(r=>eligibleKeys.includes(key(r))),finishRules,w);
+    page.matrix=finishRows;
     fill(range,relevant.map(v=>[v.k,v.label]),keep);
     widthConfirm.checked=false;hingeConfirm.checked=false;doorWidth.value='';
     onRange();
@@ -499,10 +576,25 @@
     radConfirm.oninput=refresh;
    }
    const detail=make('p','','vismara-tip');f.append(detail);
+   function finishLabel(code,kind){
+    const labels=kind==='profiles'?data.profileLabels:data.glassLabels;
+    const rows=finishRows.filter(r=>r[kind].includes(code)&&(kind==='profiles'||r.profiles.includes(profile.value)));
+    const derived=rows.find(r=>r.finishSupplement?.code===code)?.finishSupplement;
+    const label=labels[code]||(derived?.label?(kind==='glasses'?(code==='SECURPLUS_CUSTOM'?'':(labels[derived.base]||derived.base)+' · ')+derived.label:derived.label):'Code fabricant');
+    const limited=rows.length&&rows.every(r=>r.type!=='Standard');
+    const supplement=rows.length&&rows.every(r=>r.finishSupplement?.kind===(kind==='profiles'?'profile':'glass'));
+    const unpriced=rows.length&&rows.every(r=>r.unpriced);
+    return code+' · '+label+(unpriced?' · à confirmer':supplement?' · avec supplément':limited&&eligibleKeys.some(k=>JSON.parse(k)[0]==='Standard')?' · sur mesure':'');
+   }
    function onGlass(){
+    const choices=finishRows.filter(r=>r.profiles.includes(profile.value)&&r.glasses.includes(glass.value));
+    if(!choices.some(r=>key(r)===manualRange))manualRange='';
+    const preferred=choices.find(r=>key(r)===manualRange)||choices.find(r=>r.type==='Standard'&&!r.unpriced)||
+     choices.find(r=>key(r)===range.value&&!r.unpriced)||choices.find(r=>!r.unpriced)||choices[0];
+    if(preferred)range.value=key(preferred);
     const a=choosePricing(page,range.value,profile.value,glass.value,'');
     variant.parentElement.hidden=!a.variants?.length;
-    fill(variant,a.variants?.length?[['','Vérifier et choisir la ligne du PDF…'],...a.variants.map(r=>[priceKey(r),'Ligne '+r.row+' · '+euros(r.price)+' HT'+(r.note?' · '+r.note:'')])]:[]);
+    fill(variant,a.variants?.length?[['','Vérifier et choisir la ligne du PDF…'],...a.variants.filter(r=>!r.unpriced).map(r=>[priceKey(r),'Ligne '+r.row+' · '+euros(r.price)+' HT'+(r.note?' · '+r.note:'')])]:[]);
     if(radiante){
      ledArea.hidden=glass.value!==data.radiante.glass;
      if(ledArea.hidden){radiante.value='';radConfirm.checked=false;radConfirm.parentElement.hidden=true;}
@@ -510,14 +602,27 @@
     refresh();
    }
    function onProfile(){
-    const allowedGlass=uniq(allowed.filter(r=>key(r)===range.value&&r.profiles.includes(profile.value)).flatMap(r=>r.glasses));
-    fill(glass,allowedGlass.map(g=>[g,g+' · '+(data.glassLabels[g]||'Code fabricant')]),glass.value);onGlass();
+    const rows=finishRows.filter(r=>r.profiles.includes(profile.value));
+    const allowedGlass=uniq(rows.flatMap(r=>r.glasses));
+    const current=rows.find(r=>key(r)===range.value)?.glasses?.[0];
+    fill(glass,allowedGlass.map(g=>[g,finishLabel(g,'glasses')]),glass.value||current);onGlass();
    }
    function onRange(){
-    fill(profile,uniq(allowed.filter(r=>key(r)===range.value).flatMap(r=>r.profiles)).map(k=>[k,k+' · '+(data.profileLabels[k]||'Code fabricant')]),profile.value);
+    const current=finishRows.find(r=>key(r)===range.value)?.profiles?.[0];
+    fill(profile,uniq(finishRows.flatMap(r=>r.profiles)).map(k=>[k,finishLabel(k,'profiles')]),profile.value||current);
     onProfile();
    }
-   range.onchange=()=>{widthConfirm.checked=false;hingeConfirm.checked=false;doorWidth.value='';onRange()};
+   range.onchange=()=>{
+    manualRange=range.value;widthConfirm.checked=false;hingeConfirm.checked=false;doorWidth.value='';
+    const group=finishRows.filter(r=>key(r)===manualRange), current=group.find(r=>r.profiles.includes(profile.value)&&r.glasses.includes(glass.value));
+    if(!current&&group.length){
+     const compatible=group.find(r=>r.profiles.includes(profile.value)&&!r.unpriced)||group[0];
+     profile.value=compatible.profiles[0];
+     // onProfile will refill the list with the first compatible glass for this range.
+     glass.value='';
+    }
+    onRange();
+   };
    profile.onchange=onProfile;glass.onchange=onGlass;variant.onchange=refresh;
    width.oninput=onWidths;if(longWidth)longWidth.oninput=onWidths;
    height.oninput=()=>{hingeConfirm.checked=false;doorWidth.value='';refresh()};
@@ -531,17 +636,19 @@
     if(!units){detail.textContent='Renseigner la largeur, la hauteur et le côté de pose.';return null}
     if(!widthOption){detail.textContent='Aucune plage tarifaire ne correspond à la largeur saisie.';return null}
     if(!widthVerify.hidden&&!widthConfirm.checked){detail.textContent='Vérifier la cote et la référence sur le plan fabricant.';return null}
-    if(!r){detail.textContent='Choisir la ligne tarifaire exacte dans le PDF.';return null}
+    if(!r){detail.textContent=selected.manual?'Finition indiquée au tarif, prix ou compatibilité à confirmer auprès de Vismaravetro.':'Choisir la ligne tarifaire exacte dans le PDF.';return null}
     const h=heightPrice(rule,{height:units.heightMm,width:units.widthMm,doorWidth:Number(doorWidth.value),confirmation:hingeConfirm.checked,base:r.price});
     doorWrap.hidden=!h.doorMax;hingeWrap.hidden=!h.confirm;
     if(!h.ok){detail.textContent=h.reason;return null}
     const surcharge=h.pct?' · Hauteur spéciale +'+h.pct+' % ('+euros(h.amount)+' HT)':h.special?' · Hauteur spéciale sans supplément':'';
-    detail.textContent=euros(h.price)+' HT'+surcharge+' · '+(r.note||'Tarif p. '+p.printedPage);
+    const finishExtra=r.finishSupplement?' · Supplément '+(r.finishSupplement.kind==='profile'?'profil':'verre')+' '+euros(r.finishSupplement.amount)+' HT':'';
+    detail.textContent=euros(h.price)+' HT'+finishExtra+surcharge+' · '+(r.note||'Tarif p. '+p.printedPage);
     const band=radiante?.value?data.radiante.bands.find(x=>x.ref===radiante.value):null;
     if(band&&!radConfirm?.checked)return null;
     return {model,reference:r.range,type:r.type,...units,price:h.price,basePrice:r.price,
      ...(h.special?{heightSupplement:{percent:h.pct,amount:h.amount,pdfPage:h.pdfPage,technicalPdfPage:h.technicalPdfPage}}:{}),
      ...(h.doorMax?{doorWidthMm:Number(doorWidth.value)}:{}),
+     ...(r.finishSupplement?{finishSupplement:r.finishSupplement}:{}),
      profile:profile.value,glass:glass.value,note:r.note||'',pdfPage:p.pdfPage,manual:!!selected.variants,
      ...(band?{radiante:{reference:'R-'+model,label:band.label,price:band.price}}:{})};
    };
@@ -596,7 +703,8 @@
    add.hidden=!!recipe&&!recipe.codes.length;
    preview.replaceChildren(make('h3','Références et prix HT'));
    for(const a of p.filter(Boolean)){
-    preview.append(make('p',a.reference+' · '+euros(a.basePrice??a.price)));
+    preview.append(make('p',a.reference+' · '+euros((a.basePrice??a.price)-(a.finishSupplement?.amount||0))));
+    if(a.finishSupplement)preview.append(make('p','Supplément '+(a.finishSupplement.kind==='profile'?'profil':'verre')+' '+a.finishSupplement.code+' · '+euros(a.finishSupplement.amount)+' HT'));
     if(a.heightSupplement)preview.append(make('p','Hauteur '+a.heightMm+' mm · '+(a.heightSupplement.percent?'+'+a.heightSupplement.percent+' % · '+euros(a.heightSupplement.amount)+' HT':'sans supplément')));
     if(a.radiante)preview.append(make('p',a.radiante.reference+' · '+euros(a.radiante.price)));
    }
@@ -666,7 +774,8 @@
    .vismara-2027-overlay .vismara-collection-placeholder svg{max-width:95px}
    .vismara-2027-overlay .vismara-collection-media img{width:100%;height:100%;object-fit:cover}
    .vismara-2027-overlay .vismara-collection-media svg,.vismara-2027-overlay .vismara-assembly-card>svg{width:100%;max-height:120px}
-   .vismara-2027-overlay .vismara-diagram-tile{display:block;width:min(100%,165px);aspect-ratio:156/142;align-self:center;background-repeat:no-repeat}
+   .vismara-2027-overlay .vismara-diagram-tile{display:flex;flex-direction:column;justify-content:center;align-items:center;width:min(100%,165px);aspect-ratio:156/142;align-self:center;background-repeat:no-repeat}
+   .vismara-2027-overlay .vismara-diagram-tile svg{width:85%;max-height:90px}
    .vismara-2027-overlay .vismara-choice-summary{background:#f2f7f8;border-radius:8px;margin:9px 0;padding:9px 12px}
    .vismara-2027-overlay .vismara-choice-summary strong{display:block}
    .vismara-2027-overlay .vismara-choice-actions{display:flex;flex-wrap:wrap;gap:7px}
@@ -687,11 +796,12 @@
    @media(max-width:720px){.vismara-2027-overlay .vismara-layout{grid-template-columns:1fr}}
    @media(max-width:460px){.vismara-2027-overlay .vismara-fields{grid-template-columns:1fr}}
   `;
-  const photos=loadCollectionPhotos();
+  const photos=loadIllustration(root.HydroVismaraPhotos?.atlas?.src);
+  const assemblyArtwork=loadIllustration('/vismara-2027-media/assemblages.webp');
   const browse=root.HydroVismaraBrowse;
   if(browse?.year===2027&&browse.typologies&&browse.recipes?.length){
    ov.append(style);doc.body.append(ov);
-   try{ui(ov,{...browse},source,roomId,save,opener,photos)}
+   try{ui(ov,{...browse},source,roomId,save,opener,photos,assemblyArtwork)}
    catch(error){ov.remove();throw error}
    return ov;
   }
@@ -715,7 +825,7 @@
    try{
     const data=await load();
     if(!ov.isConnected)return;
-    ui(ov,data,source,roomId,save,opener,photos);frame.remove();
+    ui(ov,data,source,roomId,save,opener,photos,assemblyArtwork);frame.remove();
    }catch(error){
     if(!ov.isConnected)return;
     // Keep retry and dismissal available, even after a timeout or failed request.
@@ -728,5 +838,5 @@
   void attempt();
   return ov;
  }
- return {open,load,choosePricing,eligibleRecipes,catalogCompatible,key,totals,heightPrice,widthBands};
+ return {open,load,choosePricing,eligibleRecipes,catalogCompatible,key,totals,heightPrice,widthBands,verifiedFinishRows};
 });
