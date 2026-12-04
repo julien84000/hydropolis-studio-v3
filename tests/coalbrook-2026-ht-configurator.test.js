@@ -125,3 +125,34 @@ test('Coalbrook reuses verified V11 cached manufacturer media, without mislabell
  assert.match(source,/p\.technicalSheetUrl\|\|previousDocs\?\.technicalSheetUrl/);
  assert.match(source,/p\.installationGuideUrl\|\|previousDocs\?\.installationGuideUrl/);
 });
+
+test('Coalbrook supplemental photographs preserve the manufacturer reference, gallery source and fallback status',()=>{
+ const index=JSON.parse(read('public/coalbrook-catalogue-images.json'));
+ assert.ok(index.pagesChecked>=285);
+ assert.ok(index.newReferencesVerified>=120);
+ assert.equal(Object.keys(index.images).length,index.indexed);
+ for(const [ref,{src,page,match}] of Object.entries(index.images)){
+  assert.ok(byRef.has(ref),'Unexpected reference '+ref);
+  assert.equal(new URL(src).hostname,'coalbrook-bathrooms.transforms.svdcdn.com');
+  assert.equal(new URL(page).hostname,'coalbrookuk.co.uk');
+  assert.ok(['exact','model-only'].includes(match));
+ }
+ assert.equal(index.images.ZU3063BN,undefined,'Unverified Zurich diverter image must not be assigned');
+ assert.equal(index.images['ZU1004CP/WH'].match,'exact');
+ assert.equal(index.images['ZU1001BB/BL'],undefined,'The demonstration model must never replace a different tap');
+});
+
+test('All Zurich split-finishes keep the exact article and use the correct standard body reference',()=>{
+ const mixed=rows.filter(p=>C.mixedFinish(p));
+ assert.equal(mixed.length,380);
+ const index=JSON.parse(read('public/coalbrook-catalogue-images.json')).images;
+ for(const p of mixed){
+  const proposed=C.mixedFinish(p),body=byRef.get(proposed.bodyReference);
+  assert.ok(body);
+  assert.equal(C.base(p),C.base(body));
+  assert.ok(body.imageFinishMatch==='exact'||index[body.reference]?.match==='exact');
+ }
+ const brass=byRef.get('ZU1001BB/BL');
+ assert.equal(C.finish(brass),'Laiton brossé / Céramique noire');
+ assert.equal(C.detail(brass).price,475);
+});

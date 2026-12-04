@@ -121,7 +121,8 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   assert.equal(parent.vat,'HT');
 
   // A generic V11 cached image must be shown first but upgraded when an exact SKU becomes available.
-  const missingExact=rows.find(p=>p.manufacturer==='Coalbrook'&&!p.image&&p.designation&&!p.internalReference);
+  const officialIndex=JSON.parse(fs.readFileSync(path.join(cwd,'public/coalbrook-catalogue-images.json'),'utf8')).images;
+  const missingExact=rows.find(p=>p.manufacturer==='Coalbrook'&&!p.image&&p.designation&&!p.internalReference&&!officialIndex[p.reference]);
   assert.ok(missingExact,'Missing a non-illustrated SKU for the cache upgrade test');
   const upgraded=await page.evaluate(async ({rows,reference})=>{
     const originalCache=window.cachedManufacturerImage,originalFetcher=window.fetchManufacturerImage;
@@ -248,6 +249,54 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   });
   await page.unroute(/BA3062-WITH-PLATE-BB[.]png/);
   await page.setViewportSize({width:1440,height:950});
+
+  // The official website gallery contains references that the French price
+  // list and historic PDF image archive did not cover (e.g. Mainstream Bank).
+  const newRef='SP4BACP';
+  const siteCover=officialIndex[newRef];
+  assert.ok(siteCover&&siteCover.match==='exact','Missing official variant indexed by SKU');
+  assert.match(siteCover.src,/SP4BACP/);
+  const isSiteCover=url=>url.href===siteCover.src;
+  await page.route(isSiteCover,route=>route.fulfill({contentType:'image/svg+xml',body:fixtureSvg}));
+  await page.evaluate(({rows,newRef})=>window.HydroCoalbrookConfigurator.open(rows,'maestro-room',()=>{},{reference:newRef}),{rows,newRef});
+  await page.waitForFunction(({src,page})=>document.querySelector('.coalbrook-product-media img')?.src===src&&
+   document.querySelector('.coalbrook-product-media img')?.naturalWidth>0&&
+   document.querySelector('.coalbrook-official-link')?.href===page,siteCover);
+  assert.match(await page.locator('.coalbrook-media-source').innerText(),/finition exacte/);
+  assert.equal(await page.locator('.coalbrook-official-link').getAttribute('href'),siteCover.page);
+  await page.locator('#coalbrookConfig .coalbrook-close').click();
+  await page.unroute(isSiteCover);
+
+  // The link supplied by the user has four standard photos. A slash SKU
+  // must show the correct body plus an explicitly separate handle colour.
+  const mixedRef='ZU1001BB/BL',bodyRef='ZU1001BB';
+  const baseMixer=rows.find(p=>p.reference===bodyRef);
+  assert.match(baseMixer.manufacturerUrl,/chrome-mono-basin-mixer-swivel-spout$/);
+  const isMixerImage=url=>url.href===baseMixer.image;
+  await page.route(isMixerImage,route=>route.fulfill({contentType:'image/svg+xml',body:fixtureSvg}));
+  await page.evaluate(({rows,mixedRef})=>window.HydroCoalbrookConfigurator.open(rows,'maestro-room',()=>{},{reference:mixedRef}),{rows,mixedRef});
+  await page.waitForFunction(()=>/version standard/.test(document.querySelector('.coalbrook-media-source')?.textContent||''));
+  assert.equal(await page.locator('#coalbrookConfig select[aria-label="04 · Article"]').inputValue(),'ZU1001');
+  assert.equal(await page.locator('#coalbrookConfig select[aria-label="05 · Finition"]').inputValue(),mixedRef);
+  assert.equal(await page.locator('.coalbrook-product-media img').getAttribute('src'),baseMixer.image);
+  assert.match(await page.locator('.coalbrook-handle-note').innerText(),/Céramique noire/);
+  assert.doesNotMatch(await page.locator('.coalbrook-media-source').innerText(),/finition exacte/);
+  assert.equal(await page.locator('.coalbrook-official-link').last().getAttribute('href'),baseMixer.manufacturerUrl);
+  await page.locator('#coalbrookConfig .coalbrook-close').click();
+  await page.unroute(isMixerImage);
+
+  // The one model actually photographed as a combination can show the
+  // manufacturer render with no fallback label.
+  const exactCombo='ZU1004CP/WH';
+  const combo=officialIndex[exactCombo];
+  assert.ok(combo&&combo.match==='exact'&&combo.page==='https://coalbrookuk.co.uk/coalescence');
+  const isCombo=url=>url.href===combo.src;
+  await page.route(isCombo,route=>route.fulfill({contentType:'image/svg+xml',body:fixtureSvg}));
+  await page.evaluate(({rows,exactCombo})=>window.HydroCoalbrookConfigurator.open(rows,'maestro-room',()=>{},{reference:exactCombo}),{rows,exactCombo});
+  await page.waitForFunction(src=>document.querySelector('.coalbrook-product-media img')?.src===src&&
+   (document.querySelector('.coalbrook-media-source')?.textContent||'').includes('finition exacte'),combo.src);
+  await page.locator('#coalbrookConfig .coalbrook-close').click();
+  await page.unroute(isCombo);
 
   // The 785 real August 2026 brochure photos are now shipped with the app:
   // no user-supplied ZIP or manual action is necessary.
