@@ -74,6 +74,30 @@ function maestroOfficialMedia(p){
  return file?{src:'https://coalbrook-bathrooms.transforms.svdcdn.com/production/images/products/'+file,
    label:'Photo officielle Coalbrook · finition exacte',exact:true}:null;
 }
+// The catalogue index is generated from official product variants (SKU and
+// gallery ID), not from filename guesses. Load it only when Coalbrook opens.
+const catalogPhotoVersion=new URL(document.currentScript?.src||location.href).search;
+let catalogPhotosPromise;
+function loadCataloguePhotos(){
+ if(!catalogPhotosPromise)catalogPhotosPromise=fetch('/coalbrook-catalogue-images.json'+catalogPhotoVersion)
+  .then(r=>r.ok?r.json():Promise.reject(new Error('Photos Coalbrook HTTP '+r.status)))
+  .then(data=>({images:data.images||{},handleSwatches:data.handleSwatches||{}}))
+  .catch(()=>{catalogPhotosPromise=null;return {images:{},handleSwatches:{}}});
+ return catalogPhotosPromise;
+}
+function officialCatalogueMedia(p,index){
+ const entry=Object.hasOwn(index.images,p.reference)?index.images[p.reference]:null;
+ if(!entry)return null;
+ try{
+  const src=new URL(entry.src),page=new URL(entry.page);
+  if(src.protocol!=='https:'||src.hostname!=='coalbrook-bathrooms.transforms.svdcdn.com'||!src.pathname.startsWith('/production/images/')||
+     page.protocol!=='https:'||page.hostname!=='coalbrookuk.co.uk'||!['exact','model-only'].includes(entry.match))return null;
+  const exact=entry.match==='exact';
+  const notice=T.classification(p)[0]==='Mobilier'?' · vasque illustrée non comprise':'';
+  return {src:src.href,page:page.href,exact,label:
+   (exact?'Photo officielle Coalbrook · finition exacte':'Visuel officiel du modèle · configuration ou finition à vérifier')+notice};
+ }catch(_){return null}
+}
 function pdfPhoto(p){return Promise.resolve(window.HydroCoalbrookPdfPhotos?.get?.(p.reference)).catch(()=>null)}
 function photoFromPdf(photo,exact=photo?.finishMatch==='exact'){
  return photo?.src?{src:photo.src,exact,label:exact?'Photo du tarif Coalbrook 2026 · finition exacte':'Photo du tarif Coalbrook 2026 · finition non confirmée'}:null;
@@ -162,7 +186,9 @@ function chooseText(select,items,preserve=true){
  select.value=allowed(value,items);
 }
 function safeUrl(value){return /^https:\/\//i.test(value||'')?value:''}
-function variants(rows,base){return rows.filter(r=>T.base(r)===base).sort((a,b)=>(a.finishCode||'').localeCompare(b.finishCode||''))}
+function variants(rows,base){return rows.filter(r=>T.base(r)===base).sort((a,b)=>
+ Number(!!T.mixedFinish(a))-Number(!!T.mixedFinish(b))||String(a.reference).localeCompare(String(b.reference)));}
+
 // Mandatory Maestro rough-ins: verified on Coalbrook August 2026 PDF pages 174–186.
 function mandatoryRoughReference(p){
  const code=T.base(p).toUpperCase();
@@ -179,7 +205,7 @@ function roughFor(p,products){const ref=mandatoryRoughReference(p);return {ref,p
 function groupModels(rows){
  const used=new Map();
  for(const row of rows){
-  const base=T.base(row);if(!used.has(base))used.set(base,row);
+  const base=T.base(row);if(!used.has(base)||(T.mixedFinish(used.get(base))&&!T.mixedFinish(row)))used.set(base,row);
  }
  return [...used.values()].sort((a,b)=>String(a.designation||'').localeCompare(String(b.designation||''),'fr'));
 }
@@ -215,6 +241,7 @@ function show(rows,roomId,onAdd,initial){
   const select=make('select');select.setAttribute('aria-label',label);row.append(select);filters.append(row);selects[key]=select;
  }
  let galleryObserver,refreshGallery=false;
+ const cataloguePhotos=loadCataloguePhotos();
  const gallery=make('div','coalbrook-model-gallery');
  gallery.setAttribute('aria-label','Explorer les modèles Coalbrook');
  filters.append(gallery);
@@ -271,7 +298,8 @@ function show(rows,roomId,onAdd,initial){
      if(!isCurrent())return;
      const photos=imagePresenter(frame,{alt:(item.designation||base)+' · aperçu du modèle',
       pending:'Chargement du visuel…',unavailable:'Aucun visuel vérifié',isCurrent,onLabel:value=>label.textContent=value});
-     const direct=previews.flatMap(p=>[coalbrookPreferredMedia(p),maestroOfficialMedia(p)]).filter(x=>x?.src);
+     const index=await cataloguePhotos;
+     const direct=previews.flatMap(p=>[officialCatalogueMedia(p,index),coalbrookPreferredMedia(p),maestroOfficialMedia(p)]).filter(x=>x?.src);
      const exact=direct.filter(isExact);
      for(const m of exact)if(await photos.offer(m,50))return;
      const pdfs=(await Promise.all(previews.map(pdfPhoto))).filter(x=>x?.src)
@@ -303,6 +331,7 @@ function show(rows,roomId,onAdd,initial){
   add.disabled=!p||!!required.ref&&!rough;
   if(!p){view.append(make('p','','Aucun article disponible pour ces filtres.'));return}
   const preview=make('div','coalbrook-product-media');
+  const mixed=T.mixedFinish(p),bodyProduct=mixed?products.find(q=>q.reference===mixed.bodyReference):null;
   const media=coalbrookPreferredMedia(p),official=maestroOfficialMedia(p),request=++mediaToken;
   const preferPdf=isMaestro(p)||(T.classification(p)[0]==='Mobilier'&&!window.HydroCoalbrookFurnitureMedia?.getSync(p.reference));
   const isCurrent=()=>request===mediaToken&&selection?.reference===p.reference&&preview.isConnected;
@@ -314,21 +343,51 @@ function show(rows,roomId,onAdd,initial){
   const baseRank=isExact(media)?65:15;
   const direct=photos.offer(media,baseRank);
   const indexed=photos.offer(official,60);
+  const fromCatalogue=cataloguePhotos.then(index=>officialCatalogueMedia(p,index));
+  const verifiedCatalogue=fromCatalogue.then(m=>photos.offer(m,m?.exact?68:22));
   async function completeMedia(){
-   const photo=(!preferPdf&&isExact(media)&&await direct)?null:await pdfPhoto(p);
+   const photo=mixed?null:(!preferPdf&&isExact(media)&&await direct)?null:await pdfPhoto(p);
    const fromPdf=photoFromPdf(photo);
    const pdfLoaded=fromPdf&&await photos.offer(fromPdf,fromPdf.exact?(preferPdf?80:60):25);
-   const loaded=await Promise.all([direct,indexed]);
-   const hasExactLocal=(isExact(media)&&loaded[0])||(isExact(official)&&loaded[1])||
-    (fromPdf?.exact&&pdfLoaded);
-   if(!isCurrent()||hasExactLocal)return;
+   const [localOk,maestroOk,catalogueOk,catalogue]=await Promise.all([direct,indexed,verifiedCatalogue,fromCatalogue]);
+   const hasExactLocal=(isExact(media)&&localOk)||(isExact(official)&&maestroOk)||
+    (isExact(catalogue)&&catalogueOk)||(fromPdf?.exact&&pdfLoaded);
+   if(!isCurrent())return;
+   if(catalogue?.page&&officialLink)officialLink.href=catalogue.page;
+   if(mixed){
+    const index=await cataloguePhotos;
+    if(!isCurrent())return;
+    if(!hasExactLocal&&bodyProduct){
+     const label='Corps '+mixed.bodyLabel.toLocaleLowerCase('fr-FR')+' · photo de la version standard, poignée '+mixed.handleLabel.toLocaleLowerCase('fr-FR')+' non illustrée';
+     const candidates=[officialCatalogueMedia(bodyProduct,index),coalbrookPreferredMedia(bodyProduct)];
+     let shown=false;
+     for(const candidate of candidates)if(candidate?.src&&isExact(candidate)&&
+      await photos.offer({...candidate,label},45)){shown=true;break;}
+     if(!shown){
+      const bodyPdf=photoFromPdf(await pdfPhoto(bodyProduct));
+      if(bodyPdf?.exact)await photos.offer({...bodyPdf,label},45);
+     }
+    }
+    const swatch=index.handleSwatches[mixed.handle];
+    if(isCurrent()&&swatch){
+     try{
+      const u=new URL(swatch);
+      if(u.protocol==='https:'&&u.hostname==='coalbrook-bathrooms.transforms.svdcdn.com'){
+       const img=make('img');img.src=u.href;img.alt='Échantillon officiel';img.width=26;img.height=26;
+       img.addEventListener('error',()=>img.remove(),{once:true});handleNote.prepend(img);
+      }
+     }catch(_){}
+    }
+    photos.end();return;
+   }
+   if(hasExactLocal)return;
    if(!photos.hasImage()){
     // Another finish of this exact model is safer than a photograph of a neighbouring SKU.
     const alternatives=variants(products,T.base(p)).filter(q=>q.reference!==p.reference);
     for(const alt of alternatives){
      if(!isCurrent())return;
      const label='Même modèle · '+T.finish(alt)+' (autre finition)';
-     const known=[maestroOfficialMedia(alt),coalbrookPreferredMedia(alt)].filter(m=>m?.src);
+     const known=[officialCatalogueMedia(alt,await cataloguePhotos),maestroOfficialMedia(alt),coalbrookPreferredMedia(alt)].filter(m=>m?.src);
      let loaded=false;
      for(const candidate of known)if(await photos.offer({...candidate,label},20)){loaded=true;break;}
      const brochure=loaded?null:photoFromPdf(await pdfPhoto(alt),false);
@@ -340,7 +399,6 @@ function show(rows,roomId,onAdd,initial){
    await photos.offer(better,better?.exact?70:18);
    photos.end();
   }
-  completeMedia().catch(photos.end);
   const d=make('div','coalbrook-product-description');
   d.append(make('span','coalbrook-breadcrumb',info.hierarchy.join('  /  ')),make('h3','',p.designation||p.originalDescription||p.reference),
     make('div','coalbrook-reference',p.reference),make('div','coalbrook-amount',fmt(Number(p.price))+' HT'));
@@ -349,6 +407,12 @@ function show(rows,roomId,onAdd,initial){
    const row=make('div');row.append(make('dt','',name),make('dd','',value));props.append(row);
   }
   d.append(props);
+  const handleNote=mixed?make('div','coalbrook-handle-note','Poignée sélectionnée : '+mixed.handleLabel):null;
+  if(handleNote){
+   const palette=make('a','coalbrook-official-link','Nuancier officiel Coalescence');
+   palette.href='https://coalbrookuk.co.uk/coalescence';palette.target='_blank';palette.rel='noopener noreferrer';
+   d.append(handleNote,palette);
+  }
   const technical=make('div','coalbrook-technical-alert');
   const previousDocs=coalbrookPreviousMedia(p);
   const specLink=safeUrl(p.technicalSheetUrl||previousDocs?.technicalSheetUrl),guideLink=safeUrl(p.installationGuideUrl||previousDocs?.installationGuideUrl);
@@ -369,9 +433,11 @@ function show(rows,roomId,onAdd,initial){
    if(rough)box.append(make('b','', 'Total articles : '+fmt(Number(p.price)+Number(rough.price))+' HT'));
    d.append(box);
   }
-  const url=safeUrl(p.manufacturerUrl);
-  if(url){const link=make('a','coalbrook-official-link','Consulter Coalbrook');link.href=url;link.target='_blank';link.rel='noopener noreferrer';d.append(link)}
+  const url=safeUrl(bodyProduct?.manufacturerUrl||p.manufacturerUrl);
+  let officialLink=null;
+  if(url){officialLink=make('a','coalbrook-official-link','Consulter Coalbrook');officialLink.href=url;officialLink.target='_blank';officialLink.rel='noopener noreferrer';d.append(officialLink)}
   view.append(d);
+  completeMedia().catch(photos.end);
  }
  selects.family.addEventListener('change',()=>setupDown(1));
  selects.range.addEventListener('change',()=>setupDown(2));
