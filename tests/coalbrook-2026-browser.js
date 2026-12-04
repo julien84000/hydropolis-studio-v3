@@ -53,15 +53,23 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   // Official finish-specific images must not be presented as generic substitutions.
   const withPhoto=rows.find(p=>p.image&&p.imageFinishMatch==='exact'&&p.technicalSheetUrl);
   assert.ok(withPhoto,'Missing verified Coalbrook SKU with photo and PDF');
+  // Keep the exact-source assertion, but don't depend on reseller CDN timing.
+  const officialImageUrl=new URL(withPhoto.image,base).href;
+  const fixtureSvg='<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"><rect width="12" height="12" fill="green"/></svg>';
+  const isOfficialImage=url=>url.href===officialImageUrl;
+  await page.route(isOfficialImage,route=>route.fulfill({contentType:'image/svg+xml',body:fixtureSvg}));
   await page.evaluate(({rows,reference})=>{
    window.HydroCoalbrookConfigurator.open(rows,'test-room',()=>{},{reference});
   },{rows,reference:withPhoto.reference});
   assert.equal(await page.locator('.coalbrook-reference').innerText(),withPhoto.reference);
+  await page.waitForFunction(()=>document.querySelector('.coalbrook-product-media img')?.naturalWidth>0&&
+   /finition exacte/.test(document.querySelector('.coalbrook-media-source')?.textContent||''));
   const src=await page.locator('.coalbrook-product-media img').getAttribute('src');
   assert.equal(src,withPhoto.image,'Exact SKU must use its verified photo');
   assert.match(await page.locator('.coalbrook-media-source').innerText(),/finition/);
   const doc=page.locator('a.coalbrook-doc-link').first();
   assert.equal(await doc.getAttribute('href'),withPhoto.technicalSheetUrl);
+  await page.unroute(isOfficialImage);
   // Real application path: selection must become TWO linked quote records.
   await page.waitForFunction(()=>typeof catalogIndex!=='undefined'&&
     catalogIndex.maker('Coalbrook').some(p=>p.reference==='DO1007CP')&&
@@ -191,7 +199,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 
   // The viewport shown in the bug report is equivalent to roughly 1260×730
   // CSS pixels under browser zoom. Test tall galleries there and on a phone.
-  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"><rect width="12" height="12" fill="green"/></svg>';
+  const svg=fixtureSvg;
   await page.route(/BA3062-WITH-PLATE-BB[.]png/,route=>route.fulfill({contentType:'image/svg+xml',body:svg}));
   await page.evaluate(({rows,svg})=>{
     window.__coalbrookOriginalSources={fetcher:window.fetchManufacturerImage,pdf:HydroCoalbrookPdfPhotos.get};
