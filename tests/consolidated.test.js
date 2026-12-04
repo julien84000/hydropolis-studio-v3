@@ -15,8 +15,8 @@ const rawCatalog=()=>{
 };
 test('les fabricants et les parents configurables sont conservés',()=>{
   const rows=rawCatalog(),counts={};for(const p of rows)counts[p.manufacturer]=(counts[p.manufacturer]||0)+1;
-  assert.deepEqual(counts,{Amphora:171,Coalbrook:1513,Alpi:3041,Catalano:1430,Nicolazzi:36303,Hotbath:2554,'Lefroy Brooks':3397,Gessi:16211,Ritmonio:16082,Recor:196,Fioranese:1135,Resigres:38,Vismaravetro:15,TDA:20,'Sira Concrete':5,Zucchetti:12053,Dornbracht:8996,Sbordoni:5216,Galassia:1090});
-  assert.equal(rows.length,109466);
+  assert.deepEqual(counts,{Amphora:171,Coalbrook:1513,Alpi:3041,Catalano:1430,Nicolazzi:36303,Hotbath:2554,'Lefroy Brooks':3397,Gessi:16211,Ritmonio:16082,Recor:196,Fioranese:1135,Resigres:38,Vismaravetro:18,TDA:20,'Sira Concrete':5,Zucchetti:12053,Dornbracht:8996,Sbordoni:5216,Galassia:1090});
+  assert.equal(rows.length,109469);
   const tariff=require('../public/sira_tariff_2024.json');assert.equal(models.length,26);assert.equal(tariff.products.length,22);assert.equal(Object.keys(tariff.arctic).length,4);
   assert.equal(new Set(models.map(x=>x.collection)).size,5);
 });
@@ -165,4 +165,43 @@ test('version runtime unique sur interface, API, manifests et service worker',as
     for(const route of ['/','/index.html','/runtime-config.js','/sw.js']){const text=await fetch(base+route).then(r=>r.text());assert(text.includes(version),route);assert(!text.includes('__APP_VERSION__'),route);}
     const image=await fetch(base+'/images/RE026.jpg');assert.equal(image.status,200);assert(image.headers.get('content-type').includes('image/jpeg'));assert((await image.arrayBuffer()).byteLength>1000);
   }finally{server.closeAllConnections();await new Promise(r=>server.close(r));}
+});
+
+test('Vismaravetro 2027: 10 configurations d’installation et assemblages de référence',()=>{
+  const data=require('../public/vismara_tariff_2027.json'),v=require('../public/vismara-2026-configurator');
+  const pages=new Map(data.pages.map(p=>[p.model,p]));
+  assert.equal(pages.size,118);
+  assert.equal(data.recipes.length,199);
+  assert.equal(Object.keys(data.typologies).length,10);
+  assert.equal(data.pages.reduce((n,p)=>n+p.matrix.length,0),7795);
+  for(const install of data.recipes)for(const model of install.codes)assert.ok(pages.has(model),model);
+  const five=(type,collection)=>v.eligibleRecipes(data,type,collection).map(r=>r.codes.join('+'));
+  assert.ok(five('angle','supersintesi').includes('XA+XF'));
+  assert.ok(five('trois','link').includes('KC+KA+KF'));
+  assert.ok(five('arrondi','serie 7200').includes('ZD'));
+  assert.ok(five('pentagone','sintesi').includes('TRS'));
+  assert.ok(five('muret','replay').includes('RV+RN'));
+  assert.ok(five('baignoire2','solutions pour baignoires').includes('SV+SI'));
+  assert.ok(five('walkin','frame').includes('PKF'));
+  assert.equal(pages.get('SD').matrix.length,0,'Do not auto-price the ambiguous SD/LTX table');
+  assert.equal(pages.get('ZD').printedPage,293);
+  assert.equal(pages.get('PKF').collection,'frame');
+  assert.equal(pages.get('HLF').collection,'serie f.line');
+  assert.equal(pages.get('MK').collection,'smack mk');
+  const q=(model,ref,prof,glass,expected)=>{
+    const page=pages.get(model);const row=page.matrix.find(r=>r.range===ref&&r.profiles.includes(prof)&&r.glasses.includes(glass));
+    assert.ok(row,model+' '+ref);
+    assert.equal(v.choosePricing(page,v.key(row),prof,glass).price,expected,model+' '+ref);
+  };
+  q('PKT','PKT 78 ... PKT 97','21','44',1687);
+  q('PKF','PKF 88','09','04',1328);
+  q('MK','MK 78','21','04',754);
+  q('HLF','HLF 550 ... HLF 699','21','04',1457);
+  q('ZD','ZD 79','21','08',2569);
+  q('SK','SK 88','21','04D50',1043);
+  assert.ok(v.catalogCompatible(pages.get('KN'),{codes:['KN','KP']}).every(r=>r.type==='Sur mesure'));
+  assert.ok(v.catalogCompatible(pages.get('KF'),{codes:['KZ','KF']}).every(r=>r.type==='Sur mesure'));
+  assert.ok(v.catalogCompatible(pages.get('KF'),{codes:['KA','KF']}).some(r=>r.type==='Standard'));
+  assert.equal(v.totals([{price:1274},{price:836}]),2110);
+  assert.equal(v.totals([{price:1274},{price:836,radiante:{price:1623}}]),3733);
 });
