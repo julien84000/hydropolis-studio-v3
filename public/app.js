@@ -1284,6 +1284,7 @@ function selectedImageNeedsForcedRefresh(p){
 }
 function enqueueSelectedImageSearch(p,force=selectedImageNeedsForcedRefresh(p)){
   if(!p?.id||p.requiredRoughIn||p.customImage||selectedImageQueued.has(p.id))return;
+  if(!force&&p.manufacturer==='Coalbrook'&&p.image&&p.coalbrookConfiguration?.compositionImage===p.image)return;
   selectedImageQueued.add(p.id);
   selectedImageQueue.push({id:p.id,force:force===true,manufacturer:p.manufacturer,reference:p.reference});
   pumpSelectedImageSearches();

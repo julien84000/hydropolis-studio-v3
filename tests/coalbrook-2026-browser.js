@@ -374,6 +374,77 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   const maestroAdded=await page.evaluate(()=>window.__maestroSelection);
   assert.deepEqual(maestroAdded,{reference:'ZU3052BN',price:775,rough:'CO3052',roughPrice:950});
 
+  // The actual project selector offers compatible plans and switches the composition image.
+  const combinations=JSON.parse(fs.readFileSync(path.join(cwd,'public/coalbrook-furniture-combinations.json')));
+  const renderedFloat=combinations.images['FV9120SO-WITH-CO9120MW'];
+  const renderedQuartz=combinations.images['FV9120SO-WITH-CO9120TM'];
+  await page.route(url=>[renderedFloat,renderedQuartz].includes(url.href),route=>route.fulfill({contentType:'image/svg+xml',body:fixtureSvg}));
+  const openFurniture=async reference=>{
+   await page.evaluate(reference=>window.HydroCoalbrookConfigurator.openProduct({reference},state.rooms[0].id),reference);
+   await page.locator('#coalbrookConfig').waitFor();
+   assert.equal(await page.locator('.coalbrook-reference').innerText(),reference);
+  };
+  const top=page.locator('.coalbrook-plan-tile');
+  const chooseTop=id=>page.locator('[data-top-id="'+id+'"]').click();
+  const lighting=page.getByRole('combobox',{name:'Éclairage des tiroirs',exact:true});
+  const holes=page.getByRole('combobox',{name:'Perçage robinetterie',exact:true});
+  const waitImage=src=>page.waitForFunction(src=>{
+    const img=document.querySelector('.coalbrook-preview-frame img');
+    return img?.src===src&&img.naturalWidth>0;
+  },src);
+  await openFurniture('FV9120SO');
+  assert.equal(await top.count(),5);
+  assert.equal(await page.locator('.coalbrook-furniture-swatches button').count(),1);
+  assert.equal(await page.locator('[data-top-id=port]').getAttribute('aria-pressed'),'true');
+  await chooseTop('float');
+  await holes.selectOption('3');
+  await waitImage(renderedFloat);
+  assert.match(await page.locator('.coalbrook-product-media .coalbrook-media-source').innerText(),/perçage illustratif/);
+  assert.match(await page.locator('.coalbrook-top-lines').innerText(),/CO9123MW/);
+  await chooseTop('TM');
+  await waitImage(renderedQuartz);
+  assert.equal(await holes.count(),0);
+  assert.match(await page.locator('.coalbrook-top-lines').innerText(),/2.201,66/);
+  await lighting.selectOption('LK9121');
+  assert.match(await page.locator('.coalbrook-top-lines').innerText(),/2.397,50/);
+  assert.match(await page.locator('.coalbrook-footer-total').innerText(),/2.397,50/);
+  await page.locator('.coalbrook-add').click();
+  await page.locator('#coalbrookConfig').waitFor({state:'detached'});
+  const standard=await page.evaluate(()=>state.selected.slice(-3).map(p=>({ref:p.reference,id:p.id,link:p.accessoryFor||'',price:p.price,photo:p.image})));
+  assert.deepEqual(standard.map(x=>x.ref),['FV9120SO','CO9120TM','LK9121']);
+  assert.equal(standard[1].link,standard[0].id);
+  assert.equal(standard[0].photo,renderedQuartz);
+  assert.equal(standard[2].link,standard[0].id);
+  assert.equal(Number(standard.reduce((total,x)=>total+x.price,0).toFixed(2)),2397.5);
+
+  await openFurniture('DV9120BB');
+  await chooseTop('port');
+  assert.match(await page.locator('.coalbrook-top-lines').innerText(),/1.623,96/);
+  await page.locator('[data-furniture-finish=DV9120GG]').click();
+  assert.equal(await page.locator('.coalbrook-reference').innerText(),'DV9120GG');
+  await chooseTop('');
+  assert.match(await page.locator('.coalbrook-composition-total').innerText(),/1.050,00/);
+  await page.locator('#coalbrookConfig .coalbrook-close').click();
+
+  await openFurniture('FV912ESO');
+  assert.equal(await page.locator('.coalbrook-add').isDisabled(),true);
+  assert.equal(await top.count(),3);
+  await chooseTop('UM');
+  assert.match(await page.locator('.coalbrook-top-lines').innerText(),/CO9055CW[\s\S]*2 × vasque sous-plan/);
+  assert.match(await page.locator('.coalbrook-top-lines').innerText(),/3.204,79/);
+  await page.locator('.coalbrook-add').click();
+  await page.locator('#coalbrookConfig').waitFor({state:'detached'});
+  const deep=await page.evaluate(()=>state.selected.slice(-3).map(p=>({ref:p.reference,id:p.id,link:p.accessoryFor||'',qty:p.quantity||1,mult:p.quantityPerParent||1,price:p.price})));
+  assert.deepEqual(deep.map(x=>x.ref),['FV912ESO','CO9120UM','CO9055CW']);
+  assert.equal(deep[1].link,deep[0].id);
+  assert.equal(deep[2].link,deep[0].id);
+  assert.equal(deep[2].qty,2);
+  assert.equal(deep[2].mult,2);
+  assert.equal(Number(deep.reduce((n,x)=>n+x.qty*x.price,0).toFixed(2)),3204.79);
+  await openFurniture('DT916LBB');
+  assert.equal(await top.count(),0);
+  await page.locator('#coalbrookConfig .coalbrook-close').click();
+
   // Browser-local archive ingestion: one exact manufacturer photo must survive
   // a reload in the isolated test profile (no server or project data changed).
   const rawJpeg=Buffer.from('/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////2wBDAf//////////////////////////////////////////////////////////////////////////////////////wAARCAAQABADASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAgEAACAQMDBQAAAAAAAAAAAAABAgMABBEFIRIxQWGR/8QAFQEBAQAAAAAAAAAAAAAAAAAAAwT/xAAaEQACAgMAAAAAAAAAAAAAAAAAAQIDEiEx/9oADAMBAAIRAxEAPwBbQpp6kZZsQCiGz4CqqkebnU5dJbrEwFw4TjmgUJ6r1kyZcMBK5RNDExJgoBgAadQ4P12SDOf0hrVrc7rh93drQRuLjXv//Z','base64');

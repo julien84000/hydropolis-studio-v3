@@ -74,3 +74,36 @@ body .coalbrook-launch[hidden]{display:none!important}
 
 .coalbrook-handle-note{display:flex;align-items:center;gap:8px;font-size:11px;color:#444d55}
 .coalbrook-handle-note img{width:26px;height:26px;flex-shrink:0;border-radius:50%;object-fit:contain}
+
+.coalbrook-top-choice{display:grid;gap:8px;margin:1px 0 4px;padding:12px;background:#faf6ed;border:1px solid #e8dcc8;border-radius:12px;min-width:0}
+.coalbrook-top-choice>strong{color:#594c38;font-size:12px}
+.coalbrook-top-choice p{margin:0;color:#594c38;line-height:1.45;font-size:11px}
+.coalbrook-top-choice .coalbrook-top-lines{display:grid;gap:5px;font-variant-numeric:tabular-nums}
+.coalbrook-top-choice .coalbrook-top-lines b{font-size:13px;color:#29313a}
+.coalbrook-top-visual{display:grid;gap:4px;justify-items:start}
+.coalbrook-top-visual .coalbrook-top-frame{display:grid;place-items:center;min-height:44px;width:100%;background:#fff;border-radius:8px;color:#66717a;font-size:10px;text-align:center}
+.coalbrook-top-frame img{display:block;width:100%;height:100px;object-fit:contain}
+.coalbrook-top-visual .coalbrook-media-source{color:#655e54}
+.coalbrook-field[hidden],.coalbrook-plan-thumb[hidden]{display:none}
+.coalbrook-top-choice{background:#fff;border-color:#e4e6eb;padding:11px;gap:14px}
+.coalbrook-furniture-step{display:block;color:#34414b;font-size:11px;padding-bottom:5px;border-bottom:1px solid #e6eaed;margin-bottom:4px}
+.coalbrook-furniture-swatches{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.coalbrook-swatch{display:grid;place-items:center;width:34px;height:34px;border:1px solid #ccd3d6;border-radius:50%;background:#fff;padding:2px;cursor:pointer}
+.coalbrook-swatch[aria-pressed="true"],.coalbrook-plan-tile[aria-pressed="true"]{border:2px solid #387286}
+.coalbrook-swatch-dot{display:grid;place-items:center;border-radius:50%;background:#ebeff0;width:100%;height:100%;overflow:hidden;color:#35424a;font-size:9px}
+.coalbrook-swatch-dot img{width:100%;height:100%;object-fit:cover}
+.coalbrook-plan-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:7px 0}
+.coalbrook-plan-tile{display:flex;flex-direction:column;justify-content:start;gap:4px;min-width:0;background:#fff;border:1px solid #e1e6e9;border-radius:7px;color:#33414b;font-size:10px;text-align:left;padding:4px;line-height:1.28;overflow-wrap:anywhere;cursor:pointer}
+.coalbrook-plan-thumb{display:grid;place-items:center;background:#f0f3f3;min-height:44px;width:100%;aspect-ratio:1.4;border-radius:4px}
+.coalbrook-plan-thumb img{width:100%;height:100%;min-height:0;object-fit:contain}
+.coalbrook-unit-only{background:none;border:0;color:#52666e;text-decoration:underline;font-size:10px;text-align:left;padding:1px 0;cursor:pointer}
+.coalbrook-unit-only[aria-pressed="true"]{font-weight:750}
+.coalbrook-price-line{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) auto;gap:6px;font-size:10px;overflow-wrap:anywhere;align-items:baseline;color:#42505b}
+.coalbrook-price-line strong{color:#386676}
+.coalbrook-composition-total{text-align:right;border-top:1px solid #e6eaed;padding-top:5px}
+.coalbrook-furniture-card .coalbrook-product-media{align-self:start}
+.coalbrook-furniture-card .coalbrook-product-media img{max-height:400px}
+@media(min-width:761px){.coalbrook-furniture-card{grid-template-columns:minmax(0,1fr) minmax(0,1.14fr)}}
+@media(min-width:1051px){.coalbrook-furniture-modal{width:min(1230px,100%)}}
+.coalbrook-modal-foot .coalbrook-footer-total{font-size:12px;font-weight:700;color:#35444d}
+@media(max-height:520px){.coalbrook-modal-foot .coalbrook-footer-total{display:block}}
