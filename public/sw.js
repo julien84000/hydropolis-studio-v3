@@ -22,6 +22,12 @@ self.addEventListener("fetch",event=>{
   const isCatalog=/\/(?:catalog_.*\.json(?:\.gz)?|(?:amphora|alpi)_catalog(?:_2025)?\.json|catalog_manifest\.json|manufacturers_manifest\.json|sira_models\.json|[^/]+_tariff_\d+\.json)$/.test(url.pathname);
   if(isCatalog){
     event.respondWith(caches.open(CATALOG_CACHE).then(async cache=>{
+      // Exact release URL only: reuse the already verified public Vismara tariff.
+      // No cross-version cache lookup, so a new release never inherits old prices.
+      if(url.pathname==="/vismara_tariff_2027.json" && url.searchParams.get("v")===VERSION){
+        const hit=await cache.match(req);
+        if(hit)return hit;
+      }
       try{
         const fresh=await fetch(req,{cache:"no-store"});
         if(fresh.ok){try{await cache.put(req,fresh.clone());}catch{}return fresh;}

@@ -66,8 +66,10 @@ for i,tile in enumerate(thumbs):
     atlas.paste(tile,((i%cols)*156,(i//cols)*142))
 atlas.save(dest/'assemblages.webp','WEBP',quality=84,method=6)
 out={'columns':cols,'rows':rows,'recipes':mapping}
+index={key:data[key] for key in ('year','source','sourceUrl','purchaseDiscount','typologies','recipes')}
 (root/'public/vismara-2027-diagrams.js').write_text(
-    '/* Generated from the official Vismaravetro 2027 FR rev 1.1 tariff. */\nwindow.HydroVismaraDiagrams='+json.dumps(out,separators=(',',':'),ensure_ascii=False)+';\n',encoding='utf-8')
+    '/* Generated from the official Vismaravetro 2027 FR rev 1.1 tariff. */\nwindow.HydroVismaraDiagrams='+json.dumps(out,separators=(',',':'),ensure_ascii=False)+';\n'+
+    'window.HydroVismaraBrowse='+json.dumps(index,separators=(',',':'),ensure_ascii=False)+';\n',encoding='utf-8')
 for name,n,rect in [('serie-f-line',96,[206,82,496,517]),('smack-mk',241,[1,1,558,840])]:
     img = raster(n,rect,110)
     img.thumbnail((500,550))
