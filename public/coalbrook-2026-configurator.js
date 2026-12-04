@@ -285,6 +285,7 @@ function show(rows,roomId,onAdd,initial){
  function renderFurnitureTop(info,p,d){
   selects.finish.parentElement.hidden=!!info;
   add.textContent='Ajouter au projet';
+  note.textContent=defaultNote;note.classList.remove('coalbrook-footer-total');
   if(!info){lastFurnitureWidth='';chosenTopType='';chosenTapHoles=0;chosenTop=null;chosenLighting=null;lightingOn=false;return}
   const modelCode=T.base(p);
   if(lastFurnitureWidth!==modelCode){
@@ -366,7 +367,9 @@ function show(rows,roomId,onAdd,initial){
   }
   if(chosenLighting)line(chosenLighting.reference,'Kit LED tiroirs',chosenLighting.price);
   const total=(Math.round((chosenTop?.totalHT||p.price)*100)+Math.round((chosenLighting?.price||0)*100))/100;
-  status.append(make('b','coalbrook-composition-total','Ensemble : '+fmt(total)+' HT'));
+  const totalLabel=(chosenTop||chosenLighting?'Ensemble : ':'Meuble seul : ')+fmt(total)+' HT';
+  status.append(make('b','coalbrook-composition-total',totalLabel));
+  note.textContent=totalLabel+' · hors remise';note.classList.add('coalbrook-footer-total');
   d.append(box);
  }
  const cataloguePhotos=loadCataloguePhotos();
@@ -374,7 +377,9 @@ function show(rows,roomId,onAdd,initial){
  gallery.setAttribute('aria-label','Explorer les modèles Coalbrook');
  filters.append(gallery);
  const foot=make('footer','coalbrook-modal-foot');
- const note=make('span','', 'Prix exprimés HT. Remise Coalbrook existante conservée dans le calcul du projet.');
+ const defaultNote='Prix exprimés HT. Remise Coalbrook existante conservée dans le calcul du projet.';
+ const note=make('span','coalbrook-footer-note',defaultNote);
+ note.setAttribute('aria-live','polite');
  const add=make('button','coalbrook-add','Ajouter au projet');add.type='button';foot.append(note,add);body.append(foot);
  const rowsByHierarchy=(family,range,sub)=>products.filter(p=>{
   const path=T.classification(p);
@@ -458,8 +463,9 @@ function show(rows,roomId,onAdd,initial){
   const p=selection,info=p&&T.detail(p),required=p?roughFor(p,products):{ref:'',product:null},rough=required.product;
   const furnitureTop=p?T.furnitureTops(p,products):null;
   view.classList.toggle('coalbrook-furniture-card',!!furnitureTop);
+  body.classList.toggle('coalbrook-furniture-modal',!!furnitureTop);
   add.disabled=addingTop||!p||!!required.ref&&!rough;
-  if(!p){chosenTop=null;chosenLighting=null;selects.finish.parentElement.hidden=false;view.append(make('p','','Aucun article disponible pour ces filtres.'));return}
+  if(!p){renderFurnitureTop(null,null,view);view.append(make('p','','Aucun article disponible pour ces filtres.'));return}
   const preview=make('div','coalbrook-product-media');
   const mixed=T.mixedFinish(p),bodyProduct=mixed?products.find(q=>q.reference===mixed.bodyReference):null;
   const media=coalbrookPreferredMedia(p),official=maestroOfficialMedia(p),request=++mediaToken;
@@ -533,7 +539,7 @@ function show(rows,roomId,onAdd,initial){
   }
   const d=make('div','coalbrook-product-description');
   d.append(make('span','coalbrook-breadcrumb',info.hierarchy.join('  /  ')),make('h3','',p.designation||p.originalDescription||p.reference),
-    make('div','coalbrook-reference',p.reference),make('div','coalbrook-amount',fmt(Number(p.price))+' HT'));
+    make('div','coalbrook-reference',p.reference),make('div','coalbrook-amount',fmt(Number(p.price))+' HT'+(furnitureTop?' · meuble seul':'')));
   renderFurnitureTop(furnitureTop,p,d);
   if(chosenTop){
    const selectedPlan=chosenTop.top;

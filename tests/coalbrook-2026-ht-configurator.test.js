@@ -262,6 +262,7 @@ test('Coalbrook finish swatches and top tiles use manufacturer asset URLs and li
   if(!menu.lightingConflict)assert.equal(menu.lighting?.reference,d.lighting[ref],ref);
  }
  assert.equal(C.furnitureTops(byRef.get('FV9120SO'),rows).lighting.price,195.84);
+ assert.deepEqual(C.classification(byRef.get('LK9121')),['Compléments mobilier','Compléments','Options & upgrades']);
  assert.equal(C.furnitureTops(byRef.get('FV906ESO'),rows).lighting,null);
  assert.equal(C.furnitureTops(byRef.get('FV906ESO'),rows).lightingConflict,true);
 });

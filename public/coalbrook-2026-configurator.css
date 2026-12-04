@@ -104,3 +104,6 @@ body .coalbrook-launch[hidden]{display:none!important}
 .coalbrook-furniture-card .coalbrook-product-media{align-self:start}
 .coalbrook-furniture-card .coalbrook-product-media img{max-height:400px}
 @media(min-width:761px){.coalbrook-furniture-card{grid-template-columns:minmax(0,1fr) minmax(0,1.14fr)}}
+@media(min-width:1051px){.coalbrook-furniture-modal{width:min(1230px,100%)}}
+.coalbrook-modal-foot .coalbrook-footer-total{font-size:12px;font-weight:700;color:#35444d}
+@media(max-height:520px){.coalbrook-modal-foot .coalbrook-footer-total{display:block}}

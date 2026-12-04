@@ -35,7 +35,8 @@ function classification(p){
  if(/^(?:COS\d|DECSTICK|CBFLOW|CO120[23])/.test(ref))return ['Accessoires','Accessoires','Pièces détachées'];
  if(/^(BY\d{4})/.test(ref))return ['Douche & bain','Bay','Receveurs'];
  if(/^CO(?:12|13|21|30|31)\d/.test(ref)&&/rough|c-box|corps|encastrement/i.test(description+' '+col))return ['Douche & bain','Maestro','Composants'];
- if(/^(LK|DT|DV|SV|ST|FV|FT)\d/.test(ref)||/vanity unit|vanity|meuble|drawer|tall unit/i.test(description)){
+ if(/^LK\d/.test(ref))return ['Compléments mobilier','Compléments','Options & upgrades'];
+ if(/^(DT|DV|SV|ST|FV|FT)\d/.test(ref)||/vanity unit|vanity|meuble|drawer|tall unit/i.test(description)){
   const range=/^(?:DV|DT)|decimal/i.test(refBase+' '+description)?'Decimal':/^(?:SV|ST)|shepherd/i.test(refBase+' '+description)?'Shepherd':'Farnolls';
   return ['Mobilier',range,/^FV\d+E/.test(ref)?'Modules extra-profonds':'Meubles'];
  }

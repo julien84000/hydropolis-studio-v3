@@ -407,6 +407,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   assert.match(await page.locator('.coalbrook-top-lines').innerText(),/2.201,66/);
   await lighting.selectOption('LK9121');
   assert.match(await page.locator('.coalbrook-top-lines').innerText(),/2.397,50/);
+  assert.match(await page.locator('.coalbrook-footer-total').innerText(),/2.397,50/);
   await page.locator('.coalbrook-add').click();
   await page.locator('#coalbrookConfig').waitFor({state:'detached'});
   const standard=await page.evaluate(()=>state.selected.slice(-3).map(p=>({ref:p.reference,id:p.id,link:p.accessoryFor||'',price:p.price,photo:p.image})));
