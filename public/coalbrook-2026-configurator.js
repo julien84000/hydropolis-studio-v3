@@ -100,7 +100,9 @@ function officialCatalogueMedia(p,index){
 }
 function pdfPhoto(p){return Promise.resolve(window.HydroCoalbrookPdfPhotos?.get?.(p.reference)).catch(()=>null)}
 function photoFromPdf(photo,exact=photo?.finishMatch==='exact'){
- return photo?.src?{src:photo.src,exact,label:exact?'Photo du tarif Coalbrook 2026 · finition exacte':'Photo du tarif Coalbrook 2026 · finition non confirmée'}:null;
+ const source='Photo du tarif Coalbrook 2026'+(photo?.page?' · p. '+photo.page:'');
+ return photo?.src?{src:photo.src,exact,label:source+
+  (exact?' · finition exacte':' · modèle illustré, configuration ou finition à vérifier')}:null;
 }
 const isExact=entry=>Boolean(entry?.exact||entry?.record?.finishMatch==='exact');
 const imageQueue=[];
@@ -225,11 +227,11 @@ function show(rows,roomId,onAdd,initial){
  };
  const escape=e=>{if(e.key==='Escape'&&dialog===overlay)closeDialog()};
  const close=make('button','coalbrook-close','×');close.type='button';close.setAttribute('aria-label','Fermer le configurateur');close.addEventListener('click',closeDialog);
- const importPhotos=make('span','coalbrook-import-photos','785 photographies du tarif · chargement automatique');
+ const importPhotos=make('span','coalbrook-import-photos','Photographies du tarif · chargement automatique');
  importPhotos.title='Photos déjà intégrées à Hydropolis, aucune importation manuelle nécessaire';
  window.HydroCoalbrookPdfPhotos?.ensureBundled().then(count=>{
   if(document.contains(importPhotos))importPhotos.textContent=count===785?
-   '785 photographies du tarif intégrées':'Photos PDF temporairement indisponibles';
+   'Photographies du tarif intégrées':'Photos PDF temporairement indisponibles';
  }).catch(()=>{});
  header.append(heading,importPhotos,close);body.append(header);
  const grid=make('div','coalbrook-modal-grid'),filters=make('div','coalbrook-fields'),view=make('div','coalbrook-product-card');

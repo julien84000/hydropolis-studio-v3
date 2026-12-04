@@ -8,7 +8,7 @@ const rows=JSON.parse(read('public/catalog_coalbrook.json'));
 const byRef=new Map(rows.map(x=>[x.reference,x]));
 test('Coalbrook August 2026: ALL catalogue prices are EUR HT, no VAT conversion',()=>{
  const audit=C.audit(rows);
- assert.equal(audit.total,1483);
+ assert.equal(audit.total,1513);
  assert.equal(audit.allHT,true);
  assert.equal(audit.missingPrice.length,0);
  assert.deepEqual([...new Set(rows.map(x=>x.vat))],['HT']);
@@ -155,4 +155,43 @@ test('All Zurich split-finishes keep the exact article and use the correct stand
  const brass=byRef.get('ZU1001BB/BL');
  assert.equal(C.finish(brass),'Laiton brossé / Céramique noire');
  assert.equal(C.detail(brass).price,475);
+});
+
+test('Coalbrook brochure audit adds the thirty actually missing priced references, without inventing codes',()=>{
+ const report=JSON.parse(read('public/coalbrook-2026-brochure-audit.json'));
+ const refs=Object.entries(report.newCatalogReferences);
+ assert.equal(refs.length,30);
+ assert.equal(byRef.size,rows.length);
+ for(const [ref,{ht,page}] of refs){
+  const row=byRef.get(ref);
+  assert.equal(row?.price,ht,ref);
+  assert.equal(row?.totalPrice,ht,ref);
+  assert.equal(row?.vat,'HT',ref);
+  assert.equal(row?.priceSourcePage,page,ref);
+ }
+ assert.equal(byRef.get('DC1004BB').price,320);
+ assert.deepEqual(C.classification(byRef.get('DC1004BB')),['Robinetterie','Decca','Lavabo']);
+ assert.deepEqual(C.classification(byRef.get('COS065CP')),['Accessoires','Accessoires','Pièces détachées']);
+ assert.equal(byRef.get('COS061').price,21);
+ assert.equal(byRef.get('COS092').price,30);
+ assert.equal(byRef.has('ZUA3062CP'),false);
+ assert.equal(byRef.has('CO906TB'),false);
+});
+
+test('PDF supplements are valid JPEGs attached to existing SKUs and distinguish model-only illustrations',()=>{
+ const report=JSON.parse(read('public/coalbrook-2026-brochure-audit.json'));
+ const photos=JSON.parse(read('public/coalbrook-2026-brochure-photos.json'));
+ assert.equal(Object.keys(report.images).length,133);
+ assert.equal(Object.values(report.images).filter(x=>x.match==='exact').length,42);
+ for(const [sku,entry] of Object.entries(report.images)){
+  assert.ok(byRef.has(sku),sku);
+  assert.ok(entry.page>=127&&entry.page<=206,sku);
+  assert.ok(['exact','model-only'].includes(entry.match),sku);
+  const bytes=Buffer.from(photos.images[entry.image],'base64');
+  assert.equal(bytes.subarray(0,3).toString('hex'),'ffd8ff',sku);
+  assert.equal(bytes.subarray(-2).toString('hex'),'ffd9',sku);
+ }
+ assert.equal(report.images.COS092.match,'exact');
+ assert.equal(report.images.CO9063UB.match,'model-only');
+ assert.equal(report.images.ZU3063BN,undefined);
 });

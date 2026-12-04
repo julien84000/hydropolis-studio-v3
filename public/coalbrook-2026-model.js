@@ -1,6 +1,6 @@
 /* Coalbrook August 2026 catalogue taxonomy — ALL amounts in EUR HT.
    Data source: uploaded Coalbrook EuroBrochure 05.10, printed pages 4–5 and 145–283.
-   Product prices are read from the existing 1,483-row catalog, not calculated. */
+   Product prices are read from the existing catalogue and the August 2026 brochure, not calculated. */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.HydroCoalbrook2026=api;})(typeof window!=='undefined'?window:null,function(){
 'use strict';
 const finishes={CP:'Chrome',BN:'Nickel brossé',BB:'Laiton brossé',GM:'Gunmetal'};
@@ -10,7 +10,7 @@ const menus={
  'Robinetterie':{'Domo':['Lavabo','Baignoire','Douche'],'Decca':['Lavabo','Baignoire','Douche'],'Bank':['Lavabo','Baignoire','Douche'],'Zurich':['Coalescence','Lavabo','Baignoire','Douche']},
  'Douche & bain':{'Maestro':['Domo','Decca','Bank','Zurich','Composants'],'Baignoire':['Becs & vidages','Autres'],'Douche':['Têtes','Bras','Douchettes','Barres','Autres'],'Mainstream':['Ensembles de douche'],'Bay':['Receveurs']},
  'WC':{'WC':['Plaques et commandes','Robinetterie bidet']},
- 'Accessoires':{'Accessoires':['Miroirs','Sèche-serviettes','Porte-serviettes','Autres accessoires']},
+ 'Accessoires':{'Accessoires':['Miroirs','Sèche-serviettes','Porte-serviettes','Autres accessoires','Pièces détachées']},
  'Mobilier':{'Decimal':['Meubles','Plans & vasques'],'Shepherd':['Meubles','Plans & vasques'],'Farnolls':['Meubles','Modules extra-profonds']},
  'Compléments mobilier':{'Compléments':['Options & upgrades','Vasques Port','Vasques Float','Plans quartz','Autres']}
 };
@@ -32,6 +32,7 @@ function classification(p){
  const ref=String(p?.reference||'').toUpperCase(),refBase=base(p).toUpperCase(),description=String(p?.designation||'')+' '+String(p?.originalDescription||'');
  const category=String(p?.category||''),col=String(p?.collection||'');
  const code=refBase.match(/^(DO|DC|BA|ZU)(\d{4})/);
+ if(/^(?:COS\d|DECSTICK|CBFLOW|CO120[23])/.test(ref))return ['Accessoires','Accessoires','Pièces détachées'];
  if(/^(BY\d{4})/.test(ref))return ['Douche & bain','Bay','Receveurs'];
  if(/^CO(?:12|13|21|30|31)\d/.test(ref)&&/rough|c-box|corps|encastrement/i.test(description+' '+col))return ['Douche & bain','Maestro','Composants'];
  if(/^(LK|DT|DV|SV|ST|FV|FT)\d/.test(ref)||/vanity unit|vanity|meuble|drawer|tall unit/i.test(description)){

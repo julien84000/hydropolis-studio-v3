@@ -6,6 +6,30 @@
 'use strict';
 const DB='hydropolis-coalbrook-pdf-photos-v1',STORE='photos';
 let pending=null;const urls=new Map();let bundledPromise=null;
+const version=new URL(document.currentScript?.src||location.href).search;
+let supplementPromise;
+function loadSupplement(){
+ if(!supplementPromise)supplementPromise=Promise.all(['audit','photos'].map(async part=>{
+  const result=await fetch('/coalbrook-2026-brochure-'+part+'.json'+version);
+  if(!result.ok)throw Error('Supplement HTTP '+result.status);
+  return result.json();
+ })).then(([audit,photos])=>({refs:audit.images||{},files:photos.images||{}}))
+ .catch(()=>{supplementPromise=null;return null});
+ return supplementPromise;
+}
+const supplementObjects=new Map();
+async function supplementalPhoto(ref){
+ const bundle=await loadSupplement();
+ if(!bundle||!Object.hasOwn(bundle.refs,ref))return null;
+ const entry=bundle.refs[ref];
+ const encoded=Object.hasOwn(bundle.files,entry.image)&&bundle.files[entry.image];
+ if(typeof encoded!=='string'||!Number.isInteger(entry.page)||!['exact','model-only'].includes(entry.match))return null;
+ if(!supplementObjects.has(entry.image)){
+  const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+  supplementObjects.set(entry.image,URL.createObjectURL(new Blob([bytes],{type:'image/jpeg'})));
+ }
+ return {src:supplementObjects.get(entry.image),finishMatch:entry.match,page:entry.page,reference:ref};
+}
 const BUNDLE_KEY='__coalbrook_2026_bundle_v1__',BUNDLE_PARTS=8,BUNDLE_BYTES=5084838;
 function bundlePath(i){return '/coalbrook-2026-photo-data/part-'+String(i).padStart(2,'0')+'.bin'}
 async function ensureBundled(){
@@ -47,6 +71,8 @@ function request(q){
 }
 async function get(reference){
  const ref=String(reference||'').toUpperCase();
+ const supplement=await supplementalPhoto(ref).catch(()=>null);
+ if(supplement)return supplement;
  // Wait for the full manufacturer ZIP to finish indexing, including its exact-
  // finish manifest, before returning an older or partially hydrated photo.
  await ensureBundled();

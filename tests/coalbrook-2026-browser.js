@@ -311,6 +311,19 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   assert.ok(maestroPhoto?.src?.startsWith('blob:'),'Missing exact Maestro ZU3052BN PDF photograph');
   assert.equal(maestroPhoto.finishMatch,'exact');
 
+  // The actual catalogue launch receives Decca and spare rows, not just injected test rows.
+  for(const [reference, price, label] of [['DC1004BN','320,00',/tarif Coalbrook 2026.*finition exacte/],
+    ['COS092','30,00',/p\. 143.*finition exacte/],['CO9063UB','695,04',/configuration ou finition à vérifier/]]){
+   await page.evaluate(reference=>window.HydroCoalbrookConfigurator.openProduct({reference},state.rooms[0].id),reference);
+   await page.locator('#coalbrookConfig').waitFor();
+   assert.equal(await page.locator('.coalbrook-reference').innerText(),reference);
+   assert.ok((await page.locator('.coalbrook-amount').innerText()).includes(price));
+   await page.waitForFunction(()=>document.querySelector('.coalbrook-preview-frame img')?.src.startsWith('blob:')&&
+      document.querySelector('.coalbrook-preview-frame img')?.naturalWidth>0);
+   assert.match(await page.locator('.coalbrook-media-source').innerText(),label);
+   await page.locator('#coalbrookConfig .coalbrook-close').click();
+  }
+
   // Exact render URLs scraped from Coalbrook's own furniture product variants.
   const furniture=await page.evaluate(async()=>{
     const service=window.HydroCoalbrookFurnitureMedia;
