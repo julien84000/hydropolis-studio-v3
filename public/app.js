@@ -3116,10 +3116,6 @@ function hasItemDiscountOverride(p){
 function itemDiscountRate(p){
   return hasItemDiscountOverride(p)?clampPercent(p.clientDiscountOverride):null;
 }
-function effectiveDiscountRate(p){
-  const own=itemDiscountRate(p);
-  return own===null?clientDiscountRate():own;
-}
 
 function hasPriceOverride(p){
   return p && p.priceOverride!==undefined && p.priceOverride!==null && p.priceOverride!=="";
@@ -3192,8 +3188,8 @@ function enhanceProductQuantities(){
 
       const total=document.createElement("div");
       total.className="article-quantity-total";
-      total.textContent=(itemQuantity(p)>1?`PU ${euro(articleListTotal(p))} · `:"")+
-        `Total ${euro(articleListTotal(p)*itemQuantity(p))} HT`;
+      total.textContent=(itemQuantity(p)>1?`PU ${euro(quoteLineUnit(p))} · `:"")+
+        `Total ${euro(quoteLineUnit(p)*itemQuantity(p))} HT`;
       box.insertAdjacentElement("afterend",total);
     }catch(err){
       console.warn("[quantity UI]",err);
@@ -3214,11 +3210,11 @@ function manualSupplierShipping(){
   return Math.max(0,Number(state.commercial?.supplierShippingFee)||0);
 }
 function effectiveSaleValue(p){
-  const merchandise=articleMerchandisePrice(p);
-  return merchandise*(1-effectiveDiscountRate(p)/100);
+  return quoteLineNetUnit(p);
 }
 
 
+// Keep historic quote keys readable by older versions; all client surfaces resolve the same values.
 function quoteTextOverride(obj,key,fallback=""){
   if(obj && Object.prototype.hasOwnProperty.call(obj,key))return String(obj[key]??"");
   return String(fallback??"");
@@ -3231,10 +3227,20 @@ function quoteLineUnit(p){
   if(raw!==undefined && raw!==null && raw!=="" && Number.isFinite(Number(raw)))return Math.max(0,Number(raw));
   return articleListTotal(p);
 }
-function quoteLineDiscount(p){
+function lineDiscountOverride(p){
   const raw=p?.quoteDiscountOverride;
   if(raw!==undefined && raw!==null && raw!=="" && Number.isFinite(Number(raw)))return clampPercent(raw);
-  return effectiveDiscountRate(p);
+  return itemDiscountRate(p);
+}
+function quoteLineDiscount(p){return lineDiscountOverride(p)??clientDiscountRate()}
+function setSharedLineDiscount(p,value){
+  delete p.quoteDiscountOverride;
+  if(value==="")delete p.clientDiscountOverride;
+  else p.clientDiscountOverride=clampPercent(value);
+}
+function removeDossierDesignationOverride(id){
+  const texts=state.presentationLayout?.itemTexts?.[String(id)];
+  if(texts)delete texts.designation;
 }
 function quoteLineNetUnit(p){return quoteLineUnit(p)*(1-quoteLineDiscount(p)/100)}
 function manualItemQuantity(m){return normalizedQuantity(m?.quantity)}
@@ -3247,9 +3253,7 @@ function manualQuoteUnit(m){
   return Math.max(0,Number(m?.price)||0);
 }
 function manualQuoteDiscount(m){
-  const raw=m?.quoteDiscountOverride;
-  if(raw!==undefined && raw!==null && raw!=="" && Number.isFinite(Number(raw)))return clampPercent(raw);
-  return clientDiscountRate();
+  return quoteLineDiscount(m);
 }
 function manualQuoteNetUnit(m){return manualQuoteUnit(m)*(1-manualQuoteDiscount(m)/100)}
 function clearQuoteLineOverrides(obj){
@@ -3398,11 +3402,11 @@ function projectFinancials(){
   };
 }
 function commercialPriceHtml(value,p=null){
-  const d=p?effectiveDiscountRate(p):clientDiscountRate();
-  const merchandise=p?articleMerchandisePrice(p):Number(value||0);
+  const d=p?quoteLineDiscount(p):clientDiscountRate();
+  const merchandise=p?quoteLineUnit(p):Number(value||0);
   const netMerchandise=merchandise*(1-d/100);
   if(!d)return `${euro(merchandise)} HT`;
-  const own=p?itemDiscountRate(p):null;
+  const own=p?lineDiscountOverride(p):null;
   const label=own===null?`−${d.toLocaleString("fr-FR",{maximumFractionDigits:1})}%`:`article −${d.toLocaleString("fr-FR",{maximumFractionDigits:1})}%`;
   return `<span class="price-list">${euro(merchandise)} HT</span><span class="price-discount">${label}</span><strong>${euro(netMerchandise)} HT</strong>`;
 }
@@ -3449,7 +3453,8 @@ function quoteEditorRows(){
         total:quoteLineNetUnit(p)*itemQuantity(p)
       });
     });
-    validManualItemsForRoom(room).forEach((m,manualIndex)=>{
+    validManualItemsForRoom(room).forEach(m=>{
+      const manualIndex=room.manual.indexOf(m);
       const space=String(room.id);
       roomRows.push({
         kind:"manual",manualIndex,sourceOrder:100000+manualIndex,roomId:room.id,room:room.title,space,spaceLabel:room.subtitle||"",
@@ -3501,7 +3506,7 @@ function renderQuoteEditor(){
         '<td><input class="qe-input qe-unit" '+attrs+' type="number" min="0" step="0.01" value="'+Number(row.unit||0).toFixed(2)+'"></td>'+
         '<td><div class="qe-percent"><input class="qe-input qe-discount" '+attrs+' type="number" min="0" max="100" step="0.1" value="'+Number(row.discount||0).toFixed(1)+'"><span>%</span></div></td>'+
         '<td class="qe-total">'+euro(row.total)+'</td>'+
-        '<td><button type="button" class="tiny qe-reset" '+attrs+' title="Réinitialiser cette ligne">↺</button></td>'+
+        '<td><button type="button" class="tiny qe-reset" '+attrs+' title="Réinitialiser les personnalisations du devis pour cette ligne">↺</button></td>'+
       '</tr>');
     }
     host.innerHTML='<div class="quote-editor-wrap"><table class="quote-editor-table">'+
@@ -3517,9 +3522,14 @@ function renderQuoteEditor(){
     }else if(mode==="money"){
       target[key]=Math.max(0,Number(el.value)||0);
     }else if(mode==="percent"){
-      target[key]=clampPercent(el.value);
+      if(el.value==="")setSharedLineDiscount(target,"");
+      else target.quoteDiscountOverride=clampPercent(el.value);
     }else{
-      target[key]=String(el.value||"");
+      target[key]=String(el.value||"").trim();
+      if(key==="quoteDesignationOverride"){
+        removeDossierDesignationOverride(target.id ??
+          `manual-${el.dataset.room}-${validManualItemsForRoom(roomById(el.dataset.room)).indexOf(target)}`);
+      }
     }
     saveState();renderMarginDashboard();
   };
@@ -3796,7 +3806,7 @@ function quotePages(startNo){
 
 function renderSelection(){
  $("#selectionCount").textContent=state.rooms.length+" pièce"+(state.rooms.length>1?"s":"")+" · "+state.selected.length+" produit"+(state.selected.length>1?"s":"");
- $("#selectionMini").innerHTML=state.rooms.map(r=>{let ps=state.selected.filter(p=>p.roomId===r.id);return `<div class="mini"><b>${r.title}</b><div class="mini-room">${ps.length} produit${ps.length>1?"s":""}</div>${ps.slice(0,3).map(p=>`<div>${p.reference} · ${euro(articleMerchandisePrice(p))}</div>`).join("")}</div>`}).join("");
+ $("#selectionMini").innerHTML=state.rooms.map(r=>{let ps=state.selected.filter(p=>p.roomId===r.id);return `<div class="mini"><b>${r.title}</b><div class="mini-room">${ps.length} produit${ps.length>1?"s":""}</div>${ps.slice(0,3).map(p=>`<div>${esc(quoteLineReference(p))} · ${euro(quoteLineUnit(p))}</div>`).join("")}</div>`}).join("");
 }
 // Copy every block bearing this exact room title, in project order. New IDs
 // isolate quantities, custom media/configuration and accessory links from source.
@@ -4039,20 +4049,23 @@ function renderRoomsCore(){
    <div class="room-products" data-room-id="${esc(r.id)}">${ps.length?ps.map(p=>`
       <div class="room-product ${p.accessoryFor?'article-linked-card':''}" data-product-id="${esc(p.id)}">
         <div class="room-prod-img">${roomProductImageHtml(p)}</div>
-        <div>${p.accessoryFor?'':`<button type="button" class="article-drag-handle" title="Déplacer cet article dans une autre pièce ou modifier son ordre" aria-label="Déplacer ${esc(p.designation||p.reference||'cet article')}">⠿</button>`}<b>${esc(p.designation)}</b>${p.accessoryFor||p.requiredRoughIn||p.sbordoniConfigurationAccessory?'':`<button type="button" class="tiny duplicate-article" data-id="${esc(p.id)}" title="Dupliquer cet article et choisir sa place dans le projet">⧉ Dupliquer</button>`}<div class="tech">${p.sbordoniConfiguration?`${esc(p.manufacturer)} · ${esc(p.collection)} · Configuration complète`:`${esc(p.manufacturer)} · ${esc(p.collection)} · ${esc(p.reference)} · <b>${esc(safeExactFinishLabel(p))}</b>`}</div>${roughInWarningHtml(p)}${p.internalReference?`<div class="tech">Complet avec ${p.internalReference}</div>`:""}
+        <div>${p.accessoryFor?'':`<button type="button" class="article-drag-handle" title="Déplacer cet article dans une autre pièce ou modifier son ordre" aria-label="Déplacer ${esc(p.designation||p.reference||'cet article')}">⠿</button>`}<b>${esc(quoteLineDesignation(p))}</b>${p.accessoryFor||p.requiredRoughIn||p.sbordoniConfigurationAccessory?'':`<button type="button" class="tiny duplicate-article" data-id="${esc(p.id)}" title="Dupliquer cet article et choisir sa place dans le projet">⧉ Dupliquer</button>`}<div class="tech">${p.sbordoniConfiguration?`${esc(p.manufacturer)} · ${esc(p.collection)} · Configuration complète`:`${esc(p.manufacturer)} · ${esc(p.collection)} · ${esc(quoteLineReference(p))} · <b>${esc(safeExactFinishLabel(p))}</b>`}</div>${roughInWarningHtml(p)}${p.internalReference?`<div class="tech">Complet avec ${p.internalReference}</div>`:""}
         ${p.sbordoniConfigurationIssue?`<div class="recor-config-error">${esc(p.sbordoniConfigurationIssue)}</div>`:""}${p.sbordoniConfiguration?`<button type="button" class="btn primary sbordoni-edit-config" data-id="${p.id}" data-room="${r.id}" style="margin:8px 0 4px">Modifier la configuration</button>`:""}
         <details class="article-editor">
           <summary>Modifier l'article</summary>
           <div class="article-editor-grid">
             <label class="designation-editor-label">Désignation
               <span class="designation-editor-row">
-                <input class="edit-designation" data-id="${p.id}" type="text" value="${(p.designation||"").replace(/"/g,"&quot;")}">
+                <input class="edit-designation" data-id="${p.id}" type="text" value="${esc(quoteLineDesignation(p))}">
                 ${designationLooksNonFrench(p.designation)?`<button class="tiny translate-designation-btn" data-id="${p.id}" type="button" title="Traduction limitée au lexique sanitaire Hydropolis ; aucune traduction machine approximative n’est appliquée.">Traduction contrôlée</button>`:""}
               </span>
               <span class="designation-translation-status">${designationLooksNonFrench(p.designation)?"Texte étranger détecté · traduction automatique appliquée uniquement si le lexique technique est suffisamment fiable.":""}</span>
             </label>
+            <label>Référence client
+              <input class="edit-reference" type="text" value="${esc(quoteLineReference(p))}">
+            </label>
             <label>Prix de vente HT
-              <input class="edit-price" data-id="${p.id}" type="number" min="0" step="0.01" value="${articleMerchandisePrice(p)}">
+              <input class="edit-price" data-id="${p.id}" type="number" min="0" step="0.01" value="${quoteLineUnit(p)}">
             </label>
             <label class="editor-file-label">Photo
               <span class="editor-file-row">
@@ -4085,22 +4098,22 @@ function renderRoomsCore(){
         </div>
         <div class="article-leadtime-panel">
           <label>Délai
-            <input class="article-leadtime-input" data-id="${p.id}" type="text" placeholder="ex. 3 à 4 semaines" value="${(p.leadTime||"").replace(/"/g,"&quot;")}">
+            <input class="article-leadtime-input" data-id="${p.id}" type="text" placeholder="ex. 3 à 4 semaines" value="${esc(quoteLineLeadTime(p))}">
           </label>
           <div class="tech">Saisi manuellement · affiché dans le devis</div>
         </div>
         <div class="article-discount-panel">
           <label>Remise client article
             <span class="article-discount-line">
-              <input class="article-discount-input" data-id="${p.id}" type="number" min="0" max="100" step="0.1" placeholder="${clientDiscountRate()?clientDiscountRate()+"% global":"aucune"}" value="${hasItemDiscountOverride(p)?itemDiscountRate(p):""}">
+              <input class="article-discount-input" data-id="${p.id}" type="number" min="0" max="100" step="0.1" placeholder="${clientDiscountRate()?clientDiscountRate()+"% global":"aucune"}" value="${lineDiscountOverride(p)??""}">
               <em>%</em>
-              <button class="tiny article-discount-reset" data-id="${p.id}" type="button" ${hasItemDiscountOverride(p)?"":"disabled"}>Globale</button>
+              <button class="tiny article-discount-reset" data-id="${p.id}" type="button" ${lineDiscountOverride(p)!==null?"":"disabled"}>Globale</button>
             </span>
           </label>
-          <div class="tech">${hasItemDiscountOverride(p)?`Remise spécifique : ${itemDiscountRate(p).toLocaleString("fr-FR",{maximumFractionDigits:1})}%`:`Utilise la remise globale : ${clientDiscountRate().toLocaleString("fr-FR",{maximumFractionDigits:1})}%`}</div>
+          <div class="tech">${lineDiscountOverride(p)!==null?`Remise spécifique : ${lineDiscountOverride(p).toLocaleString("fr-FR",{maximumFractionDigits:1})}%`:`Utilise la remise globale : ${clientDiscountRate().toLocaleString("fr-FR",{maximumFractionDigits:1})}%`}</div>
           <b>${euro(safeEffectiveSaleValue(p))} HT net</b>
         </div>
-        <div class="price-total">${euro(articleListTotal(p))} HT<div class="tech">${p.imageStatus||p.imageSource||"Photo fabricant à rechercher"}</div>${p.imageNote?`<div class="tech">${p.imageNote}</div>`:""}</div>
+        <div class="price-total">${euro(quoteLineUnit(p))} HT<div class="tech">${p.imageStatus||p.imageSource||"Photo fabricant à rechercher"}</div>${p.imageNote?`<div class="tech">${p.imageNote}</div>`:""}</div>
         </div>
         <button class="icon del-prod" data-id="${p.id}">×</button>
         ${p.sbordoniConfiguration?"":safeBasinAccessorySuggestions(p,r.id)}${safeRecorBathOptions(p,r.id)}
@@ -4179,8 +4192,14 @@ function renderRoomsCore(){
    const card=b.closest(".room-product");
    const d=$(".edit-designation",card)?.value.trim();
    const pr=$(".edit-price",card)?.value;
-   if(d)p.designation=d;
-   if(pr!==undefined && pr!=="")p.priceOverride=Math.max(0,Number(pr)||0);
+   const ref=$(".edit-reference",card)?.value.trim();
+   if(d && d!==quoteLineDesignation(p)){
+     p.designation=d;delete p.quoteDesignationOverride;removeDossierDesignationOverride(p.id);
+   }
+   if(ref!==undefined && ref!==quoteLineReference(p))p.quoteReferenceOverride=ref;
+   if(pr!==undefined && pr!=="" && Number(pr)!==quoteLineUnit(p)){
+     p.priceOverride=Math.max(0,Number(pr)||0);delete p.quoteUnitOverride;
+   }
    saveState();renderRooms();renderSelection();renderMarginDashboard();
  });
  $$(".reset-article-text").forEach(b=>b.onclick=()=>{
@@ -4191,6 +4210,7 @@ function renderRoomsCore(){
      if(c?.designation)p.designation=c.designation;
    }
    p.priceOverride=null;
+   delete p.quoteUnitOverride;delete p.quoteDesignationOverride;removeDossierDesignationOverride(p.id);
    saveState();renderRooms();renderSelection();renderMarginDashboard();
  });
  $$(".edit-photo-file").forEach(inp=>inp.onchange=async e=>{
@@ -4258,19 +4278,18 @@ function renderRoomsCore(){
  $$(".article-leadtime-input").forEach(inp=>inp.onchange=()=>{
    const p=state.selected.find(x=>x.id===inp.dataset.id); if(!p)return;
    p.leadTime=String(inp.value||"").trim();
-   saveState();
-   renderRooms();
+   delete p.quoteLeadTimeOverride;
+   saveState();renderRooms();renderMarginDashboard();
  });
  $$(".article-discount-input").forEach(inp=>inp.onchange=()=>{
    const p=state.selected.find(x=>x.id===inp.dataset.id); if(!p)return;
    const raw=String(inp.value??"").trim();
-   if(raw==="") delete p.clientDiscountOverride;
-   else p.clientDiscountOverride=clampPercent(raw);
+   setSharedLineDiscount(p,raw);
    saveState(); renderRooms(); renderMarginDashboard();
  });
  $$(".article-discount-reset").forEach(b=>b.onclick=()=>{
    const p=state.selected.find(x=>x.id===b.dataset.id); if(!p)return;
-   delete p.clientDiscountOverride;
+   setSharedLineDiscount(p,"");
    saveState(); renderRooms(); renderMarginDashboard();
  });
  $$(".prod-file").forEach(inp=>inp.onchange=async e=>{
@@ -4328,7 +4347,7 @@ function renderRoomsFallback(error){
         ${ps.length?ps.map(p=>`<div class="room-product fallback-product">
           <div class="room-prod-img">${p.image?`<img src="${p.image}" alt="">`:`<div class="photo-missing">Photo<br>à récupérer</div>`}</div>
           <div><b>${p.designation||p.reference||"Produit"}</b><div class="tech">${p.manufacturer||""} · ${p.reference||""} · ${p.finish||""}</div></div>
-          <div class="price-total">${euro(articleListTotal(p))} HT</div>
+          <div class="price-total">${euro(quoteLineUnit(p))} HT</div>
           <button class="icon fallback-del-prod" data-id="${p.id}">×</button>
         </div>`).join(""):`<div class="room-empty">Aucun produit catalogue dans cette pièce.</div>`}
       </div>
@@ -4632,7 +4651,12 @@ function manualItemsForDocument(room){
       collection:"",
       category:"Autres",
       finish:"",
-      reference:"",
+      reference:manualQuoteReference(m),
+      quoteDesignationOverride:manualQuoteDesignation(m),
+      quoteLeadTimeOverride:manualQuoteLeadTime(m),
+      quoteUnitOverride:manualQuoteUnit(m),
+      quoteDiscountOverride:manualQuoteDiscount(m),
+      quantity:manualItemQuantity(m),
       dossierImage:m.dossierImage||"",
       image:m.image||"",
       images:m.image?[m.image]:[],
@@ -4824,13 +4848,13 @@ function boardVisualWithRecorOptions(p){
 function boardItemHtml(p,idx,originLabel=""){
  const isManual=!!p.manual && !p.isFreeArticle;
  const dossierText=ensurePresentationLayoutState().itemTexts?.[String(p.id)]||{};
- const designation=Object.prototype.hasOwnProperty.call(dossierText,"designation")?dossierText.designation:(isManual?String(p.designation||p.label||"Élément libre").trim():clientFacingDesignation(p));
+ const designation=Object.prototype.hasOwnProperty.call(dossierText,"designation")?dossierText.designation:quoteLineDesignation(p);
  const dossierBrand=Object.prototype.hasOwnProperty.call(dossierText,"brand")?dossierText.brand:(isManual?"Sélection libre":(p.manufacturer||"Sélection"))+(!isManual&&p.collection?" · "+p.collection:"");
  const dossierFinish=Object.prototype.hasOwnProperty.call(dossierText,"finish")?dossierText.finish:(p.finish||"");
  const visual=isManual && !p.dossierImage
    ?(p.image?`<figure class="board-single-image"><img src="${p.image}" alt="${designation}" loading="eager"></figure>`:`<div class="board-image-fallback manual-board-fallback">Élément libre</div>`)
    :boardVisualWithRecorOptions(p);
- const priceValue=Math.max(0,Number(p.totalPrice??p.price)||0);
+ const reference=quoteLineReference(p),leadTime=quoteLineLeadTime(p);
  const layoutId=esc(String(p.id||((p.roomId||"room")+"-"+idx)));
  const makerClass=/^Dornbracht$/i.test(String(p.manufacturer||""))?" dornbracht-client-item":"";
  return `<article class="board-item board-item-${idx+1}${makerClass}" data-layout-block="item:${layoutId}" data-dossier-item="${layoutId}">
@@ -4839,11 +4863,11 @@ function boardItemHtml(p,idx,originLabel=""){
      <div class="board-brand">${esc(dossierBrand)}</div>
      ${originLabel?`<div class="board-origin">${esc(originLabel)}</div>`:""}
      <h3>${esc(designation)}</h3>
-     ${p.isFreeArticle?`<div class="board-finish">Quantité : ${itemQuantity(p)}${p.leadTime?` · Délai : ${esc(p.leadTime)}`:""}</div>`:""}
+     ${p.isFreeArticle||itemQuantity(p)>1||leadTime?`<div class="board-finish">${p.isFreeArticle||itemQuantity(p)>1?`Quantité : ${itemQuantity(p)}`:""}${leadTime?`${p.isFreeArticle||itemQuantity(p)>1?" · ":""}Délai : ${esc(leadTime)}`:""}</div>`:""}
      ${dossierFinish?`<div class="board-finish">${esc(dossierFinish)}</div>`:""}
      ${hotbathDossierPhotoDisclaimer(p)||(p.dossierPhotoSource?`<div class="board-simulation-note">Photo d’ambiance fabricant · finition et accessoires illustrés non contractuels</div>`:(clientVisualNeedsDisclaimer(p)?`<div class="board-simulation-note">Visuel non contractuel</div>`:""))}
-     ${state.showSupplierReferences!==false && p.reference?`<div class="board-ref">Réf. ${esc(p.reference)}</div>`:""}
-     ${state.showClientPrices!==false?`<div class="price commercial-price">${isManual?`${euro(priceValue)} HT`:commercialPriceHtml(p.totalPrice??p.price,p)}</div>`:""}
+     ${state.showSupplierReferences!==false && reference?`<div class="board-ref">Réf. ${esc(reference)}</div>`:""}
+     ${state.showClientPrices!==false?`<div class="price commercial-price">${commercialPriceHtml(p.totalPrice??p.price,p)}${itemQuantity(p)>1?`<small> · Total ${euro(quoteLineNetUnit(p)*itemQuantity(p))} HT</small>`:""}</div>`:""}
    </div>
  </article>`;
 }
@@ -5151,9 +5175,62 @@ function dossierItemById(id){
   }
   return null;
 }
+function openDossierArticleEditor(id){
+  const p=dossierItemById(id);
+  if(!p)return;
+  const manual=!state.selected.includes(p);
+  const fields=[
+    ["designation","Désignation",manual?manualQuoteDesignation(p):quoteLineDesignation(p),"text"],
+    ["reference","Référence client",manual?manualQuoteReference(p):quoteLineReference(p),"text"],
+    ["lead","Délai",manual?manualQuoteLeadTime(p):quoteLineLeadTime(p),"text"],
+    ["quantity","Quantité",itemQuantity(p),"number","min=1 max=999 step=1 required"],
+    ["unit","Prix unitaire HT",manual?manualQuoteUnit(p):quoteLineUnit(p),"number","min=0 step=0.01 required"],
+    ["discount","Remise (%)",lineDiscountOverride(p)??"","number",`min=0 max=100 step=0.1 placeholder="${clientDiscountRate()} % (globale)"`]
+  ];
+  const dialog=document.createElement("dialog");
+  dialog.className="dossier-text-panel dossier-article-dialog";
+  dialog.setAttribute("aria-label","Modifier l’article partagé");
+  dialog.innerHTML=`<form><h3>Modifier l’article partagé</h3><p>Ces champs sont communs au projet, au devis et au dossier client.</p>
+    ${fields.map(([name,label,value,type,attrs])=>`<label>${label}<input name="${name}" type="${type}" value="${esc(value)}" ${attrs||""} ${name==="quantity"&&p.requiredRoughIn?"disabled":""}></label>`).join("")}
+    <div class="dossier-text-actions"><button type="button" class="dossier-article-cancel">Annuler</button><button type="submit" class="primary">Enregistrer</button></div></form>`;
+  document.body.append(dialog);
+  dialog.addEventListener("close",()=>dialog.remove(),{once:true});
+  $(".dossier-article-cancel",dialog).onclick=()=>dialog.close();
+  $("form",dialog).onsubmit=e=>{
+    e.preventDefault();
+    if(dossierItemById(id)!==p){dialog.close();return;}
+    const get=name=>e.currentTarget.elements.namedItem(name).value.trim();
+    const before={...p};
+    const children=manual?[]:state.selected.filter(x=>x.accessoryFor===p.id).map(x=>[x,x.quantity]);
+    const layoutTexts=state.presentationLayout?.itemTexts?.[String(id)];
+    const originalDossierName=layoutTexts?.designation;
+    if(get("designation")!==fields[0][2]){
+      p.quoteDesignationOverride=get("designation");removeDossierDesignationOverride(id);
+    }
+    if(get("reference")!==fields[1][2])p.quoteReferenceOverride=get("reference");
+    if(get("lead")!==fields[2][2])p.quoteLeadTimeOverride=get("lead");
+    if(manual)p.quantity=normalizedQuantity(get("quantity"));
+    else if(Number(get("quantity"))!==itemQuantity(p))setProductQuantity(p.id,get("quantity"));
+    if(Number(get("unit"))!==fields[4][2])p.quoteUnitOverride=Number(get("unit"));
+    if(get("discount")!==String(fields[5][2]))setSharedLineDiscount(p,get("discount"));
+    if(!saveState()){
+      for(const key of Object.keys(p))if(!Object.hasOwn(before,key))delete p[key];
+      Object.assign(p,before);
+      for(const [child,quantity] of children)child.quantity=quantity;
+      if(layoutTexts && originalDossierName!==undefined)layoutTexts.designation=originalDossierName;
+      alert("Sauvegarde impossible. Aucune modification n’a été conservée.");return;
+    }
+    dialog.close();buildDocument();
+  };
+  dialog.showModal();
+}
 function bindDossierPhotoControls(el,controls){
   const id=el.dataset.dossierItem,p=dossierItemById(id);
   if(!p)return;
+  const edit=document.createElement("button");
+  edit.type="button";edit.className="layout-article-edit";
+  edit.textContent="Données partagées";edit.onclick=()=>openDossierArticleEditor(id);
+  controls.append(edit);
   controls.insertAdjacentHTML('beforeend',`<button type="button" class="layout-photo-change" title="Changer le visuel uniquement dans le dossier photo">Photo du dossier</button><button type="button" class="layout-photo-reset" title="Reprendre le visuel du projet" ${p.dossierImage?'':'disabled'}>Photo du projet</button><input class="layout-photo-file" type="file" accept="image/*" hidden>`);
   if(/^sbordoni$/i.test(p.manufacturer||'')&&window.HydroSbordoniDossierPhotos){
     const official=document.createElement('button');official.type='button';official.className='layout-photo-official';official.textContent='Photo fabricant';
@@ -7640,13 +7717,13 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
     overlay.innerHTML=`<form class="v1153-modal free-article-modal" role="dialog" aria-modal="true" aria-labelledby="freeArticleTitle">
       <header><div><div class="eyebrow">ARTICLE LIBRE</div><h2 id="freeArticleTitle">${current?'Modifier l’article':'Ajouter un article'}</h2><p>Retrouvé dans le dossier client, le devis et les calculs du projet.</p></div><button type="button" class="icon close-free" aria-label="Fermer">×</button></header>
       <div class="v1153-body"><div class="v1153-grid">
-        <label class="span2">Désignation *<input name="designation" required value="${escF(p.designation||'')}" placeholder="Ex. Meuble vasque sur mesure"></label>
-        <label>Référence<input name="reference" value="${escF(p.reference||'')}"></label>
+        <label class="span2">Désignation *<input name="designation" required value="${escF(quoteLineDesignation(p))}" placeholder="Ex. Meuble vasque sur mesure"></label>
+        <label>Référence<input name="reference" value="${escF(quoteLineReference(p))}"></label>
         <label>Marque / fournisseur<input name="manufacturer" value="${escF(p.manufacturer||'')}" placeholder="Sélection libre"></label>
-        <label>Prix unitaire public HT *<input name="price" type="number" min="0" step="0.01" required value="${current?articleMerchandisePrice(p):''}"></label>
+        <label>Prix unitaire public HT *<input name="price" type="number" min="0" step="0.01" required value="${current?quoteLineUnit(p):''}"></label>
         <label>Quantité *<input name="quantity" type="number" min="1" max="999" step="1" required value="${itemQuantity(p)}"></label>
-        <label>Remise client (%)<input name="discount" type="number" min="0" max="100" step="0.1" value="${hasItemDiscountOverride(p)?itemDiscountRate(p):''}" placeholder="Globale : ${clientDiscountRate()} %"></label>
-        <label>Délai<input name="leadTime" value="${escF(p.leadTime||'')}" placeholder="Ex. 3 à 4 semaines"></label>
+        <label>Remise client (%)<input name="discount" type="number" min="0" max="100" step="0.1" value="${lineDiscountOverride(p)??''}" placeholder="Globale : ${clientDiscountRate()} %"></label>
+        <label>Délai<input name="leadTime" value="${escF(quoteLineLeadTime(p))}" placeholder="Ex. 3 à 4 semaines"></label>
         <label>Coût achat unitaire HT<input name="purchasePrice" type="number" min="0" step="0.01" value="${p.purchasePrice??''}" placeholder="0,00"></label>
         <label class="free-check"><input name="showInDossier" type="checkbox" ${p.hideFromDossier?'':'checked'}> Afficher dans le dossier photo</label>
         <label>Photo<input name="photo" type="file" accept="image/*">${p.image?`<img class="free-photo-preview" src="${escF(p.image)}" alt="Photo actuelle">`:''}</label>
@@ -7676,6 +7753,7 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
         for(const file of [tech,notice].filter(Boolean)){if(file.size>10*1024*1024)throw new Error('Les PDF doivent faire moins de 10 Mo.');if(!/\.pdf$/i.test(file.name)&&file.type!=='application/pdf')throw new Error('Choisissez un document PDF.');}
         let record=state.selected.find(x=>x.id===savedId);
         const values={...(record||{}),designation,reference:field('reference').value.trim(),manufacturer:field('manufacturer').value.trim()||'Sélection libre',price,quantity:qty,leadTime:field('leadTime').value.trim(),purchasePrice:numberF(field('purchasePrice').value),hideFromDossier:!field('showInDossier').checked};
+        if(record && designation!==quoteLineDesignation(record))removeDossierDesignationOverride(record.id);
         if(!record){record=freeRecord(values,roomId);state.selected.push(record);savedId=record.id;}else Object.assign(record,values,{totalPrice:price,catalogPrice:price,catalogTotalPrice:price,priceOverride:null});
         for(const key of ['quoteReferenceOverride','quoteDesignationOverride','quoteLeadTimeOverride','quoteUnitOverride','quoteDiscountOverride'])delete record[key];
         if(field('discount').value==='')delete record.clientDiscountOverride;else record.clientDiscountOverride=clampPercent(field('discount').value);
