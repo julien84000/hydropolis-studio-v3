@@ -8,6 +8,8 @@
  const map=Object.freeze({
   'serie 7200':'https://www.vismaravetro.it/App_Assets/Moduli/0942/2402/md-vismaravetro-box-doccia-serie7200-09.jpg',
   'frame':'https://www.vismaravetro.it/App_Assets/Moduli/0971/2357/md-vismaravetro-box-doccia-frame-02.jpg',
+  'smack mk':'/vismara-2027-media/smack-mk.webp',
+  'serie f.line':'/vismara-2027-media/serie-f-line.webp',
   'smack':'https://www.vismaravetro.it/App_Assets/Moduli/0994/2405/md-vismaravetro-box-doccia-smack-2.jpg',
   'supersintesi':'https://www.vismaravetro.it/App_Assets/Moduli/0634/1491/md-vismaravetro-box-doccia-supersintesi-1-4.jpg',
   'serie 8000':'https://www.vismaravetro.it/App_Assets/Moduli/0229/394/md-vismaravetro-box-doccia-serie80003.jpg',

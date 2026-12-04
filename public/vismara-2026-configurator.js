@@ -21,10 +21,18 @@
  const urlFor=(d,p)=>d.sourceUrl+(p?'#page='+p:'');
  const catalogCompatible=(p,recipe)=>p.matrix.filter(x=>!(recipe.codes.length>1&&(p.noStandardCombination||p.standardCompanion&&!recipe.codes.includes(p.standardCompanion))&&x.type==='Standard'));
  function load(){
-  if(!tariffPromise)tariffPromise=fetch('/vismara_tariff_2027.json'+version,{credentials:'same-origin'})
-   .then(r=>{if(!r.ok)throw Error('Tarif 2027 inaccessible (HTTP '+r.status+')');return r.json()})
-   .then(d=>{if(d.year!==2027||!d.pages?.length||!d.recipes?.length)throw Error('Tarif Vismaravetro 2027 incomplet');return d})
-   .catch(err=>{tariffPromise=null;throw err});
+  if(!tariffPromise){
+   const controller=new AbortController();
+   const timer=setTimeout(()=>controller.abort(),12000);
+   tariffPromise=fetch('/vismara_tariff_2027.json'+version,{credentials:'same-origin',signal:controller.signal})
+    .then(r=>{if(!r.ok)throw Error('Tarif 2027 inaccessible (HTTP '+r.status+')');return r.json()})
+    .then(d=>{if(d.year!==2027||!d.typologies||!d.pages?.length||!d.recipes?.length)throw Error('Tarif Vismaravetro 2027 incomplet');return d})
+    .catch(err=>{
+     tariffPromise=null;
+     if(controller.signal.aborted)throw Error('Le tarif Vismara met trop de temps à répondre.');
+     throw err;
+    }).finally(()=>clearTimeout(timer));
+  }
   return tariffPromise;
  }
  function eligibleRecipes(data,type,col){
@@ -51,6 +59,62 @@
   baignoire2:['M20 13H101V52H20Z','M20 14V43H69','tub'],
   special:['M23 50V13H94','M94 13V29L81 42H63V51H25','special']
  };
+ // Plain-language families by model, checked against the technical descriptions in the tariff.
+ const openingGroups={
+  swing:'KN KB K2 KZ KM K3 KA XN XM XA FN F2 FA HL HLF HN HNF H2 LN LB L2 LZ LM L3 LA LT LTX SL SN SM SA TRS SH ST SD SX MN MB M2 MA GA G2 LV HV',
+  slide:'DN D3 D4 DQ DA CK CN CL C3 C4 CQ CA ZN ZQ ZA ZD ZT B4 BN',
+  fold:'RN RM RA GN GM NP SV',
+  none:'PKT PKF PKB PKS KF KC KG KP XF XG XP FF FG DF DG DP SK SJ SB SZ SY S2 LF LG LP SF SG FP SP RF RG RV CF CG CP MK MF MG MP GF GP ZP ZF ZG FB SI',
+  mixed:'VR PV'
+ };
+ const openingByModel=Object.fromEntries(Object.entries(openingGroups).flatMap(([kind,codes])=>codes.split(' ').map(code=>[code,kind])));
+ const tallies={
+  KB:[2,0],K2:[1,1],KZ:[1,1],KM:[1,2],K3:[2,1],F2:[1,1],H2:[1,1],D4:[2,2],C4:[2,2],
+  LB:[2,0],L2:[1,1],LZ:[1,1],LM:[1,2],L3:[2,1],LT:[2,0],LTX:[2,0],SH:[2,0],ST:[2,0],
+  MB:[2,0],M2:[1,1],G2:[1,1],GM:[1,1],B4:[1,1],BN:[1,1]
+ };
+ const arrangementHints={
+  K2:'Réglage de largeur : 30 mm',KZ:'Réglage de largeur : 40 mm en niche',
+  XN:'Sans cadre',XM:'Pour une niche de plus de 98 cm',SL:'Pour une niche de moins de 80 cm',
+  SM:'Pour une niche de plus de 98 cm',RM:'Pour une niche de plus de 95 cm',
+  HN:'Avec profilé vertical de fermeture',HNF:'Cadre fin avec profilé de fermeture',
+  HLF:'Porte au cadre aluminium fin',PKT:'Verre feuilleté',PKF:'Verre trempé',
+  SY:'Panneau d’appoint mobile',D3:'Ouverture centrale',C3:'Ouverture centrale',
+  LV:'Panneau pivotant à 180°',SH:'Rayon 50 cm',ST:'Rayon 55 cm',
+  SV:'Deux panneaux repliables',VR:'Coulissant et pivotant',PV:'Avec une partie fixe et une partie mobile',
+  TRS:'Pour receveur pentagonal'
+ };
+ const installationHelp={
+  niche:'Entre deux murs',walkin:'Accès ouvert à la douche',angle:'Douche dans le coin de la pièce',
+  arrondi:'Receveur d’angle à bord courbe',trois:'Contre un mur, trois côtés vitrés',
+  pentagone:'Receveur à cinq côtés, angle coupé',muret:'Un panneau fixé sur un muret',
+  baignoire1:'Écran sur un seul côté de la baignoire',baignoire2:'Écrans sur deux côtés de la baignoire',
+  special:'Sous-pente, découpe ou configuration hors standard'
+ };
+ const openingLabels={swing:'Battante / pivotante',slide:'Coulissante',fold:'Pliante',none:'Sans porte',mixed:'Ouverture mixte'};
+ function openingKind(recipe){
+  const kinds=uniq(recipe.codes.map(code=>openingByModel[code]).filter(k=>k&&k!=='none'));
+  return kinds.length===1?kinds[0]:kinds.length>1?'mixed':recipe.codes.length?'none':'';
+ }
+ function assemblyTitle(option){
+  if(!option.codes.length)return 'Installation sur devis';
+  const kind=openingKind(option);
+  if(option.codes.length===1&&['D3','C3'].includes(option.codes[0]))return 'Ouverture coulissante centrale';
+  if(kind==='mixed')return option.codes.includes('VR')?'Paroi coulissante et pivotante':'Paroi avec partie mobile';
+  let doors=0,fixed=0;
+  for(const code of option.codes){
+   const k=openingByModel[code];
+   if(tallies[code]){doors+=tallies[code][0];fixed+=tallies[code][1]}
+   else if(k==='none'&&code!=='SY')fixed++;
+   else if(k&&k!=='none')doors++;
+  }
+  const motion=kind==='swing'?'battante':kind==='slide'?'coulissante':'pliante';
+  const screen=option.type.startsWith('baignoire');
+  if(kind==='none')return option.codes.includes('SY')?'Paroi avec panneau mobile':(screen?'Pare-baignoire fixe':fixed>1?'Plusieurs panneaux fixes':'Paroi fixe sans porte');
+  if(screen&&kind==='fold')return 'Pare-baignoire pliant'+(fixed?' et retour fixe':'');
+  if(screen&&kind==='swing')return 'Pare-baignoire pivotant';
+  return (doors>1?doors+' portes '+motion+'s':'Porte '+motion)+(fixed?' + '+(fixed===1?'panneau fixe':fixed+' panneaux fixes'):'');
+ }
  function plan(doc,type){
   const [walls,glass,kind]=plans[type]||plans.special;
   const ns='http://www.w3.org/2000/svg',svg=doc.createElementNS(ns,'svg');
@@ -65,13 +129,13 @@
   path(glass,'#00738a',3,kind==='special'?'5 4':'');
   return svg;
  }
- function ui(ov,data,source,roomId,save){
+ function ui(ov,data,source,roomId,save,opener){
   const doc=ov.ownerDocument;
   const make=(tag,label,cls)=>{const a=doc.createElement(tag);if(label!==undefined)a.textContent=label;if(cls)a.className=cls;return a};
   const frame=make('div',undefined,'v1153-modal vismara-modal');
   frame.setAttribute('role','dialog');frame.setAttribute('aria-modal','true');frame.setAttribute('aria-label','Configurateur Vismaravetro 2027');
   const head=make('header'),intro=make('div'),close=make('button','×','icon');
-  close.type='button';close.setAttribute('aria-label','Fermer');const opener=doc.activeElement;
+  close.type='button';close.setAttribute('aria-label','Fermer');
   const dismiss=()=>{ov.remove();if(opener?.isConnected)opener.focus()};
   close.onclick=dismiss;
   frame.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();dismiss()}});
@@ -104,11 +168,67 @@
    if(keep&&opts.some(x=>x[0]===keep))el.value=keep;
    el.disabled=!opts.length;
   }
-  let installation='';
-  const collection=select('2. Collection',[],first), assembly=select('3. Assemblage Vismaravetro',[],first);
+  let installation='',collectionKey='',recipeKey='',opening='';
   const preferred=norm(source?.collection);
   if(preferred&&!data.recipes.some(x=>x.collection===preferred)){
    first.before(make('p','Cette collection n’a pas de grille dans le tarif 2027 fourni. Aucun ancien prix ne sera repris automatiquement.','vismara-alert'));
+  }
+  function stage(title,className){
+   const section=make('section',undefined,'vismara-visual-stage '+className);
+   const h=make('h3',title);h.tabIndex=-1;
+   const grid=make('div',undefined,'vismara-card-grid');
+   const copy=make('p',undefined,'vismara-tip');
+   section.append(h,copy,grid);
+   first.before(section);
+   return {section,h,grid,copy};
+  }
+  const collections=stage('2. Choisir la collection','vismara-collection-stage');
+  const openingFilters=make('div',undefined,'vismara-opening-filters');openingFilters.setAttribute('role','group');openingFilters.setAttribute('aria-label','Filtrer par type d’ouverture');
+  collections.grid.before(openingFilters);
+  const assemblies=stage('3. Choisir l’assemblage','vismara-assembly-stage');
+  const summary=make('div',undefined,'vismara-step-summary vismara-choice-summary');
+  const collectionPicked=make('strong'), assemblyPicked=make('strong');
+  const collectionBack=make('button','Changer de collection','btn ghost'), assemblyBack=make('button','Changer d’assemblage','btn ghost');
+  collectionBack.type=assemblyBack.type='button';
+  const actions=make('div',undefined,'vismara-choice-actions');actions.append(collectionBack,assemblyBack);
+  const pickedLabels=make('div');pickedLabels.append(collectionPicked,assemblyPicked);
+  summary.append(pickedLabels,actions);collections.section.before(summary);
+  const detailTitle=make('h3','4. Régler les dimensions et les finitions');detailTitle.tabIndex=-1;
+  first.before(detailTitle);
+  const descriptions={
+   'serie 7200':'Porte coulissante · verre 6 mm','frame':'Walk-in avec cadre','smack':'Porte pivotante ou paroi fixe',
+   'smack mk':'Paroi fixe · verre 8 mm','supersintesi':'Porte battante sans cadre · sur mesure',
+   'serie 8000':'Porte coulissante · verre 8 mm','sk-in':'Walk-in sans porte · verre 8 mm',
+   'link':'Porte pivotante aux lignes minimalistes','gliss':'Porte coulissante','flare 2.0':'Porte pivotante',
+   'linea':'Porte pivotante, selon la configuration','replay':'Porte pliante façon livre','sintesi':'Porte battante sans cadre · sur mesure',
+   'junior':'Porte battante ou pliante avec cadre','serie f':'Porte battante sur mesure',
+   'serie f.line':'Déclinaison Serie F.line sur mesure','solutions pour baignoires':'Écrans pour baignoire',
+   'projets sur mesure':'Découpe, sous-pente et autres cas particuliers'
+  };
+  function picture(key){
+   const src=root.HydroVismaraPhotos?.get?.(key)||'';
+   const media=make('div',undefined,'vismara-collection-media');
+   const fallback=()=>{media.replaceChildren(plan(doc,installation),make('small',key==='projets sur mesure'?'Étude fabricant':'Visuel indisponible'))};
+   if(!src){fallback();return media}
+   const img=make('img');img.src=src;img.alt='';img.loading='lazy';img.decoding='async';img.onerror=fallback;
+   media.append(img);
+   return media;
+  }
+  function diagram(option){
+   const index=root.HydroVismaraDiagrams, match=index?.recipes?.[option.id];
+   if(!match)return plan(doc,installation);
+   const tile=make('span',undefined,'vismara-diagram-tile');
+   tile.style.backgroundImage='url("/vismara-2027-media/assemblages.webp'+version+'")';
+   const [id]=match;
+   tile.style.backgroundSize=(index.columns*100)+'% '+(index.rows*100)+'%';
+   tile.style.backgroundPosition=(id%index.columns*100/(index.columns-1))+'% '+(Math.floor(id/index.columns)*100/(index.rows-1))+'%';
+   tile.setAttribute('aria-hidden','true');
+   return tile;
+  }
+  function choiceCard(kind,label,detail,visual){
+   const card=make('button',undefined,'vismara-choice-card');card.type='button';
+   card.classList.add('vismara-'+kind+'-card');
+   card.append(visual,make('strong',label),make('small',detail));return card;
   }
   let recipe=null,pickers=[];
   const dims=make('input');dims.placeholder='Ex. largeur finie 900 mm × hauteur 1950 mm';dims.maxLength=160;
@@ -121,15 +241,57 @@
   const extraDesc=make('input');extraDesc.placeholder='Motif, référence et page du tarif';
   labelled('Montant HT en €',extra,extraBox);labelled('Motif du supplément',extraDesc,extraBox);
   left.append(extraBox);
+  function clearMeasurements(){
+   dims.value='';extra.value='0';extraDesc.value='';
+  }
+  function top(target){
+   scroll.scrollTop=0;target?.focus({preventScroll:true});
+  }
   function chooseInstallation(type){
-   if(installation!==type){dims.value='';extra.value='0';extraDesc.value='';}
-   installation=type;
-   layoutStart.hidden=!!type;compact.hidden=!type;first.hidden=!type;
-   scroll.classList.toggle('vismara-choosing',!type);
+   installation=type;collectionKey='';recipeKey='';opening='';clearMeasurements();
+   layoutStart.hidden=!!type;compact.hidden=!type;
    picked.textContent=type?'Implantation : '+data.typologies[type]:'';
-   const ks=uniq(eligibleRecipes(data,type).map(x=>x.collection));
-   fill(collection,type?[['','Choisir une collection…'],...ks.map(k=>[k,title(k)+(k===preferred?' · fiche consultée':'')])]:[]);
-   collection.onchange();
+   renderVisualStages();
+  }
+  function renderVisualStages(){
+   const all=installation?eligibleRecipes(data,installation,collectionKey):[];
+   const rs=opening?all.filter(r=>openingKind(r)===opening):all;
+   collections.section.hidden=!installation||!!collectionKey;
+   assemblies.section.hidden=!collectionKey||!!recipeKey;
+   summary.hidden=!collectionKey;
+   collectionPicked.textContent=collectionKey?'Collection : '+title(collectionKey):'';
+   assemblyPicked.textContent=recipeKey?'Assemblage : '+assemblyTitle(rs.find(x=>x.id===recipeKey)):'';
+   assemblyPicked.hidden=!recipeKey;assemblyBack.hidden=!recipeKey;
+   if(!collections.section.hidden){
+    const keys=uniq(rs.map(r=>r.collection));
+    const kinds=uniq(all.map(openingKind).filter(Boolean));
+    collections.copy.textContent=kinds.length>1?'Filtre par type d’ouverture si tu ne connais pas les gammes. Les visuels présentent les collections, pas une finition précise.':'Compare les gammes disponibles. Les visuels présentent les collections, pas une finition précise.';
+    openingFilters.hidden=kinds.length<2;
+    openingFilters.replaceChildren(...[['','Toutes les ouvertures'],...kinds.map(k=>[k,openingLabels[k]])].map(([key,label])=>{
+     const chip=make('button',label,'btn ghost');chip.type='button';chip.setAttribute('aria-pressed',String(key===opening));
+     chip.onclick=()=>{opening=key;renderVisualStages();openingFilters.querySelector('[aria-pressed="true"]')?.focus()};
+     return chip;
+    }));
+    collections.grid.replaceChildren(...keys.map(k=>{
+     const n=rs.filter(r=>r.collection===k).length;
+     const detail=[descriptions[k],n+' '+(n>1?'choix possibles':'choix possible'),k===preferred?'Fiche consultée':''].filter(Boolean).join(' · ');
+     const card=choiceCard('collection',title(k),detail,picture(k));card.dataset.collection=k;
+     card.onclick=()=>{collectionKey=k;recipeKey='';clearMeasurements();renderVisualStages();top(assemblies.h)};
+     return card;
+    }));
+   }else collections.grid.replaceChildren();
+   if(!assemblies.section.hidden){
+    assemblies.copy.textContent='Compare la forme de la paroi et le type d’ouverture. Les références du fabricant figurent sous chaque schéma.';
+    assemblies.grid.replaceChildren(...rs.map(option=>{
+     const count=option.codes.length, atlas=root.HydroVismaraDiagrams?.recipes?.[option.id];
+     const hint=count===1?arrangementHints[option.codes[0]]:'';
+     const detail=count?[option.codes.join(' + '),hint,atlas?.[1]?'Autre vue du fabricant':'p. '+option.printedPage].filter(Boolean).join(' · '):'Étude technique requise';
+     const card=choiceCard('assembly',assemblyTitle(option),detail,diagram(option));card.dataset.recipe=option.id;
+     card.onclick=()=>{recipeKey=option.id;clearMeasurements();renderVisualStages();top(option.codes.length?detailTitle:partsHost.firstElementChild)};
+     return card;
+    }));
+   }else assemblies.grid.replaceChildren();
+   selectRecipe(rs.find(x=>x.id===recipeKey)||null);
   }
   for(const [type,label] of Object.entries(data.typologies)){
    const recipes=eligibleRecipes(data,type);
@@ -137,17 +299,13 @@
    const card=make('button',undefined,'vismara-plan');card.type='button';
    card.dataset.typology=type;
    const n=uniq(recipes.map(r=>r.collection)).length;
-   card.append(plan(doc,type),make('strong',label),make('small',type==='special'?'Étude fabricant':n+' collection'+(n>1?'s':'')+' compatible'+(n>1?'s':'')));
-   card.onclick=()=>{chooseInstallation(type);collection.focus();scroll.scrollTop=0};
+   card.append(plan(doc,type),make('strong',label),make('small',installationHelp[type]),make('small',type==='special'?'Étude fabricant':n+' collection'+(n>1?'s':'')+' compatible'+(n>1?'s':'')));
+   card.onclick=()=>{chooseInstallation(type);top(collections.h)};
    layoutPicker.append(card);
   }
-  change.onclick=()=>{const last=installation;chooseInstallation('');layoutPicker.querySelector('[data-typology="'+last+'"]')?.focus();scroll.scrollTop=0};
-  collection.onchange=()=>{
-   const rs=installation&&collection.value?eligibleRecipes(data,installation,collection.value):[];
-   assembly.parentElement.hidden=!rs.length;
-   fill(assembly,rs.length?[['','Choisir l’assemblage…'],...rs.map(x=>[x.id,x.codes.length?x.codes.join(' + '):'Étude technique requise'])]:[]);
-   assembly.onchange();
-  };
+  change.onclick=()=>{const last=installation;chooseInstallation('');top(layoutPicker.querySelector('[data-typology="'+last+'"]'))};
+  collectionBack.onclick=()=>{collectionKey='';recipeKey='';clearMeasurements();renderVisualStages();top(collections.h)};
+  assemblyBack.onclick=()=>{recipeKey='';clearMeasurements();renderVisualStages();top(assemblies.h)};
   function component(model,i){
    const f=make('fieldset',undefined,'vismara-component'), p=data.pages.find(p=>p.model===model);
    const name=model+' · élément '+(i+1), allowed=catalogCompatible(p,recipe);
@@ -219,8 +377,9 @@
      ...(band?{radiante:{reference:'R-'+model,label:band.label,price:band.price}}:{})};
    };
   }
-  assembly.onchange=()=>{
-   recipe=data.recipes.find(x=>x.id===assembly.value)||null;pickers=[];partsHost.replaceChildren();
+  function selectRecipe(option){
+   recipe=option;pickers=[];partsHost.replaceChildren();
+   first.hidden=!recipe;detailTitle.hidden=!recipe?.codes.length;
    imgHost.replaceChildren();
    dimsLabel.hidden=dimsWarning.hidden=extraBox.hidden=aside.hidden=!recipe?.codes.length;
    foot.hidden=!recipe;
@@ -231,11 +390,16 @@
      const img=make('img');img.src=image;img.alt='Visuel de la collection '+title(recipe.collection);img.loading='lazy';
      img.onerror=()=>img.remove();imgHost.append(img,make('small','Photo illustrative de la collection'));
     }
-    if(!recipe.codes.length)partsHost.append(make('p','Découpes, sous-pente, installations PMR et autres réalisations spéciales : faisabilité et prix à confirmer auprès du fabricant. Aucun tarif indicatif ne sera ajouté.','vismara-alert'));
+    if(recipe.codes.length&&root.HydroVismaraDiagrams?.recipes?.[recipe.id]){
+     const technical=make('section',undefined,'vismara-selected-diagram');
+     technical.append(make('strong','Schéma de l’assemblage'),diagram(recipe));
+     imgHost.prepend(technical);
+    }
+    if(!recipe.codes.length){const warning=make('p','Découpes, sous-pente, installations PMR et autres réalisations spéciales : faisabilité et prix à confirmer auprès du fabricant. Aucun tarif indicatif ne sera ajouté.','vismara-alert');warning.tabIndex=-1;partsHost.append(warning);}
     else pickers=recipe.codes.map(component);
    }else follow.removeAttribute('href'),follow.textContent='';
    refresh();
-  };
+  }
   function refresh(){
    const p=pickers.map(fn=>fn());
    const extras=Number(extra.value), label=extraDesc.value.trim();
@@ -279,10 +443,14 @@
  }
  async function open(source,roomId,save){
   if(!root?.document||typeof save!=='function')throw Error('Configurateur indisponible');
-  const data=await load(), doc=root.document;
-  doc.getElementById('vismaraTariffModal')?.remove();
+  const doc=root.document;
+  const existing=doc.getElementById('vismaraTariffModal');
+  if(existing)return existing;
+  const opener=doc.activeElement;
   const ov=doc.createElement('div');ov.id='vismaraTariffModal';ov.className='v1153-overlay vismara-2027-overlay';
   const style=doc.createElement('style');style.textContent=`
+   .vismara-2027-overlay .vismara-load-body{padding:18px 24px}
+   .vismara-2027-overlay .vismara-load-body button{margin-top:12px}
    .vismara-2027-overlay [hidden]{display:none!important}
    .vismara-2027-overlay .vismara-modal{width:min(96vw,1150px);max-width:1150px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-height:92dvh;background:#fff;overflow:hidden}
    .vismara-2027-overlay header h2,.vismara-2027-overlay header p{margin:4px 0}
@@ -294,6 +462,24 @@
    .vismara-2027-overlay .vismara-plan svg{width:min(120px,100%);height:auto}
    .vismara-2027-overlay .vismara-plan small{margin-top:auto;color:#435962}
    .vismara-2027-overlay .vismara-step-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+   .vismara-2027-overlay .vismara-visual-stage{margin:8px 0 16px}
+   .vismara-2027-overlay .vismara-opening-filters{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 12px}
+   .vismara-2027-overlay .vismara-opening-filters [aria-pressed="true"]{background:#e8f4f6;border-color:#00738a;color:#163d46}
+   .vismara-2027-overlay .vismara-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:12px}
+   .vismara-2027-overlay .vismara-choice-card{padding:0 0 10px;display:flex;flex-direction:column;align-items:stretch;text-align:left;overflow:hidden;border:1px solid #d5dfe2;border-radius:10px;background:#fff;color:#213b44;cursor:pointer}
+   .vismara-2027-overlay .vismara-choice-card:hover,.vismara-2027-overlay .vismara-choice-card:focus-visible{outline:2px solid #00738a;outline-offset:1px}
+   .vismara-2027-overlay .vismara-choice-card>strong,.vismara-2027-overlay .vismara-choice-card>small{margin:5px 10px 0}
+   .vismara-2027-overlay .vismara-choice-card>small{line-height:1.35;color:#435962}
+   .vismara-2027-overlay .vismara-collection-media{aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;background:#eaf0f1}
+   .vismara-2027-overlay .vismara-collection-media img{width:100%;height:100%;object-fit:cover}
+   .vismara-2027-overlay .vismara-collection-media svg,.vismara-2027-overlay .vismara-assembly-card>svg{width:100%;max-height:120px}
+   .vismara-2027-overlay .vismara-diagram-tile{display:block;width:min(100%,165px);aspect-ratio:156/142;align-self:center;background-repeat:no-repeat}
+   .vismara-2027-overlay .vismara-choice-summary{background:#f2f7f8;border-radius:8px;margin:9px 0;padding:9px 12px}
+   .vismara-2027-overlay .vismara-choice-summary strong{display:block}
+   .vismara-2027-overlay .vismara-choice-actions{display:flex;flex-wrap:wrap;gap:7px}
+   .vismara-2027-overlay{box-sizing:border-box}
+   #vismaraTariffModal .vismara-modal{width:min(100%,1180px);max-width:1180px;min-width:0;margin:0}
+   .vismara-2027-overlay .vismara-layout>section{min-width:0}
    .vismara-2027-overlay .vismara-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
    .vismara-2027-overlay label{display:grid;gap:3px;margin:6px 0;font-size:12px}
    .vismara-2027-overlay select,.vismara-2027-overlay input:not([type=checkbox]){width:100%;min-width:0;padding:8px;border:1px solid #cdd8dd;background:#fff;color:#1f3038;border-radius:6px;font:inherit}
@@ -307,7 +493,39 @@
    .vismara-2027-overlay .vismara-total{font-weight:700;color:#254650}
    @media(max-width:720px){.vismara-2027-overlay .vismara-layout{grid-template-columns:1fr}}
    @media(max-width:460px){.vismara-2027-overlay .vismara-fields{grid-template-columns:1fr}}
-  `;ov.append(style);doc.body.append(ov);ui(ov,data,source,roomId,save);return ov;
+  `;
+  const frame=doc.createElement('div');frame.className='v1153-modal';
+  frame.setAttribute('role','dialog');frame.setAttribute('aria-modal','true');
+  frame.setAttribute('aria-label','Configurateur Vismaravetro 2027');
+  const head=doc.createElement('header'),h=doc.createElement('h2'),close=doc.createElement('button');
+  h.textContent='Configurer une installation Vismara';
+  close.type='button';close.className='icon';close.textContent='×';close.setAttribute('aria-label','Fermer');
+  const dismiss=()=>{ov.remove();if(opener?.isConnected)opener.focus()};
+  close.onclick=dismiss;
+  frame.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();dismiss()}});
+  head.append(h,close);
+  const body=doc.createElement('div');body.className='vismara-load-body';
+  const status=doc.createElement('p');status.setAttribute('role','status');
+  const retry=doc.createElement('button');retry.type='button';retry.className='btn primary';retry.textContent='Réessayer';
+  body.append(status,retry);frame.append(head,body);ov.append(style,frame);doc.body.append(ov);
+  close.focus();
+  async function attempt(){
+   status.textContent='Chargement du tarif Vismara 2027…';retry.hidden=true;
+   try{
+    const data=await load();
+    if(!ov.isConnected)return;
+    ui(ov,data,source,roomId,save,opener);frame.remove();
+   }catch(error){
+    if(!ov.isConnected)return;
+    // Keep retry and dismissal available, even after a timeout or failed request.
+    for(const node of [...ov.children])if(node!==style&&node!==frame)node.remove();
+    status.textContent=(error?.name==='TypeError'?'Le tarif Vismara n’a pas pu être téléchargé.':String(error?.message||'Le tarif Vismara n’a pas pu être chargé.'))+' Tu peux réessayer.';
+    retry.hidden=false;retry.focus();
+   }
+  }
+  retry.onclick=attempt;
+  void attempt();
+  return ov;
  }
  return {open,load,choosePricing,eligibleRecipes,catalogCompatible,key,totals};
 });
