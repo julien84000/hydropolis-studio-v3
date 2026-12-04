@@ -30,5 +30,11 @@
   const key=String(collection||'').trim().toLowerCase();
   return map[key]?'/vismara-2027-media/'+key.replace(/[^a-z0-9]+/g,'-')+'.webp':'';
  }
- return {get,thumb,map};
+ // The atlas uses map order; rebuild with scripts/build-vismara-collection-atlas.py after edits.
+ const atlasKeys=Object.keys(map);
+ const atlas=Object.freeze({
+  src:'/vismara-2027-media/collections.webp',columns:5,rows:Math.ceil(atlasKeys.length/5),
+  index(collection){return atlasKeys.indexOf(String(collection||'').trim().toLowerCase())}
+ });
+ return {get,thumb,map,atlas};
 });

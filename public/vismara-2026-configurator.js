@@ -8,6 +8,22 @@
  'use strict';
  let tariffPromise=null;
  const version=root?new URL(root.document.currentScript?.src||root.location.href).search:'';
+ let collectionPhotosPromise;
+ function loadCollectionPhotos(){
+  if(!collectionPhotosPromise){
+   const atlas=root?.HydroVismaraPhotos?.atlas;
+   if(!atlas)return Promise.resolve(false);
+   collectionPhotosPromise=new Promise(resolve=>{
+    const img=new root.Image();
+    const complete=ok=>{clearTimeout(timer);img.onload=img.onerror=null;resolve(ok)};
+    const timer=setTimeout(()=>complete(false),6500);
+    img.onload=()=>complete(img.naturalWidth>0&&img.naturalHeight>0);
+    img.onerror=()=>complete(false);
+    img.src=atlas.src+version;
+   }).then(ok=>{if(!ok)collectionPhotosPromise=null;return ok});
+  }
+  return collectionPhotosPromise;
+ }
  const uniq=a=>[...new Set(a)];
  const euros=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n);
  const norm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
@@ -129,7 +145,7 @@
   path(glass,'#00738a',3,kind==='special'?'5 4':'');
   return svg;
  }
- function ui(ov,data,source,roomId,save,opener){
+ function ui(ov,data,source,roomId,save,opener,photos){
   const doc=ov.ownerDocument;
   const make=(tag,label,cls)=>{const a=doc.createElement(tag);if(label!==undefined)a.textContent=label;if(cls)a.className=cls;return a};
   const frame=make('div',undefined,'v1153-modal vismara-modal');
@@ -206,12 +222,34 @@
    'projets sur mesure':'Découpe, sous-pente et autres cas particuliers'
   };
   function picture(key){
-   const src=root.HydroVismaraPhotos?.thumb?.(key)||root.HydroVismaraPhotos?.get?.(key)||'';
+   const library=root.HydroVismaraPhotos,atlas=library?.atlas, index=atlas?.index(key)??-1;
+   const src=library?.thumb?.(key)||library?.get?.(key)||'';
    const media=make('div',undefined,'vismara-collection-media');
-   const fallback=()=>{media.replaceChildren(plan(doc,installation),make('small',key==='projets sur mesure'?'Étude fabricant':'Visuel indisponible'))};
-   if(!src){fallback();return media}
-   const img=make('img');img.src=src;img.alt='';img.loading='lazy';img.decoding='async';img.onerror=fallback;
-   media.append(img);
+   const alt=make('div',undefined,'vismara-collection-placeholder');
+   alt.append(plan(doc,installation),make('small',key==='projets sur mesure'?'Étude fabricant':'Schéma indicatif'));
+   media.append(alt);
+   if(!src)return media;
+   function showPhoto(node){
+    if(!media.isConnected)return;
+    media.replaceChildren(node);
+   }
+   function individual(){
+    const img=make('img');img.alt='';img.decoding='async';
+    img.onload=()=>{if(img.naturalWidth>0)showPhoto(img)};
+    img.src=src+(src.startsWith('/')?version:'');
+   }
+   if(index<0){queueMicrotask(individual);return media}
+   photos.then(loaded=>{
+    if(!media.isConnected)return;
+    if(!loaded){individual();return}
+    const tile=make('div',undefined,'vismara-collection-tile');
+    tile.dataset.photoIndex=index;
+    tile.setAttribute('aria-hidden','true');
+    tile.style.backgroundImage='url("'+atlas.src+version+'")';
+    tile.style.backgroundSize=(atlas.columns*100)+'% '+(atlas.rows*100)+'%';
+    tile.style.backgroundPosition=(index%atlas.columns*100/(atlas.columns-1))+'% '+(Math.floor(index/atlas.columns)*100/(atlas.rows-1))+'%';
+    showPhoto(tile);
+   });
    return media;
   }
   function diagram(option){
@@ -385,10 +423,8 @@
    foot.hidden=!recipe;
    if(recipe){
     follow.href=urlFor(data,recipe.pdfPage);follow.textContent='Plan d’implantation fabricant · p. '+recipe.printedPage;
-    const image=root.HydroVismaraPhotos?.thumb?.(recipe.collection)||root.HydroVismaraPhotos?.get?.(recipe.collection)||'';
-    if(image){
-     const img=make('img');img.src=image;img.alt='Visuel de la collection '+title(recipe.collection);img.loading='lazy';
-     img.onerror=()=>img.remove();imgHost.append(img,make('small','Photo illustrative de la collection'));
+    if(root.HydroVismaraPhotos?.get?.(recipe.collection)){
+     imgHost.append(picture(recipe.collection),make('small','Visuel illustratif de la collection'));
     }
     if(recipe.codes.length&&root.HydroVismaraDiagrams?.recipes?.[recipe.id]){
      const technical=make('section',undefined,'vismara-selected-diagram');
@@ -471,6 +507,9 @@
    .vismara-2027-overlay .vismara-choice-card>strong,.vismara-2027-overlay .vismara-choice-card>small{margin:5px 10px 0}
    .vismara-2027-overlay .vismara-choice-card>small{line-height:1.35;color:#435962}
    .vismara-2027-overlay .vismara-collection-media{aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;background:#eaf0f1}
+   .vismara-2027-overlay .vismara-collection-tile{width:100%;height:100%;background-repeat:no-repeat}
+   .vismara-2027-overlay .vismara-collection-placeholder{width:100%;display:grid;place-items:center;gap:3px;color:#435962}
+   .vismara-2027-overlay .vismara-collection-placeholder svg{max-width:95px}
    .vismara-2027-overlay .vismara-collection-media img{width:100%;height:100%;object-fit:cover}
    .vismara-2027-overlay .vismara-collection-media svg,.vismara-2027-overlay .vismara-assembly-card>svg{width:100%;max-height:120px}
    .vismara-2027-overlay .vismara-diagram-tile{display:block;width:min(100%,165px);aspect-ratio:156/142;align-self:center;background-repeat:no-repeat}
@@ -509,12 +548,13 @@
   const retry=doc.createElement('button');retry.type='button';retry.className='btn primary';retry.textContent='Réessayer';
   body.append(status,retry);frame.append(head,body);ov.append(style,frame);doc.body.append(ov);
   close.focus();
+  const photos=loadCollectionPhotos();
   async function attempt(){
    status.textContent='Chargement du tarif Vismara 2027…';retry.hidden=true;
    try{
     const data=await load();
     if(!ov.isConnected)return;
-    ui(ov,data,source,roomId,save,opener);frame.remove();
+    ui(ov,data,source,roomId,save,opener,photos);frame.remove();
    }catch(error){
     if(!ov.isConnected)return;
     // Keep retry and dismissal available, even after a timeout or failed request.
