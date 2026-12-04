@@ -21,6 +21,11 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   const page=await browser.newPage({viewport:{width:1440,height:950},serviceWorkers:'block'});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(token=>localStorage.setItem('hydropolis-auth-token',token),auth.token);
+  const officialFile=JSON.parse(fs.readFileSync(path.join(cwd,'public/coalbrook-catalogue-images.json'),'utf8'));
+  // Preserve one fixture with no website photo, so the PDF alternative
+  // is tested even when the real supplier CDN responds quickly in CI.
+  const testIndex={...officialFile,images:Object.fromEntries(Object.entries(officialFile.images).filter(([k])=>!/^BA3051/.test(k)))};
+  await page.route(/coalbrook-catalogue-images[.]json(?:[?].*)?$/,route=>route.fulfill({json:testIndex}));
   await page.goto(base,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>!!window.HydroCoalbrookConfigurator&&!!window.HydroCoalbrook2026,{timeout:60000});
   const rows=JSON.parse(fs.readFileSync(path.join(cwd,'public/catalog_coalbrook.json'),'utf8'));
@@ -121,7 +126,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   assert.equal(parent.vat,'HT');
 
   // A generic V11 cached image must be shown first but upgraded when an exact SKU becomes available.
-  const officialIndex=JSON.parse(fs.readFileSync(path.join(cwd,'public/coalbrook-catalogue-images.json'),'utf8')).images;
+  const officialIndex=officialFile.images;
   const missingExact=rows.find(p=>p.manufacturer==='Coalbrook'&&!p.image&&p.designation&&!p.internalReference&&!officialIndex[p.reference]);
   assert.ok(missingExact,'Missing a non-illustrated SKU for the cache upgrade test');
   const upgraded=await page.evaluate(async ({rows,reference})=>{
