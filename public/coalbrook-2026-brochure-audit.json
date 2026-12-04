@@ -1,0 +1,798 @@
+{
+  "source": "Coalbrook EuroBrochure August 2026 05.10",
+  "newCatalogReferences": {
+    "DC1000CP": {
+      "page": 154,
+      "ht": 225.0
+    },
+    "DC1000BN": {
+      "page": 154,
+      "ht": 279.0
+    },
+    "DC1000BB": {
+      "page": 154,
+      "ht": 279.0
+    },
+    "DC1000GM": {
+      "page": 154,
+      "ht": 279.0
+    },
+    "DC1001CP": {
+      "page": 154,
+      "ht": 269.0
+    },
+    "DC1001BN": {
+      "page": 154,
+      "ht": 315.0
+    },
+    "DC1001BB": {
+      "page": 154,
+      "ht": 315.0
+    },
+    "DC1001GM": {
+      "page": 154,
+      "ht": 315.0
+    },
+    "DC1003CP": {
+      "page": 155,
+      "ht": 265.0
+    },
+    "DC1003BN": {
+      "page": 155,
+      "ht": 305.0
+    },
+    "DC1003BB": {
+      "page": 155,
+      "ht": 305.0
+    },
+    "DC1003GM": {
+      "page": 155,
+      "ht": 305.0
+    },
+    "DC1004CP": {
+      "page": 155,
+      "ht": 279.0
+    },
+    "DC1004BN": {
+      "page": 155,
+      "ht": 320.0
+    },
+    "DC1004BB": {
+      "page": 155,
+      "ht": 320.0
+    },
+    "DC1004GM": {
+      "page": 155,
+      "ht": 320.0
+    },
+    "COS064CP": {
+      "page": 140,
+      "ht": 8.4
+    },
+    "COS064BN": {
+      "page": 140,
+      "ht": 13.2
+    },
+    "COS064BB": {
+      "page": 140,
+      "ht": 13.2
+    },
+    "COS064GM": {
+      "page": 140,
+      "ht": 13.2
+    },
+    "COS065CP": {
+      "page": 140,
+      "ht": 122.4
+    },
+    "COS065BN": {
+      "page": 140,
+      "ht": 153.6
+    },
+    "COS065BB": {
+      "page": 140,
+      "ht": 153.6
+    },
+    "COS065GM": {
+      "page": 140,
+      "ht": 153.6
+    },
+    "COS066CP": {
+      "page": 140,
+      "ht": 122.4
+    },
+    "COS066BN": {
+      "page": 140,
+      "ht": 153.6
+    },
+    "COS066BB": {
+      "page": 140,
+      "ht": 153.6
+    },
+    "COS066GM": {
+      "page": 140,
+      "ht": 153.6
+    },
+    "COS061": {
+      "page": 141,
+      "ht": 21
+    },
+    "COS092": {
+      "page": 143,
+      "ht": 30
+    }
+  },
+  "inconsistentPDFCodes": {
+    "ZUA3062": "Use ZU3062 as printed in the detailed product index p. 184.",
+    "CO906TB/TM/TW": "Use CO9060TB/TM/TW from the standalone component and price list p. 135.",
+    "CO9121TB/TM/TW": "Standalone component list p. 135 specifies CO9120TB/TM/TW; verify if distinct version is intended.",
+    "CO3061GM/CO3062GM/CO3063": "Only called out in a configuration example, not distinct priced parts; see CO3071/2/3 for engraved plates."
+  },
+  "images": {
+    "COS021": {
+      "page": 141,
+      "match": "exact",
+      "image": "COS021"
+    },
+    "COS023": {
+      "page": 141,
+      "match": "exact",
+      "image": "COS023"
+    },
+    "COS024": {
+      "page": 141,
+      "match": "exact",
+      "image": "COS024"
+    },
+    "COS037": {
+      "page": 141,
+      "match": "exact",
+      "image": "COS037"
+    },
+    "COS061": {
+      "page": 141,
+      "match": "exact",
+      "image": "COS061"
+    },
+    "COS077": {
+      "page": 141,
+      "match": "exact",
+      "image": "COS077"
+    },
+    "COS071": {
+      "page": 141,
+      "match": "exact",
+      "image": "COS071"
+    },
+    "COS072": {
+      "page": 141,
+      "match": "exact",
+      "image": "COS072"
+    },
+    "COS006": {
+      "page": 141,
+      "match": "exact",
+      "image": "COS006"
+    },
+    "COS001": {
+      "page": 142,
+      "match": "exact",
+      "image": "COS001"
+    },
+    "COS002": {
+      "page": 142,
+      "match": "exact",
+      "image": "COS002"
+    },
+    "COS004": {
+      "page": 142,
+      "match": "exact",
+      "image": "COS004"
+    },
+    "COS005": {
+      "page": 142,
+      "match": "exact",
+      "image": "COS005"
+    },
+    "COS016": {
+      "page": 142,
+      "match": "exact",
+      "image": "COS016"
+    },
+    "COS017": {
+      "page": 142,
+      "match": "exact",
+      "image": "COS017"
+    },
+    "COS018": {
+      "page": 142,
+      "match": "exact",
+      "image": "COS018"
+    },
+    "COS019": {
+      "page": 142,
+      "match": "exact",
+      "image": "COS019"
+    },
+    "COS020": {
+      "page": 142,
+      "match": "exact",
+      "image": "COS020"
+    },
+    "COS030": {
+      "page": 142,
+      "match": "exact",
+      "image": "COS030"
+    },
+    "COS042": {
+      "page": 142,
+      "match": "exact",
+      "image": "COS042"
+    },
+    "COS043": {
+      "page": 142,
+      "match": "exact",
+      "image": "COS043"
+    },
+    "COS073": {
+      "page": 142,
+      "match": "exact",
+      "image": "COS073"
+    },
+    "COS033": {
+      "page": 143,
+      "match": "exact",
+      "image": "COS033"
+    },
+    "COS034": {
+      "page": 143,
+      "match": "exact",
+      "image": "COS034"
+    },
+    "COS035": {
+      "page": 143,
+      "match": "exact",
+      "image": "COS035"
+    },
+    "COS036": {
+      "page": 143,
+      "match": "exact",
+      "image": "COS036"
+    },
+    "COS044": {
+      "page": 143,
+      "match": "exact",
+      "image": "COS044"
+    },
+    "COS056": {
+      "page": 143,
+      "match": "exact",
+      "image": "COS056"
+    },
+    "COS057": {
+      "page": 143,
+      "match": "exact",
+      "image": "COS057"
+    },
+    "COS075": {
+      "page": 143,
+      "match": "exact",
+      "image": "COS075"
+    },
+    "COS076": {
+      "page": 143,
+      "match": "exact",
+      "image": "COS076"
+    },
+    "COS092": {
+      "page": 143,
+      "match": "exact",
+      "image": "COS092"
+    },
+    "COS003": {
+      "page": 144,
+      "match": "exact",
+      "image": "COS003"
+    },
+    "COS007": {
+      "page": 144,
+      "match": "exact",
+      "image": "COS007"
+    },
+    "COS022": {
+      "page": 144,
+      "match": "exact",
+      "image": "COS022"
+    },
+    "COS045": {
+      "page": 144,
+      "match": "exact",
+      "image": "COS045"
+    },
+    "COS050": {
+      "page": 144,
+      "match": "exact",
+      "image": "COS050"
+    },
+    "COS053": {
+      "page": 144,
+      "match": "exact",
+      "image": "COS053"
+    },
+    "COS058": {
+      "page": 144,
+      "match": "exact",
+      "image": "COS058"
+    },
+    "COS059": {
+      "page": 144,
+      "match": "exact",
+      "image": "COS059"
+    },
+    "COS060": {
+      "page": 144,
+      "match": "exact",
+      "image": "COS060"
+    },
+    "COS008BB": {
+      "page": 140,
+      "match": "model-only",
+      "image": "COS008BB"
+    },
+    "COS008BN": {
+      "page": 140,
+      "match": "model-only",
+      "image": "COS008BB"
+    },
+    "COS008CP": {
+      "page": 140,
+      "match": "model-only",
+      "image": "COS008BB"
+    },
+    "COS008GM": {
+      "page": 140,
+      "match": "model-only",
+      "image": "COS008BB"
+    },
+    "COS012BB": {
+      "page": 140,
+      "match": "model-only",
+      "image": "COS012BB"
+    },
+    "COS012BN": {
+      "page": 140,
+      "match": "model-only",
+      "image": "COS012BB"
+    },
+    "COS012CP": {
+      "page": 140,
+      "match": "model-only",
+      "image": "COS012BB"
+    },
+    "COS012GM": {
+      "page": 140,
+      "match": "model-only",
+      "image": "COS012BB"
+    },
+    "DECSTICKBB": {
+      "page": 140,
+      "match": "model-only",
+      "image": "DECSTICKBB"
+    },
+    "DECSTICKBN": {
+      "page": 140,
+      "match": "model-only",
+      "image": "DECSTICKBB"
+    },
+    "DECSTICKCP": {
+      "page": 140,
+      "match": "model-only",
+      "image": "DECSTICKBB"
+    },
+    "DECSTICKGM": {
+      "page": 140,
+      "match": "model-only",
+      "image": "DECSTICKBB"
+    },
+    "CO1203BB": {
+      "page": 140,
+      "match": "model-only",
+      "image": "CO1203BB"
+    },
+    "CO1203BN": {
+      "page": 140,
+      "match": "model-only",
+      "image": "CO1203BB"
+    },
+    "CO1203CP": {
+      "page": 140,
+      "match": "model-only",
+      "image": "CO1203BB"
+    },
+    "CO1203GM": {
+      "page": 140,
+      "match": "model-only",
+      "image": "CO1203BB"
+    },
+    "CO1202BB": {
+      "page": 140,
+      "match": "model-only",
+      "image": "CO1202BB"
+    },
+    "CO1202BN": {
+      "page": 140,
+      "match": "model-only",
+      "image": "CO1202BB"
+    },
+    "CO1202CP": {
+      "page": 140,
+      "match": "model-only",
+      "image": "CO1202BB"
+    },
+    "CO1202GM": {
+      "page": 140,
+      "match": "model-only",
+      "image": "CO1202BB"
+    },
+    "COS029BB": {
+      "page": 140,
+      "match": "model-only",
+      "image": "COS029BB"
+    },
+    "COS029BN": {
+      "page": 140,
+      "match": "model-only",
+      "image": "COS029BB"
+    },
+    "COS029CP": {
+      "page": 140,
+      "match": "model-only",
+      "image": "COS029BB"
+    },
+    "COS029GM": {
+      "page": 140,
+      "match": "model-only",
+      "image": "COS029BB"
+    },
+    "COS025BB": {
+      "page": 140,
+      "match": "model-only",
+      "image": "COS025BB"
+    },
+    "COS025BN": {
+      "page": 140,
+      "match": "model-only",
+      "image": "COS025BB"
+    },
+    "COS025CP": {
+      "page": 140,
+      "match": "model-only",
+      "image": "COS025BB"
+    },
+    "COS025GM": {
+      "page": 140,
+      "match": "model-only",
+      "image": "COS025BB"
+    },
+    "COS064CP": {
+      "page": 140,
+      "match": "model-only",
+      "image": "COS064CP"
+    },
+    "COS064BN": {
+      "page": 140,
+      "match": "model-only",
+      "image": "COS064CP"
+    },
+    "COS064BB": {
+      "page": 140,
+      "match": "model-only",
+      "image": "COS064CP"
+    },
+    "COS064GM": {
+      "page": 140,
+      "match": "model-only",
+      "image": "COS064CP"
+    },
+    "COS065CP": {
+      "page": 140,
+      "match": "model-only",
+      "image": "COS065CP"
+    },
+    "COS065BN": {
+      "page": 140,
+      "match": "model-only",
+      "image": "COS065CP"
+    },
+    "COS065BB": {
+      "page": 140,
+      "match": "model-only",
+      "image": "COS065CP"
+    },
+    "COS065GM": {
+      "page": 140,
+      "match": "model-only",
+      "image": "COS065CP"
+    },
+    "COS066CP": {
+      "page": 140,
+      "match": "model-only",
+      "image": "COS066CP"
+    },
+    "COS066BN": {
+      "page": 140,
+      "match": "model-only",
+      "image": "COS066CP"
+    },
+    "COS066BB": {
+      "page": 140,
+      "match": "model-only",
+      "image": "COS066CP"
+    },
+    "COS066GM": {
+      "page": 140,
+      "match": "model-only",
+      "image": "COS066CP"
+    },
+    "CO9055CW": {
+      "page": 137,
+      "match": "exact",
+      "image": "CO9055CW"
+    },
+    "CO9050TB": {
+      "page": 135,
+      "match": "model-only",
+      "image": "CO9050TB"
+    },
+    "CO9060TB": {
+      "page": 135,
+      "match": "model-only",
+      "image": "CO9050TB"
+    },
+    "CO9080TB": {
+      "page": 135,
+      "match": "model-only",
+      "image": "CO9050TB"
+    },
+    "CO9100TB": {
+      "page": 135,
+      "match": "model-only",
+      "image": "CO9050TB"
+    },
+    "CO9120TB": {
+      "page": 135,
+      "match": "model-only",
+      "image": "CO9050TB"
+    },
+    "CO9050TW": {
+      "page": 135,
+      "match": "model-only",
+      "image": "CO9050TW"
+    },
+    "CO9060TW": {
+      "page": 135,
+      "match": "model-only",
+      "image": "CO9050TW"
+    },
+    "CO9080TW": {
+      "page": 135,
+      "match": "model-only",
+      "image": "CO9050TW"
+    },
+    "CO9100TW": {
+      "page": 135,
+      "match": "model-only",
+      "image": "CO9050TW"
+    },
+    "CO9120TW": {
+      "page": 135,
+      "match": "model-only",
+      "image": "CO9050TW"
+    },
+    "CO9050TM": {
+      "page": 135,
+      "match": "model-only",
+      "image": "CO9050TM"
+    },
+    "CO9060TM": {
+      "page": 135,
+      "match": "model-only",
+      "image": "CO9050TM"
+    },
+    "CO9080TM": {
+      "page": 135,
+      "match": "model-only",
+      "image": "CO9050TM"
+    },
+    "CO9100TM": {
+      "page": 135,
+      "match": "model-only",
+      "image": "CO9050TM"
+    },
+    "CO9120TM": {
+      "page": 135,
+      "match": "model-only",
+      "image": "CO9050TM"
+    },
+    "CO9060UB": {
+      "page": 205,
+      "match": "model-only",
+      "image": "CO9060UB"
+    },
+    "CO9061UB": {
+      "page": 205,
+      "match": "model-only",
+      "image": "CO9060UB"
+    },
+    "CO9063UB": {
+      "page": 205,
+      "match": "model-only",
+      "image": "CO9060UB"
+    },
+    "CO9060UM": {
+      "page": 205,
+      "match": "model-only",
+      "image": "CO9060UM"
+    },
+    "CO9061UM": {
+      "page": 205,
+      "match": "model-only",
+      "image": "CO9060UM"
+    },
+    "CO9063UM": {
+      "page": 205,
+      "match": "model-only",
+      "image": "CO9060UM"
+    },
+    "CO9060UW": {
+      "page": 205,
+      "match": "model-only",
+      "image": "CO9060UW"
+    },
+    "CO9061UW": {
+      "page": 205,
+      "match": "model-only",
+      "image": "CO9060UW"
+    },
+    "CO9063UW": {
+      "page": 205,
+      "match": "model-only",
+      "image": "CO9060UW"
+    },
+    "CO9080UB": {
+      "page": 205,
+      "match": "model-only",
+      "image": "CO9080UB"
+    },
+    "CO9081UB": {
+      "page": 205,
+      "match": "model-only",
+      "image": "CO9080UB"
+    },
+    "CO9083UB": {
+      "page": 205,
+      "match": "model-only",
+      "image": "CO9080UB"
+    },
+    "CO9080UM": {
+      "page": 205,
+      "match": "model-only",
+      "image": "CO9080UM"
+    },
+    "CO9081UM": {
+      "page": 205,
+      "match": "model-only",
+      "image": "CO9080UM"
+    },
+    "CO9083UM": {
+      "page": 205,
+      "match": "model-only",
+      "image": "CO9080UM"
+    },
+    "CO9080UW": {
+      "page": 205,
+      "match": "model-only",
+      "image": "CO9080UW"
+    },
+    "CO9081UW": {
+      "page": 205,
+      "match": "model-only",
+      "image": "CO9080UW"
+    },
+    "CO9083UW": {
+      "page": 205,
+      "match": "model-only",
+      "image": "CO9080UW"
+    },
+    "CO9100UB": {
+      "page": 205,
+      "match": "model-only",
+      "image": "CO9100UB"
+    },
+    "CO9101UB": {
+      "page": 205,
+      "match": "model-only",
+      "image": "CO9100UB"
+    },
+    "CO9103UB": {
+      "page": 205,
+      "match": "model-only",
+      "image": "CO9100UB"
+    },
+    "CO9100UM": {
+      "page": 205,
+      "match": "model-only",
+      "image": "CO9100UM"
+    },
+    "CO9101UM": {
+      "page": 205,
+      "match": "model-only",
+      "image": "CO9100UM"
+    },
+    "CO9103UM": {
+      "page": 205,
+      "match": "model-only",
+      "image": "CO9100UM"
+    },
+    "CO9100UW": {
+      "page": 205,
+      "match": "model-only",
+      "image": "CO9100UW"
+    },
+    "CO9101UW": {
+      "page": 205,
+      "match": "model-only",
+      "image": "CO9100UW"
+    },
+    "CO9103UW": {
+      "page": 205,
+      "match": "model-only",
+      "image": "CO9100UW"
+    },
+    "CO9120UB": {
+      "page": 206,
+      "match": "model-only",
+      "image": "CO9120UB"
+    },
+    "CO9121UB": {
+      "page": 206,
+      "match": "model-only",
+      "image": "CO9120UB"
+    },
+    "CO9123UB": {
+      "page": 206,
+      "match": "model-only",
+      "image": "CO9120UB"
+    },
+    "CO9120UM": {
+      "page": 206,
+      "match": "model-only",
+      "image": "CO9120UM"
+    },
+    "CO9121UM": {
+      "page": 206,
+      "match": "model-only",
+      "image": "CO9120UM"
+    },
+    "CO9123UM": {
+      "page": 206,
+      "match": "model-only",
+      "image": "CO9120UM"
+    },
+    "CO9120UW": {
+      "page": 206,
+      "match": "model-only",
+      "image": "CO9120UW"
+    },
+    "CO9121UW": {
+      "page": 206,
+      "match": "model-only",
+      "image": "CO9120UW"
+    },
+    "CO9123UW": {
+      "page": 206,
+      "match": "model-only",
+      "image": "CO9120UW"
+    }
+  }
+}

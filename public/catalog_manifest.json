@@ -1,5 +1,5 @@
 {
-  "total": 109265,
+  "total": 109295,
   "chunks": [
     {
       "file": "alpi_catalog_2025.json",
@@ -9,7 +9,7 @@
     {
       "file": "catalog_coalbrook.json",
       "label": "Coalbrook",
-      "count": 1483
+      "count": 1513
     },
     {
       "file": "catalog_catalano.json",
