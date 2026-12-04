@@ -3400,6 +3400,15 @@ main{background:transparent}
   padding:22px;border-radius:12px;background:white;color:#201e1b;
   box-shadow:0 15px 55px rgba(0,0,0,.28);
 }
+
+.dossier-article-dialog{border:0;width:min(520px,calc(100% - 32px));margin:auto}
+.dossier-article-dialog:not([open]){display:none}
+.dossier-article-dialog::backdrop{background:rgba(28,25,21,.55)}
+.dossier-article-dialog form{display:grid;gap:12px}
+.dossier-article-dialog input{
+  width:100%;border:1px solid #d8c7b2;border-radius:6px;padding:8px;
+  font:14px/1.4 system-ui,sans-serif;color:#201e1b;background:#fff;
+}
 .dossier-text-panel h3{font-size:20px;margin:0}
 .dossier-text-panel p{color:#69625b;margin:0;font-size:13px;line-height:1.5}
 .dossier-text-panel label{display:grid;gap:5px;font-size:12px;font-weight:650}
