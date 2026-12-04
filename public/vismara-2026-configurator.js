@@ -46,7 +46,7 @@
  function load(){
   if(!tariffPromise){
    const controller=new AbortController();
-   const timer=setTimeout(()=>controller.abort(),12000);
+   const timer=setTimeout(()=>controller.abort(),18000);
    tariffPromise=fetch('/vismara_tariff_2027.json'+version,{credentials:'same-origin',signal:controller.signal})
     .then(r=>{if(!r.ok)throw Error('Tarif 2027 inaccessible (HTTP '+r.status+')');return r.json()})
     .then(d=>{if(d.year!==2027||!d.typologies||!d.pages?.length||!d.recipes?.length)throw Error('Tarif Vismaravetro 2027 incomplet');return d})
@@ -329,7 +329,7 @@
    card.classList.add('vismara-'+kind+'-card');
    card.append(visual,make('strong',label),make('small',detail));return card;
   }
-  let recipe=null,pickers=[];
+  let recipe=null,pickers=[],priceStage=0;
   const follow=document.createElement('a');follow.target='_blank';follow.rel='noopener noreferrer';first.append(follow);
   const dimsWarning=make('p','Saisir les cotes finies en millimètres pour chaque élément. Le côté droit ou gauche se lit sur le schéma fabricant. Les codes de plage ne sont pas des références complètes de commande.','vismara-tip');
   first.after(dimsWarning);
@@ -347,6 +347,9 @@
   function chooseInstallation(type){
    installation=type;collectionKey='';recipeKey='';opening='';clearMeasurements();
    layoutStart.hidden=!!type;compact.hidden=!type;
+   // Warm the tariff in parallel with the collection and assembly decisions.
+   if(type&&type!=='special'&&!data.pages)void load().catch(()=>{});
+
    picked.textContent=type?'Implantation : '+data.typologies[type]:'';
    renderVisualStages();
   }
@@ -544,6 +547,7 @@
    };
   }
   function selectRecipe(option){
+   const stage=++priceStage;
    recipe=option;pickers=[];partsHost.replaceChildren();
    first.hidden=!recipe;detailTitle.hidden=!recipe?.codes.length;
    imgHost.replaceChildren();
@@ -560,7 +564,27 @@
      imgHost.prepend(technical);
     }
     if(!recipe.codes.length){const warning=make('p','Découpes, sous-pente, installations PMR et autres réalisations spéciales : faisabilité et prix à confirmer auprès du fabricant. Aucun tarif indicatif ne sera ajouté.','vismara-alert');warning.tabIndex=-1;partsHost.append(warning);}
-    else pickers=recipe.codes.map(component);
+    else if(data.pages)pickers=recipe.codes.map(component);
+    else{
+     const status=make('p','Chargement du tarif de cet assemblage…','vismara-tip');status.setAttribute('role','status');
+     const retry=make('button','Réessayer le tarif','btn ghost');retry.type='button';retry.hidden=true;
+     partsHost.append(status,retry);
+     async function prices(){
+      status.textContent='Chargement du tarif de cet assemblage…';retry.hidden=true;
+      try{
+       const full=await load();
+       if(stage!==priceStage||!ov.isConnected)return;
+       if(option.codes.some(code=>!full.pages.some(row=>row.model===code)))throw Error('Grille de cet assemblage indisponible.');
+       Object.assign(data,{pages:full.pages,glassLabels:full.glassLabels,profileLabels:full.profileLabels,radiante:full.radiante});
+       partsHost.replaceChildren();pickers=option.codes.map(component);refresh();
+      }catch(error){
+       if(stage!==priceStage||!ov.isConnected)return;
+       status.textContent=(error?.name==='TypeError'?'Le tarif Vismara n’a pas pu être téléchargé.':String(error?.message||'Le tarif n’a pas pu être chargé.'))+' Ton choix est conservé.';
+       retry.hidden=false;
+      }
+     }
+     retry.onclick=prices;void prices();
+    }
    }else follow.removeAttribute('href'),follow.textContent='';
    refresh();
   }
@@ -663,6 +687,14 @@
    @media(max-width:720px){.vismara-2027-overlay .vismara-layout{grid-template-columns:1fr}}
    @media(max-width:460px){.vismara-2027-overlay .vismara-fields{grid-template-columns:1fr}}
   `;
+  const photos=loadCollectionPhotos();
+  const browse=root.HydroVismaraBrowse;
+  if(browse?.year===2027&&browse.typologies&&browse.recipes?.length){
+   ov.append(style);doc.body.append(ov);
+   try{ui(ov,{...browse},source,roomId,save,opener,photos)}
+   catch(error){ov.remove();throw error}
+   return ov;
+  }
   const frame=doc.createElement('div');frame.className='v1153-modal';
   frame.setAttribute('role','dialog');frame.setAttribute('aria-modal','true');
   frame.setAttribute('aria-label','Configurateur Vismaravetro 2027');
@@ -678,7 +710,6 @@
   const retry=doc.createElement('button');retry.type='button';retry.className='btn primary';retry.textContent='Réessayer';
   body.append(status,retry);frame.append(head,body);ov.append(style,frame);doc.body.append(ov);
   close.focus();
-  const photos=loadCollectionPhotos();
   async function attempt(){
    status.textContent='Chargement du tarif Vismara 2027…';retry.hidden=true;
    try{
