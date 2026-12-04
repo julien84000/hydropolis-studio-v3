@@ -266,3 +266,14 @@ test('Coalbrook finish swatches and top tiles use manufacturer asset URLs and li
  assert.equal(C.furnitureTops(byRef.get('FV906ESO'),rows).lighting,null);
  assert.equal(C.furnitureTops(byRef.get('FV906ESO'),rows).lightingConflict,true);
 });
+
+test('Bay tray waste remains selectable and never appears in the Shepherd furniture gallery',()=>{
+ const siphon=byRef.get('ST90-70B-WH');
+ assert.deepEqual(C.classification(siphon),['Douche & bain','Bay','Siphons et vidages']);
+ assert.ok(C.menus['Douche & bain'].Bay.includes('Siphons et vidages'));
+ assert.equal(siphon.price,43.75);
+ assert.equal(siphon.vat,'HT');
+ const shepherd=rows.filter(p=>C.classification(p).slice(0,2).join('/')==='Mobilier/Shepherd');
+ assert.ok(shepherd.some(p=>p.reference==='ST916LLO'),'Shepherd tall cabinet must remain available');
+ assert.ok(shepherd.every(p=>/^S(?:V90|V91|T916)/.test(p.reference)),'Only Shepherd furniture belongs in this gallery');
+});

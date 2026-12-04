@@ -8,7 +8,7 @@ const furnitureFinishes={BB:'Brazed Brown',GG:'Gauge Green',LL:'Linen Line',MM:'
 const ranges=['Domo','Decca','Bank','Zurich'];
 const menus={
  'Robinetterie':{'Domo':['Lavabo','Baignoire','Douche'],'Decca':['Lavabo','Baignoire','Douche'],'Bank':['Lavabo','Baignoire','Douche'],'Zurich':['Coalescence','Lavabo','Baignoire','Douche']},
- 'Douche & bain':{'Maestro':['Domo','Decca','Bank','Zurich','Composants'],'Baignoire':['Becs & vidages','Autres'],'Douche':['Têtes','Bras','Douchettes','Barres','Autres'],'Mainstream':['Ensembles de douche'],'Bay':['Receveurs']},
+ 'Douche & bain':{'Maestro':['Domo','Decca','Bank','Zurich','Composants'],'Baignoire':['Becs & vidages','Autres'],'Douche':['Têtes','Bras','Douchettes','Barres','Autres'],'Mainstream':['Ensembles de douche'],'Bay':['Receveurs','Siphons et vidages']},
  'WC':{'WC':['Plaques et commandes','Robinetterie bidet']},
  'Accessoires':{'Accessoires':['Miroirs','Sèche-serviettes','Porte-serviettes','Autres accessoires','Pièces détachées']},
  'Mobilier':{'Decimal':['Meubles','Plans & vasques'],'Shepherd':['Meubles','Plans & vasques'],'Farnolls':['Meubles','Modules extra-profonds']},
@@ -34,6 +34,8 @@ function classification(p){
  const code=refBase.match(/^(DO|DC|BA|ZU)(\d{4})/);
  if(/^(?:COS\d|DECSTICK|CBFLOW|CO120[23])/.test(ref))return ['Accessoires','Accessoires','Pièces détachées'];
  if(/^(BY\d{4})/.test(ref))return ['Douche & bain','Bay','Receveurs'];
+ // ST90-70B-WH is the Bay shower tray waste (brochure p. 85), not a Shepherd ST916 tall unit.
+ if(ref==='ST90-70B-WH')return ['Douche & bain','Bay','Siphons et vidages'];
  if(/^CO(?:12|13|21|30|31)\d/.test(ref)&&/rough|c-box|corps|encastrement/i.test(description+' '+col))return ['Douche & bain','Maestro','Composants'];
  if(/^LK\d/.test(ref))return ['Compléments mobilier','Compléments','Options & upgrades'];
  if(/^(DT|DV|SV|ST|FV|FT)\d/.test(ref)||/vanity unit|vanity|meuble|drawer|tall unit/i.test(description)){

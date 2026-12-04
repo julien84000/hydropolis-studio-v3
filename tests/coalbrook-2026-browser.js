@@ -445,6 +445,16 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   assert.equal(await top.count(),0);
   await page.locator('#coalbrookConfig .coalbrook-close').click();
 
+  // The actual catalogue keeps the white shower tray waste away from Shepherd furniture.
+  await openFurniture('SV9120LO');
+  assert.equal(await page.locator('.coalbrook-model-tile[data-model="ST90-70B-WH"]').count(),0);
+  assert.equal(await page.locator('select[aria-label="02 · Collection"]').inputValue(),'Shepherd');
+  await page.locator('select[aria-label="01 · Catégorie"]').selectOption('Douche & bain');
+  await page.locator('select[aria-label="02 · Collection"]').selectOption('Bay');
+  await page.locator('select[aria-label="03 · Sous-catégorie"]').selectOption('Siphons et vidages');
+  assert.equal(await page.locator('.coalbrook-reference').innerText(),'ST90-70B-WH');
+  await page.locator('#coalbrookConfig .coalbrook-close').click();
+
   // Browser-local archive ingestion: one exact manufacturer photo must survive
   // a reload in the isolated test profile (no server or project data changed).
   const rawJpeg=Buffer.from('/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////2wBDAf//////////////////////////////////////////////////////////////////////////////////////wAARCAAQABADASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAgEAACAQMDBQAAAAAAAAAAAAABAgMABBEFIRIxQWGR/8QAFQEBAQAAAAAAAAAAAAAAAAAAAwT/xAAaEQACAgMAAAAAAAAAAAAAAAAAAQIDEiEx/9oADAMBAAIRAxEAPwBbQpp6kZZsQCiGz4CqqkebnU5dJbrEwFw4TjmgUJ6r1kyZcMBK5RNDExJgoBgAadQ4P12SDOf0hrVrc7rh93drQRuLjXv//Z','base64');
