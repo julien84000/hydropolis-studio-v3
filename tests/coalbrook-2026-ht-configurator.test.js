@@ -195,3 +195,53 @@ test('PDF supplements are valid JPEGs attached to existing SKUs and distinguish 
  assert.equal(report.images.CO9063UB.match,'model-only');
  assert.equal(report.images.ZU3063BN,undefined);
 });
+
+test('Coalbrook vanity widths, finish and depth return every official top code, without adding incompatible options',()=>{
+ const official=JSON.parse(read('tests/fixtures/official/coalbrook-furniture-top-codes.json'));
+ const modelRows=rows.filter(row=>C.furnitureTops(row,rows));
+ assert.equal(modelRows.length,74);
+ for(const p of modelRows){
+  const menu=C.furnitureTops(p,rows);
+  assert.deepEqual(menu.groups.flatMap(g=>g.variants.map(x=>x.top.reference)).sort(),official[p.reference],p.reference);
+ }
+ const variants=(code,group)=>C.furnitureTops(byRef.get(code),rows).groups.find(x=>x.id===group).variants;
+ const dv=variants('DV9120BB','port');
+ assert.deepEqual(dv.map(x=>x.top.reference),['CO9120CW','CO9121CW','CO9123CW']);
+ assert.equal(dv[0].totalHT,1623.96);
+ assert.equal(variants('DV9120BB','TB')[0].totalHT,1826.66);
+ assert.equal(variants('SV9120LO','TW')[0].totalHT,1901.66);
+ assert.equal(variants('DV904LBB','port')[0].holes,1);
+ assert.equal(C.furnitureTops(byRef.get('DT916LBB'),rows),null);
+ const deep=variants('FV912ESO','UM')[0];
+ assert.equal(deep.basin.reference,'CO9055CW');
+ assert.equal(deep.basinQty,2);
+ assert.equal(deep.totalHT,3204.79);
+ assert.equal(variants('FV906ESO','UB')[0].totalHT,2104.33);
+ assert.deepEqual(C.furnitureTops(byRef.get('FV912ESO'),rows.filter(x=>x.reference!=='CO9055CW')).groups,[]);
+});
+
+test('Coalbrook combination images are keyed by both the exact finished unit and the published model of the top',()=>{
+ const data=JSON.parse(read('public/coalbrook-furniture-combinations.json'));
+ assert.equal(Object.keys(data.pages).length,74);
+ assert.equal(Object.keys(data.images).length,289);
+ assert.equal(Object.values(data.mappings).reduce((n,x)=>n+Object.keys(x).length,0),491);
+ const photos=(ref)=>data.mappings[ref];
+ for(const ref of ['FV9120SO','DV9120BB']){
+  assert.equal(photos(ref).CO9123CW,'CO9120CW');
+  assert.equal(photos(ref).CO9120TM,'CO9120TM');
+  assert.match(data.images[ref+'-WITH-CO9120TM'],/coalbrook-bathrooms\.transforms\.svdcdn\.com/);
+ }
+ assert.equal(photos('DV904LBB').CO9041CW,'CO9040CW');
+ assert.equal(photos('FV912ESO').CO9120UB,undefined);
+ for(const [ref,tops] of Object.entries(data.mappings)){
+  assert.ok(byRef.has(ref));
+  for(const [top,imageTop] of Object.entries(tops)){
+   assert.ok(byRef.has(top));
+   const u=new URL(data.images[ref+'-WITH-'+imageTop]);
+   assert.equal(u.protocol,'https:');
+   assert.equal(u.hostname,'coalbrook-bathrooms.transforms.svdcdn.com');
+   assert.ok(decodeURIComponent(u.pathname).split('/').pop().startsWith(ref+'-WITH-'+imageTop));
+   assert.ok(u.searchParams.has('s'));
+  }
+ }
+});

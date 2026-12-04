@@ -68,6 +68,41 @@ function classification(p){
  return ['Accessoires','Accessoires','Autres accessoires'];
 }
 function finish(p){const mix=mixedFinish(p);if(mix)return mix.bodyLabel+' / '+mix.handleLabel;const code=String(p?.reference||'').toUpperCase();if(/^(?:DV|DT|SV|ST|FV|FT)\d/.test(code)){const m=code.match(/(BB|GG|LL|MM|SS|TT|WW|LO|DO|SO)$/);return furnitureFinishes[m?.[1]]||'Standard';}const fc=String(p?.finishCode||'').toUpperCase();return finishes[fc]||furnitureFinishes[fc]||String(p?.finish||'')||'Standard';}
+// Compatibility verified against the August 2026 furniture index, pp. 198–213.
+const furnitureTopLabels={TB:'Beach Blanket',TM:'Midnight Mill',TW:'Whisper White',UB:'Beach Blanket',UM:'Midnight Mill',UW:'Whisper White'};
+function furnitureTops(product,rows){
+ const code=base(product);
+ const m=code.match(/^(DV|SV|FV)9(04|05|06|08|10|12)([0LRE])$/);
+ if(!m)return null; // Tall storage units and non-furniture items do not take a top.
+ const [,range,size,kind]=m;
+ const cloak=size==='04',extra=kind==='E';
+ if(cloak?!['L','R'].includes(kind):extra?range!=='FV'||size==='05':kind!=='0')return null;
+ const n=Number(size),width=n*100;
+ const page={SV:{4:199,5:200,6:200,8:201,10:201,12:202},FV:{4:203,5:203,6:203,8:204,10:204,12:204},DV:{4:207,5:208,6:209,8:210,10:211,12:212}}[range][n];
+ const ids=new Map((rows||[]).filter(r=>r.manufacturer==='Coalbrook'&&r.vat==='HT'&&typeof r.price==='number'&&Number.isFinite(r.price)).map(r=>[r.reference,r]));
+ const group=(id,label,pairs,basinQty=0)=>{
+  const basin=basinQty?ids.get('CO9055CW'):null;
+  if(basinQty&&!basin)return null;
+  const variants=pairs.filter(([ref])=>ids.has(ref)).map(([ref,holes])=>{
+   const top=ids.get(ref);
+   const cent=x=>Math.round(x*100);
+   const totalHT=(cent(product.price)+cent(top.price)+(basin?basinQty*cent(basin.price):0))/100;
+   return {top,holes,basin,basinQty,totalHT};
+  });
+  return variants.length?{id,label,variants}:null;
+ };
+ const quartz=['TB','TM','TW'], under=['UB','UM','UW'];
+ const stem='CO9'+size, holes=[0,1,3];
+ const groups=extra?under.map(f=>group(f,'Quartz '+furnitureTopLabels[f]+' + vasque(s) sous-plan',
+   holes.map(h=>[stem+h+f,h]),n===12?2:1)):
+  cloak?[group('port','Plan-vasque Port · blanc brillant',[['CO9041CW',1]]),group('float','Plan-vasque Float · Mineral Marble',[['CO904RMW',1]])]:
+  [group('port','Plan-vasque Port · blanc brillant',holes.map(h=>[stem+h+'CW',h])),
+   group('float','Plan-vasque Float · Mineral Marble',holes.map(h=>[stem+h+'MW',h])),
+   // Shepherd p. 202 prints CO9121T*. The standalone quartz list p. 135 uses
+   // CO9120T*, and the installed price is 1125 + 776.66 = 1901.66 on both.
+   ...quartz.map(f=>group(f,'Plan quartz '+furnitureTopLabels[f],[[stem+'0'+f,0]]))];
+ return {width,required:extra,page:extra?(n===12?206:205):page,groups:groups.filter(Boolean)};
+}
 function detail(p){
  const refBase=base(p).toUpperCase();
  const specs=specIndex.get(refBase)||specIndex.get(String(p?.reference||''))||[];
@@ -77,5 +112,5 @@ function audit(rows){
  const relevant=(rows||[]).filter(p=>p?.manufacturer==='Coalbrook');
  return {total:relevant.length,allHT:relevant.every(p=>p.vat==='HT'),missingPrice:relevant.filter(p=>!Number.isFinite(Number(p.price))).map(p=>p.reference),missingMedia:relevant.filter(p=>!p.image).length,missingTech:relevant.filter(p=>!p.technicalSheetUrl).length};
 }
-return {finishes,furnitureFinishes,menus,indexRanges,classification,base,finish,mixedFinish,detail,audit,specIndex};
+return {finishes,furnitureFinishes,menus,indexRanges,classification,base,finish,mixedFinish,furnitureTops,detail,audit,specIndex};
 });

@@ -77,6 +77,25 @@ function maestroOfficialMedia(p){
 // The catalogue index is generated from official product variants (SKU and
 // gallery ID), not from filename guesses. Load it only when Coalbrook opens.
 const catalogPhotoVersion=new URL(document.currentScript?.src||location.href).search;
+let furnitureCombinationsPromise;
+function loadFurnitureCombinations(){
+ if(!furnitureCombinationsPromise)furnitureCombinationsPromise=fetch('/coalbrook-furniture-combinations.json'+catalogPhotoVersion)
+  .then(r=>r.ok?r.json():null).catch(()=>null);
+ return furnitureCombinationsPromise;
+}
+function furnitureCombinationMedia(p,top,data){
+ const selections=data?.mappings?.[p.reference];
+ if(!selections||!Object.hasOwn(selections,top.reference))return null;
+ const shownTop=selections[top.reference],key=p.reference+'-WITH-'+shownTop,src=data.images?.[key];
+ try{
+  const uri=new URL(src);
+  if(uri.protocol!=='https:'||uri.hostname!=='coalbrook-bathrooms.transforms.svdcdn.com'||
+     !uri.pathname.startsWith('/production/images/')||
+     !decodeURIComponent(uri.pathname.split('/').pop()).toUpperCase().startsWith(key.toUpperCase()))return null;
+  return {src:uri.href,exact:shownTop===top.reference,label:'Visuel officiel Coalbrook · meuble + plan'+
+   (shownTop===top.reference?'':' · perçage illustratif')};
+ }catch(_){return null}
+}
 let catalogPhotosPromise;
 function loadCataloguePhotos(){
  if(!catalogPhotosPromise)catalogPhotosPromise=fetch('/coalbrook-catalogue-images.json'+catalogPhotoVersion)
@@ -243,6 +262,46 @@ function show(rows,roomId,onAdd,initial){
   const select=make('select');select.setAttribute('aria-label',label);row.append(select);filters.append(row);selects[key]=select;
  }
  let galleryObserver,refreshGallery=false;
+ let lastFurnitureWidth='',chosenTopType='',chosenTapHoles=0,chosenTop=null,addingTop=false;
+ function renderFurnitureTop(info,modelCode,button,d){
+  if(!info){lastFurnitureWidth='';chosenTopType='';chosenTapHoles=0;chosenTop=null;return}
+  if(lastFurnitureWidth!==modelCode){lastFurnitureWidth=modelCode;chosenTopType='';chosenTapHoles=0;}
+  const group=info.groups.find(g=>g.id===chosenTopType);
+  chosenTop=group?.variants.find(v=>v.holes===chosenTapHoles)||group?.variants[0]||null;
+  if(chosenTop)chosenTapHoles=chosenTop.holes;
+  if(info.required&&!chosenTop)button.disabled=true;
+  const box=make('section','coalbrook-top-choice');
+  box.setAttribute('aria-label','Composition du meuble');
+  box.append(make('strong','','Plan ou vasque compatible · '+info.width+' mm'));
+  function field(label,options,value,onChange){
+   const el=make('label','coalbrook-field'),select=make('select');
+   select.setAttribute('aria-label',label);
+   for(const [code,label] of options){const opt=make('option','',label);opt.value=code;select.append(opt)}
+   select.value=value;
+   select.addEventListener('change',()=>{
+    onChange(select.value);display();
+    const next=[...view.querySelectorAll('select')].find(x=>x.getAttribute('aria-label')===label);
+    next?.focus({preventScroll:true});
+   });
+   el.append(make('span','',label),select);box.append(el);
+  }
+  field('Plan ou vasque',[['',info.required?'Choisir le plan compatible…':'Meuble seul (sans plan)'],...info.groups.map(g=>[g.id,g.label])],
+    group?.id||'',value=>{chosenTopType=value});
+  const holeTitle=n=>n===0?'Sans perçage robinetterie':n===1?'1 trou pour robinetterie':'3 trous pour robinetterie';
+  if(chosenTop&&group.variants.length>1)field('Perçage robinetterie',group.variants.map(x=>[String(x.holes),holeTitle(x.holes)]),
+    String(chosenTop.holes),value=>{chosenTapHoles=Number(value)});
+  if(!info.groups.length)box.append(make('p','','Aucun plan compatible et tarifé n’est chargé.'));
+  else if(info.required&&!chosenTop)box.append(make('p','','Le Farnolls extra-profond nécessite un plan et sa ou ses vasques sous-plan.'));
+  if(chosenTop){
+   const status=make('div','coalbrook-top-lines');status.setAttribute('aria-live','polite');
+   status.append(make('p','',chosenTop.top.reference+' · '+fmt(chosenTop.top.price)+' HT'+
+    (group.variants.length===1?' · '+holeTitle(chosenTop.holes):'')));
+   if(chosenTop.basin)status.append(make('p','',chosenTop.basinQty+' × vasque sous-plan '+chosenTop.basin.reference+' · '+fmt(chosenTop.basinQty*chosenTop.basin.price)+' HT'));
+   status.append(make('b','','Ensemble : '+fmt(chosenTop.totalHT)+' HT'));
+   box.append(status);
+  }
+  d.append(box);
+ }
  const cataloguePhotos=loadCataloguePhotos();
  const gallery=make('div','coalbrook-model-gallery');
  gallery.setAttribute('aria-label','Explorer les modèles Coalbrook');
@@ -330,8 +389,9 @@ function show(rows,roomId,onAdd,initial){
  function display(){
   view.replaceChildren();
   const p=selection,info=p&&T.detail(p),required=p?roughFor(p,products):{ref:'',product:null},rough=required.product;
-  add.disabled=!p||!!required.ref&&!rough;
-  if(!p){view.append(make('p','','Aucun article disponible pour ces filtres.'));return}
+  const furnitureTop=p?T.furnitureTops(p,products):null;
+  add.disabled=addingTop||!p||!!required.ref&&!rough;
+  if(!p){chosenTop=null;view.append(make('p','','Aucun article disponible pour ces filtres.'));return}
   const preview=make('div','coalbrook-product-media');
   const mixed=T.mixedFinish(p),bodyProduct=mixed?products.find(q=>q.reference===mixed.bodyReference):null;
   const media=coalbrookPreferredMedia(p),official=maestroOfficialMedia(p),request=++mediaToken;
@@ -347,7 +407,9 @@ function show(rows,roomId,onAdd,initial){
   const indexed=photos.offer(official,60);
   const fromCatalogue=cataloguePhotos.then(index=>officialCatalogueMedia(p,index));
   const verifiedCatalogue=fromCatalogue.then(m=>photos.offer(m,m?.exact?68:22));
+  let combinationPhoto;
   async function completeMedia(){
+   if(combinationPhoto&&await combinationPhoto)return;
    const photo=mixed?null:(!preferPdf&&isExact(media)&&await direct)?null:await pdfPhoto(p);
    const fromPdf=photoFromPdf(photo);
    const pdfLoaded=fromPdf&&await photos.offer(fromPdf,fromPdf.exact?(preferPdf?80:60):25);
@@ -404,6 +466,25 @@ function show(rows,roomId,onAdd,initial){
   const d=make('div','coalbrook-product-description');
   d.append(make('span','coalbrook-breadcrumb',info.hierarchy.join('  /  ')),make('h3','',p.designation||p.originalDescription||p.reference),
     make('div','coalbrook-reference',p.reference),make('div','coalbrook-amount',fmt(Number(p.price))+' HT'));
+  renderFurnitureTop(furnitureTop,T.base(p),add,d);
+  if(chosenTop){
+   const selectedPlan=chosenTop.top;
+   combinationPhoto=loadFurnitureCombinations().then(index=>{
+    const combined=furnitureCombinationMedia(p,selectedPlan,index);
+    return photos.offer(combined,100);
+   }).catch(()=>false);
+   const mini=make('div','coalbrook-top-visual');
+   const topFrame=make('div','coalbrook-top-frame'),credit=make('small','coalbrook-media-source','');
+   mini.append(topFrame,credit);d.querySelector('.coalbrook-top-choice').append(mini);
+   const miniPhotos=imagePresenter(topFrame,{alt:'Plan '+selectedPlan.reference,pending:'Chargement du plan…',
+    unavailable:'Pas de visuel séparé pour le plan',isCurrent,onLabel:label=>credit.textContent=label});
+   Promise.all([cataloguePhotos,pdfPhoto(selectedPlan)]).then(async ([index,photo])=>{
+    for(const entry of [officialCatalogueMedia(selectedPlan,index),coalbrookPreferredMedia(selectedPlan),photoFromPdf(photo)].filter(Boolean).sort((a,b)=>Number(isExact(b))-Number(isExact(a)))){
+     if(await miniPhotos.offer(entry,40))return;
+    }
+    miniPhotos.end();
+   }).catch(miniPhotos.end);
+  }
   const props=make('dl','coalbrook-properties');
   for(const [name,value] of [['Finition',T.finish(p)],['Référence',p.reference],['Prix source','EUR HT'],['Pages spécifications',info.specificationPages.length?info.specificationPages.join(', ')+' (tarif 2026)':'À indexer']]){
    const row=make('div');row.append(make('dt','',name),make('dd','',value));props.append(row);
@@ -448,11 +529,21 @@ function show(rows,roomId,onAdd,initial){
  selects.finish.addEventListener('change',()=>{selection=products.find(p=>p.reference===selects.finish.value)||null;display()});
  add.addEventListener('click',()=>{
   const p=selection;
-  if(!p)return;
+  if(!p||addingTop)return;
   const required=roughFor(p,products),rough=required.product;
-  if(required.ref&&!rough)return;
+  if(required.ref&&!rough||T.furnitureTops(p,products)?.required&&!chosenTop)return;
   if(!onAdd){alert('Aucune salle du projet cible.');return}
-  try{onAdd(p,rough,roomId);closeDialog()}
+  const top=chosenTop;
+  try{
+   // Add the brochure components as individually priced project lines.
+   if(!top){onAdd(p,rough,roomId);closeDialog();return}
+   addingTop=true;add.disabled=true;
+   loadFurnitureCombinations().then(index=>{
+    if(dialog!==overlay)return;
+    try{onAdd(p,rough,roomId,{...top,media:furnitureCombinationMedia(p,top.top,index)});closeDialog()}
+    catch(e){addingTop=false;add.disabled=false;alert('Impossible d’ajouter la sélection : '+(e.message||e))}
+   });
+  }
   catch(e){alert('Impossible d’ajouter la sélection : '+(e.message||e))}
  });
  overlay.addEventListener('click',e=>{if(e.target===overlay)closeDialog()});
@@ -481,20 +572,38 @@ function show(rows,roomId,onAdd,initial){
   }).catch(()=>{});
  }
 }
-function commitCoalbrookSelection(main,rough,room){
+function commitCoalbrookSelection(main,rough,room,topSelection){
  // The source catalogue totalPrice already includes the rough-in, so the
  // linked line must be subtracted from the parent to avoid double billing.
  const parent=createSelectedProductRecord({...main,vat:'HT',
   totalPrice:Number(main.price),internalPrice:0,internalReference:'',
-  coalbrookConfiguration:{reference:main.reference,finish:main.finishCode||'',roughIn:rough?.reference||''}
+  coalbrookConfiguration:{reference:main.reference,finish:main.finishCode||'',roughIn:rough?.reference||'',
+   topReference:topSelection?.top.reference||'',basinReference:topSelection?.basin?.reference||'',basinQty:topSelection?.basinQty||0}
  },room);
  if(!parent)throw Error('Référence principale introuvable.');
  const records=[parent];
+ if(topSelection?.media?.src){
+  const m=topSelection.media;
+  Object.assign(parent,{image:m.src,images:[m.src],pdfImage:m.src,pdfImages:[m.src],remoteImageUrl:m.src,remoteImages:[m.src],
+   imageSource:m.label,imageStatus:m.label,imageFinishMatch:m.exact?'exact':'model-only'});
+  parent.coalbrookConfiguration.compositionImage=m.src;
+ }
  if(rough){
   const child=createSelectedProductRecord({...rough,vat:'HT'},room,parent.id);
   if(!child)throw Error('Corps encastré introuvable.');
   child.accessoryFor=parent.id;child.quantityPerParent=1;
   records.push(child);
+ }
+ if(topSelection){
+  const parts=[[topSelection.top,1,topSelection.basinQty>0]];
+  if(topSelection.basin)parts.push([topSelection.basin,topSelection.basinQty,true]);
+  for(const [item,quantity,mandatory] of parts){
+   const line=createSelectedProductRecord({...item,vat:'HT',coalbrookFurnitureComponent:true},room,parent.id);
+   if(!line)throw Error('Plan ou vasque introuvable.');
+   line.quantity=quantity;line.quantityPerParent=quantity;
+   if(mandatory)line.mandatoryAccessory=true;
+   records.push(line);
+  }
  }
  commitSelectedRecords(records,{showProject:true});
 }

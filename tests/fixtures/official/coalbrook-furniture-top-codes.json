@@ -1,0 +1,676 @@
+{
+  "DV904LBB": [
+    "CO9041CW",
+    "CO904RMW"
+  ],
+  "DV904LGG": [
+    "CO9041CW",
+    "CO904RMW"
+  ],
+  "DV904LLL": [
+    "CO9041CW",
+    "CO904RMW"
+  ],
+  "DV904LMM": [
+    "CO9041CW",
+    "CO904RMW"
+  ],
+  "DV904LSS": [
+    "CO9041CW",
+    "CO904RMW"
+  ],
+  "DV904LTT": [
+    "CO9041CW",
+    "CO904RMW"
+  ],
+  "DV904LWW": [
+    "CO9041CW",
+    "CO904RMW"
+  ],
+  "DV904RBB": [
+    "CO9041CW",
+    "CO904RMW"
+  ],
+  "DV904RGG": [
+    "CO9041CW",
+    "CO904RMW"
+  ],
+  "DV904RLL": [
+    "CO9041CW",
+    "CO904RMW"
+  ],
+  "DV904RMM": [
+    "CO9041CW",
+    "CO904RMW"
+  ],
+  "DV904RSS": [
+    "CO9041CW",
+    "CO904RMW"
+  ],
+  "DV904RTT": [
+    "CO9041CW",
+    "CO904RMW"
+  ],
+  "DV904RWW": [
+    "CO9041CW",
+    "CO904RMW"
+  ],
+  "DV9050BB": [
+    "CO9050CW",
+    "CO9050MW",
+    "CO9050TB",
+    "CO9050TM",
+    "CO9050TW",
+    "CO9051CW",
+    "CO9051MW",
+    "CO9053CW",
+    "CO9053MW"
+  ],
+  "DV9050GG": [
+    "CO9050CW",
+    "CO9050MW",
+    "CO9050TB",
+    "CO9050TM",
+    "CO9050TW",
+    "CO9051CW",
+    "CO9051MW",
+    "CO9053CW",
+    "CO9053MW"
+  ],
+  "DV9050LL": [
+    "CO9050CW",
+    "CO9050MW",
+    "CO9050TB",
+    "CO9050TM",
+    "CO9050TW",
+    "CO9051CW",
+    "CO9051MW",
+    "CO9053CW",
+    "CO9053MW"
+  ],
+  "DV9050MM": [
+    "CO9050CW",
+    "CO9050MW",
+    "CO9050TB",
+    "CO9050TM",
+    "CO9050TW",
+    "CO9051CW",
+    "CO9051MW",
+    "CO9053CW",
+    "CO9053MW"
+  ],
+  "DV9050SS": [
+    "CO9050CW",
+    "CO9050MW",
+    "CO9050TB",
+    "CO9050TM",
+    "CO9050TW",
+    "CO9051CW",
+    "CO9051MW",
+    "CO9053CW",
+    "CO9053MW"
+  ],
+  "DV9050TT": [
+    "CO9050CW",
+    "CO9050MW",
+    "CO9050TB",
+    "CO9050TM",
+    "CO9050TW",
+    "CO9051CW",
+    "CO9051MW",
+    "CO9053CW",
+    "CO9053MW"
+  ],
+  "DV9050WW": [
+    "CO9050CW",
+    "CO9050MW",
+    "CO9050TB",
+    "CO9050TM",
+    "CO9050TW",
+    "CO9051CW",
+    "CO9051MW",
+    "CO9053CW",
+    "CO9053MW"
+  ],
+  "DV9060BB": [
+    "CO9060CW",
+    "CO9060MW",
+    "CO9060TB",
+    "CO9060TM",
+    "CO9060TW",
+    "CO9061CW",
+    "CO9061MW",
+    "CO9063CW",
+    "CO9063MW"
+  ],
+  "DV9060GG": [
+    "CO9060CW",
+    "CO9060MW",
+    "CO9060TB",
+    "CO9060TM",
+    "CO9060TW",
+    "CO9061CW",
+    "CO9061MW",
+    "CO9063CW",
+    "CO9063MW"
+  ],
+  "DV9060LL": [
+    "CO9060CW",
+    "CO9060MW",
+    "CO9060TB",
+    "CO9060TM",
+    "CO9060TW",
+    "CO9061CW",
+    "CO9061MW",
+    "CO9063CW",
+    "CO9063MW"
+  ],
+  "DV9060MM": [
+    "CO9060CW",
+    "CO9060MW",
+    "CO9060TB",
+    "CO9060TM",
+    "CO9060TW",
+    "CO9061CW",
+    "CO9061MW",
+    "CO9063CW",
+    "CO9063MW"
+  ],
+  "DV9060SS": [
+    "CO9060CW",
+    "CO9060MW",
+    "CO9060TB",
+    "CO9060TM",
+    "CO9060TW",
+    "CO9061CW",
+    "CO9061MW",
+    "CO9063CW",
+    "CO9063MW"
+  ],
+  "DV9060TT": [
+    "CO9060CW",
+    "CO9060MW",
+    "CO9060TB",
+    "CO9060TM",
+    "CO9060TW",
+    "CO9061CW",
+    "CO9061MW",
+    "CO9063CW",
+    "CO9063MW"
+  ],
+  "DV9060WW": [
+    "CO9060CW",
+    "CO9060MW",
+    "CO9060TB",
+    "CO9060TM",
+    "CO9060TW",
+    "CO9061CW",
+    "CO9061MW",
+    "CO9063CW",
+    "CO9063MW"
+  ],
+  "DV9080BB": [
+    "CO9080CW",
+    "CO9080MW",
+    "CO9080TB",
+    "CO9080TM",
+    "CO9080TW",
+    "CO9081CW",
+    "CO9081MW",
+    "CO9083CW",
+    "CO9083MW"
+  ],
+  "DV9080GG": [
+    "CO9080CW",
+    "CO9080MW",
+    "CO9080TB",
+    "CO9080TM",
+    "CO9080TW",
+    "CO9081CW",
+    "CO9081MW",
+    "CO9083CW",
+    "CO9083MW"
+  ],
+  "DV9080LL": [
+    "CO9080CW",
+    "CO9080MW",
+    "CO9080TB",
+    "CO9080TM",
+    "CO9080TW",
+    "CO9081CW",
+    "CO9081MW",
+    "CO9083CW",
+    "CO9083MW"
+  ],
+  "DV9080MM": [
+    "CO9080CW",
+    "CO9080MW",
+    "CO9080TB",
+    "CO9080TM",
+    "CO9080TW",
+    "CO9081CW",
+    "CO9081MW",
+    "CO9083CW",
+    "CO9083MW"
+  ],
+  "DV9080SS": [
+    "CO9080CW",
+    "CO9080MW",
+    "CO9080TB",
+    "CO9080TM",
+    "CO9080TW",
+    "CO9081CW",
+    "CO9081MW",
+    "CO9083CW",
+    "CO9083MW"
+  ],
+  "DV9080TT": [
+    "CO9080CW",
+    "CO9080MW",
+    "CO9080TB",
+    "CO9080TM",
+    "CO9080TW",
+    "CO9081CW",
+    "CO9081MW",
+    "CO9083CW",
+    "CO9083MW"
+  ],
+  "DV9080WW": [
+    "CO9080CW",
+    "CO9080MW",
+    "CO9080TB",
+    "CO9080TM",
+    "CO9080TW",
+    "CO9081CW",
+    "CO9081MW",
+    "CO9083CW",
+    "CO9083MW"
+  ],
+  "DV9100BB": [
+    "CO9100CW",
+    "CO9100MW",
+    "CO9100TB",
+    "CO9100TM",
+    "CO9100TW",
+    "CO9101CW",
+    "CO9101MW",
+    "CO9103CW",
+    "CO9103MW"
+  ],
+  "DV9100GG": [
+    "CO9100CW",
+    "CO9100MW",
+    "CO9100TB",
+    "CO9100TM",
+    "CO9100TW",
+    "CO9101CW",
+    "CO9101MW",
+    "CO9103CW",
+    "CO9103MW"
+  ],
+  "DV9100LL": [
+    "CO9100CW",
+    "CO9100MW",
+    "CO9100TB",
+    "CO9100TM",
+    "CO9100TW",
+    "CO9101CW",
+    "CO9101MW",
+    "CO9103CW",
+    "CO9103MW"
+  ],
+  "DV9100MM": [
+    "CO9100CW",
+    "CO9100MW",
+    "CO9100TB",
+    "CO9100TM",
+    "CO9100TW",
+    "CO9101CW",
+    "CO9101MW",
+    "CO9103CW",
+    "CO9103MW"
+  ],
+  "DV9100SS": [
+    "CO9100CW",
+    "CO9100MW",
+    "CO9100TB",
+    "CO9100TM",
+    "CO9100TW",
+    "CO9101CW",
+    "CO9101MW",
+    "CO9103CW",
+    "CO9103MW"
+  ],
+  "DV9100TT": [
+    "CO9100CW",
+    "CO9100MW",
+    "CO9100TB",
+    "CO9100TM",
+    "CO9100TW",
+    "CO9101CW",
+    "CO9101MW",
+    "CO9103CW",
+    "CO9103MW"
+  ],
+  "DV9100WW": [
+    "CO9100CW",
+    "CO9100MW",
+    "CO9100TB",
+    "CO9100TM",
+    "CO9100TW",
+    "CO9101CW",
+    "CO9101MW",
+    "CO9103CW",
+    "CO9103MW"
+  ],
+  "DV9120BB": [
+    "CO9120CW",
+    "CO9120MW",
+    "CO9120TB",
+    "CO9120TM",
+    "CO9120TW",
+    "CO9121CW",
+    "CO9121MW",
+    "CO9123CW",
+    "CO9123MW"
+  ],
+  "DV9120GG": [
+    "CO9120CW",
+    "CO9120MW",
+    "CO9120TB",
+    "CO9120TM",
+    "CO9120TW",
+    "CO9121CW",
+    "CO9121MW",
+    "CO9123CW",
+    "CO9123MW"
+  ],
+  "DV9120LL": [
+    "CO9120CW",
+    "CO9120MW",
+    "CO9120TB",
+    "CO9120TM",
+    "CO9120TW",
+    "CO9121CW",
+    "CO9121MW",
+    "CO9123CW",
+    "CO9123MW"
+  ],
+  "DV9120MM": [
+    "CO9120CW",
+    "CO9120MW",
+    "CO9120TB",
+    "CO9120TM",
+    "CO9120TW",
+    "CO9121CW",
+    "CO9121MW",
+    "CO9123CW",
+    "CO9123MW"
+  ],
+  "DV9120SS": [
+    "CO9120CW",
+    "CO9120MW",
+    "CO9120TB",
+    "CO9120TM",
+    "CO9120TW",
+    "CO9121CW",
+    "CO9121MW",
+    "CO9123CW",
+    "CO9123MW"
+  ],
+  "DV9120TT": [
+    "CO9120CW",
+    "CO9120MW",
+    "CO9120TB",
+    "CO9120TM",
+    "CO9120TW",
+    "CO9121CW",
+    "CO9121MW",
+    "CO9123CW",
+    "CO9123MW"
+  ],
+  "DV9120WW": [
+    "CO9120CW",
+    "CO9120MW",
+    "CO9120TB",
+    "CO9120TM",
+    "CO9120TW",
+    "CO9121CW",
+    "CO9121MW",
+    "CO9123CW",
+    "CO9123MW"
+  ],
+  "FV904LSO": [
+    "CO9041CW",
+    "CO904RMW"
+  ],
+  "FV904RSO": [
+    "CO9041CW",
+    "CO904RMW"
+  ],
+  "FV9050SO": [
+    "CO9050CW",
+    "CO9050MW",
+    "CO9050TB",
+    "CO9050TM",
+    "CO9050TW",
+    "CO9051CW",
+    "CO9051MW",
+    "CO9053CW",
+    "CO9053MW"
+  ],
+  "FV9060SO": [
+    "CO9060CW",
+    "CO9060MW",
+    "CO9060TB",
+    "CO9060TM",
+    "CO9060TW",
+    "CO9061CW",
+    "CO9061MW",
+    "CO9063CW",
+    "CO9063MW"
+  ],
+  "FV906ESO": [
+    "CO9060UB",
+    "CO9060UM",
+    "CO9060UW",
+    "CO9061UB",
+    "CO9061UM",
+    "CO9061UW",
+    "CO9063UB",
+    "CO9063UM",
+    "CO9063UW"
+  ],
+  "FV9080SO": [
+    "CO9080CW",
+    "CO9080MW",
+    "CO9080TB",
+    "CO9080TM",
+    "CO9080TW",
+    "CO9081CW",
+    "CO9081MW",
+    "CO9083CW",
+    "CO9083MW"
+  ],
+  "FV908ESO": [
+    "CO9080UB",
+    "CO9080UM",
+    "CO9080UW",
+    "CO9081UB",
+    "CO9081UM",
+    "CO9081UW",
+    "CO9083UB",
+    "CO9083UM",
+    "CO9083UW"
+  ],
+  "FV9100SO": [
+    "CO9100CW",
+    "CO9100MW",
+    "CO9100TB",
+    "CO9100TM",
+    "CO9100TW",
+    "CO9101CW",
+    "CO9101MW",
+    "CO9103CW",
+    "CO9103MW"
+  ],
+  "FV910ESO": [
+    "CO9100UB",
+    "CO9100UM",
+    "CO9100UW",
+    "CO9101UB",
+    "CO9101UM",
+    "CO9101UW",
+    "CO9103UB",
+    "CO9103UM",
+    "CO9103UW"
+  ],
+  "FV9120SO": [
+    "CO9120CW",
+    "CO9120MW",
+    "CO9120TB",
+    "CO9120TM",
+    "CO9120TW",
+    "CO9121CW",
+    "CO9121MW",
+    "CO9123CW",
+    "CO9123MW"
+  ],
+  "FV912ESO": [
+    "CO9120UB",
+    "CO9120UM",
+    "CO9120UW",
+    "CO9121UB",
+    "CO9121UM",
+    "CO9121UW",
+    "CO9123UB",
+    "CO9123UM",
+    "CO9123UW"
+  ],
+  "SV904LDO": [
+    "CO9041CW",
+    "CO904RMW"
+  ],
+  "SV904LLO": [
+    "CO9041CW",
+    "CO904RMW"
+  ],
+  "SV904RDO": [
+    "CO9041CW",
+    "CO904RMW"
+  ],
+  "SV904RLO": [
+    "CO9041CW",
+    "CO904RMW"
+  ],
+  "SV9050DO": [
+    "CO9050CW",
+    "CO9050MW",
+    "CO9050TB",
+    "CO9050TM",
+    "CO9050TW",
+    "CO9051CW",
+    "CO9051MW",
+    "CO9053CW",
+    "CO9053MW"
+  ],
+  "SV9050LO": [
+    "CO9050CW",
+    "CO9050MW",
+    "CO9050TB",
+    "CO9050TM",
+    "CO9050TW",
+    "CO9051CW",
+    "CO9051MW",
+    "CO9053CW",
+    "CO9053MW"
+  ],
+  "SV9060DO": [
+    "CO9060CW",
+    "CO9060MW",
+    "CO9060TB",
+    "CO9060TM",
+    "CO9060TW",
+    "CO9061CW",
+    "CO9061MW",
+    "CO9063CW",
+    "CO9063MW"
+  ],
+  "SV9060LO": [
+    "CO9060CW",
+    "CO9060MW",
+    "CO9060TB",
+    "CO9060TM",
+    "CO9060TW",
+    "CO9061CW",
+    "CO9061MW",
+    "CO9063CW",
+    "CO9063MW"
+  ],
+  "SV9080DO": [
+    "CO9080CW",
+    "CO9080MW",
+    "CO9080TB",
+    "CO9080TM",
+    "CO9080TW",
+    "CO9081CW",
+    "CO9081MW",
+    "CO9083CW",
+    "CO9083MW"
+  ],
+  "SV9080LO": [
+    "CO9080CW",
+    "CO9080MW",
+    "CO9080TB",
+    "CO9080TM",
+    "CO9080TW",
+    "CO9081CW",
+    "CO9081MW",
+    "CO9083CW",
+    "CO9083MW"
+  ],
+  "SV9100DO": [
+    "CO9100CW",
+    "CO9100MW",
+    "CO9100TB",
+    "CO9100TM",
+    "CO9100TW",
+    "CO9101CW",
+    "CO9101MW",
+    "CO9103CW",
+    "CO9103MW"
+  ],
+  "SV9100LO": [
+    "CO9100CW",
+    "CO9100MW",
+    "CO9100TB",
+    "CO9100TM",
+    "CO9100TW",
+    "CO9101CW",
+    "CO9101MW",
+    "CO9103CW",
+    "CO9103MW"
+  ],
+  "SV9120DO": [
+    "CO9120CW",
+    "CO9120MW",
+    "CO9120TB",
+    "CO9120TM",
+    "CO9120TW",
+    "CO9121CW",
+    "CO9121MW",
+    "CO9123CW",
+    "CO9123MW"
+  ],
+  "SV9120LO": [
+    "CO9120CW",
+    "CO9120MW",
+    "CO9120TB",
+    "CO9120TM",
+    "CO9120TW",
+    "CO9121CW",
+    "CO9121MW",
+    "CO9123CW",
+    "CO9123MW"
+  ]
+}
