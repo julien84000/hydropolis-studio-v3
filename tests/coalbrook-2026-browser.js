@@ -117,6 +117,8 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   assert.ok(missingExact,'Missing a non-illustrated SKU for the cache upgrade test');
   const upgraded=await page.evaluate(async ({rows,reference})=>{
     const originalCache=window.cachedManufacturerImage,originalFetcher=window.fetchManufacturerImage;
+    const originalPdfGet=window.HydroCoalbrookPdfPhotos.get;
+    window.HydroCoalbrookPdfPhotos.get=async()=>null;
     const generic='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"><rect width="12" height="12" fill="gray"/></svg>');
     const exact='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"><rect width="12" height="12" fill="green"/></svg>');
     let called=false;
@@ -132,6 +134,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
     const result={called,src:image?.src||'',label:label?.textContent||'',exact};
     window.cachedManufacturerImage=originalCache;
     window.fetchManufacturerImage=originalFetcher;
+    window.HydroCoalbrookPdfPhotos.get=originalPdfGet;
     return result;
   },{rows,reference:missingExact.reference});
   assert.ok(upgraded.called,'A generic cached photo failed to trigger relookup');
@@ -185,6 +188,58 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   const cardSelection=await page.evaluate(()=>state.selected.slice(-2).map(p=>({reference:p.reference,id:p.id,accessoryFor:p.accessoryFor||null})));
   assert.deepEqual(cardSelection.map(p=>p.reference),['DO1007CP','CO1201']);
   assert.equal(cardSelection[1].accessoryFor,cardSelection[0].id);
+
+  // The viewport shown in the bug report is equivalent to roughly 1260×730
+  // CSS pixels under browser zoom. Test tall galleries there and on a phone.
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"><rect width="12" height="12" fill="green"/></svg>';
+  await page.route(/BA3062-WITH-PLATE-BB[.]png/,route=>route.fulfill({contentType:'image/svg+xml',body:svg}));
+  await page.evaluate(({rows,svg})=>{
+    window.__coalbrookOriginalSources={fetcher:window.fetchManufacturerImage,pdf:HydroCoalbrookPdfPhotos.get};
+    // Simulate: the first available finish entry lacks a PDF image; nickel has one.
+    // The remote renderer returns a neighbouring model for BA3063: it must never be shown.
+    const demo='data:image/svg+xml,'+encodeURIComponent(svg);
+    HydroCoalbrookPdfPhotos.get=async ref=>ref==='BA3051BN'?{src:demo,finishMatch:'exact'}:null;
+    window.fetchManufacturerImage=async()=>({src:demo,remoteUrl:'https://coalbrookuk.co.uk/BA3062BB.png',finishMatch:'exact'});
+    window.HydroCoalbrookConfigurator.open(rows,'maestro-room',()=>{},{reference:'BA3063BB'});
+  },{rows,svg});
+  const modal=page.locator('#coalbrookConfig');
+  for(const viewport of [{width:1260,height:730},{width:960,height:544},{width:390,height:667}]){
+    await page.setViewportSize(viewport);
+    const geometry=await modal.evaluate(overlay=>{
+      const dialog=overlay.querySelector('.coalbrook-modal');
+      const body=dialog.querySelector('.coalbrook-modal-grid'),footer=dialog.querySelector('.coalbrook-modal-foot');
+      const b=body.getBoundingClientRect(),f=footer.getBoundingClientRect(),d=dialog.getBoundingClientRect();
+      return {scrollable:body.scrollHeight>body.clientHeight,gridBottom:b.bottom,footerTop:f.top,
+        footBottom:f.bottom,dialogBottom:d.bottom,dialogRight:d.right,viewport:innerHeight,width:innerWidth};
+    });
+    assert.ok(geometry.gridBottom<=geometry.footerTop+1,'Footer overlaps selector content');
+    assert.ok(geometry.footBottom<=geometry.viewport+1&&geometry.dialogBottom<=geometry.viewport+1);
+    assert.ok(geometry.dialogRight<=geometry.width+1);
+    assert.ok(geometry.scrollable,'The gallery should fit via internal scrolling at this viewport');
+  }
+  await page.setViewportSize({width:1260,height:730});
+  await modal.locator('.coalbrook-product-media .coalbrook-media-empty').waitFor();
+  assert.match(await modal.locator('.coalbrook-product-media .coalbrook-media-empty').innerText(),/Aucun visuel vérifié/);
+  const altTile=modal.locator('.coalbrook-model-tile[data-model="BA3051"]');
+  await altTile.scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>document.querySelector('[data-model="BA3051"] img')?.naturalWidth>0);
+  assert.match(await altTile.locator('.coalbrook-model-photo-status').innerText(),/tarif/);
+  await modal.locator('select[aria-label="04 · Article"]').selectOption('BA3051');
+  await modal.locator('select[aria-label="05 · Finition"]').selectOption('BA3051BB');
+  await page.waitForFunction(()=>document.querySelector('.coalbrook-media-source')?.textContent.includes('autre finition'));
+  assert.match(await modal.locator('.coalbrook-media-source').innerText(),/Même modèle · Nickel brossé/);
+  await modal.locator('select[aria-label="04 · Article"]').selectOption('BA3062');
+  await modal.locator('select[aria-label="05 · Finition"]').selectOption('BA3062BB');
+  await page.waitForFunction(()=>document.querySelector('.coalbrook-media-source')?.textContent.includes('Photo officielle Coalbrook'));
+  const verified=await modal.locator('.coalbrook-product-media img').getAttribute('src');
+  assert.match(verified,/BA3062-WITH-PLATE-BB[.]png[?].*&s=[0-9a-f]{32}$/);
+  await modal.locator('.coalbrook-close').click();
+  await page.evaluate(()=>{
+    const {fetcher,pdf}=window.__coalbrookOriginalSources;
+    window.fetchManufacturerImage=fetcher;HydroCoalbrookPdfPhotos.get=pdf;
+  });
+  await page.unroute(/BA3062-WITH-PLATE-BB[.]png/);
+  await page.setViewportSize({width:1440,height:950});
 
   // The 785 real August 2026 brochure photos are now shipped with the app:
   // no user-supplied ZIP or manual action is necessary.
