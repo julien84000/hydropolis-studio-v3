@@ -206,7 +206,7 @@
    'projets sur mesure':'Découpe, sous-pente et autres cas particuliers'
   };
   function picture(key){
-   const src=root.HydroVismaraPhotos?.get?.(key)||'';
+   const src=root.HydroVismaraPhotos?.thumb?.(key)||root.HydroVismaraPhotos?.get?.(key)||'';
    const media=make('div',undefined,'vismara-collection-media');
    const fallback=()=>{media.replaceChildren(plan(doc,installation),make('small',key==='projets sur mesure'?'Étude fabricant':'Visuel indisponible'))};
    if(!src){fallback();return media}
@@ -385,7 +385,7 @@
    foot.hidden=!recipe;
    if(recipe){
     follow.href=urlFor(data,recipe.pdfPage);follow.textContent='Plan d’implantation fabricant · p. '+recipe.printedPage;
-    const image=root.HydroVismaraPhotos?.get?.(recipe.collection)||'';
+    const image=root.HydroVismaraPhotos?.thumb?.(recipe.collection)||root.HydroVismaraPhotos?.get?.(recipe.collection)||'';
     if(image){
      const img=make('img');img.src=image;img.alt='Visuel de la collection '+title(recipe.collection);img.loading='lazy';
      img.onerror=()=>img.remove();imgHost.append(img,make('small','Photo illustrative de la collection'));

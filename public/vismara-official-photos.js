@@ -25,5 +25,10 @@
   'solutions pour baignoires':'https://www.vismaravetro.it/App_Assets/Moduli/0227/389/md-vismaravetro-box-doccia-vasche3.jpg'
  });
  function get(collection){return map[String(collection||'').trim().toLowerCase()]||'';}
- return {get,map};
+ // Self-hosted thumbnails for the visual picker; retain the full manufacturer source for dossiers.
+ function thumb(collection){
+  const key=String(collection||'').trim().toLowerCase();
+  return map[key]?'/vismara-2027-media/'+key.replace(/[^a-z0-9]+/g,'-')+'.webp':'';
+ }
+ return {get,thumb,map};
 });
