@@ -2199,6 +2199,8 @@ function renderCatalog(){
    const galassiaLauncher=galassiaActive?`<section class="galassia-launcher"><div><span class="eyebrow">GALASSIA · CONFIGURATEUR VISUEL</span><h3>Explorer les collections Galassia</h3><p>Collections → modèles → variantes · prix publics du tarif fourni · remise d’achat 50 %. Visuels de modèle et fiches techniques du fabricant.</p></div><button type="button" class="galassia-open">Configurer Galassia</button></section>`:"";
    const coalbrookActive=/^Coalbrook$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^coalbrook\\b/i.test(String(q).trim()));
    const coalbrookLauncher=coalbrookActive?`<section class="galassia-launcher coalbrook-explorer-launcher"><div><span class="eyebrow">COALBROOK · CONFIGURATEUR VISUEL · TARIF AOÛT 2026</span><h3>Explorer les collections Coalbrook</h3><p>Catégorie → collection → famille → modèle → finition. Références exactes, corps d’encastrement et prix en euros HT. Photos fabricant, avec provenance de finition indiquée.</p></div><button type="button" class="coalbrook-explorer-open">Explorer les collections</button></section>`:"";
+   const vismaraActive=/^Vismaravetro$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^vismara(?:vetro)?\b/i.test(String(q).trim()));
+   const vismaraLauncher=vismaraActive?`<section class="galassia-launcher vismara-direct-launcher"><div><span class="eyebrow">VISMARAVETRO · TARIF 2027</span><h3>Configurer une paroi de douche</h3><p>Choisissez l’implantation sur un schéma, puis une collection compatible, les dimensions et les finitions.</p></div><button type="button" class="vismara-direct-open">Configurer Vismara</button></section>`:"";
    const radawayActive=/^Radaway$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^radaway\b/i.test(String(q).trim()));
    const radawayLauncher=radawayActive?`<section class="galassia-launcher radaway-direct-launcher"><div><span class="eyebrow">RADAWAY · PAROIS DE DOUCHE</span><h3>Configurer Radaway</h3><p>Modèles photographiés sur le site officiel · catégorie, collection, dimensions et lien configurateur fabricant. Tarifs à confirmer.</p></div><button type="button" class="radaway-direct-open">Configurer Radaway</button></section>`:"";
    const amphoraActive=/^Amphora$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^amphora\b/i.test(String(q).trim()));
@@ -2229,7 +2231,7 @@ function renderCatalog(){
      // Hotbath SKU. Generic same-model photography is acceptable.
      const visualCandidate=p.manufacturer==="Hotbath"?(hotbathCard?.src||""):candidateVisual;
      const catalogVisual=brokenCatalogImages.has(visualCandidate)?"":visualCandidate;
-     return `<article class="result v11-product-card" data-key="${esc(key)}">${catalogThumbHtml(p,catalogVisual,finishLabel,favorite,cached)}<div><div class="r-top"><span class="ref">${esc(p.reference)}</span><span class="badge">${esc(p.manufacturer)}</span><span class="badge">${esc(p.collection)}</span><span class="badge">${esc(p.category)}</span></div><div class="designation">${esc(p.designation)}</div><div class="meta">${esc(p.finish||"")}</div>${roughInWarningHtml(p)}<div class="availability ${avail.cls}">${esc(avail.label)}</div><div class="manufacturer-tools v11-resource-tools"><button class="tiny lookup-photo" data-ref="${esc(p.reference)}" data-key="${esc(key)}">${cached||p.image?"Actualiser la photo":"Photo fabricant"}</button>${hotbathNeedsFinishFallback(p,cached)?`<button class="tiny hotbath-web-photo" data-ref="${esc(p.reference)}" data-key="${esc(key)}">Finition web</button>`:""}${p.manufacturerUrl?`<a class="source-link" target="_blank" rel="noopener" href="${esc(cached?.resolvedManufacturerUrl||p.manufacturerUrl)}">Fiche ↗</a>`:""}${cached?.technicalSheetUrl?`<a class="source-link" target="_blank" rel="noopener" href="${esc(cached.technicalSheetUrl)}">Technique ↗</a>`:""}</div><div class="photo-status">${p.manufacturer==="Hotbath"?(hotbathCard?.src?`<b>${esc(hotbathCard.scope==="exact"?"Photo fabricant — finition exacte":"Photo générique du même modèle — finition illustrative")}</b>`:"Photo exacte ou générique du modèle indisponible"):(cached?`<b>${esc(imageBadge(cached,p))}</b>`:p.image?`<b>${esc(p.imageSource||"Visuel catalogue")}</b>`:`Source tarif : ${esc(p.source||"catalogue fabricant")}`)}</div>${/^Nicolazzi$/i.test(String(p.manufacturer||""))?`<div class="nicolazzi-options-slot">${nicolazziVisualOptionsHtml(p,cached)}</div>`:""}<div class="card-action-row"><button class="suggest-toggle" data-key="${esc(key)}">Alternatives</button><button class="compare-toggle ${compared?"active":""}" data-key="${esc(key)}">${compared?"✓ Comparé":"Comparer"}</button></div></div><div class="price-box"><small class="v11-price-label">Prix public</small><div class="price">${p.manufacturer==="Radaway"&&p.pricingStatus==="quote-required"?"À chiffrer":euro(price)+" HT"}</div>${p.internalReference?`<div class="internal">Ext. ${euro(p.price)} + ${esc(p.internalReference)} ${euro(p.internalPrice)}</div>`:`<div class="internal">${esc(p.sourceYear?`Tarif ${p.sourceYear}`:"Référence complète")}</div>`}${(window.HydroSbordoniConfigurator?.eligible?.(p)||window.HydroSbordoniWCConfigurator?.eligible?.(p)||window.HydroGalassiaConfigurator?.eligible?.(p)||p.manufacturer==='Coalbrook'||window.HydroCatalanoConfigurator?.eligible?.(p)||window.HydroCatalanoConfigurator?.eligible?.(p)||window.HydroHidroboxConfigurator?.eligible?.(p)||window.HydroBetteConfigurator?.eligible?.(p)||window.HydroCarrodrainConfigurator?.eligible?.(p))?`<div class="internal recor-config-hint"><b>Configuration guidée</b> · choisissez la composition finale</div>`:isRecorBathRequiringFeet(p)?`<div class="internal recor-config-hint"><b>Pieds obligatoires</b> · choix à l’ajout</div>`:""}<button class="btn primary add" data-ref="${esc(p.reference)}" data-key="${esc(key)}" style="margin-top:9px">${(window.HydroSbordoniConfigurator?.eligible?.(p)||window.HydroSbordoniWCConfigurator?.eligible?.(p)||window.HydroHidroboxConfigurator?.eligible?.(p)||window.HydroBetteConfigurator?.eligible?.(p)||window.HydroCarrodrainConfigurator?.eligible?.(p)||p.manufacturer==='Dornbracht'||p.manufacturer==='Radaway'||p.manufacturer==='Coalbrook')?"Configurer ce produit":isRecorBathRequiringFeet(p)?"Configurer + ajouter":"Ajouter au projet"}</button></div></article>`;
+     return `<article class="result v11-product-card" data-key="${esc(key)}">${catalogThumbHtml(p,catalogVisual,finishLabel,favorite,cached)}<div><div class="r-top"><span class="ref">${esc(p.reference)}</span><span class="badge">${esc(p.manufacturer)}</span><span class="badge">${esc(p.collection)}</span><span class="badge">${esc(p.category)}</span></div><div class="designation">${esc(p.designation)}</div><div class="meta">${esc(p.finish||"")}</div>${roughInWarningHtml(p)}<div class="availability ${avail.cls}">${esc(avail.label)}</div><div class="manufacturer-tools v11-resource-tools"><button class="tiny lookup-photo" data-ref="${esc(p.reference)}" data-key="${esc(key)}">${cached||p.image?"Actualiser la photo":"Photo fabricant"}</button>${hotbathNeedsFinishFallback(p,cached)?`<button class="tiny hotbath-web-photo" data-ref="${esc(p.reference)}" data-key="${esc(key)}">Finition web</button>`:""}${p.manufacturerUrl?`<a class="source-link" target="_blank" rel="noopener" href="${esc(cached?.resolvedManufacturerUrl||p.manufacturerUrl)}">Fiche ↗</a>`:""}${cached?.technicalSheetUrl?`<a class="source-link" target="_blank" rel="noopener" href="${esc(cached.technicalSheetUrl)}">Technique ↗</a>`:""}</div><div class="photo-status">${p.manufacturer==="Hotbath"?(hotbathCard?.src?`<b>${esc(hotbathCard.scope==="exact"?"Photo fabricant — finition exacte":"Photo générique du même modèle — finition illustrative")}</b>`:"Photo exacte ou générique du modèle indisponible"):(cached?`<b>${esc(imageBadge(cached,p))}</b>`:p.image?`<b>${esc(p.imageSource||"Visuel catalogue")}</b>`:`Source tarif : ${esc(p.source||"catalogue fabricant")}`)}</div>${/^Nicolazzi$/i.test(String(p.manufacturer||""))?`<div class="nicolazzi-options-slot">${nicolazziVisualOptionsHtml(p,cached)}</div>`:""}<div class="card-action-row"><button class="suggest-toggle" data-key="${esc(key)}">Alternatives</button><button class="compare-toggle ${compared?"active":""}" data-key="${esc(key)}">${compared?"✓ Comparé":"Comparer"}</button></div></div><div class="price-box"><small class="v11-price-label">Prix public</small><div class="price">${p.manufacturer==="Vismaravetro"?"Selon configuration":p.manufacturer==="Radaway"&&p.pricingStatus==="quote-required"?"À chiffrer":euro(price)+" HT"}</div>${p.internalReference?`<div class="internal">Ext. ${euro(p.price)} + ${esc(p.internalReference)} ${euro(p.internalPrice)}</div>`:`<div class="internal">${esc(p.sourceYear?`Tarif ${p.sourceYear}`:"Référence complète")}</div>`}${(window.HydroSbordoniConfigurator?.eligible?.(p)||window.HydroSbordoniWCConfigurator?.eligible?.(p)||window.HydroGalassiaConfigurator?.eligible?.(p)||(p.manufacturer==='Coalbrook'||p.manufacturer==='Vismaravetro')||window.HydroCatalanoConfigurator?.eligible?.(p)||window.HydroCatalanoConfigurator?.eligible?.(p)||window.HydroHidroboxConfigurator?.eligible?.(p)||window.HydroBetteConfigurator?.eligible?.(p)||window.HydroCarrodrainConfigurator?.eligible?.(p))?`<div class="internal recor-config-hint"><b>Configuration guidée</b> · choisissez la composition finale</div>`:isRecorBathRequiringFeet(p)?`<div class="internal recor-config-hint"><b>Pieds obligatoires</b> · choix à l’ajout</div>`:""}<button class="btn primary add" data-ref="${esc(p.reference)}" data-key="${esc(key)}" style="margin-top:9px">${(window.HydroSbordoniConfigurator?.eligible?.(p)||window.HydroSbordoniWCConfigurator?.eligible?.(p)||window.HydroHidroboxConfigurator?.eligible?.(p)||window.HydroBetteConfigurator?.eligible?.(p)||window.HydroCarrodrainConfigurator?.eligible?.(p)||p.manufacturer==='Dornbracht'||p.manufacturer==='Radaway'||(p.manufacturer==='Coalbrook'||p.manufacturer==='Vismaravetro'))?"Configurer ce produit":isRecorBathRequiringFeet(p)?"Configurer + ajouter":"Ajouter au projet"}</button></div></article>`;
    }).join("");
    const manufacturerGuideActive=window.HydroManufacturerGuide?.isSupported?.(fs.manufacturer);
    const manufacturerGuideLauncher=manufacturerGuideActive?`<section class="manufacturer-guide-launcher">
@@ -2240,7 +2242,7 @@ function renderCatalog(){
      '<div><span class="eyebrow">RECOR · CATALOGUE 2026</span><h3>Configurer les baignoires Recor</h3>'+
      '<p>Famille → modèle → dimensions → pieds → couleur RAL ou matière → vidage. Photos et plans techniques officiels.</p></div>'+
      '<button class="btn primary recor-explorer-open" type="button">Explorer les collections Recor</button></section>':'';
-   results.innerHTML=recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||`<div class="empty">Aucun résultat.</div>`);
+   results.innerHTML=vismaraLauncher+recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||`<div class="empty">Aucun résultat.</div>`);
    results.querySelector(".recor-explorer-open")?.addEventListener("click",()=>{
      const room=$("#targetRoom")?.value||state.rooms[0]?.id||"";
      launchRecorGuidedConfigurator(null,room);
@@ -2271,6 +2273,7 @@ function renderCatalog(){
        return main.id;
      }).catch(e=>alert("Galassia : "+(e.message||e)));
    });
+   results.querySelector(".vismara-direct-open")?.addEventListener("click",()=>launchVismaraConfigurator(null,$("#targetRoom")?.value||state.rooms[0]?.id||""));
    results.querySelector(".radaway-direct-open")?.addEventListener("click",()=>launchRadawayConfigurator());
    results.querySelector(".amphora-direct-open")?.addEventListener("click",()=>launchAmphoraConfigurator());
    results.querySelector(".dornbracht-direct-open")?.addEventListener("click",()=>launchDornbrachtConfigurator());
@@ -7620,7 +7623,7 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
 (() => {
   "use strict";
   const V53="11.53";
-  const isShower53=p=>/^(Vismaravetro|TDA)$/i.test(String(p?.manufacturer||""));
+  const isShower53=p=>/^TDA$/i.test(String(p?.manufacturer||""));
   const isSira53=p=>/^Sira Concrete$/i.test(String(p?.manufacturer||""));
   const esc53=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const fmt53=(n,d=1)=>Number(n||0).toLocaleString("fr-FR",{maximumFractionDigits:d});
@@ -7893,6 +7896,32 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
 
 ;
 /* SOURCE public/vismara-configurator.js — modular 2026 replacement */
+function launchVismaraConfigurator(p,roomId){
+  if(!window.HydroVismara2026?.open){alert('Configurateur Vismaravetro non chargé.');return;}
+  const target=normalizedRoomId(roomId);
+  return window.HydroVismara2026.open(p,target,(chosen,selectedRoom)=>{
+   if(!Number.isFinite(Number(chosen?.price))||Number(chosen.price)<=0)throw Error('Prix Vismaravetro non valide.');
+   if(!chosen.showerConfiguration?.model||!chosen.showerConfiguration?.sourcePdfPage)
+    throw Error('Configuration incomplète.');
+   const catalogueCard=catalogIndex.maker("Vismaravetro").find(item=>
+    item.collection.toLowerCase()===chosen.collection.toLowerCase());
+   const record=createSelectedProductRecord({
+    category:"Parois de douche",productType:"Paroi de douche",sourceYear:2027,
+    ...chosen,...(catalogueCard?{category:catalogueCard.category,productType:catalogueCard.productType}:{})
+   },selectedRoom||target);
+   if(!record)throw Error('Impossible de créer la ligne Vismaravetro.');
+   Object.assign(record,{price:Number(chosen.price),totalPrice:Number(chosen.price),
+    catalogPrice:Number(chosen.price),catalogTotalPrice:Number(chosen.price),
+    image:chosen.image||'',pdfImage:chosen.image||'',
+    images:chosen.image?[chosen.image]:[],pdfImages:chosen.image?[chosen.image]:[],
+    imageSource:chosen.imageSource||'Photo de collection illustrative',
+    imageFinishMatch:'collection-only',pricingStatus:chosen.pricingStatus,
+    pricingSource:chosen.pricingSource,showerConfiguration:chosen.showerConfiguration,
+    purchaseDiscount:50,configuratorType:'vismara-2026'});
+   commitSelectedRecords([record],{showProject:true});
+   return record.id;
+  }).catch(e=>{console.error('[Vismaravetro]',e);alert('Vismaravetro : '+(e.message||e));});
+}
 (()=>{
  'use strict';
  // Populate catalogue cards from real manufacturer collection photographs.
@@ -7909,25 +7938,7 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
  addCatalogProduct=function(ref,roomId,key='',selectedCollection=''){
   const p=productFromCatalogSources(ref,key);
   if(!/^Vismaravetro$/i.test(p?.manufacturer||''))return previous(ref,roomId,key,selectedCollection);
-  if(!window.HydroVismara2026?.open){alert('Configurateur Vismaravetro non chargé.');return;}
-  const target=normalizedRoomId(roomId);
-  window.HydroVismara2026.open(p,target,(chosen,selectedRoom)=>{
-   if(!Number.isFinite(Number(chosen?.price))||Number(chosen.price)<=0)throw Error('Prix Vismaravetro non valide.');
-   if(!chosen.showerConfiguration?.model||!chosen.showerConfiguration?.sourcePdfPage)
-    throw Error('Configuration incomplète.');
-   const record=createSelectedProductRecord(chosen,selectedRoom||target);
-   if(!record)throw Error('Impossible de créer la ligne Vismaravetro.');
-   Object.assign(record,{price:Number(chosen.price),totalPrice:Number(chosen.price),
-    catalogPrice:Number(chosen.price),catalogTotalPrice:Number(chosen.price),
-    image:chosen.image||'',pdfImage:chosen.image||'',
-    images:chosen.image?[chosen.image]:[],pdfImages:chosen.image?[chosen.image]:[],
-    imageSource:chosen.imageSource||'Photo de collection illustrative',
-    imageFinishMatch:'collection-only',pricingStatus:chosen.pricingStatus,
-    pricingSource:chosen.pricingSource,showerConfiguration:chosen.showerConfiguration,
-    purchaseDiscount:50,configuratorType:'vismara-2026'});
-   commitSelectedRecords([record],{showProject:true});
-   return record.id;
-  }).catch(e=>{console.error('[Vismaravetro]',e);alert('Vismaravetro : '+(e.message||e));});
+  return launchVismaraConfigurator(p,roomId);
  };
 })();
 
