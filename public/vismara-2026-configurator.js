@@ -248,7 +248,7 @@
   baignoire1:'Écran sur un seul côté de la baignoire',baignoire2:'Écrans sur deux côtés de la baignoire',
   special:'Sous-pente, découpe ou configuration hors standard'
  };
- const openingLabels={swing:'Battante / pivotante',slide:'Coulissante',fold:'Pliante',none:'Sans porte',mixed:'Ouverture mixte'};
+ const openingLabels={swing:'Battante / pivotante',slide:'Coulissante',fold:'Pliante',none:'Paroi fixe',mixed:'Ouverture mixte'};
  function openingKind(recipe){
   const kinds=uniq(recipe.codes.map(code=>openingByModel[code]).filter(k=>k&&k!=='none'));
   return kinds.length===1?kinds[0]:kinds.length>1?'mixed':recipe.codes.length?'none':'';
@@ -342,7 +342,15 @@
   }
   const collections=stage('2. Choisir la collection','vismara-collection-stage');
   const openingFilters=make('div',undefined,'vismara-opening-filters');openingFilters.setAttribute('role','group');openingFilters.setAttribute('aria-label','Filtrer par type d’ouverture');
-  collections.grid.before(openingFilters);
+  const openingSection=make('section',undefined,'vismara-opening-stage');
+  const openingHeader=make('div',undefined,'vismara-opening-heading');
+  const openingTitle=make('h3','Type d’ouverture');openingTitle.tabIndex=-1;
+  const openingReset=make('button','Toutes les ouvertures','btn ghost');openingReset.type='button';
+  openingHeader.append(openingTitle,openingReset);
+  openingSection.append(openingHeader,openingFilters);
+  openingSection.hidden=true;
+  collections.section.before(openingSection);
+  openingReset.onclick=()=>{opening='';renderVisualStages();openingReset.focus()};
   const assemblies=stage('3. Choisir l’assemblage','vismara-assembly-stage');
   const summary=make('div',undefined,'vismara-step-summary vismara-choice-summary');
   const collectionPicked=make('strong'), assemblyPicked=make('strong');
@@ -435,7 +443,7 @@
   }
   function openingIcon(type,key){
    const group={baignoire2:'baignoire1',walkin:'trois'}[type]||type;
-   return officialIcon('opening:'+group+':'+key);
+   return officialIcon('opening:'+group+':'+key)||officialIcon('opening:niche:'+key);
   }
   function diagram(option){
    const index=root.HydroVismaraDiagrams, match=index?.recipes?.[option.id];
@@ -489,6 +497,7 @@
    const all=installation?eligibleRecipes(data,installation,collectionKey):[];
    const rs=opening?all.filter(r=>openingKind(r)===opening):all;
    collections.section.hidden=!installation||!!collectionKey;
+   openingSection.hidden=collections.section.hidden;
    assemblies.section.hidden=!collectionKey||!!recipeKey;
    summary.hidden=!collectionKey;
    collectionPicked.textContent=collectionKey?'Collection : '+title(collectionKey):'';
@@ -496,14 +505,19 @@
    assemblyPicked.hidden=!recipeKey;assemblyBack.hidden=!recipeKey;
    if(!collections.section.hidden){
     const keys=uniq(rs.map(r=>r.collection));
-    const kinds=uniq(all.map(openingKind).filter(Boolean));
-    collections.copy.textContent=kinds.length>1?'Filtre par type d’ouverture si tu ne connais pas les gammes. Les visuels présentent les collections, pas une finition précise.':'Compare les gammes disponibles. Les visuels présentent les collections, pas une finition précise.';
-    openingFilters.hidden=kinds.length===0;
-    openingFilters.replaceChildren(...[['','Toutes les ouvertures'],...kinds.map(k=>[k,openingLabels[k]])].map(([key,label])=>{
-     const chip=make('button',label,'btn ghost');chip.type='button';chip.setAttribute('aria-pressed',String(key===opening));
-     const icon=key&&openingIcon(installation,key);if(icon)chip.prepend(icon);
-     chip.onclick=()=>{opening=key;renderVisualStages();openingFilters.querySelector('[aria-pressed="true"]')?.focus()};
-     return chip;
+    const kinds=['swing','slide','fold','none','mixed'].filter(kind=>all.some(r=>openingKind(r)===kind));
+    collections.copy.textContent='Les visuels présentent les collections, pas une finition précise.';
+    openingSection.hidden=kinds.length===0;
+    openingReset.hidden=kinds.length<2;
+    openingReset.setAttribute('aria-pressed',String(!opening));
+    openingFilters.replaceChildren(...kinds.map(key=>{
+     const card=make('button',undefined,'vismara-plan vismara-opening-card');card.type='button';card.dataset.opening=key;
+     card.setAttribute('aria-pressed',String(key===opening));
+     const icon=openingIcon(installation,key);
+     if(icon)card.append(icon);
+     card.append(make('strong',openingLabels[key]));
+     card.onclick=()=>{opening=opening===key?'':key;renderVisualStages();openingFilters.querySelector('[data-opening="'+key+'"]')?.focus()};
+     return card;
     }));
     collections.grid.replaceChildren(...keys.map(k=>{
      const n=rs.filter(r=>r.collection===k).length;
@@ -533,11 +547,11 @@
    card.dataset.typology=type;
    const n=uniq(recipes.map(r=>r.collection)).length;
    card.append(layoutIcon(type),make('strong',label),make('small',installationHelp[type]),make('small',type==='special'?'Étude fabricant':n+' collection'+(n>1?'s':'')+' compatible'+(n>1?'s':'')));
-   card.onclick=()=>{chooseInstallation(type);top(collections.h)};
+   card.onclick=()=>{chooseInstallation(type);top(openingSection.hidden?collections.h:openingTitle)};
    layoutPicker.append(card);
   }
   change.onclick=()=>{const last=installation;chooseInstallation('');top(layoutPicker.querySelector('[data-typology="'+last+'"]'))};
-  collectionBack.onclick=()=>{collectionKey='';recipeKey='';clearMeasurements();renderVisualStages();top(collections.h)};
+  collectionBack.onclick=()=>{collectionKey='';recipeKey='';clearMeasurements();renderVisualStages();top(openingSection.hidden?collections.h:openingTitle)};
   assemblyBack.onclick=()=>{recipeKey='';clearMeasurements();renderVisualStages();top(assemblies.h)};
   function component(model,i){
    const f=make('fieldset',undefined,'vismara-component'), p=data.pages.find(p=>p.model===model);
@@ -820,13 +834,17 @@
    .vismara-2027-overlay .vismara-plan:hover,.vismara-2027-overlay .vismara-plan:focus-visible{background:#e8f4f6;outline:2px solid #00738a;outline-offset:1px}
    .vismara-2027-overlay .vismara-plan svg{width:min(120px,100%);height:auto}
    .vismara-2027-overlay .vismara-official-icon{display:grid;place-items:center;aspect-ratio:156/142;width:min(100%,108px);background-repeat:no-repeat}
-   .vismara-2027-overlay .vismara-opening-filters button{display:inline-flex;align-items:center;gap:6px}
-   .vismara-2027-overlay .vismara-opening-filters .vismara-official-icon{width:53px;flex-shrink:0}
+   .vismara-2027-overlay .vismara-opening-stage{margin:8px 0 20px}
+   .vismara-2027-overlay .vismara-opening-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+   .vismara-2027-overlay .vismara-opening-heading h3{margin:0}
+   .vismara-2027-overlay .vismara-opening-card{justify-content:center;min-height:110px}
+   .vismara-2027-overlay .vismara-opening-card .vismara-official-icon{width:min(100%,112px);flex-shrink:0}
    .vismara-2027-overlay .vismara-plan small{margin-top:auto;color:#435962}
    .vismara-2027-overlay .vismara-step-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
    .vismara-2027-overlay .vismara-visual-stage{margin:8px 0 16px}
-   .vismara-2027-overlay .vismara-opening-filters{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 12px}
-   .vismara-2027-overlay .vismara-opening-filters [aria-pressed="true"]{background:#e8f4f6;border-color:#00738a;color:#163d46}
+   .vismara-2027-overlay .vismara-opening-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),175px));gap:10px;margin-top:8px}
+   @media(max-width:460px){.vismara-2027-overlay .vismara-opening-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+   .vismara-2027-overlay .vismara-opening-stage [aria-pressed="true"]{background:#e8f4f6;border-color:#00738a;color:#163d46}
    .vismara-2027-overlay .vismara-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:12px}
    .vismara-2027-overlay .vismara-choice-card{padding:0 0 10px;display:flex;flex-direction:column;align-items:stretch;text-align:left;overflow:hidden;border:1px solid #d5dfe2;border-radius:10px;background:#fff;color:#213b44;cursor:pointer}
    .vismara-2027-overlay .vismara-choice-card:hover,.vismara-2027-overlay .vismara-choice-card:focus-visible{outline:2px solid #00738a;outline-offset:1px}
