@@ -14,6 +14,30 @@ module.exports=function(app){
     return data;
   };
   const value=(d,row,col)=>col===2||col===10?row[col]:d.dicts[col][row[col]];
+  let vismara=null;
+  app.get('/api/vismara-tariff', (req,res)=>{
+    const id=req.query.recipe;
+    if(typeof id!=='string'||!id||id.length>120)return res.status(400).json({error:'Assemblage Vismara invalide'});
+    try{
+      const version=require('./package.json').version;
+      if(req.query.v&&req.query.v!==version)return res.status(409).json({error:'Actualisez le configurateur Vismara'});
+      if(!vismara){
+        const d=require('./public/vismara_tariff_2027.json');
+        vismara={year:d.year,glassLabels:d.glassLabels,profileLabels:d.profileLabels,radiante:d.radiante,
+         recipes:new Map(d.recipes.map(r=>[r.id,r])),pages:new Map(d.pages.map(page=>[page.model,page]))};
+      }
+      const recipe=vismara.recipes.get(id);
+      if(!recipe?.codes.length)return res.status(404).json({error:'Aucune grille tarifaire pour cet assemblage'});
+      const pages=[...new Set(recipe.codes)].map(code=>vismara.pages.get(code));
+      if(pages.some(page=>!page))return res.status(503).json({error:'Grille Vismara indisponible'});
+      const {year,glassLabels,profileLabels,radiante}=vismara;
+      res.set('Cache-Control',req.query.v?'public, max-age=86400':'no-cache');
+      res.json({year,version,recipe:recipe.id,pages,glassLabels,profileLabels,radiante});
+    }catch(error){
+      console.error('[Vismara tariff]',error.message);
+      res.status(503).json({error:'Tarif Vismara indisponible'});
+    }
+  });
   app.get('/api/tda-tariff', (req,res)=>{
     try{
       const d=load(),fields={gamme:0,model:1,base:3,profile:5,glass:8,reference:2};
