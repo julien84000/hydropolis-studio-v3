@@ -24,7 +24,8 @@ const cwd=path.resolve(__dirname,'..'),port=10057,base='http://127.0.0.1:'+port;
   const waitForFailure=new Promise(resolve=>releaseFailure=resolve);
   await page.route(/vismara_tariff_2027\.json/,route=>{fullTariffRequests++;return route.abort()});
   await page.route(/\/api\/vismara-tariff\?/,async route=>{
-   if(++tariffRequests===1){await waitForFailure;return route.fulfill({status:503,body:'indisponible'})}
+   const id=new URL(route.request().url()).searchParams.get('recipe');
+   if(id==='niche:link:KN'&&++tariffRequests===1){await waitForFailure;return route.fulfill({status:503,body:'indisponible'})}
    return route.continue();
   });
   let photoRequests=0, releasePhotos;
@@ -264,11 +265,44 @@ const cwd=path.resolve(__dirname,'..'),port=10057,base='http://127.0.0.1:'+port;
   assert.match(await modal.locator('.vismara-aside').innerText(),/Hauteur 2100 mm · \+30 %/);
   await heightMK.fill('2301');
   assert.equal(await modal.getByRole('button',{name:'Ajouter l’installation au projet'}).isDisabled(),true);
-  assert.match(await modal.locator('.vismara-component').innerText(),/Hauteur maximale du modèle au tarif : 2300 mm/);
+  assert.match(await modal.locator('.vismara-component').innerText(),/Hauteur 2301 mm hors tarif \(max\. 2300 mm\)/);
   await heightMK.fill('2300');
   assert.match(await modal.locator('.vismara-total').innerText(),/980,20/);
   await modal.getByRole('button',{name:'Ajouter l’installation au projet'}).click();
   await modal.waitFor({state:'detached'});
+  await page.locator('.nav[data-view="catalog"]').click();
+  await page.locator('#brandRail [data-maker="Vismaravetro"]').click();
+  let k3Requests=0;
+  page.on('request',req=>{
+   const url=new URL(req.url());
+   if(url.pathname==='/api/vismara-tariff'&&url.searchParams.get('recipe')==='niche:link:K3')k3Requests++;
+  });
+  await page.getByRole('button',{name:'Configurer Vismara',exact:true}).click();
+  await chooseWithoutWidth('niche');
+  await collection('link').click();
+  const k3Ready=page.waitForResponse(resp=>new URL(resp.url()).searchParams.get('recipe')==='niche:link:K3'&&resp.ok());
+  await assembly('niche:link:K3').focus();
+  await k3Ready;
+  await assembly('niche:link:K3').click();
+  const k3='K3 · élément 1';
+  await field('Hauteur finie (mm)',k3).waitFor();
+  assert.match(await modal.locator('.vismara-height-limits').innerText(),/Minimum : 1500 mm.*Maximum chiffrable : 2300 mm/);
+  await field('Largeur finie (mm)',k3).fill('1600');
+  assert.match(await modal.locator('.vismara-total').innerText(),/Choisir le côté de pose/);
+  await field('Côté de pose',k3).selectOption('DX');
+  await field('Profil de K3','élément 1').selectOption('09');
+  await field('Verre de K3','élément 1').selectOption('04');
+  await field('Hauteur finie (mm)',k3).fill('1499');
+  assert.match(await modal.locator('.vismara-total').innerText(),/K3 : Hauteur 1499 mm hors tarif \(min\. 1500 mm\)/);
+  await field('Hauteur finie (mm)',k3).fill('2400');
+  assert.match(await modal.locator('.vismara-total').innerText(),/K3 : Hauteur 2400 mm hors tarif \(max\. 2300 mm\)/);
+  assert.equal(await modal.getByRole('button',{name:'Ajouter l’installation au projet'}).isDisabled(),true);
+  await field('Hauteur finie (mm)',k3).fill('2300');
+  assert.match(await modal.locator('.vismara-total').innerText(),/4.339,40/);
+  assert.equal(await modal.getByRole('button',{name:'Ajouter l’installation au projet'}).isEnabled(),true);
+  assert.equal(k3Requests,1);
+  if(process.env.HYDRO_VISMARA_HEIGHT_SCREENSHOT){await field('Hauteur finie (mm)',k3).fill('2400');await modal.screenshot({path:process.env.HYDRO_VISMARA_HEIGHT_SCREENSHOT});}
+  await modal.getByRole('button',{name:'Fermer'}).click();
   const mkLine=await page.evaluate(()=>state.selected.at(-1));
   assert.equal(mkLine.price,980.2);
   const mkConfig=mkLine.showerConfiguration;
