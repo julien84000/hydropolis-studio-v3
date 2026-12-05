@@ -1038,6 +1038,8 @@
    .vismara-2027-overlay .vismara-tip,.vismara-2027-overlay .vismara-alert{font-size:12px;line-height:1.45}
    .vismara-2027-overlay .vismara-alert{padding:9px;background:#fff8e7;color:#614819}
    .vismara-2027-overlay footer{background:#fff;justify-content:space-between}
+   #vismaraTariffModal .vismara-modal footer .btn:disabled{background:#e8e4de!important;color:#59534a!important;cursor:not-allowed;opacity:1!important;box-shadow:none!important}
+   #vismaraTariffModal .vismara-component>strong{display:block;margin-top:8px}
    .vismara-2027-overlay .vismara-total{font-weight:700;color:#254650}
    @media(max-width:720px){.vismara-2027-overlay .vismara-layout{grid-template-columns:1fr}}
    @media(max-width:460px){.vismara-2027-overlay .vismara-fields{grid-template-columns:1fr}}
