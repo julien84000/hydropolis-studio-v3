@@ -305,7 +305,7 @@
   const step=make('h3','1. Choisir l’implantation'), picked=make('h3','', 'vismara-picked');
   const change=make('button','Modifier l’implantation','btn ghost');change.type='button';
   const compact=make('div',undefined,'vismara-step-summary');compact.hidden=true;compact.append(picked,change);
-  const legend=make('p','Pictogrammes du configurateur Vismaravetro. Le visuel de chaque modèle apparaît à l’étape de l’assemblage.','vismara-tip');
+  const legend=make('p','Visuels Vismaravetro : configurateur et tarif. Le visuel propre à chaque modèle apparaît à l’étape de l’assemblage.','vismara-tip');
   layoutStart.append(step,layoutPicker,legend);
   left.append(layoutStart,compact,first,partsHost);scroll.append(left,aside);frame.append(scroll);
   const note=make('span','','vismara-total');note.setAttribute('aria-live','polite');
@@ -413,9 +413,25 @@
    return tile;
   }
   function layoutIcon(type){
-   // The manufacturer groups these two pairs in its six-step visual vocabulary.
-   const group={pentagone:'arrondi',baignoire2:'baignoire1'}[type]||type;
-   return officialIcon('layout:'+group,plan(doc,type));
+   // The quote wizard groups some shapes or omits them. Use a matching opening
+   // pictogram or a verified tariff illustration rather than duplicating a tile.
+   const tariffExamples={
+    walkin:'walkin:sk-in:SK',
+    baignoire2:'baignoire2:solutions pour baignoires:SV+SI',
+    special:'special'
+   };
+   const example=tariffExamples[type];
+   const tile=make('span',undefined,'vismara-official-icon');
+   tile.setAttribute('aria-hidden','true');
+   if(example){
+    const index=root.HydroVismaraDiagrams, match=index?.recipes?.[example];
+    if(match)assemblyArtwork.then(url=>{
+     if(url&&tile.isConnected)setSprite(tile,url,index,match[0],'tariff');
+    });
+    return tile;
+   }
+   const key=type==='pentagone'?'opening:pentagone:swing':'layout:'+type;
+   return officialIcon(key)||tile;
   }
   function openingIcon(type,key){
    const group={baignoire2:'baignoire1',walkin:'trois'}[type]||type;

@@ -42,7 +42,16 @@ const cwd=path.resolve(__dirname,'..'),port=10057,base='http://127.0.0.1:'+port;
   await inst('angle').waitFor({timeout:3000});
   assert.equal(tariffRequests,0);
   assert.equal(await modal.locator('.vismara-plan').count(),10);
-  await inst('angle').locator('[data-vismara-visual=wizard]').waitFor();
+  await page.waitForFunction(()=>document.querySelectorAll('.vismara-plan [data-vismara-visual]').length===10);
+  const pictures=await modal.locator('.vismara-plan').evaluateAll(cards=>Object.fromEntries(cards.map(card=>{
+   const media=card.querySelector('[data-vismara-visual]');
+   return [card.dataset.typology,[media.dataset.vismaraVisual,media.style.backgroundImage,media.style.backgroundPosition]];
+  })));
+  assert.equal(new Set(Object.values(pictures).map(JSON.stringify)).size,10);
+  assert.equal(await modal.locator('.vismara-plan svg').count(),0);
+  assert.equal(pictures.pentagone[0],'wizard');
+  for(const key of ['walkin','baignoire2','special'])assert.equal(pictures[key][0],'tariff');
+  if(process.env.HYDRO_VISMARA_LAYOUT_SCREENSHOT)await modal.screenshot({path:process.env.HYDRO_VISMARA_LAYOUT_SCREENSHOT});
   assert.equal(await collectionCards.count(),0);
   await inst('niche').click();
   const nicheCount=await collectionCards.count();
