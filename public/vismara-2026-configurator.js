@@ -54,7 +54,24 @@
  const key=x=>JSON.stringify([x.type,x.range,x.dimensions||'']);
  const matches=(p,k,f,g)=>p.matrix.filter(x=>key(x)===k&&x.profiles.includes(f)&&x.glasses.includes(g));
  const priceKey=x=>JSON.stringify([x.price,x.note||'']);
- const totals=parts=>parts.reduce((s,p)=>s+cent(p.price)+cent(p.radiante?.price||0),0)/100;
+ const totals=parts=>parts.reduce((s,p)=>s+cent(p.price)+cent(p.radiante?.price||0)+cent(p.rigidity?.amount||0)+cent(p.specialFixedWidth||0),0)/100;
+ // Vismaravetro Tarif 2027 FR, printed pp. 326–327 (PDF pp. 328–329).
+ const rigidSystems={
+  bracketP:['Étrier P',0,328],bracketQ:['Étrier Q',1,328],bracketG:['Étrier G',1,328],bracketZ:['Étrier Z',2,328],
+  barK:['Barre K',3,329],barKT:['Barres K + T',4,329],barR:['Barre R',5,329],barRJ:['Barre R + J',6,329],
+  barP:['Barre P',7,329],barPJ:['Barre P + J',8,329],barZ:['Barre Z',9,329],barPKR:['Barre PKR',null,329]
+ };
+ const rigidByCollection={
+  link:['bracketZ','barZ'],supersintesi:['bracketP','barP','barPJ'],
+  'flare 2.0':['bracketQ','barR','barRJ'],sintesi:['bracketQ','barR','barRJ'],linea:['bracketQ','barR','barRJ'],
+  junior:['bracketG'],'sk-in':['barK','barKT'],frame:['barPKR']
+ };
+ function rigidityOffer(model,type,collection){
+  // F2 note (1) is attached to all custom bands but not to the standard table.
+  const included=model==='F2'&&type==='Sur mesure'?'bracketQ':'';
+  return {included,options:(model==='F2'?['bracketQ','barR']:(rigidByCollection[collection]||[])).filter(id=>id!==included)};
+ }
+
  const urlFor=(d,p)=>d.sourceUrl+(p?'#page='+p:'');
  const catalogCompatible=(p,recipe)=>p.matrix.filter(x=>!(recipe.codes.length>1&&(p.noStandardCombination||p.standardCompanion&&!recipe.codes.includes(p.standardCompanion))&&x.type==='Standard'));
  function load(){
@@ -164,7 +181,7 @@
    const rows=catalogCompatible(page,recipe);
    const widths=uniq(rows.filter(row=>!row.unpriced).map(key)).map(k=>widthBands(rules[code],k,recipe.type)[0]);
    const bands=[...new Map(widths.filter(b=>widthSummary([b])).map(b=>[b.join(':'),b])).values()];
-   return {i,bands,review:!widths.length||widths.some(b=>!widthSummary([b])),...(code==='LM'?{special:[1200,1379]}:code==='LN'?{special:[500,649]}:{})};
+   return {i,bands,review:!widths.length||widths.some(b=>!widthSummary([b])),...(code==='LM'?{special:[1200,1379]}:code==='LN'?{special:[500,649]}:code==='F2'?{special:[900,979]}:{})};
   });
  }
  // Lower limits absent from the French price tables, checked on model sheets:
@@ -735,6 +752,70 @@
       {model,reference:ref.value.trim(),price:Number(amount.value),finish:finish.value.trim(),...d,pdfPage:p.pdfPage,manual:true}:null;
     };
    }
+   let rigidityChoice='',rigidityListKey='';
+   const rig=make('details',undefined,'vismara-rigidity');rig.hidden=true;
+   const rigSummary=make('summary','Étriers et barres de rigidité');rig.append(rigSummary);
+   const rigInfo=make('p','','vismara-tip'),rigCards=make('div',undefined,'vismara-card-grid');
+   const rigClear=make('button','Revenir à la fourniture prévue','btn ghost');rigClear.type='button';
+   const rigAmount=make('input');rigAmount.type='number';rigAmount.min='0';rigAmount.step='0.01';rigAmount.placeholder='Laisser vide si non confirmé';
+   const rigAmountWrap=labelled('Plus-value de rigidité confirmée (HT) · '+name,rigAmount,rig);
+   const rigLinks=make('p',undefined,'vismara-tip');
+   for(const [label,pdfPage] of [['Étriers · p. 326',328],['Barres · p. 327',329]]){
+    const a=make('a',label);a.href=urlFor(data,pdfPage);a.target='_blank';a.rel='noopener noreferrer';
+    if(rigLinks.children.length)rigLinks.append(' · ');
+    rigLinks.append(a);
+   }
+   rig.insertBefore(rigInfo,rigAmountWrap);rig.insertBefore(rigCards,rigAmountWrap);rig.insertBefore(rigClear,rigAmountWrap);
+   rig.append(rigLinks);f.append(rig);
+   const fixedSpecial=make('input');fixedSpecial.type='checkbox';
+   const fixedSpecialWrap=labelled('F2 : largeur spéciale du fixe confirmée (+230 € HT)',fixedSpecial,f);
+   fixedSpecialWrap.hidden=model!=='F2';
+   fixedSpecial.onchange=rigAmount.oninput=refresh;
+   if(model==='F2'){
+    const extrasSheet=make('details',undefined,'vismara-f2-supplements');
+    extrasSheet.append(make('summary','Plus-values F2 · tarif p. 79'),
+     make('p','Verre sur mesure : TPA +190 € HT (hors Timeless 05), sérigraphie +223 € HT, Personal Glass +329 € HT. Pour le TPA en standard, le prix est celui de la ligne standard dédiée.','vismara-tip'),
+     make('p','Hauteur : sous 2 000 mm +5 % ; jusqu’à 2 150 mm +15 % (porte max. 800 mm) ; jusqu’à 2 300 mm +30 % (porte max. 700 mm).','vismara-tip'),
+     make('p','Largeur sous F2 98 : +10 % sur F2 98, minimum F2 90, à confirmer. Largeur spéciale du fixe : +230 € HT, seulement si l’option est confirmée.','vismara-tip'));
+    f.append(extrasSheet);
+   }
+   function rigiditySelection(row){
+    const {included,options}=rigidityOffer(model,row?.type,recipe.collection);
+    rig.hidden=!included&&!options.length;
+    rigSummary.textContent=included?rigidSystems[included][0]+' inclus · options de rigidité':'Étriers et barres de rigidité';
+    const valid=options.includes(rigidityChoice);if(!valid){rigidityChoice='';rigAmount.value=''}
+    const selected=rigidSystems[rigidityChoice];
+    const listKey=[included,rigidityChoice,...options].join('|');
+    if(rigidityListKey!==listKey){
+     rigidityListKey=listKey;
+     rigInfo.textContent=included?rigidSystems[included][0]+' inclus dans le tarif. '+(model==='F2'?'La barre R peut le remplacer sur demande, si la configuration le permet.':''):
+      'Choisir uniquement un système compatible. Les options non confirmées ne sont pas incluses dans le total.';
+     rigCards.replaceChildren(...[...(included?[included]:[]),...options].map(id=>{
+      const [label,index]=rigidSystems[id];
+      const art=make('span',undefined,'vismara-rigidity-art');
+      if(index!==null){
+       art.style.backgroundImage='url("/vismara-2027-media/rigidity.webp'+version+'")';
+       art.style.backgroundSize='400% 300%';
+       art.style.backgroundPosition=((index%4)*100/3)+'% '+(Math.floor(index/4)*50)+'%';
+      }else art.textContent='Voir le tarif fabricant';
+      const card=choiceCard('rigidity',label,id===included?'Inclus, sans supplément':id===rigidityChoice?'Option retenue':'Sur demande',art);
+      card.dataset.rigidity=id;
+      card.disabled=id===included;
+      card.setAttribute('aria-pressed',String(id===rigidityChoice||id===included&&!rigidityChoice));
+      card.onclick=()=>{
+       if(rigidityChoice!==id){rigidityChoice=id;rigAmount.value=''}
+       refresh();rigCards.querySelector('[data-rigidity="'+id+'"]')?.focus();
+      };
+      return card;
+     }));
+    }
+    rigAmountWrap.hidden=rigClear.hidden=!selected;
+    rigClear.onclick=()=>{rigidityChoice='';rigAmount.value='';refresh();rig.querySelector('summary')?.focus()};
+    if(!included&&!selected)return null;
+    const amount=rigAmount.value===''?null:Number(rigAmount.value);
+    return {included:included?rigidSystems[included][0]:null,selected:selected?.[0]||null,
+     replacement:!!(included&&selected),amount:selected&&Number.isFinite(amount)&&amount>=0?amount:null,pdfPage:selected?.[2]||328};
+   }
    let eligibleKeys=[],finishRows=allowed,manualRange='';
    const finishRules=root.HydroVismaraFinishRules?.[model];
    const page={...p,matrix:allowed};
@@ -768,7 +849,7 @@
    const available=widthSummary(widthOptions.map(x=>x.bands[0]));
    const second=widthSummary(widthOptions.map(x=>x.bands[1]));
    const boundsCopy=available?'Largeur chiffrable : '+available.join(' à ')+' mm selon la plage tarifaire.':'Largeur : vérifier au plan fabricant.';
-   const specialWidth=model==='LM'?' De 1 200 à 1 379 mm : fabrication spéciale à confirmer (tarif p. 157).':model==='LN'?' De 500 à 649 mm : fabrication spéciale à confirmer (tarif p. 149).':'';
+   const specialWidth=model==='F2'?' De 900 à 979 mm : fabrication spéciale, +10 % sur F2 98 à confirmer (tarif p. 79).':model==='LM'?' De 1 200 à 1 379 mm : fabrication spéciale à confirmer (tarif p. 157).':model==='LN'?' De 500 à 649 mm : fabrication spéciale à confirmer (tarif p. 149).':'';
    width.parentElement.append(make('small',boundsCopy+specialWidth,'vismara-width-limits'));
    if(longWidth&&second)longWidth.parentElement.append(make('small','Côté long : '+second.join(' à ')+' mm selon le côté court.','vismara-width-limits'));
    function onWidths(){
@@ -866,6 +947,11 @@
     referenceInfo.hidden=manualCodeWrap.hidden=true;
     const blocked=message=>{detail.textContent=message;f.dataset.priceBlocker=model+' : '+message;return null};
     const selected=choosePricing(page,range.value,profile.value,glass.value,variant.value), r=selected.row;
+    const rigidity=rigiditySelection(r);
+    fixedSpecialWrap.hidden=model!=='F2'||r?.type!=='Sur mesure';
+    if(fixedSpecialWrap.hidden)fixedSpecial.checked=false;
+    const specialFixedWidth=fixedSpecial.checked?230:0;
+
     const units=dimensions(), widthOption=widthOptions.find(v=>v.k===range.value);
     widthVerify.hidden=!units||!widthOption||widthOption.bands.length>0;
     doorWrap.hidden=!opens;doorHint.textContent='';hingeWrap.hidden=true;
@@ -897,11 +983,20 @@
      ...(fixedWidths.some(input=>input.value)?{fixedPanelWidthsMm:fixedWidths.map(input=>input.value?Number(input.value):null)}:{})};
     const hasRequested=Object.keys(requested).length>0;
     const surcharge=h.pct?' · Hauteur spéciale +'+h.pct+' % ('+euros(h.amount)+' HT)':h.special?' · Hauteur spéciale sans supplément':'';
-    const finishExtra=r.finishSupplement?' · Supplément '+(r.finishSupplement.kind==='profile'?'profil':'verre')+' '+euros(r.finishSupplement.amount)+' HT':'';
+    const tpaBase=glass.value.match(/^(\d{2})TPA$/)?.[1];
+    let finishSupplement=r.finishSupplement;
+    if(!finishSupplement&&tpaBase){
+     const bases=uniq(finishRows.filter(row=>key(row)===key(r)&&row.profiles.includes(profile.value)&&row.glasses.includes(tpaBase)&&!row.unpriced).map(row=>cent(row.price)));
+     if(bases.length===1&&cent(r.price)>bases[0])finishSupplement={
+      kind:'tpa',code:'TPA',base:tpaBase,label:'Traitement TPA',amount:(cent(r.price)-bases[0])/100,pdfPage:p.pdfPage
+     };
+    }
+    const finishExtra=finishSupplement?' · Supplément '+(finishSupplement.label||(finishSupplement.kind==='profile'?'profil':'verre'))+' '+euros(finishSupplement.amount)+' HT':'';
+
     detail.textContent=euros(h.price)+' HT'+finishExtra+surcharge+' · '+(r.note||'Tarif p. '+p.printedPage)+(hasRequested?' · Hors adaptations à confirmer':'');
     const band=radiante?.value?data.radiante.bands.find(x=>x.ref===radiante.value):null;
     if(band&&!radConfirm?.checked)return blocked('Confirmer les conditions de l’option Radiante.');
-    const generated=orderReference(model,r,{...units,profile:profile.value,glass:glass.value});
+    const generated=orderReference(model,r,{...units,profile:profile.value,glass:tpaBase||glass.value});
     const keyNow=JSON.stringify([units.widthMm,units.longWidthMm,units.side,profile.value,glass.value,range.value]);
     if(manualCode.dataset.configuration!==keyNow){manualCode.value='';manualCode.dataset.configuration=keyNow;}
     manualCodeWrap.hidden=!!generated;
@@ -913,7 +1008,8 @@
      ...(h.special?{heightSupplement:{percent:h.pct,amount:h.amount,pdfPage:h.pdfPage,technicalPdfPage:h.technicalPdfPage}}:{}),
      ...(h.doorMax?{doorWidthMm:Number(doorWidth.value)}:{}),
      ...(hasRequested?{requestedDimensions:requested}:{}),
-     ...(r.finishSupplement?{finishSupplement:r.finishSupplement}:{}),
+     ...(rigidity?{rigidity}:{}),...(specialFixedWidth?{specialFixedWidth}:{}),
+     ...(finishSupplement?{finishSupplement}:{}),
      profile:profile.value,glass:glass.value,note:r.note||'',pdfPage:p.pdfPage,manual:!!selected.variants,
      ...(band?{radiante:{reference:'R-'+model,label:band.label,price:band.price}}:{})};
    };
@@ -970,8 +1066,11 @@
    for(const a of p.filter(Boolean)){
     preview.append(make('p',a.reference+' · '+euros((a.basePrice??a.price)-(a.finishSupplement?.amount||0))));
     if(a.tariffRange)preview.append(make('p','Plage tarifaire : '+a.tariffRange,'vismara-tip'));
-    if(a.finishSupplement)preview.append(make('p','Supplément '+(a.finishSupplement.kind==='profile'?'profil':'verre')+' '+a.finishSupplement.code+' · '+euros(a.finishSupplement.amount)+' HT'));
+    if(a.finishSupplement)preview.append(make('p','Supplément '+(a.finishSupplement.kind==='profile'?'profil '+a.finishSupplement.code:(a.finishSupplement.label||a.finishSupplement.code))+' · +'+euros(a.finishSupplement.amount)+' HT'));
     if(a.heightSupplement)preview.append(make('p','Hauteur '+a.heightMm+' mm · '+(a.heightSupplement.percent?'+'+a.heightSupplement.percent+' % · '+euros(a.heightSupplement.amount)+' HT':'sans supplément')));
+    if(a.specialFixedWidth)preview.append(make('p','Largeur spéciale du fixe · +'+euros(a.specialFixedWidth)+' HT'));
+    if(a.rigidity?.included)preview.append(make('p',a.rigidity.included+' inclus'+(a.rigidity.replacement?' dans la fourniture de base':'')));
+    if(a.rigidity?.selected)preview.append(make('p',a.rigidity.selected+(a.rigidity.replacement?' en remplacement':' en option')+' · '+(a.rigidity.amount===null?'plus-value à confirmer':'+'+euros(a.rigidity.amount)+' HT')));
     if(a.radiante)preview.append(make('p',a.radiante.reference+' · '+euros(a.radiante.price)));
    }
    if(extras>0&&label)preview.append(make('p',label+' · '+euros(extras)));
@@ -979,7 +1078,7 @@
    const blocker=partsHost.querySelector('[data-price-blocker]')?.dataset.priceBlocker;
    const pending=partsHost.querySelector('[role="status"]')?.textContent;
    note.textContent=total===null?(blocker||pending||'Sélectionner et vérifier les éléments pour chiffrer'):
-    (extras>0&&!label?'Renseigner le motif du supplément · ':'')+euros(total)+' HT · ensemble hors remise'+(p.some(x=>x?.requestedDimensions)?' · hors adaptations à confirmer':'');
+    (extras>0&&!label?'Renseigner le motif du supplément · ':'')+euros(total)+' HT · ensemble hors remise'+(p.some(x=>x?.requestedDimensions||x?.rigidity?.selected&&x.rigidity.amount===null)?' · hors adaptations à confirmer':'');
    return ready?{p,total,extras,label}:null;
   }
   extra.oninput=extraDesc.oninput=refresh;
@@ -995,18 +1094,28 @@
      ...(d?.fixedPanelWidthsMm||[]).map((w,i)=>w?'fixe '+(i+1)+' '+w+' mm':'')].filter(Boolean);
     return x.model+(x.dimensions?' ('+x.dimensions+')':'')+(requested.length?' · Cotes souhaitées à confirmer, hors adaptations : '+requested.join(', '):'');
    }).join(' + ');
+   const accessorySupplements=p.reduce((sum,x)=>sum+cent(x.specialFixedWidth||0)+cent(x.rigidity?.amount||0),0)/100;
+   const accessories=p.flatMap(x=>{
+    const r=x.rigidity;
+    return [
+     x.heightSupplement?.amount?'Hauteur spéciale : +'+euros(x.heightSupplement.amount)+' HT':null,
+     x.finishSupplement?.amount?(x.finishSupplement.label||x.finishSupplement.code)+' : +'+euros(x.finishSupplement.amount)+' HT':null,
+     r?.selected?r.selected+(r.replacement?' en remplacement de '+r.included:' en option')+' ('+(r.amount===null?'plus-value à confirmer, non incluse':euros(r.amount)+' HT')+')':r?.included?r.included+' inclus':null,
+     x.specialFixedWidth?'Largeur spéciale du fixe : +'+euros(x.specialFixedWidth)+' HT':null
+    ].filter(Boolean);
+   });
    const first=p[0], radiante=p.filter(x=>x.radiante).map(x=>x.radiante.reference);
    try{
     save({...source,manufacturer:'Vismaravetro',collection:title(recipe.collection),reference:ref,
-     designation:title(recipe.collection)+' · '+data.typologies[recipe.type]+' · '+standardParts+(radiante.length?' + Radiante':''),
+     designation:title(recipe.collection)+' · '+data.typologies[recipe.type]+' · '+standardParts+(radiante.length?' + Radiante':'')+(accessories.length?' · '+accessories.join(' · '):''),
      finish,vat:'HT',price:total,totalPrice:total,purchaseDiscount:data.purchaseDiscount,
      image:photo,imageSource:photo?'Vismaravetro officiel · visuel de collection illustratif':'',
      pricingStatus:p.some(x=>x.manual)?'vismara-2027-verified-manual':'vismara-2027-matrix',
      pricingSource:data.source+' · '+uniq(p.map(x=>'p. '+(x.pdfPage-2))).join(', '),
      technicalSheetUrl:urlFor(data,first.pdfPage),technicalSheetType:'pdf',technicalSheetLabel:'Tarif Vismaravetro 2027 · '+first.model,
      showerConfiguration:{model:recipe.codes.join('+'),year:2027,installation:recipe.type,collection:recipe.collection,
-      sourcePdfPage:first.pdfPage,sourceRecipePage:recipe.pdfPage,basePrice:(cent(totals(p))-cent(heightSupplements))/100,heightSupplements,supplements:extras,
-      supplementDescription:label,reference:ref,finish,dimensions:p.map(x=>x.model+': '+x.dimensions).join(' | '),components:p,manualPriceReview:p.some(x=>x.manual||x.requestedDimensions||x.tariffRange&&!x.productReference)}},roomId);
+      sourcePdfPage:first.pdfPage,sourceRecipePage:recipe.pdfPage,basePrice:(cent(totals(p))-cent(heightSupplements)-cent(accessorySupplements))/100,heightSupplements,supplements:extras,accessorySupplements,
+      supplementDescription:label,reference:ref,finish,dimensions:p.map(x=>x.model+': '+x.dimensions).join(' | '),components:p,manualPriceReview:p.some(x=>x.manual||x.requestedDimensions||x.tariffRange&&!x.productReference||x.rigidity?.selected&&x.rigidity.amount===null)}},roomId);
     ov.remove();
    }catch(error){note.textContent=error.message||String(error)}
   };
@@ -1077,6 +1186,10 @@
    .vismara-2027-overlay .vismara-alert{padding:9px;background:#fff8e7;color:#614819}
    .vismara-2027-overlay footer{background:#fff;justify-content:space-between}
    #vismaraTariffModal .vismara-modal footer .btn:disabled{background:#e8e4de!important;color:#59534a!important;cursor:not-allowed;opacity:1!important;box-shadow:none!important}
+   #vismaraTariffModal .vismara-rigidity,#vismaraTariffModal .vismara-f2-supplements{margin:12px 0;padding:8px 10px;border:1px solid #d5dfe2;border-radius:8px}
+   #vismaraTariffModal .vismara-rigidity summary,#vismaraTariffModal .vismara-f2-supplements summary{cursor:pointer;font-weight:650}
+   #vismaraTariffModal .vismara-rigidity-art{display:grid;place-items:center;width:100%;aspect-ratio:7/4;background-repeat:no-repeat;background-color:white}
+   #vismaraTariffModal .vismara-rigidity-card[aria-pressed="true"]{border:2px solid #00738a}
    #vismaraTariffModal .vismara-reference-result{font-weight:700;color:#254650}
    #vismaraTariffModal .vismara-component>strong{display:block;margin-top:8px}
    .vismara-2027-overlay .vismara-total{font-weight:700;color:#254650}
@@ -1126,5 +1239,5 @@
   void attempt();
   return ov;
  }
- return {open,load,choosePricing,eligibleRecipes,catalogCompatible,key,totals,heightPrice,widthBands,widthSummary,searchWidthIndex,orderReference,verifiedFinishRows};
+ return {open,load,choosePricing,eligibleRecipes,catalogCompatible,key,totals,heightPrice,widthBands,widthSummary,searchWidthIndex,orderReference,rigidityOffer,verifiedFinishRows};
 });
