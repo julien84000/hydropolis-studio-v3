@@ -72,6 +72,34 @@
   }
   return tariffPromise;
  }
+ const recipeTariffs=new Map();
+ function loadRecipeTariff(recipe){
+  if(!recipeTariffs.has(recipe.id)){
+   const controller=new AbortController();
+   const timer=setTimeout(()=>controller.abort(),18000);
+   const params=new URLSearchParams(version);
+   params.set('recipe',recipe.id);
+   const p=fetch('/api/vismara-tariff?'+params,{credentials:'same-origin',signal:controller.signal})
+    .then(r=>{
+     if(r.status===409)throw Error('Une nouvelle version du configurateur est disponible. Actualise la page.');
+     if(!r.ok)throw Error('Tarif Vismara inaccessible (HTTP '+r.status+')');
+     return r.json();
+    })
+    .then(d=>{
+     if(d.year!==2027||d.recipe!==recipe.id||(params.has('v')&&d.version!==params.get('v'))||
+       !Array.isArray(d.pages)||!recipe.codes.every(code=>d.pages.some(page=>page.model===code))||
+       !d.glassLabels||!d.profileLabels||!d.radiante?.models)throw Error('Grille de cet assemblage indisponible.');
+     return d;
+    })
+    .catch(error=>{
+     recipeTariffs.delete(recipe.id);
+     if(controller.signal.aborted)throw Error('Le tarif de cet assemblage met trop de temps à répondre.');
+     throw error;
+    }).finally(()=>clearTimeout(timer));
+   recipeTariffs.set(recipe.id,p);
+  }
+  return recipeTariffs.get(recipe.id);
+ }
  function eligibleRecipes(data,type,col){
   return data.recipes.filter(r=>(!type||r.type===type)&&(!col||r.collection===col));
  }
@@ -487,8 +515,6 @@
   function chooseInstallation(type){
    installation=type;collectionKey='';recipeKey='';opening='';clearMeasurements();
    layoutStart.hidden=!!type;compact.hidden=!type;
-   // Warm the tariff in parallel with the collection and assembly decisions.
-   if(type&&type!=='special'&&!data.pages)void load().catch(()=>{});
 
    picked.textContent=type?'Implantation : '+data.typologies[type]:'';
    renderVisualStages();
@@ -746,7 +772,7 @@
      imgHost.prepend(technical);
     }
     if(!recipe.codes.length){const warning=make('p','Découpes, sous-pente, installations PMR et autres réalisations spéciales : faisabilité et prix à confirmer auprès du fabricant. Aucun tarif indicatif ne sera ajouté.','vismara-alert');warning.tabIndex=-1;partsHost.append(warning);}
-    else if(data.pages)pickers=recipe.codes.map(component);
+    else if(recipe.codes.every(code=>data.pages?.some(row=>row.model===code)))pickers=recipe.codes.map(component);
     else{
      const status=make('p','Chargement du tarif de cet assemblage…','vismara-tip');status.setAttribute('role','status');
      const retry=make('button','Réessayer le tarif','btn ghost');retry.type='button';retry.hidden=true;
@@ -754,10 +780,10 @@
      async function prices(){
       status.textContent='Chargement du tarif de cet assemblage…';retry.hidden=true;
       try{
-       const full=await load();
+       const scoped=await loadRecipeTariff(option);
        if(stage!==priceStage||!ov.isConnected)return;
-       if(option.codes.some(code=>!full.pages.some(row=>row.model===code)))throw Error('Grille de cet assemblage indisponible.');
-       Object.assign(data,{pages:full.pages,glassLabels:full.glassLabels,profileLabels:full.profileLabels,radiante:full.radiante});
+       const pages=[...new Map([...(data.pages||[]),...scoped.pages].map(row=>[row.model,row])).values()];
+       Object.assign(data,{pages,glassLabels:scoped.glassLabels,profileLabels:scoped.profileLabels,radiante:scoped.radiante});
        partsHost.replaceChildren();pickers=option.codes.map(component);refresh();
       }catch(error){
        if(stage!==priceStage||!ov.isConnected)return;
