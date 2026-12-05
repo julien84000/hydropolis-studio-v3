@@ -255,7 +255,7 @@
  const openingByModel=Object.fromEntries(Object.entries(openingGroups).flatMap(([kind,codes])=>codes.split(' ').map(code=>[code,kind])));
  const tallies={
   KB:[2,0],K2:[1,1],KZ:[1,1],KM:[1,2],K3:[2,1],F2:[1,1],H2:[1,1],D4:[2,2],C4:[2,2],
-  LB:[2,0],L2:[1,1],LZ:[1,1],LM:[1,2],L3:[2,1],LT:[2,0],LTX:[2,0],SH:[2,0],ST:[2,0],
+  LB:[2,0],L2:[1,1],LZ:[1,1],LM:[1,2],L3:[2,1],SM:[1,2],LT:[2,0],LTX:[2,0],SH:[2,0],ST:[2,0],
   MB:[2,0],M2:[1,1],G2:[1,1],GM:[1,1],B4:[1,1],BN:[1,1]
  };
  const arrangementHints={
@@ -284,6 +284,7 @@
  function assemblyTitle(option){
   if(!option.codes.length)return 'Installation sur devis';
   const kind=openingKind(option);
+  if(option.type==='niche'&&option.codes.length===1&&option.codes[0]==='SM')return 'Porte battante centrale + 2 panneaux fixes';
   if(option.codes.length===1&&option.codes[0]==='C3')return 'Porte coulissante centrale + 2 panneaux fixes';
   if(option.codes.length===1&&option.codes[0]==='D3')return 'Ouverture coulissante centrale';
   if(kind==='mixed')return option.codes.includes('VR')?'Paroi coulissante et pivotante':'Paroi avec partie mobile';
@@ -582,7 +583,9 @@
   function component(model,i){
    const f=make('fieldset',undefined,'vismara-component'), p=data.pages.find(p=>p.model===model);
    const name=model+' · élément '+(i+1), allowed=catalogCompatible(p,recipe);
-   f.append(make('legend',name));
+   const sintesiNiche=model==='SM'&&recipe.type==='niche'&&recipe.codes.length===1;
+   f.append(make('legend',sintesiNiche?'SM · Ensemble complet':name));
+   if(sintesiNiche)f.append(make('p','La référence SM comprend la porte centrale et les deux panneaux fixes. Saisir la largeur totale de la niche, pas celle de la porte.','vismara-tip'));
    const link=make('a','Grille fabricant · p. '+p.printedPage);link.href=urlFor(data,p.pdfPage);link.target='_blank';link.rel='noopener noreferrer';f.append(link);
    if(p.note)f.append(make('p',p.note,'vismara-alert'));
    const fields=make('div',undefined,'vismara-fields');f.append(fields);
@@ -591,7 +594,7 @@
     const input=make('input');input.type='number';input.min='1';input.step='1';input.inputMode='numeric';
     input.placeholder=placeholder;labelled(label,input,into);return input;
    }
-   const width=numeric((model==='ZD'?'Côté court fini':'Largeur finie')+' (mm) · '+name,'Ex. 900');
+   const width=numeric((model==='ZD'?'Côté court fini':'Largeur finie')+' (mm) · '+name,sintesiNiche?'Ex. 1200':'Ex. 900');
    const longWidth=model==='ZD'?numeric('Côté long fini (mm) · '+name,'Ex. 1000'):null;
    const height=numeric('Hauteur finie (mm) · '+name,'Ex. 2000');
    if(rule?.defaultHeight)height.value=String(rule.defaultHeight);
