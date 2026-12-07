@@ -120,13 +120,14 @@
       return `<section class="sheet" data-quote-page="${i+1}" aria-label="Devis page ${i+1}">
         <header class="mast">
           <div class="brand">${logoUrl?`<img alt="Hydropolis, salle de bains, Agencement + Décoration" src="${esc(logoUrl)}">`:`<div class="wordmark"><span>Hydro</span>polis<small>Salle de bains · Agencement + Décoration</small></div>`}</div>
-          <div class="page-no">PAGE : ${i+1}</div><h1>DEVIS</h1>
+          <div class="page-no">PAGE : ${i+1} / ${pages.length}</div><h1>DEVIS</h1>
           <table class="identity"><thead><tr><th>DATE</th><th>N° OFFRE</th><th>N° CLIENT</th></tr></thead><tbody><tr><td>${esc(displayDate(project.date))}</td><td>${esc(dash(meta.offerNumber))}</td><td>${esc(dash(meta.clientNumber))}</td></tr></tbody></table>
-          <div class="recipient"><b>${esc(dash(project.client))}</b><div>${esc(meta.billingAddress||project.location)}</div></div>
+          <div class="recipient"><span class="recipient-label">ADRESSE DE FACTURATION</span><b>${esc(dash(project.client))}</b><div>${esc(meta.billingAddress||project.location)}</div></div>
           <dl class="contacts">${contactRows.map(([label,value])=>`<dt>${label} :</dt><dd>${esc(value||"")}</dd>`).join("")}</dl>
         </header>
+        <div class="table-caption"><b>DÉTAIL DE L’OFFRE</b>${i? `<span>Report de la page précédente <strong>${number(pages[i-1].report/100)} € HT</strong></span>` : ""}</div>
         ${table(p.entries,financials.vatRate)}
-        ${last?`<div class="sign"><div>Fait à _____________________, le _____________________<br><i>Signature précédée de la mention « Bon pour accord »</i></div><div class="signature" aria-label="Signature"></div></div>`:""}
+        ${last?`<div class="sign"><div>Fait à _____________________, le _____________________<br><i>Signature précédée de la mention « Bon pour accord »</i></div><div class="signature" aria-label="Signature">SIGNATURE DU CLIENT</div></div>`:""}
         ${summary(financials,last,p.report)}
         <footer><span>HYDROPOLIS · Devis commercial</span><span>www.hydropolis.fr</span></footer>
       </section>`;
@@ -141,32 +142,43 @@
   .actions button{cursor:pointer;background:#fff;border:0;border-radius:4px;padding:7px 12px;color:#17424a;font-weight:bold}
   .sheet{width:210mm;height:296.8mm;position:relative;margin:8mm auto;padding:10mm 11mm 10mm;background:#fff;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact;box-shadow:0 2mm 7mm #0002}
   .sheet:last-child{break-after:auto}
-  .mast{height:92mm;position:relative}
-  .brand img{display:block;width:40mm;height:15mm;object-fit:contain;object-position:left top}
-  .wordmark{font:700 20pt Arial}.wordmark span{color:#147b87}.wordmark small{display:block;font:7pt Arial}
-  .page-no{position:absolute;right:6mm;top:1mm;font:8pt monospace;letter-spacing:.65px}h1{position:absolute;left:71%;top:6mm;margin:0;font:700 13pt monospace;letter-spacing:1.5px}
+  .mast{height:82.5mm;position:relative}
+  .brand img{display:block;width:52mm;height:19mm;object-fit:contain;object-position:left top}
+  .wordmark{font:700 22pt Arial;color:#243739}.wordmark span{color:#147b87}.wordmark small{display:block;font:7pt Arial}
+  .page-no{position:absolute;right:0;top:2mm;font:7.8pt Arial;letter-spacing:1.05px;color:#405c60}
+  h1{position:absolute;right:0;top:7mm;margin:0;font:700 26pt/1 Arial;letter-spacing:2.2px;color:#153a40}
+  .mast::before{content:"";position:absolute;top:22.5mm;left:0;right:0;border-bottom:.65mm solid #187b87}
   table{border-collapse:collapse;table-layout:fixed;width:100%}th,td{font-variant-numeric:tabular-nums}
-  .identity{position:absolute;top:28mm;left:0;width:79mm;text-align:center;border:1px solid #939696;font-family:monospace}
-  .identity th{background:#207e89;color:#fff;font-weight:normal;letter-spacing:.65px}.identity th,.identity td{border:1px solid #939696;padding:1mm .5mm;overflow-wrap:anywhere}
-  .recipient{position:absolute;top:31mm;right:0;width:86mm;min-height:33mm;padding:4mm;border:1px solid #15191a;font:9pt/1.35 monospace;overflow-wrap:anywhere}
-  .recipient div{white-space:pre-line;margin-top:1mm}.recipient{max-height:58mm;overflow:hidden}
-  .contacts{position:absolute;top:48mm;width:93mm;margin:0;display:grid;grid-template-columns:31mm minmax(0,1fr);gap:.65mm 1mm;font:7.3pt/1.18 monospace;}
-  .contacts dt{white-space:nowrap;letter-spacing:.3px}.contacts dd{margin:0;overflow-wrap:anywhere}
-  .items{height:125mm;border:1px solid #858a8a;font:7.8pt monospace}.items td,.items th{border-right:1px solid #858a8a}
-  .items th{height:4.7mm;text-align:center;background:#b9bbbb;font:7.8pt Arial;white-space:nowrap;padding:0 .25mm}
-  .items td{height:4.12mm;padding:0 .55mm;white-space:nowrap;line-height:1;overflow:hidden;text-overflow:clip}
-  .items .numeric{text-align:right;font-size:7.5pt;letter-spacing:-.3px}.items .group td:nth-child(2){font-weight:bold;color:#922d2b;letter-spacing:.5px}
-  .items .detail td:nth-child(2),.items .term td:nth-child(2){color:#2049a1}
-  .report{margin:.5mm 1mm 0;text-align:right;font:8.4pt monospace;letter-spacing:.65px;height:7mm}.report b{margin-left:10mm}
-  .sign{position:absolute;top:229mm;left:11mm;right:11mm;display:flex;justify-content:space-between;align-items:center;font:7.8pt/1.4 Arial}
-  .signature{width:62mm;height:12mm;border:1px solid #272727}
-  .totals{position:absolute;top:246mm;left:14mm;right:14mm;display:grid;grid-template-columns:1.35fr 1fr;gap:12mm;align-items:start;font:8.2pt monospace}
-  .vat{border:1px solid #858a8a}.vat th,.vat td{border:1px solid #858a8a;text-align:right;padding:1.2mm}
-  .vat th{text-align:center;background:#b9bbbb;font-weight:normal;letter-spacing:.4px}.vat td{height:16mm;vertical-align:top}
-  .amounts{padding:3mm;border:1px solid #15191a;display:grid;gap:1.55mm;min-height:29mm}
-  .amounts div{display:flex;gap:2mm;justify-content:space-between}.amounts span{letter-spacing:.4px}.amounts b{font-weight:normal;white-space:nowrap}
-  .amounts .payable{font-weight:bold;margin-top:.7mm}.amounts .payable b{font-weight:bold}
-  footer{position:absolute;left:14mm;right:14mm;bottom:10mm;display:flex;justify-content:space-between;font:7pt monospace;color:#343a3b;border-top:1px solid #b9bbbb;padding-top:.8mm}
+  .identity{position:absolute;top:28.5mm;left:0;width:83mm;text-align:center;border:1px solid #afc4c6;font-family:Arial}
+  .identity th{background:#187b87;color:#fff;font-size:7.1pt;font-weight:bold;letter-spacing:.65px}.identity th,.identity td{border:1px solid #afc4c6;padding:1.05mm .5mm;overflow-wrap:anywhere}
+  .identity td{background:#f7fbfb;font-weight:bold;color:#153a40}
+  .recipient{position:absolute;top:28.5mm;right:0;width:88mm;min-height:33mm;padding:4mm 5mm;border:1px solid #afc4c6;border-left:1mm solid #187b87;background:#f2f7f7;font:9.6pt/1.26 Arial;overflow-wrap:anywhere;max-height:51mm;overflow:hidden}
+  .recipient-label{display:block;color:#126471;font-size:6.6pt;font-weight:bold;letter-spacing:1px;margin-bottom:2.15mm}
+  .recipient b{color:#153a40}.recipient div{white-space:pre-line;margin-top:.85mm}
+  .contacts{position:absolute;top:43mm;width:93mm;margin:0;display:grid;grid-template-columns:31mm minmax(0,1fr);gap:.5mm 1mm;font:7.4pt/1.16 Arial}
+  .contacts dt{white-space:nowrap;letter-spacing:.3px;color:#405c60;font-weight:bold}.contacts dd{margin:0;overflow-wrap:anywhere}
+  .table-caption{height:7mm;display:flex;justify-content:space-between;align-items:center;color:#11606a;font:7.9pt Arial}
+  .table-caption b{letter-spacing:1.25px}.table-caption span{color:#405c60}.table-caption strong{margin-left:2mm;color:#153a40}
+  .items{height:125mm;border:1px solid #afc1c3;font:7.8pt monospace}
+  .items td,.items th{border-right:1px solid #cedcdd}
+  .items th{height:5mm;text-align:center;background:#e1ebec;color:#173c42;font:700 7.4pt Arial;white-space:nowrap;padding:0 .25mm;border-bottom:1px solid #aebfc2}
+  .items td{height:4.12mm;padding:0 .65mm;white-space:nowrap;line-height:1;overflow:hidden;text-overflow:clip}
+  .items .numeric{text-align:right;font-size:7.5pt;letter-spacing:-.3px}.items .designation .numeric:nth-last-child(2){font-weight:bold;color:#173c42}
+  .items .group td{background:#eaf3f3;border-top:1px solid #bfd4d5}
+  .items .group td:nth-child(2){font-weight:bold;color:#17545c;letter-spacing:.38px}
+  .items .detail td:nth-child(2),.items .term td:nth-child(2){color:#36585f}
+  .items .designation td,.items .term:last-of-type td{border-top:1px solid #edf2f2}
+  .report{margin:.7mm 0 0;text-align:right;font:7.6pt Arial;letter-spacing:.65px;height:7mm;color:#3e5b61}.report b{margin-left:3mm;padding:1mm 1.8mm;background:#f0f6f6;color:#173c42}
+  .sign{position:absolute;top:229mm;left:11mm;right:11mm;display:flex;justify-content:space-between;align-items:center;font:7.8pt/1.5 Arial;color:#233c40}
+  .signature{width:64mm;height:13mm;padding:1.5mm 2mm;border:1px solid #aebfc1;color:#405c60;font-size:6.7pt;font-weight:bold;letter-spacing:.6px}
+  .totals{position:absolute;top:246mm;left:11mm;right:11mm;display:grid;grid-template-columns:1.20fr 1fr;gap:12mm;align-items:start;font:8.2pt Arial}
+  .vat{border:1px solid #afc1c3}.vat th,.vat td{border:1px solid #afc1c3;text-align:right;padding:1.45mm}
+  .vat th{text-align:center;background:#e1ebec;color:#173c42;font-weight:bold;letter-spacing:.4px}.vat td{height:13mm;vertical-align:top}
+  .amounts{padding:2.5mm 3mm 0;border:1px solid #afc1c3;display:grid;gap:1mm;min-height:28mm}
+  .amounts div{display:flex;gap:2mm;justify-content:space-between;align-items:center}.amounts span{letter-spacing:.35px}.amounts b{font-weight:normal;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .amounts .payable{font-weight:bold;margin:1mm -3mm 0;padding:2mm 3mm;background:#176d77;color:#fff}
+  .amounts .payable b{font-weight:bold;font-size:11.5pt}
+  footer{position:absolute;left:11mm;right:11mm;bottom:10mm;display:flex;justify-content:space-between;font:7pt Arial;color:#405c60;border-top:1px solid #cedcdd;padding-top:1.25mm}
   footer span:last-child{color:#126b78}
   @media print{body{background:white}.actions{display:none}.sheet{margin:0;box-shadow:none}}
   `;
