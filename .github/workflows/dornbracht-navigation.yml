@@ -1,0 +1,36 @@
+name: Dornbracht navigation regression
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - public/dornbracht-configurator.js
+      - tests/dornbracht-navigation-browser.js
+      - .github/workflows/dornbracht-navigation.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dornbracht-navigation-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  navigation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm install --no-save --package-lock=false playwright@1.55.0
+      - run: npx playwright install --with-deps chromium
+      - name: Record previous configurator behavior
+        run: |
+          git fetch --depth=1 origin b35e01dcd5be6381c38d984de4a0815d62ba332f
+          git show b35e01dcd5be6381c38d984de4a0815d62ba332f:public/dornbracht-configurator.js > "$RUNNER_TEMP/dornbracht-before.js"
+          DORNBRACHT_MODULE_PATH="$RUNNER_TEMP/dornbracht-before.js" node tests/dornbracht-navigation-browser.js --baseline
+      - name: Verify rewritten configurator
+        run: node tests/dornbracht-navigation-browser.js
