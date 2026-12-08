@@ -102,3 +102,11 @@
 #brandConfigurator .brand-accessory-option{display:flex;align-items:flex-start;gap:.55rem;margin:.5rem 0}
 #brandConfigurator .brand-accessory-option input[type=checkbox]{width:auto;margin:.2rem 0 0;flex:none}
 #brandConfigurator select[data-bette-accessory]{width:100%;max-width:100%;min-width:0}
+.bette-drain-field {grid-column:1/-1;min-width:0;border:1px solid #e6ddd1;border-radius:12px;padding:12px}
+.bette-drain-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:8px;margin:.45rem 0}
+.bette-drain-card {display:grid;grid-template-columns:1.2em minmax(0,1fr);align-content:start;gap:6px;border:1px solid #e6ddd1;border-radius:8px;padding:8px;cursor:pointer;background:white}
+.bette-drain-card:has(input:checked) {outline:2px solid #797b4e;background:#f8f6f0}
+.bette-drain-card img {width:100%;height:90px;object-fit:contain;grid-column:2}
+.bette-drain-card span {grid-column:2;display:grid;gap:3px}
+.bette-drain-card .bette-drain-figures {display:flex;gap:4px;align-items:center}
+.bette-drain-figures img {flex:1;min-width:0;width:0}

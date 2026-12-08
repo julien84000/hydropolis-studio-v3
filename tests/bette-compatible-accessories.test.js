@@ -1,0 +1,38 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),zlib=require('node:zlib'),path=require('node:path');
+const assert=require('node:assert/strict');
+const {test}=require('node:test');
+const base=path.join(__dirname,'../public');
+const index=JSON.parse(zlib.gunzipSync(Buffer.from(fs.readFileSync(path.join(base,'brand-data/bette-compatible-accessories-01.b64'),'utf8').trim(),'base64')));
+const sandbox={window:{}};
+vm.runInNewContext(fs.readFileSync(path.join(base,'brand-configurators.js'),'utf8'),sandbox);
+const api=sandbox.window.HydroBetteConfigurator;
+const plan=(group,reference,opts={},other={})=>api.betteAccessoryChoices(index,group,{reference,...other},opts);
+test('Bette : choix de Snow strictement assortis et schémas sans substitution',()=>{
+ const snow=plan('bettestarlet','1450-440PLUS',{spillover:'B640-000'});
+ assert.equal(Array.from(snow.available.spillover).sort().join(','),'B640-440,B641-440');
+ assert.equal(snow.selected.spillover,undefined);
+ const html=api.betteAccessoryHtml(index,snow);
+ assert.match(html,/bette-drains\/B640\.jpg/);assert.match(html,/bette-drains\/B641\.jpg/);
+ assert.doesNotMatch(html,/B640-000/);
+ const item=plan('bettestarlet','1450-440PLUS',{spillover:'B640-440'});
+ assert.equal(item.linked[0].reference,'B640-440');
+ assert.equal(item.orderReference,'1450-440PLUS');
+ assert.equal(api.betteDrainPhoto('B640-440'),'/bette-drains/B640.jpg');
+ assert.equal(api.betteDrainPhoto('B000-440'),'');
+});
+test('Bette : données par article au-delà de Starlet et respect des codes standards',()=>{
+ assert(Object.keys(index.groups).length>=80);
+ const p=plan('betteultra','5930-000AS,T1');
+ assert(p.available.spillover.includes('B568-000AX'));
+ assert(!p.available.spillover.includes('B568-000AY'));
+ assert(!p.available.spillover.includes('B568-000'));
+ assert.equal(p.orderReference,'5930-000AS,T1');
+ const q=plan('betteultra','5930-000AE,T1');
+ assert(q.available.spillover.includes('B568-000AY'));
+ assert(!q.available.spillover.includes('B568-000AX'));
+ assert.equal(plan('betteultra','5930-000T1').orderReference,'5930-000T1');
+ assert(plan('bettebalance-vasque-ronde','A249-000'));
+ assert.equal(plan('betteair','5930-000AS,T1'),null);
+ assert.equal(plan('betteultra','5930-000AS,T1',{}, {lengthMm:100,widthMm:100}),null);
+});

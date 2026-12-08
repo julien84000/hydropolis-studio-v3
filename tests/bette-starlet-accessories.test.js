@@ -21,9 +21,10 @@ test('BetteStarlet: verified accessory scope and French HT pricing',()=>{
  assert.equal(bette.betteAccessoryChoices(fixtures,'bettestarletovalsilhouette',{reference:'1450-440'},{}),null);
 });
 test('BetteStarlet: the 1900 × 900 bath is the only one with the 1070 mm drain',()=>{
- assert.ok(plan('1830-000').available.spillover.includes('B603-901'));
- assert.ok(plan('1830-000').available.spillover.includes('B607-901'));
- assert.ok(!plan('1830-000').available.spillover.includes('B602-901'));
+ assert.ok(fixtures.variants['1830'].categories.spillover.includes('B603-901'));
+ assert.ok(fixtures.variants['1830'].categories.spillover.includes('B607-901'));
+ assert.ok(!fixtures.variants['1830'].categories.spillover.includes('B602-901'));
+ assert.ok(!plan('1830-000').available.spillover.some(x=>x.endsWith('-901')));
  assert.ok(!plan('1830-000').available.frame.length);
  assert.equal(plan('1450-000',{spillover:'B603-901'}).upcharge,0);
 });
