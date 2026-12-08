@@ -1323,6 +1323,7 @@ function selectedImageNeedsForcedRefresh(p){
 }
 function enqueueSelectedImageSearch(p,force=selectedImageNeedsForcedRefresh(p)){
   if(p?.manufacturer==='Bette'&&p.collection==='Accessoires Bette')return;
+  if(p?.manufacturer==='Dornbracht'&&p.dornbrachtConfigured&&['exact','missing'].includes(p.imageFinishMatch))return;
   if(!p?.id||p.requiredRoughIn||p.customImage||selectedImageQueued.has(p.id))return;
   if(!force&&p.manufacturer==='Coalbrook'&&p.image&&p.coalbrookConfiguration?.compositionImage===p.image)return;
   selectedImageQueued.add(p.id);
@@ -1596,7 +1597,7 @@ async function enrichSelectedPhoto(id,force=false){
     let img=await fetchManufacturerImage(p,force);
 
     // Preserve a finish-certified source while refreshing technical documents.
-    const keepDornbracht=p.manufacturer==='Dornbracht'&&p.imageFinishMatch==='exact'&&!!p.image;
+    const keepDornbracht=p.manufacturer==='Dornbracht'&&((p.imageFinishMatch==='exact'&&!!p.image)||(p.dornbrachtConfigured&&p.imageFinishMatch==='missing'));
     if(img.src&&!keepDornbracht){
       p.image=img.src;
       p.images=img.images||[img.src].filter(Boolean);
@@ -1612,7 +1613,7 @@ async function enrichSelectedPhoto(id,force=false){
       p.customImage=false;
       if(/recor/i.test(p.manufacturer||"") && p.category==="Bain")p.recorImageQualityVersion=2;
       if(/nicolazzi/i.test(p.manufacturer||""))p.nicolazziVisualVersion=2;
-    }else if(!p.image){
+    }else if(!p.image&&!keepDornbracht){
       p.imageStatus="Photo fabricant indisponible";
     }
 
@@ -2889,6 +2890,7 @@ function addDornbrachtConfigured(p,requiredBody,roomId){
  const main=createSelectedProductRecord({...source,...p,purchaseDiscount:50.5},roomId);
  if(!main)throw Error('Impossible de créer le produit Dornbracht.');
  if(p.imageFinishMatch==='exact')applyExactDornbrachtPhoto(main,p.image);
+ if(p.imageFinishMatch==='missing')Object.assign(main,{image:'',images:[],pdfImage:'',pdfImages:[],remoteImageUrl:'',remoteImages:[],imageFinishMatch:'missing',imageSource:'',imageStatus:'Visuel exact indisponible'});
  const records=[main];
  if(requiredBody){
   const accessory=createSelectedProductRecord({...byRef.get(requiredBody.reference),
