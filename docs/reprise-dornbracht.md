@@ -1,6 +1,6 @@
 # Passation Dornbracht — lenteur du configurateur
 
-Dernière mise à jour : 2026-12-08 (mesures de référence terminées; diagnostic du code en cours)
+Dernière mise à jour : 2026-12-08 (diagnostic source confirmé; correctif et retests à faire)
 
 ## État de départ
 
@@ -40,12 +40,17 @@ Le catalogue annonce 113 282 références, dont 8 996 Dornbracht et 1 513 Coalbr
 
 ## Causes et hypothèses
 
-- Confirmé : le changement de finition Dornbracht peut laisser afficher une image d’une autre référence plus de 10 s.
-- Confirmé : la photo de VAIA 20705809-46 finit par apparaître exacte, mais après plus de 10 s dans la passe observée.
-- Confirmé : le contrôle des accessoires fonctionne et l’état « prêt à ajouter » apparaît après 4,659 s sur MEM; l’ajout n’a pas été déclenché.
-- Piste prioritaire : appels d’enrichissement média / validation fabricant déclenchés par le changement de référence, ou état photo conservant une réponse ancienne pendant leur attente. L’inspection du code doit départager les deux.
-- Le chargement initial du catalogue ou le rendu de la grille n’est pas le goulot principal observé, mais les durées de réseau et le vrai cold start ne sont pas mesurés.
-- Aucune preuve ne permet d’attribuer la latence au démarrage Render.
+- Confirmé : le changement de finition Dornbracht peut laisser afficher une image d’une autre référence plus de 10 s dans le navigateur en ligne.
+- Confirmé : VAIA 20705809-46 finit par charger la photo exacte, observée à 13,8 s après le clic; la frontière de chargement n’a pas été mesurée au milliseconde près.
+- Confirmé dans le code : la voie prévue pour cette référence est une image locale exacte dans `public/dornbracht-verified/20705809-46.webp`, via l’index photo chargé par `public/dornbracht-prepared-photos.js`. Le test de navigateur existant vérifie ce chemin avec les routes fabricant bloquées.
+- Confirmé dans le code : le rendu principal ne devrait afficher qu’une photo de la référence sélectionnée; sans photo exacte il doit montrer un placeholder. L’ancien fichier observé sur MEM ne s’explique pas encore par les garde-fous du code lu et devra être couvert par un test de changement de modèle dans la même fenêtre.
+- Confirmé dans le code : chaque rendu de résultats du catalogue appelle `setupAutomaticCatalogImages`. Dornbracht est éligible; la première page lance jusqu’à 12 recherches en arrière-plan, avec 4 simultanées. Chacune appelle `POST /api/manufacturer-image`; même en mode `imageOnly`, le chemin générique scrape une page Dornbracht officielle avec un timeout de 18 s. Les erreurs visibles dans la console du navigateur (« auto manufacturer image » / source officielle indisponible) confirment que ces requêtes se produisaient pendant le parcours.
+- Cause la plus probable du ralentissement global : ces recherches d’images automatiques inutiles pour le configurateur Dornbracht concurrencent les requêtes de navigation/photo et sollicitent inutilement le site fabricant. La concomitance est confirmée, mais la part exacte de ces appels dans les 13,8 s n’est pas encore mesurée directement.
+- L’image exacte VAIA est préparée localement; sa latence devrait être très faible. Le temps observé et la photo obsolète peuvent aussi révéler un ancien état de l’interface ou une ressource cliente servie/cachée différemment. Pas de preuve qu’un cache périmé ou un démarrage à froid de Render soit la cause.
+- Le contrôle des accessoires est une voie indépendante : `fetchMedia` n’est appelé qu’au clic « Vérifier avant ajout »; la miniature photo ne lance pas cette vérification. Mesure : 4 659 ms jusqu’à l’état prêt à ajouter sur MEM.
+- L’ouverture, les changements de filtre, l’ouverture du configurateur et la sélection du modèle sont revenus en 270–696 ms dans la session mesurée. Le chargement du catalogue ou le rendu de la grille n’est donc pas le goulot visible dans cette passe.
+- Hypothèse écartée pour l’instant : la file `MAX_PHOTO_REQUESTS=1` est réservée aux miniatures de cartes. La photo de la sélection passe par une requête prioritaire séparée; elle n’attend pas cette file selon le code.
+- Le service Render est configuré sur `main`, déploiement automatique par commit; les PR previews sont désactivés. Le déploiement en ligne observé est `dep-dcc1nbhksfps73cq7b0g`, SHA `b35e01dcd5be6381c38d984de4a0815d62ba332f`. Aucun déploiement ni changement de forfait n’a été demandé ou déclenché.
 
 ## Règles de préservation
 
@@ -53,9 +58,12 @@ Ne pas modifier de projet client, ne pas lancer de test de charge en production 
 
 ## Fichiers, tests et prochaine action
 
+- Branche de travail : `fix/dornbracht-performance-bottleneck-2026-12-08`.
 - Fichier modifié/poussé : `docs/reprise-dornbracht.md`.
-- Autres fichiers modifiés : aucun.
-- Tests lancés : parcours navigateur en ligne décrit ci-dessus; aucun test automatisé lancé.
-- Tests restant : construire des tests de régression pour changement de modèle/finition, photo exacte ou placeholder, vérification accessoires et données/prix sans réseau fournisseur.
-- Prochaine action exacte : inspecter dans `dornbracht-configurator.js`, `dornbracht-product-media` et leurs tests le changement de référence et les appels photo/document/accessoires; isoler la requête qui retarde la photo et éviter l’affichage de l’ancienne image.
-- Après correction : retester VAIA, MEM 20713782 et DO1003 sur la même branche/harness; mettre à jour ce journal avec les mesures avant/après; ouvrir une PR. Ne pas fusionner ni déployer avant accord.
+- Autres fichiers modifiés : aucun pour le moment.
+- Tests lancés : parcours navigateur en ligne; inspection du code serveur/client. Aucun test automatisé lancé.
+- Tests restant : empêcher l’enrichissement automatique générique de faire des requêtes Dornbracht en arrière-plan; ajouter un test de changement de modèle/collection dans la même fenêtre (VAIA exact → MEM sans photo exacte), vérifier placeholder sans photo périmée, prix/finitions, absence de validation accessoire avant clic et blocage de l’ajout après une vérification fabricant en échec; conserver le test VAIA pour 20705809-46; vérifier dessins/fiches/exports non touchés.
+- Prochaine action exacte : modifier `public/app.js` pour sortir Dornbracht de la file d’enrichissement automatique du catalogue (les cas explicites « rechercher photo » restent disponibles) et étendre `tests/dornbracht-finish-browser.js` aux transitions inter-modèles avec réponses photo/config 503. Ensuite lancer la suite de tests locale si l’environnement le permet, sinon pousser et lire les contrôles GitHub Actions sans déployer; consigner les temps de test et limites dans ce fichier.
+- Temps avant correction de production : VAIA exact 13,8 s observés; MEM 20713782-46 toujours sur l’ancien fichier à 10 s; vérification avant ajout 4,659 s; Coalbrook DO1003 Chrome exact 47 ms (parcours chaud).
+- Temps après correction : en attente; la production ne sera pas modifiée pour ce retest.
+
