@@ -279,11 +279,139 @@
     const variant=ref?(group?.variants||[]).find(v=>String(v.reference)===ref)||null:null;
     return {group,variant};
   }
+  // Digital swatches published by Bette (French colour guide / BetteAir).
+  // The number is the key: name, surface and published RGB are not inferred.
+  const BETTE_SWATCHES=Object.freeze({
+    "000":["Blanc","brillant","#ffffff"],
+    "001":["Pergamon","brillant","#e7dfd5"],
+    "002":["Manhattan","brillant","#bbb8b6"],
+    "003":["Bahama beige","brillant","#c9b4a3"],
+    "004":["Edelweiß","mat","#ffffff"],
+    "006":["Jasmin","mat","#ddd2c2"],
+    "008":["Flanell","mat","#b5b2b1"],
+    "009":["Ägäis","brillant","#d0d9d2"],
+    "011":["Calypso","brillant","#639fa0"],
+    "013":["Sunset","brillant","#bea19a"],
+    "014":["Elfenbein","brillant","#dad0bc"],
+    "015":["Capri","brillant","#c0ccd7"],
+    "016":["Vert mousse","brillant","#aaa56b"],
+    "020":["Soft cream","brillant","#e6d7c5"],
+    "021":["Stella","mat","#c9bab4"],
+    "023":["Bermuda Blue","brillant","#7794a3"],
+    "029":["Chinchilla","mat","#cecccf"],
+    "031":["Key West","brillant","#b4bdd3"],
+    "035":["Ebony","mat","#414242"],
+    "038":["Natura","brillant","#e1d0bb"],
+    "040":["Curry","brillant","#d8a563"],
+    "043":["Crocus","mat","#bbc9d4"],
+    "044":["Reflet Grau","brillant","#c0bebe"],
+    "046":["Caramel","brillant","#b69579"],
+    "053":["Pearl","brillant","#84888d"],
+    "056":["Noir","brillant","#3c3d3d"],
+    "057":["Ruby red","brillant","#69464b"],
+    "065":["Bali Brown","brillant","#6d625d"],
+    "074":["Graphit","mat","#626566"],
+    "077":["Magnolia","mat","#ddbdb5"],
+    "086":["Anemone 77","mat","#d9bfa4"],
+    "090":["Kaschmir","brillant","#9a897a"],
+    "096":["Carneol","brillant","#b26f5c"],
+    "112":["Kaspischgrün","brillant","#a7b09d"],
+    "115":["Evergreen","brillant","#a4b18d"],
+    "140":["Montblanc 756","mat","#e0e0de"],
+    "287":["Starwhite","brillant","#efedeb"],
+    "307":["Salvia","brillant","#9eb1ad"],
+    "350":["Noir","brillant",null],
+    "351":["Noir","mat",null],
+    "400":["Raven","mat","#454647"],
+    "401":["Anthracite","mat","#4f4d4d"],
+    "402":["Slate","mat","#565656"],
+    "403":["Smoke","mat","#595959"],
+    "404":["Graphite","mat","#76716b"],
+    "410":["Silver","mat","#b6b2af"],
+    "412":["Quartz","mat","#969899"],
+    "413":["Dust","mat","#aca8a7"],
+    "414":["Flint","mat","#b9b5a7"],
+    "415":["Cashmere","mat","#a89e94"],
+    "416":["Stone","mat","#9b978f"],
+    "417":["Hazel","mat","#958677"],
+    "418":["Blue Satin","mat","#79889b"],
+    "422":["Beige","mat","#d0c1ad"],
+    "423":["Flax","mat","#d5ccbe"],
+    "424":["Sand","mat","#c2b09b"],
+    "425":["Greige","mat","#a89481"],
+    "434":["Ebano","mat","#585656"],
+    "438":["Taupe","mat","#756c60"],
+    "439":["Cacao","mat","#7d7267"],
+    "440":["Snow","mat","#ffffff"],
+    "441":["Cream","mat","#e7ded1"],
+    "646":["Chantoung","mat","#e3d8c9"],
+    "788":["Daylight","brillant","#717c80"],
+    "790":["Midnight","brillant","#2c2723"],
+    "791":["Forest","brillant","#546745"],
+    "807":["Blanc","mat","#ffffff"],
+    "815":["Noir","mat","#000000"],
+    "850":["Ivory","mat","#e2dbd1"],
+    "852":["Elephant","mat","#9c99a0"],
+    "853":["Carbon","mat","#443e42"],
+  });
+  function betteReferenceParts(value){
+    const text=String(value??'').trim();
+    const parts=/^([A-Z0-9]+)-([0-9]{3})([A-Z0-9]+(?:,[A-Z0-9]+)*)?$/i.exec(text);
+    return parts?{reference:text,articleReference:parts[1],colorCode:parts[2]}:null;
+  }
+  function composeBetteOrderReference({articleReference,colorCode,characteristicCode,orderedOptionCodes=[],bespoke}={}){
+    // Page 5 of the Bette tariff: characteristics first, then options in
+    // manufacturer's priority order. Never derive suffixes from labels.
+    const article=String(articleReference??'').trim(),color=String(colorCode??'').trim();
+    if(bespoke||!/^(?=[A-Z0-9]{4}$)[A-Z0-9]+$/i.test(article)||!/^\d{3}$/.test(color)||!Array.isArray(orderedOptionCodes))return '';
+    const suffixes=characteristicCode?[characteristicCode,...orderedOptionCodes]:orderedOptionCodes;
+    if(suffixes.some(code=>typeof code!=='string'||!/^[A-Z0-9]+$/i.test(code))||new Set(suffixes).size!==suffixes.length)return '';
+    return article+'-'+color+suffixes.join(',');
+  }
+  function betteOrderReference(variant){
+    // Existing tariff rows are already ordered. Preserve case, suffixes and
+    // leading zeroes; validation must never turn a grey variant into white.
+    if(variant?.bespoke||variant?.orderParts?.bespoke)return '';
+    return betteReferenceParts(variant?.reference)?.reference||
+      (variant?.orderParts?composeBetteOrderReference(variant.orderParts):'');
+  }
+  function betteColorKey(variant){
+    const code=betteReferenceParts(betteOrderReference(variant))?.colorCode;
+    return code?'code:'+code:'label:'+(variant?.color||'Standard');
+  }
+  function betteColorChoice(variant){
+    const key=betteColorKey(variant),code=key.startsWith('code:')?key.slice(5):'';
+    const swatch=Object.hasOwn(BETTE_SWATCHES,code)?BETTE_SWATCHES[code]:null;
+    const label=swatch?.[0]||variant?.color||'Standard';
+    const surface=swatch?.[1]||'',value=swatch?.[2]||'';
+    return {key,code,label,surface,value,title:[label,code,surface].filter(Boolean).join(' · ')};
+  }
+  function betteColorChoices(choices,current){
+    if(!choices.length)return '';
+    return '<fieldset class="bette-swatch-panel"><legend>Nuancier Bette · couleurs disponibles</legend>'+
+      '<div class="bette-swatches">'+choices.map(c=>
+        '<button type="button" class="bette-color-swatch" data-brand-choice="bcColor" data-brand-value="'+esc(c.key)+
+        '" aria-pressed="'+(current===c.key)+'" title="'+esc(c.title)+'">'+
+        '<span class="bette-swatch-dot'+(c.surface==='brillant'?' is-gloss':'')+(c.value?'':' is-missing')+'" aria-hidden="true"'+
+        (c.value?' style="--bette-color:'+esc(c.value)+'"':'')+'></span>'+
+        '<span><b>'+esc(c.label)+'</b><small>'+esc([c.code,c.surface,!c.value?'Pas d’aperçu officiel':''].filter(Boolean).join(' · '))+'</small></span></button>').join('')+
+      '</div><p>Teintes numériques indicatives. <a href="https://www.my-bette.com/fr/inspiration/couleurs" target="_blank" rel="noopener noreferrer">Nuancier fabricant ↗</a></p></fieldset>';
+  }
+  function betteTariffStatus(variant){
+    const checked=variant?.tariffSourceYear===2027;
+    return {
+      confirmed:checked,
+      pending:variant?.tariffStatus==='unconfirmed-2027',
+      leadTime:checked&&variant.stockFrance72h===true?'72 h':'',
+      source:checked?'Tarif Bette France HT · 01/01/2027':'Tarif Bette précédent',
+      page:checked?Number(variant.tariffSourcePage)||null:null
+    };
+  }
   async function openBette(p,roomId){
     const data=await loadJson(BRAND_META.Bette);const groups=data.groups||[];if(!groups.length)throw new Error('Catalogue Bette vide.');
     const original=initialExactVariant(groups,p);
     const selected=original.variant;
-    const draft={group:original.group?.id||p?.configGroup||'',model:selected?.model||'',dim:selected?dimLabel(selected):'',color:selected?.color||'Standard',option:selected?.option||'Standard',reference:selected?.reference||''};
+    const draft={group:original.group?.id||p?.configGroup||'',model:selected?.model||'',dim:selected?dimLabel(selected):'',color:betteColorKey(selected),option:selected?.option||'Standard',reference:selected?.reference||''};
     if(!groups.some(g=>g.id===draft.group))draft.group=groups.find(g=>g.family===p?.collection)?.id||groups[0].id;
     let overlay,step='families',kind='showers',groupSection='all';
     const modelPhotos=new Map(),exactImages=new Map();
@@ -409,38 +537,54 @@
       const g=groups.find(x=>x.id===draft.group)||groups[0],all=g.variants||[];
       const models=uniq(all.map(v=>v.model));draft.model=chosen(draft.model,models);let rows=all.filter(v=>v.model===draft.model);
       const dims=uniq(rows.map(dimLabel));draft.dim=chosen(draft.dim,dims);rows=rows.filter(v=>dimLabel(v)===draft.dim);
-      const colors=uniq(rows.map(v=>v.color||'Standard'));draft.color=chosen(draft.color,colors);rows=rows.filter(v=>(v.color||'Standard')===draft.color);
+      const byColor=new Map(rows.map(v=>{const c=betteColorChoice(v);return [c.key,c]}));
+      const colors=[...byColor.keys()];draft.color=chosen(draft.color,colors);rows=rows.filter(v=>betteColorKey(v)===draft.color);
       const opts=uniq(rows.map(v=>v.option||'Standard'));draft.option=chosen(draft.option,opts);rows=rows.filter(v=>(v.option||'Standard')===draft.option);
       const refs=rows.map(v=>v.reference);draft.reference=chosen(draft.reference,refs);const exact=rows.find(v=>v.reference===draft.reference)||rows[0];
+      const tariff=betteTariffStatus(exact);
       const body=`<div class="brand-path"><button class="bette-back-to-families" type="button">← Familles</button><span>›</span><b>${esc(g.family)}</b></div>
       <div class="bette-config-header"><div><strong>${esc(g.family||g.id)}</strong><small>Modèle → dimensions → couleur → options → référence fabricant.</small></div>
       <small>Visuel constructeur importé automatiquement · rendu exact si la configuration est vérifiée</small></div>
-      <div class="recor-config-section"><div class="recor-config-title"><b>1. Produit</b><span>Famille Bette</span></div><div class="v1146-field-grid">${field('bcGroup','Produit',groups.map(x=>x.id),g.id,id=>groups.find(x=>x.id===id)?.family||id)}${field('bcModel','Version',models,draft.model)}${field('bcDim','Dimensions',dims,draft.dim)}${field('bcColor','Couleur',colors,draft.color)}${field('bcOption','Option / équipement',opts,draft.option)}${field('bcRef','Référence finale',refs,draft.reference)}</div></div>
-      <div class="recor-config-summary">${officialBettePreview(g,exact)}<div><b>${money(exact?.price)} HT</b><span>${esc(exact?.designation||g.family)}</span><small>Réf. ${esc(exact?.reference||'—')} · tarif Bette</small><small>Un rendu 3D est présenté comme exact seulement si sa référence, ses dimensions et sa couleur correspondent au tarif. Sinon, la photo de modèle est identifiée comme illustrative.</small></div></div>`;
+      <div class="recor-config-section"><div class="recor-config-title"><b>1. Produit</b><span>Famille Bette</span></div><div class="v1146-field-grid">${field('bcGroup','Produit',groups.map(x=>x.id),g.id,id=>groups.find(x=>x.id===id)?.family||id)}${field('bcModel','Version',models,draft.model)}${field('bcDim','Dimensions',dims,draft.dim)}${field('bcColor','Couleur',colors,draft.color,c=>byColor.get(c).title)}${field('bcOption','Option / équipement',opts,draft.option)}${field('bcRef','Référence finale',refs,draft.reference)}</div>${betteColorChoices([...byColor.values()],draft.color)}</div>
+      <div class="recor-config-summary">${officialBettePreview(g,exact)}<div><b>${tariff.pending?'Prix 2027 sur demande':money(exact?.price)+' HT'}</b><span>${esc(exact?.designation||g.family)}</span><small>Réf. ${esc(betteOrderReference(exact)||'À confirmer auprès de Bette')} · ${esc(tariff.source)}${tariff.page?' · p. PDF '+tariff.page:''}</small>${tariff.leadTime?'<small class="bette-stock-badge">Stock France annoncé · délai devis : 72 h</small>':''}${tariff.pending?'<small role="status">Cette variante est absente du tarif 2027 vérifié. Confirmez le prix auprès de Bette avant de la chiffrer.</small>':''}<small>Un rendu 3D est présenté comme exact seulement si sa référence, ses dimensions et sa couleur correspondent au tarif. Sinon, la photo de modèle est identifiée comme illustrative.</small></div></div>`;
       overlay=overlay||mount(shell('Bette',body));if(overlay.innerHTML!==shell('Bette',body))overlay.innerHTML=shell('Bette',body);
       overlay.querySelector('.brand-config-close').onclick=close;overlay.querySelector('.brand-config-cancel').onclick=close;
       overlay.querySelector('.bette-back-to-families').onclick=openSections;
       const modelChoices=choiceTiles('bcModel',models,draft.model);
-      const colorChoices=choiceTiles('bcColor',colors,draft.color);
       if(modelChoices)overlay.querySelector('#bcModel')?.closest('label')?.insertAdjacentHTML('afterend',modelChoices);
-      if(colorChoices)overlay.querySelector('#bcColor')?.closest('label')?.insertAdjacentHTML('afterend',colorChoices);
       const map={bcGroup:'group',bcModel:'model',bcDim:'dim',bcColor:'color',bcOption:'option',bcRef:'reference'};
       Object.entries(map).forEach(([id,key])=>{const el=overlay.querySelector('#'+id);if(el)el.onchange=()=>{draft[key]=el.value;if(key==='group'){draft.model=draft.dim=draft.color=draft.option=draft.reference=''}else if(key==='model'){draft.dim=draft.color=draft.option=draft.reference=''}else if(key==='dim'){draft.color=draft.option=draft.reference=''}else if(key==='color'){draft.option=draft.reference=''}else if(key==='option'){draft.reference=''}render()}});
       wireChoices(overlay);
+      // Re-render recalculates both the actual tariff row and the select. Keep
+      // keyboard focus on the active swatch rather than returning to the page.
+      overlay.querySelectorAll('.bette-color-swatch').forEach(button=>{
+        const pick=button.onclick;
+        button.onclick=()=>{
+          pick();
+          overlay.querySelector('.bette-color-swatch[aria-pressed="true"]')?.focus({preventScroll:true});
+        };
+      });
       fetchBettePicture(g,exact);
       fetchExactBetteImage(g,exact);
-      overlay.querySelector('.brand-config-confirm').onclick=()=>{try{
+      const confirm=overlay.querySelector('.brand-config-confirm');
+      confirm.disabled=!exact||tariff.pending;
+      confirm.onclick=()=>{try{
         const selected=rows.find(v=>v.reference===draft.reference)||exact;if(!selected)throw new Error('Référence Bette introuvable.');
+        const selectedTariff=betteTariffStatus(selected);
+        if(selectedTariff.pending)throw new Error('Tarif 2027 non confirmé pour cette référence.');
+        const orderReference=betteOrderReference(selected);
+        if(!orderReference)throw new Error('Référence de commande Bette à confirmer. Les références sur mesure ne sont pas composées en EDI.');
+        const colorChoice=betteColorChoice(selected);
         const price=verifiedPublicPrice('Bette',selected);
         const media=mediaFor('Bette',p,g,selected);
         const officialModel=modelPhotos.get(bettePictureKey(g,selected));
         const familyPhoto=betteFamilyMedia(g);
         const exactRender=exactImages.get(String(selected.reference));
-        const configured={manufacturer:'Bette',collection:g.family,reference:selected.reference,base:selected.reference,designation:selected.designation,category:selected.category,finish:[selected.color,selected.option].filter(Boolean).join(' · '),price,totalPrice:price,currency:'€',vat:'HT',source:'TARIF BETTE.csv',sourceYear:2026,manufacturerUrl:officialModel?.page||familyPhoto?.page||media.manufacturerUrl,image:exactRender?.image||media.image||officialModel?.image||familyPhoto?.image||media.representativeImage,
+        const configured={manufacturer:'Bette',collection:g.family,reference:orderReference,base:orderReference,designation:selected.designation,category:selected.category,finish:[colorChoice.title,selected.option].filter(Boolean).join(' · '),price,totalPrice:price,currency:'€',vat:'HT',source:selectedTariff.source,sourceYear:selectedTariff.confirmed?2027:2026,tariffSourcePage:selectedTariff.page,stockFrance72h:!!selectedTariff.leadTime,leadTime:selectedTariff.leadTime,manufacturerUrl:officialModel?.page||familyPhoto?.page||media.manufacturerUrl,image:exactRender?.image||media.image||officialModel?.image||familyPhoto?.image||media.representativeImage,
           imageSource:exactRender?.image?'Capture vérifiée du configurateur 3D Bette · référence et couleur exactes':media.image?'Visuel catalogue de la référence':officialModel?.image?'Photo officielle du modèle Bette · couleur, dimensions et options non vérifiées':familyPhoto?.image?'Vignette officielle de famille Bette · couleur et dimensions non contractuelles':media.representativeScope==='category'?'Illustration de catégorie Bette · non contractuelle':'Visuel de collection · finition illustrative',
           imageFinishMatch:exactRender?.image?'exact-3d':media.image?'exact':officialModel?.image?'model-only':familyPhoto?.image?'family':media.representativeScope==='category'?'category':media.representativeImage?'collection':'missing',
           technicalSheetUrl:media.technicalSheetUrl,purchaseDiscount:50,configuratorType:'bette-configured'};
-        commitConfigured(configured,roomId,'betteConfiguration',{group:g.id,family:g.family,model:selected.model,lengthMm:selected.lengthMm,widthMm:selected.widthMm,heightMm:selected.heightMm,color:selected.color,option:selected.option,reference:selected.reference,
+        commitConfigured(configured,roomId,'betteConfiguration',{group:g.id,family:g.family,model:selected.model,lengthMm:selected.lengthMm,widthMm:selected.widthMm,heightMm:selected.heightMm,color:colorChoice.label,colorCode:colorChoice.code,colorSurface:colorChoice.surface,option:selected.option,reference:orderReference,
           officialModelPage:officialModel?.page||'',officialConfiguratorUrl:officialModel?.configurator||'',officialImageScope:exactRender?.scope||officialModel?.scope||'',exactRenderVerifiedAt:exactRender?.verifiedAt||''});
       }catch(e){overlay.querySelector('.recor-config-error').textContent=e.message||String(e)}};
     };
@@ -573,8 +717,8 @@
     return sets.flat();
   }
   function eligibleBrand(brand,p){return !!p&&String(p.manufacturer||'').toLowerCase()===brand.toLowerCase()&&String(p.configuratorType||'').toLowerCase()===brand.toLowerCase();}
-  root.HydroBrandCatalogs={load:loadCatalogs,verifiedPublicPrice,initialExactVariant,initialHidroboxDraft,betteTree:BETTE_TREE,betteType,betteFacetMatches,carrodrainTree:CARRODRAIN_TREE};
-  root.HydroBetteConfigurator={eligible:p=>eligibleBrand('Bette',p),open:openBette,close};
+  root.HydroBrandCatalogs={load:loadCatalogs,verifiedPublicPrice,betteTariffStatus,initialExactVariant,initialHidroboxDraft,betteTree:BETTE_TREE,betteType,betteFacetMatches,carrodrainTree:CARRODRAIN_TREE};
+  root.HydroBetteConfigurator={eligible:p=>eligibleBrand('Bette',p),open:openBette,close,betteColorChoice,betteColorChoices,betteOrderReference,composeBetteOrderReference};
   root.HydroCarrodrainConfigurator={eligible:p=>eligibleBrand('Carrodrain',p),open:openCarrodrain,close,models:CARRODRAIN_MODELS};
   root.HydroHidroboxConfigurator={eligible:p=>eligibleBrand('Hidrobox',p),open:openHidrobox,close,groups:async()=>((await loadJson(BRAND_META.Hidrobox)).groups||[])};
 })(window);

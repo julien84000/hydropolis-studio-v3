@@ -3,6 +3,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
+const vm=require('node:vm');
 const dir=path.join(__dirname,'../public');
 const js=fs.readFileSync(path.join(dir,'brand-configurators.js'),'utf8');
 const css=fs.readFileSync(path.join(dir,'bette-showcase.css'),'utf8');
@@ -40,7 +41,48 @@ test('Illustrative category images do not masquerade as exact configured SKU pho
 });
 test('Model and colour visual choices keep actual select controls and tariff reference',()=>{
  assert.match(js,/choiceTiles\('bcModel',models,draft\.model\)/);
- assert.match(js,/choiceTiles\('bcColor',colors,draft\.color\)/);
+ assert.match(js,/betteColorChoices\(\[\.\.\.byColor\.values\(\)\],draft\.color\)/);
  assert.match(js,/wireChoices\(overlay\)/);
  assert.match(js,/const refs=rows\.map\(v=>v\.reference\)/);
+});
+
+const ctx=vm.createContext({window:{}});
+vm.runInContext(js,ctx);
+const {betteColorChoice,betteColorChoices,betteOrderReference,composeBetteOrderReference}=ctx.window.HydroBetteConfigurator;
+test('Colour swatches follow the tariff code, including similarly named whites and unknown colours',()=>{
+ const white=betteColorChoice({reference:'5931-000AE,T1',color:'mal importé'}),snow=betteColorChoice({reference:'5931-440AE,T1',color:'Blanc'});
+ assert.equal(white.title,'Blanc · 000 · brillant');
+ assert.equal(snow.title,'Snow · 440 · mat');
+ assert.notEqual(white.key,snow.key);
+ assert.equal(white.value,'#ffffff');
+ assert.equal(snow.value,'#ffffff');
+ assert.equal(betteColorChoice({reference:'5931-999',color:'Finition spéciale'}).value,'');
+ const markup=betteColorChoices([white,snow],snow.key);
+ assert.match(markup,/data-brand-value="code:440" aria-pressed="true"/);
+ assert.match(markup,/data-brand-value="code:000" aria-pressed="false"/);
+ assert.match(markup,/Nuancier fabricant/);
+});
+test('Bette order format preserves real tariff SKU or validated components without guessing suffixes',()=>{
+ const examples=[
+  ['5930','001','Z71',['PLUS'],'5930-001Z71,PLUS'],
+  ['5931','000','AE',['T1'],'5931-000AE,T1'],
+  ['2680','000','CFXXK',['AS'],'2680-000CFXXK,AS'],
+  ['Q050','807','FH814',[],'Q050-807FH814'],
+  ['2680','000','AJETP',['DES'],'2680-000AJETP,DES'],
+  ['B350','000','',[],'B350-000'],
+  ['B480','000','',[],'B480-000']
+ ];
+ for(const [articleReference,colorCode,characteristicCode,orderedOptionCodes,expected] of examples){
+  const orderParts={articleReference,colorCode,characteristicCode,orderedOptionCodes};
+  assert.equal(composeBetteOrderReference(orderParts),expected);
+  assert.equal(betteOrderReference({orderParts}),expected);
+  assert.equal(betteOrderReference({reference:expected,orderParts:{...orderParts,colorCode:'999'}}),expected);
+ }
+ assert.equal(betteOrderReference({reference:'A217-000mUeL'}),'A217-000mUeL');
+ assert.equal(composeBetteOrderReference({articleReference:'1700 × 750',colorCode:'000'}),'');
+ assert.equal(composeBetteOrderReference({articleReference:'5931',colorCode:'0'}),'');
+ assert.equal(composeBetteOrderReference({articleReference:'5931',colorCode:'000',orderedOptionCodes:['Option libre']}),'');
+ assert.equal(betteOrderReference({reference:'5931-000AE,T1',bespoke:true}),'');
+ assert.equal(betteOrderReference({reference:'5931-000AE, T1'}),'');
+ assert.match(js,/reference:orderReference,base:orderReference/);
 });
