@@ -4,6 +4,7 @@
  */
 'use strict';
 const SIX_HOURS=6*3600000;
+const CACHED_TARA=require('./public/dornbracht-verified-tara');
 const SNAPSHOT_FROM=Date.parse('2026-12-08T00:00:00Z');
 const SNAPSHOT_UNTIL=Date.parse('2027-01-08T00:00:00Z');
 // Checked on the exact French product page (Description, Détails and no
@@ -77,13 +78,14 @@ module.exports=function installDornbrachtMedia(app,{http=require('axios'),now=Da
   const response=await http.get(requested,{timeout:5000,signal:AbortSignal.timeout(5500),maxRedirects:3,maxContentLength:3*1024*1024,
    headers:{'User-Agent':'Mozilla/5.0 (compatible; HydropolisCatalog/1.0)','Accept-Language':'fr-FR,fr;q=0.9'}});
   const $=cheerio.load(String(response.data||''));
-  const page=String($('link[rel="canonical"]').attr('href')||response.request?.res?.responseUrl||requested);
+  const canonical=$('link[rel="canonical"]');
+  const page=String(canonical.attr('href')||canonical.attr('content')||response.request?.res?.responseUrl||requested);
   if(!validRefPage($,page,ref))throw Error('La fiche ne confirme pas cette référence');
-  const imageCandidates=[
-   ...$('img[src*="media.cdn.dornbracht.com"],img[data-src*="media.cdn.dornbracht.com"]').toArray().map(el=>$(el).attr('src')||$(el).attr('data-src')),
-   $('meta[property="og:image"]').attr('content')
-  ].map(safeImage);
-  const image=imageCandidates.find(Boolean)||'';
+  // The hero alt identifies the chosen SKU; a generic first image can be
+  // a swatch, chrome or the collection hero rather than this exact finish.
+  const verifiedImages=$('img').toArray().filter(el=>normalize($(el).attr('alt')).endsWith(normalize(ref)));
+  verifiedImages.sort((a,b)=>Number($(b).attr('fetchpriority')==='high')-Number($(a).attr('fetchpriority')==='high'));
+  const image=verifiedImages.map(el=>safeImage($(el).attr('src')||$(el).attr('data-src'))).find(Boolean)||'';
   const title=String($('meta[property="og:title"]').attr('content')||$('title').text()).trim();
   return {ok:true,reference:ref,image,manufacturerUrl:page,title,source:'Dornbracht officiel · page de la référence',
    scope:'reference',accessories:accessoriesFromHtml($)};
@@ -91,7 +93,8 @@ module.exports=function installDornbrachtMedia(app,{http=require('axios'),now=Da
  async function rawPage(ref){
   const current=now();
   const snapshot=current>=SNAPSHOT_FROM&&current<SNAPSHOT_UNTIL&&Object.hasOwn(RECENT_OFFICIAL_SNAPSHOTS,ref)?RECENT_OFFICIAL_SNAPSHOTS[ref]:null;
-  if(snapshot)return snapshot;
+  const prepared=current>=SNAPSHOT_FROM&&current<SNAPSHOT_UNTIL&&Object.hasOwn(CACHED_TARA,ref)?CACHED_TARA[ref]:null;
+  if(prepared||snapshot)return prepared||snapshot;
   const prior=rawPages.get(ref);
   if(prior&&current-prior.timestamp<SIX_HOURS)return prior.data;
   if(rawPending.has(ref))return rawPending.get(ref);

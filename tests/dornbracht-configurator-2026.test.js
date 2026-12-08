@@ -89,8 +89,8 @@ test('Dornbracht fast thumbnails do not load accessory verification and do not r
  const ui=fs.readFileSync(path.join(__dirname,'../public/dornbracht-configurator.js'),'utf8');
  const backend=fs.readFileSync(path.join(__dirname,'../dornbracht-media-server.js'),'utf8');
  const css=fs.readFileSync(path.join(__dirname,'../public/dornbracht-configurator.css'),'utf8');
- assert.ok(ui.includes("fetch('/api/dornbracht-product-media?reference='"));
- assert.ok(ui.includes("fetch('/api/dornbracht-product-config?reference='"));
+ assert.ok(ui.includes("boundedFetch('/api/dornbracht-product-media?reference='"));
+ assert.ok(ui.includes("boundedFetch('/api/dornbracht-product-config?reference='"));
  assert.ok(ui.includes('function updateModelPhoto(ref)'));
  assert.ok(ui.includes("previews=PHOTO_CACHE"));
  assert.ok(ui.includes("data-dornbracht-finish"));
@@ -138,4 +138,27 @@ test('Dornbracht preview and full verification share exact page; transient acces
  assert.deepEqual(refs,[parent,child,child],'Retry only the specific failed French page');
  assert.equal(api.validRefPage(cheerio.load('<title>Product '+parent+'</title><body>'+parent+'</body>'),
   'https://www.dornbracht.com/fr-fr/produits/'+parent+'0',parent),false);
+});
+
+test('all shipped TARA previews are SKU-specific and do not call the supplier',async()=>{
+ const fs=require('node:fs'),assets=require('../public/dornbracht-verified-tara');
+ const api=installMedia({get(){}},{http:{get:async()=>assert.fail('preverified photo fetched supplier at runtime')},now:()=>Date.parse('2026-12-08T15:00:00Z')});
+ assert(Object.keys(assets).length>=10);
+ const chosen=await api.lookup('20705882-46');
+ assert.match(chosen.title,/Champagne brossé/);
+ assert.equal(chosen.image,'/dornbracht-verified/20705882-46.webp');
+ assert.deepEqual(chosen.accessories,[]);
+ for(const [key,value] of Object.entries(assets)){
+  assert.equal(key,value.reference);
+  const bytes=fs.readFileSync(require('node:path').join(__dirname,'../public',value.image));
+  assert.equal(bytes.subarray(8,12).toString(),'WEBP');
+ }
+ assert.notEqual(chosen.sourceImage,assets['20705882-00'].sourceImage);
+});
+test('photo lookup does not accept a generic hero on the exact product page',async()=>{
+ const api=installMedia({get(){}},{http:{get:async()=>({data:`<title>Produit TARA</title><body>Référence article 20705892-46
+   <img fetchpriority="high" src="https://media.cdn.dornbracht.com/v/generic/chrome.webp" alt="Modèle 20705892-00">
+   <img src="https://media.cdn.dornbracht.com/v/exact/finish.webp" alt="Champagne brossé - 20 705 892-46">
+   </body>`})}});
+ assert.equal((await api.lookup('20705892-46')).image,'https://media.cdn.dornbracht.com/v/exact/finish.webp');
 });

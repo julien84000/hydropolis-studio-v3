@@ -1595,8 +1595,9 @@ async function enrichSelectedPhoto(id,force=false){
   try{
     let img=await fetchManufacturerImage(p,force);
 
-    // The server already handles Hotbath fallbacks; do not repeat the search.
-    if(img.src){
+    // Preserve a finish-certified source while refreshing technical documents.
+    const keepDornbracht=p.manufacturer==='Dornbracht'&&p.imageFinishMatch==='exact'&&!!p.image;
+    if(img.src&&!keepDornbracht){
       p.image=img.src;
       p.images=img.images||[img.src].filter(Boolean);
       p.pdfImage=img.src;
@@ -2856,6 +2857,19 @@ function openRecorBathConfigurator(p,roomId){
 }
 
 
+function applyExactDornbrachtPhoto(p,src){
+ if(!src||p?.customImage||p?.customImageAsset?.file||p?.manufacturer!=='Dornbracht')return;
+ Object.assign(p,{image:src,images:[src],pdfImage:src,pdfImages:[src],remoteImageUrl:'',remoteImages:[],
+   imageSource:'Dornbracht officiel · référence exacte',imageFinishMatch:'exact',imageStatus:'Photo officielle · finition exacte'});
+}
+function hydrateDornbrachtPhotos(products){
+ const source=window.HydroDornbrachtVerifiedTara||{};
+ for(const p of products||[]){
+   if(p?.manufacturer!=='Dornbracht'||p.customImage||!Object.hasOwn(source,p.reference))continue;
+   const photo=source[p.reference];
+   if(photo?.reference===p.reference&&(p.image!==photo.image||p.imageFinishMatch!=='exact'))applyExactDornbrachtPhoto(p,photo.image);
+ }
+}
 function addDornbrachtConfigured(p,requiredBody,roomId){
  if(p?.manufacturer!=='Dornbracht'||!p?.dornbrachtConfigured)
   throw Error('Sélection Dornbracht non configurée.');
@@ -2874,6 +2888,7 @@ function addDornbrachtConfigured(p,requiredBody,roomId){
    throw Error('Le corps obligatoire de la configuration a été omis.');
  const main=createSelectedProductRecord({...source,...p,purchaseDiscount:50.5},roomId);
  if(!main)throw Error('Impossible de créer le produit Dornbracht.');
+ if(p.imageFinishMatch==='exact')applyExactDornbrachtPhoto(main,p.image);
  const records=[main];
  if(requiredBody){
   const accessory=createSelectedProductRecord({...byRef.get(requiredBody.reference),
@@ -4084,6 +4099,7 @@ function migrateLegacySbordoniGroupedConfigurations(){
 
 
 function renderRoomsCore(){
+ hydrateDornbrachtPhotos(state.selected);
  window.HydroAmphoraTechnicalDocs?.hydrate(state.selected);
   window.HydroBetteTechnicalDocs?.hydrate(state.selected,window.HydroBetteTechnicalIndex);
  $("#roomsEditor").innerHTML=state.rooms.map((r,ri)=>{
@@ -5451,6 +5467,7 @@ function initPresentationLayoutEditor(){
 }
 
 function buildDocument(){
+ hydrateDornbrachtPhotos(state.selected);
  window.HydroAmphoraTechnicalDocs?.hydrate(state.selected);
  const dossierGroups=[];
  state.rooms.forEach(room=>{
