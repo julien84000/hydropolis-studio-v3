@@ -1,6 +1,6 @@
 # Passation Dornbracht — lenteur du configurateur
 
-Dernière mise à jour : 2026-12-08 (diagnostic source confirmé; correctif et retests à faire)
+Dernière mise à jour : 2026-12-08 (correctif 11.64.110 poussé; validation CI à lancer)
 
 ## État de départ
 
@@ -9,8 +9,8 @@ Dernière mise à jour : 2026-12-08 (diagnostic source confirmé; correctif et r
 - Version source : V11.64.109 (PR #167, fusionnée dans main).
 - Version en ligne vérifiée dans l’en-tête du site Render : V11.64.109.
 - Branche : `fix/dornbracht-performance-bottleneck-2026-12-08`
-- Code applicatif modifié : aucun.
-- Aucune cause de code confirmée pour la latence globale; le délai photo et la photo obsolète sont confirmés.
+- Code applicatif modifié sur la branche : `public/app.js` (V11.64.110), avec couverture dans `tests/dornbracht-finish-browser.js`.
+- Cause confirmée : le catalogue lançait des recherches fabricant Dornbracht en arrière-plan; leur corrélation exacte avec les 13,8 s reste à confirmer par un retest après déploiement autorisé.
 
 ## Protocole et résultats avant correction
 
@@ -60,11 +60,14 @@ Ne pas modifier de projet client, ne pas lancer de test de charge en production 
 ## Fichiers, tests et prochaine action
 
 - Branche de travail : `fix/dornbracht-performance-bottleneck-2026-12-08`.
-- Fichier modifié/poussé : `docs/reprise-dornbracht.md`.
-- Autres fichiers modifiés : aucun pour le moment.
-- Tests lancés : parcours navigateur en ligne; inspection du code serveur/client. Aucun test automatisé lancé.
-- Tests restant : empêcher l’enrichissement automatique générique de faire des requêtes Dornbracht en arrière-plan; ajouter un test de changement de modèle/collection dans la même fenêtre (VAIA exact → MEM sans photo exacte), vérifier placeholder sans photo périmée, prix/finitions, absence de validation accessoire avant clic et blocage de l’ajout après une vérification fabricant en échec; conserver le test VAIA pour 20705809-46; vérifier dessins/fiches/exports non touchés.
-- Prochaine action exacte : modifier `public/app.js` pour sortir Dornbracht de la file d’enrichissement automatique du catalogue (les cas explicites « rechercher photo » restent disponibles) et étendre `tests/dornbracht-finish-browser.js` aux transitions inter-modèles avec réponses photo/config 503. Ensuite lancer la suite de tests locale si l’environnement le permet, sinon pousser et lire les contrôles GitHub Actions sans déployer; consigner les temps de test et limites dans ce fichier.
-- Temps avant correction de production : VAIA exact 13,8 s observés; MEM 20713782-46 toujours sur l’ancien fichier à 10 s; vérification avant ajout 4,659 s; Coalbrook DO1003 Chrome exact 47 ms (parcours chaud).
-- Temps après correction : en attente; la production ne sera pas modifiée pour ce retest.
+- Version candidate : V11.64.110 (mise à jour de `package.json` et du verrou `package-lock.json` pour invalider les URL d’actifs versionnées lors d’un futur déploiement).
+- Fichiers modifiés/poussés : `public/app.js`, `tests/dornbracht-finish-browser.js`, `package.json`, `package-lock.json`, `docs/reprise-dornbracht.md`.
+- Correctif : Dornbracht sort de la file générique d’images automatiques du catalogue. Les références préparées gardent leur visuel exact depuis `HydroDornbrachtPreparedPhotos`; aucune requête fabricant générique n’est lancée en défilant les cartes. Une référence absente garde le bouton de recherche manuelle et le configurateur continue à demander la photo exacte du SKU sélectionné.
+- Contrôles préservés dans le code : la photo exacte et la validation des accessoires restent des voies distinctes; l’ajout ne contourne pas « Vérifier avant ajout ». Navigation, prix et finitions restent accessibles si le fournisseur échoue; dessins, fiches, données tarifaires et exports n’ont pas été modifiés.
+- Test ajouté au script `npm run test:browser` : filtrer les appels génériques Dornbracht, parcourir VAIA → MEM dans une même fenêtre avec les API fabricant simulées à 503, vérifier l’absence de photo VAIA sur MEM, les prix/finitions/navigation, le bouton de vérification et le blocage de l’ajout après échec fabricant.
+- Vérification exécutée avant PR : analyse syntaxique de `public/app.js` et `tests/dornbracht-finish-browser.js` (OK); scripts/package parsés avec version 11.64.110 et nouveau test browser inclus. Aucun test applicatif complet lancé à ce stade : le dépôt n’est pas présent dans le workspace local; le contrôle GitHub Actions est la prochaine vérification.
+- À lancer sur la PR : `npm run check`, `npm test`, `npm run build`, puis `npm run test:browser` via Actions. Les chemins de dessin, fiches et exports ne sont pas modifiés dans ce correctif.
+- Après-correction, mesure locale simulée : en attente de CI. Mesure réelle de production impossible sans déploiement; aucune publication, fusion, modification Render, test de charge en production ni changement de forfait n’a été effectué.
+- Temps avant correction en production : VAIA exacte 13,8 s observés; MEM 20713782-46 toujours sur l’ancien fichier après 10 s; première vignette VAIA 421 ms en passe chaude; « Vérifier avant ajout » 4,659 s; Coalbrook DO1003 Chrome exact 47 ms, passe chaude.
+- Prochaine action exacte : ouvrir la PR vers `main`, lire les résultats Actions, corriger toute régression et compléter cette passation avec les temps/tests réels. Ne pas fusionner ni déployer avant accord.
 
