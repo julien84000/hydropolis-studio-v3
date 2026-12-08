@@ -1003,14 +1003,32 @@ const check=(name,value)=>{assert(value,name);report.checks.push(name);};
     await page.locator('#brandConfigurator [data-bette-family="baths"]').click();
     check('Bette : filtres officiels Type, Forme et Fonction disponibles',
       await page.locator('#brandConfigurator .brand-official-facets h3').allTextContents().then(a=>['Type','Forme','Fonction'].every(x=>a.includes(x))));
-    check('Bette : aucune classification fictive des variantes comme officielles',
-      await page.locator('#brandConfigurator .brand-note').first().innerText().then(x=>x.includes('aucune correspondance')));
+    check('Bette : chaque carte configurable appartient à un modèle de la liste France',
+      await page.evaluate(()=>{
+        const nav=window.HydroBetteOfficialNavigation;
+        const listed=new Set(nav.categories.baths.models);
+        const cards=[...document.querySelectorAll('#brandConfigurator .brand-category-grid [data-bette-group]')];
+        return cards.length>0&&cards.every(card=>{
+          const id=card.dataset.betteOfficialModel;
+          return listed.has(id)&&nav.models[id]?.hits.includes(card.dataset.betteGroup);
+        })&&!!document.querySelector('#brandConfigurator [data-bette-unclassified]');
+      }));
     await page.locator('#brandConfigurator [data-bette-facet="baignoires-ilot"]').click();
     check('Bette : vraie navigation interne catégorie puis type',
       await page.locator('#brandConfigurator [data-bette-back="sections"]').count()===1&&
       await page.locator('#brandConfigurator .brand-category-grid [data-bette-group]').count()>0);
-    check('Bette : pas de filtre de type inventé si le tarif est non renseigné',
-      await page.locator('#brandConfigurator .brand-note').first().innerText().then(x=>x.includes('sans prétendre à un filtrage exact')));
+    const betteFreestanding=await page.locator('#brandConfigurator .brand-category-grid .bette-family-card').evaluateAll(cards=>
+      cards.map(card=>({name:card.querySelector('b')?.textContent,group:card.dataset.betteGroup||'',
+        unpriced:card.hasAttribute('data-bette-unpriced'),tag:card.tagName,href:card.getAttribute('href')||''})));
+    check('Bette : le filtre îlot affiche uniquement les huit modèles attendus',
+      JSON.stringify(betteFreestanding.map(card=>card.name))===JSON.stringify([
+        'BetteArt','BetteLoft Ornament','BetteLux Oval Couture','BetteLux Oval Silhouette',
+        'BetteLux Shape','BettePond Silhouette','BetteStarlet Oval Silhouette','BetteSuno Oval']));
+    check('Bette : Couture reste non chiffrable et renvoie seulement à sa fiche officielle',
+      betteFreestanding.filter(card=>card.unpriced).length===1&&betteFreestanding.every(card=>
+        card.name==='BetteLux Oval Couture'?
+          card.unpriced&&!card.group&&card.tag==='A'&&/^https:\/\/www\.my-bette\.com\/fr\//.test(card.href):
+          !card.unpriced&&!!card.group&&card.tag==='BUTTON'));
     await page.locator('#brandConfigurator [data-bette-back="sections"]').click();
     await page.locator('#brandConfigurator [data-bette-back="families"]').click();
     await page.locator('#brandConfigurator [data-bette-family="design"]').click();
