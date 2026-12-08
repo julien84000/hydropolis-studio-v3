@@ -73,6 +73,43 @@ module.exports=function installDornbrachtMedia(app,{http=require('axios'),now=Da
   }
   return [...refs.values()];
  }
+ // Nuxt SSR uses a flat array of JSON values and integer references. Read
+ // only the exact French PDP record; no script execution or filename guessing.
+ function technicalDocumentsFromPayload($,ref){
+  const node=$('script[type="application/json"][id="__NUXT_DATA__"]').first();
+  const raw=node.text();
+  if(!raw||raw.length>1500000)return null;
+  let data;
+  try{data=JSON.parse(raw);}catch{return null;}
+  if(!Array.isArray(data))return null;
+  const read=i=>Number.isSafeInteger(i)&&i>=0&&i<data.length?data[i]:undefined;
+  const root=read(data[0]?.[1]),state=read(read(root?.data)?.[1]);
+  const details=read(read(state?.['pdp-init:fr:fr:'+ref])?.details);
+  if(read(details?.productNumber)!==ref||!Array.isArray(read(details?.documents)))return null;
+  const wanted={
+   MasszeichnungJPGLink:['drawing','image','Schéma coté Dornbracht'],
+   MontageanleitungLink:['installationGuide','pdf','Notice de montage officielle Dornbracht'],
+   'FactSheetExtended.pdf':['technicalSheet','pdf','Fiche technique officielle Dornbracht'],
+   'ZeichnungDWGLink':['cadDrawing','dwg','Dessin 2D DWG officiel Dornbracht']
+  };
+  const out={reference:ref};
+  for(const slot of read(details.documents).slice(0,200)){
+   const row=read(slot);
+   if(!row)continue;
+   const code=read(row.id),name=read(row.name),type=read(row.type),file=read(row.fileType);
+   if(typeof name!=='string'||!name.startsWith(ref+' ')||typeof code!=='string')continue;
+   const entry=Object.hasOwn(wanted,type)?wanted[type]:null;
+   const cad=!entry&&/^2D\.dwg$/i.test(name.slice(ref.length+1))&&file==='dwg';
+   const [key,kind,label]=entry||(cad?['cadDrawing','dwg','Dessin 2D DWG officiel Dornbracht']:[]);
+   if(!key||out[key]||!(kind==='image'?file==='jpg'||file==='png':file===kind))continue;
+   if(key==='technicalSheet'){
+    if(!code.startsWith('REP!!FactSheetExtended.pdf!!Number='+ref+'!Country=FR!Language=fr!'))continue;
+   }else if(!/^DOC-\d{1,9}$/.test(code))continue;
+   const url='https://api-prod.dornbracht.com/v1/documents/download/fr/fr/'+encodeURIComponent(code)+'?name='+encodeURIComponent(name);
+   out[key]={url,type:kind,label};
+  }
+  return Object.keys(out).length>1?out:null;
+ }
  async function loadOfficial(ref){
   const requested=base+'/fr-fr/produits/'+encodeURIComponent(ref);
   const response=await http.get(requested,{timeout:5000,signal:AbortSignal.timeout(5500),maxRedirects:3,maxContentLength:3*1024*1024,
@@ -99,7 +136,7 @@ module.exports=function installDornbrachtMedia(app,{http=require('axios'),now=Da
   const placeholder=!image&&!hasOwnDocument&&/S[ée]rie\s*:\s*Description\s*:/i.test(main);
   const accessoryListUnverified=placeholder||hasAccessoryHeading&&!accessories.length;
   return {ok:true,reference:ref,image,manufacturerUrl:page,title,source:'Dornbracht officiel · page de la référence',
-   scope:'reference',accessories,accessoryListUnverified};
+   scope:'reference',accessories,accessoryListUnverified,documents:technicalDocumentsFromPayload($,ref)};
  }
  async function rawPage(ref){
   const current=now();
@@ -163,5 +200,5 @@ module.exports=function installDornbrachtMedia(app,{http=require('axios'),now=Da
  app.get('/api/dornbracht-product-media',route(lookupImage));
  // Configurator detail: validate only the chosen model's required French parts.
  app.get('/api/dornbracht-product-config',route(lookup));
- return {lookup,lookupImage,rawPage,safeSku,safeImage,accessoriesFromHtml,validRefPage,verifyFrance};
+ return {lookup,lookupImage,rawPage,safeSku,safeImage,accessoriesFromHtml,validRefPage,verifyFrance,technicalDocumentsFromPayload};
 };

@@ -1322,6 +1322,7 @@ function selectedImageNeedsForcedRefresh(p){
     || /^Ritmonio$/i.test(maker);
 }
 function enqueueSelectedImageSearch(p,force=selectedImageNeedsForcedRefresh(p)){
+  if(window.HydroDornbrachtTechnicalDocs?.get(p))return;
   if(p?.manufacturer==='Bette'&&p.collection==='Accessoires Bette')return;
   if(p?.manufacturer==='Dornbracht'&&p.dornbrachtConfigured&&['exact','missing'].includes(p.imageFinishMatch))return;
   if(!p?.id||p.requiredRoughIn||p.customImage||selectedImageQueued.has(p.id))return;
@@ -1583,6 +1584,34 @@ async function lookupCatalogPhoto(reference,button,key=""){
 async function enrichSelectedPhoto(id,force=false){
   const p=state.selected.find(x=>x.id===id);
   if(!p)return;
+  if(p.manufacturer==="Dornbracht"&&window.HydroDornbrachtTechnicalDocs){
+    const provider=window.HydroDornbrachtTechnicalDocs;
+    if(provider.get(p)){
+      hydrateDornbrachtPhotos([p]);
+      saveState();renderRooms();renderSelection();
+      return;
+    }
+    const exactRef=String(p.reference||"");
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),7000);
+    p.imageStatus="Vérification de la fiche Dornbracht exacte…";
+    renderRooms();
+    try{
+      const answer=await fetch('/api/dornbracht-product-media?reference='+encodeURIComponent(exactRef),{credentials:'same-origin',signal:controller.signal});
+      const media=answer.ok?await answer.json():null;
+      if(p.reference!==exactRef||!state.selected.includes(p))return;
+      if(!media?.ok||media.reference!==exactRef)throw Error('Fiche exacte indisponible');
+      if(p.customImage||p.customImageAsset?.file)p.imageStatus="Photo personnalisée conservée";
+      else if(media.image)applyExactDornbrachtPhoto(p,media.image);
+      else p.imageStatus=p.image?"Visuel existant conservé":"Visuel exact indisponible";
+      provider.apply(p,media.documents);
+      if(!p.resolvedManufacturerUrl&&media.manufacturerUrl)p.resolvedManufacturerUrl=media.manufacturerUrl;
+    }catch(e){
+      if(p.reference!==exactRef||!state.selected.includes(p))return;
+      p.imageStatus=p.image?"Visuel existant conservé · fiche indisponible":"Fiche fabricant indisponible · relance possible";
+    }finally{clearTimeout(timer);}
+    saveState();renderRooms();renderSelection();
+    return;
+  }
   if(p.manufacturer==="Galassia" && !p.customImage && window.HydroGalassiaDossierPhotos?.resolve){
     const photo=await window.HydroGalassiaDossierPhotos.resolve(p);
     if(photo?.src)Object.assign(p,window.HydroGalassiaDossierPhotos.fields(photo));
@@ -2864,6 +2893,7 @@ function applyExactDornbrachtPhoto(p,src){
    imageSource:'Dornbracht officiel · référence exacte',imageFinishMatch:'exact',imageStatus:'Photo officielle · finition exacte'});
 }
 function hydrateDornbrachtPhotos(products){
+ window.HydroDornbrachtTechnicalDocs?.hydrate(products);
  const source=window.HydroDornbrachtVerifiedTara||{};
  for(const p of products||[]){
    if(p?.manufacturer!=='Dornbracht'||p.customImage||!Object.hasOwn(source,p.reference))continue;
@@ -2890,6 +2920,7 @@ function addDornbrachtConfigured(p,requiredBody,roomId){
  const main=createSelectedProductRecord({...source,...p,purchaseDiscount:50.5},roomId);
  if(!main)throw Error('Impossible de créer le produit Dornbracht.');
  if(p.imageFinishMatch==='exact')applyExactDornbrachtPhoto(main,p.image);
+ window.HydroDornbrachtTechnicalDocs?.hydrate([main]);
  if(p.imageFinishMatch==='missing')Object.assign(main,{image:'',images:[],pdfImage:'',pdfImages:[],remoteImageUrl:'',remoteImages:[],imageFinishMatch:'missing',imageSource:'',imageStatus:'Visuel exact indisponible'});
  const records=[main];
  if(requiredBody){
@@ -4661,6 +4692,8 @@ function showView(v){
   }
 }
 function pdfPageImageProxyUrl(p,url,pageNumber=1,scale=1.8){
+  const dornbrachtLocal=window.HydroDornbrachtTechnicalDocs?.localPreview(p,url,pageNumber);
+  if(dornbrachtLocal)return dornbrachtLocal;
   const amphoraLocal=window.HydroAmphoraTechnicalDocs?.localPreview(p,url,pageNumber);
   if(amphoraLocal)return amphoraLocal;
   if(/^\/assets\/vismara\/tech-\d+\.pdf$/.test(url))return `/api/catalog-pdf-page?file=${encodeURIComponent(url)}`;
@@ -5600,9 +5633,10 @@ function buildDocument(){
      }
 
      const hotbathJpg=isHotbathDrawingJpg(p);
-     const drawingSrc=p.drawingType==="pdf"
+     const drawingLocal=window.HydroDornbrachtTechnicalDocs?.localPreview(p,p.drawingUrl,page);
+     const drawingSrc=drawingLocal||(p.drawingType==="pdf"
        ?pdfPageImageProxyUrl(p,p.drawingUrl,page,1.8)
-       :(hotbathJpg?hotbathDrawingProxyUrl(p):(/^(?:data:|blob:|\/)/i.test(String(p.drawingUrl||""))?p.drawingUrl:`/api/image-proxy?url=${encodeURIComponent(p.drawingUrl)}`));
+       :(hotbathJpg?hotbathDrawingProxyUrl(p):(/^(?:data:|blob:|\/)/i.test(String(p.drawingUrl||""))?p.drawingUrl:`/api/image-proxy?url=${encodeURIComponent(p.drawingUrl)}`)));
      const drawingFallback=hotbathJpg?p.drawingUrl:"";
 
      const drawingTitle=/zucchetti/i.test(p.manufacturer||"")

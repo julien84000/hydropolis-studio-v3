@@ -1,4 +1,4 @@
-/* Exact, reference-labelled Dornbracht France hero images checked 2026-12-08. */
+/* Exact French Dornbracht reference photos; photo-only records never validate accessories. */
 (function(entries){if(typeof module==="object"&&module.exports)module.exports=entries;if(typeof window==="object")window.HydroDornbrachtVerifiedTara=entries;})({
   "20705882-00": {
     "ok": true,
@@ -144,5 +144,135 @@
     "photoOnly": true,
     "accessories": [],
     "verifiedAt": "2026-12-08"
+  },
+  "20705782-00": {
+    "ok": true,
+    "reference": "20705782-00",
+    "image": "/dornbracht-verified/20705782-00.webp",
+    "sourceImage": "https://media.cdn.dornbracht.com/v/1NsbZ44s///fit-in:500x10000/quality:65/image.webp",
+    "manufacturerUrl": "https://www.dornbracht.com/fr-fr/produits/20705782-00/m%C3%A9langeur-lavabo-%C3%A0-3-trous-sans-garniture-d%E2%80%99%C3%A9coulement-chrome",
+    "title": "MEM Chrome : Mélangeur lavabo à 3 trous sans garniture d’écoulement",
+    "source": "Dornbracht officiel · photo de la référence",
+    "scope": "reference",
+    "photoOnly": true,
+    "accessories": [],
+    "verifiedAt": "2026-12-08"
+  },
+  "20705782-06": {
+    "ok": true,
+    "reference": "20705782-06",
+    "image": "/dornbracht-verified/20705782-06.webp",
+    "sourceImage": "https://media.cdn.dornbracht.com/v/HvdYIk8f///fit-in:500x10000/quality:65/image.webp",
+    "manufacturerUrl": "https://www.dornbracht.com/fr-fr/produits/20705782-06/m%c3%a9langeur-lavabo-%c3%a0-3-trous-sans-garniture-d%e2%80%99%c3%a9coulement-platine-bross%c3%a9",
+    "title": "MEM Platine brossé: Mélangeur lavabo à 3 trous sans garniture d’écoulement",
+    "source": "Dornbracht officiel · photo de la référence",
+    "scope": "reference",
+    "accessories": [],
+    "verifiedAt": "2026-12-08",
+    "photoOnly": true
+  },
+  "20705782-08": {
+    "ok": true,
+    "reference": "20705782-08",
+    "image": "/dornbracht-verified/20705782-08.webp",
+    "sourceImage": "https://media.cdn.dornbracht.com/v/s6O9EtWE///fit-in:500x10000/quality:65/image.webp",
+    "manufacturerUrl": "https://www.dornbracht.com/fr-fr/produits/20705782-08/m%c3%a9langeur-lavabo-%c3%a0-3-trous-sans-garniture-d%e2%80%99%c3%a9coulement-platine",
+    "title": "MEM Platine: Mélangeur lavabo à 3 trous sans garniture d’écoulement",
+    "source": "Dornbracht officiel · photo de la référence",
+    "scope": "reference",
+    "accessories": [],
+    "verifiedAt": "2026-12-08",
+    "photoOnly": true
+  },
+  "20705782-19": {
+    "ok": true,
+    "reference": "20705782-19",
+    "image": "/dornbracht-verified/20705782-19.webp",
+    "sourceImage": "https://media.cdn.dornbracht.com/v/27exYxma///fit-in:500x10000/quality:65/image.webp",
+    "manufacturerUrl": "https://www.dornbracht.com/fr-fr/produits/20705782-19/m%c3%a9langeur-lavabo-%c3%a0-3-trous-sans-garniture-d%e2%80%99%c3%a9coulement-dark-chrome",
+    "title": "MEM Dark Chrome: Mélangeur lavabo à 3 trous sans garniture d’écoulement",
+    "source": "Dornbracht officiel · photo de la référence",
+    "scope": "reference",
+    "accessories": [],
+    "verifiedAt": "2026-12-08",
+    "photoOnly": true
+  },
+  "20705782-28": {
+    "ok": true,
+    "reference": "20705782-28",
+    "image": "/dornbracht-verified/20705782-28.webp",
+    "sourceImage": "https://media.cdn.dornbracht.com/v/JbdTXr8n///fit-in:500x10000/quality:65/image.webp",
+    "manufacturerUrl": "https://www.dornbracht.com/fr-fr/produits/20705782-28/m%c3%a9langeur-lavabo-%c3%a0-3-trous-sans-garniture-d%e2%80%99%c3%a9coulement-laiton-bross%c3%a9-or-23cts-",
+    "title": "MEM Laiton brossé (Or 23cts): Mélangeur lavabo à 3 trous sans garniture d’écoulement",
+    "source": "Dornbracht officiel · photo de la référence",
+    "scope": "reference",
+    "accessories": [],
+    "verifiedAt": "2026-12-08",
+    "photoOnly": true
+  },
+  "20705782-39": {
+    "ok": true,
+    "reference": "20705782-39",
+    "image": "/dornbracht-verified/20705782-39.webp",
+    "sourceImage": "https://media.cdn.dornbracht.com/v/ZSQFC97H///fit-in:500x10000/quality:65/image.webp",
+    "manufacturerUrl": "https://www.dornbracht.com/fr-fr/produits/20705782-39/m%c3%a9langeur-lavabo-%c3%a0-3-trous-sans-garniture-d%e2%80%99%c3%a9coulement-dark-brass-bross%c3%a9-pvd-",
+    "title": "MEM Dark Brass brossé (PVD): Mélangeur lavabo à 3 trous sans garniture d’écoulement",
+    "source": "Dornbracht officiel · photo de la référence",
+    "scope": "reference",
+    "accessories": [],
+    "verifiedAt": "2026-12-08",
+    "photoOnly": true
+  },
+  "20705782-42": {
+    "ok": true,
+    "reference": "20705782-42",
+    "image": "/dornbracht-verified/20705782-42.webp",
+    "sourceImage": "https://media.cdn.dornbracht.com/v/mUIS7IfF///fit-in:500x10000/quality:65/image.webp",
+    "manufacturerUrl": "https://www.dornbracht.com/fr-fr/produits/20705782-42/m%c3%a9langeur-lavabo-%c3%a0-3-trous-sans-garniture-d%e2%80%99%c3%a9coulement-bronze-bross%c3%a9-pvd-",
+    "title": "MEM Bronze brossé (PVD): Mélangeur lavabo à 3 trous sans garniture d’écoulement",
+    "source": "Dornbracht officiel · photo de la référence",
+    "scope": "reference",
+    "accessories": [],
+    "verifiedAt": "2026-12-08",
+    "photoOnly": true
+  },
+  "20705782-46": {
+    "ok": true,
+    "reference": "20705782-46",
+    "image": "/dornbracht-verified/20705782-46.webp",
+    "sourceImage": "https://media.cdn.dornbracht.com/v/QMQSSISt///fit-in:500x10000/quality:65/image.webp",
+    "manufacturerUrl": "https://www.dornbracht.com/fr-fr/produits/20705782-46/m%c3%a9langeur-lavabo-%c3%a0-3-trous-sans-garniture-d%e2%80%99%c3%a9coulement-champagne-bross%c3%a9-or-22cts-",
+    "title": "MEM Champagne brossé (Or 22cts): Mélangeur lavabo à 3 trous sans garniture d’écoulement",
+    "source": "Dornbracht officiel · photo de la référence",
+    "scope": "reference",
+    "accessories": [],
+    "verifiedAt": "2026-12-08",
+    "photoOnly": true
+  },
+  "20705782-47": {
+    "ok": true,
+    "reference": "20705782-47",
+    "image": "/dornbracht-verified/20705782-47.webp",
+    "sourceImage": "https://media.cdn.dornbracht.com/v/Iq6CjVCE///fit-in:500x10000/quality:65/image.webp",
+    "manufacturerUrl": "https://www.dornbracht.com/fr-fr/produits/20705782-47/m%c3%a9langeur-lavabo-%c3%a0-3-trous-sans-garniture-d%e2%80%99%c3%a9coulement-champagne-or-22cts-",
+    "title": "MEM Champagne (Or 22cts): Mélangeur lavabo à 3 trous sans garniture d’écoulement",
+    "source": "Dornbracht officiel · photo de la référence",
+    "scope": "reference",
+    "accessories": [],
+    "verifiedAt": "2026-12-08",
+    "photoOnly": true
+  },
+  "20705782-99": {
+    "ok": true,
+    "reference": "20705782-99",
+    "image": "/dornbracht-verified/20705782-99.webp",
+    "sourceImage": "https://media.cdn.dornbracht.com/v/4XhPUeZG///fit-in:500x10000/quality:65/image.webp",
+    "manufacturerUrl": "https://www.dornbracht.com/fr-fr/produits/20705782-99/m%c3%a9langeur-lavabo-%c3%a0-3-trous-sans-garniture-d%e2%80%99%c3%a9coulement-dark-platinum-bross%c3%a9",
+    "title": "MEM Dark Platinum brossé: Mélangeur lavabo à 3 trous sans garniture d’écoulement",
+    "source": "Dornbracht officiel · photo de la référence",
+    "scope": "reference",
+    "accessories": [],
+    "verifiedAt": "2026-12-08",
+    "photoOnly": true
   }
 });
