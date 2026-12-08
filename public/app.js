@@ -4083,6 +4083,7 @@ function migrateLegacySbordoniGroupedConfigurations(){
 
 
 function renderRoomsCore(){
+ window.HydroAmphoraTechnicalDocs?.hydrate(state.selected);
   window.HydroBetteTechnicalDocs?.hydrate(state.selected,window.HydroBetteTechnicalIndex);
  $("#roomsEditor").innerHTML=state.rooms.map((r,ri)=>{
    let ps=state.selected.filter(p=>p.roomId===r.id && !isRecorBathLinkedAccessory(p) && !p.sbordoniConfigurationAccessory);
@@ -4641,6 +4642,8 @@ function showView(v){
   }
 }
 function pdfPageImageProxyUrl(p,url,pageNumber=1,scale=1.8){
+  const amphoraLocal=window.HydroAmphoraTechnicalDocs?.localPreview(p,url,pageNumber);
+  if(amphoraLocal)return amphoraLocal;
   if(/^\/assets\/vismara\/tech-\d+\.pdf$/.test(url))return `/api/catalog-pdf-page?file=${encodeURIComponent(url)}`;
   if(p?.technicalSheetAsset?.file || p?.installationGuideAsset?.file){
     try{const u=new URL(url,location.origin);
@@ -5447,6 +5450,7 @@ function initPresentationLayoutEditor(){
 }
 
 function buildDocument(){
+ window.HydroAmphoraTechnicalDocs?.hydrate(state.selected);
  const dossierGroups=[];
  state.rooms.forEach(room=>{
    const products=selectedProductsForDocument(room.id).filter(p=>{
@@ -5545,7 +5549,14 @@ function buildDocument(){
 
    // Optional official installation manuals.
    products.filter(p=>p.includeInstallationGuide&&installationGuideHref(p)&&(p.installationGuideAsset?.file||/\.pdf(?:\?|$)/i.test(installationGuideHref(p)))).forEach(p=>{
-     html+=technicalDocumentPage(r,p,installationGuideHref(p),"Notice d’installation",no++,1);
+     const url=installationGuideHref(p);
+     const pages=window.HydroAmphoraTechnicalDocs?.pageCount(p,'installationGuide',url)||1;
+     for(let page=1;page<=pages;page++){
+       const key=`${url}|${page}`;
+       if(pages>1&&emittedTechnicalDocs.has(key))continue;
+       if(pages>1)emittedTechnicalDocs.add(key);
+       html+=technicalDocumentPage(r,p,url,pages===1?"Notice d’installation":`Notice d’installation · ${page}/${pages}`,no++,page);
+     }
    });
 
    // Optional technical drawing pages, one page per selected product.
@@ -5556,6 +5567,17 @@ function buildDocument(){
      const key=`${p.drawingUrl}|${page}`;
      if(emittedTechnicalDocs.has(key))return;
      emittedTechnicalDocs.add(key);
+
+     const amphoraPages=window.HydroAmphoraTechnicalDocs?.pageCount(p,'drawing',p.drawingUrl)||1;
+     if(amphoraPages>1){
+       for(let n=1;n<=amphoraPages;n++){
+         const pageKey=`${p.drawingUrl}|${n}`;
+         if(n!==page&&emittedTechnicalDocs.has(pageKey))continue;
+         emittedTechnicalDocs.add(pageKey);
+         html+=technicalDocumentPage(r,p,p.drawingUrl,`Dessin technique · ${n}/${amphoraPages}`,no++,n);
+       }
+       return;
+     }
 
      const hotbathJpg=isHotbathDrawingJpg(p);
      const drawingSrc=p.drawingType==="pdf"

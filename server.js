@@ -3329,6 +3329,15 @@ async function scrapeManufacturerUncached({manufacturerUrl,reference,catalogBase
   });
 
   const isAmphora=/amphoradesign\.it/i.test(manufacturerUrl);
+  if(isAmphora){
+    // The generic parser can mistake the page's “skip to content” link for a drawing.
+    const amphora=require('./public/amphora-technical-documents');
+    const docs=amphora.lookup(reference);
+    drawing=docs.drawing;
+    installationGuide=docs.installationGuide;
+    // The labelled drawing is already the technical sheet; don't append it twice.
+    technicalSheet=null;
+  }
   const isCoalbrook=/coalbrookuk\.co\.uk/i.test(manufacturerUrl);
   const isZucchetti=/zucchettidesign\.it/i.test(manufacturerUrl);
   let exact=sorted.find(x=>x.finishMatch==="exact" &&
@@ -4253,15 +4262,23 @@ async function fetchRecorProtectedPdf(pdfUrl,productUrl){
   throw new Error(lastError);
 }
 
+const pdfRenderQueue=require('./pdf-render-queue').createPdfRenderQueue();
 app.get("/api/pdf-page-image",async(req,res)=>{
   const url=req.query.url;
   if(!url||!/^https?:\/\//i.test(url)) return res.status(400).send("URL invalide");
+  const canceled=new AbortController();
+  const onClose=()=>{if(!res.writableEnded)canceled.abort();};
+  res.once('close',onClose);
   try{
     assertAllowedHydropolisRemote(url);
+    const png=await pdfRenderQueue.run(async()=>{
+    let loadingTask,canvas;
+    try{
     const isRecorPdf=/(^|\.)recor\.pt$/i.test(new URL(url).hostname);
     const fetched=isRecorPdf
       ?await fetchRecorProtectedPdf(url,String(req.query.productUrl||""))
       :await safeRemoteGet(url,{
+        signal:canceled.signal,
         responseType:"arraybuffer",
         timeout:22000,
         maxContentLength:20*1024*1024,
@@ -4272,18 +4289,18 @@ app.get("/api/pdf-page-image",async(req,res)=>{
         }
       });
     const data=fetched.data;
-    const ct=String(fetched.contentType||fetched.headers?.["content-type"]||"");
-    if(!bufferStartsWithPdf(data) && !ct.includes("pdf")) return res.status(415).send("Ressource non PDF");
+    if(!bufferStartsWithPdf(data)){const error=new Error("Ressource non PDF");error.code="INVALID_PDF";throw error;}
 
     const [{getDocument},{createCanvas}] = await Promise.all([
       import("pdfjs-dist/legacy/build/pdf.mjs"),
       import("@napi-rs/canvas")
     ]);
 
-    const loadingTask=getDocument({
+    loadingTask=getDocument({
       data:new Uint8Array(data),
       disableWorker:true,
-      useSystemFonts:true
+      useSystemFonts:true,
+      canvasMaxAreaInBytes:32*1024*1024
     });
     const pdf=await loadingTask.promise;
     const pageNumber=Math.max(1,Math.min(Number(pdf.numPages||1),Number.parseInt(String(req.query.page||"1"),10)||1));
@@ -4292,19 +4309,28 @@ app.get("/api/pdf-page-image",async(req,res)=>{
     const askedScale=Math.max(1,Math.min(3.2,Number(req.query.scale||2.4)||2.4));
     const scale=Math.min(askedScale, 2200/Math.max(baseViewport.width,baseViewport.height));
     const viewport=page.getViewport({scale});
-    const canvas=createCanvas(Math.ceil(viewport.width),Math.ceil(viewport.height));
+    canvas=createCanvas(Math.ceil(viewport.width),Math.ceil(viewport.height));
     const ctx=canvas.getContext("2d");
     ctx.fillStyle="#fff";
     ctx.fillRect(0,0,canvas.width,canvas.height);
     await page.render({canvasContext:ctx,viewport}).promise;
-    const png=await canvas.encode("png");
+    return await canvas.encode("png");
+    }finally{
+      if(canvas){canvas.width=1;canvas.height=1;}
+      if(loadingTask)await loadingTask.destroy().catch(()=>{});
+    }
+    },canceled.signal);
+    if(res.destroyed)return;
     res.set("Content-Type","image/png");
     res.set("Cache-Control","public, max-age=86400");
     res.send(png);
   }catch(e){
+    if(canceled.signal.aborted||res.destroyed)return;
+    if(e.code==="PDF_RENDER_QUEUE_FULL")return res.set('Retry-After','5').status(503).send("Conversions PDF en cours. Réessayez dans quelques secondes.");
+    if(e.code==="INVALID_PDF")return res.status(415).send("Ressource non PDF");
     console.error("[drawing-render]",e.message);
     res.status(502).send("Impossible de convertir le drawing");
-  }
+  }finally{res.off('close',onClose);}
 });
 
 app.get("/api/hotbath-drawing-image",async(req,res)=>{
