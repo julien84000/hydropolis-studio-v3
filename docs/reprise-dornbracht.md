@@ -60,15 +60,24 @@ Ne pas modifier de projet client, ne pas lancer de test de charge en production 
 ## Fichiers, tests et prochaine action
 
 - Branche de travail : `fix/dornbracht-performance-bottleneck-2026-12-08`.
-- PR ouverte vers `main` : [#168](https://github.com/julien84000/hydropolis-studio-v3/pull/168); 13 commits, 5 fichiers touchés; aucun merge ou déploiement.
+- PR ouverte vers `main` : [#168](https://github.com/julien84000/hydropolis-studio-v3/pull/168); 15 commits, 6 fichiers touchés; aucun merge ou déploiement.
 - Version candidate : V11.64.110 (mise à jour de `package.json` et du verrou `package-lock.json` pour invalider les URL d’actifs versionnées lors d’un futur déploiement).
-- Fichiers modifiés/poussés : `public/app.js`, `tests/dornbracht-finish-browser.js`, `package.json`, `package-lock.json`, `docs/reprise-dornbracht.md`.
+- Fichiers modifiés/poussés : `public/app.js`, `tests/dornbracht-finish-browser.js`, `tests/v11.58-dornbracht.test.js`, `package.json`, `package-lock.json`, `docs/reprise-dornbracht.md`.
 - Correctif : Dornbracht sort de la file générique d’images automatiques du catalogue. Les références préparées gardent leur visuel exact depuis `HydroDornbrachtPreparedPhotos`; aucune requête fabricant générique n’est lancée en défilant les cartes. Une référence absente garde le bouton de recherche manuelle et le configurateur continue à demander la photo exacte du SKU sélectionné.
 - Contrôles préservés dans le code : la photo exacte et la validation des accessoires restent des voies distinctes; l’ajout ne contourne pas « Vérifier avant ajout ». Navigation, prix et finitions restent accessibles si le fournisseur échoue; dessins, fiches, données tarifaires et exports n’ont pas été modifiés.
 - Test ajouté au script `npm run test:browser` : filtrer les appels génériques Dornbracht, parcourir VAIA → MEM dans une même fenêtre avec les API fabricant simulées à 503, vérifier l’absence de photo VAIA sur MEM, les prix/finitions/navigation, le bouton de vérification et le blocage de l’ajout après échec fabricant. Le test écrit aussi dans le journal CI les délais locaux (interface, première vignette, source exacte, image décodée, placeholder hors ligne et état d’échec de vérification); ces temps de fixture ne sont pas des mesures Render.
-- Vérification exécutée avant PR : parse Node de `public/app.js` et `tests/dornbracht-finish-browser.js` (OK); scripts/package parsés avec version 11.64.110 et nouveau test browser inclus. Aucun test applicatif complet lancé à ce stade : le dépôt n’est pas présent dans le workspace local; le contrôle GitHub Actions est la prochaine vérification.
-- À lancer sur la PR : `npm run check`, `npm test`, `npm run build`, puis `npm run test:browser` via Actions. Les chemins de dessin, fiches et exports ne sont pas modifiés dans ce correctif.
+- Vérification pré-PR : parse Node de `public/app.js` et `tests/dornbracht-finish-browser.js` (OK); scripts/package parsés avec version 11.64.110 et nouveau test browser inclus. La première validation GitHub Actions (Release validation #1086) a exécuté 172 tests : 171 réussis, un échec ancien testant encore que Dornbracht soit éligible au scrape automatique. Échec précis : assertion obsolète dans `tests/v11.58-dornbracht.test.js`, sans échec fonctionnel du nouveau parcours.
+- Correction poussée dans `tests/v11.58-dornbracht.test.js` : l’ancien test vérifie désormais que Dornbracht est exclu de `automaticImageEligible`, en cohérence avec la correction. Les workflows relancés sur le SHA `76f96d85592dbabe0ba7c70c77b06fb353933b18` : Release validation #1087 (run `48100558306`) et stockage articles/photos #22 (run `48100558248`), tous deux en cours au moment de la passation. Les chemins de dessin, fiches et exports ne sont pas modifiés.
 - Après-correction, mesure locale simulée : en attente de CI. Mesure réelle de production impossible sans déploiement; aucune publication, fusion, modification Render, test de charge en production ni changement de forfait n’a été effectué.
 - Temps avant correction en production : VAIA exacte 13,8 s observés; MEM 20713782-46 toujours sur l’ancien fichier après 10 s; première vignette VAIA 421 ms en passe chaude; « Vérifier avant ajout » 4,659 s; Coalbrook DO1003 Chrome exact 47 ms, passe chaude.
 - Prochaine action exacte : lire les résultats Actions de la PR #168, corriger toute régression et compléter cette passation avec les temps du journal CI. Ne pas fusionner ni déployer avant accord.
 
+
+
+## Mise à jour — validation CI
+
+- La PR est ouverte, non fusionnée et non déployée. Head actuel : `76f96d85592dbabe0ba7c70c77b06fb353933b18`.
+- Le test d’intégration de navigateur ajouté est exécuté par `npm run test:browser` dans le workflow Release validation. Il journalise les délais de fixture locale pour l’interface, la première vignette, la photo exacte, l’image décodée, le mode hors ligne et l’échec du contrôle accessoires. Ces durées ne représentent pas l’application Render.
+- À la dernière vérification, les Actions #1087 (Release validation) et #22 (Free article and photo storage regression) étaient en cours sur le head actuel. Lire leurs résultats avant de conclure, puis reporter les mesures locales du navigateur et toute limite CI dans la PR.
+- Aucun re-test post-correction sur Render n’est possible sans déployer; l’URL publique reste V11.64.109. Aucun merge, déploiement, test de charge en production ni changement de forfait Render n’a été effectué.
+- Prochaine action exacte : récupérer la sortie complète des deux workflows sur ce SHA, confirmer le succès des contrôles et extraire les temps du parcours navigateur. Mettre ensuite à jour cette passation et la description de la PR avec ces résultats; ne pas fusionner ni déployer avant accord.
