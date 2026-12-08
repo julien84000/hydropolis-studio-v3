@@ -3,6 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const {load}=require('../scripts/audit-brand-pricing');
 const publicRoot=path.join(__dirname,'..','public');
 const ctx={window:{},Map,Uint8Array};
+vm.runInNewContext(fs.readFileSync(path.join(publicRoot,'bette-official-navigation.js'),'utf8'),ctx);
 vm.runInNewContext(fs.readFileSync(path.join(publicRoot,'brand-configurators.js'),'utf8'),ctx);
 const api=ctx.window.HydroBrandCatalogs;
 

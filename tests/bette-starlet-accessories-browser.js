@@ -34,7 +34,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   await option('handles').selectOption('B090-901');
   await option('frame').selectOption('Z13');
   const drains=page.locator('input[data-bette-accessory="spillover"]');
-  assert.deepEqual(await drains.evaluateAll(els=>els.map(x=>x.value).sort()),['','B640-440','B641-440']);
+  assert.deepEqual(await drains.evaluateAll(els=>els.map(x=>x.value).sort()),['','B531-901','B602-901','B606-901','B619-901','B620-901','B640-440','B641-440']);
   const drainPhoto=page.locator('.bette-drain-card img[src="/bette-drains/B640.jpg"]');
   await drainPhoto.scrollIntoViewIfNeeded();
   await page.waitForFunction(()=>document.querySelector('.bette-drain-card img[src="/bette-drains/B640.jpg"]')?.naturalWidth>0);

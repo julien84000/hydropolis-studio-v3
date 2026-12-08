@@ -184,22 +184,26 @@
     design:{image:'https://content.my-bette.com/content_pics/Produkte/Designlinien/4_BetteComodo/6762/image-thumb__6762__NavigationTeaserImage/Bette_Badelemente_Designlinien_BetteComodo_Header~-~media--cac93fe4--query.3838fb53.webp',alt:'Design Bette · illustration de gamme'},
     news:{image:'https://content.my-bette.com/content_pics/Produkte/Neuheiten/2021/23517/image-thumb__23517__NavigationTeaserImage/Bette_Badelemente_Neuheiten2021_BetteAir~-~media--cac93fe4--query.3d04000d.webp',alt:'BetteAir · illustration de nouveauté'}
   });
-  const bettePhotoHtml=id=>{const m=BETTE_MEDIA[id];return m?
-    '<img class="bette-category-photo" src="'+esc(m.image)+'" alt="'+esc(m.alt)+'" loading="lazy" decoding="async">':'';};
+  const betteNavigation=()=>root.HydroBetteOfficialNavigation||{};
+  const betteCategoryRecord=id=>betteNavigation().categories?.[id]||null;
+  const betteFacetRecord=slug=>betteNavigation().facets?.[slug]||null;
+  const bettePhotoHtml=(id,facet)=>{const m=BETTE_MEDIA[id],official=facet||betteCategoryRecord(id);
+    const src=trustedImage(official?.image)||m?.image;
+    return src?'<img class="bette-category-photo" src="'+esc(src)+'" alt="'+esc(official?.image?official.label||m?.alt:m?.alt)+'" loading="lazy" decoding="async">':'';};
   // Supplier tariff groups rarely include photos; choose official model-level assets
   // from the indexed manufacturer gallery, then a disclosed category illustration.
   const betteFamilyMedia=g=>root.HydroBetteFamilyGallery?.resolve(g?.family||g?.id,betteType(g))||null;
-  const betteGroupCard=g=>{
+  const betteGroupCard=(g,official)=>{
     const familyPhoto=betteFamilyMedia(g),imported=trustedImage(g?.image),category=betteType(g);
     const fallback=trustedImage(BETTE_MEDIA[category]?.image||BETTE_MEDIA.design.image);
-    const src=imported||trustedImage(familyPhoto?.image)||fallback;
-    const scope=imported?'Visuel catalogue · finition illustrative':
+    const src=trustedImage(official?.image)||imported||trustedImage(familyPhoto?.image)||fallback;
+    const scope=official?.image?'Photo fabricant · modèle / famille':imported?'Visuel catalogue · finition illustrative':
       familyPhoto?'Photo fabricant · modèle / famille':'Illustration de catégorie · famille non vérifiée';
-    return '<button type="button" class="bette-family-card" data-bette-group="'+esc(g.id)+'">'+
+    return '<button type="button" class="bette-family-card" data-bette-group="'+esc(g.id)+'"'+(official?.id?' data-bette-official-model="'+esc(official.id)+'"':'')+'>'+
       '<img class="bette-group-photo" data-bette-group-image src="'+esc(src)+'" data-bette-fallback="'+esc(fallback)+'"'+
       ' alt="Illustration '+esc(g.family||g.id)+'" loading="lazy" decoding="async">'+
-      '<span class="bette-family-card-copy"><b>'+esc(g.family||g.id)+'</b>'+
-      '<small>'+((g.variants||[]).length)+' variantes tarifées</small>'+
+      '<span class="bette-family-card-copy"><b>'+esc(official?.name||g.family||g.id)+'</b>'+
+      '<small>'+((g.variants||[]).every(v=>v.tariffStatus==='unconfirmed-2027')?'Tarif 2027 non confirmé':'Configurer le modèle')+'</small>'+
       '<small class="bette-group-scope">'+esc(scope)+'</small></span></button>';
   };
   const wireBetteFamilyImages=container=>{
@@ -220,35 +224,32 @@
     });
   };
   function betteType(g){
-   const v=g?.variants?.[0]||{};
-   const words=[v.category,g.category,v.type,g.type,v.designation,g.family].filter(Boolean).join(' ').toLowerCase();
-   if(/receveur|douche|shower|betteair/.test(words))return 'showers';
-   if(/baignoire|bain|bath|balnéo/.test(words))return 'baths';
-   if(/vasque|lavabo|lavatory|washbasin|basin/.test(words))return 'basins';
-   if(/accessoire|vidage|encastrement|equipement|pieds|support/.test(words))return 'equipment';
+   const official=betteNavigation().typeByGroup?.[g?.id];
+   if(official)return official;
+   // Only explicit catalogue category labels, never product wording such as
+   // « baignoire-douche » or an installation accessory in a description.
+   const cls=String(g?.category||g?.variants?.[0]?.category||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+   if(/^receveurs?(?: de douche)?$|^shower trays?$/.test(cls))return 'showers';
+   if(/^baignoires?(?: et balneo)?$|^bathtubs?$/.test(cls))return 'baths';
+   if(/^vasques?$|^lavabos?$|^washbasins?$/.test(cls))return 'basins';
+   if(/^accessoires?$|^equipement(?: et encastrement)?$/.test(cls))return 'equipment';
    return 'unclassified';
   }
-  // A supplier tariff family is filtered into an official facet only when
-  // its own name explicitly establishes the match. No shape/type inference
-  // from photographs or neighbouring products.
-  const BETTE_FACET_MATCH={
-    'vasques-a-encastrer':/vasque.*encastr/i,
-    'vasques-sous-plan':/vasque.*sous.plan/i,
-    'vasques-murales':/vasque.*mural/i,
-    'vasques-a-poser':/vasque.*poser/i,
-    'vasques-en-ilot':/vasque.*ilot/i,
-    'vasques-rondes':/vasque.*rond/i,
-    'vasques-rectangulaires-ou-carrees':/vasque.*(?:rectang|carre)/i,
-    'baignoires-compactes':/compact/i,
-    'baignoire-douche':/bain.*douche/i,
-    'bettesuno':/^bettesuno/i,'betteart':/^betteart/i,'bettelux':/^bettelux/i,
-    'betteloft':/^betteloft/i,'bettecomodo':/^bettecomodo/i,'betteone':/^betteone/i
+  const betteFacetMatches=(g,slug)=>!!betteFacetRecord(slug)?.models?.some(id=>
+    betteNavigation().models?.[id]?.hits?.includes(g?.id));
+  const betteListedModels=(record,groups)=>{
+    const byId=new Map(groups.map(g=>[g.id,g]));
+    return (record?.models||[]).map(id=>betteNavigation().models?.[id]).filter(Boolean).map(model=>{
+      const list=(model.hits||[]).filter(id=>byId.has(id));
+      return {...model,groups:list.map(id=>byId.get(id))};
+    });
   };
-  const betteFacetMatches=(g,slug)=>{
-    const pattern=BETTE_FACET_MATCH[slug];
-    if(!pattern)return false;
-    const name=String(g?.family||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-    return pattern.test(name);
+  const betteUnpricedCard=(model,category)=>{
+    const fallback=trustedImage(BETTE_MEDIA[category]?.image);
+    const src=trustedImage(model.image)||fallback;
+    return '<a class="bette-family-card bette-unpriced-card" data-bette-unpriced href="'+esc(model.page)+'" target="_blank" rel="noopener noreferrer">'+
+      (src?'<img class="bette-group-photo" data-bette-group-image src="'+esc(src)+'" data-bette-fallback="'+esc(fallback)+'" alt="" loading="lazy" decoding="async">':'')+
+      '<span class="bette-family-card-copy"><b>'+esc(model.name)+'</b><small>Non chiffrable dans Hydropolis</small><small class="bette-group-scope">Fiche officielle Bette ↗</small></span></a>';
   };
   const CARRODRAIN_TREE=[
    {id:'Essentials',name:'Essentials',description:'Caniveaux et siphons essentiels'},
@@ -414,6 +415,7 @@
   const BETTE_DRAIN_PHOTOS=new Set('B524 B525 B568 B577 B580 B581 B594 B597 B598 B599 B600 B601 B602 B603 B604 B605 B606 B607 B616 B631 B637 B638 B640 B641 B642 B643'.split(' '));
   const betteDrainPhoto=reference=>{
     const ref=String(reference||'').match(/^(B\d{3})(?:-|$)/i)?.[1]?.toUpperCase();
+    if(['B531','B619','B620'].includes(ref))return '/bette-drains/'+ref+'.webp';
     return BETTE_DRAIN_PHOTOS.has(ref)?'/bette-drains/'+ref+'.jpg':'';
   };
   const BETTE_DRAIN_PLANS=new Set('B580 B581 B616 B640 B641 B642 B643'.split(' '));
@@ -423,6 +425,16 @@
   }
   function betteDrainSurface(item){
     return String(item?.surfaceCode??({AX:'AS',AY:'AE'}[String(item?.reference||'').match(/^B\d{3}-\d{3}(AX|AY)$/i)?.[1]?.toUpperCase()]||''));
+  }
+  const BETTE_CLASSIC_CHROME=new Set(['B531','B600','B601','B602','B603','B604','B605','B606','B607','B619','B620']);
+  function betteClassicChrome(item){
+    const ref=String(item?.reference||'');
+    return betteDrainColor(item)==='901'&&BETTE_CLASSIC_CHROME.has(ref.split('-')[0]);
+  }
+  function betteDrainFills(item){
+    const base=String(item?.reference||'').split('-')[0];
+    return ['B531','B604','B605','B606','B607','B616','B620','B641','B643'].includes(base)||
+      /remplissage|fontaine/i.test(String(item?.label||''));
   }
   function betteDrainMatches(item,color,surface,surfaceSensitive){
     if(!item||!color||betteDrainColor(item)!==color)return false;
@@ -450,7 +462,8 @@
     for(const key of Object.keys(BETTE_ACCESSORY_GROUPS)){
       const codes=model.categories[key]||[];
       available[key]=codes.filter(code=>data.items?.[code]&&!(whirl&&(key==='spillover'||code==='B23-1500'))&&
-        (key!=='spillover'||betteDrainMatches(data.items[code],parts.colorCode,coating,surfaceSensitive)));
+        (key!=='spillover'||betteDrainMatches(data.items[code],parts.colorCode,coating,surfaceSensitive)||
+          (!surfaceSensitive&&betteClassicChrome(data.items[code]))));
       // Factory suffix composition is applied only when its manufacturer order is verified.
       if(!isStarlet&&!model.factoryOptionsVerified)available[key]=available[key].filter(code=>validFactoryOption(data.items[code]));
       if(key==='mountsupport')selected[key]=Array.isArray(requested[key])?
@@ -479,14 +492,21 @@
       if(!choices.length)return '<p><b>'+esc(label)+'</b> · '+(key==='spillover'?(plan.whirl?'Inclus dans le système balnéo':'Aucun vidage assorti vérifié pour cette configuration'):(key==='handles'&&!plan.isStarlet&&(plan.model.categories.handles||[]).length?'Choisissez d’abord une référence avec perçage pour poignée':'Aucune option vérifiée pour cet article'))+'</p>';
       if(key==='spillover'){
         const current=plan.selected[key]||'';
-        return '<fieldset class="bette-drain-field"><legend>'+esc(label)+' · finition '+esc(plan.colorCode)+'</legend><div class="bette-drain-grid">'+
-         '<label class="bette-drain-card"><input type="radio" name="bette-drain" data-bette-accessory="spillover" value=""'+(!current?' checked':'')+'><span>Sans vidage ajouté</span></label>'+
-         choices.map(code=>{
-           const item=data.items[code],photo=betteDrainPhoto(item.reference),drawing=betteDrainPlan(item.reference);
-           return '<label class="bette-drain-card"><input type="radio" name="bette-drain" data-bette-accessory="spillover" value="'+esc(code)+'"'+(current===code?' checked':'')+'>'+
+        const card=code=>{
+          const item=data.items[code],photo=betteDrainPhoto(item.reference),drawing=betteDrainPlan(item.reference);
+          const shade=betteDrainColor(item)==='901'?'Chromé · 901':('Assorti · '+plan.colorCode);
+          return '<label class="bette-drain-card"><input type="radio" name="bette-drain" data-bette-accessory="spillover" value="'+esc(code)+'"'+(current===code?' checked':'')+'>'+
             ((photo||drawing)?'<span class="bette-drain-figures">'+(photo?'<img loading="lazy" src="'+esc(photo)+'" alt="Photo du mécanisme '+esc(item.reference)+'">':'')+(drawing?'<img loading="lazy" src="'+esc(drawing)+'" alt="Schéma coté '+esc(item.reference)+'">':'')+'</span>':'')+
-            '<span><b>'+esc(item.label)+'</b><small>'+esc(item.reference)+' · '+esc(money(item.price))+' HT</small></span></label>';
-         }).join('')+'</div><small>La photo officielle montre le mécanisme. Le coloris commandé est celui de la référence affichée.</small></fieldset>';
+            '<span><b>'+esc(item.label)+'</b><small>'+esc(shade)+'</small><small>'+esc(item.reference)+' · '+esc(money(item.price))+' HT</small></span></label>';
+        };
+        const drainGroups=[[false,'Évacuation et trop-plein'],[true,'Avec remplissage']].map(([fill,title])=>{
+          const refs=choices.filter(code=>betteDrainFills(data.items[code])===fill)
+            .sort((a,b)=>Number(betteDrainColor(data.items[a])==='901')-Number(betteDrainColor(data.items[b])==='901'));
+          return refs.length?'<h4 class="bette-drain-title">'+esc(title)+'</h4><div class="bette-drain-grid">'+refs.map(card).join('')+'</div>':'';
+        }).join('');
+        return '<fieldset class="bette-drain-field"><legend>'+esc(label)+'</legend>'+
+         '<label class="bette-drain-none"><input type="radio" name="bette-drain" data-bette-accessory="spillover" value=""'+(!current?' checked':'')+'><span>Sans vidage ajouté</span></label>'+
+         drainGroups+'<small>Seuls les vidages assortis et les compatibles proposés en chromé sont affichés. Les photos montrent le mécanisme ; la référence indique la finition commandée.</small></fieldset>';
       }
       if(key==='mountsupport')return '<fieldset class="bette-swatch-panel"><legend>'+esc(label)+'</legend>'+
         choices.map(code=>'<label class="brand-accessory-option"><input type="checkbox" data-bette-accessory="'+key+'" value="'+esc(code)+'"'+(plan.selected[key].includes(code)?' checked':'')+'>'+esc(display(data.items[code]))+'</label>').join('')+
@@ -505,7 +525,7 @@
     const selected=original.variant;
     const draft={group:original.group?.id||p?.configGroup||'',model:selected?.model||'',dim:selected?dimLabel(selected):'',color:betteColorKey(selected),option:selected?.option||'Standard',reference:selected?.reference||''};
     if(!groups.some(g=>g.id===draft.group))draft.group=groups.find(g=>g.family===p?.collection)?.id||groups[0].id;
-    let overlay,step='families',kind='showers',groupSection='all',activeVisualRef='',accessoryDraft={...(p?.betteConfiguration?.accessories||{})},accessoryFamily='';
+    let overlay,step='families',kind='showers',groupSection='all',activeListedModel=null,visibleGroupIds=null,returnFromConfig=null,activeVisualRef='',accessoryDraft={...(p?.betteConfiguration?.accessories||{})},accessoryFamily='';
     const modelPhotos=new Map(),exactImages=new Map();
     const betteModelName=(g,v)=>{
       const byVariant=String(v?.model||'').trim(),byFamily=String(g?.family||'').trim();
@@ -570,63 +590,79 @@
       overlay=overlay||mount(shell('Bette',content));overlay.innerHTML=shell('Bette',content);
       overlay.querySelector('.brand-config-close').onclick=close;overlay.querySelector('.brand-config-cancel').onclick=close;overlay.querySelector('.brand-config-confirm').style.display='none';
       overlay.querySelectorAll('[data-bette-family]').forEach(x=>x.onclick=()=>{kind=x.dataset.betteFamily;groupSection='all';openSections()});
-      overlay.querySelector('[data-bette-restore]')?.addEventListener('click',()=>{step='config';render()});
+      overlay.querySelector('[data-bette-restore]')?.addEventListener('click',()=>{activeListedModel=null;visibleGroupIds=null;returnFromConfig=openFamilies;step='config';render()});
     };
-    const openFacet=(section,slug,label)=>{
-      step='facet';const cat=category(kind);
-      const all=kind==='design'?groups:groups.filter(g=>betteType(g)===kind),matching=all.filter(g=>betteFacetMatches(g,slug)),verified=matching.length>0;
-      const shown=verified?matching:all;
-      const subtitle=verified?'Le nom fabricant permet de retrouver '+matching.length+' famille(s) de cette sous-catégorie. Les autres familles restent dans le catalogue général.':
-       'Le tarif ne contient pas de balise certifiant ce sous-filtre. Voici les familles de la catégorie principale, sans prétendre à un filtrage exact.';
-      const content='<div class="brand-path"><button type="button" data-bette-back="sections">'+esc(cat.name)+'</button><span>›</span><b>'+esc(label)+'</b></div>'+
-        '<p class="brand-note">'+esc(subtitle)+'</p><div class="brand-category-grid">'+shown.map(g=>
-        betteGroupCard(g)).join('')+'</div>'+
-        '<a class="brand-site-link" href="'+esc(cat.url+'/'+slug)+'" target="_blank" rel="noopener noreferrer">Voir cette sous-catégorie sur le site officiel</a>';
+    const displayListed=(rows,cid)=>rows.map(m=>m.groups.length?
+      m.groups.map(g=>betteGroupCard(g,m)).join(''):betteUnpricedCard(m,cid)).join('');
+    const bindGroups=(ids,back)=>overlay.querySelectorAll('[data-bette-group]').forEach(x=>x.onclick=()=>{
+      if(draft.group!==x.dataset.betteGroup){draft.group=x.dataset.betteGroup;draft.model=draft.dim=draft.color=draft.option=draft.reference='';}
+      activeListedModel=betteNavigation().models?.[x.dataset.betteOfficialModel]||null;
+      visibleGroupIds=activeListedModel?.hits?.filter(id=>ids.includes(id))||ids;
+      returnFromConfig=back;step='config';render();
+    });
+    const showNavigation=(content,back)=>{
       overlay=overlay||mount(shell('Bette',content));overlay.innerHTML=shell('Bette',content);
       overlay.querySelector('.brand-config-close').onclick=close;overlay.querySelector('.brand-config-cancel').onclick=close;
       overlay.querySelector('.brand-config-confirm').style.display='none';
       wireBetteFamilyImages(overlay);
-      overlay.querySelector('[data-bette-back]').onclick=openSections;
-      overlay.querySelectorAll('[data-bette-group]').forEach(x=>x.onclick=()=>{
-        if(draft.group!==x.dataset.betteGroup){draft.group=x.dataset.betteGroup;draft.model=draft.dim=draft.color=draft.option=draft.reference='';}
-        step='config';render()
-      });
+      overlay.querySelector('[data-bette-back]').onclick=back;
+    };
+    const openFacet=(section,slug,label)=>{
+      step='facet';const cat=category(kind),record=betteFacetRecord(slug);
+      const listed=betteListedModels(record,groups),ids=listed.flatMap(x=>x.groups.map(g=>g.id));
+      const title=record?.label||label;
+      const subtitle=record?.listVerified?listed.length+' modèle(s) listé(s) sur la page française Bette.':
+        'La liste de modèles de cette sous-catégorie n’a pas pu être confirmée.';
+      const content='<div class="brand-path"><button type="button" data-bette-back="sections">'+esc(cat.name)+'</button><span>›</span><b>'+esc(title)+'</b></div>'+
+        '<div class="bette-section-heading">'+bettePhotoHtml(cat.id,record)+'<div><h3>'+esc(title)+'</h3><p class="brand-note">'+esc(subtitle)+'</p></div></div>'+
+        (listed.length?'<div class="brand-category-grid">'+displayListed(listed,cat.id)+'</div>':
+          '<p class="brand-note" role="status">Aucun modèle confirmé pour ce filtre.</p>')+
+        '<a class="brand-site-link" href="'+esc(record?.url||cat.url+'/'+slug)+'" target="_blank" rel="noopener noreferrer">Voir cette sous-catégorie sur le site officiel</a>';
+      showNavigation(content,openSections);
+      bindGroups(ids,()=>openFacet(section,slug,label));
     };
     const openSections=()=>{
-      step='sections';const cat=category(kind);
-      const designSlugs=BETTE_TREE.find(x=>x.id==='design')?.sections?.[0]?.items.map(x=>x[1])||[];
-      const dataGroups=kind==='design'?groups.filter(g=>designSlugs.some(slug=>betteFacetMatches(g,slug))):groups.filter(g=>betteType(g)===kind);
-      const sections=cat.sections.map(x=>'<section class="brand-official-facets"><h3>'+esc(x.name)+'</h3><div class="brand-official-links">'+x.items.map(([name,slug])=>
-         '<button type="button" data-bette-facet="'+esc(slug)+'" data-bette-facet-group="'+esc(x.name)+'">'+esc(name)+'</button>').join('')+'</div></section>').join('');
+      step='sections';const cat=category(kind),official=betteCategoryRecord(kind);
+      const idsOfFacets=cat.sections.flatMap(s=>s.items.map(x=>x[1]));
+      const curated=kind==='design'?{models:[...new Set(idsOfFacets.flatMap(slug=>betteFacetRecord(slug)?.models||[]))]}:official;
+      const listed=betteListedModels(curated,groups),ids=listed.flatMap(x=>x.groups.map(g=>g.id));
+      const sections=cat.sections.map(x=>'<section class="brand-official-facets"><h3>'+esc(x.name)+'</h3><div class="brand-official-links">'+x.items.map(([name,slug])=>{
+         const record=betteFacetRecord(slug);
+         return '<button type="button" data-bette-facet="'+esc(slug)+'" data-bette-facet-group="'+esc(x.name)+'">'+esc(name)+
+           (record?.listVerified?'<small>'+record.models.length+'</small>':'')+'</button>';
+      }).join('')+'</div></section>').join('');
       const content='<div class="brand-path"><button data-bette-back="families">Produits</button><span>›</span><b>'+esc(cat.name)+'</b></div>'+
         '<div class="bette-section-heading">'+bettePhotoHtml(cat.id)+'<div><h3>'+esc(cat.name)+'</h3>'+
-        '<p class="brand-note">Parcours par type, forme et famille. Si le tarif ne précise pas une classification, aucune correspondance non vérifiée n’est inventée à partir des photographies.</p>'+
-        '<small>Visuels produits récupérés automatiquement depuis les fiches du fabricant ; les rendus 3D exacts sont intégrés uniquement après contrôle référence / dimensions / couleur.</small></div></div>'+sections+
-        '<div class="brand-official-facets"><h3>Familles tarifées disponibles</h3><p class="brand-note">'+dataGroups.length+' familles classées à partir de la catégorie fournisseur.</p><div class="brand-category-grid">'+dataGroups.map(g=>
-         betteGroupCard(g)).join('')+
-         '<button type="button" data-bette-unclassified><b>Autres références du tarif</b><small>Familles sans classement constructeur certifié</small></button></div></div>'+
-         '<a class="brand-site-link" href="'+esc(cat.url)+'" target="_blank" rel="noopener noreferrer">Voir '+esc(cat.name)+' chez Bette</a>';
-      overlay=overlay||mount(shell('Bette',content));overlay.innerHTML=shell('Bette',content);
-      overlay.querySelector('.brand-config-close').onclick=close;overlay.querySelector('.brand-config-cancel').onclick=close;overlay.querySelector('.brand-config-confirm').style.display='none';
-      wireBetteFamilyImages(overlay);
-      overlay.querySelector('[data-bette-back]').onclick=openFamilies;
-      overlay.querySelectorAll('[data-bette-facet]').forEach(button=>button.onclick=()=>openFacet(button.dataset.betteFacetGroup,button.dataset.betteFacet,button.textContent));
-      overlay.querySelectorAll('[data-bette-group]').forEach(x=>x.onclick=()=>{if(draft.group!==x.dataset.betteGroup){draft.group=x.dataset.betteGroup;draft.model=draft.dim=draft.color=draft.option=draft.reference='';}step='config';render()});
-      overlay.querySelector('[data-bette-unclassified]').onclick=()=>{step='unclassified';openUnclassified()};
+        '<p class="brand-note">Modèles et filtres repris des pages officielles Bette France.</p>'+
+        '<small>Les photos de cette page illustrent les gammes. Le visuel d’une finition n’est présenté comme exact qu’après vérification.</small></div></div>'+sections+
+        '<div class="brand-official-facets"><h3>Modèles du site Bette France</h3>'+
+         (listed.length?'<div class="brand-category-grid">'+displayListed(listed,cat.id)+'</div>':
+          '<p class="brand-note">Pas de liste de modèles vérifiée pour cette rubrique.</p>')+
+         '<button type="button" class="brand-restore-sku" data-bette-unclassified>Autres références du tarif · hors listes vérifiées</button></div>'+
+         '<a class="brand-site-link" href="'+esc(official?.url||cat.url)+'" target="_blank" rel="noopener noreferrer">Voir '+esc(cat.name)+' chez Bette</a>';
+      showNavigation(content,openFamilies);
+      overlay.querySelectorAll('[data-bette-facet]').forEach(button=>button.onclick=()=>openFacet(button.dataset.betteFacetGroup,button.dataset.betteFacet,
+        cat.sections.flatMap(x=>x.items).find(([,slug])=>slug===button.dataset.betteFacet)?.[0]||button.textContent));
+      bindGroups(ids,openSections);
+      overlay.querySelector('[data-bette-unclassified]').onclick=openUnclassified;
     };
     const openUnclassified=()=>{
-      const unknown=groups.filter(g=>betteType(g)==='unclassified');
+      step='unclassified';
+      const listed=new Set(Object.values(betteNavigation().models||{}).flatMap(m=>m.hits||[]));
+      const unknown=groups.filter(g=>!listed.has(g.id));
       const content='<div class="brand-path"><button data-bette-back="sections">Produits</button><span>›</span><b>Autres références du tarif</b></div>'+
-       '<p class="brand-note">Familles sans catégorie attestée par le tarif. Elles restent accessibles sans attribution fictive à une rubrique du site.</p>'+
-       '<div class="brand-category-grid">'+unknown.map(betteGroupCard).join('')+'</div>';
+       '<p class="brand-note">Références du tarif qui ne sont pas rattachées à un modèle des listes Bette France, par exemple certaines variantes d’installation.</p>'+
+       '<div class="brand-category-grid">'+unknown.map(g=>betteGroupCard(g)).join('')+'</div>';
       overlay=overlay||mount(shell('Bette',content));overlay.innerHTML=shell('Bette',content);
       overlay.querySelector('.brand-config-close').onclick=close;overlay.querySelector('.brand-config-cancel').onclick=close;overlay.querySelector('.brand-config-confirm').style.display='none';
       wireBetteFamilyImages(overlay);
       overlay.querySelector('[data-bette-back]').onclick=openSections;
-      overlay.querySelectorAll('[data-bette-group]').forEach(x=>x.onclick=()=>{if(draft.group!==x.dataset.betteGroup){draft.group=x.dataset.betteGroup;draft.model=draft.dim=draft.color=draft.option=draft.reference='';}step='config';render()});
+      bindGroups(unknown.map(g=>g.id),openUnclassified);
     };
     const render=()=>{
-      const g=groups.find(x=>x.id===draft.group)||groups[0],all=g.variants||[];
+      const g=groups.find(x=>x.id===draft.group)||groups[0];
+      const verifiedArticles=activeListedModel?.articlesByGroup?.[g.id];
+      const all=(g.variants||[]).filter(v=>!verifiedArticles||verifiedArticles.includes(v.reference.slice(0,4)));
       const models=uniq(all.map(v=>v.model));draft.model=chosen(draft.model,models);let rows=all.filter(v=>v.model===draft.model);
       const dims=uniq(rows.map(dimLabel));draft.dim=chosen(draft.dim,dims);rows=rows.filter(v=>dimLabel(v)===draft.dim);
       const byColor=new Map(rows.map(v=>{const c=betteColorChoice(v);return [c.key,c]}));
@@ -646,12 +682,12 @@
       const body=`<div class="brand-path"><button class="bette-back-to-families" type="button">← Familles</button><span>›</span><b>${esc(g.family)}</b></div>
       <div class="bette-config-header"><div><strong>${esc(g.family||g.id)}</strong><small>Modèle → dimensions → couleur → options → référence fabricant.</small></div>
       <small>Visuel constructeur importé automatiquement · rendu exact si la configuration est vérifiée</small></div>
-      <div class="recor-config-section"><div class="recor-config-title"><b>1. Produit</b><span>Famille Bette</span></div><div class="v1146-field-grid">${field('bcGroup','Produit',groups.map(x=>x.id),g.id,id=>groups.find(x=>x.id===id)?.family||id)}${field('bcModel','Version',models,draft.model)}${field('bcDim','Dimensions',dims,draft.dim)}${field('bcColor','Couleur',colors,draft.color,c=>byColor.get(c).title)}${accessoryPlan?.isStarlet?'':(accessoryPlan?'':field('bcOption','Option / équipement',opts,draft.option))+field('bcRef','Référence fabricant',refs,draft.reference)}</div>${betteColorChoices([...byColor.values()],draft.color)}</div>
+      <div class="recor-config-section"><div class="recor-config-title"><b>1. Produit</b><span>Famille Bette</span></div><div class="v1146-field-grid">${field('bcGroup','Produit',(visibleGroupIds?.includes(g.id)?visibleGroupIds:groups.map(x=>x.id)),g.id,id=>groups.find(x=>x.id===id)?.family||id)}${field('bcModel','Version',models,draft.model)}${field('bcDim','Dimensions',dims,draft.dim)}${field('bcColor','Couleur',colors,draft.color,c=>byColor.get(c).title)}${accessoryPlan?.isStarlet?'':(accessoryPlan?'':field('bcOption','Option / équipement',opts,draft.option))+field('bcRef','Référence fabricant',refs,draft.reference)}</div>${betteColorChoices([...byColor.values()],draft.color)}</div>
       ${accessoryPlan?'<section class="recor-config-section"><div class="recor-config-title"><b>2. '+(accessoryPlan.isStarlet?'Surfaces':'Variante du produit')+'</b><span>Codes fabricant</span></div>'+field('bcOption',accessoryPlan.isStarlet?'Option de surface':'Finition de surface ou caractéristiques',opts,draft.option)+(accessoryPlan.isStarlet?'<p>Antidérapant Sense (+102 € HT) : blanc 000 uniquement, incompatible avec Glasur Plus. Glasur Plus : +175 € HT.</p>':'')+'</section>'+betteAccessoryHtml(accessoryData,accessoryPlan):''}
       <div class="recor-config-summary">${officialBettePreview(g,visualVariant)}<div><b>${tariff.pending?'Prix 2027 sur demande':money(finalPrice)+' HT'}</b><span>${esc(exact?.designation||g.family)}</span><small>Réf. ${esc(finalReference||'À confirmer auprès de Bette')} · ${esc(tariff.source)}${tariff.page?' · p. PDF '+tariff.page:''}</small>${stock72?'<small class="bette-stock-badge">Stock France annoncé · délai devis : 72 h</small>':''}${tariff.pending?'<small role="status">Cette variante est absente du tarif 2027 vérifié. Confirmez le prix auprès de Bette avant de la chiffrer.</small>':''}<small>Un rendu 3D est présenté comme exact seulement si sa référence, ses dimensions et sa couleur correspondent au tarif. Sinon, la photo de modèle est identifiée comme illustrative.</small></div></div>`;
       overlay=overlay||mount(shell('Bette',body));if(overlay.innerHTML!==shell('Bette',body))overlay.innerHTML=shell('Bette',body);
       overlay.querySelector('.brand-config-close').onclick=close;overlay.querySelector('.brand-config-cancel').onclick=close;
-      overlay.querySelector('.bette-back-to-families').onclick=openSections;
+      overlay.querySelector('.bette-back-to-families').onclick=returnFromConfig||openSections;
       const modelChoices=choiceTiles('bcModel',models,draft.model);
       if(modelChoices)overlay.querySelector('#bcModel')?.closest('label')?.insertAdjacentHTML('afterend',modelChoices);
       const map={bcGroup:'group',bcModel:'model',bcDim:'dim',bcColor:'color',bcOption:'option',bcRef:'reference'};
@@ -842,7 +878,7 @@
     return sets.flat();
   }
   function eligibleBrand(brand,p){return !!p&&String(p.manufacturer||'').toLowerCase()===brand.toLowerCase()&&String(p.configuratorType||'').toLowerCase()===brand.toLowerCase();}
-  root.HydroBrandCatalogs={load:loadCatalogs,verifiedPublicPrice,betteTariffStatus,initialExactVariant,initialHidroboxDraft,betteTree:BETTE_TREE,betteType,betteFacetMatches,carrodrainTree:CARRODRAIN_TREE};
+  root.HydroBrandCatalogs={load:loadCatalogs,verifiedPublicPrice,betteTariffStatus,initialExactVariant,initialHidroboxDraft,betteTree:BETTE_TREE,betteType,betteFacetMatches,betteListedModels,carrodrainTree:CARRODRAIN_TREE};
   root.HydroBetteConfigurator={eligible:p=>eligibleBrand('Bette',p),open:openBette,close,betteColorChoice,betteColorChoices,betteOrderReference,composeBetteOrderReference,betteAccessoryChoices,betteAccessoryHtml,betteDrainMatches,betteDrainPhoto};
   root.HydroCarrodrainConfigurator={eligible:p=>eligibleBrand('Carrodrain',p),open:openCarrodrain,close,models:CARRODRAIN_MODELS};
   root.HydroHidroboxConfigurator={eligible:p=>eligibleBrand('Hidrobox',p),open:openHidrobox,close,groups:async()=>((await loadJson(BRAND_META.Hidrobox)).groups||[])};
