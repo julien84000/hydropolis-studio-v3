@@ -60,6 +60,7 @@ Ne pas modifier de projet client, ne pas lancer de test de charge en production 
 ## Fichiers, tests et prochaine action
 
 - Branche de travail : `fix/dornbracht-performance-bottleneck-2026-12-08`.
+- PR ouverte vers `main` : [#168](https://github.com/julien84000/hydropolis-studio-v3/pull/168); 13 commits, 5 fichiers touchés; aucun merge ou déploiement.
 - Version candidate : V11.64.110 (mise à jour de `package.json` et du verrou `package-lock.json` pour invalider les URL d’actifs versionnées lors d’un futur déploiement).
 - Fichiers modifiés/poussés : `public/app.js`, `tests/dornbracht-finish-browser.js`, `package.json`, `package-lock.json`, `docs/reprise-dornbracht.md`.
 - Correctif : Dornbracht sort de la file générique d’images automatiques du catalogue. Les références préparées gardent leur visuel exact depuis `HydroDornbrachtPreparedPhotos`; aucune requête fabricant générique n’est lancée en défilant les cartes. Une référence absente garde le bouton de recherche manuelle et le configurateur continue à demander la photo exacte du SKU sélectionné.
@@ -69,5 +70,5 @@ Ne pas modifier de projet client, ne pas lancer de test de charge en production 
 - À lancer sur la PR : `npm run check`, `npm test`, `npm run build`, puis `npm run test:browser` via Actions. Les chemins de dessin, fiches et exports ne sont pas modifiés dans ce correctif.
 - Après-correction, mesure locale simulée : en attente de CI. Mesure réelle de production impossible sans déploiement; aucune publication, fusion, modification Render, test de charge en production ni changement de forfait n’a été effectué.
 - Temps avant correction en production : VAIA exacte 13,8 s observés; MEM 20713782-46 toujours sur l’ancien fichier après 10 s; première vignette VAIA 421 ms en passe chaude; « Vérifier avant ajout » 4,659 s; Coalbrook DO1003 Chrome exact 47 ms, passe chaude.
-- Prochaine action exacte : ouvrir la PR vers `main`, lire les résultats Actions, corriger toute régression et compléter cette passation avec les temps/tests réels. Ne pas fusionner ni déployer avant accord.
+- Prochaine action exacte : lire les résultats Actions de la PR #168, corriger toute régression et compléter cette passation avec les temps du journal CI. Ne pas fusionner ni déployer avant accord.
 
