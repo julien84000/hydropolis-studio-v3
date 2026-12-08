@@ -20,6 +20,8 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   const page=await browser.newPage({serviceWorkers:'block'});
   await page.addInitScript(token=>localStorage.setItem('hydropolis-auth-token',token),auth.token);
   const calls=[],photoCalls=[],genericPhotoCalls=[];
+  let holdMemPhoto=false,releaseMemPhoto,markMemPhotoStarted;
+  const memPhotoStarted=new Promise(resolve=>{markMemPhotoStarted=resolve;});
   await page.route('**/api/manufacturer-image',route=>{
     try{
       const payload=route.request().postDataJSON()||{};
@@ -27,7 +29,15 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
     }catch{}
     return route.fulfill({status:503,body:'{}',contentType:'application/json'});
   });
-  await page.route('**/api/dornbracht-product-media?**',r=>{photoCalls.push(new URL(r.request().url()).searchParams.get('reference'));return r.fulfill({status:503,body:'{}',contentType:'application/json'});});
+  await page.route('**/api/dornbracht-product-media?**',async r=>{
+    const ref=new URL(r.request().url()).searchParams.get('reference');
+    photoCalls.push(ref);
+    if(ref==='20713782-46'&&holdMemPhoto){
+      markMemPhotoStarted();
+      await new Promise(resolve=>{releaseMemPhoto=resolve;});
+    }
+    return r.fulfill({status:503,body:'{}',contentType:'application/json'});
+  });
   await page.route('**/api/dornbracht-product-config?**',r=>{calls.push(new URL(r.request().url()).searchParams.get('reference'));return r.fulfill({status:503,body:'{}',contentType:'application/json'});});
   await page.goto(base,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>typeof catalogIndex!=='undefined'&&catalogIndex.maker('Dornbracht').some(x=>x.reference==='20705882-46')&&window.HydroDornbrachtVerifiedTara);
@@ -109,8 +119,16 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   console.log('Bec TARA : photo séparée du contrôle, Blanc mat absent non remplacé, Bronze officiel exact, vérification à l’ajout seulement.');
   await page.locator('[data-collection="MEM"]').click();
   await page.locator('[data-model="20713782"]').click();
+  holdMemPhoto=true;
   const memPhotoStart=Date.now();
   await page.locator('[data-dornbracht-finish="20713782-46"]').click();
+  await memPhotoStarted;
+  const memPlaceholderMs=Date.now()-memPhotoStart;
+  assert.equal(await selectedPhoto.count(),0,'An unprepared MEM finish clears the previous VAIA image before the photo API responds');
+  const memPanelWhilePending=await page.locator('.dornbracht-selection .galassia-photo').evaluate(el=>el.innerHTML);
+  assert.doesNotMatch(memPanelWhilePending,/20705809|VAIA/i);
+  releaseMemPhoto();
+  holdMemPhoto=false;
   await page.waitForFunction(()=>document.querySelector('.dornbracht-selection .galassia-photo')?.textContent.includes('indisponible'));
   const memOfflinePhotoMs=Date.now()-memPhotoStart;
   assert.equal(await selectedPhoto.count(),0,'An unprepared MEM finish never keeps the previous VAIA image');
@@ -136,6 +154,6 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 
   console.log('Chrome → Champagne → Platine → Champagne : images et référence exactes, ajout sans vérification distante, même photo au projet/PDF.');
   console.log('VAIA → MEM hors ligne : ancienne photo retirée immédiatement; références, prix, finitions et navigation utilisables; ajout toujours bloqué après échec de vérification.');
-  console.log('Fixture locale hors ligne (pas Render): '+JSON.stringify({configuratorReadyMs,firstThumbnailMs,exactPhotoSourceMs,exactPhotoReadyMs,memOfflinePhotoMs,verifyFailureUiMs,genericDornbrachtRequests:genericPhotoCalls.length}));
+  console.log('Fixture locale hors ligne (pas Render): '+JSON.stringify({configuratorReadyMs,firstThumbnailMs,exactPhotoSourceMs,exactPhotoReadyMs,memPlaceholderMs,memOfflinePhotoMs,verifyFailureUiMs,genericDornbrachtRequests:genericPhotoCalls.length}));
  }finally{await browser?.close();server.kill();fs.rmSync(dir,{recursive:true,force:true});}
 })().catch(err=>{console.error(err);process.exitCode=1;});
