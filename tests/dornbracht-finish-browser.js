@@ -81,14 +81,24 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   assert.ok(!calls.includes('13512892-42'));
   assert.equal(await page.evaluate(()=>state.selected.some(x=>x.reference.startsWith('13512892-'))),false);
   await page.locator('.galassia-close').click();
+  const vaiaStart=Date.now();
   await page.evaluate(()=>{
-   const item=catalogIndex.maker('Dornbracht').find(x=>x.reference==='20705809-46');
+   const item=catalogIndex.maker('Dornbracht').find(x=>x.reference==='20705809-00');
    launchDornbrachtConfigurator(item);
   });
-  assert.match(await selectedPhoto.getAttribute('src'),/20705809-46.webp$/);
+  assert.match(await selectedPhoto.getAttribute('src'),/20705809-00.webp$/);
+  const configuratorReadyMs=Date.now()-vaiaStart;
+  await page.waitForFunction(()=>document.querySelector('.dornbracht-models [data-model] .galassia-model-photo img')?.naturalWidth===500);
+  const firstThumbnailMs=Date.now()-vaiaStart;
+  const exactFinishStart=Date.now();
+  await page.locator('[data-dornbracht-finish="20705809-46"]').click();
+  assert.ok((await selectedPhoto.getAttribute('src')).endsWith('20705809-46.webp'));
+  const exactPhotoSourceMs=Date.now()-exactFinishStart;
+  await page.waitForFunction(()=>document.querySelector('.dornbracht-selection .galassia-photo img')?.naturalWidth===500);
+  const exactPhotoReadyMs=Date.now()-exactFinishStart;
   for(const reference of ['20705809-00','20705809-42','20705809-46']){
    await page.locator('[data-dornbracht-finish="'+reference+'"]').click();
-   assert.match(await selectedPhoto.getAttribute('src'),new RegExp(reference+'\\.webp$'));
+   assert.ok((await selectedPhoto.getAttribute('src')).endsWith(reference+'.webp'));
   }
   await page.waitForFunction(()=>document.querySelector('.dornbracht-selection .galassia-photo img')?.naturalWidth===500);
   assert(!photoCalls.some(x=>x.startsWith('20705809-')));
@@ -99,8 +109,10 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   console.log('Bec TARA : photo séparée du contrôle, Blanc mat absent non remplacé, Bronze officiel exact, vérification à l’ajout seulement.');
   await page.locator('[data-collection="MEM"]').click();
   await page.locator('[data-model="20713782"]').click();
+  const memPhotoStart=Date.now();
   await page.locator('[data-dornbracht-finish="20713782-46"]').click();
   await page.waitForFunction(()=>document.querySelector('.dornbracht-selection .galassia-photo')?.textContent.includes('indisponible'));
+  const memOfflinePhotoMs=Date.now()-memPhotoStart;
   assert.equal(await selectedPhoto.count(),0,'An unprepared MEM finish never keeps the previous VAIA image');
   const memPanel=await page.locator('.dornbracht-selection .galassia-photo').evaluate(el=>el.innerHTML);
   assert.doesNotMatch(memPanel,/20705809|VAIA/i);
@@ -113,8 +125,10 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   assert.ok(await button.isEnabled());
   assert.ok(photoCalls.includes('20713782-46'),'The selected exact finish alone requests its missing photo');
   assert.ok(!calls.includes('20713782-46'),'Accessory verification does not start before the user asks');
+  const verifyStart=Date.now();
   await button.click();
   await page.locator('.dornbracht-retry').waitFor();
+  const verifyFailureUiMs=Date.now()-verifyStart;
   assert.ok(calls.includes('20713782-46'),'The exact selected finish is still checked before addition');
   assert.ok(await button.isDisabled(),'Failed manufacturer verification keeps the add action blocked');
   assert.equal(await page.evaluate(()=>state.selected.some(x=>x.reference==='20713782-46')),false);
@@ -122,5 +136,6 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 
   console.log('Chrome → Champagne → Platine → Champagne : images et référence exactes, ajout sans vérification distante, même photo au projet/PDF.');
   console.log('VAIA → MEM hors ligne : ancienne photo retirée immédiatement; références, prix, finitions et navigation utilisables; ajout toujours bloqué après échec de vérification.');
+  console.log('Fixture locale hors ligne (pas Render): '+JSON.stringify({configuratorReadyMs,firstThumbnailMs,exactPhotoSourceMs,exactPhotoReadyMs,memOfflinePhotoMs,verifyFailureUiMs,genericDornbrachtRequests:genericPhotoCalls.length}));
  }finally{await browser?.close();server.kill();fs.rmSync(dir,{recursive:true,force:true});}
 })().catch(err=>{console.error(err);process.exitCode=1;});
