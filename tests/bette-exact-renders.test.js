@@ -33,7 +33,7 @@ test('3D source browser automation and client preview are connected, with no ext
  assert.match(importer,/imageHasDetail\(shot\)/);
  assert.match(importer,/verifiedRequest\(request\)/);
  assert.match(importer,/request\.reference/);
- assert.match(js,/fetchExactBetteImage\(g,exact\)/);
+ assert.match(js,/fetchExactBetteImage\(g,visualVariant\)/);
  assert.match(js,/exactRender\?\.image/);
  assert.doesNotMatch(js,/<a class="bette-3d-link"/);
 });

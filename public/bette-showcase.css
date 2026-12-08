@@ -97,3 +97,8 @@
 #brandConfigurator .bette-swatch-dot.is-missing{border-style:dashed;background:none}
 
 .bette-stock-badge{color:#2c6548;font-weight:650}
+
+/* BetteStarlet: multiselect mounting aids and native accessible dropdowns. */
+#brandConfigurator .brand-accessory-option{display:flex;align-items:flex-start;gap:.55rem;margin:.5rem 0}
+#brandConfigurator .brand-accessory-option input[type=checkbox]{width:auto;margin:.2rem 0 0;flex:none}
+#brandConfigurator select[data-bette-accessory]{width:100%;max-width:100%;min-width:0}

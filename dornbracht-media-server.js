@@ -3,10 +3,24 @@
  * Price & saleable SKU are sourced independently from Hydropolis FAB-DIS 2026.
  */
 'use strict';
-module.exports=function installDornbrachtMedia(app){
- const axios=require('axios'),cheerio=require('cheerio');
- const cache=new Map(),pending=new Map(),accessoryCache=new Map();
- const imageCache=new Map(),imagePending=new Map();
+const SIX_HOURS=6*3600000;
+const SNAPSHOT_FROM=Date.parse('2026-12-08T00:00:00Z');
+const SNAPSHOT_UNTIL=Date.parse('2027-01-08T00:00:00Z');
+// Checked on the exact French product page (Description, Détails and no
+// « Accessoires nécessaires » group). Do not apply a base SKU's result to other finishes.
+const RECENT_OFFICIAL_SNAPSHOTS=Object.freeze({
+ '20713882-42':{
+  ok:true,reference:'20713882-42',
+  image:'https://media.cdn.dornbracht.com/v/F8NIc7st///fit-in:500x10000/quality:65/image.webp',
+  manufacturerUrl:'https://www.dornbracht.com/fr-fr/produits/20713882-42/m%C3%A9langeur-lavabo-%C3%A0-3-trous-avec-garniture-d-%C3%A9coulement-bronze-bross%C3%A9-pvd-',
+  title:"TARA Bronze brossé (PVD): Mélangeur lavabo à 3 trous avec garniture d'écoulement",
+  source:'Dornbracht officiel · page de la référence',scope:'reference',accessories:[],
+  verifiedAt:'2026-12-08'
+ }
+});
+module.exports=function installDornbrachtMedia(app,{http=require('axios'),now=Date.now}={}){
+ const cheerio=require('cheerio');
+ const cache=new Map(),pending=new Map();
  const rawPages=new Map(),rawPending=new Map();
  const safeSku=ref=>/^[0-9A-Z]{7,14}(?:-[0-9A-Z]{2,3})?$/i.test(String(ref||''));
  function safeImage(input){
@@ -18,11 +32,17 @@ module.exports=function installDornbrachtMedia(app){
  const base='https://www.dornbracht.com';
  function validRefPage($,url,ref){
   const title=String($('meta[property="og:title"]').attr('content')||$('title').text()).trim();
-  const pageRef=normalize($('body').text().match(/(?:Référence article|N° d'art\.|Art\.? No\.?)[\s:|]*([0-9\s-]{8,23})/i)?.[1]||'');
-  const hrefMatch=String(url||'').toUpperCase().includes('/PRODUITS/'+ref.toUpperCase());
+  const body=$('body').text();
+  const pageRef=normalize(body.match(/(?:Référence article|N° d'art\.|Art\.? No\.?)[\s:|]*([0-9\s-]{8,23})/i)?.[1]||'');
+  let hrefMatch=false;
+  try{
+   const canonical=new URL(url);
+   if(canonical.protocol!=='https:'||canonical.hostname!=='www.dornbracht.com'||!canonical.pathname.startsWith('/fr-fr/produits/'))return false;
+   hrefMatch=canonical.pathname.split('/')[3]?.toUpperCase()===ref.toUpperCase();
+  }catch{return false;}
   const ogRef=normalize(title);
-  const textRef=normalize($('body').text()).includes(normalize(ref));
-  return (pageRef===normalize(ref)||hrefMatch&&textRef||hrefMatch&&ogRef.includes(normalize(ref)))&&
+  const textRef=normalize(body).includes(normalize(ref));
+  return hrefMatch&&(pageRef===normalize(ref)||textRef||ogRef.includes(normalize(ref)))&&
     !/^(?:Dornbracht|Accueil|Home)\s*[\|\-]/i.test(title);
  }
  function accessoriesFromHtml($){
@@ -52,9 +72,9 @@ module.exports=function installDornbrachtMedia(app){
   }
   return [...refs.values()];
  }
- async function loadOfficial(ref,includeAccessories){
+ async function loadOfficial(ref){
   const requested=base+'/fr-fr/produits/'+encodeURIComponent(ref);
-  const response=await axios.get(requested,{timeout:12000,maxRedirects:3,maxContentLength:5*1024*1024,
+  const response=await http.get(requested,{timeout:5000,signal:AbortSignal.timeout(5500),maxRedirects:3,maxContentLength:3*1024*1024,
    headers:{'User-Agent':'Mozilla/5.0 (compatible; HydropolisCatalog/1.0)','Accept-Language':'fr-FR,fr;q=0.9'}});
   const $=cheerio.load(String(response.data||''));
   const page=String($('link[rel="canonical"]').attr('href')||response.request?.res?.responseUrl||requested);
@@ -66,14 +86,17 @@ module.exports=function installDornbrachtMedia(app){
   const image=imageCandidates.find(Boolean)||'';
   const title=String($('meta[property="og:title"]').attr('content')||$('title').text()).trim();
   return {ok:true,reference:ref,image,manufacturerUrl:page,title,source:'Dornbracht officiel · page de la référence',
-   scope:'reference',accessories:includeAccessories?accessoriesFromHtml($):[]};
+   scope:'reference',accessories:accessoriesFromHtml($)};
  }
  async function rawPage(ref){
+  const current=now();
+  const snapshot=current>=SNAPSHOT_FROM&&current<SNAPSHOT_UNTIL&&Object.hasOwn(RECENT_OFFICIAL_SNAPSHOTS,ref)?RECENT_OFFICIAL_SNAPSHOTS[ref]:null;
+  if(snapshot)return snapshot;
   const prior=rawPages.get(ref);
-  if(prior&&Date.now()-prior.timestamp<6*3600000)return prior.data;
+  if(prior&&current-prior.timestamp<SIX_HOURS)return prior.data;
   if(rawPending.has(ref))return rawPending.get(ref);
-  const task=loadOfficial(ref,true).then(data=>{
-   rawPages.set(ref,{timestamp:Date.now(),data});
+  const task=loadOfficial(ref).then(data=>{
+   rawPages.set(ref,{timestamp:now(),data});
    if(rawPages.size>450)rawPages.delete(rawPages.keys().next().value);
    return data;
   }).finally(()=>rawPending.delete(ref));
@@ -81,37 +104,16 @@ module.exports=function installDornbrachtMedia(app){
   return task;
  }
  async function lookupImage(ref){
-  const full=cache.get(ref);
-  if(full&&Date.now()-full.timestamp<6*3600000)
-   return {...full.result,accessories:[]};
-  const raw=rawPages.get(ref);
-  if(raw&&Date.now()-raw.timestamp<6*3600000)
-   return {...raw.data,accessories:[]};
-  const prior=imageCache.get(ref);
-  if(prior&&Date.now()-prior.timestamp<6*3600000)return prior.result;
-  if(imagePending.has(ref))return imagePending.get(ref);
-  // Gallery previews never parse or verify required accessories.
-  const task=loadOfficial(ref,false).then(info=>{
-   const result={...info,accessories:[]};
-   imageCache.set(ref,{timestamp:Date.now(),result});
-   if(imageCache.size>800)imageCache.delete(imageCache.keys().next().value);
-   return result;
-  }).finally(()=>imagePending.delete(ref));
-  imagePending.set(ref,task);
-  return task;
+  // One upstream download per SKU across previews, details and accessory checks.
+  // Never perform accessory verification for a gallery request.
+  return {...await rawPage(ref),accessories:[]};
  }
  async function verifyFrance(ref){
-  const prior=accessoryCache.get(ref);
-  if(prior&&Date.now()-prior.time<12*3600000)return prior.ok;
-  let verified=false;
-  try{await loadOfficial(ref,false);verified=true}catch{}
-  accessoryCache.set(ref,{ok:verified,time:Date.now()});
-  if(accessoryCache.size>500)accessoryCache.delete(accessoryCache.keys().next().value);
-  return verified;
+  try{await rawPage(ref);return true;}catch{return false;}
  }
  async function lookup(ref){
   const prior=cache.get(ref);
-  if(prior&&Date.now()-prior.timestamp<6*3600000)return prior.result;
+  if(prior&&now()-prior.timestamp<SIX_HOURS)return prior.result;
   if(pending.has(ref))return pending.get(ref);
   const task=(async()=>{
    const data=await rawPage(ref);
@@ -120,8 +122,12 @@ module.exports=function installDornbrachtMedia(app){
     ...item,francePageVerified:await verifyFrance(item.reference)
    })));
    const result={...data,accessories:options,accessorySource:'Fiche fabricant /fr-fr/ · Accessoires nécessaires'};
-   cache.set(ref,{timestamp:Date.now(),result});
-   if(cache.size>450)cache.delete(cache.keys().next().value);
+   // Failed accessory requests can be transient. Keep verified parts
+   // available but let the user retry, instead of caching an outage for hours.
+   if(options.every(o=>o.francePageVerified)){
+    cache.set(ref,{timestamp:now(),result});
+    if(cache.size>450)cache.delete(cache.keys().next().value);
+   }
    return result;
   })().finally(()=>pending.delete(ref));
   pending.set(ref,task);
@@ -132,8 +138,8 @@ module.exports=function installDornbrachtMedia(app){
    const ref=String(req.query.reference||'').trim().toUpperCase();
    if(!safeSku(ref))return res.status(400).json({ok:false,error:'Référence Dornbracht invalide'});
    loader(ref).then(data=>{
-    res.set('Cache-Control','private,max-age=1800');res.json(data);
-   }).catch(()=>res.status(404).json({ok:false,reference:ref,image:'',accessories:[],error:'Fiche française de cette référence non vérifiée'}));
+    res.set('Cache-Control',data.accessories.some(o=>o.francePageVerified!==true)?'no-store':'private,max-age=1800');res.json(data);
+   }).catch(()=>res.set('Cache-Control','no-store').status(503).json({ok:false,reference:ref,image:'',accessories:[],error:'Fiche française de cette référence non vérifiée'}));
   };
  }
  // Miniature: one French manufacturer page, zero accessory-market validation calls.
