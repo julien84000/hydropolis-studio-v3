@@ -21,10 +21,15 @@
       const oldSira=/Catalogue Sira|catalogue Sira|\/assets\/sira\//i.test([p.imageSource,p.imageStatus,p.image].join(' '));
       // User-uploaded project photographs remain intentional overrides.
       if(p.customImage&&!oldSira)continue;
-      if(p.mediaVersion===VERSION&&(!p.image||allowed(p.remoteImageUrl||p.image,p)))continue;
-      for(const field of ['image','pdfImage','remoteImageUrl','manufacturerGenericImage','resolvedManufacturerUrl','drawingUrl'])p[field]='';
-      if(!p.customTechnicalSheet)p.technicalSheetUrl='';
-      if(!p.installationGuideAsset)p.installationGuideUrl='';
+      const dorn=brand(p)==='dornbracht';
+      const ref=String(p.reference||'');
+      const dornExactLocal=dorn&&p.imageFinishMatch==='exact'&&/^[A-Z0-9]+-[A-Z0-9]{2,3}$/.test(ref)&&p.image===('/dornbracht-verified/'+ref+'.webp');
+      if(dornExactLocal||(p.mediaVersion===VERSION&&(!p.image||allowed(p.remoteImageUrl||p.image,p))))continue;
+      for(const field of ['image','pdfImage','remoteImageUrl','manufacturerGenericImage','resolvedManufacturerUrl'])p[field]='';
+      // A stale photograph does not invalidate documents already saved from Dornbracht.
+      if(!p.customDrawing&&(!dorn||!allowed(p.drawingUrl,p)))p.drawingUrl='';
+      if(!p.customTechnicalSheet&&(!dorn||!allowed(p.technicalSheetUrl,p)))p.technicalSheetUrl='';
+      if(!p.installationGuideAsset&&(!dorn||!allowed(p.installationGuideUrl,p)))p.installationGuideUrl='';
       p.images=[];p.pdfImages=[];p.remoteImages=[];p.customImage=false;
       p.imageStatus='Visuel fabricant à actualiser';p.mediaVersion=VERSION;changed=true;
     }

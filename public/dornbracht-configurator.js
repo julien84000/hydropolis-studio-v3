@@ -364,6 +364,7 @@ function open(rows,roomId,onAdd,initial){
      dornbrachtVerifiedBody:body?.reference||'',dornbrachtManufacturerPage:info.manufacturerUrl,
      purchaseDiscount:50.5,image:exactPhoto,images:exactPhoto?[exactPhoto]:[],pdfImage:exactPhoto,
      imageSource:exactPhoto?'Dornbracht officiel · référence exacte':'',imageFinishMatch:exactPhoto?'exact':'missing'};
+    root.HydroDornbrachtTechnicalDocs?.apply(selected,info.documents);
     await onAdd(selected,body?{...body,dornbrachtRequiredBody:true,requiredRoughIn:true,purchaseDiscount:50.5}:null,roomId);
     close();
    }catch(e){busy=false;renderSelection();alert('Dornbracht : '+(e.message||e))}
