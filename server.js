@@ -4097,7 +4097,10 @@ app.get("/api/project-assets/:projectId/:file/page-image",requireAssetRead,async
     if(!asset)return res.status(404).send("Fichier introuvable");
     const [{getDocument},{createCanvas}]=await Promise.all([import("pdfjs-dist/legacy/build/pdf.mjs"),import("@napi-rs/canvas")]);
     pdf=await getDocument({data:new Uint8Array(asset.data),disableWorker:true,useSystemFonts:true}).promise;
-    const page=await pdf.getPage(Math.max(1,Math.min(pdf.numPages,parseInt(req.query.page,10)||1)));
+    if(req.query.metadata==='1')return res.set('Cache-Control','private, no-store').json({pages:pdf.numPages});
+    const number=Number(req.query.page||1);
+    if(!Number.isInteger(number)||number<1||number>pdf.numPages)return res.status(400).send('Page hors du document');
+    const page=await pdf.getPage(number);
     const base=page.getViewport({scale:1}),scale=Math.min(Math.max(1,Math.min(3.2,Number(req.query.scale)||1.8)),2200/Math.max(base.width,base.height));
     const viewport=page.getViewport({scale}),canvas=createCanvas(Math.ceil(viewport.width),Math.ceil(viewport.height)),ctx=canvas.getContext('2d');
     ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);await page.render({canvasContext:ctx,viewport}).promise;
@@ -4256,6 +4259,7 @@ async function fetchRecorProtectedPdf(pdfUrl,productUrl){
 app.get("/api/pdf-page-image",async(req,res)=>{
   const url=req.query.url;
   if(!url||!/^https?:\/\//i.test(url)) return res.status(400).send("URL invalide");
+  let pdf;
   try{
     assertAllowedHydropolisRemote(url);
     const isRecorPdf=/(^|\.)recor\.pt$/i.test(new URL(url).hostname);
@@ -4285,8 +4289,10 @@ app.get("/api/pdf-page-image",async(req,res)=>{
       disableWorker:true,
       useSystemFonts:true
     });
-    const pdf=await loadingTask.promise;
-    const pageNumber=Math.max(1,Math.min(Number(pdf.numPages||1),Number.parseInt(String(req.query.page||"1"),10)||1));
+    pdf=await loadingTask.promise;
+    if(req.query.metadata==='1')return res.set("Cache-Control","public, max-age=86400").json({pages:pdf.numPages});
+    const pageNumber=Number(req.query.page||1);
+    if(!Number.isInteger(pageNumber)||pageNumber<1||pageNumber>pdf.numPages)return res.status(400).send("Page hors du document");
     const page=await pdf.getPage(pageNumber);
     const baseViewport=page.getViewport({scale:1});
     const askedScale=Math.max(1,Math.min(3.2,Number(req.query.scale||2.4)||2.4));
@@ -4304,7 +4310,7 @@ app.get("/api/pdf-page-image",async(req,res)=>{
   }catch(e){
     console.error("[drawing-render]",e.message);
     res.status(502).send("Impossible de convertir le drawing");
-  }
+  }finally{if(pdf)await pdf.destroy().catch(()=>{});}
 });
 
 app.get("/api/hotbath-drawing-image",async(req,res)=>{

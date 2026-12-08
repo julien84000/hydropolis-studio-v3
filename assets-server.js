@@ -59,12 +59,19 @@ module.exports=function(app){
   try{const a=getAsset(req.path);if(!a)return next();res.type(a.mime);res.set('Cache-Control','public,max-age=86400');return await pipeline(a.stream(),res);}catch(e){if(!res.headersSent&&!res.destroyed)res.status(500).send('Ressource indisponible');}
  });
  app.get('/api/catalog-pdf-page',async(req,res)=>{
-  const file=String(req.query.file||'');if(!/^\/assets\/vismara\/tech-\d+\.pdf$/.test(file))return res.status(400).send('Document inconnu');let pdf;
+  const file=String(req.query.file||'');
+  const sbordoni=/^\/sbordoni\/technical\/[A-Z0-9-]+\.pdf$/i.test(file);
+  if(!sbordoni&&!/^\/assets\/vismara\/tech-\d+\.pdf$/.test(file))return res.status(400).send('Document inconnu');
+  let pdf;
   try{
-   const asset=getAsset(file);if(!asset)return res.status(404).send('Document introuvable');
+   const asset=sbordoni?{stream:()=>fs.createReadStream(path.join(root,'public',file))}:getAsset(file);
+   if(!asset||sbordoni&&!fs.existsSync(path.join(root,'public',file)))return res.status(404).send('Document introuvable');
    const [{getDocument},{createCanvas}]=await Promise.all([import('pdfjs-dist/legacy/build/pdf.mjs'),import('@napi-rs/canvas')]);
    pdf=await getDocument({data:new Uint8Array(await collectDocument(asset.stream())),disableWorker:true,useSystemFonts:true}).promise;
-   const page=await pdf.getPage(1),base=page.getViewport({scale:1}),view=page.getViewport({scale:Math.min(1.8,1800/Math.max(base.width,base.height))});
+   if(req.query.metadata==='1')return res.set('Cache-Control','public, max-age=86400').json({pages:pdf.numPages});
+   const number=Number(req.query.page||1);
+   if(!Number.isInteger(number)||number<1||number>pdf.numPages)return res.status(400).send('Page hors du document');
+   const page=await pdf.getPage(number),base=page.getViewport({scale:1}),view=page.getViewport({scale:Math.min(1.8,1800/Math.max(base.width,base.height))});
    const canvas=createCanvas(Math.ceil(view.width),Math.ceil(view.height)),ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);await page.render({canvasContext:ctx,viewport:view}).promise;
    res.type('image/png');res.set('Cache-Control','public,max-age=86400');res.send(await canvas.encode('png'));
   }catch(e){console.error('[catalog PDF]',e.message);res.status(500).send('Document non lisible');}finally{if(pdf)await pdf.destroy().catch(()=>{});}

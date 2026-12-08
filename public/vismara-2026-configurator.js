@@ -98,6 +98,19 @@
   return {included,options:(model==='SK'?[]:model==='F2'?['bracketQ','barR']:(rigidByCollection[collection]||[])).filter(id=>id!==included)};
  }
 
+ function configurationDocuments(data,codes,recipePage){
+  const items=[], prices=new Set(data.pages.map(row=>Number(row.pdfPage)));
+  const add=(page,label)=>{
+   if(!Number.isSafeInteger(page)||page<1||prices.has(page)||items.some(d=>d.page===page))return;
+   items.push({url:urlFor(data,page),preview:'/vismara-technical/'+page+'.jpg',page,label,scope:'configuration'});
+  };
+  add(Number(recipePage),'Plan d’implantation Vismara');
+  for(const code of [...new Set(codes||[])]){
+   const model=data.pages.find(m=>m.model===code);
+   if(model&&model.modelPage!==model.pdfPage)add(Number(model.modelPage),'Cotes et sens · '+code);
+  }
+  return items;
+ }
  const urlFor=(d,p)=>d.sourceUrl+(p?'#page='+p:'');
  const catalogCompatible=(p,recipe)=>p.matrix.filter(x=>!(recipe.codes.length>1&&(p.noStandardCombination||p.standardCompanion&&!recipe.codes.includes(p.standardCompanion))&&x.type==='Standard'));
  function load(){
@@ -1306,7 +1319,8 @@
      image:photo,imageSource:photo?'Vismaravetro officiel · visuel de collection illustratif':'',
      pricingStatus:p.some(x=>x.manual)?'vismara-2027-verified-manual':'vismara-2027-matrix',
      pricingSource:data.source+' · '+uniq(p.map(x=>'p. '+(x.pdfPage-2))).join(', '),
-     technicalSheetUrl:urlFor(data,first.pdfPage),technicalSheetType:'pdf',technicalSheetLabel:'Tarif Vismaravetro 2027 · '+first.model,
+     technicalSheetUrl:'',technicalSheetType:'',technicalSheetLabel:'',
+     configurationDocuments:configurationDocuments(data,recipe.codes,recipe.pdfPage),
      showerConfiguration:{model:recipe.codes.join('+'),year:2027,installation:recipe.type,collection:recipe.collection,
       sourcePdfPage:first.pdfPage,sourceRecipePage:recipe.pdfPage,basePrice:(cent(totals(p))-cent(heightSupplements)-cent(accessorySupplements))/100,heightSupplements,supplements:extras,accessorySupplements,
       supplementDescription:label,reference:ref,finish,dimensions:p.map(x=>x.model+': '+x.dimensions).join(' | '),components:p,manualPriceReview:p.some(x=>x.manual||x.requestedDimensions||optionPending(x)||x.tariffRange&&!x.productReference||x.rigidity?.selected&&x.rigidity.amount===null)}},roomId);
@@ -1438,5 +1452,5 @@
   void attempt();
   return ov;
  }
- return {open,load,choosePricing,eligibleRecipes,catalogCompatible,key,totals,heightPrice,widthBands,widthSummary,searchWidthIndex,orderReference,rigidityOffer,handleOffers,towelRate,verifiedFinishRows};
+ return {open,load,configurationDocuments,choosePricing,eligibleRecipes,catalogCompatible,key,totals,heightPrice,widthBands,widthSummary,searchWidthIndex,orderReference,rigidityOffer,handleOffers,towelRate,verifiedFinishRows};
 });

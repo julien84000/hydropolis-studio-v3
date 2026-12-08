@@ -122,8 +122,8 @@ test('Coalbrook reuses verified V11 cached manufacturer media, without mislabell
  assert.match(source,/fetchManufacturerImage\(p,false/);
  assert.match(source,/previous\.finishMatch==='exact'/);
  assert.match(source,/Photo enregistrée · finition à vérifier/);
- assert.match(source,/p\.technicalSheetUrl\|\|previousDocs\?\.technicalSheetUrl/);
- assert.match(source,/p\.installationGuideUrl\|\|previousDocs\?\.installationGuideUrl/);
+ assert.match(source,/p\.technicalSheetUrl\|\|entry\.technicalSheetUrl\|\|previous\?\.technicalSheetUrl/);
+ assert.match(source,/p\.installationGuideUrl\|\|entry\.installationGuideUrl\|\|previous\?\.installationGuideUrl/);
 });
 
 test('Coalbrook supplemental photographs preserve the manufacturer reference, gallery source and fallback status',()=>{

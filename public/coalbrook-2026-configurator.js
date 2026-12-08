@@ -184,6 +184,26 @@ function coalbrookPreviousMedia(p){
  if(typeof cachedManufacturerImage!=='function')return null;
  try{return cachedManufacturerImage(p)||null}catch(_){return null}
 }
+let coalbrookDocumentsPromise,coalbrookDocumentIndex={};
+function loadCoalbrookDocuments(){
+ if(!coalbrookDocumentsPromise){
+  const suffix=typeof HYDROPOLIS_VERSION==='string'?'?v='+encodeURIComponent(HYDROPOLIS_VERSION):'';
+  coalbrookDocumentsPromise=fetch('/coalbrook-official-assets-2026.json'+suffix).then(r=>{
+   if(!r.ok)throw Error('Documents Coalbrook indisponibles');
+   return r.json();
+  }).then(data=>(coalbrookDocumentIndex=data.documents||{})).catch(()=>{coalbrookDocumentsPromise=null;return {};});
+ }
+ return coalbrookDocumentsPromise;
+}
+function coalbrookDocumentFields(p){
+ const base=T.base(p),entry=coalbrookDocumentIndex[p.reference]||coalbrookDocumentIndex[base]||{};
+ const previous=coalbrookPreviousMedia(p);
+ const sheet=safeUrl(p.technicalSheetUrl||entry.technicalSheetUrl||previous?.technicalSheetUrl);
+ const notice=safeUrl(p.installationGuideUrl||entry.installationGuideUrl||previous?.installationGuideUrl);
+ return {...(sheet?{technicalSheetUrl:sheet,technicalSheetType:'pdf',technicalScope:entry.technicalSheetUrl===sheet?(coalbrookDocumentIndex[p.reference]?'exact':'collection'):p.technicalScope}:{}),
+   ...(notice?{installationGuideUrl:notice,installationScope:entry.installationGuideUrl===notice?(coalbrookDocumentIndex[p.reference]?'exact':'collection'):p.installationScope}:{}),
+   coalbrookSpecificationPages:T.detail(p).specificationPages};
+}
 function coalbrookPreferredMedia(p){
  const furniture=window.HydroCoalbrookFurnitureMedia?.getSync(p?.reference);
  if(furniture?.src)return {src:furniture.src,
@@ -572,8 +592,8 @@ function show(rows,roomId,onAdd,initial){
    d.append(handleNote,palette);
   }
   const technical=make('div','coalbrook-technical-alert');
-  const previousDocs=coalbrookPreviousMedia(p);
-  const specLink=safeUrl(p.technicalSheetUrl||previousDocs?.technicalSheetUrl),guideLink=safeUrl(p.installationGuideUrl||previousDocs?.installationGuideUrl);
+  const docs=coalbrookDocumentFields(p);
+  const specLink=docs.technicalSheetUrl,guideLink=docs.installationGuideUrl;
   if(specLink){
    const link=make('a','coalbrook-doc-link','Ouvrir la fiche technique PDF officielle');
    link.href=specLink;link.target='_blank';link.rel='noopener noreferrer';technical.append(link);
@@ -602,13 +622,16 @@ function show(rows,roomId,onAdd,initial){
  selects.sub.addEventListener('change',()=>setupDown(3));
  selects.model.addEventListener('change',()=>setupDown(4));
  selects.finish.addEventListener('change',()=>{selection=products.find(p=>p.reference===selects.finish.value)||null;display()});
- add.addEventListener('click',()=>{
+ add.addEventListener('click',async()=>{
   const p=selection;
   if(!p||addingTop)return;
   const required=roughFor(p,products),rough=required.product;
   if(required.ref&&!rough||T.furnitureTops(p,products)?.required&&!chosenTop)return;
   if(!onAdd){alert('Aucune salle du projet cible.');return}
   const top=chosenTop,lighting=chosenLighting;
+  addingTop=true;add.disabled=true;
+  await loadCoalbrookDocuments();
+  if(dialog!==overlay)return;
   try{
    // Add the brochure components as individually priced project lines.
    if(!top&&!lighting){onAdd(p,rough,roomId);closeDialog();return}
@@ -619,11 +642,12 @@ function show(rows,roomId,onAdd,initial){
     catch(e){addingTop=false;add.disabled=false;alert('Impossible d’ajouter la sélection : '+(e.message||e))}
    });
   }
-  catch(e){alert('Impossible d’ajouter la sélection : '+(e.message||e))}
+  catch(e){addingTop=false;add.disabled=false;alert('Impossible d’ajouter la sélection : '+(e.message||e))}
  });
  overlay.addEventListener('click',e=>{if(e.target===overlay)closeDialog()});
  document.addEventListener('keydown',escape);
  document.body.append(overlay);dialog=overlay;
+ void loadCoalbrookDocuments().then(()=>{if(dialog===overlay&&selection)display();});
  const initialRow=initial&&products.find(p=>p.reference===initial.reference);
  if(initialRow){
   const path=T.classification(initialRow);
@@ -650,7 +674,7 @@ function show(rows,roomId,onAdd,initial){
 function commitCoalbrookSelection(main,rough,room,topSelection){
  // The source catalogue totalPrice already includes the rough-in, so the
  // linked line must be subtracted from the parent to avoid double billing.
- const parent=createSelectedProductRecord({...main,vat:'HT',
+ const parent=createSelectedProductRecord({...main,...coalbrookDocumentFields(main),vat:'HT',
   totalPrice:Number(main.price),internalPrice:0,internalReference:'',
   coalbrookConfiguration:{reference:main.reference,finish:main.finishCode||'',roughIn:rough?.reference||'',
    topReference:topSelection?.top?.reference||'',basinReference:topSelection?.basin?.reference||'',basinQty:topSelection?.basinQty||0,
@@ -665,7 +689,7 @@ function commitCoalbrookSelection(main,rough,room,topSelection){
   parent.coalbrookConfiguration.compositionImage=m.src;
  }
  if(rough){
-  const child=createSelectedProductRecord({...rough,vat:'HT'},room,parent.id);
+  const child=createSelectedProductRecord({...rough,...coalbrookDocumentFields(rough),vat:'HT'},room,parent.id);
   if(!child)throw Error('Corps encastré introuvable.');
   child.accessoryFor=parent.id;child.quantityPerParent=1;
   records.push(child);
@@ -676,7 +700,7 @@ function commitCoalbrookSelection(main,rough,room,topSelection){
   if(topSelection.basin)parts.push([topSelection.basin,topSelection.basinQty,true]);
   if(topSelection.lighting)parts.push([topSelection.lighting,1,false]);
   for(const [item,quantity,mandatory] of parts){
-   const line=createSelectedProductRecord({...item,vat:'HT',coalbrookFurnitureComponent:true},room,parent.id);
+   const line=createSelectedProductRecord({...item,...coalbrookDocumentFields(item),vat:'HT',coalbrookFurnitureComponent:true},room,parent.id);
    if(!line)throw Error('Plan ou vasque introuvable.');
    line.quantity=quantity;line.quantityPerParent=quantity;
    if(mandatory)line.mandatoryAccessory=true;

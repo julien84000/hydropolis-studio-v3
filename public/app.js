@@ -487,375 +487,28 @@ function installationGuideHref(p){
   }
   return p?.installationGuideUrl||"";
 }
-function technicalSheetIsPdf(p){
-  const url=technicalSheetHref(p);
-  const ritmonioOfficial=/^Ritmonio$/i.test(String(p?.manufacturer||"")) && /ritmonio\.it\/[^\s]*\/download\/\?code=/i.test(url);
-  return p?.technicalSheetType==="pdf" || !!p?.technicalSheetAsset?.file || /\.pdf(?:\?|$)/i.test(url) || ritmonioOfficial;
+function documentPageNumber(url,value){
+  const n=Number(String(url||"").match(/#page=(\d+)$/i)?.[1]||value||1);
+  return Number.isSafeInteger(n)&&n>0?n:1;
 }
-function fileToBase64(file){
-  return new Promise((resolve,reject)=>{
-    const reader=new FileReader();
-    reader.onload=()=>{
-      const raw=String(reader.result||"");
-      resolve(raw.includes(",")?raw.split(",").pop():raw);
-    };
-    reader.onerror=()=>reject(reader.error||new Error("Lecture du fichier impossible"));
-    reader.readAsDataURL(file);
-  });
+function isPdfDocument(url){
+  return /\.pdf(?:[?#]|$)/i.test(String(url||""));
 }
-async function uploadTechnicalSheet(p,file){
-  if(!file)return;
-  if(file.type!=="application/pdf" && !/\.pdf$/i.test(file.name||"")){
-    throw new Error("Choisissez une fiche technique au format PDF.");
-  }
-  if(file.size>10*1024*1024)throw new Error("Le PDF doit faire moins de 10 Mo.");
-
-  if(!cloud.currentProjectId){
-    await saveCloudProject();
-  }
-
-  const dataBase64=await fileToBase64(file);
-  const payload=await apiFetch(`/api/projects/${encodeURIComponent(cloud.currentProjectId)}/assets/${encodeURIComponent(p.id)}/technical-sheet`,{
-    method:"POST",
-    body:JSON.stringify({
-      fileName:file.name,
-      mime:"application/pdf",
-      dataBase64,
-      previousFile:p.technicalSheetAsset?.file||""
-    })
-  });
-
-  p.technicalSheetAsset=payload.asset;
-  await fetchProjectAssetHref(payload.asset.file,true).catch(e=>console.warn("[asset ticket upload]",e));
-  p.technicalSheetUrl="";
-  p.technicalSheetLabel=file.name||"Fiche technique personnalisée";
-  p.technicalSheetType="pdf";
-  p.customTechnicalSheet=true;
-  p.includeTechnicalSheet=false;
-
-  saveState();
-  await saveCloudProject();
+function safeDocumentHref(url){
+  const value=String(url||"").trim();
+  return /^(https?:\/\/|blob:|\/(?![\/\\]))/i.test(value)?value:"";
 }
-async function deleteCustomTechnicalSheet(p){
-  if(p?.technicalSheetAsset?.file && cloud.currentProjectId){
-    try{
-      await apiFetch(`/api/projects/${encodeURIComponent(cloud.currentProjectId)}/assets/${encodeURIComponent(p.technicalSheetAsset.file)}`,{method:"DELETE"});
-    }catch(e){console.warn("[delete technical sheet]",e)}
-  }
-  delete p.technicalSheetAsset;
-}
-
-function salespersonProfile(){
-  return {
-    name:String(cloud.user?.name||"").trim(),
-    title:String(cloud.user?.title||"").trim(),
-    email:String(cloud.user?.email||"").trim(),
-    phone:String(cloud.user?.phone||"").trim()
-  };
-}
-function salespersonContactLine(separator=" · "){
-  const s=salespersonProfile();
-  return [s.name,s.title,s.phone,s.email].filter(Boolean).join(separator);
-}
-function renderSalesProfile(){
-  if(!cloud.user)return;
-  const name=$("#salesProfileName"), title=$("#salesProfileTitle"), email=$("#salesProfileEmail"), phone=$("#salesProfilePhone");
-  if(name)name.value=cloud.user.name||"";
-  if(title)title.value=cloud.user.title||"";
-  if(email)email.value=cloud.user.email||"";
-  if(phone)phone.value=cloud.user.phone||"";
-}
-async function saveSalesProfile(){
-  const payload={
-    name:$("#salesProfileName")?.value||"",
-    title:$("#salesProfileTitle")?.value||"",
-    email:$("#salesProfileEmail")?.value||"",
-    phone:$("#salesProfilePhone")?.value||""
-  };
-  const status=$("#salesProfileStatus");
-  if(status)status.textContent="Enregistrement…";
-  const data=await apiFetch("/api/me/profile",{method:"PATCH",body:JSON.stringify(payload)});
-  cloud.user=data.user;
-  updateUserBox();
-  renderSalesProfile();
-  if(status){
-    status.textContent="Coordonnées enregistrées ✓";
-    setTimeout(()=>{if(status.textContent.includes("✓"))status.textContent=""},1800);
-  }
-  if($("#view-preview")?.classList.contains("active"))buildDocument();
-}
-function dossierDesignerProfile(){
-  const saved=state.project?.dossierDesigner;
-  const source=saved&&typeof saved==='object'?saved:salespersonProfile();
-  return Object.fromEntries(['name','title','phone','email','address'].map(key=>[key,String(source[key]||'').trim()]));
-}
-function bindDossierDesigner(){
-  const profile=dossierDesignerProfile();
-  const fields={Name:'name',Title:'title',Phone:'phone',Email:'email',Address:'address'};
-  Object.entries(fields).forEach(([suffix,key])=>{
-    const input=$('#dossierDesigner'+suffix);if(!input)return;
-    input.value=profile[key];
-    input.oninput=()=>{
-      if(!state.project.dossierDesigner)state.project.dossierDesigner=dossierDesignerProfile();
-      state.project.dossierDesigner[key]=input.value;saveState();
-    };
-  });
-  const reset=$('#dossierDesignerReset');if(reset)reset.onclick=()=>{delete state.project.dossierDesigner;saveState();bindDossierDesigner();};
-}
-function salespersonContactPage(no){
-  const s=dossierDesignerProfile();
-  return `<section class="page contact-page editorial-page">
-    <div class="contact-topline"></div>
-    <div class="contact-content">
-      <div class="contact-thanks">MERCI</div>
-      <div class="contact-rule"></div>
-      <div class="contact-copy">Pour toute question concernant cette sélection,<br>votre concepteur reste à votre disposition.</div>
-      <div class="contact-person">
-        <div class="contact-monogram">H</div>
-        <div>
-          <div class="contact-name">${esc(s.name||"Hydropolis")}</div>
-          ${s.title?`<div class="contact-title">${esc(s.title)}</div>`:""}
-          ${s.phone?`<div class="contact-line">Tél. ${esc(s.phone)}</div>`:""}
-          ${s.email?`<div class="contact-line">${esc(s.email)}</div>`:""}
-          ${s.address?`<div class="contact-line contact-address">${esc(s.address)}</div>`:""}
-        </div>
-      </div>
-    </div>
-    <div class="contact-footer"><span>Maison Hydropolis</span><span>Votre projet · notre accompagnement</span></div>
-    <div class="page-no">${no}</div>
-  </section>`;
-}
-
-function renderProjectHub(){
-  const host=$("#projectCards");if(!host)return;
-  host.innerHTML=cloud.projects.length?cloud.projects.map(p=>`
-    <article class="project-cloud-card ${p.id===cloud.currentProjectId?"active":""}">
-      <div><div class="eyebrow">${p.id===cloud.currentProjectId?"Projet ouvert":"Projet"}</div>
-      <h3>${esc(p.name)}</h3><p>${esc(p.client||"Aucun client renseigné")}</p>
-      <small>Mis à jour ${formatProjectDate(p.updatedAt)}</small></div>
-      <div class="project-card-actions">
-        <button class="btn primary cloud-open" data-id="${p.id}">Ouvrir</button>
-        <button class="btn ghost cloud-duplicate" data-id="${p.id}">Dupliquer</button>
-        <button class="tiny danger cloud-delete" data-id="${p.id}">Supprimer</button>
-      </div>
-    </article>`).join(""):`<div class="project-empty"><b>Aucun projet enregistré.</b><span>Créez votre premier projet ou importez le projet local présent sur cet ordinateur.</span></div>`;
-
-  $$(".cloud-open").forEach(b=>b.onclick=()=>openCloudProject(b.dataset.id).catch(e=>alert(e.message)));
-  $$(".cloud-duplicate").forEach(b=>b.onclick=()=>duplicateCloudProject(b.dataset.id).catch(e=>alert(e.message)));
-  $$(".cloud-delete").forEach(b=>b.onclick=()=>deleteCloudProject(b.dataset.id).catch(e=>alert(e.message)));
-
-  const warning=$("#cloudStorageWarning");
-  if(warning){
-    warning.classList.remove("hidden");warning.classList.toggle("storage-ok",cloud.persistentConfigured);
-    warning.innerHTML=cloud.persistentConfigured
-      ?`<b>Stockage persistant actif.</b> Comptes et projets sont enregistrés dans PostgreSQL / Supabase.`
-      :`<b>Stockage persistant non configuré.</b> Ajoutez <code>DATABASE_URL</code> dans Render avant une utilisation en équipe.`;
-  }
-  renderSalesProfile();
-  renderTeamAdmin();
-}
-async function renderTeamAdmin(){
-  const card=$("#teamAdminCard");if(!card)return;
-  card.classList.toggle("hidden",cloud.user?.role!=="admin");
-  if(cloud.user?.role!=="admin")return;
-  try{
-    const data=await apiFetch("/api/users");
-    const list=$("#teamList");
-    list.innerHTML=(data.users||[]).map(u=>`
-      <div class="team-row">
-        <div><b>${u.name}</b><small>@${u.username}${u.role==="admin"?" · Administrateur":""}</small><small>${[u.title,u.phone,u.email].filter(Boolean).join(" · ")||"Coordonnées à compléter"}</small></div>
-        <div>
-          <button class="tiny team-reset" data-id="${u.id}">Nouveau mot de passe</button>
-          ${u.id!==cloud.user.id?`<button class="tiny danger team-delete" data-id="${u.id}">Supprimer</button>`:""}
-        </div>
-      </div>`).join("");
-    $$(".team-reset").forEach(b=>b.onclick=async()=>{
-      const pwd=prompt("Nouveau mot de passe temporaire (12 caractères minimum)");
-      if(!pwd)return;
-      try{await apiFetch(`/api/users/${b.dataset.id}/password`,{method:"PATCH",body:JSON.stringify({password:pwd})});alert("Mot de passe modifié.");}
-      catch(e){alert(e.message)}
-    });
-    $$(".team-delete").forEach(b=>b.onclick=async()=>{
-      if(!confirm("Supprimer cet utilisateur et tous ses projets ?"))return;
-      try{await apiFetch(`/api/users/${b.dataset.id}`,{method:"DELETE"});await renderTeamAdmin();}
-      catch(e){alert(e.message)}
-    });
-  }catch(e){
-    $("#teamList").innerHTML=`<div class="auth-error">${e.message}</div>`;
-  }
-}
-async function afterAuthSuccess(payload){
-  if(!payload?.token||!payload?.user?.id)throw new Error("Le serveur n’a pas confirmé la connexion. Réessayez.");
-  cloud.token=payload.token;
-  cloud.user=payload.user;
-  const persistence=storeAuthToken(cloud.token);
-  writeOptionalStorage(offlineUserKey(),JSON.stringify(payload.user));
-  hideAuth();updateUserBox();
-  loadFavorites();
-  if(persistence!=="localStorage"){
-    toast(persistence==="sessionStorage"?
-      "Connecté dans cet onglet. Le navigateur limite l’enregistrement de la session sur cet appareil.":
-      "Connecté pour le moment. Le navigateur demandera une nouvelle connexion si la page est rechargée.");
-  }
-  try{await startHydropolisWorkspace()}catch(error){
-    cloud.started=false;
-    console.warn("[Hydropolis] espace non chargé après connexion",error);
-    toast("Connexion réussie. Les projets n’ont pas pu se charger. Réessayez après avoir vérifié le réseau.");
-  }
-}
-
-const currencyFormatter=new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"});
-const euro=n=>currencyFormatter.format(Number(n||0)).replace(",00","");
-
-function normalizeImageFile(file,maxW=1600,maxH=1100,quality=.9){
-  return new Promise((resolve,reject)=>{
-    const reader=new FileReader();
-    reader.onerror=reject;
-    reader.onload=()=>{
-      const img=new Image();
-      img.onerror=reject;
-      img.onload=()=>{
-        let w=img.naturalWidth||img.width, h=img.naturalHeight||img.height;
-        const scale=Math.min(1,maxW/w,maxH/h);
-        const nw=Math.max(1,Math.round(w*scale)), nh=Math.max(1,Math.round(h*scale));
-        const c=document.createElement("canvas");
-        c.width=nw;c.height=nh;
-        const ctx=c.getContext("2d");
-        ctx.fillStyle="#ffffff";
-        ctx.fillRect(0,0,nw,nh);
-        ctx.drawImage(img,0,0,nw,nh);
-        resolve(c.toDataURL("image/jpeg",quality));
-      };
-      img.src=reader.result;
-    };
-    reader.readAsDataURL(file);
-  });
-}
-
-
-function normalizeSupplierReferenceForLookup(ref,manufacturer=""){
-  let s=String(ref||"").trim();
-  if(/hotbath/i.test(manufacturer||"")){
-    s=s.replace(/\.(?:IT|FR|EN|UK|GB|DE|ES|NL)$/i,"");
-  }
-  return s;
-}
-function finishCodeFromReference(ref,manufacturer=""){
-  const s=normalizeSupplierReferenceForLookup(ref,manufacturer);
-  if(/^Dornbracht$/i.test(String(manufacturer||""))){
-    const dm=s.match(/-([A-Z0-9]{2})$/i);
-    if(dm)return dm[1].toUpperCase();
-  }
-  const m=s.match(/\.([A-Z0-9]{2,4})$/i);
-  return m?m[1].toUpperCase():"";
-}
-function exactFinishLabel(p){
-  const code=String(p.finishCode||finishCodeFromReference(p.reference,p.manufacturer)||"").toUpperCase();
-  return code ? `${code} · ${p.finish}` : p.finish;
-}
-function preferredImageFor(p){
-  // Never silently show a catalogue image for a finish variant:
-  // it could depict the wrong finish.
-  if(p.manufacturerImage) return {src:p.manufacturerImage,source:"Site fabricant · finition exacte",quality:"exact"};
-  if(p.manufacturerGenericImage) return {src:p.manufacturerGenericImage,source:"Site fabricant · visuel générique",quality:"generic"};
-  return {src:"",source:"Photo fabricant à récupérer",quality:"missing"};
-}
-function useCatalogueFallback(productId){
-  const p=state.selected.find(x=>x.id===productId);
-  if(!p || !p.fallbackImage) return;
-  p.image=p.fallbackImage;
-  p.imageSource="Catalogue fabricant · visuel de secours";
-  p.customImage=false;
-  saveState();renderRooms();
-}
-
-
-
-
-const HYDRO_ASSET_DB="hydropolis-assets-v1";
-function assetDb(){
-  return new Promise((resolve,reject)=>{
-    const req=indexedDB.open(HYDRO_ASSET_DB,1);
-    req.onupgradeneeded=()=>{
-      const db=req.result;
-      if(!db.objectStoreNames.contains("assets"))db.createObjectStore("assets");
-    };
-    req.onsuccess=()=>resolve(req.result);
-    req.onerror=()=>reject(req.error);
-  });
-}
-async function assetSet(key,blob){
-  const db=await assetDb();
-  return new Promise((resolve,reject)=>{
-    const tx=db.transaction("assets","readwrite");
-    tx.objectStore("assets").put(blob,key);
-    tx.oncomplete=()=>resolve(true);
-    tx.onerror=()=>reject(tx.error);
-  });
-}
-async function assetGet(key){
-  const db=await assetDb();
-  return new Promise((resolve,reject)=>{
-    const tx=db.transaction("assets","readonly");
-    const req=tx.objectStore("assets").get(key);
-    req.onsuccess=()=>resolve(req.result||null);
-    req.onerror=()=>reject(req.error);
-  });
-}
-async function assetDelete(key){
-  const db=await assetDb();
-  return new Promise((resolve,reject)=>{
-    const tx=db.transaction("assets","readwrite");
-    tx.objectStore("assets").delete(key);
-    tx.oncomplete=()=>resolve(true);
-    tx.onerror=()=>reject(tx.error);
-  });
-}
-async function hydrateCustomAssets(){
-  let changed=false;
-  for(const p of state.selected||[]){
-    try{
-      if(p.customImage && !(p.isFreeArticle && /^data:image\//.test(p.image||""))){
-        const blob=await assetGet(`photo:${p.id}`);
-        if(blob){
-          const url=URL.createObjectURL(blob);
-          p.image=url;p.images=[url];p.pdfImage=url;p.pdfImages=[url];
-          changed=true;
-        }
-      }
-      if(p.customTechnicalSheet){
-        const blob=await assetGet(`tech:${p.id}`);
-        if(blob){
-          p.technicalSheetUrl=URL.createObjectURL(blob);
-          p.technicalSheetType="pdf";
-          changed=true;
-        }
-      }
-    }catch(e){
-      console.warn("[hydrate asset]",p.id,e);
-    }
-  }
-  return changed;
-}
-
-async function autoCropForPdf(src){
-  return new Promise((resolve)=>{
-    const img=new Image();
-    img.onload=()=>{
-      try{
-        const maxScan=1400;
-        const scale=Math.min(1,maxScan/img.naturalWidth,maxScan/img.naturalHeight);
-        const w=Math.max(1,Math.round(img.naturalWidth*scale));
-        const h=Math.max(1,Math.round(img.naturalHeight*scale));
-        const c=document.createElement("canvas"); c.width=w;c.height=h;
-        const ctx=c.getContext("2d",{willReadFrequently:true});
-        ctx.drawImage(img,0,0,w,h);
-        const d=ctx.getImageData(0,0,w,h).data;
-        let minX=w,minY=h,maxX=-1,maxY=-1;
-        for(let y=0;y<h;y++){
-          for(let x=0;x<w;x++){
-            const i=(y*w+x)*4, a=d[i+3], r=d[i], g=d[i+1], b=d[i+2];
-            // White/transparent background is ignored. Product + natural shadow are retained.
+function articleDocumentRows(p){
+  const tech=safeDocumentHref(technicalSheetHref(p)),manual=safeDocumentHref(installationGuideHref(p));
+  const drawing=safeDocumentHref(p.drawingUrl);
+  const scope=s=>s==="family"||s==="collection"?"Collection / famille":s==="exact"||s==="exact-version"?"Référence exacte":s==="configuration"?"Configuration sélectionnée":"Correspondance non précisée";
+  const vismara=/vismara/i.test(String(p.manufacturer||""));
+  const oldTariff=vismara&&(/Tarif_/i.test(tech)||/^Tarif Vismara/i.test(String(p.technicalSheetLabel||"")))&&!p.customTechnicalSheet&&!p.technicalSheetManual;
+  const plans=(vismara&&Array.isArray(p.configurationDocuments)?p.configurationDocuments:[]).filter(d=>safeDocumentHref(d.url));
+  return [
+    {kind:"drawing",label:"Plan coté",url:drawing||plans[0]?.url||"",checked:p.includeDrawing||(!drawing&&plans.length&&oldTariff&&p.includeTechnicalSheet),className:"drawing-check",exportable:!!plans.length||!!drawing&&["pdf","image"].includes(p.drawingType),scope:plans.length?"Configuration sélectionnée":scope(p.drawingScope),links:plans.map(d=>({...d,chosen:Array.isArray(p.c
+... 17835 bytes omitted ...
+retained.
             const visible=a>18 && !(r>246 && g>246 && b>246);
             if(visible){
               if(x<minX)minX=x;if(x>maxX)maxX=x;
@@ -1623,10 +1276,12 @@ async function enrichSelectedPhoto(id,force=false){
     p.cadDrawingUrl=img.cadDrawingUrl||p.cadDrawingUrl||"";
     p.cadDrawingLabel=img.cadDrawingLabel||p.cadDrawingLabel||"";
     p.cadDrawingType=img.cadDrawingType||p.cadDrawingType||"";
-    p.technicalSheetUrl=img.technicalSheetUrl||p.technicalSheetUrl||"";
-    p.technicalSheetLabel=img.technicalSheetLabel||p.technicalSheetLabel||"Fiche technique";
-    p.technicalSheetType=img.technicalSheetType||p.technicalSheetType||"";
-    p.technicalSheetPage=Number(img.technicalSheetPage||p.technicalSheetPage||1);
+    if(!p.customTechnicalSheet&&!p.technicalSheetManual&&p.technicalSheetLabel!=="Fiche technique personnalisée"){
+      p.technicalSheetUrl=img.technicalSheetUrl||p.technicalSheetUrl||"";
+      p.technicalSheetLabel=img.technicalSheetLabel||p.technicalSheetLabel||"Fiche technique";
+      p.technicalSheetType=img.technicalSheetType||p.technicalSheetType||"";
+      p.technicalSheetPage=documentPageNumber(p.technicalSheetUrl,img.technicalSheetPage||p.technicalSheetPage);
+    }
     p.installationGuideUrl=img.installationGuideUrl||p.installationGuideUrl||"";
     p.installationGuideLabel=img.installationGuideLabel||p.installationGuideLabel||"Notice d'installation";
     if(/nicolazzi/i.test(p.manufacturer||"")){
@@ -2610,7 +2265,7 @@ function createSelectedProductRecord(p,roomId,parentId=""){
     technicalSheetUrl:cached?.technicalSheetUrl||p.technicalSheetUrl||"",
     technicalSheetLabel:cached?.technicalSheetLabel||p.technicalSheetLabel||"Fiche technique",
     technicalSheetType:cached?.technicalSheetType||p.technicalSheetType||"",
-    technicalSheetPage:Number(cached?.technicalSheetPage||1),
+    technicalSheetPage:documentPageNumber(cached?.technicalSheetUrl||p.technicalSheetUrl,cached?.technicalSheetPage||p.technicalSheetPage),
     installationGuideUrl:cached?.installationGuideUrl||p.installationGuideUrl||"",
     installationGuideLabel:cached?.installationGuideLabel||p.installationGuideLabel||"Notice d'installation",
     nicolazziSelectedHandle:/nicolazzi/i.test(p.manufacturer||"")?(cached?.selectedHandle||null):null,
@@ -4133,7 +3788,8 @@ function renderRoomsCore(){
             <button class="tiny reset-article-text" data-id="${p.id}" type="button">Rétablir désignation + prix</button>
           </div>
         </details>
-        <div class="image-actions"><button class="tiny enrich-btn" data-id="${p.id}">${p.image?"Actualiser photo + documents":"Chercher photo + documents"}</button>${hotbathNeedsFinishFallback(p)?`<button class="tiny hotbath-web-selected" data-id="${p.id}">Chercher finition web</button>`:""}<a target="_blank" href="${p.resolvedManufacturerUrl||p.manufacturerUrl}">Fiche officielle ↗</a>${technicalSheetHref(p)?`<a target="_blank" class="technical-sheet-link" href="${technicalSheetHref(p)}">${p.customTechnicalSheet?"Fiche personnalisée":(/zucchetti/i.test(p.manufacturer||"")?"Fiche technique complète":"Fiche technique")} ↗</a>${technicalSheetIsPdf(p)&&!/zucchetti/i.test(p.manufacturer||"")?`<label class="drawing-toggle"><input type="checkbox" class="techsheet-check" data-id="${p.id}" ${p.includeTechnicalSheet?"checked":""}> ${/^Ritmonio$/i.test(String(p.manufacturer||""))?"Inclure la Scheda tecnica":"Inclure la fiche technique"}</label>`:""}`:`${/^Ritmonio$/i.test(String(p.manufacturer||""))?`<button class="tiny ritmonio-tech-refresh" data-id="${p.id}">Récupérer la Scheda tecnica</button>`:`<span class="tech">${/lefroy brooks/i.test(p.manufacturer||"")?"Fiche technique Lefroy à récupérer":"Fiche technique à récupérer"}</span>`}`}${installationGuideHref(p)?`<a target="_blank" href="${esc(installationGuideHref(p))}">Notice installation ↗</a><label class="drawing-toggle"><input type="checkbox" class="install-check" data-id="${p.id}" ${p.includeInstallationGuide?"checked":""}> Inclure la notice</label>`:""}${p.drawingUrl?`<a target="_blank" href="${p.drawingUrl}">${/zucchetti/i.test(p.manufacturer||"")?"Dessin technique p.3":"Drawing 2D"} ↗</a>${["pdf","image"].includes(p.drawingType)?`<label class="drawing-toggle"><input type="checkbox" class="drawing-check" data-id="${p.id}" ${p.includeDrawing?"checked":""}> ${/zucchetti/i.test(p.manufacturer||"")?"Inclure le dessin p.3":"Inclure le drawing"}</label>`:`<span class="tech">DWG consultable, non intégrable au PDF</span>`}`:`<span class="tech">Drawing 2D à récupérer</span>`}${p.cadDrawingUrl?`<a target="_blank" href="${p.cadDrawingUrl}">Fichier 2D CAD ↗</a>`:""}${(!p.image && p.fallbackImage)?`<button class="tiny fallback-btn" data-id="${p.id}">Catalogue en secours</button>`:""}</div></div>
+        <div class="image-actions"><button class="tiny enrich-btn" data-id="${p.id}">${p.image?"Actualiser photo + documents":"Chercher photo + documents"}</button>${hotbathNeedsFinishFallback(p)?`<button class="tiny hotbath-web-selected" data-id="${p.id}">Chercher finition web</button>`:""}<a target="_blank" href="${p.resolvedManufacturerUrl||p.manufacturerUrl}">Fiche officielle ↗</a>${p.cadDrawingUrl?`<a target="_blank" href="${p.cadDrawingUrl}">Fichier 2D CAD ↗</a>`:""}${(!p.image && p.fallbackImage)?`<button class="tiny fallback-btn" data-id="${p.id}">Catalogue en secours</button>`:""}</div></div>
+        ${articleDocumentsHtml(p)}
         <div class="room-product-controls">
         <div class="article-leadtime-panel article-dossier-panel">
           <label class="drawing-toggle article-dossier-toggle"><input type="checkbox" class="dossier-visibility-check" data-id="${p.id}" ${p.hideFromDossier?"":"checked"}> Afficher dans le dossier photo client</label>
@@ -4214,7 +3870,25 @@ function renderRoomsCore(){
      }
    };
  });
- $$(".drawing-check").forEach(ch=>ch.onchange=()=>{let p=state.selected.find(x=>x.id===ch.dataset.id);if(!p)return;p.includeDrawing=ch.checked;saveState();});
+ $$(".article-documents").forEach(panel=>panel.ontoggle=()=>{
+   if(!panel.open)return;
+   const p=state.selected.find(x=>x.id===panel.dataset.id);
+   if(p?.manufacturer!=="Vismaravetro"||p.configurationDocuments?.length||p.showerConfiguration?.year!==2027)return;
+   refreshVismaraConfigurationDocuments().then(changed=>{
+     if(!changed||!panel.isConnected||!panel.open)return;
+     renderRooms();
+     $$(".article-documents").find(row=>row.dataset.id===p.id)?.setAttribute("open","");
+   }).catch(()=>{});
+ });
+ $$(".configuration-document-check").forEach(ch=>ch.onchange=()=>{
+   const p=state.selected.find(x=>x.id===ch.dataset.id);if(!p)return;
+   const plans=articleDocumentRows(p)[0].links;
+   const pages=new Set(plans.filter(d=>d.chosen).map(d=>d.page));
+   const page=Number(ch.dataset.page);
+   if(ch.checked)pages.add(page);else pages.delete(page);
+   p.configurationDocumentPages=[...pages];saveState();
+ });
+ $$(".drawing-check").forEach(ch=>ch.onchange=()=>{let p=state.selected.find(x=>x.id===ch.dataset.id);if(!p)return;p.includeDrawing=ch.checked;if(p.configurationDocuments?.length&&!p.customTechnicalSheet&&!p.technicalSheetManual)p.includeTechnicalSheet=false;saveState();});
  $$(".techsheet-check").forEach(ch=>ch.onchange=()=>{let p=state.selected.find(x=>x.id===ch.dataset.id);if(!p)return;p.includeTechnicalSheet=ch.checked;saveState();});
  $$(".install-check").forEach(ch=>ch.onchange=()=>{let p=state.selected.find(x=>x.id===ch.dataset.id);if(!p)return;p.includeInstallationGuide=ch.checked;saveState();});
  $$(".dossier-visibility-check").forEach(ch=>ch.onchange=()=>{
@@ -4281,9 +3955,9 @@ function renderRoomsCore(){
    const url=inp.value.trim();
    if(url){
      await deleteCustomTechnicalSheet(p);
-     p.technicalSheetUrl=url;p.technicalSheetLabel="Fiche technique personnalisée";
-     p.technicalSheetType=/\.pdf(?:$|\?)/i.test(url)?"pdf":"link";
-     p.customTechnicalSheet=false;p.includeTechnicalSheet=false;
+     p.technicalSheetUrl=url;p.technicalSheetLabel="Fiche technique personnalisée";p.technicalSheetManual=true;
+     p.technicalSheetType=isPdfDocument(url)?"pdf":"link";
+     p.customTechnicalSheet=false;
    }
    saveState();
    try{await saveCloudProject()}catch(err){console.warn("[technical url save]",err)}
@@ -4312,7 +3986,7 @@ function renderRoomsCore(){
    b.disabled=true;
    await assetDelete(`tech:${p.id}`).catch(()=>{});
    await deleteCustomTechnicalSheet(p);
-   p.customTechnicalSheet=false;p.technicalSheetUrl="";p.technicalSheetLabel="Fiche technique";p.technicalSheetType="";p.includeTechnicalSheet=false;
+   p.customTechnicalSheet=false;delete p.technicalSheetManual;p.technicalSheetUrl="";p.technicalSheetLabel="Fiche technique";p.technicalSheetType="";p.includeTechnicalSheet=false;
    saveState();
    try{await enrichSelectedPhoto(p.id,true)}catch(err){console.warn("[reset technical]",err)}
    try{await saveCloudProject()}catch(err){console.warn("[reset technical save]",err)}
@@ -4640,7 +4314,7 @@ function showView(v){
   }
 }
 function pdfPageImageProxyUrl(p,url,pageNumber=1,scale=1.8){
-  if(/^\/assets\/vismara\/tech-\d+\.pdf$/.test(url))return `/api/catalog-pdf-page?file=${encodeURIComponent(url)}`;
+  if(/^\/(?:assets\/vismara\/tech-\d+|sbordoni\/technical\/[A-Z0-9-]+)\.pdf$/i.test(url))return `/api/catalog-pdf-page?file=${encodeURIComponent(url)}&page=${documentPageNumber(url,pageNumber)}`;
   if(p?.technicalSheetAsset?.file || p?.installationGuideAsset?.file){
     try{const u=new URL(url,location.origin);
       if(u.origin===location.origin && u.pathname.startsWith('/api/project-assets/')){
@@ -4649,8 +4323,8 @@ function pdfPageImageProxyUrl(p,url,pageNumber=1,scale=1.8){
     }catch{}
   }
 
-  const page=Math.max(1,Number(pageNumber)||1);
-  const qs=new URLSearchParams({url:String(url||""),page:String(page),scale:String(scale)});
+  const page=documentPageNumber(url,pageNumber);
+  const qs=new URLSearchParams({url:String(url||"").replace(/#page=\d+$/i,""),page:String(page),scale:String(scale)});
   // Recor protects static PDF files with an anti-bot layer. Giving the server the
   // exact product page lets it establish the same official-site session first.
   if(/recor/i.test(p?.manufacturer||"")){
@@ -4659,14 +4333,13 @@ function pdfPageImageProxyUrl(p,url,pageNumber=1,scale=1.8){
   }
   return `/api/pdf-page-image?${qs.toString()}`;
 }
-function technicalDocumentPage(r,p,url,label,no,pageNumber=1){
-  const page=Math.max(1,Number(pageNumber)||1);
-  const src=pdfPageImageProxyUrl(p,url,page,1.8);
+function technicalDocumentPage(r,p,url,label,no,pageNumber=1,imageSource=""){
+  const src=imageSource||pdfPageImageProxyUrl(p,url,pageNumber,1.8);
   return `<section class="page drawing-page">
     <div class="pagehead"><div><h2>${esc(r.title)} · ${esc(label)}</h2><p>${esc(p.manufacturer)} ${esc(p.collection)}${state.showSupplierReferences!==false?` · ${esc(p.reference)}`:""}</p></div><div style="font-family:Georgia;color:var(--gold)">Hydropolis</div></div>
     <div class="drawing-sheet">
       <div class="drawing-meta"><div class="maker">${esc(p.manufacturer)} · ${esc(p.collection)}</div><div class="title">${esc(p.designation)}</div><div class="finish">${esc(p.finish)}</div>${state.showSupplierReferences!==false?`<div class="refsmall">Réf. ${esc(p.reference)}</div>`:""}</div>
-      <div class="drawing-visual"><img src="${src}" alt="${label} ${p.reference}" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><a class="drawing-pdf-fallback" href="${esc(url)}" target="_blank" rel="noopener" hidden>Ouvrir le document technique officiel ↗</a></div>
+      <div class="drawing-visual"><img src="${esc(src)}" data-technical-document="${esc(label+" · "+p.reference)}" alt="${esc(label+" "+p.reference)}" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><a class="drawing-pdf-fallback" href="${esc(url)}" target="_blank" rel="noopener" hidden>Ouvrir le document technique officiel ↗</a></div>
     </div>
     <div class="page-no">${no}</div><div class="bottom"></div>
   </section>`;
@@ -5445,7 +5118,8 @@ function initPresentationLayoutEditor(){
   bindPresentationLayoutToolbar();
 }
 
-function buildDocument(){
+let activeTechnicalDocumentCounts=null;
+function buildDocument(documentCounts=activeTechnicalDocumentCounts){
  const dossierGroups=[];
  state.rooms.forEach(room=>{
    const products=selectedProductsForDocument(room.id).filter(p=>{
@@ -5526,33 +5200,37 @@ function buildDocument(){
      no=gallery.nextNo;
    });
 
-   // Optional official technical documents. Dedupe identical PDF/page pairs:
-   // for Zucchetti, page 3 of the technical PDF is also the technical drawing.
    const emittedTechnicalDocs=new Set();
-
-   products.filter(p=>p.includeTechnicalSheet&&technicalSheetHref(p)&&technicalSheetIsPdf(p)).forEach(p=>{
-     const page=/zucchetti/i.test(p.manufacturer||"")
-       ?3
-       :Math.max(1,Number(p.technicalSheetPage||1));
-     const url=technicalSheetHref(p);
-     const key=`${url}|${page}`;
-     if(emittedTechnicalDocs.has(key))return;
-     emittedTechnicalDocs.add(key);
-     const label=/zucchetti/i.test(p.manufacturer||"")?"Dessin technique · page 3":"Fiche technique";
-     html+=technicalDocumentPage(r,p,url,label,no++,page);
-   });
-
-   // Optional official installation manuals.
-   products.filter(p=>p.includeInstallationGuide&&installationGuideHref(p)&&(p.installationGuideAsset?.file||/\.pdf(?:\?|$)/i.test(installationGuideHref(p)))).forEach(p=>{
-     html+=technicalDocumentPage(r,p,installationGuideHref(p),"Notice d’installation",no++,1);
-   });
+   function addTechnical(p,url,label,pages,imageSource=""){
+     for(const page of pages){
+       const key=`${String(url).replace(/#page=\d+$/i,"")}|${page}`;
+       if(emittedTechnicalDocs.has(key))continue;
+       emittedTechnicalDocs.add(key);
+       html+=technicalDocumentPage(r,p,url,pages.length>1?`${label} · ${page}/${pages.length}`:label,no++,page,imageSource);
+     }
+   }
+   for(const p of products){
+     const rows=articleDocumentRows(p),[plan,sheet,notice]=rows;
+     for(const d of (plan.links||[]).filter(d=>d.chosen))addTechnical(p,d.url,d.label,[documentPageNumber(d.url,d.page)],/^\/vismara-technical\/\d+\.jpg$/.test(d.preview||"")?d.preview:"");
+     if(sheet.checked&&sheet.exportable){
+       const n=documentCounts?.get(sheet.url)||0;
+       const page=/zucchetti/i.test(p.manufacturer||"")&&!p.customTechnicalSheet&&!p.technicalSheetManual?3:documentPageNumber(sheet.url,p.technicalSheetPage);
+       const image=/^image\//i.test(String(p.technicalSheetType||""));
+       const pages=n?Array.from({length:n},(_,i)=>i+1):[page];
+       addTechnical(p,sheet.url,sheet.label,pages,image?sheet.url:"");
+     }
+     if(notice.checked&&notice.exportable){
+       const n=documentCounts?.get(notice.url)||1;
+       addTechnical(p,notice.url,notice.label,Array.from({length:n},(_,i)=>i+1));
+     }
+   }
 
    // Optional technical drawing pages, one page per selected product.
    products.filter(p=>p.includeDrawing&&p.drawingUrl&&["pdf","image"].includes(p.drawingType)).forEach(p=>{
      const page=/zucchetti/i.test(p.manufacturer||"")
        ?3
        :Math.max(1,Number(p.drawingPage||1));
-     const key=`${p.drawingUrl}|${page}`;
+     const key=`${String(p.drawingUrl).replace(/#page=\d+$/i,"")}|${documentPageNumber(p.drawingUrl,page)}`;
      if(emittedTechnicalDocs.has(key))return;
      emittedTechnicalDocs.add(key);
 
@@ -5570,7 +5248,7 @@ function buildDocument(){
        <div class="pagehead"><div><h2>${r.title} · ${drawingTitle}</h2><p>${p.manufacturer} ${p.collection}${state.showSupplierReferences!==false?` · ${p.reference}`:""}</p></div><div style="font-family:Georgia;color:var(--gold)">Hydropolis</div></div>
        <div class="drawing-sheet">
          <div class="drawing-meta"><div class="maker">${esc(p.manufacturer)} · ${esc(p.collection)}</div><div class="title">${esc(p.designation)}</div><div class="finish">${esc(p.finish)}</div>${state.showSupplierReferences!==false?`<div class="refsmall">Réf. ${esc(p.reference)}</div>`:""}</div>
-         <div class="drawing-visual"><img src="${drawingSrc}" ${drawingFallback?`data-drawing-fallback="${drawingFallback}" onerror="if(this.dataset.fallbackTried!=='1'){this.dataset.fallbackTried='1';this.src=this.dataset.drawingFallback}else{this.hidden=true;this.nextElementSibling.hidden=false}"`:`onerror="this.hidden=true;this.nextElementSibling.hidden=false"`} alt="${drawingTitle} ${p.reference}" referrerpolicy="no-referrer"><a class="drawing-pdf-fallback" href="${esc(p.drawingUrl)}" target="_blank" rel="noopener" hidden>Ouvrir le drawing officiel ↗</a></div>
+         <div class="drawing-visual"><img src="${esc(drawingSrc)}" data-technical-document="${esc(drawingTitle+" · "+p.reference)}" ${drawingFallback?`data-drawing-fallback="${drawingFallback}" onerror="if(this.dataset.fallbackTried!=='1'){this.dataset.fallbackTried='1';this.src=this.dataset.drawingFallback}else{this.hidden=true;this.nextElementSibling.hidden=false}"`:`onerror="this.hidden=true;this.nextElementSibling.hidden=false"`} alt="${drawingTitle} ${p.reference}" referrerpolicy="no-referrer"><a class="drawing-pdf-fallback" href="${esc(p.drawingUrl)}" target="_blank" rel="noopener" hidden>Ouvrir le drawing officiel ↗</a></div>
        </div>
        <div class="page-no">${no++}</div><div class="bottom"></div>
      </section>`;
@@ -5646,7 +5324,7 @@ async function waitForDocumentImages(timeoutMs=5000){
         }catch{reason="decode-error";}finally{clearTimeout(decodeTimer);}
       }
       const intentionallyHidden=img.hidden||!!img.closest?.("[hidden]");
-      const ok=(reason==="load"&&img.complete&&img.naturalWidth>0)||intentionallyHidden;
+      const ok=(reason==="load"&&img.complete&&img.naturalWidth>0)||(intentionallyHidden&&!(img.dataset?.technicalDocument));
       resolve({img,ok,reason:ok?"ready":reason});
     };
     const onLoad=()=>finish("load");
@@ -5668,6 +5346,62 @@ async function waitForDocumentImages(timeoutMs=5000){
     total:imgs.length
   };
 }
+async function refreshVismaraConfigurationDocuments(){
+  const resolver=window.HydroVismara2026;
+  if(!resolver?.configurationDocuments)return false;
+  const rows=(state.selected||[]).filter(p=>p.manufacturer==="Vismaravetro"&&p.showerConfiguration?.year===2027&&!p.configurationDocuments?.length);
+  if(!rows.length)return false;
+  const selected=state.selected;
+  const data=await resolver.load();
+  if(state.selected!==selected)return false;
+  let changed=false;
+  for(const p of rows){
+    const c=p.showerConfiguration;
+    const codes=String(c.model||"").split("+").filter(Boolean);
+    const docs=resolver.configurationDocuments(data,codes,c.sourceRecipePage);
+    if(!docs.length||!state.selected.includes(p))continue;
+    p.configurationDocuments=docs;
+    if(!p.customTechnicalSheet&&!p.technicalSheetManual&&(/^Tarif Vismara/i.test(p.technicalSheetLabel||"")||/Tarif_/i.test(p.technicalSheetUrl||""))){
+      if(p.includeTechnicalSheet)p.includeDrawing=true;
+      p.includeTechnicalSheet=false;
+      p.technicalSheetUrl="";p.technicalSheetType="";p.technicalSheetLabel="";
+    }
+    changed=true;
+  }
+  if(changed)saveState();
+  return changed;
+}
+async function prepareTechnicalDocuments(){
+  const failures=[], counts=new Map(), requested=new Map();
+  for(const room of state.rooms){
+    for(const p of selectedProductsForDocument(room.id)){
+      for(const d of articleDocumentRows(p)){
+        if(!d.checked)continue;
+        if(!d.exportable){failures.push(d.label+" · "+(p.reference||p.designation));continue;}
+        if(d.kind==="notice"||d.kind==="sheet"&&p.customTechnicalSheet&&p.technicalSheetAsset?.file){
+          if(!requested.has(d.url))requested.set(d.url,{p,d});
+        }
+      }
+    }
+  }
+  const queue=[...requested.values()];
+  await Promise.all(Array.from({length:Math.min(3,queue.length)},async()=>{
+    while(queue.length){
+      const {p,d}=queue.shift();
+      try{
+        const url=new URL(pdfPageImageProxyUrl(p,d.url),location.origin);
+        url.searchParams.set("metadata","1");
+        const response=await fetch(url,{signal:AbortSignal.timeout(26000)});
+        if(!response.ok)throw Error(String(response.status));
+        const count=Number((await response.json()).pages);
+        if(!Number.isSafeInteger(count)||count<1||count>120)throw Error("Nombre de pages non pris en charge");
+        counts.set(d.url,count);
+      }catch{failures.push(d.label+" · "+(p.reference||p.designation));}
+    }
+  }));
+  if(failures.length)throw Error("Documents cochés indisponibles : "+[...new Set(failures)].join(", ")+". Décochez-les ou remplacez-les dans Projet par pièce.");
+  return counts;
+}
 async function exportClientPdf(){
   if(!validateRecorFeet(true)){
     showView("project");
@@ -5675,10 +5409,7 @@ async function exportClientPdf(){
   }
 
   showView("preview");
-  await refreshProjectAssetHrefs(true);
-  buildDocument();
-
-  const btns=[$("#printBtn"),$("#exportPdfTopBtn")].filter(Boolean);
+  const btns=[$("#printBtn"),$("#exportPdfTopBtn"),$("#exportsPdfBtn")].filter(Boolean);
   btns.forEach(b=>{b.disabled=true;b.dataset.oldText=b.textContent;b.textContent="Préparation du PDF…";});
 
   const oldTitle=document.title;
@@ -5693,6 +5424,7 @@ async function exportClientPdf(){
   const restore=()=>{
     if(restored)return;
     restored=true;
+    activeTechnicalDocumentCounts=null;
     document.body.classList.remove("pdf-exporting");
     document.title=oldTitle;
     btns.forEach(b=>{b.disabled=false;b.textContent=b.dataset.oldText||"Exporter PDF";});
@@ -5700,9 +5432,16 @@ async function exportClientPdf(){
   };
 
   try{
+    await refreshProjectAssetHrefs(true);
+    await refreshVismaraConfigurationDocuments().catch(()=>{});
+    activeTechnicalDocumentCounts=await prepareTechnicalDocuments();
+    buildDocument();
     if(document.fonts?.ready)await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]);
-    const preload=await waitForDocumentImages(6000);
+    const technicalPreviews=document.querySelector("#document [data-technical-document]");
+    const preload=await waitForDocumentImages(technicalPreviews?30000:6000);
     if(preload.failed.length){
+      const technical=preload.failed.map(img=>img.dataset?.technicalDocument).filter(Boolean);
+      if(technical.length)throw Error("Documents cochés non rendus : "+[...new Set(technical)].join(", ")+". Vérifiez les fichiers dans Projet par pièce.");
       const reason=preload.timedOut
         ?"certaines images n’ont pas fini de charger"
         :"certaines images sont indisponibles";
@@ -5916,8 +5655,8 @@ function harmonizeSavedCatalogProducts(){
       resolvedManufacturerUrl:p.resolvedManufacturerUrl,
       drawingUrl:p.drawingUrl,drawingType:p.drawingType,drawingLabel:p.drawingLabel,drawingPage:p.drawingPage,
       cadDrawingUrl:p.cadDrawingUrl,cadDrawingLabel:p.cadDrawingLabel,cadDrawingType:p.cadDrawingType,
-      technicalSheetUrl:p.technicalSheetUrl,technicalSheetLabel:p.technicalSheetLabel,technicalSheetPage:p.technicalSheetPage,
-      installationGuideUrl:p.installationGuideUrl,installationGuideLabel:p.installationGuideLabel,
+      technicalSheetUrl:p.technicalSheetUrl||c.technicalSheetUrl,technicalSheetLabel:p.technicalSheetLabel||c.technicalSheetLabel,technicalSheetPage:p.technicalSheetPage||c.technicalSheetPage,technicalSheetType:p.technicalSheetType||c.technicalSheetType,technicalSheetManual:p.technicalSheetManual,customTechnicalSheet:p.customTechnicalSheet,technicalSheetAsset:p.technicalSheetAsset,
+      installationGuideUrl:p.installationGuideUrl||c.installationGuideUrl,installationGuideLabel:p.installationGuideLabel||c.installationGuideLabel,
       includeDrawing:p.includeDrawing,includeTechnicalSheet:p.includeTechnicalSheet,includeInstallationGuide:p.includeInstallationGuide,
       customImage:p.customImage,imageSimulation:p.imageSimulation,imageSource:p.imageSource,imageFinishMatch:p.imageFinishMatch,imageNote:p.imageNote,remoteImageUrl:p.remoteImageUrl,remoteImages:p.remoteImages,webImageSourcePage:p.webImageSourcePage,clientDiscountOverride:p.clientDiscountOverride,leadTime:p.leadTime,priceOverride:p.priceOverride,originalDesignation:p.originalDesignation,catalogPrice:p.catalogPrice,catalogTotalPrice:p.catalogTotalPrice,customTechnicalSheet:p.customTechnicalSheet,technicalSheetAsset:p.technicalSheetAsset,catalanoGalleryComplete:p.catalanoGalleryComplete,catalanoGallerySource:p.catalanoGallerySource,recorImageQualityVersion:p.recorImageQualityVersion,
       nicolazziVisualVersion:p.nicolazziVisualVersion,nicolazziSelectedHandle:p.nicolazziSelectedHandle,nicolazziHandleOptions:p.nicolazziHandleOptions,nicolazziFinishOptions:p.nicolazziFinishOptions,commercialSource:p.commercialSource,commercialSourceUrl:p.commercialSourceUrl

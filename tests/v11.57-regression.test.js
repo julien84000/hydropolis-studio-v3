@@ -46,7 +46,7 @@ test('article dossier visibility is independent from quote inclusion',()=>{
 
 test('PDF export waits for decodable visible images and aborts on unresolved failures',()=>{
   assert.match(appSource,/img\.naturalWidth>0/,'image readiness must require decoded image dimensions');
-  assert.match(appSource,/const preload=await waitForDocumentImages\(6000\)/,'PDF export must inspect image preload status');
+  assert.match(appSource,/const preload=await waitForDocumentImages\(technicalPreviews\?30000:6000\)/,'PDF export must inspect image preload status');
   assert.match(appSource,/preload\.failed\.length/,'PDF export must reject unresolved visible images');
   assert.match(appSource,/printStarted/,'PDF cleanup must distinguish pre-print failures from a started print flow');
 });
