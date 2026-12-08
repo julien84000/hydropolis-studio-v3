@@ -93,7 +93,7 @@ function open(rows,roomId,onAdd,initial){
  let category=initial?.manufacturer==='Dornbracht'?family(initial):'',base=initial?.manufacturer==='Dornbracht'?String(initial.base||initial.reference):'',
  reference=initial?.reference||'',search='',selectedBody='',page=0,busy=false,closed=false;
  const media=DETAIL_CACHE,previews=PHOTO_CACHE,loading=new Set(),failures=new Map(),photoLoading=new Set(),photoTasks=[];
- let photoParallel=0,searchTimer=null,detail=null,visibleObserver=null;
+ let photoParallel=0,searchTimer=null,detail=null,selectedPhoto=null,visibleObserver=null;
  document.querySelector('.dornbracht-modal')?.remove();
  const overlay=document.createElement('div');overlay.className='galassia-modal dornbracht-modal';
  overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','Configurateur Dornbracht');
@@ -108,7 +108,7 @@ function open(rows,roomId,onAdd,initial){
   '<nav class="dornbracht-pages"></nav></main><section class="galassia-selection dornbracht-selection"></section></div></div>';
  document.body.append(overlay);
  const $=s=>overlay.querySelector(s),$$=s=>[...overlay.querySelectorAll(s)];
- const close=()=>{closed=true;clearTimeout(searchTimer);detail?.controller.abort();visibleObserver?.disconnect();document.removeEventListener('keydown',key);overlay.remove()};
+ const close=()=>{closed=true;clearTimeout(searchTimer);detail?.controller.abort();selectedPhoto?.controller.abort();visibleObserver?.disconnect();document.removeEventListener('keydown',key);overlay.remove()};
  const key=e=>{if(e.key==='Escape')close()};
  document.addEventListener('keydown',key);$('.galassia-close').onclick=close;
  overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
@@ -119,9 +119,6 @@ function open(rows,roomId,onAdd,initial){
   const controller=new AbortController();
   detail={ref,controller};
   loading.add(ref);
-  // Prioritize verification; a selected SKU does not need a simultaneous thumbnail fetch.
-  const queued=photoTasks.indexOf(ref);
-  if(queued>=0){photoTasks.splice(queued,1);photoLoading.delete(ref);}
   boundedFetch('/api/dornbracht-product-config?reference='+encodeURIComponent(ref),controller).then(info=>{
     if(!info?.ok||info.reference!==ref)throw Error('Fiche France indisponible');
     if(info.accessories?.some(a=>a.francePageVerified!==true))failures.set(ref,info);
@@ -133,20 +130,33 @@ function open(rows,roomId,onAdd,initial){
     if(!closed&&overlay.isConnected){updateModelPhoto(ref);if(reference===ref)renderSelection();drainPhotos();}
    });
  }
+ // The selected finish gets a direct prioritized photo request, independent
+ // from the accessory verification and from the gallery request queue.
+ function fetchSelectedPhoto(ref){
+  if(selectedPhoto?.ref!==ref)selectedPhoto?.controller.abort();
+  const queued=photoTasks.indexOf(ref);
+  if(queued>=0){photoTasks.splice(queued,1);photoLoading.delete(ref);}
+  if(closed||!ref||previews.has(ref)||prepared(ref)?.image||media.get(ref)?.image||selectedPhoto?.ref===ref||photoLoading.has(ref))return;
+  const controller=new AbortController();
+  selectedPhoto={ref,controller};
+  boundedFetch('/api/dornbracht-product-media?reference='+encodeURIComponent(ref),controller).then(info=>{
+   previews.set(ref,info?.ok&&info.reference===ref?info:{ok:false,reference:ref,image:''});
+  }).catch(()=>{if(reference===ref&&!closed)previews.set(ref,{ok:false,reference:ref,image:''});})
+   .finally(()=>{
+    if(selectedPhoto?.controller===controller)selectedPhoto=null;
+    if(!closed&&overlay.isConnected){updateModelPhoto(ref);if(reference===ref)refreshSelectedPhoto(ref);drainPhotos();}
+   });
+ }
  // Cards request only the photo. Accessory verification is not triggered on browsing.
- function fetchPreview(ref,priority=false){
+ function fetchPreview(ref){
   if(closed||!ref||previews.has(ref)||prepared(ref)?.image||media.get(ref)?.image||loading.has(ref)||ref===reference)return;
-  if(photoLoading.has(ref)){
-   // Move an already queued visible/selected SKU to the front (active fetches are untouched).
-   if(priority){const at=photoTasks.indexOf(ref);if(at>0){photoTasks.splice(at,1);photoTasks.unshift(ref);}}
-   return;
-  }
+  if(photoLoading.has(ref))return;
   photoLoading.add(ref);
-  if(priority)photoTasks.unshift(ref);else photoTasks.push(ref);
+  photoTasks.push(ref);
   drainPhotos();
  }
  function drainPhotos(){
-  while(!closed&&!detail&&photoParallel<MAX_PHOTO_REQUESTS&&photoTasks.length){
+  while(!closed&&!detail&&!selectedPhoto&&photoParallel<MAX_PHOTO_REQUESTS&&photoTasks.length){
    const ref=photoTasks.shift();photoParallel++;
    boundedFetch('/api/dornbracht-product-media?reference='+encodeURIComponent(ref)).then(info=>{
      previews.set(ref,info?.ok&&info.reference===ref?info:{ok:false,reference:ref,image:''});
@@ -155,7 +165,7 @@ function open(rows,roomId,onAdd,initial){
      photoLoading.delete(ref);photoParallel--;
      if(!closed&&overlay.isConnected){
       updateModelPhoto(ref);
-      if(reference===ref&&!media.has(ref))refreshSelectedPhoto(ref);
+      if(reference===ref)refreshSelectedPhoto(ref);
      }
      drainPhotos();
     });
@@ -180,12 +190,19 @@ function open(rows,roomId,onAdd,initial){
  function refreshSelectedPhoto(ref){
   if(reference!==ref)return;
   const panel=$('.dornbracht-selection .galassia-photo');
-  if(!panel||panel.querySelector('img'))return;
+  const note=$('.dornbracht-selection .galassia-image-note');
+  if(!panel||panel.querySelector('img')||!previews.has(ref))return;
   const image=previews.get(ref)?.image;
-  if(!image)return;
-  const img=document.createElement('img');img.src=image;img.alt='Produit Dornbracht';img.loading='lazy';img.decoding='async';
-  img.onerror=()=>{img.remove();panel.textContent='Photo indisponible'};
+  if(!image){
+   panel.textContent='Visuel exact indisponible';
+   if(note)note.textContent='Aucune photo certifiée pour cette finition';
+   return;
+  }
+  const img=document.createElement('img');img.src=image;img.alt='Finition exacte Dornbracht '+ref;
+  img.fetchPriority='high';img.decoding='async';
+  img.onerror=()=>{img.remove();panel.textContent='Visuel exact indisponible';if(note)note.textContent='Aucune photo certifiée pour cette finition';};
   panel.replaceChildren(img);
+  if(note)note.textContent='Photo sur la fiche officielle de la référence choisie';
  }
  const available=()=>index.collections.get(collection);
  const categories=()=>[...(available()?.categories.values()||[])].sort((a,b)=>a.label.localeCompare(b.label,'fr'));
@@ -273,21 +290,23 @@ function open(rows,roomId,onAdd,initial){
  }
  function renderSelection(){
   const item=variant(),m=activeModel();
-  if(!item){$('.dornbracht-selection').innerHTML='<p class="galassia-empty">Choisissez un modèle Dornbracht.</p>';return}
+  if(!item){selectedPhoto?.controller.abort();$('.dornbracht-selection').innerHTML='<p class="galassia-empty">Choisissez un modèle Dornbracht.</p>';return}
   if(detail?.ref&&detail.ref!==item.reference)detail.controller.abort();
   const failure=failures.get(item.reference);
-  const info=prepared(item.reference)||media.get(item.reference)||failure,options=accessoryOptions(info,index.byRef);
+  const snapshot=prepared(item.reference);
+  const info=(snapshot&&!snapshot.photoOnly?snapshot:null)||media.get(item.reference)||failure,options=accessoryOptions(info,index.byRef);
   const usable=options.filter(o=>o.selectable);
   if(!usable.some(x=>x.reference===selectedBody))selectedBody=usable[0]?.reference||'';
   const body=usable.find(x=>x.reference===selectedBody)?.row;
   const hasNecessary=options.length>0;
   const needsChecking=mayNeedBody(item);
-  const pending=(!info||loading.has(item.reference));
+  const pending=loading.has(item.reference),unverified=!info;
+  const photoPending=!prepared(item.reference)?.image&&!media.get(item.reference)?.image&&!previews.has(item.reference);
   const missing=!!info&&!info.ok,unconfirmed=options.filter(o=>!o.francePageVerified||!o.priced);
   // An absent photo never blocks a verified product. An unverified required
   // accessory list does: a tariff row alone cannot establish compatibility.
-  const blocked=missing||(hasNecessary&&!body)||(needsChecking&&(!info||!hasNecessary));
-  const photo=info?.image||previews.get(item.reference)?.image;
+  const blocked=missing||(hasNecessary&&!body)||(needsChecking&&!!info&&!hasNecessary);
+  const photo=snapshot?.image||info?.image||previews.get(item.reference)?.image;
   const price=Number(item.price),sum=price+(body?Number(body.price):0);
   const accessoryCards=hasNecessary?'<div class="dornbracht-accessory-options">'+options.map(o=>
    '<button type="button" data-body="'+esc(o.reference)+'" class="dornbracht-body-option'+(o.reference===selectedBody?' active':'')+
@@ -295,11 +314,12 @@ function open(rows,roomId,onAdd,initial){
    '<span>Réf. '+esc(o.reference)+'</span><small>'+(o.francePageVerified?(o.priced?euro(o.row.price)+' HT':'Prix non présent dans le tarif 2026'):
      'Fiche produit France non vérifiée · non sélectionnable')+'</small></button>').join('')+'</div>':
    '<p class="dornbracht-missing">'+(pending?'Vérification des accessoires de la fiche officielle…':
+      unverified?'Les accessoires nécessaires sont contrôlés avant l’ajout au projet.':
       needsChecking?'Fiche fabricant : corps d’encastrement à confirmer avant ajout.':'Aucun accessoire nécessaire identifié pour cet article.')+'</p>';
   const content='<div class="galassia-photo">'+(photo?'<img src="'+esc(photo)+'" alt="Finition de la référence Dornbracht" fetchpriority="high" onerror="this.replaceWith(document.createTextNode(\'Visuel exact indisponible\'))">':
-   '<div class="galassia-no-photo">'+(pending?'Chargement du visuel exact…':'Visuel exact indisponible')+'</div>')+'</div>'+
+   '<div class="galassia-no-photo">'+(photoPending?'Chargement du visuel exact…':'Visuel exact indisponible')+'</div>')+'</div>'+
    '<div class="galassia-image-note">'+(photo?'Photo sur la fiche officielle de la référence choisie':
-      (pending?'Vérification de la finition choisie…':'Aucune photo certifiée pour cette finition'))+'</div>'+
+      (photoPending?'Chargement indépendant du visuel de cette finition…':'Aucune photo certifiée pour cette finition'))+'</div>'+
    '<span class="galassia-eyebrow">'+esc(collection)+' · '+esc(category)+'</span><h3>'+esc(item.designation)+'</h3>'+
    '<div class="dornbracht-finishes"><strong>Finition, référence et prix public HT</strong><small>'+
     m.variants.length+' finition'+(m.variants.length>1?'s':'')+' tarifée'+(m.variants.length>1?'s':'')+' pour ce modèle. Sélectionner la référence :</small>'+
@@ -319,15 +339,14 @@ function open(rows,roomId,onAdd,initial){
     '<div><span>Remise d’achat</span><b>45 % + 10 % (50,5 % effectifs)</b></div>'+
     '<div><span>Coût d’achat estimé HT</span><b>'+euro(sum*.495)+'</b></div></div>'+
    '<div class="dornbracht-accessory"><strong>Accessoires nécessaires · marché français</strong>'+
-    (missing?'<p class="dornbracht-missing">Fiche fabricant France indisponible : complément obligatoire non vérifié.</p>':'')+
-    accessoryCards+
+    (missing?'<p class="dornbracht-missing">Fiche fabricant incomplète : accessoires nécessaires non vérifiés.</p>':accessoryCards)+
     (failure?'<button type="button" class="tiny dornbracht-retry">Relancer la vérification</button>':'')+
     (unconfirmed.length?'<small>Les références sans fiche française vérifiée ne sont pas disponibles à la sélection.</small>':'')+
     '</div>'+
    '<div class="galassia-docs"><a target="_blank" rel="noopener noreferrer" href="'+esc(info?.manufacturerUrl||item.manufacturerUrl)+'">Voir la fiche Dornbracht France</a>'+
     '<small>Prix et références : FAB-DIS 2026 · complément rattaché à la commande si nécessaire.</small></div>'+
    '<button type="button" class="galassia-add dornbracht-add" '+(busy||pending||blocked?'disabled':'')+'>'+
-    (busy?'Ajout…':pending?'Vérification fabricant…':missing?'Fiche fabricant à vérifier':blocked?'Vérifier le corps compatible':'Ajouter la configuration au projet')+'</button>';
+    (busy?'Ajout…':pending?'Vérification fabricant…':missing?'Fiche fabricant à vérifier':blocked?'Vérifier le corps compatible':unverified?'Vérifier avant ajout':'Ajouter la configuration au projet')+'</button>';
   $('.dornbracht-selection').innerHTML=content;
   const changeFinish=ref=>{if(ref===reference)return;detail?.controller.abort();reference=ref;selectedBody='';renderSelection();renderModels()};
   const retry=$('.dornbracht-retry');
@@ -337,16 +356,19 @@ function open(rows,roomId,onAdd,initial){
   $$('[data-body]').forEach(b=>b.onclick=()=>{selectedBody=b.dataset.body;renderSelection()});
   $('.dornbracht-add').onclick=async()=>{
    if(busy||blocked||pending)return;
+   if(unverified){fetchMedia(item.reference);renderSelection();return;}
    busy=true;renderSelection();
    try{
+    const exactPhoto=prepared(item.reference)?.image||info.image||previews.get(item.reference)?.image||'';
     const selected={...item,dornbrachtConfigured:true,dornbrachtSelectedCollection:collection,
      dornbrachtVerifiedBody:body?.reference||'',dornbrachtManufacturerPage:info.manufacturerUrl,
-     purchaseDiscount:50.5,...(photo?{image:photo,imageSource:'Dornbracht officiel · référence exacte',imageFinishMatch:'exact'}:{})};
+     purchaseDiscount:50.5,image:exactPhoto,images:exactPhoto?[exactPhoto]:[],pdfImage:exactPhoto,
+     imageSource:exactPhoto?'Dornbracht officiel · référence exacte':'',imageFinishMatch:exactPhoto?'exact':'missing'};
     await onAdd(selected,body?{...body,dornbrachtRequiredBody:true,requiredRoughIn:true,purchaseDiscount:50.5}:null,roomId);
     close();
    }catch(e){busy=false;renderSelection();alert('Dornbracht : '+(e.message||e))}
   };
-  if(!info)fetchMedia(item.reference);
+  if(!photo)fetchSelectedPhoto(item.reference);else if(selectedPhoto?.ref!==item.reference)selectedPhoto?.controller.abort();
 
  }
  function render(resetSearch=true){

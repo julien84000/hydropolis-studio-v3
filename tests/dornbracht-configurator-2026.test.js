@@ -162,3 +162,21 @@ test('photo lookup does not accept a generic hero on the exact product page',asy
    </body>`})}});
  assert.equal((await api.lookup('20705892-46')).image,'https://media.cdn.dornbracht.com/v/exact/finish.webp');
 });
+test('Dornbracht photo-only snapshot does not approve any accessory selection',async()=>{
+ const calls=[];
+ const api=installMedia({get(){}},{now:()=>Date.parse('2026-12-08T15:00:00Z'),http:{get:async(url)=>{
+  calls.push(url);
+  return {data:'<title>Produit TARA</title><body>Référence article 13512892-42<h3>Accessoires nécessaires</h3></body>'};
+ }}});
+ const photo=await api.lookupImage('13512892-42');
+ assert.equal(photo.image,'/dornbracht-verified/13512892-42.webp');
+ assert.equal(calls.length,0);
+ await assert.rejects(api.lookup('13512892-42'),/Liste des accessoires/);
+ assert.equal(calls.length,1);
+});
+test('Dornbracht placeholder page cannot be mistaken for an explicit empty accessory list',async()=>{
+ const api=installMedia({get(){}},{http:{get:async()=>({data:'<title>bec déverseur</title><body><main>Référence article 13 512 892-10 Blanc mat<br>Serie: Description: Détails produit</main></body>'})}});
+ const photo=await api.lookupImage('13512892-10');
+ assert.equal(photo.image,'');
+ await assert.rejects(api.lookup('13512892-10'),/Liste des accessoires/);
+});

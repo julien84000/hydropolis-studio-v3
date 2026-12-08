@@ -131,5 +131,18 @@
     "scope": "reference",
     "accessories": [],
     "verifiedAt": "2026-12-08"
+  },
+  "13512892-42": {
+    "ok": true,
+    "reference": "13512892-42",
+    "image": "/dornbracht-verified/13512892-42.webp",
+    "sourceImage": "https://media.cdn.dornbracht.com/v/pHV7t2xX///fit-in:500x10000/quality:65/image.webp",
+    "manufacturerUrl": "https://www.dornbracht.com/fr-fr/produits/13512892-42/",
+    "title": "TARA · Bec déverseur de bain 220 mm · Bronze brossé PVD",
+    "source": "Dornbracht officiel · photo de la référence",
+    "scope": "reference",
+    "photoOnly": true,
+    "accessories": [],
+    "verifiedAt": "2026-12-08"
   }
 });

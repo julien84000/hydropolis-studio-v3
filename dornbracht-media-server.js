@@ -87,14 +87,25 @@ module.exports=function installDornbrachtMedia(app,{http=require('axios'),now=Da
   verifiedImages.sort((a,b)=>Number($(b).attr('fetchpriority')==='high')-Number($(a).attr('fetchpriority')==='high'));
   const image=verifiedImages.map(el=>safeImage($(el).attr('src')||$(el).attr('data-src'))).find(Boolean)||'';
   const title=String($('meta[property="og:title"]').attr('content')||$('title').text()).trim();
+  const accessories=accessoriesFromHtml($);
+  const hasAccessoryHeading=$('h2,h3,h4,h5,[role="heading"]').toArray()
+   .some(el=>/accessoires nécessaires|accessoires requis|necessary accessories|required accessories/i.test($(el).text()));
+  // Some exact-SKU routes return a placeholder with blank product details,
+  // no technical file and no media. It proves the reference, not a complete
+  // accessory list. A photo itself still doesn't assert compatibility.
+  const main=$('main').text().replace(/\s+/g,' ');
+  const hasOwnDocument=$('main a[href*="api-prod.dornbracht.com"]').toArray()
+   .some(el=>String($(el).attr('href')).includes(ref));
+  const placeholder=!image&&!hasOwnDocument&&/S[ée]rie\s*:\s*Description\s*:/i.test(main);
+  const accessoryListUnverified=placeholder||hasAccessoryHeading&&!accessories.length;
   return {ok:true,reference:ref,image,manufacturerUrl:page,title,source:'Dornbracht officiel · page de la référence',
-   scope:'reference',accessories:accessoriesFromHtml($)};
+   scope:'reference',accessories,accessoryListUnverified};
  }
  async function rawPage(ref){
   const current=now();
   const snapshot=current>=SNAPSHOT_FROM&&current<SNAPSHOT_UNTIL&&Object.hasOwn(RECENT_OFFICIAL_SNAPSHOTS,ref)?RECENT_OFFICIAL_SNAPSHOTS[ref]:null;
   const prepared=current>=SNAPSHOT_FROM&&current<SNAPSHOT_UNTIL&&Object.hasOwn(CACHED_TARA,ref)?CACHED_TARA[ref]:null;
-  if(prepared||snapshot)return prepared||snapshot;
+  if(prepared&&!prepared.photoOnly||snapshot)return prepared&&!prepared.photoOnly?prepared:snapshot;
   const prior=rawPages.get(ref);
   if(prior&&current-prior.timestamp<SIX_HOURS)return prior.data;
   if(rawPending.has(ref))return rawPending.get(ref);
@@ -109,6 +120,8 @@ module.exports=function installDornbrachtMedia(app,{http=require('axios'),now=Da
  async function lookupImage(ref){
   // One upstream download per SKU across previews, details and accessory checks.
   // Never perform accessory verification for a gallery request.
+  const current=now(),prepared=current>=SNAPSHOT_FROM&&current<SNAPSHOT_UNTIL&&Object.hasOwn(CACHED_TARA,ref)?CACHED_TARA[ref]:null;
+  if(prepared?.image)return {...prepared,accessories:[]};
   return {...await rawPage(ref),accessories:[]};
  }
  async function verifyFrance(ref){
@@ -120,6 +133,7 @@ module.exports=function installDornbrachtMedia(app,{http=require('axios'),now=Da
   if(pending.has(ref))return pending.get(ref);
   const task=(async()=>{
    const data=await rawPage(ref);
+   if(data.accessoryListUnverified)throw Error('Liste des accessoires nécessaires non vérifiée');
    // Exact manufacturer list from the French product page. Never synthesize compatibility.
    const options=await Promise.all(data.accessories.slice(0,12).map(async item=>({
     ...item,francePageVerified:await verifyFrance(item.reference)
