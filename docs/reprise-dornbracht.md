@@ -90,3 +90,11 @@ Ne pas modifier de projet client, ne pas lancer de test de charge en production 
 - Les workflows sur ce commit de code étaient en cours : Release validation #1089 (`48101655340`) et stockage articles/photos #24 (`48101655426`). La présente mise à jour de la passation est documentaire; récupérer l’exécution la plus récente après son commit.
 - Le re-test est une fixture locale isolée avec APIs fabricant bloquées, pas un re-test post-correction sur Render. Le service reste V11.64.109; aucun déploiement/merge n’a eu lieu.
 - Prochaine action exacte : lire le résultat des deux parcours ciblés et les délais de fixture, puis mettre la PR et cette passation à jour avec les mesures CI et le blocage Bette préexistant.
+
+## État au dernier contrôle CI
+
+- Head de code : `159dcbba1df05450f9212aad10b028da4d2543a8`; le head actuel inclut ensuite cette mise à jour documentaire.
+- GitHub Actions sur la dernière tête documentaire : `npm run check`, `npm test` et `npm run build` sont verts; Free article and photo storage regression #25 est vert.
+- Release validation #1090 (`48101769763`) est toujours en cours dans `npx playwright install --with-deps chromium`; `npm run test:browser` n’a pas encore commencé. Le job ne fournit pas encore de journal pour les deux parcours ciblés. Release validation #1089, sur le même code avant le dernier changement documentaire, attend aussi cette étape.
+- Temps après correction : non mesurés tant que le test navigateur n’a pas démarré. Temps après correction sur Render : non mesurables sans déploiement; l’URL reste en V11.64.109. Aucun déploiement ni merge.
+- Prochaine action exacte : récupérer la fin du run #1090. Si les tests Dornbracht/Coalbrook s’exécutent, consigner leur résultat et les durées fixture; s’ils sont bloqués ou échouent, consigner la cause et la limite dans la PR. Ne pas fusionner ni déployer avant accord.
