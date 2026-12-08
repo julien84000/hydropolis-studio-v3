@@ -47,7 +47,7 @@ test('Bette listing, facet and unclassified routes always render an image, even 
  assert.match(ui,/data-bette-fallback/);
  assert.match(ui,/wireBetteFamilyImages\(overlay\)/);
  assert.match(ui,/unknown\.map\(betteGroupCard\)/);
- assert.match(ui,/officialBettePreview\(g,exact\)/);
+ assert.match(ui,/officialBettePreview\(g,visualVariant\)/);
  assert.match(ui,/familyPhoto\?\.image\|\|media\.representativeImage/);
  assert.match(css,/\.bette-family-card \.bette-group-photo/);
  assert.match(html,/bette-family-gallery\.js\?v=__APP_VERSION__/);

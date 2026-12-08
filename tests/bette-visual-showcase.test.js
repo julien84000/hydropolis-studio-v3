@@ -24,8 +24,8 @@ test('Bette launches a prominent manufacturer photo-led, keyboard-accessible cat
  assert.match(html,/bette-showcase\.css\?v=__APP_VERSION__/);
 });
 test('Bette stays within Hydropolis and imports a manufacturer image without redirecting the client',()=>{
- assert.match(js,/fetchExactBetteImage\(g,exact\)/);
- assert.match(js,/officialBettePreview\(g,exact\)/);
+ assert.match(js,/fetchExactBetteImage\(g,visualVariant\)/);
+ assert.match(js,/officialBettePreview\(g,visualVariant\)/);
  assert.match(js,/exactRender\?\.image/);
  assert.match(js,/exactRender\?\.scope/);
  assert.doesNotMatch(js,/<a class="bette-3d-link"/);

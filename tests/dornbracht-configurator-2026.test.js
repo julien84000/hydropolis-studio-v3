@@ -99,3 +99,43 @@ test('Dornbracht fast thumbnails do not load accessory verification and do not r
  assert.ok(backend.includes("route(lookup)"));
  assert.ok(css.includes(".dornbracht-finish-tile.active"));
 });
+
+test('Dornbracht exact audited TARA-42 cache is fast, scoped to one finish and expiring',async()=>{
+ const lookups=[];
+ const http={get:async url=>{lookups.push(url);throw Error('offline')}};
+ const install=stamp=>installMedia({get(){}},{http,now:()=>Date.parse(stamp)});
+ const current=install('2026-12-08T15:00:00Z');
+ const result=await current.lookup('20713882-42');
+ assert.equal(result.reference,'20713882-42');
+ assert.deepEqual(result.accessories,[]);
+ assert.equal(result.verifiedAt,'2026-12-08');
+ assert.equal(lookups.length,0);
+ await assert.rejects(current.lookup('20713882-00'));
+ assert.equal(lookups.length,1);
+ await assert.rejects(install('2027-01-08T01:00:00Z').lookup('20713882-42'));
+ assert.equal(lookups.length,2);
+});
+
+test('Dornbracht preview and full verification share exact page; transient accessory failures can be retried',async()=>{
+ const refs=[];
+ const parent='36860845-00',child='3586097090';
+ let failChild=true;
+ const api=installMedia({get(){}},{http:{get:async(url,{timeout,signal})=>{
+  assert.equal(timeout,5000);
+  assert.ok(signal instanceof AbortSignal);
+  const ref=url.split('/').pop();refs.push(ref);
+  if(ref===child&&failChild)throw Error('timeout');
+  const required=ref===parent?'<h3>Accessoires nécessaires</h3><div><a href="/fr-fr/produits/'+child+'">Standard</a></div>':'';
+  return {data:'<title>Produit Dornbracht '+ref+'</title><body>Référence article '+ref+required+'</body>'};
+ }}});
+ const [pic,first]=await Promise.all([api.lookupImage(parent),api.lookup(parent)]);
+ assert.deepEqual(pic.accessories,[]);
+ assert.equal(first.accessories[0].francePageVerified,false);
+ assert.deepEqual(refs,[parent,child],'No duplicate main product request');
+ failChild=false;
+ const second=await api.lookup(parent);
+ assert.equal(second.accessories[0].francePageVerified,true);
+ assert.deepEqual(refs,[parent,child,child],'Retry only the specific failed French page');
+ assert.equal(api.validRefPage(cheerio.load('<title>Product '+parent+'</title><body>'+parent+'</body>'),
+  'https://www.dornbracht.com/fr-fr/produits/'+parent+'0',parent),false);
+});

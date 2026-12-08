@@ -68,8 +68,8 @@ test('Bette configurator UI loads model photos, keeps real supplier SKU pricing 
  const js=fs.readFileSync(path.join(__dirname,'../public/brand-configurators.js'),'utf8');
  const html=fs.readFileSync(path.join(__dirname,'../public/index.html'),'utf8');
  const sw=fs.readFileSync(path.join(__dirname,'../public/sw.js'),'utf8');
- assert.match(js,/fetchBettePicture\(g,exact\)/);
- assert.match(js,/officialBettePreview\(g,exact\)/);
+ assert.match(js,/fetchBettePicture\(g,visualVariant\)/);
+ assert.match(js,/officialBettePreview\(g,visualVariant\)/);
  assert.match(js,/modelPhotos\.get\(bettePictureKey\(g,selected\)\)/);
  assert.match(js,/imageFinishMatch:exactRender\?\.image\?'exact-3d':media\.image\?'exact':officialModel\?\.image\?'model-only'/);
  assert.match(js,/verifiedPublicPrice\('Bette',selected\)/);

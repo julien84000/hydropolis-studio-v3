@@ -1322,6 +1322,7 @@ function selectedImageNeedsForcedRefresh(p){
     || /^Ritmonio$/i.test(maker);
 }
 function enqueueSelectedImageSearch(p,force=selectedImageNeedsForcedRefresh(p)){
+  if(p?.manufacturer==='Bette'&&p.collection==='Accessoires Bette')return;
   if(!p?.id||p.requiredRoughIn||p.customImage||selectedImageQueued.has(p.id))return;
   if(!force&&p.manufacturer==='Coalbrook'&&p.image&&p.coalbrookConfiguration?.compositionImage===p.image)return;
   selectedImageQueued.add(p.id);
