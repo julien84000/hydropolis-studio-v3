@@ -21,6 +21,7 @@ Navigateur : Chrome réel connecté. URL : `https://hydropolis-studio-v3.onrende
 | Accueil → Catalogue / filtre fabricant | 286 ms / 270 ms | 287 ms | Durée de retour des clics; pas la fin complète du rendu. |
 | Ouverture du configurateur visuel | 424 ms | 281 ms | La grille/modale devient accessible rapidement dans cette session. |
 | Sélection de VAIA / MEM | VAIA 269 ms; MEM 696 ms | modèle DO1003 280 ms | Réponse du clic; modèle et options deviennent accessibles. |
+| Première vignette visible (passe chaude, Chrome connecté) | VAIA : 421 ms du clic collection à la première vignette locale de 500 px; grille de 20 modèles | — | Mesure distincte du délai de réponse du clic. Un état déjà utilisé dans cette session ne donne pas une mesure froide. |
 | Changement de finition et photo exacte | VAIA 20705809-00 → 20705809-46 : photo correcte absente après 10 s; elle était chargée à l’observation suivante, 13,8 s après le clic (intervalle de transition non capturé plus finement). | DO1003BB → DO1003CP : photo Chrome exacte, largeur native 450 px, en 47 ms lors de la répétition chaude. | Écart manifeste sur la mise à jour de la photo après sélection. |
 | Modèle d’une autre collection Dornbracht | MEM 20713782-46 : après 10 s, l’image principale montrait toujours l’ancien fichier VAIA `20705809-00.webp`; aucune image exacte MEM observée dans cette fenêtre. | — | Défaut confirmé : la photo précédente reste visible pour une autre référence/finition. |
 | « Vérifier avant ajout » | MEM 20713782-46 : 4 659 ms jusqu’à l’état prêt à ajouter. Aucun ajout effectué. | Pas de contrôle distinct équivalent; bouton « Ajouter au projet » laissé intact. | Contrôle d’accessoires indépendant du chargement photo. |
@@ -33,7 +34,7 @@ Le catalogue annonce 113 282 références, dont 8 996 Dornbracht et 1 513 Coalbr
 
 ## Froid / chaud et limites de mesure
 
-- Les onglets Hydropolis existaient déjà dans le Chrome connecté; le démarrage à froid Render et un cache navigateur réellement vide ne sont donc pas établis. La répétition chaude Coalbrook est mesurée à 47 ms.
+- Les onglets Hydropolis existaient déjà dans le Chrome connecté; le démarrage à froid Render et un cache navigateur réellement vide ne sont donc pas établis. La première vignette locale VAIA est mesurée à 421 ms en passe chaude; une session neuve sans authentification atteint seulement l’écran de connexion, donc le configurateur n’y est pas mesurable. La répétition chaude Coalbrook est mesurée à 47 ms.
 - Une nouvelle session Chrome isolée atteint la page de connexion. Sans authentification, le parcours configurateur ne peut pas être répété à froid dans cette session. L’en-tête confirme néanmoins V11.64.109.
 - Le navigateur en lecture seule n’expose pas `performance.getEntriesByType`; aucun relevé réseau par ressource n’a été obtenu. La séparation entre appel Dornbracht, file d’images, cache HTTP et démarrage Render doit venir de l’inspection du code et de tests instrumentés hors production.
 - Un premier sélecteur d’attente ne correspondait pas au DOM; son timeout n’est pas utilisé comme mesure.
