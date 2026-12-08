@@ -6,32 +6,54 @@ Dernière mise à jour : 2026-12-08 (investigation en cours)
 
 - Dépôt : `julien84000/hydropolis-studio-v3`
 - Base : `main` à `b35e01dcd5be6381c38d984de4a0815d62ba332f`
-- Version source annoncée : V11.64.109 (PR #167, fusionnée dans main)
-- Version réellement servie par Render : à relever avant toute modification.
+- Version source : V11.64.109 (PR #167, fusionnée dans main).
+- Version en ligne vérifiée dans l’en-tête du site Render : V11.64.109.
 - Branche : `fix/dornbracht-performance-bottleneck-2026-12-08`
-- Cause du ralentissement : non mesurée à ce stade. Aucune hypothèse n’est confirmée.
+- Cause du ralentissement : non confirmée.
+- Aucun code applicatif modifié à ce stade.
 
-## Protocole à exécuter avant modification
+## Reproduction et mesures avant correction
 
-Dans un navigateur réel, sans ouvrir de projet ni ajouter d’article :
+Navigateur : Chrome réel connecté. URL : `https://hydropolis-studio-v3.onrender.com/`. Aucun article ajouté et aucun bouton Enregistrer utilisé. L’application restaure automatiquement un projet en ouvrant le catalogue; le contenu de projet n’est ni consulté ni inclus dans ce journal.
 
-1. Dornbracht : ouvrir le configurateur, attendre l’affichage de la grille, choisir VAIA 20705809, sélectionner 20705809-46 Champagne brossé et relever la photo exacte. Cliquer sur « Vérifier avant ajout » sans aller jusqu’à l’ajout.
-2. Répéter le même parcours avec un modèle d’une autre collection Dornbracht dont les photos ne sont pas préchargées.
-3. Répéter exactement le parcours pour Coalbrook.
-4. Faire une passe à froid (nouvelle session/cache vide) puis une passe à chaud (cache de la même session).
-5. Relever séparément : réponse initiale de l’interface, grille utilisable, première vignette, photo exacte après changement de finition, vérification avant ajout. Noter les appels et leur durée pour distinguer catalogue, rendu, images, fabricant, cache et démarrage à froid Render.
+| Étape | Dornbracht | Coalbrook | Interprétation |
+| --- | ---: | ---: | --- |
+| Navigation Accueil → Catalogue | 286 ms | — | Durée de retour du clic, pas la fin complète du rendu. |
+| Clic filtre fabricant Dornbracht | 270 ms | non mesuré | Durée de retour du clic, pas une mesure fiable de grille entièrement prête. |
+| Recherche VAIA `20705809` | non mesuré | — | Un essai d’attente a expiré car le sélecteur ne correspondait pas; le relevé ne prouve pas une lenteur de 10 s. Le snapshot suivant montrait 10 résultats dont `20705809-46`. |
+| Première vignette cible | non mesuré | non mesuré | À relever avec une attente sur une image chargée et sa référence exacte. |
+| Photo exacte après finition `20705809-46` | non mesuré | — | À relever. |
+| « Vérifier avant ajout » | non mesuré | non mesuré | À relever sans franchir l’étape d’ajout. |
 
-## Journal
+Le catalogue annonce 113 282 références au total, 8 996 pour Dornbracht et 1 513 pour Coalbrook. La mention visible « Catalogue local + index serveur · cache actif » est un indice d’architecture, pas une preuve de l’état du cache ni de la cause.
 
-Aucun chrono utile n’a encore été relevé. La première mesure sera commitée et documentée avant toute modification de code.
+La session Chrome avait déjà d’autres onglets Hydropolis ouverts. Cette première passe ne peut donc pas être qualifiée de froide côté cache navigateur ou Render. Les temps de retour de clics ne suffisent pas à isoler le goulot.
+
+## Hypothèses et causes
+
+- Confirmé : aucune cause applicative n’est encore confirmée.
+- Piste à vérifier : traitement du catalogue Dornbracht plus volumineux que Coalbrook.
+- Piste écartée pour l’instant comme preuve : l’échec du premier sélecteur Playwright ne mesure pas un délai de rendu.
+- Non mesurés : coût du chargement catalogue, rendu de la grille, chargement des images exactes, appel fabricant et vérification accessoires, démarrage Render à froid.
+- Le navigateur n’expose pas `performance.getEntriesByType` dans son contexte d’évaluation en lecture seule; les durées réseau devront être relevées autrement ou notées comme indisponibles.
+
+## Protocole restant avant modification
+
+1. Dans le configurateur Dornbracht, ouvrir la grille, sélectionner VAIA `20705809`, basculer vers `20705809-46` Champagne brossé et relever la vignette exacte.
+2. Choisir un modèle d’une autre collection Dornbracht absent des photos préchargées et répéter.
+3. Répéter le même parcours dans Coalbrook.
+4. Relever séparément : réponse initiale, grille utilisable, première vignette, photo exacte après changement, « Vérifier avant ajout ».
+5. Faire une passe froide et une passe chaude, sans test de charge; préciser si l’état froid de Render ou du cache navigateur n’a pas pu être établi.
+6. Identifier le principal goulot, corriger, puis répéter les mêmes cas en local ou sur une prévisualisation explicitement non destinée à la production.
 
 ## Règles de préservation
 
-Ne pas modifier de projet client, ne pas tester la charge en production et ne pas changer le forfait Render. Ne jamais substituer une photo de finition. Le contrôle des accessoires, la navigation, les prix, les finitions, dessins, fiches et exports doivent rester disponibles si le fabricant ne répond pas.
+Ne pas modifier de projet client, ne pas lancer de test de charge en production et ne pas changer le forfait Render. Ne jamais substituer une photo de finition. Le contrôle des accessoires, la navigation, les prix, les finitions, dessins, fiches et exports doivent rester disponibles si Dornbracht ne répond pas.
 
 ## Fichiers et suites
 
-- Fichiers modifiés : aucun.
-- Tests lancés : aucun.
-- À faire : mesurer le comportement en ligne avant correction; confirmer la version déployée; identifier le goulot; corriger puis retester les mêmes parcours; ouvrir une PR sans fusion ni déploiement.
-- Prochaine action exacte : ouvrir le site en navigateur réel, relever la version et lancer la mesure froide Dornbracht/Coalbrook.
+- Fichier modifié : `docs/reprise-dornbracht.md`.
+- Tests automatisés : aucun lancé.
+- Tests navigateur : version en ligne identifiée; retours de clics Accueil→Catalogue (286 ms) et filtre Dornbracht (270 ms); recherche VAIA non chronométrée; parcours exact et Coalbrook restant.
+- Prochaine action exacte : reprendre la même page de catalogue, ouvrir le configurateur Dornbracht et mesurer grille / vignette / changement de finition / vérification sans ajouter au projet.
+- À faire après diagnostic : correction ciblant le goulot confirmé, tests des mêmes parcours, mise à jour de ce journal, puis PR. Ne pas fusionner ni déployer avant accord.
