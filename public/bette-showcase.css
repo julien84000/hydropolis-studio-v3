@@ -80,3 +80,20 @@
 #brandConfigurator .bette-family-card-copy>.bette-group-scope{font-size:10px;color:#818782;margin-top:auto}
 @media(max-width:580px){#brandConfigurator .bette-family-card .bette-group-photo{height:112px}
  #brandConfigurator .brand-category-grid>.bette-family-card{min-height:198px;padding:8px}}
+
+/* Bette's browser swatches are indicative, not a physical enamel sample. */
+#brandConfigurator .bette-swatch-panel{min-width:0;margin:12px 0 0;padding:9px 10px 6px;border:1px solid #dfe4dc;border-radius:8px}
+#brandConfigurator .bette-swatch-panel legend{padding:0 6px;font-weight:650;font-size:12px}
+#brandConfigurator .bette-swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:5px}
+#brandConfigurator .bette-color-swatch{display:flex;align-items:center;text-align:left;gap:7px;min-height:44px;padding:4px 6px;background:#fff;border:1px solid #dedfd9;border-radius:7px;cursor:pointer}
+#brandConfigurator .bette-color-swatch[aria-pressed="true"]{border:2px solid #48674d;padding:3px 5px;background:#f0f5f0}
+#brandConfigurator .bette-color-swatch:focus-visible{outline:2px solid #48674d;outline-offset:2px}
+#brandConfigurator .bette-color-swatch b,#brandConfigurator .bette-color-swatch small{display:block;overflow-wrap:anywhere}
+#brandConfigurator .bette-color-swatch b{font-size:11px;color:#213229}
+#brandConfigurator .bette-color-swatch small,#brandConfigurator .bette-swatch-panel p{font-size:10px;color:#4f5c52}
+#brandConfigurator .bette-swatch-panel p{margin:6px 0 0}
+#brandConfigurator .bette-swatch-dot{width:24px;height:24px;flex:0 0 24px;box-sizing:border-box;border:1px solid #938e85;border-radius:50%;background:var(--bette-color)}
+#brandConfigurator .bette-swatch-dot.is-gloss:not(.is-missing){background:linear-gradient(135deg,#fff8,transparent 58%),var(--bette-color)}
+#brandConfigurator .bette-swatch-dot.is-missing{border-style:dashed;background:none}
+
+.bette-stock-badge{color:#2c6548;font-weight:650}

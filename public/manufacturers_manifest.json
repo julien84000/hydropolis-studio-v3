@@ -260,7 +260,9 @@
         "official-site-image",
         "official-technical-sheet",
         "official-cad-bim",
-        "exact-csv-variant-pricing",
+        "bette-france-ht-2027-verified",
+        "exact-edifact-reference",
+        "stock-france-72h-exact-variants",
         "purchase-discount-50"
       ],
       "purchaseDiscount": 50,
