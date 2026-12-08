@@ -506,9 +506,390 @@ function articleDocumentRows(p){
   const oldTariff=vismara&&(/Tarif_/i.test(tech)||/^Tarif Vismara/i.test(String(p.technicalSheetLabel||"")))&&!p.customTechnicalSheet&&!p.technicalSheetManual;
   const plans=(vismara&&Array.isArray(p.configurationDocuments)?p.configurationDocuments:[]).filter(d=>safeDocumentHref(d.url));
   return [
-    {kind:"drawing",label:"Plan coté",url:drawing||plans[0]?.url||"",checked:p.includeDrawing||(!drawing&&plans.length&&oldTariff&&p.includeTechnicalSheet),className:"drawing-check",exportable:!!plans.length||!!drawing&&["pdf","image"].includes(p.drawingType),scope:plans.length?"Configuration sélectionnée":scope(p.drawingScope),links:plans.map(d=>({...d,chosen:Array.isArray(p.c
-... 17835 bytes omitted ...
-retained.
+    {kind:"drawing",label:"Plan coté",url:drawing||plans[0]?.url||"",checked:p.includeDrawing||(!drawing&&plans.length&&oldTariff&&p.includeTechnicalSheet),className:"drawing-check",exportable:!!plans.length||!!drawing&&["pdf","image"].includes(p.drawingType),scope:plans.length?"Configuration sélectionnée":scope(p.drawingScope),links:plans.map(d=>({...d,chosen:Array.isArray(p.configurationDocumentPages)?p.configurationDocumentPages.includes(d.page):!!(p.includeDrawing||oldTariff&&p.includeTechnicalSheet)}))},
+    {kind:"sheet",label:"Fiche produit",url:oldTariff?"":tech,checked:p.includeTechnicalSheet&&(!plans.length||!oldTariff),className:"techsheet-check",exportable:!oldTariff&&!!tech&&(technicalSheetIsPdf(p)||/^image\//i.test(String(p.technicalSheetType||""))),scope:p.customTechnicalSheet||p.technicalSheetManual?"Document ajouté au projet":scope(p.technicalScope||(/^\/sbordoni\/technical\//i.test(tech)?"exact":/hidrobox/i.test(p.manufacturer||"")?"collection":""))},
+    {kind:"notice",label:"Notice de pose",url:manual,checked:p.includeInstallationGuide,className:"install-check",exportable:!!manual&&(!!p.installationGuideAsset?.file||isPdfDocument(manual)),scope:p.installationGuideAsset?.file?"Document ajouté au projet":scope(p.installationScope||(/hidrobox/i.test(p.manufacturer||"")?"collection":""))}
+  ];
+}
+function articleDocumentsHtml(p){
+  return `<details class="article-documents" data-id="${esc(p.id)}"><summary>Documents</summary>${articleDocumentRows(p).map(d=>`<div class="article-document-row">
+    <strong>${d.label}</strong> · <span class="tech">${d.url?d.scope:"Non disponible"}</span>
+    ${(d.links?.length?d.links:d.url?[{url:d.url,label:"Ouvrir"}]:[]).map(l=>`<span><a href="${esc(safeDocumentHref(l.url))}" ${d.kind==="sheet"?'class="technical-sheet-link"':""} target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a>
+      ${l.page?`<label class="drawing-toggle"><input type="checkbox" class="configuration-document-check" data-id="${esc(p.id)}" data-page="${esc(String(l.page))}" ${l.chosen?"checked":""}> Joindre</label>`:""}</span>`).join(" ")}
+    ${d.links?.length?"":d.exportable||d.checked?`<label class="drawing-toggle"><input type="checkbox" class="${d.className}" data-id="${esc(p.id)}" ${d.checked?"checked":""}> Joindre au dossier</label>`:d.url?'<span class="tech">Consultable uniquement</span>':""}
+    ${d.kind==="sheet"&&!d.url&&p.coalbrookSpecificationPages?.length?`<span class="tech"> Cotes repérées dans le catalogue, p. ${esc(p.coalbrookSpecificationPages.join(", "))} · pas de fiche individuelle confirmée</span>`:""}
+    ${d.kind==="sheet"&&!d.url&&/^Ritmonio$/i.test(String(p.manufacturer||""))?`<button class="tiny ritmonio-tech-refresh" data-id="${esc(p.id)}">Récupérer la Scheda tecnica</button>`:""}
+  </div>`).join("")}</details>`;
+}
+function technicalSheetIsPdf(p){
+  const url=technicalSheetHref(p);
+  const ritmonioOfficial=/^Ritmonio$/i.test(String(p?.manufacturer||"")) && /ritmonio\.it\/[^\s]*\/download\/\?code=/i.test(url);
+  return ["pdf","application/pdf"].includes(p?.technicalSheetType) || !!p?.technicalSheetAsset?.file || isPdfDocument(url) || ritmonioOfficial;
+}
+function fileToBase64(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>{
+      const raw=String(reader.result||"");
+      resolve(raw.includes(",")?raw.split(",").pop():raw);
+    };
+    reader.onerror=()=>reject(reader.error||new Error("Lecture du fichier impossible"));
+    reader.readAsDataURL(file);
+  });
+}
+async function uploadTechnicalSheet(p,file){
+  if(!file)return;
+  if(file.type!=="application/pdf" && !/\.pdf$/i.test(file.name||"")){
+    throw new Error("Choisissez une fiche technique au format PDF.");
+  }
+  if(file.size>10*1024*1024)throw new Error("Le PDF doit faire moins de 10 Mo.");
+
+  if(!cloud.currentProjectId){
+    await saveCloudProject();
+  }
+
+  const dataBase64=await fileToBase64(file);
+  const payload=await apiFetch(`/api/projects/${encodeURIComponent(cloud.currentProjectId)}/assets/${encodeURIComponent(p.id)}/technical-sheet`,{
+    method:"POST",
+    body:JSON.stringify({
+      fileName:file.name,
+      mime:"application/pdf",
+      dataBase64,
+      previousFile:p.technicalSheetAsset?.file||""
+    })
+  });
+
+  p.technicalSheetAsset=payload.asset;
+  await fetchProjectAssetHref(payload.asset.file,true).catch(e=>console.warn("[asset ticket upload]",e));
+  p.technicalSheetUrl="";
+  p.technicalSheetLabel=file.name||"Fiche technique personnalisée";
+  p.technicalSheetType="pdf";
+  p.customTechnicalSheet=true;
+  p.technicalSheetManual=true;
+
+  saveState();
+  await saveCloudProject();
+}
+async function deleteCustomTechnicalSheet(p){
+  if(p?.technicalSheetAsset?.file && cloud.currentProjectId){
+    try{
+      await apiFetch(`/api/projects/${encodeURIComponent(cloud.currentProjectId)}/assets/${encodeURIComponent(p.technicalSheetAsset.file)}`,{method:"DELETE"});
+    }catch(e){console.warn("[delete technical sheet]",e)}
+  }
+  delete p.technicalSheetAsset;
+}
+
+function salespersonProfile(){
+  return {
+    name:String(cloud.user?.name||"").trim(),
+    title:String(cloud.user?.title||"").trim(),
+    email:String(cloud.user?.email||"").trim(),
+    phone:String(cloud.user?.phone||"").trim()
+  };
+}
+function salespersonContactLine(separator=" · "){
+  const s=salespersonProfile();
+  return [s.name,s.title,s.phone,s.email].filter(Boolean).join(separator);
+}
+function renderSalesProfile(){
+  if(!cloud.user)return;
+  const name=$("#salesProfileName"), title=$("#salesProfileTitle"), email=$("#salesProfileEmail"), phone=$("#salesProfilePhone");
+  if(name)name.value=cloud.user.name||"";
+  if(title)title.value=cloud.user.title||"";
+  if(email)email.value=cloud.user.email||"";
+  if(phone)phone.value=cloud.user.phone||"";
+}
+async function saveSalesProfile(){
+  const payload={
+    name:$("#salesProfileName")?.value||"",
+    title:$("#salesProfileTitle")?.value||"",
+    email:$("#salesProfileEmail")?.value||"",
+    phone:$("#salesProfilePhone")?.value||""
+  };
+  const status=$("#salesProfileStatus");
+  if(status)status.textContent="Enregistrement…";
+  const data=await apiFetch("/api/me/profile",{method:"PATCH",body:JSON.stringify(payload)});
+  cloud.user=data.user;
+  updateUserBox();
+  renderSalesProfile();
+  if(status){
+    status.textContent="Coordonnées enregistrées ✓";
+    setTimeout(()=>{if(status.textContent.includes("✓"))status.textContent=""},1800);
+  }
+  if($("#view-preview")?.classList.contains("active"))buildDocument();
+}
+function dossierDesignerProfile(){
+  const saved=state.project?.dossierDesigner;
+  const source=saved&&typeof saved==='object'?saved:salespersonProfile();
+  return Object.fromEntries(['name','title','phone','email','address'].map(key=>[key,String(source[key]||'').trim()]));
+}
+function bindDossierDesigner(){
+  const profile=dossierDesignerProfile();
+  const fields={Name:'name',Title:'title',Phone:'phone',Email:'email',Address:'address'};
+  Object.entries(fields).forEach(([suffix,key])=>{
+    const input=$('#dossierDesigner'+suffix);if(!input)return;
+    input.value=profile[key];
+    input.oninput=()=>{
+      if(!state.project.dossierDesigner)state.project.dossierDesigner=dossierDesignerProfile();
+      state.project.dossierDesigner[key]=input.value;saveState();
+    };
+  });
+  const reset=$('#dossierDesignerReset');if(reset)reset.onclick=()=>{delete state.project.dossierDesigner;saveState();bindDossierDesigner();};
+}
+function salespersonContactPage(no){
+  const s=dossierDesignerProfile();
+  return `<section class="page contact-page editorial-page">
+    <div class="contact-topline"></div>
+    <div class="contact-content">
+      <div class="contact-thanks">MERCI</div>
+      <div class="contact-rule"></div>
+      <div class="contact-copy">Pour toute question concernant cette sélection,<br>votre concepteur reste à votre disposition.</div>
+      <div class="contact-person">
+        <div class="contact-monogram">H</div>
+        <div>
+          <div class="contact-name">${esc(s.name||"Hydropolis")}</div>
+          ${s.title?`<div class="contact-title">${esc(s.title)}</div>`:""}
+          ${s.phone?`<div class="contact-line">Tél. ${esc(s.phone)}</div>`:""}
+          ${s.email?`<div class="contact-line">${esc(s.email)}</div>`:""}
+          ${s.address?`<div class="contact-line contact-address">${esc(s.address)}</div>`:""}
+        </div>
+      </div>
+    </div>
+    <div class="contact-footer"><span>Maison Hydropolis</span><span>Votre projet · notre accompagnement</span></div>
+    <div class="page-no">${no}</div>
+  </section>`;
+}
+
+function renderProjectHub(){
+  const host=$("#projectCards");if(!host)return;
+  host.innerHTML=cloud.projects.length?cloud.projects.map(p=>`
+    <article class="project-cloud-card ${p.id===cloud.currentProjectId?"active":""}">
+      <div><div class="eyebrow">${p.id===cloud.currentProjectId?"Projet ouvert":"Projet"}</div>
+      <h3>${esc(p.name)}</h3><p>${esc(p.client||"Aucun client renseigné")}</p>
+      <small>Mis à jour ${formatProjectDate(p.updatedAt)}</small></div>
+      <div class="project-card-actions">
+        <button class="btn primary cloud-open" data-id="${p.id}">Ouvrir</button>
+        <button class="btn ghost cloud-duplicate" data-id="${p.id}">Dupliquer</button>
+        <button class="tiny danger cloud-delete" data-id="${p.id}">Supprimer</button>
+      </div>
+    </article>`).join(""):`<div class="project-empty"><b>Aucun projet enregistré.</b><span>Créez votre premier projet ou importez le projet local présent sur cet ordinateur.</span></div>`;
+
+  $$(".cloud-open").forEach(b=>b.onclick=()=>openCloudProject(b.dataset.id).catch(e=>alert(e.message)));
+  $$(".cloud-duplicate").forEach(b=>b.onclick=()=>duplicateCloudProject(b.dataset.id).catch(e=>alert(e.message)));
+  $$(".cloud-delete").forEach(b=>b.onclick=()=>deleteCloudProject(b.dataset.id).catch(e=>alert(e.message)));
+
+  const warning=$("#cloudStorageWarning");
+  if(warning){
+    warning.classList.remove("hidden");warning.classList.toggle("storage-ok",cloud.persistentConfigured);
+    warning.innerHTML=cloud.persistentConfigured
+      ?`<b>Stockage persistant actif.</b> Comptes et projets sont enregistrés dans PostgreSQL / Supabase.`
+      :`<b>Stockage persistant non configuré.</b> Ajoutez <code>DATABASE_URL</code> dans Render avant une utilisation en équipe.`;
+  }
+  renderSalesProfile();
+  renderTeamAdmin();
+}
+async function renderTeamAdmin(){
+  const card=$("#teamAdminCard");if(!card)return;
+  card.classList.toggle("hidden",cloud.user?.role!=="admin");
+  if(cloud.user?.role!=="admin")return;
+  try{
+    const data=await apiFetch("/api/users");
+    const list=$("#teamList");
+    list.innerHTML=(data.users||[]).map(u=>`
+      <div class="team-row">
+        <div><b>${u.name}</b><small>@${u.username}${u.role==="admin"?" · Administrateur":""}</small><small>${[u.title,u.phone,u.email].filter(Boolean).join(" · ")||"Coordonnées à compléter"}</small></div>
+        <div>
+          <button class="tiny team-reset" data-id="${u.id}">Nouveau mot de passe</button>
+          ${u.id!==cloud.user.id?`<button class="tiny danger team-delete" data-id="${u.id}">Supprimer</button>`:""}
+        </div>
+      </div>`).join("");
+    $$(".team-reset").forEach(b=>b.onclick=async()=>{
+      const pwd=prompt("Nouveau mot de passe temporaire (12 caractères minimum)");
+      if(!pwd)return;
+      try{await apiFetch(`/api/users/${b.dataset.id}/password`,{method:"PATCH",body:JSON.stringify({password:pwd})});alert("Mot de passe modifié.");}
+      catch(e){alert(e.message)}
+    });
+    $$(".team-delete").forEach(b=>b.onclick=async()=>{
+      if(!confirm("Supprimer cet utilisateur et tous ses projets ?"))return;
+      try{await apiFetch(`/api/users/${b.dataset.id}`,{method:"DELETE"});await renderTeamAdmin();}
+      catch(e){alert(e.message)}
+    });
+  }catch(e){
+    $("#teamList").innerHTML=`<div class="auth-error">${e.message}</div>`;
+  }
+}
+async function afterAuthSuccess(payload){
+  if(!payload?.token||!payload?.user?.id)throw new Error("Le serveur n’a pas confirmé la connexion. Réessayez.");
+  cloud.token=payload.token;
+  cloud.user=payload.user;
+  const persistence=storeAuthToken(cloud.token);
+  writeOptionalStorage(offlineUserKey(),JSON.stringify(payload.user));
+  hideAuth();updateUserBox();
+  loadFavorites();
+  if(persistence!=="localStorage"){
+    toast(persistence==="sessionStorage"?
+      "Connecté dans cet onglet. Le navigateur limite l’enregistrement de la session sur cet appareil.":
+      "Connecté pour le moment. Le navigateur demandera une nouvelle connexion si la page est rechargée.");
+  }
+  try{await startHydropolisWorkspace()}catch(error){
+    cloud.started=false;
+    console.warn("[Hydropolis] espace non chargé après connexion",error);
+    toast("Connexion réussie. Les projets n’ont pas pu se charger. Réessayez après avoir vérifié le réseau.");
+  }
+}
+
+const currencyFormatter=new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"});
+const euro=n=>currencyFormatter.format(Number(n||0)).replace(",00","");
+
+function normalizeImageFile(file,maxW=1600,maxH=1100,quality=.9){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onerror=reject;
+    reader.onload=()=>{
+      const img=new Image();
+      img.onerror=reject;
+      img.onload=()=>{
+        let w=img.naturalWidth||img.width, h=img.naturalHeight||img.height;
+        const scale=Math.min(1,maxW/w,maxH/h);
+        const nw=Math.max(1,Math.round(w*scale)), nh=Math.max(1,Math.round(h*scale));
+        const c=document.createElement("canvas");
+        c.width=nw;c.height=nh;
+        const ctx=c.getContext("2d");
+        ctx.fillStyle="#ffffff";
+        ctx.fillRect(0,0,nw,nh);
+        ctx.drawImage(img,0,0,nw,nh);
+        resolve(c.toDataURL("image/jpeg",quality));
+      };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+
+function normalizeSupplierReferenceForLookup(ref,manufacturer=""){
+  let s=String(ref||"").trim();
+  if(/hotbath/i.test(manufacturer||"")){
+    s=s.replace(/\.(?:IT|FR|EN|UK|GB|DE|ES|NL)$/i,"");
+  }
+  return s;
+}
+function finishCodeFromReference(ref,manufacturer=""){
+  const s=normalizeSupplierReferenceForLookup(ref,manufacturer);
+  if(/^Dornbracht$/i.test(String(manufacturer||""))){
+    const dm=s.match(/-([A-Z0-9]{2})$/i);
+    if(dm)return dm[1].toUpperCase();
+  }
+  const m=s.match(/\.([A-Z0-9]{2,4})$/i);
+  return m?m[1].toUpperCase():"";
+}
+function exactFinishLabel(p){
+  const code=String(p.finishCode||finishCodeFromReference(p.reference,p.manufacturer)||"").toUpperCase();
+  return code ? `${code} · ${p.finish}` : p.finish;
+}
+function preferredImageFor(p){
+  // Never silently show a catalogue image for a finish variant:
+  // it could depict the wrong finish.
+  if(p.manufacturerImage) return {src:p.manufacturerImage,source:"Site fabricant · finition exacte",quality:"exact"};
+  if(p.manufacturerGenericImage) return {src:p.manufacturerGenericImage,source:"Site fabricant · visuel générique",quality:"generic"};
+  return {src:"",source:"Photo fabricant à récupérer",quality:"missing"};
+}
+function useCatalogueFallback(productId){
+  const p=state.selected.find(x=>x.id===productId);
+  if(!p || !p.fallbackImage) return;
+  p.image=p.fallbackImage;
+  p.imageSource="Catalogue fabricant · visuel de secours";
+  p.customImage=false;
+  saveState();renderRooms();
+}
+
+
+
+
+const HYDRO_ASSET_DB="hydropolis-assets-v1";
+function assetDb(){
+  return new Promise((resolve,reject)=>{
+    const req=indexedDB.open(HYDRO_ASSET_DB,1);
+    req.onupgradeneeded=()=>{
+      const db=req.result;
+      if(!db.objectStoreNames.contains("assets"))db.createObjectStore("assets");
+    };
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(req.error);
+  });
+}
+async function assetSet(key,blob){
+  const db=await assetDb();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction("assets","readwrite");
+    tx.objectStore("assets").put(blob,key);
+    tx.oncomplete=()=>resolve(true);
+    tx.onerror=()=>reject(tx.error);
+  });
+}
+async function assetGet(key){
+  const db=await assetDb();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction("assets","readonly");
+    const req=tx.objectStore("assets").get(key);
+    req.onsuccess=()=>resolve(req.result||null);
+    req.onerror=()=>reject(req.error);
+  });
+}
+async function assetDelete(key){
+  const db=await assetDb();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction("assets","readwrite");
+    tx.objectStore("assets").delete(key);
+    tx.oncomplete=()=>resolve(true);
+    tx.onerror=()=>reject(tx.error);
+  });
+}
+async function hydrateCustomAssets(){
+  let changed=false;
+  for(const p of state.selected||[]){
+    try{
+      if(p.customImage && !(p.isFreeArticle && /^data:image\//.test(p.image||""))){
+        const blob=await assetGet(`photo:${p.id}`);
+        if(blob){
+          const url=URL.createObjectURL(blob);
+          p.image=url;p.images=[url];p.pdfImage=url;p.pdfImages=[url];
+          changed=true;
+        }
+      }
+      if(p.customTechnicalSheet){
+        const blob=await assetGet(`tech:${p.id}`);
+        if(blob){
+          p.technicalSheetUrl=URL.createObjectURL(blob);
+          p.technicalSheetType="pdf";
+          changed=true;
+        }
+      }
+    }catch(e){
+      console.warn("[hydrate asset]",p.id,e);
+    }
+  }
+  return changed;
+}
+
+async function autoCropForPdf(src){
+  return new Promise((resolve)=>{
+    const img=new Image();
+    img.onload=()=>{
+      try{
+        const maxScan=1400;
+        const scale=Math.min(1,maxScan/img.naturalWidth,maxScan/img.naturalHeight);
+        const w=Math.max(1,Math.round(img.naturalWidth*scale));
+        const h=Math.max(1,Math.round(img.naturalHeight*scale));
+        const c=document.createElement("canvas"); c.width=w;c.height=h;
+        const ctx=c.getContext("2d",{willReadFrequently:true});
+        ctx.drawImage(img,0,0,w,h);
+        const d=ctx.getImageData(0,0,w,h).data;
+        let minX=w,minY=h,maxX=-1,maxY=-1;
+        for(let y=0;y<h;y++){
+          for(let x=0;x<w;x++){
+            const i=(y*w+x)*4, a=d[i+3], r=d[i], g=d[i+1], b=d[i+2];
+            // White/transparent background is ignored. Product + natural shadow are retained.
             const visible=a>18 && !(r>246 && g>246 && b>246);
             if(visible){
               if(x<minX)minX=x;if(x>maxX)maxX=x;
