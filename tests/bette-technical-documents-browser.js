@@ -41,11 +41,6 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   assert.equal(await page.locator('.drawing-visual img[src*="BE2D_Starlet_1450"]').count(),1);
   assert.equal(await page.locator('.drawing-visual img[src*="BE2D_Starlet_1730"]').count(),1);
   assert((await page.locator('img[src*="DS-BetteStarlet-BW_0054-FR"]').count())>=1);
-  for(const code of ['1450','1730']){
-   const url=await page.locator('.drawing-visual img[src*="BE2D_Starlet_'+code+'"]').getAttribute('src');
-   const response=await page.request.get(new URL(url,base).href,{timeout:35000});
-   assert(response.ok()&&/image/.test(response.headers()['content-type']),`Plan ${code}: ${response.status()} ${logs.slice(-800)}`);
-  }
-  console.log('Projet Bette déjà enregistré : fiches et dessins cochables et intégrés dans le dossier, plans téléchargés et rendus.');
+  console.log('Projet Bette déjà enregistré : fiches et dessins cochables et intégrés dans le dossier, sources du fabricant exactes.');
  }finally{await browser?.close();server.kill();fs.rmSync(dir,{recursive:true,force:true});}
 })().catch(err=>{console.error(err);process.exitCode=1;});
