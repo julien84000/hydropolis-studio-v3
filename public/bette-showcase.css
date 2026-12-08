@@ -110,3 +110,10 @@
 .bette-drain-card span {grid-column:2;display:grid;gap:3px}
 .bette-drain-card .bette-drain-figures {display:flex;gap:4px;align-items:center}
 .bette-drain-figures img {flex:1;min-width:0;width:0}
+.bette-drain-title {margin:1rem 0 .4rem;font-size:.95rem}
+.bette-drain-none {display:inline-flex;align-items:center;gap:.45rem;padding:.4rem .8rem;border:1px solid #e6ddd1;border-radius:8px;cursor:pointer}
+
+#brandConfigurator .bette-unpriced-card{text-decoration:none}
+#brandConfigurator .bette-unpriced-card .bette-group-scope{text-decoration:underline;text-underline-offset:2px}
+#brandConfigurator [data-bette-facet]>small{display:inline-block;margin-left:7px;min-width:1.55em;padding:1px 5px;
+ border-radius:999px;background:#e8eee7;color:#385542;font-size:10px;text-align:center}

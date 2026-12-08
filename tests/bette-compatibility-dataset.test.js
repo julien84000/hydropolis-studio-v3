@@ -27,7 +27,7 @@ test('Bath drain lengths follow each exact printed dimension, no bleed to Silhou
  const chrome=(g,a)=>model(g,a).categories.spillover.filter(x=>/^B60/.test(x)).sort();
  assert.deepEqual(chrome('bettefree','6829'),['B602-901','B606-901']);
  assert.deepEqual(chrome('bettefree','6832'),['B603-901','B607-901']);
- assert.deepEqual(chrome('bettestarlet','1830'),['B603-901','B607-901']);
+ assert.deepEqual(chrome('bettestarlet','1830'),['B603-000','B603-901','B607-000','B607-901']);
  assert.ok(model('bettestarlet-oval-silhouette','2680').categories.spillover.includes('B642-440'));
  assert.ok(!model('bettestarlet-oval-silhouette','2680').categories.spillover.includes('B640-440'));
  assert.equal(data.items['B640-440'].colorCode,'440');

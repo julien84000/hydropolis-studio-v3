@@ -41,12 +41,12 @@ test('Family gallery does not misrepresent unrelated model colours or variants',
  assert(gallery.resolve('BetteArt Vasque à poser','basins')?.category==='basins');
 });
 test('Bette listing, facet and unclassified routes always render an image, even when importer has no image field',()=>{
- assert.match(ui,/const betteGroupCard=g=>/);
- assert.match(ui,/src=imported\|\|trustedImage\(familyPhoto\?\.image\)\|\|fallback/);
+ assert.match(ui,/const betteGroupCard=\(g,official\)=>/);
+ assert.match(ui,/src=trustedImage\(official\?\.image\)\|\|imported\|\|trustedImage\(familyPhoto\?\.image\)\|\|fallback/);
  assert.match(ui,/data-bette-group-image/);
  assert.match(ui,/data-bette-fallback/);
  assert.match(ui,/wireBetteFamilyImages\(overlay\)/);
- assert.match(ui,/unknown\.map\(betteGroupCard\)/);
+ assert.match(ui,/unknown\.map\(g=>betteGroupCard\(g\)\)/);
  assert.match(ui,/officialBettePreview\(g,visualVariant\)/);
  assert.match(ui,/familyPhoto\?\.image\|\|media\.representativeImage/);
  assert.match(css,/\.bette-family-card \.bette-group-photo/);

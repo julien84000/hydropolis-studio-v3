@@ -267,6 +267,28 @@ for g in cfg['groups']:
         groups.setdefault(gid,{})[article]={'officialVariantId':officialId,'dimensionsMm':list(dims),
             'categories':dict(categories),'categoryScopes':scope,'surfaceOptions':surf,'tariffStatus':'base-not-confirmed'}
         used['featureOnlyArticle']+=1
+# The exact official feature response adds drainage systems not listed in the
+# printed tariff (e.g. Fontaine and Plus 5). Only reuse its own article, and
+# only when the French HT 2027 price agrees with any existing tariff line.
+extra=root/'scripts/data/bette-fr-extra-drains.json'
+supplement=json.loads(extra.read_text()) if extra.exists() else {}
+used['onlineDrainArticles']=0
+for variants in groups.values():
+    for article,model in variants.items():
+        row=supplement.get('entries',{}).get(str(model.get('officialVariantId')))
+        if not row or row.get('article')!=article:continue
+        incoming=[]
+        for ref in row.get('references',[]):
+            item=supplement.get('items',{}).get(ref,{})
+            if ref!=item.get('reference') or item.get('validFrom')!='2027-01-01':continue
+            if ref in items and items[ref]['price']!=item.get('price'):continue
+            items.setdefault(ref,item)
+            incoming.append(ref)
+        if incoming:
+            codes=model['categories'].setdefault('spillover',[])
+            model['categories']['spillover']=list(dict.fromkeys(codes+incoming))
+            model['categoryScopes']['spillover']='official-configurator'
+            used['onlineDrainArticles']+=1
 used['groups']=len(groups)
 used['items']=len(items)
 print(dict(used))

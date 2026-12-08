@@ -10,7 +10,8 @@ const api=sandbox.window.HydroBetteConfigurator;
 const plan=(group,reference,opts={},other={})=>api.betteAccessoryChoices(index,group,{reference,...other},opts);
 test('Bette : choix de Snow strictement assortis et schémas sans substitution',()=>{
  const snow=plan('bettestarlet','1450-440PLUS',{spillover:'B640-000'});
- assert.equal(Array.from(snow.available.spillover).sort().join(','),'B640-440,B641-440');
+ assert.equal(Array.from(snow.available.spillover).sort().join(','),'B531-901,B602-901,B606-901,B619-901,B620-901,B640-440,B641-440');
+ assert.match(api.betteAccessoryHtml(index,snow),/Chromé · 901/);
  assert.equal(snow.selected.spillover,undefined);
  const html=api.betteAccessoryHtml(index,snow);
  assert.match(html,/bette-drains\/B640\.jpg/);assert.match(html,/bette-drains\/B641\.jpg/);
@@ -35,4 +36,16 @@ test('Bette : données par article au-delà de Starlet et respect des codes stan
  assert(plan('bettebalance-vasque-ronde','A249-000'));
  assert.equal(plan('betteair','5930-000AS,T1'),null);
  assert.equal(plan('betteultra','5930-000AS,T1',{}, {lengthMm:100,widthMm:100}),null);
+});
+
+test('Bette : Plus 5 et Fontaine exacts; blanc et Snow ne sont pas interchangeables',()=>{
+ const white=plan('bettestarlet','1450-000');
+ assert.equal(Array.from(white.available.spillover).sort().join(','),'B531-901,B602-000,B602-901,B606-000,B606-901,B619-901,B620-901,B640-000,B641-000');
+ assert.equal(plan('bettestarlet','1450-000',{spillover:'B531-901'}).linked[0].price,791);
+ assert.equal(plan('bettestarlet','1450-000',{spillover:'B619-901'}).linked[0].price,293);
+ assert.equal(plan('bettestarlet','1450-000',{spillover:'B620-901'}).linked[0].price,581);
+ assert.match(api.betteAccessoryHtml(index,white),/remplissage par le fond/);
+ assert.equal(plan('bettestarlet','1450-440',{spillover:'B602-000'}).selected.spillover,undefined);
+ assert(plan('bettestarlet','1830-000').available.spillover.includes('B603-000'));
+ assert(!plan('bettestarlet','1830-000').available.spillover.includes('B602-000'));
 });
