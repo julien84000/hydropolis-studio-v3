@@ -60,7 +60,14 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   assert(!showerOptions.includes('B568-000AY'));
   assert(!showerOptions.includes('B568-000'));
   assert.match(await page.locator('.recor-config-summary').innerText(),/5930-000AS,T1/);
-  console.log('BetteStarlet Snow et BetteUltra Sense : vidages assortis et références contrôlés dans Chromium.');
+  await page.locator('.brand-config-close').click();
+  await restore('2680-440CFXXK');
+  assert.deepEqual(await drains.evaluateAll(els=>els.map(x=>x.value).sort()),
+    ['','B533-901','B601-901','B605-901','B625-901','B626-901','B642-440','B643-440']);
+  await page.locator('input[data-bette-accessory=spillover][value="B626-901"]').check();
+  await page.locator('.brand-config-confirm').click();
+  await page.waitForFunction(()=>state.selected.some(p=>p.reference==='B626-901'&&p.price===803));
+  console.log('Starlet Snow, Starlet Oval Silhouette et Ultra Sense : vidages et devis contrôlés dans Chromium.');
  }catch(e){console.error(logs.slice(-3000));throw e;}
  finally{await browser?.close();server.kill();fs.rmSync(dir,{recursive:true,force:true});}
 })().catch(err=>{console.error(err);process.exitCode=1;});
