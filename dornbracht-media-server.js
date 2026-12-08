@@ -5,6 +5,8 @@
 'use strict';
 const SIX_HOURS=6*3600000;
 const CACHED_TARA=require('./public/dornbracht-verified-tara');
+const PREPARED_PHOTOS=require('./public/dornbracht-prepared-photos');
+const {readFrenchProduct,referencePhotos}=require('./dornbracht-variant-images');
 const SNAPSHOT_FROM=Date.parse('2026-12-08T00:00:00Z');
 const SNAPSHOT_UNTIL=Date.parse('2027-01-08T00:00:00Z');
 // Checked on the exact French product page (Description, Détails and no
@@ -22,7 +24,7 @@ const RECENT_OFFICIAL_SNAPSHOTS=Object.freeze({
 module.exports=function installDornbrachtMedia(app,{http=require('axios'),now=Date.now}={}){
  const cheerio=require('cheerio');
  const cache=new Map(),pending=new Map();
- const rawPages=new Map(),rawPending=new Map();
+ const rawPages=new Map(),rawPending=new Map(),siblingPhotos=new Map();
  const safeSku=ref=>/^[0-9A-Z]{7,14}(?:-[0-9A-Z]{2,3})?$/i.test(String(ref||''));
  function safeImage(input){
   try{const u=new URL(String(input||'').trim());
@@ -76,16 +78,10 @@ module.exports=function installDornbrachtMedia(app,{http=require('axios'),now=Da
  // Nuxt SSR uses a flat array of JSON values and integer references. Read
  // only the exact French PDP record; no script execution or filename guessing.
  function technicalDocumentsFromPayload($,ref){
-  const node=$('script[type="application/json"][id="__NUXT_DATA__"]').first();
-  const raw=node.text();
-  if(!raw||raw.length>1500000)return null;
-  let data;
-  try{data=JSON.parse(raw);}catch{return null;}
-  if(!Array.isArray(data))return null;
-  const read=i=>Number.isSafeInteger(i)&&i>=0&&i<data.length?data[i]:undefined;
-  const root=read(data[0]?.[1]),state=read(read(root?.data)?.[1]);
-  const details=read(read(state?.['pdp-init:fr:fr:'+ref])?.details);
-  if(read(details?.productNumber)!==ref||!Array.isArray(read(details?.documents)))return null;
+  const parsed=readFrenchProduct($,ref);
+  if(!parsed)return null;
+  const {details,read}=parsed;
+  if(!Array.isArray(read(details.documents)))return null;
   const wanted={
    MasszeichnungJPGLink:['drawing','image','Schéma coté Dornbracht'],
    MontageanleitungLink:['installationGuide','pdf','Notice de montage officielle Dornbracht'],
@@ -111,7 +107,9 @@ module.exports=function installDornbrachtMedia(app,{http=require('axios'),now=Da
   return Object.keys(out).length>1?out:null;
  }
  async function loadOfficial(ref){
-  const requested=base+'/fr-fr/produits/'+encodeURIComponent(ref);
+  // Some official pages return 404 on the naked SKU route; use their
+  // verified French product slug when present in the photo index.
+  const requested=PREPARED_PHOTOS.get(ref)?.manufacturerUrl||base+'/fr-fr/produits/'+encodeURIComponent(ref);
   const response=await http.get(requested,{timeout:5000,signal:AbortSignal.timeout(5500),maxRedirects:3,maxContentLength:3*1024*1024,
    headers:{'User-Agent':'Mozilla/5.0 (compatible; HydropolisCatalog/1.0)','Accept-Language':'fr-FR,fr;q=0.9'}});
   const $=cheerio.load(String(response.data||''));
@@ -122,7 +120,13 @@ module.exports=function installDornbrachtMedia(app,{http=require('axios'),now=Da
   // a swatch, chrome or the collection hero rather than this exact finish.
   const verifiedImages=$('img').toArray().filter(el=>normalize($(el).attr('alt')).endsWith(normalize(ref)));
   verifiedImages.sort((a,b)=>Number($(b).attr('fetchpriority')==='high')-Number($(a).attr('fetchpriority')==='high'));
-  const image=verifiedImages.map(el=>safeImage($(el).attr('src')||$(el).attr('data-src'))).find(Boolean)||'';
+  const relatedPhotos=referencePhotos($,ref);
+  const image=verifiedImages.map(el=>safeImage($(el).attr('src')||$(el).attr('data-src'))).find(Boolean)||
+   relatedPhotos.find(photo=>photo.reference===ref)?.image||'';
+  for(const photo of relatedPhotos){
+   siblingPhotos.set(photo.reference,{timestamp:now(),photo});
+   if(siblingPhotos.size>1800)siblingPhotos.delete(siblingPhotos.keys().next().value);
+  }
   const title=String($('meta[property="og:title"]').attr('content')||$('title').text()).trim();
   const accessories=accessoriesFromHtml($);
   const hasAccessoryHeading=$('h2,h3,h4,h5,[role="heading"]').toArray()
@@ -136,7 +140,7 @@ module.exports=function installDornbrachtMedia(app,{http=require('axios'),now=Da
   const placeholder=!image&&!hasOwnDocument&&/S[ée]rie\s*:\s*Description\s*:/i.test(main);
   const accessoryListUnverified=placeholder||hasAccessoryHeading&&!accessories.length;
   return {ok:true,reference:ref,image,manufacturerUrl:page,title,source:'Dornbracht officiel · page de la référence',
-   scope:'reference',accessories,accessoryListUnverified,documents:technicalDocumentsFromPayload($,ref)};
+   scope:'reference',accessories,accessoryListUnverified,documents:technicalDocumentsFromPayload($,ref),relatedPhotos};
  }
  async function rawPage(ref){
   const current=now();
@@ -154,11 +158,22 @@ module.exports=function installDornbrachtMedia(app,{http=require('axios'),now=Da
   rawPending.set(ref,task);
   return task;
  }
- async function lookupImage(ref){
+ async function lookupImage(ref,{documents=false}={}){
   // One upstream download per SKU across previews, details and accessory checks.
   // Never perform accessory verification for a gallery request.
   const current=now(),prepared=current>=SNAPSHOT_FROM&&current<SNAPSHOT_UNTIL&&Object.hasOwn(CACHED_TARA,ref)?CACHED_TARA[ref]:null;
+  const indexed=PREPARED_PHOTOS.get(ref);
+  if(documents){
+   const data=await rawPage(ref);
+   return {...data,image:prepared?.image||indexed?.image||data.image,accessories:[]};
+  }
   if(prepared?.image)return {...prepared,accessories:[]};
+  if(indexed)return indexed;
+  const prior=siblingPhotos.get(ref);
+  if(prior&&current-prior.timestamp<SIX_HOURS){
+   const {image,title,manufacturerUrl}=prior.photo;
+   return {ok:true,reference:ref,image,title,manufacturerUrl,source:'Dornbracht officiel · photo de la référence',scope:'reference',accessories:[],photoOnly:true};
+  }
   return {...await rawPage(ref),accessories:[]};
  }
  async function verifyFrance(ref){
@@ -191,7 +206,7 @@ module.exports=function installDornbrachtMedia(app,{http=require('axios'),now=Da
   return (req,res)=>{
    const ref=String(req.query.reference||'').trim().toUpperCase();
    if(!safeSku(ref))return res.status(400).json({ok:false,error:'Référence Dornbracht invalide'});
-   loader(ref).then(data=>{
+   loader(ref,{documents:req.query.includeDocuments==='1'}).then(data=>{
     res.set('Cache-Control',data.accessories.some(o=>o.francePageVerified!==true)?'no-store':'private,max-age=1800');res.json(data);
    }).catch(()=>res.set('Cache-Control','no-store').status(503).json({ok:false,reference:ref,image:'',accessories:[],error:'Fiche française de cette référence non vérifiée'}));
   };

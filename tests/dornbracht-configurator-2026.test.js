@@ -180,3 +180,59 @@ test('Dornbracht placeholder page cannot be mistaken for an explicit empty acces
  assert.equal(photo.image,'');
  await assert.rejects(api.lookup('13512892-10'),/Liste des accessoires/);
 });
+
+test('VAIA prepared photos serve exact finishes with no accessory approval',async()=>{
+ const fs=require('node:fs'),path=require('node:path');
+ const photos=require('../public/dornbracht-prepared-photos');
+ const chosen=photos.get('20705809-46');
+ assert.equal(chosen.image,'/dornbracht-verified/20705809-46.webp');
+ assert.match(chosen.sourceImage,/\/u5rRnCea\//);
+ assert.equal(photos.get('20705809-46').photoOnly,true);
+ const variantList=Object.keys(photos.entries).filter(key=>key.startsWith('20705809-'));
+ assert.equal(variantList.length,10);
+ assert(variantList.every(key=>fs.statSync(path.join(__dirname,'../public',photos.get(key).image)).size>2000));
+ assert.equal(new Set(variantList.map(key=>photos.get(key).sourceImage)).size,10);
+ assert(Object.keys(photos.entries).length>=650);
+ assert.equal(photos.get('20705809-XX'),null);
+ const calls=[];
+ const api=installMedia({get(){}},{http:{get:async url=>{
+  calls.push(url);
+  return {data:'<title>VAIA Champagne brossé</title><body>Référence article 20705809-46<h3>Accessoires nécessaires</h3></body>'};
+ }}});
+ assert.equal((await api.lookupImage('20705809-46')).image,chosen.image);
+ assert.equal(calls.length,0);
+ await assert.rejects(api.lookup('20705809-46'),/Liste des accessoires/);
+ assert.equal(calls[0],chosen.manufacturerUrl);
+});
+
+test('one French product page seeds sibling photo cache without seeding accessory verification',async()=>{
+ const refs=[];
+ const parent='36860845-00',other='36860845-46';
+ const make=()=>{
+  const d=[null];const put=value=>{d.push(value);return d.length-1;};
+  const image=(id,type='Product Image A (PA)')=>put({
+   type:put(type), medium:put({url:put('https://media.cdn.dornbracht.com/v/'+id+'////fit-in:300x100000')})
+  });
+  const variant=(ref,code,id,type)=>({
+   productNumber:put(ref),variantCode:put(code),formattedProductNumber:put(ref),
+   images:put([image(id,type)]),title:put('Photo '+ref)
+  });
+  const details=put({...variant(parent,'00','ExampleA'),
+   variants:put([put(variant(other,'46','ExampleB')),put(variant('12345678-46','46','OtherABC')),put(variant('36860845-06','06','SwatchA','Price List Image (PL)'))])});
+  d[0]=['ShallowReactive',put({data:put(['ShallowReactive',put({['pdp-init:fr:fr:'+parent]:put({details})})])})];
+  return '<script type="application/json" id="__NUXT_DATA__">'+JSON.stringify(d)+'</script>';
+ };
+ const service=installMedia({get(){}},{http:{get:async url=>{
+  const ref=url.split('/').pop();refs.push(ref);
+  if(ref!==parent)throw Error('offline');
+  return {data:'<title>Dornbracht '+parent+'</title><body>Référence article '+parent+'</body>'+make()};
+ }}});
+ const photo=await service.lookupImage(parent);
+ assert.equal(photo.relatedPhotos.length,2);
+ assert.match((await service.lookupImage(other)).image,/\/ExampleB\//);
+ assert.deepEqual(refs,[parent]);
+ // Document retrieval and compatibility use the exact finish, not its sibling.
+ await assert.rejects(service.lookupImage(other,{documents:true}));
+ await assert.rejects(service.lookup(other));
+ assert.deepEqual(refs,[parent,other,other]);
+});

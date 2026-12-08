@@ -1596,7 +1596,7 @@ async function enrichSelectedPhoto(id,force=false){
     p.imageStatus="Vérification de la fiche Dornbracht exacte…";
     renderRooms();
     try{
-      const answer=await fetch('/api/dornbracht-product-media?reference='+encodeURIComponent(exactRef),{credentials:'same-origin',signal:controller.signal});
+      const answer=await fetch('/api/dornbracht-product-media?reference='+encodeURIComponent(exactRef)+'&includeDocuments=1',{credentials:'same-origin',signal:controller.signal});
       const media=answer.ok?await answer.json():null;
       if(p.reference!==exactRef||!state.selected.includes(p))return;
       if(!media?.ok||media.reference!==exactRef)throw Error('Fiche exacte indisponible');
@@ -2896,8 +2896,8 @@ function hydrateDornbrachtPhotos(products){
  window.HydroDornbrachtTechnicalDocs?.hydrate(products);
  const source=window.HydroDornbrachtVerifiedTara||{};
  for(const p of products||[]){
-   if(p?.manufacturer!=='Dornbracht'||p.customImage||!Object.hasOwn(source,p.reference))continue;
-   const photo=source[p.reference];
+   if(p?.manufacturer!=='Dornbracht'||p.customImage||p.customImageAsset?.file)continue;
+   const photo=Object.hasOwn(source,p.reference)?source[p.reference]:window.HydroDornbrachtPreparedPhotos?.get(p.reference);
    if(photo?.reference===p.reference&&(p.image!==photo.image||p.imageFinishMatch!=='exact'))applyExactDornbrachtPhoto(p,photo.image);
  }
 }
