@@ -49,3 +49,15 @@ test('Bette : Plus 5 et Fontaine exacts; blanc et Snow ne sont pas interchangeab
  assert(plan('bettestarlet','1830-000').available.spillover.includes('B603-000'));
  assert(!plan('bettestarlet','1830-000').available.spillover.includes('B602-000'));
 });
+
+test('Bette variants beyond Starlet show the exact mechanism, price and finish',()=>{
+ const silhouette=plan('bettestarlet-oval-silhouette','2680-440CFXXK');
+ assert.equal(Array.from(silhouette.available.spillover).sort().join(','),'B533-901,B601-901,B605-901,B625-901,B626-901,B642-440,B643-440');
+ assert.match(api.betteAccessoryHtml(index,silhouette),/7 options compatibles/);
+ assert.equal(plan('bettestarlet-oval-silhouette','2680-440CFXXK',{spillover:'B531-901'}).selected.spillover,undefined);
+ const art=plan('betteart','3480-440',{spillover:'B615-901'});
+ assert(art.available.spillover.includes('B614-901'));
+ assert.equal(art.linked[0].price,1075);
+ const standard=plan('bettearco','6035-401');
+ assert(!standard.available.spillover.includes('B643-440'));
+});

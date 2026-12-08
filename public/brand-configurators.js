@@ -415,11 +415,11 @@
   const BETTE_DRAIN_PHOTOS=new Set('B524 B525 B568 B577 B580 B581 B594 B597 B598 B599 B600 B601 B602 B603 B604 B605 B606 B607 B616 B631 B637 B638 B640 B641 B642 B643'.split(' '));
   const betteDrainPhoto=reference=>{
     const ref=String(reference||'').match(/^(B\d{3})(?:-|$)/i)?.[1]?.toUpperCase();
-    if(['B531','B619','B620'].includes(ref))return '/bette-drains/'+ref+'.webp';
+    if(['B531','B533','B614','B615','B617','B618','B619','B620','B625','B626','B629','B630'].includes(ref))return '/bette-drains/'+ref+'.webp';
     return BETTE_DRAIN_PHOTOS.has(ref)?'/bette-drains/'+ref+'.jpg':'';
   };
   const BETTE_DRAIN_PLANS=new Set('B580 B581 B616 B640 B641 B642 B643'.split(' '));
-  const betteDrainPlan=ref=>{const base=String(ref||'').split('-')[0];return BETTE_DRAIN_PLANS.has(base)?'/bette-drains/'+base+'-plan.jpg':'';};
+  const betteDrainPlan=ref=>{const base=String(ref||'').split('-')[0];return base==='B533'?'/bette-drains/B533-plan.webp':BETTE_DRAIN_PLANS.has(base)?'/bette-drains/'+base+'-plan.jpg':'';};
   function betteDrainColor(item){
     return String(item?.colorCode??String(item?.reference||'').match(/^B\d{3}-(\d{3})(?:[A-Z0-9,]*)$/i)?.[1]??'');
   }
@@ -433,7 +433,7 @@
   }
   function betteDrainFills(item){
     const base=String(item?.reference||'').split('-')[0];
-    return ['B531','B604','B605','B606','B607','B616','B620','B641','B643'].includes(base)||
+    return ['B531','B533','B604','B605','B606','B607','B615','B616','B618','B620','B626','B641','B643'].includes(base)||
       /remplissage|fontaine/i.test(String(item?.label||''));
   }
   function betteDrainMatches(item,color,surface,surfaceSensitive){
@@ -463,7 +463,8 @@
       const codes=model.categories[key]||[];
       available[key]=codes.filter(code=>data.items?.[code]&&!(whirl&&(key==='spillover'||code==='B23-1500'))&&
         (key!=='spillover'||betteDrainMatches(data.items[code],parts.colorCode,coating,surfaceSensitive)||
-          (!surfaceSensitive&&betteClassicChrome(data.items[code]))));
+          (!surfaceSensitive&&(betteClassicChrome(data.items[code])||
+            (model.officialBathDrainId&&betteDrainColor(data.items[code])==='901')))));
       // Factory suffix composition is applied only when its manufacturer order is verified.
       if(!isStarlet&&!model.factoryOptionsVerified)available[key]=available[key].filter(code=>validFactoryOption(data.items[code]));
       if(key==='mountsupport')selected[key]=Array.isArray(requested[key])?
@@ -489,7 +490,7 @@
     const control=key=>{
       const choices=plan.available[key];
       const label=BETTE_ACCESSORY_GROUPS[key];
-      if(!choices.length)return '<p><b>'+esc(label)+'</b> · '+(key==='spillover'?(plan.whirl?'Inclus dans le système balnéo':'Aucun vidage assorti vérifié pour cette configuration'):(key==='handles'&&!plan.isStarlet&&(plan.model.categories.handles||[]).length?'Choisissez d’abord une référence avec perçage pour poignée':'Aucune option vérifiée pour cet article'))+'</p>';
+      if(!choices.length)return '<p><b>'+esc(label)+'</b> · '+(key==='spillover'?(plan.whirl?'Inclus dans le système balnéo':plan.model.officialBathDrainId?'Aucun vidage séparé assorti ou chromé proposé par Bette pour cette configuration':'Aucun vidage assorti vérifié pour cette configuration'):(key==='handles'&&!plan.isStarlet&&(plan.model.categories.handles||[]).length?'Choisissez d’abord une référence avec perçage pour poignée':'Aucune option vérifiée pour cet article'))+'</p>';
       if(key==='spillover'){
         const current=plan.selected[key]||'';
         const card=code=>{
@@ -504,9 +505,11 @@
             .sort((a,b)=>Number(betteDrainColor(data.items[a])==='901')-Number(betteDrainColor(data.items[b])==='901'));
           return refs.length?'<h4 class="bette-drain-title">'+esc(title)+'</h4><div class="bette-drain-grid">'+refs.map(card).join('')+'</div>':'';
         }).join('');
-        return '<fieldset class="bette-drain-field"><legend>'+esc(label)+'</legend>'+
+        return '<fieldset class="bette-drain-field"><legend>'+esc(label)+' · '+choices.length+' '+(choices.length===1?'option compatible':'options compatibles')+'</legend>'+
          '<label class="bette-drain-none"><input type="radio" name="bette-drain" data-bette-accessory="spillover" value=""'+(!current?' checked':'')+'><span>Sans vidage ajouté</span></label>'+
-         drainGroups+'<small>Seuls les vidages assortis et les compatibles proposés en chromé sont affichés. Les photos montrent le mécanisme ; la référence indique la finition commandée.</small></fieldset>';
+         drainGroups+'<small>Les photos montrent le mécanisme ; la référence indique la finition commandée.</small>'+
+         (plan.model.officialBathDrainId?'<small>Compatibilité vérifiée chez Bette France pour cette dimension.</small>':'')+
+         '</fieldset>';
       }
       if(key==='mountsupport')return '<fieldset class="bette-swatch-panel"><legend>'+esc(label)+'</legend>'+
         choices.map(code=>'<label class="brand-accessory-option"><input type="checkbox" data-bette-accessory="'+key+'" value="'+esc(code)+'"'+(plan.selected[key].includes(code)?' checked':'')+'>'+esc(display(data.items[code]))+'</label>').join('')+
@@ -742,7 +745,7 @@
         const linked=plan.linked.map(item=>createSelectedProductRecord({
           manufacturer:'Bette',collection:'Accessoires Bette',category:'Accessoires',reference:item.reference,base:item.reference,
           designation:item.label,price:item.price,totalPrice:item.price,catalogPrice:item.price,catalogTotalPrice:item.price,currency:'€',vat:'HT',
-          source:'Tarif Bette France HT · 01/01/2027',sourceYear:2027,tariffSourcePage:item.page,purchaseDiscount:50,betteAccessory:true,
+          source:item.source||'Tarif Bette France HT · 01/01/2027',sourceYear:2027,tariffSourcePage:item.page,purchaseDiscount:50,betteAccessory:true,
           ...(betteDrainPhoto(item.reference)?{image:betteDrainPhoto(item.reference),imageSource:'Photo officielle du mécanisme · coloris indicatif'}:{})
         },room(roomId),bath.id));
         if(linked.some(x=>!x)||commitSelectedRecords([bath,...linked],{showProject:false}).length!==1+linked.length)throw new Error('Impossible d’ajouter les accessoires Bette.');

@@ -23,10 +23,10 @@ test('Every Bette catalogue group/article has a compatibility entry with exact l
   }
  }
 });
-test('Bath drain lengths follow each exact printed dimension, no bleed to Silhouette variants',()=>{
+test('Bath drain lengths follow the exact online dimension, no bleed to Silhouette variants',()=>{
  const chrome=(g,a)=>model(g,a).categories.spillover.filter(x=>/^B60/.test(x)).sort();
- assert.deepEqual(chrome('bettefree','6829'),['B602-901','B606-901']);
- assert.deepEqual(chrome('bettefree','6832'),['B603-901','B607-901']);
+ assert.deepEqual(chrome('bettefree','6829'),['B602-000','B602-901','B606-000','B606-901']);
+ assert.deepEqual(chrome('bettefree','6832'),['B603-000','B603-901','B606-000','B606-901','B607-000','B607-901']);
  assert.deepEqual(chrome('bettestarlet','1830'),['B603-000','B603-901','B607-000','B607-901']);
  assert.ok(model('bettestarlet-oval-silhouette','2680').categories.spillover.includes('B642-440'));
  assert.ok(!model('bettestarlet-oval-silhouette','2680').categories.spillover.includes('B640-440'));
@@ -48,4 +48,28 @@ test('Exact shower surface variants and basin finishes are not interchangeable',
  const alva=model('vasque-bettealva','A251');
  assert.ok(alva.categories.spillover.includes('B580-440'));
  assert.ok(!alva.categories.spillover.includes('B568-000AX'));
+});
+
+test('All 51 bath groups and all 202 size entries match the manufacturer evidence exactly',()=>{
+ const source=JSON.parse(fs.readFileSync(path.join(__dirname,'../scripts/data/bette-fr-extra-drains.json'),'utf8'));
+ const baths=cfg.groups.filter(g=>g.category==='Bain');
+ assert.equal(baths.length,51);
+ assert.equal(Object.keys(source.entries).length,207);
+ let seen=0;
+ for(const g of baths)for(const [article,row] of Object.entries(data.groups[g.id])){
+  assert.ok(row.officialBathDrainId,g.id+'/'+article);
+  const proof=source.entries[row.officialBathDrainId];
+  assert.ok(proof,g.id+'/'+article);
+  assert.equal(proof.article,article);
+  assert.deepEqual(proof.dimensions,row.dimensionsMm);
+  assert.equal(row.officialBathDrainUnpriced,0);
+  assert.deepEqual(row.categories.spillover.map(key=>data.items[key].reference),source.refSets[proof.refSet]);
+  for(const key of row.categories.spillover){
+   const item=data.items[key];
+   assert.equal(item.price,source.items[item.reference].price);
+   assert.match(item.colorCode,/^[0-9]{3}$/);
+  }
+  seen++;
+ }
+ assert.equal(seen,202);
 });

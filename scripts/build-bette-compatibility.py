@@ -267,28 +267,56 @@ for g in cfg['groups']:
         groups.setdefault(gid,{})[article]={'officialVariantId':officialId,'dimensionsMm':list(dims),
             'categories':dict(categories),'categoryScopes':scope,'surfaceOptions':surf,'tariffStatus':'base-not-confirmed'}
         used['featureOnlyArticle']+=1
-# The exact official feature response adds drainage systems not listed in the
-# printed tariff (e.g. Fontaine and Plus 5). Only reuse its own article, and
-# only when the French HT 2027 price agrees with any existing tariff line.
+# Exact Bette France online drainage; this replaces incomplete printed lists
+# only for a verified bath SKU and its dimensions (never for showers/basins).
+# The exact configurator distinguishes cable lengths and overflow/ground fills.
 extra=root/'scripts/data/bette-fr-extra-drains.json'
 supplement=json.loads(extra.read_text()) if extra.exists() else {}
+entries=supplement.get('entries',{})
+refSets=supplement.get('refSets',[])
+def drain_refs(row):
+    return refSets[row['refSet']] if 'refSet' in row else row.get('references',[])
+byBath=collections.defaultdict(set)
+for (_,article,dims),ids in official.items():
+    byBath[(article,dims)].update(str(key) for key in ids if str(key) in entries)
+bathGroupIds={g['id'] for g in cfg['groups'] if norm(g.get('category')) in ('bain','baignoire','baignoires')}
 used['onlineDrainArticles']=0
-for variants in groups.values():
-    for article,model in variants.items():
-        row=supplement.get('entries',{}).get(str(model.get('officialVariantId')))
-        if not row or row.get('article')!=article:continue
+used['onlineDrainPriceDifferences']=0
+onlineConflicts=set()
+for group in cfg['groups']:
+    gid=group['id']
+    for article,model in groups.get(gid,{}).items():
+        dims=tuple(sorted(map(int,model['dimensionsMm'])))
+        key=str(model.get('officialVariantId'))
+        row=entries.get(key)
+        if not row and not model.get('officialVariantId') and gid in bathGroupIds:
+            candidates=byBath.get((article,dims),set())
+            # No substitution between two Bette products sharing a number.
+            # When the name mapping is absent, use only a unique exact ID.
+            if len(candidates)==1:
+                key=next(iter(candidates)); row=entries[key]
+        if gid not in bathGroupIds or not row or row.get('article')!=article or tuple(row.get('dimensions',[]))!=dims:continue
         incoming=[]
-        for ref in row.get('references',[]):
+        for ref in drain_refs(row):
             item=supplement.get('items',{}).get(ref,{})
             if ref!=item.get('reference') or item.get('validFrom')!='2027-01-01':continue
-            if ref in items and items[ref]['price']!=item.get('price'):continue
-            items.setdefault(ref,item)
-            incoming.append(ref)
-        if incoming:
-            codes=model['categories'].setdefault('spillover',[])
-            model['categories']['spillover']=list(dict.fromkeys(codes+incoming))
+            if ref in items and items[ref]['price']!=item.get('price'):
+                onlineConflicts.add(ref)
+                # Retain the 2027 print tariff as entered for other applications
+                # of the same SKU. The exact online bath choice uses its own key.
+                code=ref+'@FR'
+                items[code]=item
+            else:
+                code=ref
+                items.setdefault(code,item)
+            incoming.append(code)
+        if incoming or row.get('disabled'):
+            model['categories']['spillover']=incoming
             model['categoryScopes']['spillover']='official-configurator'
+            model['officialBathDrainId']=int(key)
+            model['officialBathDrainUnpriced']=len(row.get('unpriced',[]))
             used['onlineDrainArticles']+=1
+used['onlineDrainPriceDifferences']=len(onlineConflicts)
 used['groups']=len(groups)
 used['items']=len(items)
 print(dict(used))
