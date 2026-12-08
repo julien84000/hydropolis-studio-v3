@@ -1,0 +1,135 @@
+/* Exact, reference-labelled Dornbracht France hero images checked 2026-12-08. */
+(function(entries){if(typeof module==="object"&&module.exports)module.exports=entries;if(typeof window==="object")window.HydroDornbrachtVerifiedTara=entries;})({
+  "20705882-00": {
+    "ok": true,
+    "reference": "20705882-00",
+    "image": "/dornbracht-verified/20705882-00.webp",
+    "sourceImage": "https://media.cdn.dornbracht.com/v/FVsJtvRE///fit-in:500x10000/quality:65/image.webp",
+    "manufacturerUrl": "https://www.dornbracht.com/fr-fr/produits/20705882-00/m%c3%a9langeur-lavabo-%c3%a0-3-trous-avec-garniture-d-%c3%a9coulement-chrome",
+    "title": "TARA Chrome: Mélangeur lavabo à 3 trous avec garniture d'écoulement",
+    "source": "Dornbracht officiel · photo de la référence",
+    "scope": "reference",
+    "accessories": [],
+    "verifiedAt": "2026-12-08"
+  },
+  "20705882-06": {
+    "ok": true,
+    "reference": "20705882-06",
+    "image": "/dornbracht-verified/20705882-06.webp",
+    "sourceImage": "https://media.cdn.dornbracht.com/v/7orSErGp///fit-in:500x10000/quality:65/image.webp",
+    "manufacturerUrl": "https://www.dornbracht.com/fr-fr/produits/20705882-06/m%c3%a9langeur-lavabo-%c3%a0-3-trous-avec-garniture-d-%c3%a9coulement-platine-bross%c3%a9",
+    "title": "TARA Platine brossé: Mélangeur lavabo à 3 trous avec garniture d'écoulement",
+    "source": "Dornbracht officiel · photo de la référence",
+    "scope": "reference",
+    "accessories": [],
+    "verifiedAt": "2026-12-08"
+  },
+  "20705882-08": {
+    "ok": true,
+    "reference": "20705882-08",
+    "image": "/dornbracht-verified/20705882-08.webp",
+    "sourceImage": "https://media.cdn.dornbracht.com/v/BeHX8maU///fit-in:500x10000/quality:65/image.webp",
+    "manufacturerUrl": "https://www.dornbracht.com/fr-fr/produits/20705882-08/m%c3%a9langeur-lavabo-%c3%a0-3-trous-avec-garniture-d-%c3%a9coulement-platine",
+    "title": "TARA Platine: Mélangeur lavabo à 3 trous avec garniture d'écoulement",
+    "source": "Dornbracht officiel · photo de la référence",
+    "scope": "reference",
+    "accessories": [],
+    "verifiedAt": "2026-12-08"
+  },
+  "20705882-28": {
+    "ok": true,
+    "reference": "20705882-28",
+    "image": "/dornbracht-verified/20705882-28.webp",
+    "sourceImage": "https://media.cdn.dornbracht.com/v/fzoZPI7J///fit-in:500x10000/quality:65/image.webp",
+    "manufacturerUrl": "https://www.dornbracht.com/fr-fr/produits/20705882-28/m%c3%a9langeur-lavabo-%c3%a0-3-trous-avec-garniture-d-%c3%a9coulement-laiton-bross%c3%a9-or-23cts-",
+    "title": "TARA Laiton brossé (Or 23cts): Mélangeur lavabo à 3 trous avec garniture d'écoulement",
+    "source": "Dornbracht officiel · photo de la référence",
+    "scope": "reference",
+    "accessories": [],
+    "verifiedAt": "2026-12-08"
+  },
+  "20705882-33": {
+    "ok": true,
+    "reference": "20705882-33",
+    "image": "/dornbracht-verified/20705882-33.webp",
+    "sourceImage": "https://media.cdn.dornbracht.com/v/VZDTxOj4///fit-in:500x10000/quality:65/image.webp",
+    "manufacturerUrl": "https://www.dornbracht.com/fr-fr/produits/20705882-33/m%c3%a9langeur-lavabo-%c3%a0-3-trous-avec-garniture-d-%c3%a9coulement-noir-mat",
+    "title": "TARA Noir mat: Mélangeur lavabo à 3 trous avec garniture d'écoulement",
+    "source": "Dornbracht officiel · photo de la référence",
+    "scope": "reference",
+    "accessories": [],
+    "verifiedAt": "2026-12-08"
+  },
+  "20705882-39": {
+    "ok": true,
+    "reference": "20705882-39",
+    "image": "/dornbracht-verified/20705882-39.webp",
+    "sourceImage": "https://media.cdn.dornbracht.com/v/OnHDhbHy///fit-in:500x10000/quality:65/image.webp",
+    "manufacturerUrl": "https://www.dornbracht.com/fr-fr/produits/20705882-39/m%c3%a9langeur-lavabo-%c3%a0-3-trous-avec-garniture-d-%c3%a9coulement-dark-brass-bross%c3%a9-pvd-",
+    "title": "TARA Dark Brass brossé (PVD): Mélangeur lavabo à 3 trous avec garniture d'écoulement",
+    "source": "Dornbracht officiel · photo de la référence",
+    "scope": "reference",
+    "accessories": [],
+    "verifiedAt": "2026-12-08"
+  },
+  "20705882-42": {
+    "ok": true,
+    "reference": "20705882-42",
+    "image": "/dornbracht-verified/20705882-42.webp",
+    "sourceImage": "https://media.cdn.dornbracht.com/v/giWpwitY///fit-in:500x10000/quality:65/image.webp",
+    "manufacturerUrl": "https://www.dornbracht.com/fr-fr/produits/20705882-42/m%c3%a9langeur-lavabo-%c3%a0-3-trous-avec-garniture-d-%c3%a9coulement-bronze-bross%c3%a9-pvd-",
+    "title": "TARA Bronze brossé (PVD): Mélangeur lavabo à 3 trous avec garniture d'écoulement",
+    "source": "Dornbracht officiel · photo de la référence",
+    "scope": "reference",
+    "accessories": [],
+    "verifiedAt": "2026-12-08"
+  },
+  "20705882-46": {
+    "ok": true,
+    "reference": "20705882-46",
+    "image": "/dornbracht-verified/20705882-46.webp",
+    "sourceImage": "https://media.cdn.dornbracht.com/v/0wjDXlh3///fit-in:500x10000/quality:65/image.webp",
+    "manufacturerUrl": "https://www.dornbracht.com/fr-fr/produits/20705882-46/m%c3%a9langeur-lavabo-%c3%a0-3-trous-avec-garniture-d-%c3%a9coulement-champagne-bross%c3%a9-or-22cts-",
+    "title": "TARA Champagne brossé (Or 22cts): Mélangeur lavabo à 3 trous avec garniture d'écoulement",
+    "source": "Dornbracht officiel · photo de la référence",
+    "scope": "reference",
+    "accessories": [],
+    "verifiedAt": "2026-12-08"
+  },
+  "20705882-47": {
+    "ok": true,
+    "reference": "20705882-47",
+    "image": "/dornbracht-verified/20705882-47.webp",
+    "sourceImage": "https://media.cdn.dornbracht.com/v/cE8nJG0o///fit-in:500x10000/quality:65/image.webp",
+    "manufacturerUrl": "https://www.dornbracht.com/fr-fr/produits/20705882-47/m%c3%a9langeur-lavabo-%c3%a0-3-trous-avec-garniture-d-%c3%a9coulement-champagne-or-22cts-",
+    "title": "TARA Champagne (Or 22cts): Mélangeur lavabo à 3 trous avec garniture d'écoulement",
+    "source": "Dornbracht officiel · photo de la référence",
+    "scope": "reference",
+    "accessories": [],
+    "verifiedAt": "2026-12-08"
+  },
+  "20705882-93": {
+    "ok": true,
+    "reference": "20705882-93",
+    "image": "/dornbracht-verified/20705882-93.webp",
+    "sourceImage": "https://media.cdn.dornbracht.com/v/Bv22eDxs///fit-in:500x10000/quality:65/image.webp",
+    "manufacturerUrl": "https://www.dornbracht.com/fr-fr/produits/20705882-93/m%c3%a9langeur-lavabo-%c3%a0-3-trous-avec-garniture-d-%c3%a9coulement-chrome-bross%c3%a9",
+    "title": "TARA Chrome brossé: Mélangeur lavabo à 3 trous avec garniture d'écoulement",
+    "source": "Dornbracht officiel · photo de la référence",
+    "scope": "reference",
+    "accessories": [],
+    "verifiedAt": "2026-12-08"
+  },
+  "20705882-99": {
+    "ok": true,
+    "reference": "20705882-99",
+    "image": "/dornbracht-verified/20705882-99.webp",
+    "sourceImage": "https://media.cdn.dornbracht.com/v/iWHvHVpE///fit-in:500x10000/quality:65/image.webp",
+    "manufacturerUrl": "https://www.dornbracht.com/fr-fr/produits/20705882-99/m%c3%a9langeur-lavabo-%c3%a0-3-trous-avec-garniture-d-%c3%a9coulement-dark-platinum-bross%c3%a9",
+    "title": "TARA Dark Platinum brossé: Mélangeur lavabo à 3 trous avec garniture d'écoulement",
+    "source": "Dornbracht officiel · photo de la référence",
+    "scope": "reference",
+    "accessories": [],
+    "verifiedAt": "2026-12-08"
+  }
+});
