@@ -1275,7 +1275,7 @@ function updateCatalogCardVisual(p,img){
   }
 }
 function enqueueAutomaticImage(p){
-  if(/^Dornbracht$/i.test(String(p?.manufacturer||"")){
+  if(/^Dornbracht$/i.test(String(p?.manufacturer||""))){
     // Dornbracht has a dedicated exact-SKU media endpoint. Keep indexed photos
     // local; do not scrape the manufacturer's full product page per visible card.
     const exact=window.HydroDornbrachtPreparedPhotos?.get(String(p.reference||""));
