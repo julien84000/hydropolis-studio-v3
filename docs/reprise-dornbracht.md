@@ -60,7 +60,7 @@ Ne pas modifier de projet client, ne pas lancer de test de charge en production 
 ## Fichiers, tests et prochaine action
 
 - Branche de travail : `fix/dornbracht-performance-bottleneck-2026-12-08`.
-- PR ouverte vers `main` : [#168](https://github.com/julien84000/hydropolis-studio-v3/pull/168); 15 commits, 6 fichiers touchés; aucun merge ou déploiement.
+- PR ouverte vers `main` : [#168](https://github.com/julien84000/hydropolis-studio-v3/pull/168); 6 fichiers touchés; aucun merge ou déploiement.
 - Version candidate : V11.64.110 (mise à jour de `package.json` et du verrou `package-lock.json` pour invalider les URL d’actifs versionnées lors d’un futur déploiement).
 - Fichiers modifiés/poussés : `public/app.js`, `tests/dornbracht-finish-browser.js`, `tests/v11.58-dornbracht.test.js`, `package.json`, `package-lock.json`, `docs/reprise-dornbracht.md`.
 - Correctif : Dornbracht sort de la file générique d’images automatiques du catalogue. Les références préparées gardent leur visuel exact depuis `HydroDornbrachtPreparedPhotos`; aucune requête fabricant générique n’est lancée en défilant les cartes. Une référence absente garde le bouton de recherche manuelle et le configurateur continue à demander la photo exacte du SKU sélectionné.
@@ -76,8 +76,17 @@ Ne pas modifier de projet client, ne pas lancer de test de charge en production 
 
 ## Mise à jour — validation CI
 
-- La PR est ouverte, non fusionnée et non déployée. Head actuel : `76f96d85592dbabe0ba7c70c77b06fb353933b18`.
+- La PR est ouverte, non fusionnée et non déployée. Dernier commit de code avant mise à jour documentaire : `159dcbba1df05450f9212aad10b028da4d2543a8`.
 - Le test d’intégration de navigateur ajouté est exécuté par `npm run test:browser` dans le workflow Release validation. Il journalise les délais de fixture locale pour l’interface, la première vignette, la photo exacte, l’image décodée, le mode hors ligne et l’échec du contrôle accessoires. Ces durées ne représentent pas l’application Render.
 - À la dernière vérification, les Actions #1087 (Release validation) et #22 (Free article and photo storage regression) étaient en cours sur le head actuel. Lire leurs résultats avant de conclure, puis reporter les mesures locales du navigateur et toute limite CI dans la PR.
 - Aucun re-test post-correction sur Render n’est possible sans déployer; l’URL publique reste V11.64.109. Aucun merge, déploiement, test de charge en production ni changement de forfait Render n’a été effectué.
 - Prochaine action exacte : récupérer la sortie complète des deux workflows sur ce SHA, confirmer le succès des contrôles et extraire les temps du parcours navigateur. Mettre ensuite à jour cette passation et la description de la PR avec ces résultats; ne pas fusionner ni déployer avant accord.
+
+## Mise à jour — contrôle navigateur ciblé
+
+- La suite métier `npm run check` et `npm test` réussit sur la branche; `npm run build` réussit également.
+- Release validation #1088 s’arrête dans `tests/browser-consolidated.js:1006` avec l’assertion Bette « aucune classification fictive des variantes comme officielles ». Le workflow du commit de base `main` (SHA `b35e01dcd5be6381c38d984de4a0815d62ba332f`, run #1084) échoue avec la même assertion au même emplacement. C’est donc un échec préexistant, confirmé par comparaison à `main`, avant le test Dornbracht.
+- Pour exécuter les deux parcours ciblés malgré cet arrêt plus tôt dans la chaîne, le commit `159dcbba1df05450f9212aad10b028da4d2543a8` met `dornbracht-finish-browser.js` et `coalbrook-2026-browser.js` en tête de `npm run test:browser`; chacun y figure une seule fois.
+- Les workflows sur ce commit de code étaient en cours : Release validation #1089 (`48101655340`) et stockage articles/photos #24 (`48101655426`). La présente mise à jour de la passation est documentaire; récupérer l’exécution la plus récente après son commit.
+- Le re-test est une fixture locale isolée avec APIs fabricant bloquées, pas un re-test post-correction sur Render. Le service reste V11.64.109; aucun déploiement/merge n’a eu lieu.
+- Prochaine action exacte : lire le résultat des deux parcours ciblés et les délais de fixture, puis mettre la PR et cette passation à jour avec les mesures CI et le blocage Bette préexistant.
