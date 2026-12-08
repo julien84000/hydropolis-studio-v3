@@ -4083,6 +4083,7 @@ function migrateLegacySbordoniGroupedConfigurations(){
 
 
 function renderRoomsCore(){
+  window.HydroBetteTechnicalDocs?.hydrate(state.selected,window.HydroBetteTechnicalIndex);
  $("#roomsEditor").innerHTML=state.rooms.map((r,ri)=>{
    let ps=state.selected.filter(p=>p.roomId===r.id && !isRecorBathLinkedAccessory(p) && !p.sbordoniConfigurationAccessory);
    return `<article class="room-card" data-room-card="${esc(r.id)}">
