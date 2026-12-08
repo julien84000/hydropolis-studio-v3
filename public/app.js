@@ -1214,7 +1214,7 @@ let autoPhotoObserver=null;
 const AUTO_PHOTO_CONCURRENCY=4;
 function autoPhotoGroupKey(p){return manufacturerSharedCacheKey(p)||manufacturerCacheKey(p);}
 function automaticImageEligible(p){
-  if(!p||!/^(Alpi|Sira Concrete|Nicolazzi|Ritmonio|Zucchetti|Gessi|Dornbracht|Hidrobox|Bette|Carrodrain|Coalbrook)$/i.test(String(p.manufacturer||"")))return false;
+  if(!p||!/^(Alpi|Sira Concrete|Nicolazzi|Ritmonio|Zucchetti|Gessi|Hidrobox|Bette|Carrodrain|Coalbrook)$/i.test(String(p.manufacturer||"")))return false;
   if(/^Nicolazzi$/i.test(String(p.manufacturer||""))){
     if(p.image)return false;
     const direct=manufacturerImageCache[manufacturerCacheKey(p)]||manufacturerImageCache[manufacturerSharedCacheKey(p)];
@@ -1275,6 +1275,17 @@ function updateCatalogCardVisual(p,img){
   }
 }
 function enqueueAutomaticImage(p){
+  if(/^Dornbracht$/i.test(String(p?.manufacturer||"")){
+    // Dornbracht has a dedicated exact-SKU media endpoint. Keep indexed photos
+    // local; do not scrape the manufacturer's full product page per visible card.
+    const exact=window.HydroDornbrachtPreparedPhotos?.get(String(p.reference||""));
+    if(exact?.image){
+      updateCatalogCardVisual(p,{src:exact.image,source:exact.source,finishMatch:"exact",checkedAt:new Date().toISOString()});
+    }
+    // Unprepared references remain available through explicit lookup and the
+    // selected-SKU configurator request; catalog scrolling stays offline-safe.
+    return;
+  }
   if(!automaticImageEligible(p))return;
   const group=autoPhotoGroupKey(p);
   if(autoPhotoQueued.has(group))return;
