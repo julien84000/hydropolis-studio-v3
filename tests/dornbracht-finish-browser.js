@@ -19,11 +19,27 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   browser=await chromium.launch({headless:true,...(process.env.HYDRO_CHROMIUM_PATH?{executablePath:process.env.HYDRO_CHROMIUM_PATH}:{})});
   const page=await browser.newPage({serviceWorkers:'block'});
   await page.addInitScript(token=>localStorage.setItem('hydropolis-auth-token',token),auth.token);
-  const calls=[],photoCalls=[];
+  const calls=[],photoCalls=[],genericPhotoCalls=[];
+  await page.route('**/api/manufacturer-image',route=>{
+    try{
+      const payload=route.request().postDataJSON()||{};
+      if(/^Dornbracht$/i.test(String(payload.manufacturer||'')))genericPhotoCalls.push(payload.reference);
+    }catch{}
+    return route.fulfill({status:503,body:'{}',contentType:'application/json'});
+  });
   await page.route('**/api/dornbracht-product-media?**',r=>{photoCalls.push(new URL(r.request().url()).searchParams.get('reference'));return r.fulfill({status:503,body:'{}',contentType:'application/json'});});
   await page.route('**/api/dornbracht-product-config?**',r=>{calls.push(new URL(r.request().url()).searchParams.get('reference'));return r.fulfill({status:503,body:'{}',contentType:'application/json'});});
   await page.goto(base,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>typeof catalogIndex!=='undefined'&&catalogIndex.maker('Dornbracht').some(x=>x.reference==='20705882-46')&&window.HydroDornbrachtVerifiedTara);
+  await page.evaluate(()=>{
+   const rows=catalogIndex.maker('Dornbracht');
+   setupAutomaticCatalogImages([
+    rows.find(x=>x.reference==='20705809-46'),
+    rows.find(x=>x.reference==='20713782-46')
+   ].filter(Boolean));
+  });
+  await wait(250);
+  assert.deepEqual(genericPhotoCalls,[],'Dornbracht catalog scrolling uses exact local assets and does not start generic manufacturer scrapes');
   await page.evaluate(()=>{
    if(!state.rooms.length)state.rooms=[{id:'room',title:'Salle de bains de test',manual:[]}];
    const item=catalogIndex.maker('Dornbracht').find(x=>x.reference==='20705882-00');
@@ -81,6 +97,30 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   assert.match(await page.locator('[data-model="20705819"] img').getAttribute('src'),/20705819-00.webp$/);
   console.log('VAIA : photos exactes de Chrome, Bronze et Champagne brossé sous requêtes fournisseur bloquées ; grille visible et aucun contrôle de fiche avant ajout.');
   console.log('Bec TARA : photo séparée du contrôle, Blanc mat absent non remplacé, Bronze officiel exact, vérification à l’ajout seulement.');
+  await page.locator('[data-collection="MEM"]').click();
+  await page.locator('[data-model="20713782"]').click();
+  await page.locator('[data-dornbracht-finish="20713782-46"]').click();
+  await page.waitForFunction(()=>document.querySelector('.dornbracht-selection .galassia-photo')?.textContent.includes('indisponible'));
+  assert.equal(await selectedPhoto.count(),0,'An unprepared MEM finish never keeps the previous VAIA image');
+  const memPanel=await page.locator('.dornbracht-selection .galassia-photo').evaluate(el=>el.innerHTML);
+  assert.doesNotMatch(memPanel,/20705809|VAIA/i);
+  const memSummary=await page.locator('.dornbracht-selection .galassia-summary').innerText();
+  assert.match(memSummary,/20713782-46/);
+  assert.match(memSummary,/Prix public HT/);
+  assert.ok(await page.locator('[data-dornbracht-finish]').count()>1,'MEM finishes remain selectable when the manufacturer is unavailable');
+  assert.ok(await page.locator('[data-collection="VAIA"]').count()>0,'collection navigation remains available');
+  assert.equal(await button.innerText(),'Vérifier avant ajout');
+  assert.ok(await button.isEnabled());
+  assert.ok(photoCalls.includes('20713782-46'),'The selected exact finish alone requests its missing photo');
+  assert.ok(!calls.includes('20713782-46'),'Accessory verification does not start before the user asks');
+  await button.click();
+  await page.locator('.dornbracht-retry').waitFor();
+  assert.ok(calls.includes('20713782-46'),'The exact selected finish is still checked before addition');
+  assert.ok(await button.isDisabled(),'Failed manufacturer verification keeps the add action blocked');
+  assert.equal(await page.evaluate(()=>state.selected.some(x=>x.reference==='20713782-46')),false);
+  assert.deepEqual(genericPhotoCalls,[],'No background Dornbracht page scrapes were started');
+
   console.log('Chrome → Champagne → Platine → Champagne : images et référence exactes, ajout sans vérification distante, même photo au projet/PDF.');
+  console.log('VAIA → MEM hors ligne : ancienne photo retirée immédiatement; références, prix, finitions et navigation utilisables; ajout toujours bloqué après échec de vérification.');
  }finally{await browser?.close();server.kill();fs.rmSync(dir,{recursive:true,force:true});}
 })().catch(err=>{console.error(err);process.exitCode=1;});
