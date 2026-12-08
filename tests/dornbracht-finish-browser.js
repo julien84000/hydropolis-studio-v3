@@ -64,6 +64,22 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   assert.equal(await button.innerText(),'Vérifier avant ajout','Photo-only evidence cannot bypass accessory verification');
   assert.ok(!calls.includes('13512892-42'));
   assert.equal(await page.evaluate(()=>state.selected.some(x=>x.reference.startsWith('13512892-'))),false);
+  await page.locator('.galassia-close').click();
+  await page.evaluate(()=>{
+   const item=catalogIndex.maker('Dornbracht').find(x=>x.reference==='20705809-46');
+   launchDornbrachtConfigurator(item);
+  });
+  assert.match(await selectedPhoto.getAttribute('src'),/20705809-46.webp$/);
+  for(const reference of ['20705809-00','20705809-42','20705809-46']){
+   await page.locator('[data-dornbracht-finish="'+reference+'"]').click();
+   assert.match(await selectedPhoto.getAttribute('src'),new RegExp(reference+'\\.webp$'));
+  }
+  await page.waitForFunction(()=>document.querySelector('.dornbracht-selection .galassia-photo img')?.naturalWidth===500);
+  assert(!photoCalls.some(x=>x.startsWith('20705809-')));
+  assert(!calls.some(x=>x.startsWith('20705809-')));
+  assert.equal(await button.innerText(),'Vérifier avant ajout');
+  assert.match(await page.locator('[data-model="20705819"] img').getAttribute('src'),/20705819-00.webp$/);
+  console.log('VAIA : photos exactes de Chrome, Bronze et Champagne brossé sous requêtes fournisseur bloquées ; grille visible et aucun contrôle de fiche avant ajout.');
   console.log('Bec TARA : photo séparée du contrôle, Blanc mat absent non remplacé, Bronze officiel exact, vérification à l’ajout seulement.');
   console.log('Chrome → Champagne → Platine → Champagne : images et référence exactes, ajout sans vérification distante, même photo au projet/PDF.');
  }finally{await browser?.close();server.kill();fs.rmSync(dir,{recursive:true,force:true});}

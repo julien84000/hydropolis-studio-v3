@@ -2,6 +2,34 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.HydroDornbrachtTechnicalDocs=api;})(typeof window==='object'?window:null,function(){
 'use strict';
 const LOCAL={
+  "20705809-46": {
+    "reference": "20705809-46",
+    "drawing": {
+      "url": "https://api-prod.dornbracht.com/v1/documents/download/fr/fr/DOC-14357?name=20705809-46%20Sch%C3%A9ma%20cot%C3%A9%20mm%20%2B%20inch.jpg",
+      "type": "image",
+      "label": "Schéma coté Dornbracht",
+      "previews": {
+        "1": "/dornbracht-docs/20705809-46-drawing.webp"
+      }
+    },
+    "installationGuide": {
+      "url": "https://api-prod.dornbracht.com/v1/documents/download/fr/fr/DOC-184761?name=20705809-46%20Instructions%20de%20montage.pdf",
+      "type": "pdf",
+      "label": "Notice de montage officielle Dornbracht"
+    },
+    "cadDrawing": {
+      "url": "https://api-prod.dornbracht.com/v1/documents/download/fr/fr/DOC-2176?name=20705809-46%202D.dwg",
+      "type": "dwg",
+      "label": "Dessin 2D DWG officiel Dornbracht"
+    },
+    "technicalSheet": {
+      "url": "https://api-prod.dornbracht.com/v1/documents/download/fr/fr/REP!!FactSheetExtended.pdf!!Number%3D20705809-46!Country%3DFR!Language%3Dfr!Channel%3DDGP!Revision%3D2026-12-07%2013%3A17%3A21Z?name=20705809-46%20Fiche%20technique.pdf",
+      "type": "pdf",
+      "label": "Fiche technique officielle Dornbracht"
+    },
+    "manufacturerUrl": "https://www.dornbracht.com/fr-fr/produits/20705809-46/m%c3%a9langeur-lavabo-%c3%a0-3-trous-avec-garniture-d-%c3%a9coulement-champagne-bross%c3%a9-or-22cts-",
+    "verifiedAt": "2026-12-08"
+  },
   "20705782-00": {
     "reference": "20705782-00",
     "manufacturerUrl": "https://www.dornbracht.com/fr-fr/produits/20705782-00/m%C3%A9langeur-lavabo-%C3%A0-3-trous-sans-garniture-d%E2%80%99%C3%A9coulement-chrome",
