@@ -7,8 +7,8 @@ const catalog=decode(['bette-catalog-01.b64']);
 const variants=cfg.groups.flatMap(g=>g.variants);
 const see=ref=>variants.find(r=>r.reference===ref)||catalog.find(r=>r.reference===ref);
 test('Bette 2027: exact HT prices are dated; uncertain variants stay explicitly unconfirmed',()=>{
- assert.equal(variants.length,62264);
- assert.equal(variants.filter(p=>p.tariffSourceYear===2027).length,61550);
+ assert.equal(variants.length,62457);
+ assert.equal(variants.filter(p=>p.tariffSourceYear===2027).length,61743);
  assert.equal(variants.filter(p=>p.tariffStatus==='unconfirmed-2027').length,714);
  for(const [ref,price] of [['5930-000AS,T1',718],['5931-000AE,T1',841],['2680-000CFXXK,AS',5118],['2680-350CFXXK',7413],['Q050-807FH814',1426],['B350-035',10376],['Z0020435',15]]){
   const found=see(ref);

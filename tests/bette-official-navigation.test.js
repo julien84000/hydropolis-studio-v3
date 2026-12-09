@@ -9,12 +9,13 @@ const sandbox={window:{HydroBetteOfficialNavigation:nav}};
 vm.runInNewContext(fs.readFileSync(path.join(dir,'brand-configurators.js'),'utf8'),sandbox);
 const catalogs=sandbox.window.HydroBrandCatalogs;
 const rows=slug=>catalogs.betteListedModels(nav.facets[slug],groups);
-test('Bette France freestanding list has exactly the eight official models, including explicit unpriced Couture',()=>{
+test('Bette France freestanding list has exactly the eight official models, including tariff-linked Couture',()=>{
  const list=rows('baignoires-ilot');
  assert.equal(list.length,8);
  assert.deepEqual(Array.from(list,m=>m.name),['BetteArt','BetteLoft Ornament','BetteLux Oval Couture','BetteLux Oval Silhouette',
   'BetteLux Shape','BettePond Silhouette','BetteStarlet Oval Silhouette','BetteSuno Oval']);
- assert.deepEqual(Array.from(list.filter(m=>!m.groups.length),m=>m.name),['BetteLux Oval Couture']);
+ assert.deepEqual(Array.from(list.filter(m=>!m.groups.length),m=>m.name),[]);
+ assert.equal(list.find(m=>m.id==='11878').groups[0].id,'bettelux-oval-couture');
  assert.ok(!list.some(m=>m.name==='BetteStarlet'||m.name==='BetteStarlet I Silhouette'));
  assert.match(nav.facets['baignoires-ilot'].image,/Freistehende-Badewanne/);
 });
@@ -46,3 +47,4 @@ test('Ordered site size ranges stay distinct even where they share one tariff fa
  assert.notEqual(bath.id,basin.id);
  assert.notEqual(bath.groups[0].id,basin.groups[0].id);
 });
+

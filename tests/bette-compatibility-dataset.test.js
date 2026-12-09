@@ -52,7 +52,9 @@ test('Exact shower surface variants and basin finishes are not interchangeable',
 
 test('All 51 bath groups and all 202 size entries match the manufacturer evidence exactly',()=>{
  const source=JSON.parse(fs.readFileSync(path.join(__dirname,'../scripts/data/bette-fr-extra-drains.json'),'utf8'));
- const baths=cfg.groups.filter(g=>g.category==='Bain');
+ const allBaths=cfg.groups.filter(g=>g.category==='Bain');
+ assert.equal(allBaths.length,52);
+ const baths=allBaths.filter(g=>Object.values(data.groups[g.id]).some(row=>row.officialBathDrainId));
  assert.equal(baths.length,51);
  assert.equal(Object.keys(source.entries).length,207);
  let seen=0;

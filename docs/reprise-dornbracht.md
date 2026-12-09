@@ -150,3 +150,11 @@ Source relue : BETTE - Tarif 012027 PP HT bd.pdf, pages physiques 88–89 et 256
 - Aucune donnée Couture modifiée à ce stade. Prochaine action exacte : décoder les groupes Bette existants, identifier les variantes TX éventuellement mal classées et relier les deux modèles aux bons groupes, en imposant l'habillage correspondant avant ajout ; remplacer les assertions qui figent Couture comme non chiffrable.
 - CI de de95ead : Release validation #1097 / 48182187992, Free article/photo storage #32 / 48182187991 et Dornbracht navigation #2 / 48182188062 : toutes réussies.
 - PR https://github.com/julien84000/hydropolis-studio-v3/pull/168 toujours ouverte, aucune fusion ni publication.
+
+
+## 2026-12-09 — Correctif Couture implémenté
+193 variantes ajoutées : baignoire 3466 TX (65), vasque A220 TX / HLW1,TX (128). Source : pages imprimées 87 et 255, aide de commande p.5 et nuancier de couverture. Blanc + 30 Key Colours + Natura (seul Bespoke autorisé pour îlot dans ce nuancier). AS blanc seulement, PLUS baignoire et PW vasque. Perçages spéciaux HLZ personnalisés non automatisés.
+Deux groupes et cartes officielles reliés. Trois habillages obligatoires par groupe, B804 / B805 (850,852,853) ; blocage de l'ajout sans tissu, y compris si données accessoires indisponibles. Prix tissu ajouté au récapitulatif et enregistré séparément comme accessoire lié au produit ; référence produit TX conservée. Aucun rendu déclaré exact pour une combinaison de tissu non vérifiée.
+Fichiers modifiés : trois chunks bette-config, chunk accessoires, brand-configurators.js, bette-official-navigation.js ; script reproductible scripts/import-bette-couture-2027.py ; tests tarif/navigation/compatibilité/navigateur et nouveau tests/bette-couture.test.js, branché à npm test.
+Validation locale : 15 tests Node réussis (tarif, Couture, navigation, accessoires et compatibilité intégrale), parsing JS réussi. CI complète et parcours navigateur à lancer sur le nouveau commit.
+Prochaine action exacte : vérifier Release validation de ce commit, en particulier le choix tissu et le bouton Ajouter dans browser-consolidated.js ; corriger tout échec, puis actualiser la PR. Aucun déploiement/fusion.

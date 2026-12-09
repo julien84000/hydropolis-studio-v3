@@ -1024,11 +1024,14 @@ const check=(name,value)=>{assert(value,name);report.checks.push(name);};
       JSON.stringify(betteFreestanding.map(card=>card.name))===JSON.stringify([
         'BetteArt','BetteLoft Ornament','BetteLux Oval Couture','BetteLux Oval Silhouette',
         'BetteLux Shape','BettePond Silhouette','BetteStarlet Oval Silhouette','BetteSuno Oval']));
-    check('Bette : Couture reste non chiffrable et renvoie seulement à sa fiche officielle',
-      betteFreestanding.filter(card=>card.unpriced).length===1&&betteFreestanding.every(card=>
-        card.name==='BetteLux Oval Couture'?
-          card.unpriced&&!card.group&&card.tag==='A'&&/^https:\/\/www\.my-bette\.com\/fr\//.test(card.href):
-          !card.unpriced&&!!card.group&&card.tag==='BUTTON'));
+    check('Bette : les huit modèles îlot sont configurables, Couture compris',
+      betteFreestanding.every(card=>!card.unpriced&&!!card.group&&card.tag==='BUTTON'));
+    await page.locator('#brandConfigurator [data-bette-group="bettelux-oval-couture"]').click();
+    check('Bette Couture : habillage requis avant ajout',await page.locator('#brandConfigurator .brand-config-confirm').isDisabled());
+    await page.locator('#brandConfigurator [data-bette-accessory="upholstery"]').selectOption('B804-852');
+    check('Bette Couture : tissu compatible sélectionné permet ajout',!(await page.locator('#brandConfigurator .brand-config-confirm').isDisabled()));
+    check('Bette Couture : trois tissus tarifés',await page.locator('#brandConfigurator [data-bette-accessory="upholstery"] option').count()===4);
+    await page.locator('#brandConfigurator .bette-back-to-families').click();
     await page.locator('#brandConfigurator [data-bette-back="sections"]').click();
     await page.locator('#brandConfigurator [data-bette-back="families"]').click();
     await page.locator('#brandConfigurator [data-bette-family="design"]').click();
@@ -1329,3 +1332,4 @@ const check=(name,value)=>{assert(value,name);report.checks.push(name);};
   }catch(e){report.failure=e.stack;console.error(JSON.stringify(report,null,2));process.exitCode=1;}
   finally{fs.writeFileSync(path.join(root,baseline?'../audit/browser-baseline-11560.json':process.env.PROFILE_ONLY?'../audit/profile-validation.json':'docs/browser-validation.json'),JSON.stringify(report,null,2)+'\n');await browser?.close();server.kill();fs.rmSync(dir,{recursive:true,force:true});}
 })();
+
