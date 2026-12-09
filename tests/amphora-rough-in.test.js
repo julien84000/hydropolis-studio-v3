@@ -39,7 +39,7 @@ test('Missing or conflicting body price is blocked, never priced at zero',()=>{
  ]);
  assert.equal(conflict.priced,false);
 });
-test('Amphora configurator inserts two separate records without double counting the 2024 combined total',()=>{
+test('Amphora configurator inserts two separate records without double counting the combined total',()=>{
  const js=fs.readFileSync(path.join(__dirname,'../public/app.js'),'utf8');
  const conf=fs.readFileSync(path.join(__dirname,'../public/amphora-configurator.js'),'utf8');
  const server=fs.readFileSync(path.join(__dirname,'../amphora-media-server.js'),'utf8');
@@ -50,4 +50,27 @@ test('Amphora configurator inserts two separate records without double counting 
  assert.match(conf,/Corps d.encastrement nécessaire/);
  assert.match(conf,/bodyRecord\(p,roughIn\)/);
  assert.match(server,/\.EXT/);
+});
+
+test('2026 updates both steel RE012 prices without overwriting the separate bidet code',()=>{
+ const expect={'RE012.EXT.BS':670,'RE012L.EXT.BS':680,'RE008.BS':440,'RE008.BB':630,'RE008.BC':630};
+ for(const [ref,amount] of Object.entries(expect))assert.equal(byRef(ref).price,amount,ref);
+ assert.equal(byRef('RE012.EXT.BS').totalPrice,990);
+ assert.equal(byRef('RE012L.EXT.BS').totalPrice,1000);
+ assert.equal(byRef('RE012.EXT.BS').sourcePdfPage,13);
+ assert.equal(byRef('RE008.BS').sourcePdfPage,15);
+ assert(rows.every(x=>x.sourceYear===2026&&x.vat==='HT'&&x.sourcePdfPage>0));
+ const result=body.resolve(byRef('RE018.EXT.BS'),rows);
+ assert.equal(result.price,175);
+ assert.equal(result.sourceYear,2026);
+ assert.equal(result.sourcePdfPage,24);
+});
+test('catalogue and guided quote read the same Amphora prices; existing quotes are not repriced',()=>{
+ const js=fs.readFileSync(path.join(__dirname,'../public/app.js'),'utf8');
+ const manifest=require('../public/catalog_manifest.json');
+ assert(!JSON.parse(js.match(/const CATALOG=(\[.*\]);/)[1]).some(x=>x.manufacturer==='Amphora'));
+ assert.deepEqual(manifest.chunks.find(x=>x.file==='amphora_catalog.json'),
+   {file:'amphora_catalog.json',label:'Amphora REEL 2026',count:171});
+ const repair=js.slice(js.indexOf('function harmonizeSavedCatalogProducts'),js.indexOf('const galassiaPhotoRepairPending'));
+ assert.match(repair,/if\(p\.manufacturer==="Amphora"\|\|/);
 });
