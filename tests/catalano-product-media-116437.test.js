@@ -140,7 +140,7 @@ test('Temporary manufacturer primary-page failure does not cache an incomplete c
   return {data:'<main></main>'.padEnd(600,' ')};
  }});
  let first=await service.collection('Sfera');
- assert(!first.exact['0511750001']);
+ assert.match(first.exact['0511750001'].image,/^\/catalano-official-photos\//);
  clock+=61*1000;
  let second=await service.collection('Sfera');
  assert.equal(second.exact['0511750001'].image,src);
@@ -151,8 +151,8 @@ test('Official snapshot renders Sfera Sabbia and both Up-Fix WCs if Catalano tim
  const service=server.createService({get:async()=>({data:''})});
  const data=await service.collection('Sfera');
  client.clear();client.setFixture('Sfera',data);
- for(const sku of ['0514550029','0519551029'])assert.equal(client.get(row(sku)).scope,'exact');
- for(const [sku,source] of [['0511750001','0511550001'],['0511700029','0511500029']]){
+ for(const sku of ['0514550029','0519551029','0511700001','0511750001'])assert.equal(client.get(row(sku)).scope,'exact');
+ for(const [sku,source] of [['0511750029','0511550029'],['0511700029','0511500029']]){
   const photo=client.get(row(sku));
   assert.equal(photo.scope,'shared');
   assert.equal(photo.sourceReference,source);
@@ -173,4 +173,20 @@ test('Keep the loaded Catalano photo visible above long WC accessory panels',()=
  const cfg=fs.readFileSync(path.join(__dirname,'../public/catalano-configurator.js'),'utf8');
  assert.match(css,/\.catalano-selection \.galassia-photo\{[^}]*flex-shrink:0/);
  assert.match(cfg,/detail\.scrollTop=0/);
+});
+
+test('Tonalità keeps the real collection, exact reference and price; glossy white is not included',()=>{
+ const guide=require('../public/catalano-configurator');
+ assert.equal(server.tonalita.colors.length,8);
+ assert(Object.keys(server.tonalita.references).length>=800);
+ const s=guide.tonalRows(rows,server.tonalita,'sabbia').find(p=>p.reference==='0514550029');
+ assert.equal(s.collection,'Sfera');
+ assert(!guide.tonalRows(rows,server.tonalita,'bianco').some(p=>p.reference==='0514550001'));
+ assert.equal(guide.tonalRows(rows,server.tonalita,'bianco').find(p=>p.reference==='0514550021').finish,'Blanc satiné');
+ assert(guide.modelCards(guide.tonalRows(rows,server.tonalita,'sabbia'),'Tonalità','WC','051455').some(p=>p.reference===s.reference));
+});
+test('Use the original Catalano image if the generated thumbnail cannot load',()=>{
+ assert.equal(client.fullSize(WC),ROOT+'SFERA_wc_sospeso_55x35_0511650001.webp');
+ assert.equal(client.fullSize('https://elsewhere.test/photo-600x600.jpg'),'');
+ assert.equal(server.photoReference(ROOT+'PORTASCIUGAMANI_Elice-35x23_04603600061-600x600.webp'),'0460360061');
 });

@@ -15,7 +15,11 @@ const officialProduct=url=>/^https:\/\/www\.catalano\.it\/(?:en\/products|prodot
 const sharedUpFix={
  '051170':['051150','wc-sfera-50-wall-hung-up-fix','wc-sfera-50-sospeso-up-fix'],
  '051175':['051155','wc-sfera-55-wall-hung-up-fix','wc-sfera-55-sospeso-up-fix'],
- '011170':['011150','wc-zero-50-wall-hung-up-fix','wc-zero-50-sospeso-up-fix']
+ '011170':['011150','wc-zero-50-wall-hung-up-fix','wc-zero-50-sospeso-up-fix'],
+ '011175':['011155','wc-zero-55-wall-hung-up-fix','wc-zero-55-sospeso-up-fix'],
+ '072045':['072046','italy-45x34'],
+ '055115':['055105','seat-cover-soft-close-wrap-over-zero-sfera-up-fix','sedile-soft-close-avvolgente-zero-sfera-up-fix'],
+ '055100':['055110','seat-cover-wrap-over-zero-sfera','sedile-avvolgente-zero-sfera']
 };
 function sharedReference(codes,ref,href){
  return codes.find(code=>{
@@ -60,6 +64,10 @@ function supplementalSources(name){
  return [...SUPPLEMENTARY_URLS.accessories,...SUPPLEMENTARY_URLS.frames];
 }
 const TTL=6*60*60*1000;
+const officialPhotoSheets={
+ '0511700001':ROOT+'/en/products/wc-and-bidet/wc-sfera-50-wall-hung-up-fix/',
+ '0511750001':ROOT+'/en/products/wc-and-bidet/wc-sfera-55-wall-hung-up-fix/'
+};
 const seeds={
  '0519501001':'https://www.catalano.it/wp-content/uploads/2025/03/SFERA_bidet_terra_50x35_0519501001-600x600.webp',
  '0519501021':'https://www.catalano.it/wp-content/uploads/2025/03/SFERA_bidet_terra_50x35_0519501021-600x600.webp',
@@ -87,9 +95,10 @@ function allowedPhoto(url){
 function photoReference(url){
  if(!allowedPhoto(url))return '';
  const name=decodeURIComponent(new URL(url).pathname.split('/').pop()||'').replace(/-\d{2,4}x\d{2,4}(?=\.)/,'');
+ if(/^PORTASCIUGAMANI_Elice-35x23_04603600061\.webp$/i.test(name))return '0460360061';
  const normal=name.match(/(?:^|[_-])(\d{10})(?=\.(?:webp|png|jpe?g)$)/i);
  if(normal)return normal[1];
- const dashed=name.match(/(?:^|[_-])(\d{2})-(\d{4})-(\d{4})(?=\.(?:webp|png|jpe?g)$)/i);
+ const dashed=name.match(/(?:^|[_-])(\d{2})-(\d{4})-?(\d{4})(?=\.(?:webp|png|jpe?g)$)/i);
  return dashed?dashed[1]+dashed[2]+dashed[3]:'';
 }
 function parseCollection(html,collection){
@@ -125,7 +134,7 @@ function parseCollection(html,collection){
      // Editorial images (e.g. CATALANO_Sfera_55_sospesi) are not
      // reference-specific product thumbnails and stay excluded.
      if(/^(?:CATALANO[_-]|SET[_-])/.test(filename))return false;
-     return /(?:LAVABO|WASHBASIN|BIDET|WC|SEDILE|SEAT|H3[_-]|SOLID|PLANAR|TOP|PIATTO|VASCA|BATHTUB|CISTERN|CASSETTA)/.test(filename);
+     return /(?:LAVABO|WASHBASIN|BIDET|WC|SEDILE|SEAT|H3[_-]|SOLID|PLANAR|TOP|PIATTO|VASCA|BATHTUB|CISTERN|CASSETTA|MARMO|MARBLE|STRUTTURA)/.test(filename);
     });
    if(first){
     const r=candidateRows[0],key=r.base+'|'+r.category;
@@ -137,9 +146,9 @@ function parseCollection(html,collection){
   for(const item of variants){
    const image=String(item?.image_url||'');
    const ref=photoReference(image);
-   if(ref&&!codes.includes(ref)){
+   if(ref){
     const target=sharedReference(codes,ref,href),r=BY_REF.get(target);
-    if(r?.collection===collection&&r.category==='WC'&&r.base===target.slice(0,6)){
+    if(r?.collection===collection&&r.base===target.slice(0,6)){
      shared[target]={reference:target,sourceReference:ref,base:r.base,collection,category:r.category,image,productUrl:href,scope:'shared'};
     }
    }
@@ -156,6 +165,12 @@ function parseCollection(html,collection){
 }
 function seedsFor(collection){
  const exact={},models={};
+ for(const [ref,productUrl] of Object.entries(officialPhotoSheets)){
+  const row=BY_REF.get(ref);
+  if(row?.collection!==collection)continue;
+  exact[ref]={reference:ref,base:row.base,collection,category:row.category,image:'/catalano-official-photos/'+ref+'.webp',productUrl,scope:'exact'};
+ }
+
  for(const [reference,image] of Object.entries(seeds)){
   const row=BY_REF.get(reference);
   if(!row||row.collection!==collection||photoReference(image)!==reference)continue;
@@ -170,11 +185,12 @@ const merge=(a,b)=>({
  countExact:Object.keys({...a.exact,...b.exact}).length,
  countModels:Object.keys({...a.models,...b.models}).length
 });
-function bundledMedia(){
- try{return JSON.parse(require('zlib').gunzipSync(fs.readFileSync(path.join(__dirname,'catalano-official-media.json.gz'))))}
+function readBundle(filename){
+ try{return JSON.parse(require('zlib').gunzipSync(fs.readFileSync(path.join(__dirname,filename))))}
  catch(err){if(err.code==='ENOENT')return {};throw err}
 }
-const bundled=bundledMedia();
+const bundled=readBundle('catalano-official-media.json.gz');
+const tonalita=readBundle('catalano-tonalita.json.gz');
 function createService({get=axios.get,now=Date.now,snapshot=bundled}={}){
  // Per-service caches prevent different fetchers/deployments from sharing stale data.
  const cache=new Map(),inflight=new Map();
@@ -228,6 +244,10 @@ function createService({get=axios.get,now=Date.now,snapshot=bundled}={}){
 function attach(app,{service=createService()}={}){
  app.get('/api/catalano-product-media',async(req,res)=>{
   const name=String(req.query.collection||'');
+  if(name==='Tonalità'){
+   const collections=Object.fromEntries(Object.keys(COLLECTIONS).map(key=>[key,{collection:key,...merge(seedsFor(key),bundled[key]||{})}]));
+   return res.set('Cache-Control','private, max-age=600').json({ok:true,collection:name,tonalita,collections});
+  }
   if(!Object.hasOwn(COLLECTIONS,name))return res.status(400).json({ok:false,error:'Collection Catalano non reconnue'});
   try{
    const data=await service.collection(name);
@@ -236,4 +256,4 @@ function attach(app,{service=createService()}={}){
  });
 }
 module.exports=attach;
-Object.assign(module.exports,{allowedPhoto,photoReference,parseCollection,seedsFor,createService,COLLECTIONS,supplementalSources});
+Object.assign(module.exports,{allowedPhoto,photoReference,parseCollection,seedsFor,createService,COLLECTIONS,supplementalSources,tonalita});

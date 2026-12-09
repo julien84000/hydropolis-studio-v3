@@ -12,6 +12,12 @@ const eligible=p=>p?.manufacturer==='Catalano'&&!!p.reference&&Number(p.price)>0
 const galleryApi=root?.HydroCatalanoGallery||(typeof require==='function'?require('./catalano-gallery.js'):null);
 const mediaApi=root?.HydroCatalanoProductMedia||(typeof require==='function'?require('./catalano-product-media.js'):null);
 const modelKey=p=>String(p.base||p.reference)+'|'+String(p.category||'');
+const TONALITA='Tonalità';
+const browseKey=(p,collection)=>collection===TONALITA?p.collection+'|'+modelKey(p):modelKey(p);
+const tonalRows=(rows,data,color='')=>rows.filter(p=>{
+ const id=data?.references?.[p.reference];
+ return !!id&&(!color||color===id);
+});
 const groupCollections=rows=>[...new Set(rows.filter(eligible).map(p=>p.collection))].sort((a,b)=>a.localeCompare(b,'fr',{numeric:true}));
 const categories=rows=>[...new Set(rows.map(p=>p.category))].sort((a,b)=>['WC','Lavabo','Douche','Bain','Accessoires'].indexOf(a)-['WC','Lavabo','Douche','Bain','Accessoires'].indexOf(b));
 function variantsFor(rows,p){
@@ -21,9 +27,9 @@ function variantsFor(rows,p){
 function modelCards(rows,collection,category,query){
  const q=norm(query).trim(),found=new Map();
  for(const p of rows){
-  if(p.collection!==collection||(category&&p.category!==category))continue;
+  if((collection!==TONALITA&&p.collection!==collection)||(category&&p.category!==category))continue;
   if(q&&![p.reference,p.base,p.designation,p.originalDescription,p.finish,p.collection,p.category].some(v=>norm(v).includes(q)))continue;
-  const id=modelKey(p);
+  const id=browseKey(p,collection);
   if(!found.has(id))found.set(id,p);
  }
  return [...found.values()].sort((a,b)=>
@@ -50,7 +56,7 @@ function open(initial,roomId,rows,onAdd,photoResolver,photoLoader){
    '<div class="galassia-body"><aside class="galassia-collections catalano-collections" aria-label="Collections Catalano"></aside>'+
    '<div class="galassia-browser"><div class="galassia-filters"><div class="galassia-path">Collections → familles → références tarifées</div>'+
    '<label>Rechercher dans cette collection<input class="galassia-search" type="search" placeholder="Référence, modèle, dimension…"></label></div>'+
-   '<div class="galassia-subfamilies catalano-categories"></div><div class="galassia-models catalano-models"></div></div>'+
+   '<div class="catalano-color-filter" hidden></div><div class="galassia-subfamilies catalano-categories"></div><div class="galassia-models catalano-models"></div></div>'+
    '<section class="galassia-selection catalano-selection" aria-label="Référence Catalano sélectionnée"></section></div></div>';
   document.body.appendChild(overlay);
   const $=s=>overlay.querySelector(s),$$=s=>[...overlay.querySelectorAll(s)];
@@ -60,7 +66,12 @@ function open(initial,roomId,rows,onAdd,photoResolver,photoLoader){
   let category=initial?.manufacturer==='Catalano'?initial.category:'';
   let model=initial?.manufacturer==='Catalano'?modelKey(initial):'';
   let reference=initial?.manufacturer==='Catalano'?String(initial.reference):'';
-  let query='',extras={},pending=false,closed=false;
+  let query='',color='',extras={},pending=false,closed=false,tonError=false;
+  const colors=()=>mediaApi?.tonalita?.()?.colors||[];
+  const inTonalita=()=>collection===TONALITA;
+  const listedRows=()=>inTonalita()?tonalRows(all,mediaApi?.tonalita?.(),color):all.filter(p=>p.collection===collection);
+  const variantsIn=primary=>variantsFor(inTonalita()?listedRows():all,primary);
+  const finishLabel=p=>inTonalita()?(colors().find(c=>c.id===mediaApi?.tonalita?.()?.references?.[p.reference])?.label||p.finish):p.finish;
   const mediaLoads=new Set();
   const close=()=>{
    if(closed)return;closed=true;overlay.remove();document.removeEventListener('keydown',escapeClose);
@@ -76,24 +87,40 @@ function open(initial,roomId,rows,onAdd,photoResolver,photoLoader){
    if(!media?.load||mediaLoads.has(name))return;
    mediaLoads.add(name);
    void media.load(name).then(ok=>{
-    if(ok&&!closed&&collection===name)refresh();
+    if(!ok)mediaLoads.delete(name);
+    if(!closed&&collection===name){
+     if(ok)refresh();
+     else if(name===TONALITA){tonError=true;refresh();}
+    }
    }).catch(()=>{});
   }
   function resetSelection(){model='';reference='';extras={};}
+  function bindPhoto(img,failed){
+   if(!img)return;
+   img.onerror=()=>{
+    if(img.dataset.originalSize!=='1'){
+     const full=mediaApi?.fullSize?.(img.src);
+     if(full){img.dataset.originalSize='1';img.src=full;return;}
+    }
+    img.onerror=null;failed();
+   };
+   if(img.complete&&!img.naturalWidth)img.onerror();
+  }
   function selection(){
-   const source=all.filter(p=>p.collection===collection&&(!category||p.category===category));
+   const source=listedRows();
    const entries=modelCards(source,collection,category,query);
-   if(!entries.some(p=>modelKey(p)===model))model=entries[0]?modelKey(entries[0]):'';
-   const primary=entries.find(p=>modelKey(p)===model);
+   if(!entries.some(p=>browseKey(p,collection)===model))model=entries[0]?browseKey(entries[0],collection):'';
+   const primary=entries.find(p=>browseKey(p,collection)===model);
    if(!primary){
     $('.catalano-selection').innerHTML='<p class="galassia-empty">Aucune référence dans ce filtre. Essayez une autre collection ou une autre catégorie.</p>';
     return;
    }
-   const variants=variantsFor(all,primary);
+   const variants=variantsIn(primary);
    if(!variants.some(v=>v.reference===reference)){reference=variants[0].reference;extras={};}
    const p=variants.find(v=>v.reference===reference)||variants[0];
    const meta=root?.HydroCatalanoAccessories?.compatible?.(p,all)||{kind:'',groups:[],warnings:[],included:[]};
    const image=getImage(p),label=(p.designation||p.originalDescription||p.reference);
+   const plan=root?.HydroCatalanoDrawings?.lookup?.(p);
    const sourceImage=image.src?'<img src="'+esc(image.src)+'" alt="Photo produit Catalano '+esc(p.reference)+'" loading="eager" decoding="async">':
     '<span class="catalano-no-product-photo">Visuel produit indisponible</span>';
    const accessoryUI=meta.kind==='wc'?'<div class="galassia-accessories catalano-accessories">'+
@@ -124,7 +151,7 @@ function open(initial,roomId,rows,onAdd,photoResolver,photoLoader){
     '<h3>'+esc(label)+'</h3>'+
     '<label class="galassia-variant-label">Référence et finition exactes<select class="catalano-variant">'+
     variants.map(v=>'<option value="'+esc(v.reference)+'"'+(v.reference===reference?' selected':'')+'>'+
-      esc(v.reference)+' · '+esc(v.finish||v.finishCode||'Standard')+' · '+price(v.price)+' HT</option>').join('')+
+      esc(v.reference)+' · '+esc(finishLabel(v)||v.finishCode||'Standard')+' · '+price(v.price)+' HT</option>').join('')+
     '</select></label>'+
     '<div class="galassia-summary">'+
     '<div><span>Référence fournisseur</span><b>'+esc(p.reference)+'</b></div>'+
@@ -135,18 +162,19 @@ function open(initial,roomId,rows,onAdd,photoResolver,photoLoader){
     '<div><span>Coût d’achat théorique HT</span><b>'+price(sum*.36)+'</b></div></div>'+
     '<div class="galassia-docs">'+
     '<span>Catalogue : '+esc(p.source||'Catalano PRICE LIST 57')+'</span>'+
+    (plan?'<a href="'+esc(plan.drawingUrl)+'" target="_blank" rel="noopener noreferrer">Plan coté Catalano ↗</a>':'')+
     (/^https:\/\/www\.catalano\.it\/en\//.test(p.manufacturerUrl||'')?
       '<a href="'+esc(p.manufacturerUrl)+'" target="_blank" rel="noopener noreferrer">Voir la collection chez Catalano</a>':'')+
     '</div>'+accessoryUI+
     '<button type="button" class="galassia-add catalano-add">Ajouter cette configuration au projet</button>';
    const detail=$('.catalano-selection');
    const img=detail.querySelector('.galassia-photo img');
-   if(img)img.addEventListener('error',()=>{
+   bindPhoto(img,()=>{
     const photo=detail.querySelector('.galassia-photo');
     if(!photo?.contains(img))return;
     photo.innerHTML='<span class="catalano-no-product-photo">Impossible de charger la photo fabricant</span>';
     detail.querySelector('.galassia-image-note').textContent='Le lien photo fabricant est temporairement indisponible.';
-   },{once:true});
+   });
    $('.catalano-variant').onchange=e=>{reference=e.target.value;extras={};refresh();detail.scrollTop=0;};
    $$('.catalano-accessory-select').forEach(select=>select.onchange=e=>{
     extras[e.target.dataset.accessory]=e.target.value;selection();
@@ -169,18 +197,36 @@ function open(initial,roomId,rows,onAdd,photoResolver,photoLoader){
   }
   function refresh(){
    if(closed)return;
-   ensureMedia(collection);
-   $('.catalano-collections').innerHTML=collections.map(name=>{
+   if(!inTonalita()||!tonError)ensureMedia(collection);
+   const tonalHero=root?.HydroCatalanoGallery?.family?.(TONALITA);
+   const tonalBtn='<button type="button" class="galassia-family catalano-tonalita'+(inTonalita()?' active':'')+'" data-catalano-tonalita>'+
+    (tonalHero?'<img src="'+esc(tonalHero.image)+'" alt="" decoding="async">':'<span class="galassia-no-photo">T</span>')+
+    '<span>Tonalità<small>Les 8 finitions satinées</small></span></button>';
+   $('.catalano-collections').innerHTML=tonalBtn+collections.map(name=>{
      const hero=root?.HydroCatalanoGallery?.family?.(name),count=all.filter(p=>p.collection===name).length;
      return '<button type="button" class="galassia-family'+(name===collection?' active':'')+'" data-catalano-collection="'+esc(name)+'">'+
       (hero?'<img src="'+esc(hero.image)+'" alt="" loading="lazy" decoding="async">':
        '<span class="galassia-no-photo">C</span>')+
       '<span>'+esc(name)+'<small>'+count+' références au tarif</small></span></button>';
    }).join('');
-   $$('[data-catalano-collection]').forEach(button=>button.onclick=()=>{
-    collection=button.dataset.catalanoCollection;category='';query='';resetSelection();$('.galassia-search').value='';refresh();
-   });
-   const collRows=all.filter(p=>p.collection===collection);
+   function switchView(name){
+    collection=name;category='';query='';color='';tonError=false;resetSelection();$('.galassia-search').value='';refresh();
+   }
+   $('[data-catalano-tonalita]').onclick=()=>switchView(TONALITA);
+   $$('[data-catalano-collection]').forEach(button=>button.onclick=()=>switchView(button.dataset.catalanoCollection));
+   const strip=$('.catalano-color-filter');
+   strip.hidden=!inTonalita();
+   if(inTonalita()){
+    const data=mediaApi?.tonalita?.();
+    strip.innerHTML='<a href="https://www.catalano.it/en/all-collections/tonalita/" target="_blank" rel="noopener noreferrer">Tonalità · couleurs Catalano ↗</a>'+
+     (data?'<div class="catalano-color-options">'+[{id:'',name:'Toutes'} ,...colors()].map(c=>
+      '<button type="button" class="catalano-color'+(color===c.id?' active':'')+'" aria-pressed="'+(color===c.id)+'" data-catalano-color="'+esc(c.id)+'">'+
+      (/^#[0-9a-f]{6}$/i.test(c.swatch||'')?'<i style="background:'+c.swatch+'" aria-hidden="true"></i>':'')+esc(c.name)+'</button>').join('')+'</div>':
+      tonError?'<button type="button" data-ton-retry>Réessayer le chargement</button>':'<p role="status">Chargement des finitions Catalano…</p>');
+    $$('[data-catalano-color]').forEach(b=>b.onclick=()=>{color=b.dataset.catalanoColor;resetSelection();refresh();});
+    if($('[data-ton-retry]'))$('[data-ton-retry]').onclick=()=>{tonError=false;refresh();};
+   }else strip.innerHTML='';
+   const collRows=listedRows();
    const types=categories(collRows);
    if(category&&!types.includes(category))category='';
    $('.catalano-categories').innerHTML='<button type="button" class="galassia-section'+(!category?' active':'')+'" data-catalano-category=""><strong>Tous</strong><small>'+collRows.length+' réf.</small></button>'+
@@ -191,24 +237,29 @@ function open(initial,roomId,rows,onAdd,photoResolver,photoLoader){
    });
    const entries=modelCards(collRows,collection,category,query);
    $('.catalano-models').innerHTML=entries.length?entries.slice(0,220).map(p=>{
-    const id=modelKey(p),photo=getImage(p),variants=variantsFor(all,p),minimum=Math.min(...variants.map(v=>Number(v.price)));
+    const id=browseKey(p,collection),photo=getImage(p),variants=variantsIn(p),minimum=Math.min(...variants.map(v=>Number(v.price)));
     return '<button type="button" class="galassia-model'+(id===model?' active':'')+'" data-catalano-model="'+esc(id)+'">'+
       '<span class="galassia-model-photo">'+(photo.src?'<img src="'+esc(photo.src)+'" alt="Photo du modèle '+esc(p.base)+'" loading="lazy">':
       '<span class="galassia-no-photo catalano-no-product-photo">Visuel produit indisponible</span>')+'</span>'+
       '<strong>'+esc(p.designation||p.originalDescription||p.base)+'</strong>'+
-      '<span>'+esc(p.base||p.reference)+' · '+esc(p.category)+'</span>'+
+      '<span>'+esc(p.base||p.reference)+' · '+esc(inTonalita()?p.collection:p.category)+'</span>'+
       '<small>'+price(minimum)+' HT · '+variants.length+' finition(s)</small></button>';
    }).join(''):(query?'<p class="galassia-empty">Aucun modèle ne correspond à votre recherche.</p>':
     '<p class="galassia-empty">Aucune référence tarifée dans cette rubrique.</p>');
-   $$('[data-catalano-model]').forEach(button=>button.onclick=()=>{
-    model=button.dataset.catalanoModel;reference='';extras={};selection();$('.catalano-selection').scrollTop=0;
-    $$('.galassia-model').forEach(el=>el.classList.toggle('active',el.dataset.catalanoModel===model));
+   $$('[data-catalano-model]').forEach(button=>{
+    const frame=button.querySelector('.galassia-model-photo');
+    bindPhoto(frame?.querySelector('img'),()=>{frame.innerHTML='<span class="galassia-no-photo catalano-no-product-photo">Photo fabricant non chargée</span>';});
+    button.onclick=()=>{
+     model=button.dataset.catalanoModel;reference='';extras={};selection();$('.catalano-selection').scrollTop=0;
+     $$('.galassia-model').forEach(el=>el.classList.toggle('active',el.dataset.catalanoModel===model));
+    };
    });
    selection();
   }
   $('.galassia-search').oninput=e=>{query=e.target.value;model='';reference='';extras={};refresh();$('.galassia-search').value=query;};
   refresh();$('.galassia-search').focus();
+  void root?.HydroCatalanoDrawings?.load?.().then(ok=>{if(ok&&!closed)selection();});
  });
 }
-return {eligible,groupCollections,categories,modelKey,variantsFor,modelCards,imageFor,open};
+return {eligible,groupCollections,categories,modelKey,variantsFor,modelCards,tonalRows,imageFor,open};
 });
