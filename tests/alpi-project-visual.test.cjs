@@ -71,3 +71,22 @@ test('London chrome detail keeps the same working manufacturer URL as its catalo
  assert.match(media.fallbackUrl(detail.src),/^\/api\/image-proxy\?url=/);
  assert.equal(media.fallbackUrl('/api/alpi-finish-simulation?source=a'),'');
 });
+
+test('London POR simulation uses local copies while project photos keep the manufacturer originals',async()=>{
+ const api=guide();await api.loadPhotos();
+ const groups=api.makeGroups(catalogue);
+ const {renderHotbathFinish}=require('../hotbath-finish-render');
+ for(const base of ['LO41100','LO89163']){
+  const row=catalogue.find(x=>x.reference===base+'POR');
+  const group=groups.find(g=>g.variants.some(x=>x.reference===row.reference));
+  const configured={...row,...api.projectPhoto(row,group)};
+  assert(media.supports(configured));
+  assert.match(media.view(configured).src,/^https:\/\/alpirubinetterie\.com\//);
+  const sim=new URL(media.urlFor(configured),'http://localhost');
+  const copy='/alpi-model-media/'+base.toLowerCase()+'-cr.webp';
+  assert.equal(sim.searchParams.get('source'),copy);
+  assert.equal(sim.searchParams.get('finish'),'POR');
+  const result=await renderHotbathFinish(fs.readFileSync(require.resolve('../public'+copy)),media.targets.POR);
+  assert(result.ok&&result.count>20000);
+ }
+});

@@ -39,3 +39,16 @@ test('ALPI façade and complete assemblies are not silently interchanged',()=>{
     }
   }
 });
+
+test('London and Le Grand official drawings are offered to existing projects without auto-selection',()=>{
+ for(const sku of ['LO41100POR','LO89163POR','LG14600POI']){
+  const d=data.references[sku].drawing;
+  assert.equal(d.match,'same-model');
+  assert.match(d.url,new RegExp(sku.slice(0,-3)+'_D\\.jpg$'));
+  assert.ok(d.localPreview);
+  assert.equal(data.references[sku].technicalSheet,undefined);
+ }
+ const app=fs.readFileSync(require.resolve('../public/app.js'),'utf8');
+ assert.match(fs.readFileSync(require.resolve('../public/alpi-project-visual.js'),'utf8'),/alpi-add-technical-pdf/);
+ assert.match(app,/Inclure le plan coté/);
+});
