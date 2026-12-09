@@ -1,4 +1,21 @@
-# Passation Dornbracht — lenteur du configurateur
+# Passation Hydropolis Studio — état actuel au 9 décembre 2026
+
+## À lire en premier — reprise Gilbert
+- PR ouverte : https://github.com/julien84000/hydropolis-studio-v3/pull/168
+- Branche : fix/dornbracht-performance-bottleneck-2026-12-08 ; base main b35e01dcd5be6381c38d984de4a0815d62ba332f (V11.64.109).
+- Code validé : b62b8eecaa4bed2d3fce55282fe6c30c9e855aff, candidat V11.64.110. Aucune fusion ni publication. La version en ligne observée initialement reste V11.64.109 ; elle n'a pas été modifiée par ce travail.
+- VALIDATION : Release validation #1100 / https://github.com/julien84000/hydropolis-studio-v3/actions/runs/48255085215 réussie (check, tous tests Node, build, suite navigateur complète). Dornbracht navigation #5 / 48255085169 et stockage photos #35 / 48255085242 réussis.
+- Dornbracht : catalogue générique sans scrapes automatiques par carte ; grille conservée au changement de finition, liste mémorisée, requêtes de vignettes abandonnées annulées et réponses tardives ignorées. Images exactes et contrôle accessoires préservés. Les mesures avant/après de scénario sont ci-dessous ; elles ne prouvent pas encore un gain réel sur Render. Le vrai froid n'a pas été mesuré. Aucun forfait modifié, aucun test de charge.
+- Bette, demandé ensuite par Julien : Couture est bien tarifé dans le PDF fourni. L'ancien « non chiffrable » était un défaut d'import. Pages imprimées 87/255, physiques 89/257 : baignoire 3466 TX et vasque A220 TX / HLW1,TX rétablies, 193 variantes. Trois tissus 850/852/853, habillage obligatoire B804 (10376 EUR HT) ou B805 (5404 EUR HT) en ligne liée séparée. Blanc : base baignoire 2584, base vasque 861 EUR HT ; avec tissu hors vidage, 12960 / 6265 EUR HT.
+- Test navigateur réussi pour les deux produits : ajout interdit sans tissu, ajout produit + tissu, prix séparés, deux lignes du devis, réouverture conservant le tissu. Test effectué sur projet temporaire CI uniquement.
+- Comparaison locale des données décodées : les 93 groupes / 62264 variantes préexistants sont strictement inchangés. Nouveau total : 95 groupes / 62457 variantes ; 61743 prix confirmés 2027, 714 anciens non confirmés inchangés.
+- Limites Bette : perçage spécial HLZ personnalisé non automatisé ; aucune capture de tissu déclarée exacte sans vérification. Nuancier îlot : blanc, Key Colours, Natura ; autres Bespoke exclus selon la couverture du PDF.
+- Script reproductible : scripts/import-bette-couture-2027.py. Fichiers et détails dans l'historique ci-dessous.
+- PROCHAINE ACTION EXACTE : faire relire la PR à Julien. Sans son feu vert, ne pas fusionner ni déployer. Après autorisation et publication, reprendre les mesures Render VAIA 20705809-46 / MEM 20713782-46 / Coalbrook DO1003CP, froid puis chaud, en séparant UI, première vignette, photo exacte et contrôle accessoires. Ne pas modifier ses projets.
+- Le reste du document est l'historique : les mentions anciennes « CI en cours » ou « Couture non chiffrable » sont remplacées par cet état.
+
+## Historique et mesures originales
+
 
 Dernière mise à jour : 2026-12-08 (correctif 11.64.110 poussé; validation CI à lancer)
 
