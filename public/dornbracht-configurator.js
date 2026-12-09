@@ -272,10 +272,13 @@ function open(rows,roomId,onAdd,initial){
   return candidates.find(img=>img.startsWith('/dornbracht-verified/'))||candidates[0]||'';
  }
  function renderCollections(){
+  let photoIndex=0;
   $('.dornbracht-collections').innerHTML=sorted.map(name=>{
    const total=index.collections.get(name).rows.length,url=COLL_IMAGES[name]||'';
+   const imageIndex=url?photoIndex++:-1,eager=name===collection||(imageIndex>=0&&imageIndex<3);
+   const priority=name===collection?'high':imageIndex>=0&&imageIndex<3?'auto':'low';
    return '<button type="button" class="galassia-family'+(collection===name?' active':'')+'" data-collection="'+esc(name)+'">'+
-    (url?'<img src="'+esc(url)+'" loading="lazy" alt="Photo de collection '+esc(name)+'">':'<span class="galassia-no-photo">D</span>')+
+    (url?'<img src="'+esc(url)+'" loading="'+(eager?'eager':'lazy')+'" fetchpriority="'+priority+'" decoding="async" alt="Photo de collection '+esc(name)+'">':'<span class="galassia-no-photo">D</span>')+
     '<span>'+esc(name==='SERIES SPECIFIC'?'Autres produits de séries':name==='ARTICLES GÉNÉRIQUES'?'Articles génériques':name)+
     '<small>'+total.toLocaleString('fr-FR')+' références</small></span></button>';
   }).join('');
@@ -293,11 +296,16 @@ function open(rows,roomId,onAdd,initial){
   const list=models();activeModel();
   if(page>Math.floor(Math.max(0,list.length-1)/36))page=0;
   const visible=list.slice(page*36,page*36+36);
-  $('.dornbracht-models').innerHTML=visible.map(m=>{
+  const viewportWidth=root?.innerWidth||1200;
+  const eagerCount=viewportWidth<=780?6:viewportWidth<=1050?10:16;
+  $('.dornbracht-models').innerHTML=visible.map((m,visibleIndex)=>{
    const photo=modelPhoto(m),min=Math.min(...m.variants.map(v=>Number(v.price)));
    const label=m.variants[0]?.designation||m.base;
-   return '<button type="button" class="galassia-model'+(m.base===base?' active':'')+'" data-model="'+esc(m.base)+'">'+
-    '<span class="galassia-model-photo">'+(photo?'<img src="'+esc(photo)+'" alt="Modèle '+esc(m.base)+'" loading="lazy" onerror="this.style.display=\'none\'">':
+   const selected=m.base===base;
+   const eager=selected||visibleIndex<eagerCount;
+   const priority=selected||visibleIndex<4?'high':visibleIndex<eagerCount?'auto':'low';
+   return '<button type="button" class="galassia-model'+(selected?' active':'')+'" data-model="'+esc(m.base)+'">'+
+    '<span class="galassia-model-photo">'+(photo?'<img src="'+esc(photo)+'" alt="Modèle '+esc(m.base)+'" loading="'+(eager?'eager':'lazy')+'" fetchpriority="'+priority+'" decoding="async" onerror="this.style.display=\'none\'">':
     '<span class="galassia-no-photo">Photo à vérifier</span>')+'</span><strong>'+esc(label)+'</strong><small>'+
     esc(m.base)+' · '+m.variants.length+' finition(s)</small><small>Dès '+euro(min)+' HT</small></button>';
   }).join('')||'<p class="galassia-empty">Aucune référence dans cette famille.</p>';
