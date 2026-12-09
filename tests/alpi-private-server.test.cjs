@@ -7,6 +7,10 @@ const freight=require('../public/supplier-freight.js');
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'hydro-private-alpi-'));
 process.env.HYDRO_DATA_DIR=dir;
 process.env.DATABASE_URL='';
+// Exercise the isolated local-file store even when this test runs in a Render build.
+// Production instances still reject imports without their configured persistent store.
+delete process.env.RENDER;
+process.env.NODE_ENV='test';
 const {createApp}=require('../server');
 const route='/api/purchase-conditions/alpi';
 const demo={
