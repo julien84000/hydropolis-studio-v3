@@ -53,9 +53,19 @@
   let modelIndex = new Map();
   let gallery = {collections:{},exact:{}};
   let productMedia = {exact:{},models:{}};
+  let officialSections = [];
   let photoStatus = 'idle';
   let relationPromise = null;
   let relations = null;
+  let facadeCrosswalk = {};
+  let facadePromise = null;
+  function loadFacades(){
+    if(!facadePromise)facadePromise=fetch('/alpi-facade-crosswalk.json',{cache:'no-cache'}).then(response=>{
+      if(!response.ok)throw Error('HTTP '+response.status);
+      return response.json();
+    }).then(data=>{facadeCrosswalk=data;return data;}).catch(()=>{facadePromise=null;return {};});
+    return facadePromise;
+  }
 
   function loadPhotos() {
     if (photoPromise) return photoPromise;
@@ -65,8 +75,9 @@
       if(!response.ok)throw Error('HTTP '+response.status);
       return response.json();
     };
-    photoPromise = Promise.allSettled([load('/alpi_official_products.json'),load('/alpi-gallery-media.json'),load('/alpi-product-media.json')])
-      .then(([official,supplement,products]) => {
+    photoPromise = Promise.allSettled([load('/alpi_official_products.json'),load('/alpi-gallery-media.json'),load('/alpi-product-media.json'),load('/alpi-official-sections.json'),loadFacades()])
+      .then(([official,supplement,products,sections]) => {
+        if(sections.status==='fulfilled'&&Array.isArray(sections.value))officialSections=sections.value;
         if(products.status==='fulfilled')productMedia=products.value;
         if(supplement.status==='fulfilled')gallery=supplement.value;
         const index = new Map(), models = new Map();
@@ -127,6 +138,9 @@
       .sort((a,b)=>Number(b.finishCode==='CR')-Number(a.finishCode==='CR'))
       .map(exactPhoto).find(Boolean);
     if(verified)return {...verified,kind:'model',match:'same-model-other-variant'};
+    const facade=facadeCrosswalk[row?.reference];
+    const facadeImage=trustedUrl(facade?.photo);
+    if(facadeImage)return {image:facadeImage,reference:facade.published,kind:'model',match:'official-facade-preview'};
     const preview=row&&productMedia.models?.[norm(row.base)];
     const image=trustedUrl(preview?.image);
     if(image&&preview.kind==='photo')return {...preview,image,kind:'model',match:'official-collection-preview'};
@@ -139,10 +153,15 @@
 
   function loadRelations() {
     if (relationPromise) return relationPromise;
-    relationPromise = fetch('/alpi_rough_in_sources.json', {cache:'force-cache'})
-      .then(response => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.json(); })
-      .then(data => { relations = data; return data; })
-      .catch(error => { relationPromise = null; throw error; });
+    const load=async path=>{
+      const response=await fetch(path,{cache:'no-cache'});
+      if (!response.ok) throw new Error('HTTP '+response.status);
+      return response.json();
+    };
+    relationPromise = Promise.all([load('/alpi_rough_in_sources.json'),
+        loadFacades()])
+      .then(([data,crosswalk])=>{relations=data;facadeCrosswalk=crosswalk;return data;})
+      .catch(error=>{relationPromise=null;throw error;});
     return relationPromise;
   }
 
@@ -155,17 +174,22 @@
     const tables = relations?.tables || [];
     const selectedRef = norm(selected.reference), selectedBase = norm(selected.base || selected.reference);
     const found = [];
+    const facade = facadeCrosswalk[selected.reference];
     for (const table of tables) {
       const bodyKey = norm(table.body);
       const parts = table.parts || [];
-      if (parts.some(part => norm(part) === selectedBase || norm(part) === selectedRef)) {
+      const direct=parts.some(part=>norm(part)===selectedBase||norm(part)===selectedRef);
+      const bridged=!direct&&facade?.part&&parts.some(part=>norm(part)===facade.part);
+      if (direct || bridged) {
         const row = items.find(item => norm(item.reference) === bodyKey);
-        found.push({kind:'body', reference:table.body, rows:row ? [row] : [], source:trustedUrl(table.source), page:table.page});
+        found.push({kind:'body', reference:table.body, rows:direct&&row ? [row] : [],
+          advisory:!!bridged, facade:bridged?facade.published:'', priced:!!row,
+          source:trustedUrl(table.source), page:table.page});
       }
       if (bodyKey === selectedRef || bodyKey === selectedBase) {
         for (const part of parts) {
           const rows = skuRowsForBase(items, part);
-          if (rows.length) found.push({kind:'face', reference:part, rows, source:trustedUrl(table.source), page:table.page});
+          found.push({kind:'face', reference:part, rows, source:trustedUrl(table.source), page:table.page});
         }
       }
     }
@@ -210,7 +234,7 @@
     const initialGroup = initial ? groups.find(group => group.variants.some(row => row.reference === initial.reference)) : null;
     const state = {
       view: initialGroup ? 'detail' : 'collections', groupKey:initialGroup?.key || '', selectedRef:initial?.reference || '',
-      collection:initialGroup?.collection || '', category:'', query:'', checked:false, related:[], error:'', busy:false,
+      collection:initialGroup?.collection || '', family:'', category:'', query:'', checked:false, related:[], error:'', busy:false,
       relatedSelected:new Set(), relatedRefs:new Map(), manualAck:false, checkFailed:false
     };
 
@@ -275,11 +299,27 @@
       const statusText = photoStatus === 'loading' || photoStatus === 'idle' ? 'Chargement des visuels exacts…' : photoStatus === 'unavailable' ? 'Index photo indisponible · tarif accessible' : 'Aucune photo officielle exacte pour cette référence';
       return `<div class="alpi-photo alpi-photo-${mode}" data-photo-ref="${esc(row?.reference || '')}" data-photo-mode="${mode}"><span>${esc(statusText)}</span></div>`;
     };
-    const getFilteredGroups = () => {
+    const getFamilies = () => {
+      if(!state.collection)return [];
+      const slug=COLLECTIONS[norm(state.collection)]?.[1];
+      const entries=new Map();
+      for(const section of officialSections){
+        if(slug&&section.collection!==slug)continue;
+        const id=norm(section.label);
+        const keys=section.references.map(ref=>groupsByRef.get(ref))
+          .filter(g=>g?.collection===state.collection).map(g=>g.key);
+        if(!keys.length)continue;
+        if(!entries.has(id))entries.set(id,{id,label:section.label,keys:new Set(),source:section.source});
+        for(const key of keys)entries.get(id).keys.add(key);
+      }
+      return [...entries.values()];
+    };
+    const getFilteredGroups = (family) => {
       const query = norm(state.query);
       return groups.filter(group => {
         if (state.collection && group.collection !== state.collection) return false;
         if (state.category && group.category !== state.category) return false;
+        if (family && !family.keys.has(group.key))return false;
         if (!query) return true;
         const haystack = norm([group.collection,group.category,group.base,...group.variants.map(row => `${row.reference} ${row.finish} ${row.finishCode} ${row.designation}`)].join(' '));
         return haystack.includes(query);
@@ -287,8 +327,21 @@
     };
 
     const gridCards = () => {
-      const visible = getFilteredGroups();
-      const pageSize = 30;
+      const families=getFamilies();
+      const family=families.find(entry=>entry.id===state.family);
+      const visible = getFilteredGroups(family);
+      if(family){const order=new Map([...family.keys].map((key,i)=>[key,i]));visible.sort((a,b)=>order.get(a.key)-order.get(b.key));}
+      // Keep short collections together, notably London (48 models).
+      const pageSize = state.collection ? 60 : 30;
+      const navFamilies=content.querySelector('.alpi-official-families');
+      const familyButtons=families.length ? '<b>Familles du site Alpi</b><div role="group" aria-label="Familles du site Alpi">'+
+        ['<button type="button" class="btn ghost" data-alpi-family="" aria-pressed="'+(!family)+'">Toutes</button>',
+        ...families.map(entry=>'<button type="button" class="btn ghost" data-alpi-family="'+esc(entry.id)+'" aria-pressed="'+(entry.id===family?.id)+'">'+esc(entry.label)+' <small>('+entry.keys.size+')</small></button>')].join('')+'</div>' : '';
+      if(navFamilies.dataset.markup!==familyButtons){
+        navFamilies.innerHTML=familyButtons;
+        navFamilies.dataset.markup=familyButtons;
+      }
+
       const pageCount = Math.max(1, Math.ceil(visible.length / pageSize));
       state.page = Math.min(state.page || 0, pageCount - 1);
       const page = visible.slice(state.page * pageSize, (state.page + 1) * pageSize);
@@ -324,7 +377,7 @@
         <label class="alpi-search-label">Recherche<input class="alpi-search" type="search" value="${esc(state.query)}" placeholder="Collection, modèle ou référence"></label>
       </div>
       <p class="alpi-source-note">Catalogue Alpi France · tarif HT du 1er mars 2025. Les filtres et les prix proviennent du tarif importé ; la navigation reste disponible même si les photos officielles ne chargent pas.</p>
-      <div class="alpi-results-count" aria-live="polite"></div><div class="alpi-model-grid"></div><nav class="alpi-pagination" aria-label="Pages de modèles"></nav>`;
+      <div class="alpi-official-families"></div><div class="alpi-results-count" aria-live="polite"></div><div class="alpi-model-grid"></div><nav class="alpi-pagination" aria-label="Pages de modèles"></nav>`;
       gridCards();
     };
 
@@ -337,11 +390,14 @@
           if (!state.relatedRefs.has(index)) state.relatedRefs.set(index, defaultRow?.reference || '');
           const selectedRelated = entry.rows.find(row => row.reference === state.relatedRefs.get(index)) || defaultRow;
           const checked = state.relatedSelected.has(index);
+          const advisory=entry.advisory?'Compatible avec la façade Alpi '+esc(entry.facade)+
+            '. Vérifier si le corps est déjà inclus dans la référence tarifée.'+(entry.priced?'':' Corps hors tarif importé.'):
+            'Référence absente du tarif importé : vérifier manuellement';
           return `<div class="alpi-related-item"><label class="alpi-related-toggle"><input type="checkbox" data-related-toggle="${index}" ${checked?'checked':''} ${entry.rows.length?'':'disabled'}><span><b>${entry.kind==='body'?'Corps compatible':'Façade / composant compatible'} · ${esc(entry.reference)}</b><small>${esc(entry.source ? `Table Alpi · p. ${entry.page || '—'}` : 'Table Alpi importée')}</small></span></label>
-            ${entry.rows.length > 1 ? `<label class="alpi-related-select">Référence / finition<select data-related-ref="${index}">${entry.rows.map(row => `<option value="${esc(row.reference)}" ${row.reference===selectedRelated?.reference?'selected':''}>${esc(labelFinish(row))} · ${money(row.price)} HT</option>`).join('')}</select></label>` : selectedRelated ? `<span class="alpi-related-price">${esc(selectedRelated.reference)} · ${money(selectedRelated.price)} HT</span>` : '<span class="alpi-related-price">Référence absente du tarif importé : vérifier manuellement</span>'}
+            ${entry.rows.length > 1 ? `<label class="alpi-related-select">Référence / finition<select data-related-ref="${index}">${entry.rows.map(row => `<option value="${esc(row.reference)}" ${row.reference===selectedRelated?.reference?'selected':''}>${esc(labelFinish(row))} · ${money(row.price)} HT</option>`).join('')}</select></label>` : selectedRelated ? `<span class="alpi-related-price">${esc(selectedRelated.reference)} · ${money(selectedRelated.price)} HT</span>` : '<span class="alpi-related-price">'+advisory+'</span>'}
             ${entry.source ? `<a href="${esc(entry.source)}#page=${Number(entry.page)||1}" target="_blank" rel="noopener noreferrer">Source Alpi · page ${esc(entry.page || '—')}</a>` : ''}
           </div>`;
-        }).join('')}</div>${state.related.some(entry => !entry.rows.length) ? `<label class="alpi-manual-check"><input type="checkbox" class="alpi-manual-ack" ${state.manualAck?'checked':''}> Certaines références liées sont absentes du tarif : j’ai vérifié manuellement les accessoires requis.</label>` : ''}</div>`;
+        }).join('')}</div>${state.related.some(entry => !entry.rows.length) ? `<label class="alpi-manual-check"><input type="checkbox" class="alpi-manual-ack" ${state.manualAck?'checked':''}> J’ai vérifié les références non chiffrées et si le corps est déjà compris dans le produit.</label>` : ''}</div>`;
     };
 
     const variantControls = (group,row) => {
@@ -383,6 +439,7 @@
           </section></div>
         <section class="alpi-accessory-section"><h4>Corps d’encastrement et composants compatibles</h4>${relatedMarkup()}</section>`;
       updatePhotoNodes();
+      if(!state.checked)checkAccessories(true);
     };
 
     function updatePhotoNodes() {
@@ -415,22 +472,24 @@
       addButton.disabled = true;
     }
 
-    async function checkAccessories() {
+    async function checkAccessories(automatic=false) {
       const ref = state.selectedRef;
       const button = content.querySelector('.alpi-check-accessories');
-      if (button) { button.disabled = true; button.textContent = 'Vérification des tableaux…'; }
+      if (button && !automatic) { button.disabled = true; button.textContent = 'Vérification des tableaux…'; }
       errorBox.textContent = '';
       try {
         await loadRelations();
-        if (overlay.isConnected && state.view === 'detail' && state.selectedRef === ref) {
-          state.related = compatibleItems(selectedRow(), items);
+        if (overlay.isConnected && state.view === 'detail' && state.selectedRef === ref && (!automatic||!state.checked)) {
+          const related=compatibleItems(selectedRow(),items);
+          if(automatic&&!related.length)return;
+          state.related=related;
           state.checked = true;
           state.checkFailed = false;
           state.manualAck = false;
           renderDetail();
         }
       } catch (error) {
-        if (!overlay.isConnected || state.selectedRef !== ref) return;
+        if (automatic || !overlay.isConnected || state.selectedRef !== ref) return;
         state.checked = true;
         state.related = [];
         state.checkFailed = true;
@@ -447,7 +506,7 @@
       gridCards();
     });
     content.addEventListener('change', event => {
-      if (event.target.matches('.alpi-filter-collection')) { state.collection = event.target.value; state.page=0; gridCards(); }
+      if (event.target.matches('.alpi-filter-collection')) { state.collection = event.target.value; state.family=''; state.page=0; gridCards(); }
       if (event.target.matches('.alpi-filter-category')) { state.category = event.target.value; state.page=0; gridCards(); }
       if (event.target.matches('.alpi-finish-select')) { state.selectedRef = event.target.value; clearAccessoryCheck(); renderDetail(); }
       if (event.target.matches('[data-related-toggle]')) {
@@ -466,7 +525,12 @@
       if (!button) return;
       if(button.matches('[data-open-collection],[data-all-models]')){
         state.collection=button.dataset.openCollection||'';
-        state.category='';state.query='';state.page=0;renderGrid();
+        state.family='';state.category='';state.query='';state.page=0;renderGrid();
+      } else if(button.matches('[data-alpi-family]')){
+        state.family=button.dataset.alpiFamily||'';state.category='';state.page=0;
+        content.querySelector('.alpi-filter-category').value='';
+        gridCards();
+        content.querySelectorAll('[data-alpi-family]').forEach(el=>{if(el.dataset.alpiFamily===state.family)el.focus({preventScroll:true});});
       } else if(button.matches('[data-back-collections]')){
         renderCollections();
       } else if(button.matches('[data-alpi-finish]')){
@@ -536,5 +600,5 @@
     }).catch(error => console.warn('[Alpi configurator] Official photo index unavailable; tariff remains usable.', error));
   }
 
-  window.HydroAlpiConfigurator = {open, loadPhotos, makeGroups, exactPhoto, displayPhoto};
+  window.HydroAlpiConfigurator = {open, loadPhotos, makeGroups, exactPhoto, displayPhoto, loadRelations, compatibleItems};
 })();

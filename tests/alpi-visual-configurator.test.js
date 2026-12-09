@@ -5,7 +5,13 @@ const rows=require('../public/alpi_catalog_2025.json');
 const supplemental=require('../public/alpi-gallery-media.json');
 const media=require('../public/alpi-product-media.json');
 const website=require('../public/alpi_official_products.json');
-const sandbox={window:{},URL,fetch:async p=>({ok:true,json:async()=>p.includes('gallery')?supplemental:p.includes('product-media')?media:website})};
+const sections=require('../public/alpi-official-sections.json');
+const crosswalk=require('../public/alpi-facade-crosswalk.json');
+const tables=require('../public/alpi_rough_in_sources.json');
+const visualSources={'/alpi-gallery-media.json':supplemental,'/alpi-product-media.json':media,
+ '/alpi-official-products.json':website,'/alpi_official_products.json':website,'/alpi-official-sections.json':sections,
+ '/alpi-facade-crosswalk.json':crosswalk,'/alpi_rough_in_sources.json':tables};
+const sandbox={window:{},URL,fetch:async p=>({ok:p in visualSources,json:async()=>visualSources[p]})};
 vm.runInNewContext(fs.readFileSync(require.resolve('../public/alpi-configurator.js'),'utf8'),sandbox);
 const guide=sandbox.window.HydroAlpiConfigurator;
 
@@ -86,4 +92,37 @@ test('alternative finishes keep the shape, length and materials of documented pr
  assert.match(media.models.FDP01NKMNO.image,/FDP01.*MNO_F/);
  assert.match(media.models.LG010OR.image,/LG010/i);
  assert(!media.exact.FDB001NK150);
+});
+
+test('official London shower-column section keeps seven distinct photographed variants in Alpi order',async()=>{
+ await guide.loadPhotos();
+ const family=sections.find(x=>x.collection==='london'&&x.label==='Colonnes de douche');
+ const expected=['2251','6151','1151','3250','2250','3150','2150'].map(n=>'LO41RM'+n+'CR');
+ assert.deepEqual(family.references,expected);
+ assert.equal(family.publishedCards,7);
+ assert.equal(new Set(expected.map(code=>guide.exactPhoto(rows.find(r=>r.reference===code)).image)).size,7);
+});
+
+test('facade crosswalk uses documented body references without charging older sets twice',async()=>{
+ await guide.loadRelations();
+ const link=ref=>Array.from(guide.compatibleItems(rows.find(r=>r.reference===ref),rows));
+ const london=link('LO41L163DCR')[0];
+ assert.equal(london.reference,'INC1L163D');
+ assert.equal(london.page,10);
+ assert.equal(london.advisory,true);
+ assert.equal(london.rows.length,0);
+ assert.equal(london.priced,false);
+ const londonLavabo=link('LO89876CR')[0];
+ assert.equal(londonLavabo.reference,'INC1L876');
+ assert.equal(londonLavabo.priced,true);
+ assert.equal(londonLavabo.rows.length,0);
+ assert.deepEqual(link('LO41L163VDCR'),[]);
+ const direct=rows.find(r=>r.base==='VREL876');
+ assert(direct);
+ assert.equal(link(direct.reference).find(x=>x.reference==='INC1L876').rows[0].reference,'INC1L876');
+ assert(link('INC1L876').some(x=>x.reference==='LOEL876'&&x.kind==='face'));
+ for(const [ref,item] of Object.entries(crosswalk)){
+   assert(rows.some(row=>row.reference===ref));
+   assert(tables.tables.some(table=>table.parts.includes(item.part)));
+ }
 });
