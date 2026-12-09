@@ -1,6 +1,11 @@
 {
-  "total": 109298,
+  "total": 109469,
   "chunks": [
+    {
+      "file": "amphora_catalog.json",
+      "label": "Amphora REEL 2026",
+      "count": 171
+    },
     {
       "file": "alpi_catalog_2025.json",
       "label": "Alpi 2025",

@@ -60,7 +60,7 @@ function open(rows,roomId,onAdd,initial){
  `;
  overlay.append(style);
  const shell=document.createElement('div');shell.className='amphora-shell';
- shell.innerHTML='<header class="amphora-head"><div><small>AMPHORA · COLLECTION REEL</small><h2>Configurateur Amphora</h2></div><button type="button" class="amphora-close" aria-label="Fermer">×</button></header><div class="amphora-body"><aside class="amphora-cats"></aside><main class="amphora-center"><input class="amphora-search" placeholder="Rechercher un modèle ou une référence…" type="search"><div class="amphora-grid"></div></main><section class="amphora-detail"></section></div>';
+ shell.innerHTML='<header class="amphora-head"><div><small>AMPHORA · COLLECTION REEL · TARIF 2026</small><h2>Configurateur Amphora</h2></div><button type="button" class="amphora-close" aria-label="Fermer">×</button></header><div class="amphora-body"><aside class="amphora-cats"></aside><main class="amphora-center"><input class="amphora-search" placeholder="Rechercher un modèle ou une référence…" type="search"><div class="amphora-grid"></div></main><section class="amphora-detail"></section></div>';
  overlay.append(shell);document.body.append(overlay);
  const $=s=>overlay.querySelector(s);
  const close=()=>overlay.remove();

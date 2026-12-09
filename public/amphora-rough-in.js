@@ -1,6 +1,6 @@
 /* Amphora REEL: documented rough-ins, never inferred from product names alone.
- * Product tariff already carries internalReference/internalPrice for all but RE018/019.
- * Both exceptions documented in the 2026 official catalogue.
+ * The 2026 tariff records every current trim’s internalReference/internalPrice.
+ * The fallback retains support for older records not carrying a body reference.
  */
 (function(root,factory){
  const api=factory();
@@ -23,8 +23,8 @@
   const price=priceFromOwn>0?priceFromOwn:values[0];
   if(!Number.isFinite(price)||price<=0||values.length===1&&Math.abs(price-values[0])>.001)
    return {required:true,priced:false,reference,reason:'Prix du corps '+reference+' non vérifié dans le tarif.'};
-  return {required:true,priced:true,reference,price,source:'Amphora REEL tarif 2024',sourceYear:2024,
-   officialCompatibility:product.internalReference?'Catalogue tarifé Amphora REEL 2024':'Catalogue officiel Amphora 2026'};
+  return {required:true,priced:true,reference,price,source:product.source||'Tarif Amphora REEL',sourceYear:product.sourceYear||null,
+   sourcePdfPage:product.sourcePdfPage||null,officialCompatibility:'Catalogue tarifé Amphora REEL'};
  }
  function bodyRecord(product,roughIn){
   if(!roughIn?.required||!roughIn?.priced)return null;
@@ -33,7 +33,7 @@
    base:roughIn.reference,designation:'Corps d’encastrement '+roughIn.reference+' pour '+product.base,
    category:product.category,price,totalPrice:price,internalReference:null,internalPrice:0,
    purchaseDiscount:50,amphoraRequiredRoughIn:true,requiredRoughIn:true,
-   source:roughIn.source,sourceYear:roughIn.sourceYear,finish:'Sans finition apparente',
+   source:roughIn.source,sourceYear:roughIn.sourceYear,sourcePdfPage:roughIn.sourcePdfPage,finish:'Sans finition apparente',
    image:'',fallbackImage:'',imageSource:'Corps technique · visuel non fourni',
    manufacturerUrl:product.manufacturerUrl||''};
  }
