@@ -54,11 +54,59 @@
   let gallery = {collections:{},exact:{}};
   let productMedia = {exact:{},models:{}};
   let officialSections = [];
+  let pdfMedia = {};
   let photoStatus = 'idle';
   let relationPromise = null;
   let relations = null;
+  let includedBodies = {};
   let facadeCrosswalk = {};
   let facadePromise = null;
+  let docPromise=null, documentIndex={};
+  function loadDocuments(){
+    if(!docPromise)docPromise=fetch('/alpi-technical-documents.json',{cache:'no-cache'}).then(response=>{
+      if(!response.ok)throw Error('HTTP '+response.status);
+      return response.json();
+    }).then(data=>{documentIndex=data.references||{};return documentIndex;}).catch(()=>documentIndex);
+    return docPromise;
+  }
+  function documentFields(row){
+    if(row?.manufacturer!=='Alpi')return {};
+    const doc=documentIndex[row.reference];
+    const fields={};
+    const safe=(entry,type)=>entry?.type===type &&
+      ['exact','same-model'].includes(entry.match) &&
+      /^https:\/\/alpirubinetterie\.com\/wp-content\/uploads\//i.test(String(entry.url||''))
+      ? trustedUrl(entry.url):'';
+    const drawing=safe(doc?.drawing,'image')||safe(doc?.drawing,'pdf');
+    if(drawing){fields.drawingUrl=drawing;fields.drawingType=doc.drawing.type;fields.drawingLabel='Dessin coté officiel Alpi';}
+    if(drawing && /^\/alpi-drawings\/[0-9a-f]{16}\.webp$/.test(doc?.drawing?.localPreview||''))
+      fields.alpiDrawingPreview=doc.drawing.localPreview;
+    const sheet=safe(doc?.technicalSheet,'pdf');
+    if(sheet&&sheet!==drawing){fields.technicalSheetUrl=sheet;fields.technicalSheetType='pdf';fields.technicalSheetLabel='Fiche technique officielle Alpi';}
+    return fields;
+  }
+  async function findDocuments(row){
+    await loadDocuments();
+    const indexed=documentFields(row);
+    if(indexed.drawingUrl||indexed.technicalSheetUrl)return indexed;
+    const q=new URLSearchParams({reference:row.reference,finishCode:row.finishCode||''});
+    const response=await fetch('/api/alpi-assets?'+q,{cache:'no-store',signal:AbortSignal.timeout(14000)});
+    if(!response.ok)throw Error('La fiche Alpi ne répond pas.');
+    const d=await response.json();
+    if(d.documentError)throw Error('Le site Alpi ne répond pas. Réessayez plus tard.');
+    const exact=norm(d.officialReference)===norm(row.reference);
+    const base=norm(groupBase(row));
+    let drawing='';
+    const u=trustedUrl(d.drawingUrl);
+    const stem=u?norm(decodeURIComponent(new URL(u).pathname.split('/').pop()).replace(/[_-]D\.(?:png|jpe?g|pdf)$/i,'')):'';
+    if(u && (exact||stem===base))drawing=u;
+    const sheet=exact&&/\.pdf(?:\?|$)/i.test(d.technicalSheetUrl||'')?trustedUrl(d.technicalSheetUrl):'';
+    const old=documentIndex[row.reference]||{};
+    if(drawing)old.drawing={url:drawing,type:/\.pdf(?:\?|$)/i.test(drawing)?'pdf':'image',match:exact?'exact':'same-model'};
+    if(sheet&&sheet!==drawing)old.technicalSheet={url:sheet,type:'pdf',match:'exact'};
+    documentIndex[row.reference]=old;
+    return documentFields(row);
+  }
   function loadFacades(){
     if(!facadePromise)facadePromise=fetch('/alpi-facade-crosswalk.json',{cache:'no-cache'}).then(response=>{
       if(!response.ok)throw Error('HTTP '+response.status);
@@ -75,8 +123,9 @@
       if(!response.ok)throw Error('HTTP '+response.status);
       return response.json();
     };
-    photoPromise = Promise.allSettled([load('/alpi_official_products.json'),load('/alpi-gallery-media.json'),load('/alpi-product-media.json'),load('/alpi-official-sections.json'),loadFacades()])
-      .then(([official,supplement,products,sections]) => {
+    photoPromise = Promise.allSettled([load('/alpi_official_products.json'),load('/alpi-gallery-media.json'),load('/alpi-product-media.json'),load('/alpi-official-sections.json'),loadFacades(),load('/alpi-pdf-media.json')])
+      .then(([official,supplement,products,sections,,pdf]) => {
+        if(pdf.status==='fulfilled')pdfMedia=pdf.value.models||{};
         if(sections.status==='fulfilled'&&Array.isArray(sections.value))officialSections=sections.value;
         if(products.status==='fulfilled')productMedia=products.value;
         if(supplement.status==='fulfilled')gallery=supplement.value;
@@ -148,6 +197,9 @@
     const byId=row?.officialProductId?candidates.filter(v=>v.id===String(row.officialProductId)):[];
     const records=byId.length?byId:candidates;
     if(new Set(records.map(x=>x.image)).size===1)return {...records[0],kind:'model',match:'official-model-only'};
+    const packet=pdfMedia[norm(row?.base)];
+    if(packet?.quality==='model-only' && /^\/alpi-pdf-media\/[a-z0-9]+\.webp$/.test(packet.image||'') && norm(packet.reference)===norm(row?.base))
+      return {...packet,kind:'model',match:'supplier-pdf-model'};
     return image&&preview.kind==='drawing' ? {...preview,image,kind:'drawing',match:'official-collection-drawing'} : null;
   }
 
@@ -159,8 +211,8 @@
       return response.json();
     };
     relationPromise = Promise.all([load('/alpi_rough_in_sources.json'),
-        loadFacades()])
-      .then(([data,crosswalk])=>{relations=data;facadeCrosswalk=crosswalk;return data;})
+        loadFacades(),load('/alpi-included-bodies.json').catch(()=>({}))])
+      .then(([data,crosswalk,included])=>{relations=data;facadeCrosswalk=crosswalk;includedBodies=included.includedBodies||{};return data;})
       .catch(error=>{relationPromise=null;throw error;});
     return relationPromise;
   }
@@ -174,6 +226,19 @@
     const tables = relations?.tables || [];
     const selectedRef = norm(selected.reference), selectedBase = norm(selected.base || selected.reference);
     const found = [];
+    const model=norm(groupBase(selected));
+    const legacyModel=selected.reference?.match(/^(FD93L(?:163|863)D)(?:PGS|POR|POI|POS|CR|NK)NE$/)?.[1] ||
+      selected.reference?.match(/^(GN99876)(?:PGS|POS|BI|NE|CR|NK)\/18$/)?.[1] || '';
+    const provided=includedBodies[selectedRef]?.[0]||includedBodies[model]?.[0]||
+      (legacyModel?includedBodies[legacyModel]?.[0]:null);
+    if(provided)return [{kind:'included',reference:selected.reference,rows:[],page:provided.printedPage,volume:provided.volume}];
+    const recorded=selected.internalReference && norm(selected.internalReference);
+    if(recorded){
+      const body=items.find(item=>norm(item.reference)===recorded);
+      const table=tables.find(t=>norm(t.body)===recorded && t.parts.some(p=>norm(p)===selectedBase||norm(p)===selectedRef));
+      return [{kind:'body',reference:selected.internalReference,rows:body?[body]:[],required:true,
+        source:trustedUrl(table?.source),page:table?.page,priced:!!body}];
+    }
     const facade = facadeCrosswalk[selected.reference];
     for (const table of tables) {
       const bodyKey = norm(table.body);
@@ -183,7 +248,7 @@
       if (direct || bridged) {
         const row = items.find(item => norm(item.reference) === bodyKey);
         found.push({kind:'body', reference:table.body, rows:direct&&row ? [row] : [],
-          advisory:!!bridged, facade:bridged?facade.published:'', priced:!!row,
+          required:direct, advisory:!!bridged, facade:bridged?facade.published:'', priced:!!row,
           source:trustedUrl(table.source), page:table.page});
       }
       if (bodyKey === selectedRef || bodyKey === selectedBase) {
@@ -221,11 +286,13 @@
   }
 
   async function open(initial, roomId, inputRows, onCommit) {
+    const docsReady=loadDocuments();
     const items = (inputRows || []).filter(row => row?.manufacturer === 'Alpi' && row.reference && Number.isFinite(Number(row.price)) && Number(row.price) > 0);
-    if (!items.length) throw new Error('Le tarif Alpi 2025 n’est pas chargé. Relancez le catalogue puis réessayez.');
+    if (!items.length) throw new Error('Le tarif Alpi n’est pas chargé. Relancez le catalogue puis réessayez.');
     if (typeof onCommit !== 'function') throw new Error('Le parcours d’ajout Alpi n’est pas disponible.');
     document.getElementById('alpiConfigurator')?.remove();
 
+    const isPrivateTariff=items.some(row=>row.alpiTariffStatus?.startsWith("confirmed"));
     const groups = makeGroups(items);
     const byRef = new Map(items.map(row => [row.reference, row]));
     const groupsByRef = new Map(groups.flatMap(group=>group.variants.map(row=>[row.reference,group])));
@@ -242,9 +309,9 @@
     overlay.id = 'alpiConfigurator';
     overlay.className = 'alpi-config-overlay';
     overlay.innerHTML = `<section class="alpi-config-modal" role="dialog" aria-modal="true" aria-labelledby="alpiConfigTitle">
-      <header class="alpi-config-header"><div><span class="alpi-eyebrow">ALPI · TARIF FRANCE 2025</span><h2 id="alpiConfigTitle">Configurer un produit</h2><p>Collection → catégorie → modèle → finition et référence exacte</p></div><button type="button" class="alpi-close" aria-label="Fermer">×</button></header>
+      <header class="alpi-config-header"><div><span class="alpi-eyebrow">ALPI · ${isPrivateTariff?"TARIF FOURNISSEUR":"TARIF HISTORIQUE"}</span><h2 id="alpiConfigTitle">Configurer un produit</h2><p>Collection → catégorie → modèle → finition et référence exacte</p></div><button type="button" class="alpi-close" aria-label="Fermer">×</button></header>
       <main class="alpi-config-content"></main><div class="alpi-config-error" aria-live="polite"></div>
-      <footer class="alpi-config-footer"><span class="alpi-source-label">Prix public HT · tarif au 1er mars 2025</span><button type="button" class="btn ghost alpi-cancel">Annuler</button><button type="button" class="btn primary alpi-add" disabled>Ajouter au projet</button></footer>
+      <footer class="alpi-config-footer"><span class="alpi-source-label">Prix public HT · ${isPrivateTariff?"tarif fournisseur actualisé":"tarif antérieur à confirmer"}</span><button type="button" class="btn ghost alpi-cancel">Annuler</button><button type="button" class="btn primary alpi-add" disabled>Ajouter au projet</button></footer>
     </section>`;
     document.body.appendChild(overlay);
 
@@ -376,13 +443,21 @@
         <label>Catégorie<select class="alpi-filter-category"><option value="">Toutes</option>${categories.map(value => `<option value="${esc(value)}" ${state.category===value?'selected':''}>${esc(value)}</option>`).join('')}</select></label>
         <label class="alpi-search-label">Recherche<input class="alpi-search" type="search" value="${esc(state.query)}" placeholder="Collection, modèle ou référence"></label>
       </div>
-      <p class="alpi-source-note">Catalogue Alpi France · tarif HT du 1er mars 2025. Les filtres et les prix proviennent du tarif importé ; la navigation reste disponible même si les photos officielles ne chargent pas.</p>
+      <p class="alpi-source-note">Les anciens prix non vérifiés sont signalés. Les filtres et les prix proviennent du tarif importé ; la navigation reste disponible même si les photos officielles ne chargent pas.</p>
       <div class="alpi-official-families"></div><div class="alpi-results-count" aria-live="polite"></div><div class="alpi-model-grid"></div><nav class="alpi-pagination" aria-label="Pages de modèles"></nav>`;
       gridCards();
     };
 
+    const historical = row => typeof row?.alpiTariffStatus==='string' && !row.alpiTariffStatus.startsWith('confirmed');
+    const included = () => state.related[0]?.kind==='included';
+    const needsAck = () => historical(selectedRow()) || (!included() &&
+      (!state.related.length || state.related.some(entry=>!entry.rows.length || entry.rows.some(historical))));
+    const checkRequired = () => state.related.every((entry,index)=>!entry.required||!entry.rows.length||state.relatedSelected.has(index));
+    const syncAdd = () => { addButton.disabled=!state.checked||state.busy||!checkRequired()||(needsAck()&&!state.manualAck); };
+    const manualControl = text => `<label class="alpi-manual-check"><input type="checkbox" class="alpi-manual-ack" ${state.manualAck?'checked':''}> ${esc(text)}</label>`;
     const relatedMarkup = () => {
       if (!state.checked) return '<div class="alpi-accessory-check"><p>Contrôlez les corps et façades compatibles avant l’ajout. Les relations affichées sont celles des tableaux Alpi importés.</p><button type="button" class="btn ghost alpi-check-accessories">Vérifier les corps et façades</button></div>';
+      if (included()) return `<div class="alpi-accessory-check"><b>Corps d’encastrement fourni</b><p>Inclus dans le prix du produit. Tarif Alpi, volume ${esc(state.related[0].volume)} · p. ${esc(state.related[0].page)}.</p>${needsAck()?manualControl('J’ai vérifié le prix avant d’ajouter cet article.'):''}</div>`;
       if (!state.related.length) return `<div class="alpi-accessory-check alpi-no-links"><p>${state.checkFailed?'Le tableau de compatibilité Alpi est indisponible.':'Aucune relation de corps/façade n’est confirmée dans les tableaux importés pour cette référence.'} Cela ne signifie pas qu’aucun accessoire n’est nécessaire : vérifiez la fiche Alpi avant l’ajout.</p><small>Contrôle à confirmer manuellement.</small><label class="alpi-manual-check"><input type="checkbox" class="alpi-manual-ack" ${state.manualAck?'checked':''}> J’ai vérifié manuellement les accessoires requis.</label></div>`;
       return `<div class="alpi-accessory-check"><p>Relations relevées dans les tableaux Alpi. Sélectionnez uniquement les composants à ajouter ; ils ne sont pas ajoutés automatiquement.</p>
         <div class="alpi-related-list">${state.related.map((entry,index) => {
@@ -393,11 +468,11 @@
           const advisory=entry.advisory?'Compatible avec la façade Alpi '+esc(entry.facade)+
             '. Vérifier si le corps est déjà inclus dans la référence tarifée.'+(entry.priced?'':' Corps hors tarif importé.'):
             'Référence absente du tarif importé : vérifier manuellement';
-          return `<div class="alpi-related-item"><label class="alpi-related-toggle"><input type="checkbox" data-related-toggle="${index}" ${checked?'checked':''} ${entry.rows.length?'':'disabled'}><span><b>${entry.kind==='body'?'Corps compatible':'Façade / composant compatible'} · ${esc(entry.reference)}</b><small>${esc(entry.source ? `Table Alpi · p. ${entry.page || '—'}` : 'Table Alpi importée')}</small></span></label>
-            ${entry.rows.length > 1 ? `<label class="alpi-related-select">Référence / finition<select data-related-ref="${index}">${entry.rows.map(row => `<option value="${esc(row.reference)}" ${row.reference===selectedRelated?.reference?'selected':''}>${esc(labelFinish(row))} · ${money(row.price)} HT</option>`).join('')}</select></label>` : selectedRelated ? `<span class="alpi-related-price">${esc(selectedRelated.reference)} · ${money(selectedRelated.price)} HT</span>` : '<span class="alpi-related-price">'+advisory+'</span>'}
+          return `<div class="alpi-related-item"><label class="alpi-related-toggle"><input type="checkbox" data-related-toggle="${index}" ${checked?'checked':''} ${entry.rows.length?'':'disabled'}><span><b>${entry.required?'Corps à commander séparément':entry.kind==='body'?'Corps compatible':'Façade / composant compatible'} · ${esc(entry.reference)}</b><small>${esc(entry.source ? `Table Alpi · p. ${entry.page || '—'}` : 'Table Alpi importée')}</small></span></label>
+            ${entry.rows.length > 1 ? `<label class="alpi-related-select">Référence / finition<select data-related-ref="${index}">${entry.rows.map(row => `<option value="${esc(row.reference)}" ${row.reference===selectedRelated?.reference?'selected':''}>${esc(labelFinish(row))} · ${money(row.price)} HT</option>`).join('')}</select></label>` : selectedRelated ? `<span class="alpi-related-price">${esc(selectedRelated.reference)} · ${money(selectedRelated.price)} HT${historical(selectedRelated)?' · ancien prix à confirmer':''}</span>` : '<span class="alpi-related-price">'+advisory+'</span>'}
             ${entry.source ? `<a href="${esc(entry.source)}#page=${Number(entry.page)||1}" target="_blank" rel="noopener noreferrer">Source Alpi · page ${esc(entry.page || '—')}</a>` : ''}
           </div>`;
-        }).join('')}</div>${state.related.some(entry => !entry.rows.length) ? `<label class="alpi-manual-check"><input type="checkbox" class="alpi-manual-ack" ${state.manualAck?'checked':''}> J’ai vérifié les références non chiffrées et si le corps est déjà compris dans le produit.</label>` : ''}</div>`;
+        }).join('')}</div>${needsAck()?manualControl('J’ai vérifié les prix à confirmer et les composants à commander.'):''}</div>`;
     };
 
     const variantControls = (group,row) => {
@@ -426,15 +501,18 @@
       state.view = 'detail';
       const row = selectedRow() || fallbackVariant(group);
       state.selectedRef = row.reference;
-      const needsManualAck = !state.related.length || state.related.some(entry => !entry.rows.length);
-      addButton.disabled = !state.checked || state.busy || (needsManualAck && !state.manualAck);
+      syncAdd();
+      const docs=documentFields(row);
       const manufacturerUrl = trustedUrl(row.manufacturerUrl) || 'https://alpirubinetterie.com/fr/produits/';
       content.innerHTML = `<button type="button" class="alpi-back">← Retour aux modèles</button>
         <div class="alpi-detail-grid"><div class="alpi-detail-media">${exactPhotoNode(row,'detail')}<small class="alpi-media-note">Seule une photo de la référence et finition exactes est reprise au projet.</small></div>
           <section class="alpi-detail-info"><div class="alpi-card-path">03 / FINITION · ${esc(displayCollection(group.collection))} · ${esc(group.category)}</div><h3>${esc(modelLabel(row))}</h3>
             ${variantControls(group,row)}
-            <p class="alpi-designation">${esc(row.designation || group.base)}</p><div class="alpi-price-panel"><span>Prix public HT</span><strong>${money(row.price)}</strong><small>Réf. ${esc(row.reference)} · ${esc(row.source || 'Tarif Alpi France 2025')} · p. ${esc(row.sourcePage || '—')}</small></div>
+            <p class="alpi-designation">${esc(row.designation || group.base)}</p><div class="alpi-price-panel"><span>Prix public HT</span><strong>${money(row.price)}</strong><small>Réf. ${esc(row.reference)} · ${esc(historical(row)?'Ancien tarif, non confirmé dans le nouveau PDF':row.source || 'Tarif Alpi')} · p. ${esc(row.alpiTariffSource?.printedPage || row.sourcePage || '—')}</small></div>
             <p class="alpi-purchase-note">Remise d’achat fournisseur portée par le tarif : ${esc(row.purchaseDiscount ?? 55)} %. Elle reste distincte du prix public affiché.</p>
+            <div class="alpi-doc-links">${docs.drawingUrl?`<a href="${esc(docs.drawingUrl)}" target="_blank" rel="noopener noreferrer">Plan coté Alpi ↗</a>`:''}
+              ${docs.technicalSheetUrl?`<a href="${esc(docs.technicalSheetUrl)}" target="_blank" rel="noopener noreferrer">Fiche technique Alpi ↗</a>`:''}
+              ${docs.drawingUrl||docs.technicalSheetUrl?'':`<button type="button" class="btn ghost alpi-find-docs">Chercher le document officiel</button>`}</div>
             <a class="alpi-maker-link" href="${esc(manufacturerUrl)}" target="_blank" rel="noopener noreferrer">Ouvrir les produits sur le site Alpi</a>
           </section></div>
         <section class="alpi-accessory-section"><h4>Corps d’encastrement et composants compatibles</h4>${relatedMarkup()}</section>`;
@@ -451,6 +529,7 @@
           if (node.dataset.loadedImage === key) continue;
           node.dataset.loadedImage = key;
           const note=photo.kind==='exact'?'Photo officielle · '+row.reference:
+            photo.match==='supplier-pdf-model'?'Catalogue Alpi · finition illustrative (p. '+photo.printedPage+')':
             photo.kind==='drawing'?'Dessin fabricant · aperçu indicatif ('+photo.reference+')':
             'Visuel fabricant · finition ou variante indicative ('+photo.reference+')';
           node.innerHTML = `<img src="${esc(photo.image)}" data-alpi-remote="${esc(photo.image)}" alt="${esc(note)}" ${node.dataset.photoMode==='detail'?'fetchpriority="high"':'loading="lazy"'} decoding="async"><small>${esc(note)}</small>`;
@@ -512,12 +591,12 @@
       if (event.target.matches('[data-related-toggle]')) {
         const index = Number(event.target.dataset.relatedToggle);
         if (event.target.checked) state.relatedSelected.add(index); else state.relatedSelected.delete(index);
+        syncAdd();
       }
       if (event.target.matches('[data-related-ref]')) state.relatedRefs.set(Number(event.target.dataset.relatedRef), event.target.value);
       if (event.target.matches('.alpi-manual-ack')) {
         state.manualAck = event.target.checked;
-        const needsManualAck = !state.related.length || state.related.some(entry => !entry.rows.length);
-        addButton.disabled = !state.checked || (needsManualAck && !state.manualAck);
+        syncAdd();
       }
     });
     content.addEventListener('click', event => {
@@ -548,6 +627,14 @@
       } else if (button.matches('.alpi-back')) {
         state.groupKey = '';
         renderGrid();
+      } else if (button.matches('.alpi-find-docs')) {
+        const row=selectedRow();if(!row)return;
+        button.disabled=true;button.textContent='Recherche chez Alpi…';
+        void findDocuments(row).then(fields=>{
+          if(!overlay.isConnected||state.selectedRef!==row.reference||state.view!=='detail')return;
+          if(fields.drawingUrl||fields.technicalSheetUrl)renderDetail();
+          else{button.textContent='Pas de document confirmé';button.disabled=false;}
+        }).catch(e=>{if(button.isConnected){button.textContent='Réessayer la recherche';button.disabled=false;errorBox.textContent=e.message;}});
       } else if (button.matches('.alpi-check-accessories')) {
         checkAccessories();
       } else if (button.matches('[data-page]')) {
@@ -558,12 +645,13 @@
 
     addButton.onclick = async () => {
       const row = selectedRow();
-      if (!row || !state.checked || state.busy) return;
+      if (!row || !state.checked || state.busy || !checkRequired() || (needsAck()&&!state.manualAck)) return;
       state.busy = true;
       addButton.disabled = true;
       addButton.textContent = 'Ajout en cours…';
       errorBox.textContent = '';
       try {
+        await loadDocuments();
         const mainPhoto = exactPhoto(row);
         const chosen = {
           ...row,
@@ -571,7 +659,7 @@
           images:mainPhoto ? [mainPhoto.image] : [],
           imageSource:mainPhoto ? 'Catalogue officiel Alpi · référence et finition exactes' : '',
           imageFinishMatch:mainPhoto ? 'exact' : 'missing',
-          alpiConfiguration:{collection:row.collection,category:row.category,base:row.base,reference:row.reference,finish:row.finish,finishCode:row.finishCode,source:row.source,sourceYear:row.sourceYear,sourcePage:row.sourcePage,officialProductId:row.officialProductId || '',photoMatch:mainPhoto?.match || 'missing'}
+          alpiConfiguration:{collection:row.collection,category:row.category,base:row.base,reference:row.reference,finish:row.finish,finishCode:row.finishCode,source:row.source,sourceYear:row.sourceYear,sourcePage:row.alpiTariffSource?.printedPage||row.sourcePage,tariffSource:row.alpiTariffSource,tariffStatus:row.alpiTariffStatus,officialProductId:row.officialProductId || '',photoMatch:mainPhoto?.match || 'missing'}
         };
         const selectedAccessories = [...state.relatedSelected].map(index => {
           const entry = state.related[index];
@@ -579,19 +667,20 @@
           const item = entry?.rows?.find(candidate => candidate.reference === reference);
           if (!item) throw new Error(`La référence compatible ${entry?.reference || ''} n’est pas tarifée dans l’import Alpi.`);
           const photo = exactPhoto(item);
-          return {...item,image:photo?.image || '',images:photo?[photo.image]:[],imageSource:photo?'Catalogue officiel Alpi · référence et finition exactes':'',imageFinishMatch:photo?'exact':'missing',alpiRelation:{kind:entry.kind,source:entry.source,page:entry.page,relatedTo:row.reference}};
+          return {...item,image:photo?.image || '',images:photo?[photo.image]:[],imageSource:photo?'Catalogue officiel Alpi · référence et finition exactes':'',imageFinishMatch:photo?'exact':'missing',alpiRelation:{kind:entry.kind,source:entry.source,page:entry.page,required:!!entry.required,relatedTo:row.reference}};
         });
         await onCommit(chosen, roomId, selectedAccessories);
         close();
       } catch (error) {
         state.busy = false;
         addButton.textContent = 'Ajouter au projet';
-        addButton.disabled = !state.checked;
+        syncAdd();
         errorBox.textContent = error?.message || String(error);
       }
     };
 
     if(initialGroup)renderDetail();else renderCollections();
+    void docsReady.then(()=>{const d=documentFields(selectedRow());if(overlay.isConnected&&state.view==='detail'&&(d.drawingUrl||d.technicalSheetUrl)&&!content.querySelector('.alpi-doc-links a'))renderDetail();});
     loadPhotos().then(()=>{
       if(!overlay.isConnected)return;
       if(state.view==='collections')renderCollections();
@@ -600,5 +689,5 @@
     }).catch(error => console.warn('[Alpi configurator] Official photo index unavailable; tariff remains usable.', error));
   }
 
-  window.HydroAlpiConfigurator = {open, loadPhotos, makeGroups, exactPhoto, displayPhoto, loadRelations, compatibleItems};
+  window.HydroAlpiConfigurator = {open, loadPhotos, makeGroups, exactPhoto, displayPhoto, loadRelations, compatibleItems, loadDocuments, documentFields, findDocuments};
 })();

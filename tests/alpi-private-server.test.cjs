@@ -1,0 +1,57 @@
+'use strict';
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),zlib=require('node:zlib');
+const assert=require('node:assert/strict');
+const {test}=require('node:test');
+const {validate}=require('../alpi-private-server');
+const freight=require('../public/supplier-freight.js');
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'hydro-private-alpi-'));
+process.env.HYDRO_DATA_DIR=dir;
+process.env.DATABASE_URL='';
+const {createApp}=require('../server');
+const route='/api/private-catalog/alpi';
+const demo={
+ schema:'hydropolis-alpi-private-v1',
+ rows:[{manufacturer:'Alpi',reference:'DEMO-ALPI',price:12.34,totalPrice:12.34,vat:'HT',purchaseDiscount:31,purchasePrice:8.51}],
+ freight:{threshold:234,below:21}
+};
+const gzip=data=>zlib.gzipSync(JSON.stringify(data));
+test('Private Alpi archives are bounded, typed and vendor-specific',()=>{
+ assert.equal(validate(gzip(demo)).rows,1);
+ for(const d of [{...demo,rows:[]},{...demo,freight:{threshold:0,below:3}},
+    {...demo,rows:[{...demo.rows[0],designation:'<script>'}]},
+    {...demo,rows:[{...demo.rows[0],manufacturer:'Other'}]},
+    {...demo,rows:[...demo.rows,...demo.rows]}]) assert.throws(()=>validate(gzip(d)));
+ assert.throws(()=>validate(Buffer.alloc(1024*600)));
+ const x={manufacturer:'Alpi',netPurchase:233};
+ assert.equal(freight.calculate([x]).byManufacturer.Alpi,undefined);
+ assert.equal(freight.calculate([x],{alpiRule:demo.freight}).byManufacturer.Alpi.freightHT,21);
+ assert.equal(freight.calculate([{...x,netPurchase:234}],{alpiRule:demo.freight}).byManufacturer.Alpi.freightHT,0);
+});
+test('Real app: anonymous denied; only admin can activate; logged-in accounts read uncached; no static data',async()=>{
+ const app=createApp(),server=app.listen(0,'127.0.0.1');
+ await new Promise(resolve=>server.once('listening',resolve));
+ const origin='http://127.0.0.1:'+server.address().port;
+ const auth=token=>token?{Authorization:'Bearer '+token}:{};
+ const put=(token,body=gzip(demo))=>fetch(origin+route,{method:'PUT',headers:{...auth(token),'Content-Type':'application/gzip'},body});
+ const get=token=>fetch(origin+route,{headers:auth(token)});
+ const post=(route,data,token='')=>fetch(origin+route,{method:'POST',headers:{...auth(token),'Content-Type':'application/json'},body:JSON.stringify(data)});
+ try{
+  let res=await get();assert.equal(res.status,401);assert.match(res.headers.get('cache-control'),/no-store/);
+  assert.equal((await put()).status,401);
+  const admin=(await (await post('/api/auth/setup',{name:'Admin Test',username:'test-admin',password:'only-in-test-long-password'})).json()).token;
+  assert.ok(admin);assert.equal((await get(admin)).status,404);
+  assert.equal((await post('/api/users',{name:'User test',username:'test-user',password:'second-test-long-password'},admin)).status,200);
+  const user=(await (await post('/api/auth/login',{username:'test-user',password:'second-test-long-password'})).json()).token;
+  assert.ok(user);assert.equal((await put(user)).status,403);
+  res=await put(admin);assert.equal(res.status,201);assert.equal((await res.json()).rows,1);
+  res=await get(user);assert.equal(res.status,200);assert.equal(res.headers.get('vary'),'Authorization');assert.match(res.headers.get('cache-control'),/private, no-store/);
+  assert.deepEqual(await res.json(),demo);
+  assert.equal((await put(admin,gzip({}))).status,400);
+  assert.deepEqual(await (await get(admin)).json(),demo);
+  assert.equal((await get()).status,401);
+  const manifest=await (await fetch(origin+'/catalog_manifest.json')).json();
+  assert(manifest.chunks.some(x=>x.file==='alpi_catalog_2025.json'));
+  assert(!manifest.chunks.some(x=>/private|supplier_catalog/.test(x.file)));
+  assert(!fs.existsSync(path.resolve(__dirname,'../public/alpi_supplier_catalog.json.gz')));
+ }finally{await new Promise(resolve=>server.close(resolve));fs.rmSync(dir,{recursive:true,force:true});}
+});

@@ -40,7 +40,6 @@ function parseAlpiPopup(html,item){
     if(/SCHEDA|TECNIC|TECH|FICHE/.test(label)&&/\.pdf(?:\?|$)/i.test(url))data.technicalSheetUrl=url;
     if(/INSTALL|ISTRUZ|MONTAG/.test(label))data.installationGuideUrl=url;
   });
-  if(!data.technicalSheetUrl)data.technicalSheetUrl=data.drawingUrl;
   return data;
 }
 function parseSiraPage(html,url){

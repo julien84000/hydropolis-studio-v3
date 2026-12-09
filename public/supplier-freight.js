@@ -51,7 +51,10 @@
    quantities.set(p.manufacturer,(quantities.get(p.manufacturer)||0)+qty);
   }
   const byManufacturer={};let total=0;
-  for(const [manufacturer,rule] of Object.entries(RULES)){
+  const candidate=opts.alpiRule;
+  const rules=candidate&&Number.isFinite(candidate.threshold)&&candidate.threshold>0&&Number.isFinite(candidate.below)&&candidate.below>=0
+    ? {...RULES,Alpi:candidate} : RULES;
+  for(const [manufacturer,rule] of Object.entries(rules)){
    const purchaseHT=Math.round((totals.get(manufacturer)||0)*100)/100;
    const hasItems=(quantities.get(manufacturer)||0)>0;
    const freightHT=!hasItems?0:rule.flat!==undefined?rule.flat:purchaseHT>=rule.threshold?0:rule.below;
