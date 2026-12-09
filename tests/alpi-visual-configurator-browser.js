@@ -18,10 +18,16 @@ const nap=ms=>new Promise(r=>setTimeout(r,ms));
   const failures=[];page.on('pageerror',e=>failures.push(e.message));
   const imageFixture=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jf5kAAAAASUVORK5CYII=','base64');
   // UI safety and URL assertions must not depend on third-party latency.
-  await page.route('https://alpirubinetterie.com/wp-content/uploads/**',route=>route.fulfill({status:200,contentType:'image/png',body:imageFixture}));
+  await page.route('https://alpirubinetterie.com/wp-content/uploads/**',route=>{
+    const col=route.request().url().match(/LO41RM([0-9]+)_F-200x600.jpg$/);
+    if(col&&process.env.HYDRO_ALPI_PHOTO_FIXTURES)
+      return route.fulfill({status:200,contentType:'image/jpeg',path:path.join(process.env.HYDRO_ALPI_PHOTO_FIXTURES,col[1]+'.jpg')});
+    return route.fulfill({status:200,contentType:'image/png',body:imageFixture});
+  });
   await page.addInitScript(token=>localStorage.setItem('hydropolis-auth-token',token),auth.token);
   await page.goto(origin,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>window.HydroAlpiConfigurator&&typeof catalogIndex!=='undefined'&&catalogIndex.maker('Alpi').length>3000);
+  await page.locator('#manufacturerFilter option[value=Alpi]').waitFor({state:'attached'});
   await page.evaluate(()=>{
     if(!state.rooms.length)state.rooms=[{id:'room',title:'Salle de bains de test',manual:[]}];
     showView('catalog');document.querySelector('#manufacturerFilter').value='Alpi';renderCatalog();
@@ -51,12 +57,30 @@ const nap=ms=>new Promise(r=>setTimeout(r,ms));
   assert.equal(added.alpiConfiguration.photoMatch,'missing');
   await page.locator('.alpi-configurator-open').click();
   await page.locator('[data-open-collection=LONDON]').click();
+  await page.locator('[data-alpi-family=COLONNESDEDOUCHE]').click();
+  const columns=page.locator('.alpi-model-card');
+  assert.equal(await columns.count(),7);
+  const suffixes=['2251','6151','1151','3250','2250','3150','2150'];
+  for(const [i,suffix] of suffixes.entries()){
+    const pic=columns.nth(i).locator('img');
+    await pic.scrollIntoViewIfNeeded();
+    assert.match(await pic.getAttribute('src'),new RegExp('LO41RM'+suffix+'_F-200x600.jpg$'));
+    await pic.evaluate(el=>el.decode());
+    assert((await pic.boundingBox()).height>40);
+  }
+  await page.locator('[data-alpi-family=""]').click();
   await page.locator('.alpi-search').fill('LO41L163D');
   const london = page.locator('.alpi-model-card').filter({has:page.locator('[data-open-model$="|LO41L163D"]')});
   assert.match(await london.locator('img').getAttribute('src'),/LO41L163D_F-400x600.jpg$/);
   await london.locator('[data-open-model]').click();
   assert.match(await page.locator('.alpi-photo-detail').innerText(),/indicative.*LO ELV163D CR/);
   assert.match(await page.locator('.alpi-price-panel').innerText(),/LO41L163DCR/);
+  const body=page.locator('.alpi-related-item').filter({hasText:'INC1L163D'});
+  await body.waitFor();
+  assert.match(await body.innerText(),/Corps hors tarif importé/);
+  assert.match(await body.locator('a').getAttribute('href'),/#page=10$/);
+  assert(await body.locator('input').isDisabled());
+  assert(await page.locator('.alpi-add').isDisabled());
   await page.locator('[data-alpi-finish=BR]').click();
   assert.match(await page.locator('.alpi-price-panel').innerText(),/LO41L163DBR/);
   assert.match(await page.locator('.alpi-photo-detail').innerText(),/indicative/);
