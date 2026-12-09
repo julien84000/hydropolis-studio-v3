@@ -92,3 +92,4 @@
 .alpi-official-families .btn[aria-pressed=true]{border-color:#886a45;background:#f3eadc;color:#352715}
 
 .alpi-doc-links{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:10px 0}.alpi-doc-links a{font-size:12px;font-weight:650;color:#355c49}
+.alpi-detail-visual-mode:not(:empty){padding:8px 0 2px}

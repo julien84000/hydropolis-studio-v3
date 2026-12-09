@@ -1,0 +1,60 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),zlib=require('node:zlib'),assert=require('node:assert/strict');
+const {test}=require('node:test');
+const media=require('../public/alpi-project-visual');
+const official=require('../public/official-media');
+const catalogue=JSON.parse(zlib.gunzipSync(fs.readFileSync(require.resolve('../public/catalog_alpi_supplier.json.gz'))));
+const chosen=catalogue.find(x=>x.reference==='LG14600POI');
+function guide(){
+ const sandbox={window:{HydroAlpiProjectVisual:media},URL,fetch:async p=>{try{const d=JSON.parse(fs.readFileSync(__dirname+'/../public'+p.split('?')[0],'utf8'));return {ok:true,json:async()=>d};}catch{return {ok:false,status:404};}}};
+ vm.runInNewContext(fs.readFileSync(require.resolve('../public/alpi-configurator.js'),'utf8'),sandbox);
+ return sandbox.window.HydroAlpiConfigurator;
+}
+test('Le Grand POI keeps the exact model chrome photograph but never claims the exact finish',async()=>{
+ const api=guide();await api.loadPhotos();
+ const group=api.makeGroups(catalogue).find(g=>g.variants.some(x=>x.reference===chosen.reference));
+ const photo=api.projectPhoto(chosen,group);
+ assert.equal(photo.image,'/alpi-model-media/lg14600-cr.webp');
+ assert.equal(photo.imageFinishMatch,'model-only');
+ assert.match(photo.alpiPhotoReference.replace(/\s/g,''),/^LG14600CR$/);
+ assert(!media.photoFields({kind:'model',match:'official-facade-preview',image:photo.image}).image);
+ const row={...chosen,...photo};assert(media.supports(row));assert.equal(media.view(row).scope,'model');
+ assert(media.setMode(row,'simulation'));assert.match(media.view(row).src,/finish=POI$/);
+ assert.match(media.view(row).caption,/non contractuel/);
+ assert.equal(row.image,photo.image);assert.equal(row.price,chosen.price);
+ assert.equal(row.reference,chosen.reference);assert.equal(row.finishCode,'POI');
+ assert(media.setMode(row,'photo'));assert.equal(media.view(row).src,photo.image);assert(!row.imageSimulation);
+ assert(!media.supports({...row,imageFinishMatch:'exact'}));
+ assert(!media.supports({...row,reference:'PO003POSMBO'}));
+ assert(!media.supports({...row,customImage:true}));
+ assert(official.allowed('/alpi-pdf-media/lo41861.webp',row));
+});
+test('Simulation accepts only photos on the Alpi asset host or known local catalogue paths',()=>{
+ for(const bad of ['https://localhost/a.jpg','https://alpirubinetterie.com:1111/wp-content/uploads/a.jpg','https://evil.alpirubinetterie.com/wp-content/uploads/a.jpg','/alpi-pdf-media/../../x.webp','https://alpirubinetterie.com/wp-content/uploads/a.jpg?url=http://localhost','https://alpirubinetterie.com/wp-content/uploads/f.pdf'])assert.equal(media.source(bad),'');
+ assert.equal(media.targetCode('OI'),'POI');
+ assert.equal(media.source('/alpi-pdf-media/lo41861.webp'),'/alpi-pdf-media/lo41861.webp');
+});
+test('Simulation endpoint uses Alpi palette and reuses a completed image',async()=>{
+ const express=require('express'),app=express();let renders=0;
+ require('../alpi-finish-server')(app,{readRemote:async()=>Buffer.from('test'),render:async(_,target)=>{
+  assert.equal(target.label,'Or anglais PVD');renders++;
+  return {ok:true,bytes:Buffer.from('generated-png')};
+ }});
+ const server=app.listen(0,'127.0.0.1');await new Promise(r=>server.once('listening',r));
+ try{
+  const path='http://127.0.0.1:'+server.address().port+'/api/alpi-finish-simulation';
+  const i='https://alpirubinetterie.com/wp-content/uploads/2022/09/LG14600_F-400x600.jpg';
+  assert.equal((await fetch(path+'?source=https://example.com/a.jpg&finish=POI')).status,400);
+  const u=path+'?source='+encodeURIComponent(i)+'&finish=POI';
+  const r=await fetch(u);assert.equal(r.status,200);assert.equal(r.headers.get('content-type'),'image/png');
+  assert.equal(await r.text(),'generated-png');
+  assert.equal(await (await fetch(u)).text(),'generated-png');assert.equal(renders,1);
+ }finally{await new Promise(r=>server.close(r));}
+});
+test('Sidebar import left no overlay control; purchase-conditions API remains untouched',()=>{
+ const app=fs.readFileSync(require.resolve('../public/app.js'),'utf8');
+ assert.doesNotMatch(app,/alpiPrivateImportBtn|choosePrivateAlpiImport/);
+ assert.match(app,/HydroAlpiProjectVisual\?\.mount/);
+ assert.match(app,/alpi\.caption/);
+ assert.match(app,/api\/purchase-conditions\/alpi/);
+});

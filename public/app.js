@@ -238,25 +238,8 @@ function updateUserBox(){
   if(!cloud.user){el.innerHTML="";return}
   const contact=[cloud.user.title,cloud.user.phone,cloud.user.email].filter(Boolean).join(" · ");
   el.innerHTML=`<div class="user-box-main"><b>${esc(cloud.user.name)}</b><small>@${esc(cloud.user.username)}${cloud.user.role==="admin"?" · Admin":""}</small>${contact?`<small>${esc(contact)}</small>`:""}</div>
-    ${cloud.user.role==="admin"?'<button class="tiny" id="alpiPrivateImportBtn">Importer les conditions Alpi</button>':''}
     <button class="tiny" id="logoutBtn">Déconnexion</button>`;
-  if($("#alpiPrivateImportBtn"))$("#alpiPrivateImportBtn").onclick=choosePrivateAlpiImport;
   $("#logoutBtn").onclick=()=>cloudLogout(true);
-}
-function choosePrivateAlpiImport(){
-  if(cloud.user?.role!=="admin")return;
-  const input=document.createElement("input");input.type="file";input.accept=".gz,application/gzip";
-  input.addEventListener("change",async()=>{
-    const file=input.files?.[0];if(!file)return;
-    if(file.size>16*1024 || !/\.gz$/i.test(file.name)){toast("Choisissez le fichier de conditions Alpi .gz.");return;}
-    if(!confirm("Enregistrer les conditions d’achat Alpi ? Les prix clients ne changeront pas."))return;
-    try{
-      await authRequest("/api/purchase-conditions/alpi",{method:"PUT",headers:{"Content-Type":"application/gzip"},body:file});
-      toast("Conditions d’achat Alpi enregistrées.");
-      setTimeout(()=>location.reload(),350);
-    }catch(e){toast(e.message||"Impossible d’enregistrer les conditions Alpi.");}
-  },{once:true});
-  input.click();
 }
 function updateCloudStatus(text=""){
   const el=$("#cloudProjectStatus");if(!el)return;
@@ -1676,7 +1659,7 @@ async function enrichSelectedPhoto(id,force=false){
       if(/recor/i.test(p.manufacturer||"") && p.category==="Bain")p.recorImageQualityVersion=2;
       if(/nicolazzi/i.test(p.manufacturer||""))p.nicolazziVisualVersion=2;
     }else if(keepAlpi){
-      p.imageStatus=p.image?"Photo de configuration conservée":"Photo officielle de cette finition non disponible";
+      p.imageStatus=window.HydroAlpiProjectVisual?.view(p)?.caption||(p.image?"Photo de configuration conservée":"Photo du modèle non disponible");
     }else if(!p.image&&!keepDornbracht){
       p.imageStatus="Photo fabricant indisponible";
     }
@@ -2654,11 +2637,17 @@ function normalizedRoomId(roomId){
   return roomById(roomId)?.id || state.rooms[0]?.id || roomId || "";
 }
 function applyConfiguredAlpiPhoto(record,selection){
-  const photo=selection?.imageFinishMatch==="exact"&&HydroOfficialMedia.allowed(selection.image,record)?selection.image:"";
-  Object.assign(record,{image:photo,images:photo?[photo]:[],pdfImage:photo,pdfImages:photo?[photo]:[],
-    remoteImageUrl:photo,remoteImages:photo?[photo]:[],imageSource:photo?selection.imageSource:"",
-    imageFinishMatch:photo?"exact":"missing",mediaVersion:HydroOfficialMedia.VERSION,imageSimulation:false,
-    imageStatus:photo?"Photo officielle · finition exacte":"Photo officielle de cette finition non disponible"});
+  const api=window.HydroAlpiProjectVisual;
+  const photo=api?.source(selection?.image);
+  const sameModel=['exact','model-only'].includes(selection?.imageFinishMatch);
+  if(photo&&sameModel)Object.assign(record,{
+    image:photo,images:[photo],pdfImage:photo,pdfImages:[photo],remoteImageUrl:photo,remoteImages:[photo],
+    imageSource:selection.imageSource,imageFinishMatch:selection.imageFinishMatch,imageStatus:selection.imageStatus,
+    alpiPhotoReference:selection.alpiPhotoReference,alpiPhotoMatch:selection.alpiPhotoMatch,mediaVersion:HydroOfficialMedia.VERSION
+  });
+  else Object.assign(record,{image:"",images:[],pdfImage:"",pdfImages:[],remoteImageUrl:"",remoteImages:[],imageSource:"",
+    imageFinishMatch:"missing",imageStatus:"Photo du modèle non disponible"});
+  api?.setMode(record,selection?.alpiVisualMode==="simulation"&&api.supports(record)?"simulation":"photo");
 }
 
 function createSelectedProductRecord(p,roomId,parentId=""){
@@ -4195,7 +4184,9 @@ function catalogThumbHtml(p,catalogVisual,finishLabel,favorite,img=null){
   return `<div class="catalog-thumb" data-ref="${esc(p.reference)}"><button type="button" class="favorite-toggle ${favorite?"active":""}" data-key="${esc(productKey(p))}" aria-label="Favori">${favorite?"♥":"♡"}</button>${catalogVisual?productImageFrameHtml(catalogVisual,p,p.reference,"catalog-cached-image"):`<div class="photo-missing"><b>Photo fabricant</b><br>${esc(finishLabel)}<br>à rechercher</div>${finishSwatchBadgeHtml(p)}`}${nicolazziHandlePreviewHtml(p,img)}</div>`;
 }
 function roomProductImageHtml(p){
-  return `<label data-id="${p.id}">${p.image?productImageFrameHtml(p.image,p,p.designation,"room-live-image"):"＋ Photo"}${nicolazziHandlePreviewHtml(p,{selectedHandle:p.nicolazziSelectedHandle})}<input class="prod-file" type="file" accept="image/*" hidden></label>`;
+
+  const src=window.HydroAlpiProjectVisual?.view(p)?.src||p.image;
+  return `<label data-id="${p.id}">${src?productImageFrameHtml(src,p,p.designation,"room-live-image"):"＋ Photo"}${nicolazziHandlePreviewHtml(p,{selectedHandle:p.nicolazziSelectedHandle})}<input class="prod-file" type="file" accept="image/*" hidden></label>`;
 }
 
 function migrateLegacySbordoniGroupedConfigurations(){
@@ -4560,6 +4551,31 @@ function hydrateAlpiDocuments(){
     if(changed)renderRooms();
   }).catch(error=>console.warn("[Alpi documents]",error));
 }
+const alpiPhotoHydrations=new WeakSet();
+function hydrateAlpiProjectPhotos(){
+  const guide=window.HydroAlpiConfigurator, api=window.HydroAlpiProjectVisual;
+  if(!guide||!api)return;
+  const catalog=catalogIndex.maker("Alpi");
+  if(!catalog.length)return;
+  const needsPhoto=p=>!p.customImage&&(!api.view(p)?.src||!["exact","model-only"].includes(p.imageFinishMatch));
+  const rows=(state.selected||[]).filter(p=>p.manufacturer==="Alpi"&&needsPhoto(p)&&!alpiPhotoHydrations.has(p));
+  if(!rows.length)return;
+  rows.forEach(p=>alpiPhotoHydrations.add(p));
+  void guide.loadPhotos().then(()=>{
+    const groups=new Map(guide.makeGroups(catalog).flatMap(g=>g.variants.map(row=>[row.reference,[row,g]])));
+    let changed=false;
+    for(const p of rows){
+      if(!state.selected.includes(p)||!needsPhoto(p))continue;
+      const pair=groups.get(p.reference);
+      if(!pair)continue;
+      const photo=guide.projectPhoto(pair[0],pair[1]);
+      if(!photo.image)continue;
+      applyConfiguredAlpiPhoto(p,photo);changed=true;
+    }
+    // Existing projects gain a photo without touching any price or saving over user edits.
+    if(changed){renderRooms();renderSelection();}
+  }).catch(e=>console.warn("[Alpi photos]",e));
+}
 function renderRooms(){
   // A supplier-media update must not tear down a card while its grip owns a pointer.
   // The drag controller flushes this deferred render after drop or cancellation.
@@ -4567,12 +4583,13 @@ function renderRooms(){
   try{
     if(migrateLegacySbordoniGroupedConfigurations())saveState();
     renderRoomsCore();
-    hydrateAlpiDocuments();
+    hydrateAlpiDocuments();hydrateAlpiProjectPhotos();
   }catch(e){
     renderRoomsFallback(e);
   }
   try{enhanceProductQuantities()}catch(e){console.warn("[V11.42 quantity enhancement]",e)}
   try{
+    window.HydroAlpiProjectVisual?.mount(state.selected,saveState,()=>{renderRooms();renderSelection();});
     window.HydroHotbathProjectVisual?.mount(state.selected,saveState,()=>{
       renderRooms();renderSelection();
     });
@@ -4969,6 +4986,8 @@ function productVisuals(p){
     if(view.src)add(view.src);
     return out;
   }
+  const alpi=window.HydroAlpiProjectVisual?.view(p);
+  if(alpi){if(alpi.src)add(alpi.src);return out;}
   // Original official images first.
   add(p.image);
   if(Array.isArray(p.images))p.images.forEach(add);
@@ -5002,6 +5021,8 @@ function boardVisualHtml(p){
   </div>`;
 }
 function hotbathDossierPhotoDisclaimer(p){
+  const alpi=window.HydroAlpiProjectVisual?.view(p);
+  if(!p.dossierImage&&alpi&&["simulation","model"].includes(alpi.scope))return `<div class="board-simulation-note">${esc(alpi.caption)}</div>`;
   const api=window.HydroHotbathFinishMedia;
   if(!api?.hotbath(p))return "";
   const view=api.view(p);
