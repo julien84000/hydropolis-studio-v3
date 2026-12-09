@@ -5,6 +5,7 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.HydroCatalanoGallery=api;})(typeof window==='object'?window:null,function(){
 'use strict';
 const GROUPS=Object.freeze({
+ 'Tonalità':{image:'https://www.catalano.it/wp-content/uploads/2025/04/CATALANO_Still_Tonalita.webp',url:'https://www.catalano.it/en/all-collections/tonalita/'}, 
  'Zero':{image:'https://www.catalano.it/wp-content/uploads/2025/04/CATALANO_sanitari_Zero_55_sospesi-2.webp',url:'https://www.catalano.it/en/all-collections/zero/'},
  'Sfera':{image:'https://www.catalano.it/wp-content/uploads/2025/04/CATALANO_Sfera_55-sospesi.webp',url:'https://www.catalano.it/en/all-collections/sfera/'},
  'Elice':{image:'https://www.catalano.it/wp-content/uploads/2026/05/CATALANO_Elice_Set_01_generale.webp',url:'https://www.catalano.it/en/all-collections/elice/'},
