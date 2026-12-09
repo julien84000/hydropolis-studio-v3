@@ -14,7 +14,7 @@
 - Tests : test Chromium isolé ajouté pour vérifier l'eager/high priority et l'URL Chrome exacte de la vignette active, sans accès à un projet client. À lancer en CI après le push. Pas de mesure après sur Render : cette branche n'est ni fusionnée ni déployée.
 - Aucun projet client modifié, aucun test de charge, aucune modification du forfait Render.
 
-**Prochaine action exacte :** pousser le correctif et ce relevé, vérifier le workflow navigateur Chromium et les validations de PR ; ensuite demander l'autorisation de Julien avant toute fusion ou publication. Après feu vert seulement, reprendre les mesures froides/chaudes en production et comparer le délai de la première vignette et des photos exactes.
+**PR ouverte :** https://github.com/julien84000/hydropolis-studio-v3/pull/169. Commit de code et mesures : 568faf197efb75ec5df0e5e62a35313893cf42cd. Workflow Chromium et validations PR : en attente au moment de cette mise à jour.\n\n**Prochaine action exacte :** attendre les validations GitHub et lire les logs Chromium ; corriger tout échec, actualiser la PR et son relevé. Ensuite demander l'autorisation de Julien avant toute fusion ou publication. Après feu vert seulement, reprendre les mesures froides/chaudes en production et comparer le délai de la première vignette et des photos exactes.
 
 ## Historique et mesures originales
 
