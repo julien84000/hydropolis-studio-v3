@@ -19,29 +19,37 @@ function imageCode(url){
  return dashed?dashed[1]+dashed[2]+dashed[3]:'';
 }
 const cleanRow=row=>row?.manufacturer==='Catalano'&&/^\d{10}$/.test(String(row.reference||''))&&row.base&&row.collection&&row.category;
+const officialProduct=url=>/^https:\/\/www\.catalano\.it\/(?:en\/products|prodotti)\/[^?#]+\/$/.test(String(url||''));
+const sharedBases={'051170':'051150','051175':'051155','011170':'011150'};
 function verify(value,row,scope){
  if(!value||!cleanRow(row)||!trustedImage(value.image))return null;
  if(value.collection!==row.collection||value.category!==row.category||value.base!==row.base)return null;
  if(scope==='exact'){
   if(value.reference!==row.reference||imageCode(value.image)!==row.reference)return null;
+ }else if(scope==='shared'){
+  const sourceBase=sharedBases[row.base];
+  if(!sourceBase||row.category!=='WC'||value.reference!==row.reference||
+   value.sourceReference!==sourceBase+row.reference.slice(6)||imageCode(value.image)!==value.sourceReference||
+   !officialProduct(value.productUrl))return null;
  }else if(scope==='model'){
   if(!String(value.reference).startsWith(row.base))return null;
   if(value.verifiedTile){
    // Manufacturer server binds this photo to a single product tile whose
    // data-codes all share this base + category + collection. Finishes remain
    // indicative; collection hero photographs are not accepted.
-   if(imageCode(value.image)||!/^https:\/\/www\.catalano\.it\/en\/products\/[^?#]+\/$/.test(String(value.productUrl||'')))return null;
+   if(imageCode(value.image)||!officialProduct(value.productUrl))return null;
    const name=decodeURIComponent(new URL(value.image).pathname.split('/').pop()).toUpperCase();
    if(/^(?:CATALANO[_-]|SET[_-])/.test(name))return null;
   }else if(imageCode(value.image)!==value.reference)return null;
  }else return null;
- return {src:value.image,image:value.image,scope,sourceReference:value.reference,productUrl:value.productUrl||''};
+ return {src:value.image,image:value.image,scope,sourceReference:value.sourceReference||value.reference,productUrl:value.productUrl||''};
 }
 function get(row){
  if(!cleanRow(row))return {src:'',scope:'missing'};
  const collection=cached.get(row.collection);
  if(!collection)return {src:'',scope:'missing'};
  return verify(collection.exact?.[row.reference],row,'exact')||
+  verify(collection.shared?.[row.reference],row,'shared')||
   verify(collection.models?.[row.base+'|'+row.category],row,'model')||
   {src:'',scope:'missing'};
 }

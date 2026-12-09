@@ -94,7 +94,7 @@ function open(initial,roomId,rows,onAdd,photoResolver,photoLoader){
    const p=variants.find(v=>v.reference===reference)||variants[0];
    const meta=root?.HydroCatalanoAccessories?.compatible?.(p,all)||{kind:'',groups:[],warnings:[],included:[]};
    const image=getImage(p),label=(p.designation||p.originalDescription||p.reference);
-   const sourceImage=image.src?'<img src="'+esc(image.src)+'" alt="Photo produit Catalano '+esc(p.reference)+'" loading="lazy">':
+   const sourceImage=image.src?'<img src="'+esc(image.src)+'" alt="Photo produit Catalano '+esc(p.reference)+'" loading="eager" decoding="async">':
     '<span class="catalano-no-product-photo">Visuel produit indisponible</span>';
    const accessoryUI=meta.kind==='wc'?'<div class="galassia-accessories catalano-accessories">'+
     '<h4>WC · abattant et fixation à prévoir</h4>'+
@@ -117,6 +117,7 @@ function open(initial,roomId,rows,onAdd,photoResolver,photoLoader){
    $('.catalano-selection').innerHTML='<div class="galassia-photo">'+sourceImage+'</div>'+
     '<div class="galassia-image-note">'+(image.scope==='exact'?
       'Photo fabricant de la référence '+esc(p.reference):
+      image.scope==='shared'?'Visuel utilisé par Catalano pour cette finition · photo partagée entre variantes':
       image.scope==='model'?'Photo du même modèle '+esc(p.base)+' · finition indicative':
       'Aucune photo correspondant à ce produit n’est vérifiée')+'</div>'+
     '<span class="galassia-eyebrow">'+esc(p.collection)+' · '+esc(p.category)+'</span>'+
@@ -138,7 +139,15 @@ function open(initial,roomId,rows,onAdd,photoResolver,photoLoader){
       '<a href="'+esc(p.manufacturerUrl)+'" target="_blank" rel="noopener noreferrer">Voir la collection chez Catalano</a>':'')+
     '</div>'+accessoryUI+
     '<button type="button" class="galassia-add catalano-add">Ajouter cette configuration au projet</button>';
-   $('.catalano-variant').onchange=e=>{reference=e.target.value;extras={};refresh();};
+   const detail=$('.catalano-selection');
+   const img=detail.querySelector('.galassia-photo img');
+   if(img)img.addEventListener('error',()=>{
+    const photo=detail.querySelector('.galassia-photo');
+    if(!photo?.contains(img))return;
+    photo.innerHTML='<span class="catalano-no-product-photo">Impossible de charger la photo fabricant</span>';
+    detail.querySelector('.galassia-image-note').textContent='Le lien photo fabricant est temporairement indisponible.';
+   },{once:true});
+   $('.catalano-variant').onchange=e=>{reference=e.target.value;extras={};refresh();detail.scrollTop=0;};
    $$('.catalano-accessory-select').forEach(select=>select.onchange=e=>{
     extras[e.target.dataset.accessory]=e.target.value;selection();
    });
@@ -192,7 +201,7 @@ function open(initial,roomId,rows,onAdd,photoResolver,photoLoader){
    }).join(''):(query?'<p class="galassia-empty">Aucun modèle ne correspond à votre recherche.</p>':
     '<p class="galassia-empty">Aucune référence tarifée dans cette rubrique.</p>');
    $$('[data-catalano-model]').forEach(button=>button.onclick=()=>{
-    model=button.dataset.catalanoModel;reference='';extras={};selection();
+    model=button.dataset.catalanoModel;reference='';extras={};selection();$('.catalano-selection').scrollTop=0;
     $$('.galassia-model').forEach(el=>el.classList.toggle('active',el.dataset.catalanoModel===model));
    });
    selection();
