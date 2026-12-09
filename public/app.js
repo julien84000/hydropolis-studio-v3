@@ -4175,8 +4175,10 @@ function finishSwatchBadgeHtml(p){
 function productImageFrameHtml(src,p,alt="",imgClass=""){
   const cls=String(imgClass||"").trim();
   const classAttr=cls?` class="${esc(cls)}"`:"";
+  const fallback=p?.manufacturer==="Alpi"&&!p.customImage?window.HydroAlpiProjectVisual?.fallbackUrl(src):"";
+  const backupAttr=fallback?` data-alpi-photo-backup="${esc(fallback)}" onerror="if(this.dataset.alpiPhotoBackup){var next=this.dataset.alpiPhotoBackup;delete this.dataset.alpiPhotoBackup;this.src=next;}"`:"";
   return `<div class="product-visual-frame">
-    <img src="${esc(src)}" alt="${esc(alt||p?.designation||p?.reference||"")}"${classAttr} referrerpolicy="no-referrer" decoding="async"${cls.includes("catalog")?' loading="lazy"':''}>
+    <img src="${esc(src)}"${backupAttr} alt="${esc(alt||p?.designation||p?.reference||"")}"${classAttr} referrerpolicy="no-referrer" decoding="async"${cls.includes("catalog")?' loading="lazy"':''}>
     ${finishSwatchBadgeHtml(p)}
   </div>`;
 }
@@ -4325,6 +4327,9 @@ function renderRoomsCore(){
  $$(".hotbath-sim-selected").forEach(b=>b.onclick=()=>simulateHotbathFinishForProduct(b.dataset.id,b));
  $$(".room-live-image").forEach(img=>{
    img.onerror=()=>{
+     if(img.dataset.alpiPhotoBackup){
+       const backup=img.dataset.alpiPhotoBackup;delete img.dataset.alpiPhotoBackup;img.src=backup;return;
+     }
      const label=img.closest("label");
      if(label){
        img.remove();

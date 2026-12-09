@@ -338,14 +338,16 @@
     function retryOfficialImages(){
       for(const img of content.querySelectorAll('img[data-alpi-remote]:not([data-alpi-wired])')){
         img.dataset.alpiWired='1';
-        img.addEventListener('error',()=>{
+        const onError=()=>{
           const path=trustedUrl(img.dataset.alpiRemote);
           if(path&&!img.dataset.proxied){img.dataset.proxied='1';img.src='/api/image-proxy?url='+encodeURIComponent(path);return;}
           if(img.closest('.alpi-collection-card')){img.hidden=true;return;}
           const parent=img.parentElement;
           img.remove();
           if(parent)parent.insertAdjacentText('afterbegin','Photo fabricant indisponible · référence conservée');
-        });
+        };
+        img.addEventListener('error',onError);
+        if(img.complete&&!img.naturalWidth)onError();
       }
     }
     const renderCollections = () => {

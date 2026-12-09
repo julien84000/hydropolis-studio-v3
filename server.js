@@ -40,7 +40,9 @@ app.use(async(req,res,next)=>{
 const requestBuckets=new Map();
 function requestLimit(max,windowMs){
   return (req,res,next)=>{
-    const key=`${req.path}:${req.ip||req.socket.remoteAddress||"unknown"}`;
+    // Express strips the mounted route from req.path inside middleware. Keep
+    // image requests from consuming the simulation (or authentication) budget.
+    const key=`${req.baseUrl||""}${req.path}:${req.ip||req.socket.remoteAddress||"unknown"}`;
     const now=Date.now(),old=requestBuckets.get(key);
     if(requestBuckets.size>10000){
       for(const [k,b] of requestBuckets)if(b.until<=now)requestBuckets.delete(k);

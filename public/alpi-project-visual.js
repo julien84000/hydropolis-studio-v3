@@ -53,8 +53,8 @@ function view(p){
  if(p.customImage)return {src,caption:'Photo personnalisée',scope:'custom'};
  if(p.alpiVisualMode==='simulation'&&supports(p))return {src:urlFor(p),original:src,caption:'Simulation de finition · rendu indicatif non contractuel',scope:'simulation'};
  const exact=p.imageFinishMatch==='exact';
- const shown=src.startsWith('/')?src:'/api/image-proxy?url='+encodeURIComponent(src);
- return {src:shown,original:src,caption:exact?'Photo fabricant · finition exacte':'Photo du modèle · finition illustrative',scope:exact?'exact':'model'};
+ // Start with the same direct image as the catalogue grid. Proxying is only a fallback.
+ return {src,original:src,caption:exact?'Photo fabricant · finition exacte':'Photo du modèle · finition illustrative',scope:exact?'exact':'model'};
 }
 function setMode(p,mode){
  if(!alpi(p)||!['photo','simulation'].includes(mode)||(mode==='simulation'&&!supports(p)))return false;
@@ -62,6 +62,10 @@ function setMode(p,mode){
  return true;
 }
 const pending=new Set();
+function fallbackUrl(value){
+ const trusted=source(value);
+ return trusted.startsWith('https://')?'/api/image-proxy?url='+encodeURIComponent(trusted):'';
+}
 function mount(selected,save,refresh){
  if(!root?.document)return;
  const byId=new Map((selected||[]).filter(alpi).map(p=>[String(p.id),p]));
@@ -104,5 +108,5 @@ function mount(selected,save,refresh){
   }
  }
 }
-return {alpi,source,targets,targetCode,photoFields,view,supports,urlFor,setMode,mount};
+return {alpi,source,targets,targetCode,photoFields,view,fallbackUrl,supports,urlFor,setMode,mount};
 });
