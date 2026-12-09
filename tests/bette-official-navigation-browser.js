@@ -29,8 +29,8 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   await modal.locator('[data-bette-family="baths"]').click();
   await modal.locator('[data-bette-facet="baignoires-ilot"]').click();
   assert.equal(await modal.locator('.brand-category-grid .bette-family-card').count(),8);
-  assert.equal(await modal.locator('[data-bette-group]').count(),7);
-  assert.match(await modal.locator('[data-bette-unpriced]').innerText(),/BetteLux Oval Couture/);
+  assert.equal(await modal.locator('[data-bette-group]').count(),8);
+  assert.equal(await modal.locator('[data-bette-unpriced]').count(),0);
   assert.match(await modal.locator('.bette-section-heading img').getAttribute('src'),/Freistehende-Badewanne/);
   await modal.locator('[data-bette-group="bettestarlet-oval-silhouette"]').click();
   assert.deepEqual(await modal.locator('#bcGroup option').evaluateAll(options=>options.map(x=>x.value)),['bettestarlet-oval-silhouette']);
@@ -48,6 +48,24 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   const dimensions=await modal.locator('#bcDim option').allTextContents();
   assert.ok(dimensions.some(x=>x.includes('900 mm')));
   assert.ok(dimensions.every(x=>!x.includes('1600 mm')&&!x.includes('1800 mm')));
+  await modal.locator('.brand-config-close').click();
+  for(const [reference,cover,basePrice,coverPrice] of [['3466-000TX','B804-852',2584,10376],['A220-000HLW1,TX','B805-853',861,5404]]){
+   await page.evaluate(async reference=>window.HydroBetteConfigurator.open({manufacturer:'Bette',reference},state.rooms[0].id),reference);
+   await modal.locator('[data-bette-restore]').click();
+   assert(await modal.locator('.brand-config-confirm').isDisabled());
+   await modal.locator('[data-bette-accessory="upholstery"]').selectOption(cover);
+   assert(!(await modal.locator('.brand-config-confirm').isDisabled()));
+   await modal.locator('.brand-config-confirm').click();
+   await page.waitForFunction(ref=>state.selected.some(p=>p.reference===ref),reference);
+   const saved=await page.evaluate(({reference,cover})=>({base:state.selected.find(p=>p.reference===reference),cover:state.selected.find(p=>p.reference===cover),quote:quoteRows().filter(r=>r.reference===reference||r.reference===cover).map(r=>r.reference)}),{reference,cover});
+   assert.equal(saved.base.price,basePrice);assert.equal(saved.cover.price,coverPrice);
+   assert.equal(saved.base.betteConfiguration.accessories.upholstery,cover);
+   assert(saved.quote.includes(reference)&&saved.quote.includes(cover));
+   await page.evaluate(async ref=>window.HydroBetteConfigurator.open(state.selected.find(p=>p.reference===ref),state.rooms[0].id),reference);
+   await modal.locator('[data-bette-restore]').click();
+   assert.equal(await modal.locator('[data-bette-accessory="upholstery"]').inputValue(),cover);
+   await modal.locator('.brand-config-close').click();
+  }
   console.log('Bette France : huit baignoires îlot, vide sans faux repli, retour au filtre et dimensions exactes de BetteUltra 700–900.');
  }catch(e){console.error(logs.slice(-3000));throw e;}
  finally{await browser?.close();server.kill();fs.rmSync(dir,{recursive:true,force:true});}

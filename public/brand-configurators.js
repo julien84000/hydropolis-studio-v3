@@ -410,7 +410,7 @@
   }
   const BETTE_ACCESSORY_GROUPS=Object.freeze({
     handles:'Poignées',frame:'Rebords relevés',whirl:'Système balnéo',tubpillow:'Coussins de baignoire',
-    spillover:'Vidage et trop-plein',mountsupport:'Aides à l’installation',sealing:'Étanchéité'
+    upholstery:'Habillage tissu obligatoire',spillover:'Vidage et trop-plein',mountsupport:'Aides à l’installation',sealing:'Étanchéité'
   });
   const BETTE_DRAIN_PHOTOS=new Set('B524 B525 B568 B577 B580 B581 B594 B597 B598 B599 B600 B601 B602 B603 B604 B605 B606 B607 B616 B631 B637 B638 B640 B641 B642 B643'.split(' '));
   const betteDrainPhoto=reference=>{
@@ -514,10 +514,10 @@
       if(key==='mountsupport')return '<fieldset class="bette-swatch-panel"><legend>'+esc(label)+'</legend>'+
         choices.map(code=>'<label class="brand-accessory-option"><input type="checkbox" data-bette-accessory="'+key+'" value="'+esc(code)+'"'+(plan.selected[key].includes(code)?' checked':'')+'>'+esc(display(data.items[code]))+'</label>').join('')+
         (plan.whirl?'<p>Pieds inclus dans le système balnéo.</p>':'')+'</fieldset>';
-      return '<label>'+esc(label)+'<select data-bette-accessory="'+key+'">'+option('','Aucun',plan.selected[key]||'')+
+      return '<label>'+esc(label)+'<select data-bette-accessory="'+key+'">'+option('',key==='upholstery'?'Choisir le tissu obligatoire':'Aucun',plan.selected[key]||'')+
         choices.map(code=>option(code,display(data.items[code]),plan.selected[key]||'')).join('')+'</select>'+(key==='spillover'?'<small>Vidage non inclus hors système balnéo.</small>':'')+'</label>';
     };
-    return [[3,'Équipement',['handles','frame','whirl','tubpillow']],[4,'Drainage',['spillover']],[5,'Installation',['mountsupport','sealing']]]
+    return [[3,'Équipement',['upholstery','handles','frame','whirl','tubpillow']],[4,'Drainage',['spillover']],[5,'Installation',['mountsupport','sealing']]]
       .filter(([, ,keys])=>keys.some(key=>Object.hasOwn(plan.model.categories,key)))
       .map(([step,label,keys])=>'<section class="recor-config-section"><div class="recor-config-title"><b>'+step+'. '+esc(label)+'</b><span>Tarif Bette France 2027 HT</span></div><div class="v1146-field-grid">'+keys.filter(key=>Object.hasOwn(plan.model.categories,key)).map(control).join('')+'</div></section>').join('');
   }
@@ -558,7 +558,7 @@
     };
     const fetchExactBetteImage=(g,v)=>{
       const helper=root.HydroBetteExactRenders,ref=String(v?.reference||'');
-      if(!ref||!helper?.find||exactImages.has(ref))return;
+      if(!ref||v?.requiredAccessoryCategories?.includes('upholstery')||!helper?.find||exactImages.has(ref))return;
       exactImages.set(ref,null);
       void helper.find(v).then(result=>{
         if(!result)return;
@@ -715,12 +715,14 @@
       fetchBettePicture(g,visualVariant);
       fetchExactBetteImage(g,visualVariant);
       const confirm=overlay.querySelector('.brand-config-confirm');
-      confirm.disabled=!exact||tariff.pending;
+      confirm.disabled=!exact||tariff.pending||!!exact.requiredAccessoryCategories?.some(key=>!accessoryPlan?.selected[key]);
+      if(exact?.requiredAccessoryCategories?.some(key=>!accessoryPlan?.selected[key]))overlay.querySelector('.recor-config-error').textContent='Choisissez l’habillage tissu obligatoire avant l’ajout.';
       confirm.onclick=()=>{try{
         const selected=rows.find(v=>v.reference===draft.reference)||exact;if(!selected)throw new Error('Référence Bette introuvable.');
         const selectedTariff=betteTariffStatus(selected);
         if(selectedTariff.pending)throw new Error('Tarif 2027 non confirmé pour cette référence.');
         const plan=betteAccessoryChoices(accessoryData,g.id,selected,accessoryDraft);
+        if(selected.requiredAccessoryCategories?.some(key=>!plan?.selected[key]))throw new Error('Choisissez l’habillage tissu obligatoire avant l’ajout.');
         const orderReference=plan?.orderReference||betteOrderReference(selected);
         if(!orderReference)throw new Error('Référence de commande Bette à confirmer. Les références sur mesure ne sont pas composées en EDI.');
         const colorChoice=betteColorChoice(selected);

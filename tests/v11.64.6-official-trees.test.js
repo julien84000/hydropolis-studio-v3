@@ -7,7 +7,7 @@ vm.runInNewContext(fs.readFileSync(path.join(publicRoot,'bette-official-navigati
 vm.runInNewContext(fs.readFileSync(path.join(publicRoot,'brand-configurators.js'),'utf8'),ctx);
 const api=ctx.window.HydroBrandCatalogs;
 
-test('Official Bette main sections, French faceted links and original 62,264 priced variants are preserved',()=>{
+test('Official Bette main sections, French faceted links and 62,457 priced variants including Couture are available',()=>{
  const tree=api.betteTree;
  assert.deepEqual(Array.from(tree,x=>x.name),['Baignoires','Receveurs de douche','Vasques','Équipement et encastrement','Gammes design','Nouveautés']);
  for(const t of tree)assert.match(t.url,/^https:\/\/www\.my-bette\.com\/fr\/produits\//);
@@ -15,11 +15,11 @@ test('Official Bette main sections, French faceted links and original 62,264 pri
  assert.equal(tree[1].sections.map(s=>s.name).join(','),'Type,Forme');
  assert.equal(tree[2].sections.map(s=>s.name).join(','),'Type,Forme');
  const data=load('Bette');
- assert.equal(data.groups.length,93);
- assert.equal(data.groups.reduce((sum,g)=>sum+g.variants.length,0),62264);
+ assert.equal(data.groups.length,95);
+ assert.equal(data.groups.reduce((sum,g)=>sum+g.variants.length,0),62457);
  const by={};for(const g of data.groups){const type=api.betteType(g);by[type]=(by[type]||0)+1;}
  console.log('BETTE_OFFICIAL_TYPE_COVERAGE',JSON.stringify({by,examples:data.groups.slice(0,28).map(g=>({id:g.id,family:g.family,category:g.category,variantCategory:g.variants[0]?.category,kind:api.betteType(g)}))}));
- assert.equal(Object.values(by).reduce((a,b)=>a+b,0),93,'no Bette tariff group hidden');
+ assert.equal(Object.values(by).reduce((a,b)=>a+b,0),95,'no Bette tariff group hidden');
  const basin=data.groups.find(g=>g.id==='betteaqua-vasque-a-encastrer');
  assert.equal(api.betteFacetMatches(basin,'vasques-a-encastrer'),true);
  assert.equal(api.betteFacetMatches(basin,'vasques-a-poser'),false);

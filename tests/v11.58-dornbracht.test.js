@@ -33,7 +33,7 @@ test('Dornbracht photos are resolved only from the official Dornbracht domain',(
   assert.match(mediaSource,/dornbracht:\['dornbracht\.com'\]/);
   assert.match(appSource,/Gessi\|Dornbracht/);
   const eligibility=appSource.match(/function automaticImageEligible\(p\)\{[\s\S]{0,500}/)?.[0]||'';
-  assert.match(eligibility,/\|Dornbracht(?:\||\))/);
+  assert.doesNotMatch(eligibility,/Dornbracht/);
   assert.match(eligibility,/\$\/i\.test\(String\(p\.manufacturer/);
 });
 

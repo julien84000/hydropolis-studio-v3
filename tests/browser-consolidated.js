@@ -1003,14 +1003,35 @@ const check=(name,value)=>{assert(value,name);report.checks.push(name);};
     await page.locator('#brandConfigurator [data-bette-family="baths"]').click();
     check('Bette : filtres officiels Type, Forme et Fonction disponibles',
       await page.locator('#brandConfigurator .brand-official-facets h3').allTextContents().then(a=>['Type','Forme','Fonction'].every(x=>a.includes(x))));
-    check('Bette : aucune classification fictive des variantes comme officielles',
-      await page.locator('#brandConfigurator .brand-note').first().innerText().then(x=>x.includes('aucune correspondance')));
+    check('Bette : chaque carte configurable appartient à un modèle de la liste France',
+      await page.evaluate(()=>{
+        const nav=window.HydroBetteOfficialNavigation;
+        const listed=new Set(nav.categories.baths.models);
+        const cards=[...document.querySelectorAll('#brandConfigurator .brand-category-grid [data-bette-group]')];
+        return cards.length>0&&cards.every(card=>{
+          const id=card.dataset.betteOfficialModel;
+          return listed.has(id)&&nav.models[id]?.hits.includes(card.dataset.betteGroup);
+        })&&!!document.querySelector('#brandConfigurator [data-bette-unclassified]');
+      }));
     await page.locator('#brandConfigurator [data-bette-facet="baignoires-ilot"]').click();
     check('Bette : vraie navigation interne catégorie puis type',
       await page.locator('#brandConfigurator [data-bette-back="sections"]').count()===1&&
       await page.locator('#brandConfigurator .brand-category-grid [data-bette-group]').count()>0);
-    check('Bette : pas de filtre de type inventé si le tarif est non renseigné',
-      await page.locator('#brandConfigurator .brand-note').first().innerText().then(x=>x.includes('sans prétendre à un filtrage exact')));
+    const betteFreestanding=await page.locator('#brandConfigurator .brand-category-grid .bette-family-card').evaluateAll(cards=>
+      cards.map(card=>({name:card.querySelector('b')?.textContent,group:card.dataset.betteGroup||'',
+        unpriced:card.hasAttribute('data-bette-unpriced'),tag:card.tagName,href:card.getAttribute('href')||''})));
+    check('Bette : le filtre îlot affiche uniquement les huit modèles attendus',
+      JSON.stringify(betteFreestanding.map(card=>card.name))===JSON.stringify([
+        'BetteArt','BetteLoft Ornament','BetteLux Oval Couture','BetteLux Oval Silhouette',
+        'BetteLux Shape','BettePond Silhouette','BetteStarlet Oval Silhouette','BetteSuno Oval']));
+    check('Bette : les huit modèles îlot sont configurables, Couture compris',
+      betteFreestanding.every(card=>!card.unpriced&&!!card.group&&card.tag==='BUTTON'));
+    await page.locator('#brandConfigurator [data-bette-group="bettelux-oval-couture"]').click();
+    check('Bette Couture : habillage requis avant ajout',await page.locator('#brandConfigurator .brand-config-confirm').isDisabled());
+    await page.locator('#brandConfigurator [data-bette-accessory="upholstery"]').selectOption('B804-852');
+    check('Bette Couture : tissu compatible sélectionné permet ajout',!(await page.locator('#brandConfigurator .brand-config-confirm').isDisabled()));
+    check('Bette Couture : trois tissus tarifés',await page.locator('#brandConfigurator [data-bette-accessory="upholstery"] option').count()===4);
+    await page.locator('#brandConfigurator .bette-back-to-families').click();
     await page.locator('#brandConfigurator [data-bette-back="sections"]').click();
     await page.locator('#brandConfigurator [data-bette-back="families"]').click();
     await page.locator('#brandConfigurator [data-bette-family="design"]').click();
@@ -1311,3 +1332,4 @@ const check=(name,value)=>{assert(value,name);report.checks.push(name);};
   }catch(e){report.failure=e.stack;console.error(JSON.stringify(report,null,2));process.exitCode=1;}
   finally{fs.writeFileSync(path.join(root,baseline?'../audit/browser-baseline-11560.json':process.env.PROFILE_ONLY?'../audit/profile-validation.json':'docs/browser-validation.json'),JSON.stringify(report,null,2)+'\n');await browser?.close();server.kill();fs.rmSync(dir,{recursive:true,force:true});}
 })();
+
