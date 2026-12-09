@@ -22,14 +22,29 @@
 - Aucun test n’a été lancé à cette étape ; aucun code applicatif n’a été modifié.
 - Pas de contrôle de couverture référence/photo/accessoire effectué à ce stade. Pas de PR, fusion ou déploiement.
 
+## Audit catalogue et médias — 9 décembre 2026
+
+- Lecture en lecture seule depuis `main` (base `5bc73015a37b99e8160ae4b2a77a4d47d5108473`).
+- Tarif Alpi : 3 041 lignes, 3 041 références uniques et 1 314 bases de modèles. Le fichier ne contient aucune photo par ligne. Tous les prix sont HT ; `purchaseDiscount=55` sur les lignes.
+- Source tarifaire déclarée : « ALPI Tarif général France · 1er mars 2025 ». La page officielle de téléchargement liste le Catalogue Général 2025 et les brochures Samon, Roman et Steel'e 2026 ; aucune grille 2026 n’a été identifiée dans les sources consultées. L’interface affiche le millésime 2025.
+- Index officiel des produits : 821 fiches avec une image chacune. Le rapprochement exact donne 356 références tarifaires ayant une fiche au même SKU ; après dédoublonnage prudent, 342 ont une image non ambiguë (337 par identifiant fabricant + référence, 5 par référence seule avec une image unique). 14 références restent ambiguës ; aucune image ne sera choisie pour elles. Les 117 rapprochements par base modèle seulement ne serviront pas d’image.
+- Exemple : `AC126CR` → `AC 126 CR` (image officielle exacte). `AC126BR` n’a pas de photo exacte dans l’index ; la photo Chrome n’est jamais utilisée pour le vieux bronze.
+- Corps/façades : 21 tables officielles dans `alpi_rough_in_sources.json`. Huit contiennent une référence modèle liée et un corps tarifé ; aucune collision de corps n’est observée parmi les correspondances importées. Les relations sont proposées comme compatibles et restent optionnelles. Sans relation vérifiée, l’utilisateur doit confirmer manuellement les besoins avant l’ajout.
+- `public/catalog_manifest.json` charge déjà `alpi_catalog_2025.json` (3 041 lignes) dans le catalogue et les filtres. Le manque identifié était l’absence du parcours Alpi.
+- Sources officielles : [catalogues Alpi](https://alpirubinetterie.com/fr/download/), [produits Alpi](https://alpirubinetterie.com/fr/produits/) et Catalogue Général 2025. Les brochures 2026 de nouveautés ne fournissent pas, dans les éléments repérés, une nouvelle grille de prix France.
+
+## Implémentation sur la branche
+
+- Version de travail : V11.64.112. La production n’a pas changé et reste V11.64.111.
+- Nouveau parcours : filtres collection/catégorie/recherche, grille paginée de modèles, choix de finition/référence exacte, prix HT du tarif 2025 et ajout au projet.
+- Les photos sont chargées en différé. Elles ne s’affichent qu’avec une référence exacte et un identifiant officiel concordant, ou si cette référence n’a qu’une seule image officielle. L’absence de photo n’empêche pas d’utiliser le tarif.
+- Étape « Vérifier les corps et façades » avant ajout : seules les relations provenant des tables Alpi sont affichées ; les composants ne sont jamais ajoutés automatiquement. Si la table ne confirme rien ou ne répond pas, l’ajout exige une confirmation manuelle.
+- Ajout des éléments liés au produit en tant que composants accessoires, avec lien au produit principal ; aucun projet client n’a été ouvert ou modifié.
+- Fichiers applicatifs modifiés : `public/alpi-configurator.js` (nouveau), `public/alpi-configurator.css` (nouveau), `public/app.js` (launcher et ajout), `public/index.html` (chargement CSS/JS), `package.json` (version).
+- Fichier de passation : `docs/reprise-alpi.md`, tenu à jour sur la branche. Branche : https://github.com/julien84000/hydropolis-studio-v3/tree/feat/alpi-configurator-2026-12-09
+- Tests automatiques et parcours navigateur : non lancés. Revue statique du câblage et des règles effectuée ; le parcours réel dans l’application reste à vérifier.
+- Pas de fusion ni déploiement.
+
 ## Prochaine action exacte
 
-Mesurer la couverture entre les 3 041 références tarifaires et les 821 fiches officielles ; comparer normalisations de références sans fusionner des variantes ; vérifier les finitions par collection au catalogue officiel 2025 et dans les brochures officielles 2026 ; établir les relations sûres entre articles encastrés et leurs corps/components depuis les 21 tables. Ensuite, implémenter l’interface Alpi à partir des données déjà présentes, en gardant les prix clairement datés 2025 tant qu’aucun tarif plus récent n’est fourni ou trouvé.
-
-
-### Précision sur les doublons de l’index photo
-
-- L’index officiel répète parfois une même référence avec plusieurs fiches/images. Après dédoublonnage par référence et rapprochement avec `officialProductId`, 342 références tarifaires disposent d’une image officielle non ambiguë (337 par ID fabricant, 5 par référence seule avec une seule image). 14 références restent ambiguës malgré le même code : aucune image ne sera montrée pour celles-ci.
-- Le tarif et l’interface restent disponibles indépendamment du chargement de l’index photo.
-- Contrôle corps/face : les 21 tables n’ont aucun conflit de corps pour une même base parmi les compatibilités importées ; 8 tables seulement ont un corps tarifé et une base liée au tarif. Les relations sont facultatives dans l’UI et les cas non documentés sont signalés sans inventer de compatibilité.
-- Inspection de l’application : `public/catalog_manifest.json` charge déjà `alpi_catalog_2025.json` (3 041 lignes). L’entrée Alpi existe donc dans les filtres/catalogue ; le manque est l’absence de parcours de configuration Alpi dans l’interface.
+Ouvrir une PR de revue sur `main`, inclure les limites de tarif 2025 et de photos/compatibilités non couvertes, puis vérifier le parcours dans un aperçu de branche si un environnement de prévisualisation est disponible. Ne pas fusionner ni déployer avant le feu vert de Julien.

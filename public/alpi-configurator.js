@@ -129,7 +129,7 @@
     const state = {
       view: initialGroup ? 'detail' : 'grid', groupKey:initialGroup?.key || '', selectedRef:initial?.reference || '',
       collection:initialGroup?.collection || '', category:'', query:'', checked:false, related:[], error:'', busy:false,
-      relatedSelected:new Set(), relatedRefs:new Map()
+      relatedSelected:new Set(), relatedRefs:new Map(), manualAck:false, checkFailed:false
     };
 
     const overlay = document.createElement('div');
@@ -196,6 +196,8 @@
       state.checked = false;
       state.related = [];
       state.relatedSelected.clear();
+      state.manualAck = false;
+      state.checkFailed = false;
       addButton.disabled = true;
       content.innerHTML = `<div class="alpi-filter-row">
         <label>Collection<select class="alpi-filter-collection"><option value="">Toutes</option>${collections.map(value => `<option value="${esc(value)}" ${state.collection===value?'selected':''}>${esc(value)}</option>`).join('')}</select></label>
@@ -209,7 +211,7 @@
 
     const relatedMarkup = () => {
       if (!state.checked) return '<div class="alpi-accessory-check"><p>Contrôlez les corps et façades compatibles avant l’ajout. Les relations affichées sont celles des tableaux Alpi importés.</p><button type="button" class="btn ghost alpi-check-accessories">Vérifier les corps et façades</button></div>';
-      if (!state.related.length) return `<div class="alpi-accessory-check alpi-no-links"><p>Aucune relation de corps/façade n’est confirmée dans les tableaux importés pour cette référence. Cela ne signifie pas qu’aucun accessoire n’est nécessaire : vérifiez la fiche Alpi avant l’ajout.</p><small>Vérification faite dans les tables Alpi d’incasso disponibles.</small></div>`;
+      if (!state.related.length) return `<div class="alpi-accessory-check alpi-no-links"><p>${state.checkFailed?'Le tableau de compatibilité Alpi est indisponible.':'Aucune relation de corps/façade n’est confirmée dans les tableaux importés pour cette référence.'} Cela ne signifie pas qu’aucun accessoire n’est nécessaire : vérifiez la fiche Alpi avant l’ajout.</p><small>Contrôle à confirmer manuellement.</small><label class="alpi-manual-check"><input type="checkbox" class="alpi-manual-ack" ${state.manualAck?'checked':''}> J’ai vérifié manuellement les accessoires requis.</label></div>`;
       return `<div class="alpi-accessory-check"><p>Relations relevées dans les tableaux Alpi. Sélectionnez uniquement les composants à ajouter ; ils ne sont pas ajoutés automatiquement.</p>
         <div class="alpi-related-list">${state.related.map((entry,index) => {
           const defaultRow = entry.rows.find(row => row.finishCode && row.finishCode === selectedRow()?.finishCode) || entry.rows.find(row => row.finishCode === 'CR') || entry.rows[0];
@@ -220,7 +222,7 @@
             ${entry.rows.length > 1 ? `<label class="alpi-related-select">Référence / finition<select data-related-ref="${index}">${entry.rows.map(row => `<option value="${esc(row.reference)}" ${row.reference===selectedRelated?.reference?'selected':''}>${esc(labelFinish(row))} · ${money(row.price)} HT</option>`).join('')}</select></label>` : selectedRelated ? `<span class="alpi-related-price">${esc(selectedRelated.reference)} · ${money(selectedRelated.price)} HT</span>` : '<span class="alpi-related-price">Référence absente du tarif importé : vérifier manuellement</span>'}
             ${entry.source ? `<a href="${esc(entry.source)}#page=${Number(entry.page)||1}" target="_blank" rel="noopener noreferrer">Source Alpi · page ${esc(entry.page || '—')}</a>` : ''}
           </div>`;
-        }).join('')}</div></div>`;
+        }).join('')}</div>${state.related.some(entry => !entry.rows.length) ? `<label class="alpi-manual-check"><input type="checkbox" class="alpi-manual-ack" ${state.manualAck?'checked':''}> Certaines références liées sont absentes du tarif : j’ai vérifié manuellement les accessoires requis.</label>` : ''}</div>`;
     };
 
     const renderDetail = () => {
@@ -229,7 +231,8 @@
       state.view = 'detail';
       const row = selectedRow() || fallbackVariant(group);
       state.selectedRef = row.reference;
-      addButton.disabled = !state.checked || state.busy;
+      const needsManualAck = !state.related.length || state.related.some(entry => !entry.rows.length);
+      addButton.disabled = !state.checked || state.busy || (needsManualAck && !state.manualAck);
       const manufacturerUrl = trustedUrl(row.manufacturerUrl) || 'https://alpirubinetterie.com/fr/produits/';
       content.innerHTML = `<button type="button" class="alpi-back">← Retour aux modèles</button>
         <div class="alpi-detail-grid"><div class="alpi-detail-media">${exactPhotoNode(row,'detail')}<small class="alpi-media-note">Le visuel n’apparaît que s’il correspond à la référence et à la finition choisies.</small></div>
@@ -264,6 +267,8 @@
       state.related = [];
       state.relatedSelected.clear();
       state.relatedRefs.clear();
+      state.manualAck = false;
+      state.checkFailed = false;
       addButton.disabled = true;
     }
 
@@ -277,16 +282,18 @@
         if (overlay.isConnected && state.view === 'detail' && state.selectedRef === ref) {
           state.related = compatibleItems(selectedRow(), items);
           state.checked = true;
+          state.checkFailed = false;
+          state.manualAck = false;
           renderDetail();
         }
       } catch (error) {
         if (!overlay.isConnected || state.selectedRef !== ref) return;
         state.checked = true;
         state.related = [];
+        state.checkFailed = true;
+        state.manualAck = false;
         renderDetail();
         errorBox.textContent = 'Le tableau de compatibilité Alpi est indisponible. Contrôlez manuellement les accessoires avant l’ajout.';
-        content.insertAdjacentHTML('beforeend', '<label class="alpi-manual-check"><input type="checkbox" class="alpi-manual-ack"> J’ai vérifié manuellement les accessoires requis.</label>');
-        addButton.disabled = true;
       }
     }
 
@@ -305,7 +312,11 @@
         if (event.target.checked) state.relatedSelected.add(index); else state.relatedSelected.delete(index);
       }
       if (event.target.matches('[data-related-ref]')) state.relatedRefs.set(Number(event.target.dataset.relatedRef), event.target.value);
-      if (event.target.matches('.alpi-manual-ack')) addButton.disabled = !event.target.checked;
+      if (event.target.matches('.alpi-manual-ack')) {
+        state.manualAck = event.target.checked;
+        const needsManualAck = !state.related.length || state.related.some(entry => !entry.rows.length);
+        addButton.disabled = !state.checked || (needsManualAck && !state.manualAck);
+      }
     });
     content.addEventListener('click', event => {
       const button = event.target.closest('button');
