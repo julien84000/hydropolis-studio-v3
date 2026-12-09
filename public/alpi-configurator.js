@@ -61,12 +61,19 @@
   let includedBodies = {};
   let facadeCrosswalk = {};
   let facadePromise = null;
-  let docPromise=null, documentIndex={};
+  let docPromise=null, documentIndex={}, catalogueDrawings={};
   function loadDocuments(){
-    if(!docPromise)docPromise=fetch('/alpi-technical-documents.json',{cache:'no-cache'}).then(response=>{
+    const read=url=>fetch(url,{cache:'no-cache'}).then(response=>{
       if(!response.ok)throw Error('HTTP '+response.status);
       return response.json();
-    }).then(data=>{documentIndex=data.references||{};return documentIndex;}).catch(()=>documentIndex);
+    });
+    if(!docPromise)docPromise=Promise.allSettled([
+      read('/alpi-technical-documents.json'),read('/alpi-catalogue-drawings.json')
+    ]).then(([site,catalogue])=>{
+      if(site.status==='fulfilled')documentIndex=site.value.references||{};
+      if(catalogue.status==='fulfilled'&&catalogue.value.schema===1)catalogueDrawings=catalogue.value.references||{};
+      return documentIndex;
+    });
     return docPromise;
   }
   function documentFields(row){
@@ -81,6 +88,15 @@
     if(drawing){fields.drawingUrl=drawing;fields.drawingType=doc.drawing.type;fields.drawingLabel='Dessin coté officiel Alpi';}
     if(drawing && /^\/alpi-drawings\/[0-9a-f]{16}\.webp$/.test(doc?.drawing?.localPreview||''))
       fields.alpiDrawingPreview=doc.drawing.localPreview;
+    if(!fields.drawingUrl){
+      const book=catalogueDrawings[row.reference];
+      if(book?.base===row.base&&book.collection===row.collection&&/^[a-f0-9]{16}$/.test(book.id||'')&&
+        Number.isSafeInteger(book.printedPage)&&book.printedPage>0){
+        fields.drawingUrl='/alpi-catalogue-drawings/'+book.id+'.webp';
+        fields.drawingType='image';
+        fields.drawingLabel='Plan coté Alpi · catalogue p. '+book.printedPage;
+      }
+    }
     const sheet=safe(doc?.technicalSheet,'pdf');
     if(sheet&&sheet!==drawing){fields.technicalSheetUrl=sheet;fields.technicalSheetType='pdf';fields.technicalSheetLabel='Fiche technique officielle Alpi';}
     return fields;
@@ -516,7 +532,7 @@
           <section class="alpi-detail-info"><div class="alpi-card-path">03 / FINITION · ${esc(displayCollection(group.collection))} · ${esc(group.category)}</div><h3>${esc(modelLabel(row))}</h3>
             ${variantControls(group,row)}
             <p class="alpi-designation">${esc(row.designation || group.base)}</p><div class="alpi-price-panel"><span>Prix public HT</span><strong>${money(row.price)}</strong><small>Réf. ${esc(row.reference)} · ${esc(historical(row)?'Ancien tarif, non confirmé dans le nouveau PDF':row.source || 'Tarif Alpi')} · p. ${esc(row.alpiTariffSource?.printedPage || row.sourcePage || '—')}</small></div>
-            <div class="alpi-doc-links">${docs.drawingUrl?`<a href="${esc(docs.drawingUrl)}" target="_blank" rel="noopener noreferrer">Plan coté Alpi ↗</a>`:''}
+            <div class="alpi-doc-links">${docs.drawingUrl?`<a href="${esc(docs.drawingUrl)}" target="_blank" rel="noopener noreferrer">${esc(docs.drawingLabel||'Plan coté Alpi')} ↗</a>`:''}
               ${docs.technicalSheetUrl?`<a href="${esc(docs.technicalSheetUrl)}" target="_blank" rel="noopener noreferrer">Fiche technique Alpi ↗</a>`:''}
               ${docs.drawingUrl||docs.technicalSheetUrl?'':`<button type="button" class="btn ghost alpi-find-docs">Chercher le document officiel</button>`}</div>
             <a class="alpi-maker-link" href="${esc(manufacturerUrl)}" target="_blank" rel="noopener noreferrer">Ouvrir les produits sur le site Alpi</a>
