@@ -35,33 +35,27 @@
 
 ## Implémentation sur la branche
 
-- Version de travail : V11.64.112. La production n’a pas changé et reste V11.64.111.
+- Version de travail/déployée : V11.64.112. La version V11.64.112 est maintenant servie en production.
 - Nouveau parcours : filtres collection/catégorie/recherche, grille paginée de modèles, choix de finition/référence exacte, prix HT du tarif 2025 et ajout au projet.
 - Les photos sont chargées en différé. Elles ne s’affichent qu’avec une référence exacte et un identifiant officiel concordant, ou si cette référence n’a qu’une seule image officielle. L’absence de photo n’empêche pas d’utiliser le tarif.
 - Étape « Vérifier les corps et façades » avant ajout : seules les relations provenant des tables Alpi sont affichées ; les composants ne sont jamais ajoutés automatiquement. Si la table ne confirme rien ou ne répond pas, l’ajout exige une confirmation manuelle.
 - Ajout des éléments liés au produit en tant que composants accessoires, avec lien au produit principal ; aucun projet client n’a été ouvert ou modifié.
 - Fichiers applicatifs modifiés : `public/alpi-configurator.js` (nouveau), `public/alpi-configurator.css` (nouveau), `public/app.js` (launcher et ajout), `public/index.html` (chargement CSS/JS), `package.json` (version).
 - Fichier de passation : `docs/reprise-alpi.md`, tenu à jour sur la branche. Branche : https://github.com/julien84000/hydropolis-studio-v3/tree/feat/alpi-configurator-2026-12-09
-- Tests automatiques et parcours navigateur : non lancés. Revue statique du câblage et des règles effectuée ; le parcours réel dans l’application reste à vérifier.
+- Contrôle navigateur effectué sur l’URL Render après déploiement : titre V11.64.112, catalogue Alpi ouvert, recherche AURA, fiche AUO301, photo exacte et prix tarifaire affichés. Le contrôle corps/façades répond avec absence de relation confirmée et demande une vérification manuelle ; aucun ajout au projet n’a été effectué.
 - Pas de fusion ni déploiement.
 
-## PR et mise en ligne
+## PR, fusion et mise en ligne — 9 décembre 2026
 
-- PR #170 : https://github.com/julien84000/hydropolis-studio-v3/pull/170 — version proposée V11.64.112, basée sur la V11.64.111.
-- Le 9 décembre 2026, Julien a autorisé la mise en ligne.
-- Le contrôle local `node --check public/alpi-configurator.js` passe. Aucun test automatisé ni parcours navigateur n’a été exécuté.
-- Le connecteur Render indique qu’aucun espace de travail n’est sélectionné. Conformément à sa règle d’accès, ne pas fusionner la PR ni déclencher le déploiement avant que Julien ait choisi l’espace, puis vérifier le service, la branche liée et le déploiement actif.
-- L’application en production reste V11.64.111 tant que cette étape n’est pas débloquée.
+- PR #170 : https://github.com/julien84000/hydropolis-studio-v3/pull/170 — fusionnée en squash après autorisation de Julien.
+- Commit `main` : `44ec84791c59b8d43b4150917e0a58a616f1eb56`.
+- Service Render : `hydropolis-studio-v3`, dépôt et branche `main` corrects, auto-deploy actif.
+- Déploiement `dep-dcci00u7bikc738njdlg` terminé avec statut `live`. Build Render configuré par `npm install && npm run build`, résultat du déploiement réussi.
+- Vérification navigateur sur https://hydropolis-studio-v3.onrender.com/ : titre `Hydropolis Studio V11.64.112 · Render`; configurateur Alpi accessible. Recherche « AURA » → modèle `AUO301`, photo exacte et tarif HT de 3 019,00 € (tarif 2025) visibles. « Vérifier les corps et façades » signale qu’aucune relation n’est confirmée dans les tables importées et exige une confirmation manuelle. Nous avons fermé le configurateur sans cliquer sur « Ajouter au projet » ; aucun projet n’a été modifié.
+- Contrôle effectué dans une session de navigateur déjà connectée, pas de test à froid, pas de mesure de performance, pas de vérification exhaustive de toutes les références/accessoires. Le build Render est passé ; aucune mesure de couverture fonctionnelle complète n’a été lancée.
 
-## Prochaine action exacte
+## Limites confirmées et prochaine action exacte
 
-Julien choisit l’espace Render parmi les options retournées par `list_workspaces`. Ensuite vérifier le service Hydropolis Studio et sa stratégie auto-deploy, fusionner la PR #170 sur `main`, suivre le déploiement jusqu’à l’état `live`, puis ouvrir le configurateur Alpi en ligne sans modifier de projet.
-
-## Fusion et déploiement — 9 décembre 2026
-
-- PR #170 fusionnée en squash : https://github.com/julien84000/hydropolis-studio-v3/pull/170
-- Commit main : `44ec84791c59b8d43b4150917e0a58a616f1eb56`.
-- Service Render confirmé : `hydropolis-studio-v3`, lié au dépôt demandé et à la branche `main`, auto-deploy actif.
-- Déploiement déclenché automatiquement : `dep-dcci00u7bikc738njdlg`, statut observé `build_in_progress`.
-- Le build Render exécute `npm install && npm run build` (contrôle syntaxique et suite de tests du dépôt). Résultat final et vérification navigateur à ajouter après le passage à `live`.
-- Prochaine action exacte : surveiller ce déploiement, vérifier le code en ligne et ouvrir le configurateur Alpi sans modifier de projet.
+- Le configurateur s’appuie sur le tarif France du 1er mars 2025 ; aucune grille 2026 France n’a été identifiée dans les sources officielles consultées. Vérifier ce millésime avant de s’appuyer sur ces prix pour une commande.
+- Les images restent volontairement absentes quand une correspondance exacte de finition n’est pas confirmée. Pour les modèles sans relation d’accessoires dans les 21 tables importées, consulter la fiche Alpi avant tout ajout.
+- Prochaine action exacte : obtenir le dernier tarif officiel France et les tableaux de compatibilité complémentaires auprès d’Alpi, puis mettre à jour le catalogue si les sources confirment un changement.
