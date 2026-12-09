@@ -181,3 +181,11 @@ Prochaine action exacte : vérifier Release validation de ce commit, en particul
 Le premier CI Couture (48254828237) a signalé trois tests historiques comptant encore 93 groupes/62264 variantes. Compteurs actualisés à 95/62457, sans retirer leurs contrôles de contenu. Compteur tarif vérifié actualisé à 61743. URLs officielles des deux groupes renseignées.
 Le test navigateur dédié Bette est désormais dans test:browser : création baignoire TX + B804 et vasque HLW1,TX + B805 dans un projet temporaire de test, vérification des prix distincts et lignes devis, réouverture et conservation du tissu. Le test ne touche aucun projet de production.
 Prochaine action : attendre les tests du commit suivant et vérifier leurs logs ; les 15 tests ciblés locaux restent validés.
+
+
+## 2026-12-09 — Fusion et mise en ligne terminées
+- PR #168 fusionnée dans main à 08:19:36 UTC le 9 décembre 2026 ; commit de fusion squash `a27590870b8470d11f1374df327683897de7fa9f`.
+- Render service `hydropolis-studio-v3`, branche suivie main, déploiement `dep-dccgu6jtqb8s73b681d0` terminé avec statut `live` à 08:20:46 UTC. Il sert le commit de fusion V11.64.110. URL : https://hydropolis-studio-v3.onrender.com/.
+- Validation avant fusion : toutes les validations GitHub au head final réussies (Release validation #1101, Dornbracht navigation #6, Free article/photo storage #36). La suite navigateur générale inclut le test du parcours Couture.
+- Aucun projet client utilisé/modifié. Le retest de vitesse Dornbracht à froid/à chaud dans Render demeure à faire en production avec le parcours VAIA 20705809-46, MEM 20713782-46 et Coalbrook DO1003CP, sans ajouter/enregistrer d’article.
+- Étape suivante exacte : ouvrir le site en session utilisateur et reproduire les mesures de chargement en production pour confirmer si les 13,8 secondes d’attente photo ont diminué. Les tests de laboratoire prouvent la grille conservée, annulation des requêtes périmées, exactitude du visuel et blocage d’ajout sans accessoires; ils ne constituent pas une mesure de vitesse en production.
