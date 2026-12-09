@@ -9,6 +9,21 @@ const cheerio=require('cheerio');
 const path=require('path');
 const fs=require('fs');
 const ROOT='https://www.catalano.it';
+const officialProduct=url=>/^https:\/\/www\.catalano\.it\/(?:en\/products|prodotti)\/[^?#]+\/$/.test(url);
+// The manufacturer's own finish selector reuses these preceding model photos
+// for the Up-Fix versions. Keep this explicit and label the shared visual.
+const sharedUpFix={
+ '051170':['051150','wc-sfera-50-wall-hung-up-fix','wc-sfera-50-sospeso-up-fix'],
+ '051175':['051155','wc-sfera-55-wall-hung-up-fix','wc-sfera-55-sospeso-up-fix'],
+ '011170':['011150','wc-zero-50-wall-hung-up-fix','wc-zero-50-sospeso-up-fix']
+};
+function sharedReference(codes,ref,href){
+ return codes.find(code=>{
+  const rule=sharedUpFix[code.slice(0,6)];
+  return rule&&ref===rule[0]+code.slice(6)&&rule.slice(1).some(slug=>href.endsWith('/'+slug+'/'));
+ });
+}
+
 // Catalano nests shower trays and bathtubs under a combined parent collection.
 // The flat URLs imported from the price-list are NOT live collection pages.
 const OFFICIAL_URLS={
@@ -78,11 +93,11 @@ function photoReference(url){
  return dashed?dashed[1]+dashed[2]+dashed[3]:'';
 }
 function parseCollection(html,collection){
- const exact={},models={};
+ const exact={},models={},shared={};
  const $=cheerio.load(html);
  $('.products-grid-item').each((_,node)=>{
   const box=$(node),codes=String(box.attr('data-codes')||'').split(',').map(x=>x.replace(/\D/g,'')).filter(x=>x.length===10);
-  const href=box.find('a[href*="/en/products/"]').first().attr('href')||'';
+  const href=box.find('a[href*="/en/products/"],a[href*="/prodotti/"]').first().attr('href')||'';
   const thumb=box.find('.product-thumb').first();
   let variants=[];try{variants=JSON.parse(thumb.attr('data-thumbs')||'[]')}catch{}
   // Official static tiles sometimes expose only the reference-stamped default
@@ -92,7 +107,7 @@ function parseCollection(html,collection){
    if(fallback)variants=[{image_url:fallback}];
   }
   if(!variants.length)return;
-  if(!href.startsWith(ROOT+'/en/products/'))return;
+  if(!officialProduct(href))return;
   // When Catalano publishes a model thumbnail without a 10-digit SKU in its
   // filename, the official card's data-codes still proves which model it shows.
   // Mark it indicative ONLY, never as an exact finish/reference. Reject editorial
@@ -121,7 +136,14 @@ function parseCollection(html,collection){
   }
   for(const item of variants){
    const image=String(item?.image_url||'');
-   const ref=photoReference(image),row=BY_REF.get(ref);
+   const ref=photoReference(image);
+   if(ref&&!codes.includes(ref)){
+    const target=sharedReference(codes,ref,href),r=BY_REF.get(target);
+    if(r?.collection===collection&&r.category==='WC'&&r.base===target.slice(0,6)){
+     shared[target]={reference:target,sourceReference:ref,base:r.base,collection,category:r.category,image,productUrl:href,scope:'shared'};
+    }
+   }
+   const row=BY_REF.get(ref);
    if(!ref||!codes.includes(ref)||!row||row.collection!==collection)continue;
    const value={reference:ref,base:row.base,collection,category:row.category,
     image,productUrl:href,scope:'exact'};
@@ -130,7 +152,7 @@ function parseCollection(html,collection){
    if(!models[key])models[key]={...value,scope:'model'};
   }
  });
- return {exact,models,collection,source:'Catalano official product thumbnails; strict SKU reference in data-codes and photo filename'};
+ return {exact,models,shared,collection,source:'Catalano official product thumbnails'};
 }
 function seedsFor(collection){
  const exact={},models={};
@@ -144,11 +166,16 @@ function seedsFor(collection){
  return {exact,models,collection,source:'Verified Catalano reference-stamped product thumbnails'};
 }
 const merge=(a,b)=>({
- ...a,exact:{...a.exact,...b.exact},models:{...a.models,...b.models},
+ ...a,exact:{...a.exact,...b.exact},models:{...a.models,...b.models},shared:{...a.shared,...b.shared},
  countExact:Object.keys({...a.exact,...b.exact}).length,
  countModels:Object.keys({...a.models,...b.models}).length
 });
-function createService({get=axios.get,now=Date.now}={}){
+function bundledMedia(){
+ try{return JSON.parse(require('zlib').gunzipSync(fs.readFileSync(path.join(__dirname,'catalano-official-media.json.gz'))))}
+ catch(err){if(err.code==='ENOENT')return {};throw err}
+}
+const bundled=bundledMedia();
+function createService({get=axios.get,now=Date.now,snapshot=bundled}={}){
  // Per-service caches prevent different fetchers/deployments from sharing stale data.
  const cache=new Map(),inflight=new Map();
  const pageCache=new Map(),pageInflight=new Map();
@@ -177,7 +204,7 @@ function createService({get=axios.get,now=Date.now}={}){
    // Fetch the primary manufacturer collection before indexing supplemental
    // categories. Throttling many parallel sources can otherwise drop it.
    const primaryHtml=primaryUrl?await readPage(primaryUrl):'';
-   let main=seedsFor(name);
+   let main=merge(seedsFor(name),snapshot[name]||{});
    if(primaryHtml)main=merge(main,parseCollection(primaryHtml,name));
    const extras=supplementalSources(name);
    const htmls=await Promise.all(extras.map(readPage));

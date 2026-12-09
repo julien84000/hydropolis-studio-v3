@@ -10,7 +10,7 @@
 .catalano-collections .galassia-family img{object-fit:cover}
 .catalano-models .galassia-model{min-height:220px}
 .catalano-models .galassia-model .galassia-model-photo img{object-fit:contain;background:#f9f9f7}
-.catalano-selection .galassia-photo{height:196px}
+.catalano-selection .galassia-photo{height:196px;flex-shrink:0}
 .catalano-selection .galassia-summary{background:#f1f5f1}
 .catalano-selection .galassia-accessories{margin-top:6px;border-top:1px solid #c9d8ce}
 .catalano-selection .catalano-warning{color:#795b28;font-size:11px;line-height:1.5}

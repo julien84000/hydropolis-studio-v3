@@ -93,7 +93,7 @@ test('H3 Solid official product tile gives actual SKU image and same model fallb
  assert(row('7141310021'),'Source-priced H3 Solid white model exists');
  const html=('<main>'+tile('71 4131 0021,71 4131 0022','h3-solid-130x100',[src])+'</main>').padEnd(600);
  let requested='';
- const service=server.createService({get:async url=>{requested=url;return {data:html}}});
+ const service=server.createService({snapshot:{},get:async url=>{requested=url;return {data:html}}});
  const collection=await service.collection('H3 Solid');
  assert.equal(requested,server.COLLECTIONS['H3 Solid']);
  assert.equal(collection.exact['7141310021'].image,src);
@@ -145,4 +145,32 @@ test('Temporary manufacturer primary-page failure does not cache an incomplete c
  let second=await service.collection('Sfera');
  assert.equal(second.exact['0511750001'].image,src);
  assert.equal(attempt,2,'Manufacturer collection page must be retried after 60 seconds');
+});
+
+test('Official snapshot renders Sfera Sabbia and both Up-Fix WCs if Catalano times out',async()=>{
+ const service=server.createService({get:async()=>({data:''})});
+ const data=await service.collection('Sfera');
+ client.clear();client.setFixture('Sfera',data);
+ for(const sku of ['0514550029','0519551029'])assert.equal(client.get(row(sku)).scope,'exact');
+ for(const [sku,source] of [['0511750001','0511550001'],['0511700029','0511500029']]){
+  const photo=client.get(row(sku));
+  assert.equal(photo.scope,'shared');
+  assert.equal(photo.sourceReference,source);
+ }
+ for(const sku of ['0518641001','0533010001'])assert.equal(client.get(row(sku)).scope,'missing');
+ client.clear();
+});
+test('Reject cross-finish or unrelated shared photos even when listed on a tile',()=>{
+ const make=(ref,file,slug)=>tile(ref,slug,[ROOT+file+'-600x600.webp']);
+ const white='SFERA_wc_sospeso_55x35_0511550001';
+ const slug='wc-sfera-55-wall-hung-up-fix';
+ assert(server.parseCollection(make('05 1175 0001',white,slug),'Sfera').shared['0511750001']);
+ assert.deepEqual(server.parseCollection(make('05 1175 0029',white,slug),'Sfera').shared,{});
+ assert.deepEqual(server.parseCollection(make('05 1175 0001',white,'bidet'),'Sfera').shared,{});
+});
+test('Keep the loaded Catalano photo visible above long WC accessory panels',()=>{
+ const css=fs.readFileSync(path.join(__dirname,'../public/catalano-configurator.css'),'utf8');
+ const cfg=fs.readFileSync(path.join(__dirname,'../public/catalano-configurator.js'),'utf8');
+ assert.match(css,/\.catalano-selection \.galassia-photo\{[^}]*flex-shrink:0/);
+ assert.match(cfg,/detail\.scrollTop=0/);
 });
