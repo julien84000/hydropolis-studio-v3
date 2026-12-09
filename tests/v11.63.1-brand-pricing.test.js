@@ -8,8 +8,8 @@ test('Hidrobox / Bette / Carrodrain : all supplier price matrices are read and a
  const by=Object.fromEntries(data.map(a=>[a.brand,a]));
  assert.equal(by.Hidrobox.groups,27);
  assert.equal(by.Hidrobox.variants,4479);
- assert.equal(by.Bette.groups,93);
- assert.equal(by.Bette.variants,62264);
+ assert.equal(by.Bette.groups,95);
+ assert.equal(by.Bette.variants,62457);
  assert.equal(by.Carrodrain.groups,12);
  assert.equal(by.Carrodrain.variants,635);
  for(const r of data){

@@ -15,8 +15,8 @@ function loadB64Gzip(files){
 test('V11.62 Bette tariff matrix is complete and configurable',()=>{
   const data=loadB64Gzip(['bette-config-01.b64','bette-config-02.b64','bette-config-03.b64']);
   assert.equal(data.manufacturer,'Bette');
-  assert.equal(data.groups.length,93);
-  assert.equal(data.groups.reduce((n,g)=>n+g.variants.length,0),62264);
+  assert.equal(data.groups.length,95);
+  assert.equal(data.groups.reduce((n,g)=>n+g.variants.length,0),62457);
   const air=data.groups.find(g=>g.id==='betteair');
   assert.ok(air);
   assert.match(air.manufacturerUrl,/my-bette\.com\/fr\/produit\//);

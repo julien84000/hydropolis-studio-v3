@@ -158,3 +158,9 @@ Deux groupes et cartes officielles reliés. Trois habillages obligatoires par gr
 Fichiers modifiés : trois chunks bette-config, chunk accessoires, brand-configurators.js, bette-official-navigation.js ; script reproductible scripts/import-bette-couture-2027.py ; tests tarif/navigation/compatibilité/navigateur et nouveau tests/bette-couture.test.js, branché à npm test.
 Validation locale : 15 tests Node réussis (tarif, Couture, navigation, accessoires et compatibilité intégrale), parsing JS réussi. CI complète et parcours navigateur à lancer sur le nouveau commit.
 Prochaine action exacte : vérifier Release validation de ce commit, en particulier le choix tissu et le bouton Ajouter dans browser-consolidated.js ; corriger tout échec, puis actualiser la PR. Aucun déploiement/fusion.
+
+
+### Complément de validation Couture
+Le premier CI Couture (48254828237) a signalé trois tests historiques comptant encore 93 groupes/62264 variantes. Compteurs actualisés à 95/62457, sans retirer leurs contrôles de contenu. Compteur tarif vérifié actualisé à 61743. URLs officielles des deux groupes renseignées.
+Le test navigateur dédié Bette est désormais dans test:browser : création baignoire TX + B804 et vasque HLW1,TX + B805 dans un projet temporaire de test, vérification des prix distincts et lignes devis, réouverture et conservation du tissu. Le test ne touche aucun projet de production.
+Prochaine action : attendre les tests du commit suivant et vérifier leurs logs ; les 15 tests ciblés locaux restent validés.

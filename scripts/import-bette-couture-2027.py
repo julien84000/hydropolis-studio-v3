@@ -42,7 +42,7 @@ for gid, mid, kind, article, dims, prices, page, cover, cover_price in specs:
                     option=label, price=price+extra, tariffSourceYear=2027, tariffSourcePage=page,
                     tariffEffectiveDate='2027-01-01', requiredAccessoryCategories=['upholstery']))
     config['groups'] = [g for g in config['groups'] if g['id'] != gid]
-    config['groups'].append(dict(id=gid, family=family, category="Bain" if kind == "baths" else "Lavabo", variants=rows))
+    config['groups'].append(dict(id=gid, family=family, category="Bain" if kind == "baths" else "Lavabo", manufacturerUrl=nav["models"][mid]["page"], variants=rows))
     covers = []
     for code, name in [('850','Ivory'), ('852','Elephant'), ('853','Carbon')]:
         ref = f'{cover}-{code}'
@@ -60,6 +60,7 @@ for gid, mid, kind, article, dims, prices, page, cover, cover_price in specs:
     nav['models'][mid]['hits'] = [gid]
     nav['models'][mid]['articlesByGroup'] = {gid:[article]}
     nav['typeByGroup'][gid] = kind
+config['tariff2027']['verifiedVariants'] = sum(v.get('tariffSourceYear') == 2027 for g in config['groups'] for v in g['variants'])
 accessories['coverage']['groups'] = len(accessories['groups'])
 accessories['coverage']['items'] = len(accessories['items'])
 def encode(value):
