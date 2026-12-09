@@ -6,6 +6,7 @@
   const brand=p=>/^alpi$/i.test(p?.manufacturer||'')?'alpi':/^sira(?: concrete)?$/i.test(p?.manufacturer||'')?'sira':/^gessi$/i.test(p?.manufacturer||'')?'gessi':/^dornbracht$/i.test(p?.manufacturer||'')?'dornbracht':'';
   function allowed(value,p,depth=0){
     if(!value||depth>2)return false;
+    if(brand(p)==='alpi' && (/^\/alpi-pdf-media\/[a-z0-9]+\.webp$/.test(value)||value==='/alpi-model-media/lg14600-cr.webp'))return true;
     try{
       const u=new URL(value,'https://hydropolis.local');
       if(u.pathname==='/api/image-proxy')return allowed(u.searchParams.get('url'),p,depth+1);
@@ -24,7 +25,8 @@
       const dorn=brand(p)==='dornbracht';
       const ref=String(p.reference||'');
       const dornExactLocal=dorn&&p.imageFinishMatch==='exact'&&/^[A-Z0-9]+-[A-Z0-9]{2,3}$/.test(ref)&&p.image===('/dornbracht-verified/'+ref+'.webp');
-      if(dornExactLocal||(p.mediaVersion===VERSION&&(!p.image||allowed(p.remoteImageUrl||p.image,p))))continue;
+      const alpiExisting=brand(p)==='alpi'&&p.image&&['exact','model-only'].includes(p.imageFinishMatch)&&allowed(p.image,p);
+      if(alpiExisting||dornExactLocal||(p.mediaVersion===VERSION&&(!p.image||allowed(p.remoteImageUrl||p.image,p))))continue;
       for(const field of ['image','pdfImage','remoteImageUrl','manufacturerGenericImage','resolvedManufacturerUrl'])p[field]='';
       // A stale photograph does not invalidate documents already saved from Dornbracht.
       if(!p.customDrawing&&(!dorn||!allowed(p.drawingUrl,p)))p.drawingUrl='';

@@ -178,22 +178,23 @@
       ? {image,match:'official-collection-card',kind:'exact',reference:row.reference} : null;
   }
 
-  function displayPhoto(row,group) {
+  function displayPhoto(row,group,{sameModelOnly=false}={}) {
     const exact=exactPhoto(row);
     if(exact)return exact;
     // A reference/shape may be official with no picture of this finish.
-    // These are browsing aids only; never export or save as the ordered photo.
-    const verified=(group?.variants||[]).filter(v=>v.reference!==row?.reference)
+    // These are illustrative only; they must never be treated as an exact finish.
+    const handle=compound(row)?.[3];
+    const verified=(group?.variants||[]).filter(v=>v.reference!==row?.reference&&(!sameModelOnly||!handle||compound(v)?.[3]===handle))
       .sort((a,b)=>Number(b.finishCode==='CR')-Number(a.finishCode==='CR'))
       .map(exactPhoto).find(Boolean);
     if(verified)return {...verified,kind:'model',match:'same-model-other-variant'};
     const facade=facadeCrosswalk[row?.reference];
     const facadeImage=trustedUrl(facade?.photo);
-    if(facadeImage)return {image:facadeImage,reference:facade.published,kind:'model',match:'official-facade-preview'};
+    if(facadeImage&&!sameModelOnly)return {image:facadeImage,reference:facade.published,kind:'model',match:'official-facade-preview'};
     const preview=row&&productMedia.models?.[norm(row.base)];
     const image=trustedUrl(preview?.image);
     if(image&&preview.kind==='photo')return {...preview,image,kind:'model',match:'official-collection-preview'};
-    const candidates = row ? modelIndex.get(norm(groupBase(row))) || [] : [];
+    const candidates = row&&(!sameModelOnly||!handle) ? modelIndex.get(norm(groupBase(row))) || [] : [];
     const byId=row?.officialProductId?candidates.filter(v=>v.id===String(row.officialProductId)):[];
     const records=byId.length?byId:candidates;
     if(new Set(records.map(x=>x.image)).size===1)return {...records[0],kind:'model',match:'official-model-only'};
@@ -201,6 +202,10 @@
     if(packet?.quality==='model-only' && /^\/alpi-pdf-media\/[a-z0-9]+\.webp$/.test(packet.image||'') && norm(packet.reference)===norm(row?.base))
       return {...packet,kind:'model',match:'supplier-pdf-model'};
     return image&&preview.kind==='drawing' ? {...preview,image,kind:'drawing',match:'official-collection-drawing'} : null;
+  }
+
+  function projectPhoto(row,group){
+    return window.HydroAlpiProjectVisual?.photoFields(displayPhoto(row,group,{sameModelOnly:true}))||{};
   }
 
   function loadRelations() {
@@ -302,7 +307,7 @@
     const state = {
       view: initialGroup ? 'detail' : 'collections', groupKey:initialGroup?.key || '', selectedRef:initial?.reference || '',
       collection:initialGroup?.collection || '', family:'', category:'', query:'', checked:false, related:[], error:'', busy:false,
-      relatedSelected:new Set(), relatedRefs:new Map(), manualAck:false, checkFailed:false
+      relatedSelected:new Set(), relatedRefs:new Map(), manualAck:false, checkFailed:false, simulatedRef:'', simulating:false
     };
 
     const overlay = document.createElement('div');
@@ -453,7 +458,7 @@
     const needsAck = () => historical(selectedRow()) || (!included() &&
       (!state.related.length || state.related.some(entry=>!entry.rows.length || entry.rows.some(historical))));
     const checkRequired = () => state.related.every((entry,index)=>!entry.required||!entry.rows.length||state.relatedSelected.has(index));
-    const syncAdd = () => { addButton.disabled=!state.checked||state.busy||!checkRequired()||(needsAck()&&!state.manualAck); };
+    const syncAdd = () => { addButton.disabled=!state.checked||state.busy||state.simulating||!checkRequired()||(needsAck()&&!state.manualAck); };
     const manualControl = text => `<label class="alpi-manual-check"><input type="checkbox" class="alpi-manual-ack" ${state.manualAck?'checked':''}> ${esc(text)}</label>`;
     const relatedMarkup = () => {
       if (!state.checked) return '<div class="alpi-accessory-check"><p>Contrôlez les corps et façades compatibles avant l’ajout. Les relations affichées sont celles des tableaux Alpi importés.</p><button type="button" class="btn ghost alpi-check-accessories">Vérifier les corps et façades</button></div>';
@@ -505,7 +510,7 @@
       const docs=documentFields(row);
       const manufacturerUrl = trustedUrl(row.manufacturerUrl) || 'https://alpirubinetterie.com/fr/produits/';
       content.innerHTML = `<button type="button" class="alpi-back">← Retour aux modèles</button>
-        <div class="alpi-detail-grid"><div class="alpi-detail-media">${exactPhotoNode(row,'detail')}<small class="alpi-media-note">Seule une photo de la référence et finition exactes est reprise au projet.</small></div>
+        <div class="alpi-detail-grid"><div class="alpi-detail-media">${exactPhotoNode(row,'detail')}<div class="alpi-detail-visual-mode"></div><small class="alpi-media-note">La photo du modèle est conservée ; les autres finitions et les simulations restent indicatives.</small></div>
           <section class="alpi-detail-info"><div class="alpi-card-path">03 / FINITION · ${esc(displayCollection(group.collection))} · ${esc(group.category)}</div><h3>${esc(modelLabel(row))}</h3>
             ${variantControls(group,row)}
             <p class="alpi-designation">${esc(row.designation || group.base)}</p><div class="alpi-price-panel"><span>Prix public HT</span><strong>${money(row.price)}</strong><small>Réf. ${esc(row.reference)} · ${esc(historical(row)?'Ancien tarif, non confirmé dans le nouveau PDF':row.source || 'Tarif Alpi')} · p. ${esc(row.alpiTariffSource?.printedPage || row.sourcePage || '—')}</small></div>
@@ -522,12 +527,28 @@
     function updatePhotoNodes() {
       for (const node of content.querySelectorAll('.alpi-photo[data-photo-ref]')) {
         const row = byRef.get(node.dataset.photoRef);
-        const photo = displayPhoto(row,row&&groupsByRef.get(row.reference));
+        const group=row&&groupsByRef.get(row.reference);
+        const api=window.HydroAlpiProjectVisual;
+        const isDetail=node.dataset.photoMode==='detail';
+        const candidate={...row,...projectPhoto(row,group),alpiVisualMode:row?.reference===state.simulatedRef?'simulation':'photo'};
+        const visual=isDetail?api?.view(candidate):null;
+        const picture=displayPhoto(row,group);
+        const photo=visual?.scope==='simulation'?{image:visual.src,kind:'simulation',reference:row.reference}:
+          isDetail&&visual?.src&&picture&&['exact','model'].includes(picture.kind)&&picture.match!=='official-facade-preview'?{...picture,image:visual.src}:picture;
+        if(isDetail){
+          const box=content.querySelector('.alpi-detail-visual-mode');
+          if(box)box.innerHTML=api?.supports(candidate)?`<div class="hotbath-photo-tabs" role="group" aria-label="Visuel du modèle Alpi">
+            <button type="button" class="hotbath-photo-mode" data-alpi-visual="photo" aria-pressed="${visual.scope!=='simulation'}">Photo</button>
+            <button type="button" class="hotbath-photo-mode" data-alpi-visual="simulation" aria-pressed="${visual.scope==='simulation'}" ${state.simulating?'disabled':''}>Simuler finition</button>
+            </div>`:'';
+        }
         if (photo) {
           const key=photo.kind+'|'+photo.image+'|'+photo.reference;
           if (node.dataset.loadedImage === key) continue;
           node.dataset.loadedImage = key;
-          const note=photo.kind==='exact'?'Photo officielle · '+row.reference:
+          const note=photo.kind==='simulation'?'Simulation de finition · rendu indicatif non contractuel':
+            photo.kind==='exact'?'Photo officielle · '+row.reference:
+            photo.match==='official-facade-preview'?'Photo de la façade compatible · ensemble non représenté':
             photo.match==='supplier-pdf-model'?'Catalogue Alpi · finition illustrative (p. '+photo.printedPage+')':
             photo.kind==='drawing'?'Dessin fabricant · aperçu indicatif ('+photo.reference+')':
             'Visuel fabricant · finition ou variante indicative ('+photo.reference+')';
@@ -626,6 +647,19 @@
       } else if (button.matches('.alpi-back')) {
         state.groupKey = '';
         renderGrid();
+      } else if (button.matches('[data-alpi-visual]')) {
+        const row=selectedRow(), api=window.HydroAlpiProjectVisual;
+        if(!row||!api||state.simulating)return;
+        if(button.dataset.alpiVisual==='photo'){state.simulatedRef='';updatePhotoNodes();return;}
+        const url=api.urlFor({...row,...projectPhoto(row,currentGroup())});
+        if(!url)return;
+        state.simulating=true;syncAdd();button.disabled=true;button.textContent='Simulation en cours…';
+        void fetch(url,{signal:AbortSignal.timeout(18000)}).then(async response=>{
+          if(!response.ok||!/^image\//i.test(response.headers.get('content-type')||''))throw Error('Simulation indisponible · photo originale conservée.');
+          await response.blob();
+          if(overlay.isConnected&&state.selectedRef===row.reference&&state.view==='detail'){state.simulatedRef=row.reference;errorBox.textContent='';}
+        }).catch(e=>{if(overlay.isConnected&&state.selectedRef===row.reference)errorBox.textContent=e.message;})
+          .finally(()=>{state.simulating=false;if(overlay.isConnected){syncAdd();updatePhotoNodes();}});
       } else if (button.matches('.alpi-find-docs')) {
         const row=selectedRow();if(!row)return;
         button.disabled=true;button.textContent='Recherche chez Alpi…';
@@ -644,29 +678,25 @@
 
     addButton.onclick = async () => {
       const row = selectedRow();
-      if (!row || !state.checked || state.busy || !checkRequired() || (needsAck()&&!state.manualAck)) return;
+      if (!row || !state.checked || state.busy || state.simulating || !checkRequired() || (needsAck()&&!state.manualAck)) return;
       state.busy = true;
       addButton.disabled = true;
       addButton.textContent = 'Ajout en cours…';
       errorBox.textContent = '';
       try {
-        await loadDocuments();
-        const mainPhoto = exactPhoto(row);
+        await Promise.all([loadDocuments(),loadPhotos()]);
+        const mainPhoto = projectPhoto(row,currentGroup());
         const chosen = {
-          ...row,
-          image:mainPhoto?.image || '',
-          images:mainPhoto ? [mainPhoto.image] : [],
-          imageSource:mainPhoto ? 'Catalogue officiel Alpi · référence et finition exactes' : '',
-          imageFinishMatch:mainPhoto ? 'exact' : 'missing',
-          alpiConfiguration:{collection:row.collection,category:row.category,base:row.base,reference:row.reference,finish:row.finish,finishCode:row.finishCode,source:row.source,sourceYear:row.sourceYear,sourcePage:row.alpiTariffSource?.printedPage||row.sourcePage,tariffSource:row.alpiTariffSource,tariffStatus:row.alpiTariffStatus,officialProductId:row.officialProductId || '',photoMatch:mainPhoto?.match || 'missing'}
+          ...row,...mainPhoto,alpiVisualMode:state.simulatedRef===row.reference?"simulation":"photo",
+          alpiConfiguration:{collection:row.collection,category:row.category,base:row.base,reference:row.reference,finish:row.finish,finishCode:row.finishCode,source:row.source,sourceYear:row.sourceYear,sourcePage:row.alpiTariffSource?.printedPage||row.sourcePage,tariffSource:row.alpiTariffSource,tariffStatus:row.alpiTariffStatus,officialProductId:row.officialProductId || '',photoMatch:mainPhoto.alpiPhotoMatch || 'missing'}
         };
         const selectedAccessories = [...state.relatedSelected].map(index => {
           const entry = state.related[index];
           const reference = state.relatedRefs.get(index) || entry?.rows?.[0]?.reference;
           const item = entry?.rows?.find(candidate => candidate.reference === reference);
           if (!item) throw new Error(`La référence compatible ${entry?.reference || ''} n’est pas tarifée dans l’import Alpi.`);
-          const photo = exactPhoto(item);
-          return {...item,image:photo?.image || '',images:photo?[photo.image]:[],imageSource:photo?'Catalogue officiel Alpi · référence et finition exactes':'',imageFinishMatch:photo?'exact':'missing',alpiRelation:{kind:entry.kind,source:entry.source,page:entry.page,required:!!entry.required,relatedTo:row.reference}};
+          const photo = projectPhoto(item,groupsByRef.get(item.reference));
+          return {...item,...photo,alpiRelation:{kind:entry.kind,source:entry.source,page:entry.page,required:!!entry.required,relatedTo:row.reference}};
         });
         await onCommit(chosen, roomId, selectedAccessories);
         close();
@@ -688,5 +718,5 @@
     }).catch(error => console.warn('[Alpi configurator] Official photo index unavailable; tariff remains usable.', error));
   }
 
-  window.HydroAlpiConfigurator = {open, loadPhotos, makeGroups, exactPhoto, displayPhoto, loadRelations, compatibleItems, loadDocuments, documentFields, findDocuments};
+  window.HydroAlpiConfigurator = {open, loadPhotos, makeGroups, exactPhoto, displayPhoto, projectPhoto, loadRelations, compatibleItems, loadDocuments, documentFields, findDocuments};
 })();
