@@ -2255,6 +2255,8 @@ function renderCatalog(){
    const naxaniLauncher=naxaniActive?`<section class="galassia-launcher naxani-direct-launcher"><div><span class="eyebrow">NAXANI · CONFIGURATEUR MOBILIER</span><h3>Composer un meuble Naxani</h3><p>Collection → meuble → dimensions → plan vasque intégré compatible ou top et vasque à poser → bonde en option. Références et tarifs du catalogue 2026.</p></div><button type="button" class="naxani-direct-open">Configurer Naxani</button></section>`:"";
    const betteActive=/^Bette$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^bette\b/i.test(String(q).trim()));
    const betteLauncher=betteActive?`<section class="galassia-launcher bette-direct-launcher"><div><span class="eyebrow">BETTE · CONFIGURATEUR DIRECT</span><h3>Configurer Bette</h3><p>Accès immédiat au configurateur Hydropolis : baignoires, receveurs, vasques, modèles, dimensions et finitions. Photos fabricant illustratives si la variante exacte n’est pas prouvée.</p></div><button type="button" class="bette-direct-open">Configurer Bette</button></section>`:"";
+   const alpiActive=/^Alpi$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^alpi\b/i.test(String(q).trim()));
+   const alpiLauncher=alpiActive?`<section class="galassia-launcher alpi-launcher"><div><span class="eyebrow">ALPI · TARIF FRANCE 2025</span><h3>Configurer Alpi</h3><p>Collection → catégorie → modèle → finition → référence exacte. Le tarif reste consultable si les visuels fabricant ne sont pas disponibles.</p></div><button type="button" class="alpi-configurator-open">Configurer Alpi</button></section>`:"";
    const catalanoActive=/^Catalano$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^catalano\b/i.test(String(q).trim()));
    const catalanoLauncher=catalanoActive?`<section class="galassia-launcher catalano-launcher"><div><span class="eyebrow">CATALANO · CONFIGURATEUR VISUEL</span><h3>Explorer les collections Catalano</h3><p>Collection → famille → modèle → finition. Pour les WC : abattant assorti et kit de fixation à sélectionner selon la pose.</p></div><button type="button" class="catalano-open">Configurer Catalano</button></section>`:"";
    const sbordoniLauncher=sbordoniActive?`<section class="sbordoni-catalog-launcher">
@@ -2286,7 +2288,7 @@ function renderCatalog(){
      '<div><span class="eyebrow">RECOR · CATALOGUE 2026</span><h3>Configurer les baignoires Recor</h3>'+
      '<p>Famille → modèle → dimensions → pieds → couleur RAL ou matière → vidage. Photos et plans techniques officiels.</p></div>'+
      '<button class="btn primary recor-explorer-open" type="button">Explorer les collections Recor</button></section>':'';
-   results.innerHTML=recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||`<div class="empty">Aucun résultat.</div>`);
+   results.innerHTML=recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+alpiLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||`<div class="empty">Aucun résultat.</div>`);
    results.querySelector(".recor-explorer-open")?.addEventListener("click",()=>{
      const room=$("#targetRoom")?.value||state.rooms[0]?.id||"";
      launchRecorGuidedConfigurator(null,room);
@@ -2332,6 +2334,29 @@ function renderCatalog(){
    });
    results.querySelector(".catalano-open")?.addEventListener("click",()=>{
     launchCatalanoConfigurator(null,$("#targetRoom")?.value||state.rooms[0]?.id||"");
+   });
+   results.querySelector(".alpi-configurator-open")?.addEventListener("click",()=>{
+    const roomId=$("#targetRoom")?.value||state.rooms[0]?.id||"";
+    const items=catalogIndex.maker("Alpi");
+    if(!window.HydroAlpiConfigurator?.open||!items.length){alert("Configurateur Alpi indisponible : tarif ou module non chargé.");return;}
+    window.HydroAlpiConfigurator.open(null,roomId,items,async(chosen,selectedRoom,accessories=[])=>{
+      const canonical=items.find(p=>p.reference===chosen.reference&&p.collection===chosen.collection&&Number(p.price)===Number(chosen.price));
+      if(!canonical)throw new Error("Référence Alpi absente du tarif 2025 chargé.");
+      const main=createSelectedProductRecord({...canonical,image:chosen.image||"",images:chosen.images||[],imageSource:chosen.imageSource||"",imageFinishMatch:chosen.imageFinishMatch||"missing",configuratorType:"alpi-configured"},selectedRoom);
+      if(!main)throw new Error("Impossible d’enregistrer le produit Alpi.");
+      main.alpiConfiguration=chosen.alpiConfiguration||{};
+      main.configuratorType="alpi-configured";
+      const records=[main];
+      for(const accessory of accessories){
+        if(accessory.alpiRelation?.relatedTo!==chosen.reference)throw new Error("Composant Alpi sans lien de compatibilité vérifié.");
+        const linked=items.find(p=>p.reference===accessory.reference&&p.collection===accessory.collection&&Number(p.price)===Number(accessory.price));
+        if(!linked)throw new Error("Référence de composant Alpi absente du tarif : "+accessory.reference);
+        const record=createSelectedProductRecord({...linked,image:accessory.image||"",images:accessory.images||[],imageSource:accessory.imageSource||"",imageFinishMatch:accessory.imageFinishMatch||"missing",configuratorType:"alpi-configured"},selectedRoom,main.id);
+        if(!record)throw new Error("Composant Alpi non enregistré : "+accessory.reference);
+        record.accessoryFor=main.id;record.alpiLinkedComponent=true;record.alpiRelation=accessory.alpiRelation;records.push(record);
+      }
+      commitSelectedRecords(records);return main.id;
+    }).catch(error=>{console.error("[Alpi configurator]",error);alert("Alpi : "+(error.message||error));});
    });
    results.querySelectorAll(".hidrobox-category-open").forEach(button=>button.addEventListener("click",()=>{
      const guide=window.HydroHidroboxConfigurator;
