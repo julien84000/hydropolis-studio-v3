@@ -1,0 +1,910 @@
+{
+  "source": "ALPI 2024–2025 · Tarif général France fourni par Julien",
+  "claim": "boîtier d’encastrement fourni",
+  "includedBodies": {
+    "AL98861": [
+      {
+        "volume": 1,
+        "pdfPage": 83,
+        "printedPage": 92,
+        "printedReference": "AL 98861"
+      }
+    ],
+    "AL98876": [
+      {
+        "volume": 1,
+        "pdfPage": 75,
+        "printedPage": 84,
+        "printedReference": "AL 98876"
+      }
+    ],
+    "AL98891": [
+      {
+        "volume": 1,
+        "pdfPage": 79,
+        "printedPage": 88,
+        "printedReference": "AL 98891… 18"
+      }
+    ],
+    "AL98L163": [
+      {
+        "volume": 1,
+        "pdfPage": 85,
+        "printedPage": 94,
+        "printedReference": "AL 98L163"
+      }
+    ],
+    "AL98L163D": [
+      {
+        "volume": 1,
+        "pdfPage": 85,
+        "printedPage": 94,
+        "printedReference": "AL 98L163D"
+      }
+    ],
+    "AL98L163VD": [
+      {
+        "volume": 1,
+        "pdfPage": 86,
+        "printedPage": 95,
+        "printedReference": "AL 98L163VD"
+      }
+    ],
+    "AL98L167D": [
+      {
+        "volume": 1,
+        "pdfPage": 86,
+        "printedPage": 95,
+        "printedReference": "AL 98L167D"
+      }
+    ],
+    "AL98L169": [
+      {
+        "volume": 1,
+        "pdfPage": 86,
+        "printedPage": 95,
+        "printedReference": "AL 98L169"
+      }
+    ],
+    "AL98L863": [
+      {
+        "volume": 1,
+        "pdfPage": 83,
+        "printedPage": 92,
+        "printedReference": "AL 98L863"
+      }
+    ],
+    "AL98L863D": [
+      {
+        "volume": 1,
+        "pdfPage": 84,
+        "printedPage": 93,
+        "printedReference": "AL 98L863D"
+      }
+    ],
+    "AL98L863VD": [
+      {
+        "volume": 1,
+        "pdfPage": 85,
+        "printedPage": 94,
+        "printedReference": "AL 98L863VD"
+      }
+    ],
+    "AL98L869D": [
+      {
+        "volume": 1,
+        "pdfPage": 84,
+        "printedPage": 93,
+        "printedReference": "AL 98L869D"
+      }
+    ],
+    "BU85163": [
+      {
+        "volume": 1,
+        "pdfPage": 161,
+        "printedPage": 170,
+        "printedReference": "BU 85163"
+      }
+    ],
+    "BU85168": [
+      {
+        "volume": 1,
+        "pdfPage": 161,
+        "printedPage": 170,
+        "printedReference": "BU 85168 CR"
+      }
+    ],
+    "BU85169": [
+      {
+        "volume": 1,
+        "pdfPage": 161,
+        "printedPage": 170,
+        "printedReference": "BU 85169 CR"
+      }
+    ],
+    "BU85861": [
+      {
+        "volume": 1,
+        "pdfPage": 160,
+        "printedPage": 169,
+        "printedReference": "BU 85861"
+      }
+    ],
+    "BU85863": [
+      {
+        "volume": 1,
+        "pdfPage": 160,
+        "printedPage": 169,
+        "printedReference": "BU 85863"
+      }
+    ],
+    "BU85B861": [
+      {
+        "volume": 1,
+        "pdfPage": 160,
+        "printedPage": 169,
+        "printedReference": "BU 85B861"
+      }
+    ],
+    "BU85L163D": [
+      {
+        "volume": 1,
+        "pdfPage": 163,
+        "printedPage": 172,
+        "printedReference": "BU 85L163D"
+      }
+    ],
+    "BU85L167D": [
+      {
+        "volume": 1,
+        "pdfPage": 163,
+        "printedPage": 172,
+        "printedReference": "BU 85L167D"
+      }
+    ],
+    "BU85L169": [
+      {
+        "volume": 1,
+        "pdfPage": 163,
+        "printedPage": 172,
+        "printedReference": "BU 85L169"
+      }
+    ],
+    "BU85L863D": [
+      {
+        "volume": 1,
+        "pdfPage": 162,
+        "printedPage": 171,
+        "printedReference": "BU 85L863D"
+      }
+    ],
+    "BU85L863VD": [
+      {
+        "volume": 1,
+        "pdfPage": 162,
+        "printedPage": 171,
+        "printedReference": "BU 85L863VD"
+      }
+    ],
+    "BU85L869D": [
+      {
+        "volume": 1,
+        "pdfPage": 162,
+        "printedPage": 171,
+        "printedReference": "BU 85L869D"
+      }
+    ],
+    "BU95876/17": [
+      {
+        "volume": 1,
+        "pdfPage": 146,
+        "printedPage": 155,
+        "printedReference": "BU 95876/17"
+      }
+    ],
+    "BU95891": [
+      {
+        "volume": 1,
+        "pdfPage": 147,
+        "printedPage": 156,
+        "printedReference": "BU 95891"
+      }
+    ],
+    "FD93L163D": [
+      {
+        "volume": 2,
+        "pdfPage": 88,
+        "printedPage": 263,
+        "printedReference": "FD 93L163D … NE"
+      }
+    ],
+    "FD93L863D": [
+      {
+        "volume": 2,
+        "pdfPage": 88,
+        "printedPage": 263,
+        "printedReference": "FD 93L863D … NE"
+      }
+    ],
+    "GN99861": [
+      {
+        "volume": 2,
+        "pdfPage": 37,
+        "printedPage": 212,
+        "printedReference": "GN 99861"
+      }
+    ],
+    "GN99876": [
+      {
+        "volume": 2,
+        "pdfPage": 29,
+        "printedPage": 204,
+        "printedReference": "GN 99876.../18"
+      }
+    ],
+    "GN99B861": [
+      {
+        "volume": 2,
+        "pdfPage": 37,
+        "printedPage": 212,
+        "printedReference": "GN 99B861"
+      }
+    ],
+    "GN99L163D": [
+      {
+        "volume": 2,
+        "pdfPage": 39,
+        "printedPage": 214,
+        "printedReference": "GN 99L163D"
+      }
+    ],
+    "GN99L169": [
+      {
+        "volume": 2,
+        "pdfPage": 39,
+        "printedPage": 214,
+        "printedReference": "GN 99L169"
+      }
+    ],
+    "GN99L863": [
+      {
+        "volume": 2,
+        "pdfPage": 37,
+        "printedPage": 212,
+        "printedReference": "GN 99L863"
+      }
+    ],
+    "GN99L863D": [
+      {
+        "volume": 2,
+        "pdfPage": 38,
+        "printedPage": 213,
+        "printedReference": "GN 99L863D"
+      }
+    ],
+    "GN99L869D": [
+      {
+        "volume": 2,
+        "pdfPage": 38,
+        "printedPage": 213,
+        "printedReference": "GN 99L869D"
+      }
+    ],
+    "LG14875": [
+      {
+        "volume": 1,
+        "pdfPage": 30,
+        "printedPage": 39,
+        "printedReference": "LG 14875…17"
+      }
+    ],
+    "LG14876": [
+      {
+        "volume": 1,
+        "pdfPage": 30,
+        "printedPage": 39,
+        "printedReference": "LG 14876…17"
+      }
+    ],
+    "LG14B861": [
+      {
+        "volume": 1,
+        "pdfPage": 39,
+        "printedPage": 48,
+        "printedReference": "LG 14B861"
+      }
+    ],
+    "LG14L163": [
+      {
+        "volume": 1,
+        "pdfPage": 39,
+        "printedPage": 48,
+        "printedReference": "LG 14L163"
+      }
+    ],
+    "LG14L863": [
+      {
+        "volume": 1,
+        "pdfPage": 38,
+        "printedPage": 47,
+        "printedReference": "LG 14L863"
+      }
+    ],
+    "LG14L869": [
+      {
+        "volume": 1,
+        "pdfPage": 38,
+        "printedPage": 47,
+        "printedReference": "LG 14L869"
+      }
+    ],
+    "LO41001": [
+      {
+        "volume": 1,
+        "pdfPage": 63,
+        "printedPage": 72,
+        "printedReference": "LO 41001"
+      }
+    ],
+    "LO41861": [
+      {
+        "volume": 1,
+        "pdfPage": 63,
+        "printedPage": 72,
+        "printedReference": "LO 41861"
+      }
+    ],
+    "LO41863": [
+      {
+        "volume": 1,
+        "pdfPage": 63,
+        "printedPage": 72,
+        "printedReference": "LO 41863"
+      }
+    ],
+    "LO41L163D": [
+      {
+        "volume": 1,
+        "pdfPage": 65,
+        "printedPage": 74,
+        "printedReference": "LO 41L163D"
+      }
+    ],
+    "LO41L163VD": [
+      {
+        "volume": 1,
+        "pdfPage": 66,
+        "printedPage": 75,
+        "printedReference": "LO 41L163VD"
+      }
+    ],
+    "LO41L167D": [
+      {
+        "volume": 1,
+        "pdfPage": 66,
+        "printedPage": 75,
+        "printedReference": "LO 41L167D"
+      }
+    ],
+    "LO41L169": [
+      {
+        "volume": 1,
+        "pdfPage": 66,
+        "printedPage": 75,
+        "printedReference": "LO 41L169"
+      }
+    ],
+    "LO41L863D": [
+      {
+        "volume": 1,
+        "pdfPage": 64,
+        "printedPage": 73,
+        "printedReference": "LO 41L863D"
+      }
+    ],
+    "LO41L863VD": [
+      {
+        "volume": 1,
+        "pdfPage": 64,
+        "printedPage": 73,
+        "printedReference": "LO 41L863VD"
+      }
+    ],
+    "LO41L869D": [
+      {
+        "volume": 1,
+        "pdfPage": 64,
+        "printedPage": 73,
+        "printedReference": "LO 41L869D"
+      }
+    ],
+    "LO89161": [
+      {
+        "volume": 1,
+        "pdfPage": 63,
+        "printedPage": 72,
+        "printedReference": "LO 89161"
+      }
+    ],
+    "LO89163": [
+      {
+        "volume": 1,
+        "pdfPage": 64,
+        "printedPage": 73,
+        "printedReference": "LO 89163"
+      }
+    ],
+    "LO89876": [
+      {
+        "volume": 1,
+        "pdfPage": 46,
+        "printedPage": 55,
+        "printedReference": "LO 89876"
+      }
+    ],
+    "LO89891": [
+      {
+        "volume": 1,
+        "pdfPage": 49,
+        "printedPage": 58,
+        "printedReference": "LO 89891"
+      }
+    ],
+    "NA79863": [
+      {
+        "volume": 1,
+        "pdfPage": 113,
+        "printedPage": 122,
+        "printedReference": "NA 79863 CR"
+      }
+    ],
+    "NA79L163D": [
+      {
+        "volume": 1,
+        "pdfPage": 115,
+        "printedPage": 124,
+        "printedReference": "NA 79L163D CR"
+      }
+    ],
+    "NA79L163VD": [
+      {
+        "volume": 1,
+        "pdfPage": 115,
+        "printedPage": 124,
+        "printedReference": "NA 79L163VD CR"
+      }
+    ],
+    "NA79L167D": [
+      {
+        "volume": 1,
+        "pdfPage": 116,
+        "printedPage": 125,
+        "printedReference": "NA 79L167D CR"
+      }
+    ],
+    "NA79L169": [
+      {
+        "volume": 1,
+        "pdfPage": 115,
+        "printedPage": 124,
+        "printedReference": "NA 79L169 CR"
+      }
+    ],
+    "NA79L863D": [
+      {
+        "volume": 1,
+        "pdfPage": 113,
+        "printedPage": 122,
+        "printedReference": "NA 79L863D CR"
+      }
+    ],
+    "NA79L869D": [
+      {
+        "volume": 1,
+        "pdfPage": 113,
+        "printedPage": 122,
+        "printedReference": "NA 79L869D CR"
+      }
+    ],
+    "NA91876/17": [
+      {
+        "volume": 1,
+        "pdfPage": 110,
+        "printedPage": 119,
+        "printedReference": "NA 91876/17 CR"
+      }
+    ],
+    "NA91876/23": [
+      {
+        "volume": 1,
+        "pdfPage": 110,
+        "printedPage": 119,
+        "printedReference": "NA 91876/23 CR"
+      }
+    ],
+    "NU21876/17": [
+      {
+        "volume": 1,
+        "pdfPage": 95,
+        "printedPage": 104,
+        "printedReference": "NU 21876/17"
+      }
+    ],
+    "NU55168": [
+      {
+        "volume": 1,
+        "pdfPage": 140,
+        "printedPage": 149,
+        "printedReference": "NU 55168 CR"
+      }
+    ],
+    "NU55169": [
+      {
+        "volume": 1,
+        "pdfPage": 140,
+        "printedPage": 149,
+        "printedReference": "NU 55169 CR"
+      }
+    ],
+    "NU55892": [
+      {
+        "volume": 1,
+        "pdfPage": 98,
+        "printedPage": 107,
+        "printedReference": "NU 55892"
+      }
+    ],
+    "NU55B861": [
+      {
+        "volume": 1,
+        "pdfPage": 101,
+        "printedPage": 110,
+        "printedReference": "NU 55B861"
+      }
+    ],
+    "NU55L163": [
+      {
+        "volume": 1,
+        "pdfPage": 103,
+        "printedPage": 112,
+        "printedReference": "NU 55L163"
+      }
+    ],
+    "NU55L163D": [
+      {
+        "volume": 1,
+        "pdfPage": 103,
+        "printedPage": 112,
+        "printedReference": "NU 55L163D"
+      }
+    ],
+    "NU55L163VD": [
+      {
+        "volume": 1,
+        "pdfPage": 103,
+        "printedPage": 112,
+        "printedReference": "NU 55L163VD"
+      }
+    ],
+    "NU55L167D": [
+      {
+        "volume": 1,
+        "pdfPage": 104,
+        "printedPage": 113,
+        "printedReference": "NU 55L167D"
+      }
+    ],
+    "NU55L169": [
+      {
+        "volume": 1,
+        "pdfPage": 103,
+        "printedPage": 112,
+        "printedReference": "NU 55L169"
+      }
+    ],
+    "NU55L863": [
+      {
+        "volume": 1,
+        "pdfPage": 102,
+        "printedPage": 111,
+        "printedReference": "NU 55L863"
+      }
+    ],
+    "NU55L863D": [
+      {
+        "volume": 1,
+        "pdfPage": 102,
+        "printedPage": 111,
+        "printedReference": "NU 55L863D"
+      }
+    ],
+    "NU55L869D": [
+      {
+        "volume": 1,
+        "pdfPage": 102,
+        "printedPage": 111,
+        "printedReference": "NU 55L869D"
+      }
+    ],
+    "NU84863": [
+      {
+        "volume": 1,
+        "pdfPage": 101,
+        "printedPage": 110,
+        "printedReference": "NU 84863"
+      }
+    ],
+    "PO861": [
+      {
+        "volume": 1,
+        "pdfPage": 21,
+        "printedPage": 30,
+        "printedReference": "PO 861 …"
+      }
+    ],
+    "PO876": [
+      {
+        "volume": 1,
+        "pdfPage": 16,
+        "printedPage": 25,
+        "printedReference": "PO 876 …"
+      }
+    ],
+    "PO891": [
+      {
+        "volume": 1,
+        "pdfPage": 18,
+        "printedPage": 27,
+        "printedReference": "PO 891 …"
+      }
+    ],
+    "PO892": [
+      {
+        "volume": 1,
+        "pdfPage": 19,
+        "printedPage": 28,
+        "printedReference": "PO 892 …"
+      }
+    ],
+    "POL163": [
+      {
+        "volume": 1,
+        "pdfPage": 23,
+        "printedPage": 32,
+        "printedReference": "PO L163 …"
+      }
+    ],
+    "POL163D": [
+      {
+        "volume": 1,
+        "pdfPage": 23,
+        "printedPage": 32,
+        "printedReference": "PO L163D …"
+      }
+    ],
+    "POL163VD": [
+      {
+        "volume": 1,
+        "pdfPage": 24,
+        "printedPage": 33,
+        "printedReference": "PO L163VD …"
+      }
+    ],
+    "POL167D": [
+      {
+        "volume": 1,
+        "pdfPage": 24,
+        "printedPage": 33,
+        "printedReference": "PO L167D …"
+      }
+    ],
+    "POL169": [
+      {
+        "volume": 1,
+        "pdfPage": 24,
+        "printedPage": 33,
+        "printedReference": "PO L169 …"
+      }
+    ],
+    "POL863": [
+      {
+        "volume": 1,
+        "pdfPage": 22,
+        "printedPage": 31,
+        "printedReference": "PO L863 …"
+      }
+    ],
+    "POL863D": [
+      {
+        "volume": 1,
+        "pdfPage": 22,
+        "printedPage": 31,
+        "printedReference": "PO L863D …"
+      }
+    ],
+    "POL863VD": [
+      {
+        "volume": 1,
+        "pdfPage": 22,
+        "printedPage": 31,
+        "printedReference": "PO L863VD …"
+      }
+    ],
+    "POL869D": [
+      {
+        "volume": 1,
+        "pdfPage": 22,
+        "printedPage": 31,
+        "printedReference": "PO L869D …"
+      }
+    ],
+    "SA73163": [
+      {
+        "volume": 1,
+        "pdfPage": 127,
+        "printedPage": 136,
+        "printedReference": "SA 73163 CR"
+      }
+    ],
+    "SA73863": [
+      {
+        "volume": 1,
+        "pdfPage": 127,
+        "printedPage": 136,
+        "printedReference": "SA 73863 CR"
+      }
+    ],
+    "SA73876/17": [
+      {
+        "volume": 1,
+        "pdfPage": 122,
+        "printedPage": 131,
+        "printedReference": "SA 73876/17 CR"
+      }
+    ],
+    "SA73876/23": [
+      {
+        "volume": 1,
+        "pdfPage": 122,
+        "printedPage": 131,
+        "printedReference": "SA 73876/23 CR"
+      }
+    ],
+    "SO80863": [
+      {
+        "volume": 1,
+        "pdfPage": 139,
+        "printedPage": 148,
+        "printedReference": "SO 80863 CR"
+      }
+    ],
+    "SO80876/17": [
+      {
+        "volume": 1,
+        "pdfPage": 134,
+        "printedPage": 143,
+        "printedReference": "SO 80876/17 CR"
+      }
+    ],
+    "SO80876/23": [
+      {
+        "volume": 1,
+        "pdfPage": 134,
+        "printedPage": 143,
+        "printedReference": "SO 80876/23 CR"
+      }
+    ],
+    "SO88163": [
+      {
+        "volume": 1,
+        "pdfPage": 139,
+        "printedPage": 148,
+        "printedReference": "SO 88163 CR"
+      }
+    ],
+    "UN18861": [
+      {
+        "volume": 2,
+        "pdfPage": 17,
+        "printedPage": 192,
+        "printedReference": "UN 18861"
+      }
+    ],
+    "UN18863": [
+      {
+        "volume": 2,
+        "pdfPage": 17,
+        "printedPage": 192,
+        "printedReference": "UN 18863"
+      }
+    ],
+    "UN18B861": [
+      {
+        "volume": 2,
+        "pdfPage": 17,
+        "printedPage": 192,
+        "printedReference": "UN 18B861"
+      }
+    ],
+    "UN18L163D": [
+      {
+        "volume": 2,
+        "pdfPage": 20,
+        "printedPage": 195,
+        "printedReference": "UN 18L163D"
+      }
+    ],
+    "UN18L167D": [
+      {
+        "volume": 2,
+        "pdfPage": 22,
+        "printedPage": 197,
+        "printedReference": "UN 18L167D"
+      }
+    ],
+    "UN18L169": [
+      {
+        "volume": 2,
+        "pdfPage": 22,
+        "printedPage": 197,
+        "printedReference": "UN 18L169"
+      }
+    ],
+    "UN18L863D": [
+      {
+        "volume": 2,
+        "pdfPage": 19,
+        "printedPage": 194,
+        "printedReference": "UN 18L863D"
+      }
+    ],
+    "UN18L863VD": [
+      {
+        "volume": 2,
+        "pdfPage": 19,
+        "printedPage": 194,
+        "printedReference": "UN 18L863VD"
+      }
+    ],
+    "UN18L869D": [
+      {
+        "volume": 2,
+        "pdfPage": 19,
+        "printedPage": 194,
+        "printedReference": "UN 18L869D"
+      }
+    ],
+    "UN19876/20": [
+      {
+        "volume": 2,
+        "pdfPage": 8,
+        "printedPage": 183,
+        "printedReference": "UN 19876/20"
+      }
+    ],
+    "UN57163": [
+      {
+        "volume": 2,
+        "pdfPage": 18,
+        "printedPage": 193,
+        "printedReference": "UN 57163"
+      }
+    ],
+    "UN57168": [
+      {
+        "volume": 2,
+        "pdfPage": 18,
+        "printedPage": 193,
+        "printedReference": "UN 57168"
+      }
+    ],
+    "UN57169": [
+      {
+        "volume": 2,
+        "pdfPage": 18,
+        "printedPage": 193,
+        "printedReference": "UN 57169"
+      }
+    ]
+  }
+}

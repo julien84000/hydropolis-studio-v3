@@ -102,6 +102,7 @@ const cloud={
   started:false,
   currentProjectUpdatedAt:null
 };
+let alpiConditions=null;
 const cloudAssetTickets=new Map(),cloudAssetPending=new Map();
 function assetTicketKey(file){
   return `${cloud.user?.id||""}:${cloud.currentProjectId||""}:${String(file||"")}`;
@@ -237,8 +238,25 @@ function updateUserBox(){
   if(!cloud.user){el.innerHTML="";return}
   const contact=[cloud.user.title,cloud.user.phone,cloud.user.email].filter(Boolean).join(" · ");
   el.innerHTML=`<div class="user-box-main"><b>${esc(cloud.user.name)}</b><small>@${esc(cloud.user.username)}${cloud.user.role==="admin"?" · Admin":""}</small>${contact?`<small>${esc(contact)}</small>`:""}</div>
+    ${cloud.user.role==="admin"?'<button class="tiny" id="alpiPrivateImportBtn">Importer les conditions Alpi</button>':''}
     <button class="tiny" id="logoutBtn">Déconnexion</button>`;
+  if($("#alpiPrivateImportBtn"))$("#alpiPrivateImportBtn").onclick=choosePrivateAlpiImport;
   $("#logoutBtn").onclick=()=>cloudLogout(true);
+}
+function choosePrivateAlpiImport(){
+  if(cloud.user?.role!=="admin")return;
+  const input=document.createElement("input");input.type="file";input.accept=".gz,application/gzip";
+  input.addEventListener("change",async()=>{
+    const file=input.files?.[0];if(!file)return;
+    if(file.size>16*1024 || !/\.gz$/i.test(file.name)){toast("Choisissez le fichier de conditions Alpi .gz.");return;}
+    if(!confirm("Enregistrer les conditions d’achat Alpi ? Les prix clients ne changeront pas."))return;
+    try{
+      await authRequest("/api/purchase-conditions/alpi",{method:"PUT",headers:{"Content-Type":"application/gzip"},body:file});
+      toast("Conditions d’achat Alpi enregistrées.");
+      setTimeout(()=>location.reload(),350);
+    }catch(e){toast(e.message||"Impossible d’enregistrer les conditions Alpi.");}
+  },{once:true});
+  input.click();
 }
 function updateCloudStatus(text=""){
   const el=$("#cloudProjectStatus");if(!el)return;
@@ -257,6 +275,9 @@ function offlineProjectListKey(){return cloud.user?.id?`hydropolis-project-list:
 function cloudLogout(reload=true){
   cloud.token="";cloud.user=null;cloud.currentProjectId=null;cloud.currentProjectUpdatedAt=null;cloud.projects=[];
   cloudAssetTickets.clear();cloudAssetPending.clear();
+  alpiConditions=null;
+  cloud.started=false;
+
   removeOptionalStorage(AUTH_TOKEN_KEY);
   removeOptionalStorage(AUTH_TOKEN_KEY,"sessionStorage");
   removeOptionalStorage("hydropolis-last-project");
@@ -2220,6 +2241,31 @@ function launchCatalanoConfigurator(initial,roomId){
  ).catch(e=>{console.error("[Catalano configurator]",e);alert("Catalano : "+(e.message||e));});
 }
 
+function launchAlpiConfigurator(initial,roomId){
+    const items=catalogIndex.maker("Alpi");
+    if(!window.HydroAlpiConfigurator?.open||!items.length){alert("Configurateur Alpi indisponible : tarif ou module non chargé.");return;}
+    window.HydroAlpiConfigurator.open(initial,roomId,items,async(chosen,selectedRoom,accessories=[])=>{
+      const canonical=items.find(p=>p.reference===chosen.reference&&p.collection===chosen.collection&&Number(p.price)===Number(chosen.price));
+      if(!canonical)throw new Error("Référence Alpi absente du tarif chargé.");
+      const main=createSelectedProductRecord({...canonical,internalReference:null,internalPrice:0,totalPrice:canonical.price,image:chosen.image||"",images:chosen.images||[],imageSource:chosen.imageSource||"",imageFinishMatch:chosen.imageFinishMatch||"missing",configuratorType:"alpi-configured"},selectedRoom);
+      if(!main)throw new Error("Impossible d’enregistrer le produit Alpi.");
+      main.alpiConfiguration=chosen.alpiConfiguration||{};
+      main.configuratorType="alpi-configured";
+      applyConfiguredAlpiPhoto(main,chosen);
+      const records=[main];
+      for(const accessory of accessories){
+        if(accessory.alpiRelation?.relatedTo!==chosen.reference)throw new Error("Composant Alpi sans lien de compatibilité vérifié.");
+        const linked=items.find(p=>p.reference===accessory.reference&&p.collection===accessory.collection&&Number(p.price)===Number(accessory.price));
+        if(!linked)throw new Error("Référence de composant Alpi absente du tarif : "+accessory.reference);
+        const record=createSelectedProductRecord({...linked,image:accessory.image||"",images:accessory.images||[],imageSource:accessory.imageSource||"",imageFinishMatch:accessory.imageFinishMatch||"missing",configuratorType:"alpi-configured",internalReference:null,internalPrice:0,totalPrice:linked.price},selectedRoom,main.id);
+        if(!record)throw new Error("Composant Alpi non enregistré : "+accessory.reference);
+        applyConfiguredAlpiPhoto(record,accessory);
+        record.accessoryFor=main.id;record.alpiLinkedComponent=true;record.alpiRelation=accessory.alpiRelation;records.push(record);
+      }
+      commitSelectedRecords(records);return main.id;
+    }).catch(error=>{console.error("[Alpi configurator]",error);alert("Alpi : "+(error.message||error));});
+}
+
 function renderCatalog(){
  syncBrandRail();scheduleServerSearch();renderV11Overview();
  const results=$("#results"),count=$("#resultCount");if(!results)return;
@@ -2259,7 +2305,7 @@ function renderCatalog(){
    const betteActive=/^Bette$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^bette\b/i.test(String(q).trim()));
    const betteLauncher=betteActive?`<section class="galassia-launcher bette-direct-launcher"><div><span class="eyebrow">BETTE · CONFIGURATEUR DIRECT</span><h3>Configurer Bette</h3><p>Accès immédiat au configurateur Hydropolis : baignoires, receveurs, vasques, modèles, dimensions et finitions. Photos fabricant illustratives si la variante exacte n’est pas prouvée.</p></div><button type="button" class="bette-direct-open">Configurer Bette</button></section>`:"";
    const alpiActive=/^Alpi$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^alpi\b/i.test(String(q).trim()));
-   const alpiLauncher=alpiActive?`<section class="galassia-launcher alpi-launcher"><div><span class="eyebrow">ALPI · TARIF FRANCE 2025</span><h3>Configurer Alpi</h3><p>Collection → catégorie → modèle → finition → référence exacte. Le tarif reste consultable si les visuels fabricant ne sont pas disponibles.</p></div><button type="button" class="alpi-configurator-open">Configurer Alpi</button></section>`:"";
+   const alpiLauncher=alpiActive?`<section class="galassia-launcher alpi-launcher"><div><span class="eyebrow">ALPI · PRIX PUBLICS HT</span><h3>Configurer Alpi</h3><p>Collection → catégorie → modèle → finition → référence exacte. Le tarif reste consultable si les visuels fabricant ne sont pas disponibles.</p></div><button type="button" class="alpi-configurator-open">Configurer Alpi</button></section>`:"";
    const catalanoActive=/^Catalano$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^catalano\b/i.test(String(q).trim()));
    const catalanoLauncher=catalanoActive?`<section class="galassia-launcher catalano-launcher"><div><span class="eyebrow">CATALANO · CONFIGURATEUR VISUEL</span><h3>Explorer les collections Catalano</h3><p>Collection → famille → modèle → finition. Pour les WC : abattant assorti et kit de fixation à sélectionner selon la pose.</p></div><button type="button" class="catalano-open">Configurer Catalano</button></section>`:"";
    const sbordoniLauncher=sbordoniActive?`<section class="sbordoni-catalog-launcher">
@@ -2280,7 +2326,7 @@ function renderCatalog(){
      // Hotbath SKU. Generic same-model photography is acceptable.
      const visualCandidate=p.manufacturer==="Hotbath"?(hotbathCard?.src||""):candidateVisual;
      const catalogVisual=brokenCatalogImages.has(visualCandidate)?"":visualCandidate;
-     return `<article class="result v11-product-card" data-key="${esc(key)}">${catalogThumbHtml(p,catalogVisual,finishLabel,favorite,cached)}<div><div class="r-top"><span class="ref">${esc(p.reference)}</span><span class="badge">${esc(p.manufacturer)}</span><span class="badge">${esc(p.collection)}</span><span class="badge">${esc(p.category)}</span></div><div class="designation">${esc(p.designation)}</div><div class="meta">${esc(p.finish||"")}</div>${roughInWarningHtml(p)}<div class="availability ${avail.cls}">${esc(avail.label)}</div><div class="manufacturer-tools v11-resource-tools"><button class="tiny lookup-photo" data-ref="${esc(p.reference)}" data-key="${esc(key)}">${cached||p.image?"Actualiser la photo":"Photo fabricant"}</button>${hotbathNeedsFinishFallback(p,cached)?`<button class="tiny hotbath-web-photo" data-ref="${esc(p.reference)}" data-key="${esc(key)}">Finition web</button>`:""}${p.manufacturerUrl?`<a class="source-link" target="_blank" rel="noopener" href="${esc(cached?.resolvedManufacturerUrl||p.manufacturerUrl)}">Fiche ↗</a>`:""}${cached?.technicalSheetUrl?`<a class="source-link" target="_blank" rel="noopener" href="${esc(cached.technicalSheetUrl)}">Technique ↗</a>`:""}</div><div class="photo-status">${p.manufacturer==="Hotbath"?(hotbathCard?.src?`<b>${esc(hotbathCard.scope==="exact"?"Photo fabricant — finition exacte":"Photo générique du même modèle — finition illustrative")}</b>`:"Photo exacte ou générique du modèle indisponible"):(cached?`<b>${esc(imageBadge(cached,p))}</b>`:p.image?`<b>${esc(p.imageSource||"Visuel catalogue")}</b>`:`Source tarif : ${esc(p.source||"catalogue fabricant")}`)}</div>${/^Nicolazzi$/i.test(String(p.manufacturer||""))?`<div class="nicolazzi-options-slot">${nicolazziVisualOptionsHtml(p,cached)}</div>`:""}<div class="card-action-row"><button class="suggest-toggle" data-key="${esc(key)}">Alternatives</button><button class="compare-toggle ${compared?"active":""}" data-key="${esc(key)}">${compared?"✓ Comparé":"Comparer"}</button></div></div><div class="price-box"><small class="v11-price-label">Prix public</small><div class="price">${p.manufacturer==="Vismaravetro"?"Selon configuration":p.manufacturer==="Radaway"&&p.pricingStatus==="quote-required"?"À chiffrer":euro(price)+" HT"}</div>${p.internalReference?`<div class="internal">Ext. ${euro(p.price)} + ${esc(p.internalReference)} ${euro(p.internalPrice)}</div>`:`<div class="internal">${esc(p.sourceYear?`Tarif ${p.sourceYear}`:"Référence complète")}</div>`}${(window.HydroSbordoniConfigurator?.eligible?.(p)||window.HydroSbordoniWCConfigurator?.eligible?.(p)||window.HydroGalassiaConfigurator?.eligible?.(p)||(p.manufacturer==='Coalbrook'||p.manufacturer==='Vismaravetro')||window.HydroCatalanoConfigurator?.eligible?.(p)||window.HydroCatalanoConfigurator?.eligible?.(p)||window.HydroHidroboxConfigurator?.eligible?.(p)||window.HydroBetteConfigurator?.eligible?.(p)||window.HydroCarrodrainConfigurator?.eligible?.(p))?`<div class="internal recor-config-hint"><b>Configuration guidée</b> · choisissez la composition finale</div>`:isRecorBathRequiringFeet(p)?`<div class="internal recor-config-hint"><b>Pieds obligatoires</b> · choix à l’ajout</div>`:""}<button class="btn primary add" data-ref="${esc(p.reference)}" data-key="${esc(key)}" style="margin-top:9px">${(window.HydroSbordoniConfigurator?.eligible?.(p)||window.HydroSbordoniWCConfigurator?.eligible?.(p)||window.HydroHidroboxConfigurator?.eligible?.(p)||window.HydroBetteConfigurator?.eligible?.(p)||window.HydroCarrodrainConfigurator?.eligible?.(p)||p.manufacturer==='Dornbracht'||p.manufacturer==='Radaway'||(p.manufacturer==='Coalbrook'||p.manufacturer==='Vismaravetro'))?"Configurer ce produit":isRecorBathRequiringFeet(p)?"Configurer + ajouter":"Ajouter au projet"}</button></div></article>`;
+     return `<article class="result v11-product-card" data-key="${esc(key)}">${catalogThumbHtml(p,catalogVisual,finishLabel,favorite,cached)}<div><div class="r-top"><span class="ref">${esc(p.reference)}</span><span class="badge">${esc(p.manufacturer)}</span><span class="badge">${esc(p.collection)}</span><span class="badge">${esc(p.category)}</span></div><div class="designation">${esc(p.designation)}</div><div class="meta">${esc(p.finish||"")}</div>${roughInWarningHtml(p)}<div class="availability ${avail.cls}">${esc(avail.label)}</div><div class="manufacturer-tools v11-resource-tools"><button class="tiny lookup-photo" data-ref="${esc(p.reference)}" data-key="${esc(key)}">${cached||p.image?"Actualiser la photo":"Photo fabricant"}</button>${hotbathNeedsFinishFallback(p,cached)?`<button class="tiny hotbath-web-photo" data-ref="${esc(p.reference)}" data-key="${esc(key)}">Finition web</button>`:""}${p.manufacturerUrl?`<a class="source-link" target="_blank" rel="noopener" href="${esc(cached?.resolvedManufacturerUrl||p.manufacturerUrl)}">Fiche ↗</a>`:""}${cached?.technicalSheetUrl?`<a class="source-link" target="_blank" rel="noopener" href="${esc(cached.technicalSheetUrl)}">Technique ↗</a>`:""}</div><div class="photo-status">${p.manufacturer==="Hotbath"?(hotbathCard?.src?`<b>${esc(hotbathCard.scope==="exact"?"Photo fabricant — finition exacte":"Photo générique du même modèle — finition illustrative")}</b>`:"Photo exacte ou générique du modèle indisponible"):(cached?`<b>${esc(imageBadge(cached,p))}</b>`:p.image?`<b>${esc(p.imageSource||"Visuel catalogue")}</b>`:`Source tarif : ${esc(p.source||"catalogue fabricant")}`)}</div>${/^Nicolazzi$/i.test(String(p.manufacturer||""))?`<div class="nicolazzi-options-slot">${nicolazziVisualOptionsHtml(p,cached)}</div>`:""}<div class="card-action-row"><button class="suggest-toggle" data-key="${esc(key)}">Alternatives</button><button class="compare-toggle ${compared?"active":""}" data-key="${esc(key)}">${compared?"✓ Comparé":"Comparer"}</button></div></div><div class="price-box"><small class="v11-price-label">Prix public</small><div class="price">${p.manufacturer==="Vismaravetro"?"Selon configuration":p.manufacturer==="Radaway"&&p.pricingStatus==="quote-required"?"À chiffrer":euro(price)+" HT"}</div>${p.internalReference?`<div class="internal">Ext. ${euro(p.price)} + ${esc(p.internalReference)} ${euro(p.internalPrice)}</div>`:`<div class="internal">${esc((p.manufacturer==="Alpi"&&p.alpiTariffStatus&&!p.alpiTariffStatus.startsWith("confirmed"))?"Ancien prix · à confirmer":p.sourceYear?`Tarif ${p.sourceYear}`:"Référence complète")}</div>`}${(window.HydroSbordoniConfigurator?.eligible?.(p)||window.HydroSbordoniWCConfigurator?.eligible?.(p)||window.HydroGalassiaConfigurator?.eligible?.(p)||(p.manufacturer==='Coalbrook'||p.manufacturer==='Vismaravetro')||window.HydroCatalanoConfigurator?.eligible?.(p)||window.HydroCatalanoConfigurator?.eligible?.(p)||window.HydroHidroboxConfigurator?.eligible?.(p)||window.HydroBetteConfigurator?.eligible?.(p)||window.HydroCarrodrainConfigurator?.eligible?.(p))?`<div class="internal recor-config-hint"><b>Configuration guidée</b> · choisissez la composition finale</div>`:isRecorBathRequiringFeet(p)?`<div class="internal recor-config-hint"><b>Pieds obligatoires</b> · choix à l’ajout</div>`:""}<button class="btn primary add" data-ref="${esc(p.reference)}" data-key="${esc(key)}" style="margin-top:9px">${(window.HydroSbordoniConfigurator?.eligible?.(p)||window.HydroSbordoniWCConfigurator?.eligible?.(p)||window.HydroHidroboxConfigurator?.eligible?.(p)||window.HydroBetteConfigurator?.eligible?.(p)||window.HydroCarrodrainConfigurator?.eligible?.(p)||p.manufacturer==='Dornbracht'||p.manufacturer==='Radaway'||(p.manufacturer==='Coalbrook'||p.manufacturer==='Vismaravetro'))?"Configurer ce produit":isRecorBathRequiringFeet(p)?"Configurer + ajouter":"Ajouter au projet"}</button></div></article>`;
    }).join("");
    const manufacturerGuideActive=window.HydroManufacturerGuide?.isSupported?.(fs.manufacturer);
    const manufacturerGuideLauncher=manufacturerGuideActive?`<section class="manufacturer-guide-launcher">
@@ -2338,31 +2384,7 @@ function renderCatalog(){
    results.querySelector(".catalano-open")?.addEventListener("click",()=>{
     launchCatalanoConfigurator(null,$("#targetRoom")?.value||state.rooms[0]?.id||"");
    });
-   results.querySelector(".alpi-configurator-open")?.addEventListener("click",()=>{
-    const roomId=$("#targetRoom")?.value||state.rooms[0]?.id||"";
-    const items=catalogIndex.maker("Alpi");
-    if(!window.HydroAlpiConfigurator?.open||!items.length){alert("Configurateur Alpi indisponible : tarif ou module non chargé.");return;}
-    window.HydroAlpiConfigurator.open(null,roomId,items,async(chosen,selectedRoom,accessories=[])=>{
-      const canonical=items.find(p=>p.reference===chosen.reference&&p.collection===chosen.collection&&Number(p.price)===Number(chosen.price));
-      if(!canonical)throw new Error("Référence Alpi absente du tarif 2025 chargé.");
-      const main=createSelectedProductRecord({...canonical,image:chosen.image||"",images:chosen.images||[],imageSource:chosen.imageSource||"",imageFinishMatch:chosen.imageFinishMatch||"missing",configuratorType:"alpi-configured"},selectedRoom);
-      if(!main)throw new Error("Impossible d’enregistrer le produit Alpi.");
-      main.alpiConfiguration=chosen.alpiConfiguration||{};
-      main.configuratorType="alpi-configured";
-      applyConfiguredAlpiPhoto(main,chosen);
-      const records=[main];
-      for(const accessory of accessories){
-        if(accessory.alpiRelation?.relatedTo!==chosen.reference)throw new Error("Composant Alpi sans lien de compatibilité vérifié.");
-        const linked=items.find(p=>p.reference===accessory.reference&&p.collection===accessory.collection&&Number(p.price)===Number(accessory.price));
-        if(!linked)throw new Error("Référence de composant Alpi absente du tarif : "+accessory.reference);
-        const record=createSelectedProductRecord({...linked,image:accessory.image||"",images:accessory.images||[],imageSource:accessory.imageSource||"",imageFinishMatch:accessory.imageFinishMatch||"missing",configuratorType:"alpi-configured"},selectedRoom,main.id);
-        if(!record)throw new Error("Composant Alpi non enregistré : "+accessory.reference);
-        applyConfiguredAlpiPhoto(record,accessory);
-        record.accessoryFor=main.id;record.alpiLinkedComponent=true;record.alpiRelation=accessory.alpiRelation;records.push(record);
-      }
-      commitSelectedRecords(records);return main.id;
-    }).catch(error=>{console.error("[Alpi configurator]",error);alert("Alpi : "+(error.message||error));});
-   });
+   results.querySelector(".alpi-configurator-open")?.addEventListener("click",()=>launchAlpiConfigurator(null,$("#targetRoom")?.value||state.rooms[0]?.id||""));
    results.querySelectorAll(".hidrobox-category-open").forEach(button=>button.addEventListener("click",()=>{
      const guide=window.HydroHidroboxConfigurator;
      if(!guide?.open){toast("Configurateur Hidrobox indisponible");return;}
@@ -2641,7 +2663,7 @@ function applyConfiguredAlpiPhoto(record,selection){
 
 function createSelectedProductRecord(p,roomId,parentId=""){
   if(!p)return null;
-  p={...p,...(window.HydroSbordoniDocuments?.fields(p)||{})};
+  p={...p,...(window.HydroSbordoniDocuments?.fields(p)||{}),...(window.HydroAlpiConfigurator?.documentFields?.(p)||{})};
   // The supplier pricelist carried the historical 50%; the signed contract
   // supersedes it for every saved Hotbath line, including direct catalogue additions.
   if(p.manufacturer==="Hotbath"){
@@ -2649,7 +2671,7 @@ function createSelectedProductRecord(p,roomId,parentId=""){
     p.purchaseDiscount=/^Archie$/i.test(coll)?59.5:55;
   }
   const targetRoomId=normalizedRoomId(roomId);
-  const cached=(p.manufacturer==="Galassia"&&p.galassiaPhotoQuality)?null:cachedManufacturerImage(p);
+  const cached=(p.manufacturer==="Alpi"||(p.manufacturer==="Galassia"&&p.galassiaPhotoQuality))?null:cachedManufacturerImage(p);
   const embeddedRecorVisual=recorEmbeddedVisual(p);
   const gessiDirect="";
   const catalogImages=embeddedRecorVisual?[embeddedRecorVisual]:(Array.isArray(p.images)?p.images.filter(Boolean):[p.image].filter(Boolean));
@@ -3175,6 +3197,7 @@ function addCatalogProduct(ref,roomId,key="",selectedCollection=""){
   }
   if(p.manufacturer==='Dornbracht'){launchDornbrachtConfigurator(p);return;}
   if(p.manufacturer==='Amphora'){launchAmphoraConfigurator(p);return;}
+  if(p.manufacturer==='Alpi'){launchAlpiConfigurator(p,targetRoomId);return;}
   if(p.manufacturer==='Radaway'){launchRadawayConfigurator(p);return;}
   if(window.HydroNaxaniConfigurator?.eligible?.(p)){
     window.HydroNaxaniConfigurator.open(catalogIndex.maker('Naxani'),targetRoomId,
@@ -3404,6 +3427,7 @@ function clearQuoteLineOverrides(obj){
 function supplierDiscountRate(manufacturer){
   const configured=state.commercial?.supplierDiscounts?.[manufacturer];
   if(configured!==undefined&&configured!==null&&configured!=="")return clampPercent(configured);
+  if(manufacturer==="Alpi"&&alpiConditions)return clampPercent(alpiConditions.purchaseDiscount);
   return clampPercent(DEFAULT_SUPPLIER_DISCOUNTS[manufacturer]??0);
 }
 function selectedCatalogTotal(){
@@ -3475,6 +3499,7 @@ function purchaseDiscountFor(p){
   const maker=String(p?.manufacturer||"");
   const raw=p?.purchaseDiscount;
   const explicit=(raw===null||raw===undefined||raw==="")?NaN:Number(raw);
+  if(maker==='Alpi' && !Number.isFinite(explicit))return supplierDiscountRate(maker);
   if(maker==='Hotbath')return /^Archie$/i.test(String(p?.hotbathSelectedCollection||p?.collection||'').trim())?59.5:55;
   if(/^(Lefroy Brooks|Ritmonio|Nicolazzi|Gessi|Sbordoni|Dornbracht|Hidrobox|Bette|Carrodrain|Galassia|Radaway)$/i.test(maker)) return supplierDiscountRate(maker);
   if(Number.isFinite(explicit) && explicit>=0) return clampPercent(explicit);
@@ -3499,7 +3524,7 @@ function negotiatedSupplierFreight(){
   const postcode=String(state.project?.location||'').match(/\b(\d{5})\b/)?.[1]||'';
   const department=String(state.commercial?.radawayDeliveryDepartment||
     (postcode&&!postcode.startsWith('20')?postcode.slice(0,2):'')).toUpperCase();
-  return window.HydroSupplierFreight?.calculate(items,{department})||
+  return window.HydroSupplierFreight?.calculate(items,{department,alpiRule:alpiConditions?.freight})||
     {total:0,byManufacturer:{},naxaniFreightPending:false,naxaniWarning:''};
 }
 function projectFinancials(){
@@ -3748,6 +3773,7 @@ function renderMarginDashboard(){
     const radawayPending=(state.selected||[]).filter(p=>p?.manufacturer==='Radaway'&&p.radawayPendingQuote).length;
     warn.innerHTML=(missing.length?`<b>À compléter :</b> remise fournisseur non renseignée pour ${missing.join(", ")}. `:"")+
       (f.negotiatedFreight.naxaniFreightPending?`<b>Port Naxani à confirmer :</b> le mémo indique simultanément « franco 1 000 € » et « si &gt; 1 000 € : 55 €/65 € ». Le miroir seul est indiqué à 75 €. Aucun port Naxani automatique calculé. `:""); 
+    if(makers.includes("Alpi")&&!alpiConditions)warn.innerHTML+="<b>Alpi :</b> conditions d’achat non activées ; le transport fournisseur n’est pas calculé. ";
     if(radawayPending)warn.innerHTML+=`<b>Radaway :</b> ${radawayPending} article(s) sans prix fournisseur, masqué(s) dans le dossier client. `;
     if(f.negotiatedFreight.radawayFreightPending)warn.innerHTML+=`<b>Transport Radaway :</b> ${f.negotiatedFreight.radawayWarning} `;
   }
@@ -4234,7 +4260,7 @@ function renderRoomsCore(){
             <button class="tiny reset-article-text" data-id="${p.id}" type="button">Rétablir désignation + prix</button>
           </div>
         </details>
-        <div class="image-actions"><button class="tiny enrich-btn" data-id="${p.id}">${p.image?"Actualiser photo + documents":"Chercher photo + documents"}</button>${hotbathNeedsFinishFallback(p)?`<button class="tiny hotbath-web-selected" data-id="${p.id}">Chercher finition web</button>`:""}<a target="_blank" href="${p.resolvedManufacturerUrl||p.manufacturerUrl}">Fiche officielle ↗</a>${technicalSheetHref(p)?`<a target="_blank" class="technical-sheet-link" href="${technicalSheetHref(p)}">${p.customTechnicalSheet?"Fiche personnalisée":(/zucchetti/i.test(p.manufacturer||"")?"Fiche technique complète":"Fiche technique")} ↗</a>${technicalSheetIsPdf(p)&&!/zucchetti/i.test(p.manufacturer||"")?`<label class="drawing-toggle"><input type="checkbox" class="techsheet-check" data-id="${p.id}" ${p.includeTechnicalSheet?"checked":""}> ${/^Ritmonio$/i.test(String(p.manufacturer||""))?"Inclure la Scheda tecnica":"Inclure la fiche technique"}</label>`:""}`:`${/^Ritmonio$/i.test(String(p.manufacturer||""))?`<button class="tiny ritmonio-tech-refresh" data-id="${p.id}">Récupérer la Scheda tecnica</button>`:`<span class="tech">${/lefroy brooks/i.test(p.manufacturer||"")?"Fiche technique Lefroy à récupérer":"Fiche technique à récupérer"}</span>`}`}${installationGuideHref(p)?`<a target="_blank" href="${esc(installationGuideHref(p))}">Notice installation ↗</a><label class="drawing-toggle"><input type="checkbox" class="install-check" data-id="${p.id}" ${p.includeInstallationGuide?"checked":""}> Inclure la notice</label>`:""}${p.drawingUrl?`<a target="_blank" href="${p.drawingUrl}">${/zucchetti/i.test(p.manufacturer||"")?"Dessin technique p.3":"Drawing 2D"} ↗</a>${["pdf","image"].includes(p.drawingType)?`<label class="drawing-toggle"><input type="checkbox" class="drawing-check" data-id="${p.id}" ${p.includeDrawing?"checked":""}> ${/zucchetti/i.test(p.manufacturer||"")?"Inclure le dessin p.3":"Inclure le drawing"}</label>`:`<span class="tech">DWG consultable, non intégrable au PDF</span>`}`:`<span class="tech">Drawing 2D à récupérer</span>`}${p.cadDrawingUrl?`<a target="_blank" href="${p.cadDrawingUrl}">Fichier 2D CAD ↗</a>`:""}${(!p.image && p.fallbackImage)?`<button class="tiny fallback-btn" data-id="${p.id}">Catalogue en secours</button>`:""}</div></div>
+        <div class="image-actions"><button class="tiny enrich-btn" data-id="${p.id}">${p.image?"Actualiser photo + documents":"Chercher photo + documents"}</button>${hotbathNeedsFinishFallback(p)?`<button class="tiny hotbath-web-selected" data-id="${p.id}">Chercher finition web</button>`:""}<a target="_blank" href="${p.resolvedManufacturerUrl||p.manufacturerUrl}">Fiche officielle ↗</a>${technicalSheetHref(p)?`<a target="_blank" class="technical-sheet-link" href="${technicalSheetHref(p)}">${p.customTechnicalSheet?"Fiche personnalisée":(/zucchetti/i.test(p.manufacturer||"")?"Fiche technique complète":"Fiche technique")} ↗</a>${technicalSheetIsPdf(p)&&!/zucchetti/i.test(p.manufacturer||"")?`<label class="drawing-toggle"><input type="checkbox" class="techsheet-check" data-id="${p.id}" ${p.includeTechnicalSheet?"checked":""}> ${/^Ritmonio$/i.test(String(p.manufacturer||""))?"Inclure la Scheda tecnica":"Inclure la fiche technique"}</label>`:""}`:`${/^Ritmonio$/i.test(String(p.manufacturer||""))?`<button class="tiny ritmonio-tech-refresh" data-id="${p.id}">Récupérer la Scheda tecnica</button>`:`<span class="tech">${/lefroy brooks/i.test(p.manufacturer||"")?"Fiche technique Lefroy à récupérer":"Fiche technique à récupérer"}</span>`}`}${installationGuideHref(p)?`<a target="_blank" href="${esc(installationGuideHref(p))}">Notice installation ↗</a><label class="drawing-toggle"><input type="checkbox" class="install-check" data-id="${p.id}" ${p.includeInstallationGuide?"checked":""}> Inclure la notice</label>`:""}${p.drawingUrl?`<a target="_blank" href="${p.drawingUrl}">${/zucchetti/i.test(p.manufacturer||"")?"Dessin technique p.3":p.manufacturer==="Alpi"?"Plan coté Alpi":"Drawing 2D"} ↗</a>${["pdf","image"].includes(p.drawingType)?`<label class="drawing-toggle"><input type="checkbox" class="drawing-check" data-id="${p.id}" ${p.includeDrawing?"checked":""}> ${/zucchetti/i.test(p.manufacturer||"")?"Inclure le dessin p.3":p.manufacturer==="Alpi"?"Inclure le plan coté":"Inclure le drawing"}</label>`:`<span class="tech">DWG consultable, non intégrable au PDF</span>`}`:`<span class="tech">Drawing 2D à récupérer</span>`}${p.cadDrawingUrl?`<a target="_blank" href="${p.cadDrawingUrl}">Fichier 2D CAD ↗</a>`:""}${(!p.image && p.fallbackImage)?`<button class="tiny fallback-btn" data-id="${p.id}">Catalogue en secours</button>`:""}</div></div>
         <div class="room-product-controls">
         <div class="article-leadtime-panel article-dossier-panel">
           <label class="drawing-toggle article-dossier-toggle"><input type="checkbox" class="dossier-visibility-check" data-id="${p.id}" ${p.hideFromDossier?"":"checked"}> Afficher dans le dossier photo client</label>
@@ -4509,6 +4535,31 @@ function renderRoomsFallback(error){
   });
   $$(".fallback-del-prod").forEach(b=>b.onclick=()=>removeProduct(b.dataset.id));
 }
+const alpiDocumentHydrations=new WeakSet();
+function hydrateAlpiDocuments(){
+  const guide=window.HydroAlpiConfigurator;
+  if(!guide?.loadDocuments)return;
+  const rows=(state.selected||[]).filter(p=>p.manufacturer==='Alpi' && !alpiDocumentHydrations.has(p));
+  if(!rows.length)return;
+  rows.forEach(p=>alpiDocumentHydrations.add(p));
+  void guide.loadDocuments().then(()=>{
+    let changed=false;
+    for(const p of rows){
+      if(!state.selected.includes(p))continue;
+      const fields=guide.documentFields(p);
+      if(!p.drawingUrl && fields.drawingUrl){
+        p.drawingUrl=fields.drawingUrl;p.drawingType=fields.drawingType;p.drawingLabel=fields.drawingLabel;changed=true;
+      }
+      if(fields.alpiDrawingPreview && p.drawingUrl===fields.drawingUrl && p.alpiDrawingPreview!==fields.alpiDrawingPreview){p.alpiDrawingPreview=fields.alpiDrawingPreview;changed=true;}
+      if(!p.customTechnicalSheet && !p.technicalSheetUrl && fields.technicalSheetUrl){
+        p.technicalSheetUrl=fields.technicalSheetUrl;p.technicalSheetType=fields.technicalSheetType;
+        p.technicalSheetLabel=fields.technicalSheetLabel;changed=true;
+      }
+    }
+    // Existing choices and price snapshots stay intact; hydration just exposes checkboxes.
+    if(changed)renderRooms();
+  }).catch(error=>console.warn("[Alpi documents]",error));
+}
 function renderRooms(){
   // A supplier-media update must not tear down a card while its grip owns a pointer.
   // The drag controller flushes this deferred render after drop or cancellation.
@@ -4516,6 +4567,7 @@ function renderRooms(){
   try{
     if(migrateLegacySbordoniGroupedConfigurations())saveState();
     renderRoomsCore();
+    hydrateAlpiDocuments();
   }catch(e){
     renderRoomsFallback(e);
   }
@@ -5682,7 +5734,8 @@ function buildDocument(){
      }
 
      const hotbathJpg=isHotbathDrawingJpg(p);
-     const drawingLocal=window.HydroDornbrachtTechnicalDocs?.localPreview(p,p.drawingUrl,page);
+     const alpiLocal=p.manufacturer==="Alpi" && /^\/alpi-drawings\/[0-9a-f]{16}\.webp$/.test(p.alpiDrawingPreview||"") ? p.alpiDrawingPreview : "";
+     const drawingLocal=alpiLocal||window.HydroDornbrachtTechnicalDocs?.localPreview(p,p.drawingUrl,page);
      const drawingSrc=drawingLocal||(p.drawingType==="pdf"
        ?pdfPageImageProxyUrl(p,p.drawingUrl,page,1.8)
        :(hotbathJpg?hotbathDrawingProxyUrl(p):(/^(?:data:|blob:|\/)/i.test(String(p.drawingUrl||""))?p.drawingUrl:`/api/image-proxy?url=${encodeURIComponent(p.drawingUrl)}`)));
@@ -5916,9 +5969,9 @@ async function loadSupplierCatalogs(){
 
   const loadChunk=async(chunk)=>{
     try{
+      let rows;
       const r=await fetch("/"+chunk.file,{cache:"no-cache"});
       if(!r.ok)throw new Error(`HTTP ${r.status}`);
-      let rows;
       if(/\.gz$/i.test(String(chunk.file||""))){
         if(typeof DecompressionStream!=="function")throw new Error("Navigateur sans prise en charge gzip catalogue");
         const stream=r.body.pipeThrough(new DecompressionStream("gzip"));
@@ -6030,7 +6083,7 @@ function harmonizeSavedCatalogProducts(){
   const byKey=new Map(CATALOG.map(p=>[productKey(p),p]));
 
   for(const p of state.selected||[]){
-    if(p.manufacturer==="Amphora"||p.requiredRoughIn||p.configuratorType||p.sbordoniConfiguration)continue;
+    if(p.manufacturer==="Amphora"||p.manufacturer==="Alpi"||p.requiredRoughIn||p.configuratorType||p.sbordoniConfiguration)continue;
     const c=byKey.get(productKey(p));
     if(!c)continue;
 
@@ -6141,7 +6194,11 @@ async function startHydropolisWorkspace(){
   if(resultCount)resultCount.textContent=`${CATALOG.length} références · chargement des autres marques…`;
   updateCatalogSidebar();
 
-  await loadSupplierCatalogs();
+  const session=cloud.token;
+  const loadTerms=session?authRequest("/api/purchase-conditions/alpi").then(data=>{
+    if(cloud.token===session&&data.schema==="hydropolis-alpi-conditions-v1")alpiConditions=data;
+  }).catch(e=>{if(e.status!==404)console.warn("[Alpi] Conditions d’achat indisponibles.");}):Promise.resolve();
+  await Promise.all([loadSupplierCatalogs(),loadTerms]);renderMarginDashboard();
   harmonizeSavedCatalogProducts();
   await refreshLegacyRecorBathImages();
   await refreshLegacyRitmonioTechnicalSheets();

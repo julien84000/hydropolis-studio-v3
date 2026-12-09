@@ -2,8 +2,7 @@
   "manufacturers": [
     {
       "name": "Alpi",
-      "catalog": "alpi_catalog_2025.json",
-      "purchaseDiscount": 55,
+      "catalog": "catalog_alpi_supplier.json.gz",
       "capabilities": [
         "catalog",
         "official-site-image",

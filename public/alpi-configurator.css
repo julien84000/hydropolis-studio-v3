@@ -90,3 +90,5 @@
 .alpi-official-families>div{display:flex;flex-wrap:wrap;gap:6px}
 .alpi-official-families .btn{min-height:32px;padding:5px 9px;font-size:12px}
 .alpi-official-families .btn[aria-pressed=true]{border-color:#886a45;background:#f3eadc;color:#352715}
+
+.alpi-doc-links{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:10px 0}.alpi-doc-links a{font-size:12px;font-weight:650;color:#355c49}
