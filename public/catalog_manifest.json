@@ -1,5 +1,5 @@
 {
-  "total": 109469,
+  "total": 109523,
   "chunks": [
     {
       "file": "amphora_catalog.json",
@@ -7,9 +7,9 @@
       "count": 171
     },
     {
-      "file": "alpi_catalog_2025.json",
-      "label": "Alpi 2025",
-      "count": 3041
+      "file": "catalog_alpi_supplier.json.gz",
+      "label": "Alpi · Prix publics HT",
+      "count": 3095
     },
     {
       "file": "catalog_coalbrook.json",

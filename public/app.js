@@ -102,7 +102,7 @@ const cloud={
   started:false,
   currentProjectUpdatedAt:null
 };
-let alpiPrivateFreightRule=null;
+let alpiConditions=null;
 const cloudAssetTickets=new Map(),cloudAssetPending=new Map();
 function assetTicketKey(file){
   return `${cloud.user?.id||""}:${cloud.currentProjectId||""}:${String(file||"")}`;
@@ -238,7 +238,7 @@ function updateUserBox(){
   if(!cloud.user){el.innerHTML="";return}
   const contact=[cloud.user.title,cloud.user.phone,cloud.user.email].filter(Boolean).join(" · ");
   el.innerHTML=`<div class="user-box-main"><b>${esc(cloud.user.name)}</b><small>@${esc(cloud.user.username)}${cloud.user.role==="admin"?" · Admin":""}</small>${contact?`<small>${esc(contact)}</small>`:""}</div>
-    ${cloud.user.role==="admin"?'<button class="tiny" id="alpiPrivateImportBtn">Importer le tarif Alpi</button>':''}
+    ${cloud.user.role==="admin"?'<button class="tiny" id="alpiPrivateImportBtn">Importer les conditions Alpi</button>':''}
     <button class="tiny" id="logoutBtn">Déconnexion</button>`;
   if($("#alpiPrivateImportBtn"))$("#alpiPrivateImportBtn").onclick=choosePrivateAlpiImport;
   $("#logoutBtn").onclick=()=>cloudLogout(true);
@@ -248,13 +248,13 @@ function choosePrivateAlpiImport(){
   const input=document.createElement("input");input.type="file";input.accept=".gz,application/gzip";
   input.addEventListener("change",async()=>{
     const file=input.files?.[0];if(!file)return;
-    if(file.size>512*1024 || !/\.gz$/i.test(file.name)){toast("Choisissez le fichier tarif Alpi .gz prévu pour l’import.");return;}
-    if(!confirm("Activer ce tarif Alpi pour les nouveaux devis ? Les devis enregistrés conservent leurs prix."))return;
+    if(file.size>16*1024 || !/\.gz$/i.test(file.name)){toast("Choisissez le fichier de conditions Alpi .gz.");return;}
+    if(!confirm("Enregistrer les conditions d’achat Alpi ? Les prix clients ne changeront pas."))return;
     try{
-      const data=await authRequest("/api/private-catalog/alpi",{method:"PUT",headers:{"Content-Type":"application/gzip"},body:file});
-      toast("Tarif privé Alpi importé : "+data.rows+" références. Actualisez le catalogue.");
+      await authRequest("/api/purchase-conditions/alpi",{method:"PUT",headers:{"Content-Type":"application/gzip"},body:file});
+      toast("Conditions d’achat Alpi enregistrées.");
       setTimeout(()=>location.reload(),350);
-    }catch(e){toast(e.message||"Impossible d’activer le tarif Alpi.");}
+    }catch(e){toast(e.message||"Impossible d’enregistrer les conditions Alpi.");}
   },{once:true});
   input.click();
 }
@@ -275,8 +275,7 @@ function offlineProjectListKey(){return cloud.user?.id?`hydropolis-project-list:
 function cloudLogout(reload=true){
   cloud.token="";cloud.user=null;cloud.currentProjectId=null;cloud.currentProjectUpdatedAt=null;cloud.projects=[];
   cloudAssetTickets.clear();cloudAssetPending.clear();
-  alpiPrivateFreightRule=null;
-  for(let n=CATALOG.length-1;n>=0;n--)if(CATALOG[n].manufacturer==='Alpi' && CATALOG[n].alpiTariffStatus)CATALOG.splice(n,1);
+  alpiConditions=null;
   cloud.started=false;
 
   removeOptionalStorage(AUTH_TOKEN_KEY);
@@ -2248,7 +2247,7 @@ function launchAlpiConfigurator(initial,roomId){
     window.HydroAlpiConfigurator.open(initial,roomId,items,async(chosen,selectedRoom,accessories=[])=>{
       const canonical=items.find(p=>p.reference===chosen.reference&&p.collection===chosen.collection&&Number(p.price)===Number(chosen.price));
       if(!canonical)throw new Error("Référence Alpi absente du tarif chargé.");
-      const main=createSelectedProductRecord({...canonical,internalReference:null,internalPrice:0,totalPrice:canonical.price,purchasePrice:Math.round((canonical.price*45)+1e-8)/100,image:chosen.image||"",images:chosen.images||[],imageSource:chosen.imageSource||"",imageFinishMatch:chosen.imageFinishMatch||"missing",configuratorType:"alpi-configured"},selectedRoom);
+      const main=createSelectedProductRecord({...canonical,internalReference:null,internalPrice:0,totalPrice:canonical.price,image:chosen.image||"",images:chosen.images||[],imageSource:chosen.imageSource||"",imageFinishMatch:chosen.imageFinishMatch||"missing",configuratorType:"alpi-configured"},selectedRoom);
       if(!main)throw new Error("Impossible d’enregistrer le produit Alpi.");
       main.alpiConfiguration=chosen.alpiConfiguration||{};
       main.configuratorType="alpi-configured";
@@ -2258,7 +2257,7 @@ function launchAlpiConfigurator(initial,roomId){
         if(accessory.alpiRelation?.relatedTo!==chosen.reference)throw new Error("Composant Alpi sans lien de compatibilité vérifié.");
         const linked=items.find(p=>p.reference===accessory.reference&&p.collection===accessory.collection&&Number(p.price)===Number(accessory.price));
         if(!linked)throw new Error("Référence de composant Alpi absente du tarif : "+accessory.reference);
-        const record=createSelectedProductRecord({...linked,image:accessory.image||"",images:accessory.images||[],imageSource:accessory.imageSource||"",imageFinishMatch:accessory.imageFinishMatch||"missing",configuratorType:"alpi-configured",internalReference:null,internalPrice:0,totalPrice:linked.price,purchasePrice:Math.round((linked.price*45)+1e-8)/100},selectedRoom,main.id);
+        const record=createSelectedProductRecord({...linked,image:accessory.image||"",images:accessory.images||[],imageSource:accessory.imageSource||"",imageFinishMatch:accessory.imageFinishMatch||"missing",configuratorType:"alpi-configured",internalReference:null,internalPrice:0,totalPrice:linked.price},selectedRoom,main.id);
         if(!record)throw new Error("Composant Alpi non enregistré : "+accessory.reference);
         applyConfiguredAlpiPhoto(record,accessory);
         record.accessoryFor=main.id;record.alpiLinkedComponent=true;record.alpiRelation=accessory.alpiRelation;records.push(record);
@@ -2306,7 +2305,7 @@ function renderCatalog(){
    const betteActive=/^Bette$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^bette\b/i.test(String(q).trim()));
    const betteLauncher=betteActive?`<section class="galassia-launcher bette-direct-launcher"><div><span class="eyebrow">BETTE · CONFIGURATEUR DIRECT</span><h3>Configurer Bette</h3><p>Accès immédiat au configurateur Hydropolis : baignoires, receveurs, vasques, modèles, dimensions et finitions. Photos fabricant illustratives si la variante exacte n’est pas prouvée.</p></div><button type="button" class="bette-direct-open">Configurer Bette</button></section>`:"";
    const alpiActive=/^Alpi$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^alpi\b/i.test(String(q).trim()));
-   const alpiLauncher=alpiActive?`<section class="galassia-launcher alpi-launcher"><div><span class="eyebrow">ALPI · ${alpiPrivateFreightRule?"TARIF FOURNISSEUR":"TARIF HISTORIQUE"}</span><h3>Configurer Alpi</h3><p>Collection → catégorie → modèle → finition → référence exacte. Le tarif reste consultable si les visuels fabricant ne sont pas disponibles.</p></div><button type="button" class="alpi-configurator-open">Configurer Alpi</button></section>`:"";
+   const alpiLauncher=alpiActive?`<section class="galassia-launcher alpi-launcher"><div><span class="eyebrow">ALPI · PRIX PUBLICS HT</span><h3>Configurer Alpi</h3><p>Collection → catégorie → modèle → finition → référence exacte. Le tarif reste consultable si les visuels fabricant ne sont pas disponibles.</p></div><button type="button" class="alpi-configurator-open">Configurer Alpi</button></section>`:"";
    const catalanoActive=/^Catalano$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^catalano\b/i.test(String(q).trim()));
    const catalanoLauncher=catalanoActive?`<section class="galassia-launcher catalano-launcher"><div><span class="eyebrow">CATALANO · CONFIGURATEUR VISUEL</span><h3>Explorer les collections Catalano</h3><p>Collection → famille → modèle → finition. Pour les WC : abattant assorti et kit de fixation à sélectionner selon la pose.</p></div><button type="button" class="catalano-open">Configurer Catalano</button></section>`:"";
    const sbordoniLauncher=sbordoniActive?`<section class="sbordoni-catalog-launcher">
@@ -3428,6 +3427,7 @@ function clearQuoteLineOverrides(obj){
 function supplierDiscountRate(manufacturer){
   const configured=state.commercial?.supplierDiscounts?.[manufacturer];
   if(configured!==undefined&&configured!==null&&configured!=="")return clampPercent(configured);
+  if(manufacturer==="Alpi"&&alpiConditions)return clampPercent(alpiConditions.purchaseDiscount);
   return clampPercent(DEFAULT_SUPPLIER_DISCOUNTS[manufacturer]??0);
 }
 function selectedCatalogTotal(){
@@ -3499,6 +3499,7 @@ function purchaseDiscountFor(p){
   const maker=String(p?.manufacturer||"");
   const raw=p?.purchaseDiscount;
   const explicit=(raw===null||raw===undefined||raw==="")?NaN:Number(raw);
+  if(maker==='Alpi' && !Number.isFinite(explicit))return supplierDiscountRate(maker);
   if(maker==='Hotbath')return /^Archie$/i.test(String(p?.hotbathSelectedCollection||p?.collection||'').trim())?59.5:55;
   if(/^(Lefroy Brooks|Ritmonio|Nicolazzi|Gessi|Sbordoni|Dornbracht|Hidrobox|Bette|Carrodrain|Galassia|Radaway)$/i.test(maker)) return supplierDiscountRate(maker);
   if(Number.isFinite(explicit) && explicit>=0) return clampPercent(explicit);
@@ -3523,7 +3524,7 @@ function negotiatedSupplierFreight(){
   const postcode=String(state.project?.location||'').match(/\b(\d{5})\b/)?.[1]||'';
   const department=String(state.commercial?.radawayDeliveryDepartment||
     (postcode&&!postcode.startsWith('20')?postcode.slice(0,2):'')).toUpperCase();
-  return window.HydroSupplierFreight?.calculate(items,{department,alpiRule:alpiPrivateFreightRule})||
+  return window.HydroSupplierFreight?.calculate(items,{department,alpiRule:alpiConditions?.freight})||
     {total:0,byManufacturer:{},naxaniFreightPending:false,naxaniWarning:''};
 }
 function projectFinancials(){
@@ -3772,6 +3773,7 @@ function renderMarginDashboard(){
     const radawayPending=(state.selected||[]).filter(p=>p?.manufacturer==='Radaway'&&p.radawayPendingQuote).length;
     warn.innerHTML=(missing.length?`<b>À compléter :</b> remise fournisseur non renseignée pour ${missing.join(", ")}. `:"")+
       (f.negotiatedFreight.naxaniFreightPending?`<b>Port Naxani à confirmer :</b> le mémo indique simultanément « franco 1 000 € » et « si &gt; 1 000 € : 55 €/65 € ». Le miroir seul est indiqué à 75 €. Aucun port Naxani automatique calculé. `:""); 
+    if(makers.includes("Alpi")&&!alpiConditions)warn.innerHTML+="<b>Alpi :</b> conditions d’achat non activées ; le transport fournisseur n’est pas calculé. ";
     if(radawayPending)warn.innerHTML+=`<b>Radaway :</b> ${radawayPending} article(s) sans prix fournisseur, masqué(s) dans le dossier client. `;
     if(f.negotiatedFreight.radawayFreightPending)warn.innerHTML+=`<b>Transport Radaway :</b> ${f.negotiatedFreight.radawayWarning} `;
   }
@@ -5968,19 +5970,6 @@ async function loadSupplierCatalogs(){
   const loadChunk=async(chunk)=>{
     try{
       let rows;
-      if(chunk.file==="alpi_catalog_2025.json" && cloud.token){
-        const session=cloud.token;
-        try{
-          const payload=await authRequest("/api/private-catalog/alpi");
-          if(session===cloud.token && payload.schema==="hydropolis-alpi-private-v1" && Array.isArray(payload.rows) && payload.freight){
-            rows=payload.rows;
-            alpiPrivateFreightRule=payload.freight;
-          }
-        }catch(error){
-          if(error.status!==404)console.warn("[Alpi] Catalogue privé indisponible.");
-        }
-      }
-      if(!rows){
       const r=await fetch("/"+chunk.file,{cache:"no-cache"});
       if(!r.ok)throw new Error(`HTTP ${r.status}`);
       if(/\.gz$/i.test(String(chunk.file||""))){
@@ -5989,7 +5978,7 @@ async function loadSupplierCatalogs(){
         rows=JSON.parse(await new Response(stream).text());
       }else{
         rows=await r.json();
-      }}
+      }
       if(Array.isArray(rows)){
         let galassiaOfficial=null;
         if(chunk.file==="catalog_galassia.json" && window.HydroGalassiaTree?.load){
@@ -6205,7 +6194,11 @@ async function startHydropolisWorkspace(){
   if(resultCount)resultCount.textContent=`${CATALOG.length} références · chargement des autres marques…`;
   updateCatalogSidebar();
 
-  await loadSupplierCatalogs();
+  const session=cloud.token;
+  const loadTerms=session?authRequest("/api/purchase-conditions/alpi").then(data=>{
+    if(cloud.token===session&&data.schema==="hydropolis-alpi-conditions-v1")alpiConditions=data;
+  }).catch(e=>{if(e.status!==404)console.warn("[Alpi] Conditions d’achat indisponibles.");}):Promise.resolve();
+  await Promise.all([loadSupplierCatalogs(),loadTerms]);renderMarginDashboard();
   harmonizeSavedCatalogProducts();
   await refreshLegacyRecorBathImages();
   await refreshLegacyRitmonioTechnicalSheets();

@@ -292,7 +292,7 @@
     if (typeof onCommit !== 'function') throw new Error('Le parcours d’ajout Alpi n’est pas disponible.');
     document.getElementById('alpiConfigurator')?.remove();
 
-    const isPrivateTariff=items.some(row=>row.alpiTariffStatus?.startsWith("confirmed"));
+    const isCurrentTariff=items.some(row=>row.alpiTariffStatus?.startsWith("confirmed"));
     const groups = makeGroups(items);
     const byRef = new Map(items.map(row => [row.reference, row]));
     const groupsByRef = new Map(groups.flatMap(group=>group.variants.map(row=>[row.reference,group])));
@@ -309,9 +309,9 @@
     overlay.id = 'alpiConfigurator';
     overlay.className = 'alpi-config-overlay';
     overlay.innerHTML = `<section class="alpi-config-modal" role="dialog" aria-modal="true" aria-labelledby="alpiConfigTitle">
-      <header class="alpi-config-header"><div><span class="alpi-eyebrow">ALPI · ${isPrivateTariff?"TARIF FOURNISSEUR":"TARIF HISTORIQUE"}</span><h2 id="alpiConfigTitle">Configurer un produit</h2><p>Collection → catégorie → modèle → finition et référence exacte</p></div><button type="button" class="alpi-close" aria-label="Fermer">×</button></header>
+      <header class="alpi-config-header"><div><span class="alpi-eyebrow">ALPI · ${isCurrentTariff?"TARIF FOURNISSEUR":"TARIF HISTORIQUE"}</span><h2 id="alpiConfigTitle">Configurer un produit</h2><p>Collection → catégorie → modèle → finition et référence exacte</p></div><button type="button" class="alpi-close" aria-label="Fermer">×</button></header>
       <main class="alpi-config-content"></main><div class="alpi-config-error" aria-live="polite"></div>
-      <footer class="alpi-config-footer"><span class="alpi-source-label">Prix public HT · ${isPrivateTariff?"tarif fournisseur actualisé":"tarif antérieur à confirmer"}</span><button type="button" class="btn ghost alpi-cancel">Annuler</button><button type="button" class="btn primary alpi-add" disabled>Ajouter au projet</button></footer>
+      <footer class="alpi-config-footer"><span class="alpi-source-label">Prix public HT · ${isCurrentTariff?"tarif fournisseur actualisé":"tarif antérieur à confirmer"}</span><button type="button" class="btn ghost alpi-cancel">Annuler</button><button type="button" class="btn primary alpi-add" disabled>Ajouter au projet</button></footer>
     </section>`;
     document.body.appendChild(overlay);
 
@@ -509,7 +509,6 @@
           <section class="alpi-detail-info"><div class="alpi-card-path">03 / FINITION · ${esc(displayCollection(group.collection))} · ${esc(group.category)}</div><h3>${esc(modelLabel(row))}</h3>
             ${variantControls(group,row)}
             <p class="alpi-designation">${esc(row.designation || group.base)}</p><div class="alpi-price-panel"><span>Prix public HT</span><strong>${money(row.price)}</strong><small>Réf. ${esc(row.reference)} · ${esc(historical(row)?'Ancien tarif, non confirmé dans le nouveau PDF':row.source || 'Tarif Alpi')} · p. ${esc(row.alpiTariffSource?.printedPage || row.sourcePage || '—')}</small></div>
-            <p class="alpi-purchase-note">Remise d’achat fournisseur portée par le tarif : ${esc(row.purchaseDiscount ?? 55)} %. Elle reste distincte du prix public affiché.</p>
             <div class="alpi-doc-links">${docs.drawingUrl?`<a href="${esc(docs.drawingUrl)}" target="_blank" rel="noopener noreferrer">Plan coté Alpi ↗</a>`:''}
               ${docs.technicalSheetUrl?`<a href="${esc(docs.technicalSheetUrl)}" target="_blank" rel="noopener noreferrer">Fiche technique Alpi ↗</a>`:''}
               ${docs.drawingUrl||docs.technicalSheetUrl?'':`<button type="button" class="btn ghost alpi-find-docs">Chercher le document officiel</button>`}</div>

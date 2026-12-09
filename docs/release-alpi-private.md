@@ -1,16 +1,10 @@
-# Alpi : publication sans données commerciales dans Git
+# Alpi : catalogue public, conditions d’achat séparées
 
-Ce changement ajoute le configurateur et les plans Alpi sans déposer la nouvelle grille, les conditions commerciales ou la pièce jointe d’import dans Git. Le catalogue historique existant reste disponible si la grille privée n’a pas encore été activée.
+Le prix de vente HT Alpi actualisé apparaît dans Studio dès le déploiement, sans aucun fichier à importer. Le paquet catalogue public ne contient ni prix d’achat, ni remise fournisseur, ni règle de port. 3 095 références, avec signalement des anciennes lignes non confirmées. Les devis enregistrés conservent leurs prix.
 
-## Activation après déploiement
-1. Ouvrir Studio avec un compte administrateur sur l’instance qui dispose du stockage persistant. Le contrôle `Importer le tarif Alpi` apparaît près de la déconnexion.
-2. Choisir le fichier d’import privé `.gz` fourni au propriétaire (ni PDF original, ni archive de code). L’archive valide contient le catalogue et la règle de port. L’activation remplace ensemble les deux données, ne recalcule pas les devis enregistrés et peut être renouvelée en important la version antérieure.
-3. Vérifier la notification donnant le nombre de références puis ouvrir Alpi dans le catalogue. En cas d’archive invalide ou d’échec de stockage, l’ancien tarif n’est pas écrasé.
+## Conditions d’achat, en option
+Depuis le compte administrateur Studio, utiliser « Importer les conditions Alpi » près de Déconnexion, sélectionner le .gz privé dédié et confirmer. Le fichier ne contient pas le tarif public. Le port fournisseur est calculé une fois sur la commande, après remise. Sans configuration ou en cas d’erreur, les prix clients sont inchangés.
 
-## Cloisonnement
-- Le tarif importé est stocké dans un schéma PostgreSQL privé et une table avec RLS. L’écriture est réservée à l’administrateur Studio. La lecture exige une session Studio active ; les réponses sont marquées privées, sans cache. Pas de tarif privé dans les ressources statiques, le manifeste ou le cache hors connexion.
-- Les plans publics du fabricant ont un aperçu local avec lien d’origine. Ils ne sont jamais ajoutés au dossier par défaut. Les illustrations du catalogue sans finition exacte ne se substituent pas aux photos certifiées.
-- Les documents, les illustrations et le code peuvent être relus sur la branche publique. Ne jamais déposer d’archive tarifaire privée, de PDF fournisseur remis par un client ni de conditions d’achat dans cette branche ou dans un commentaire.
+Le stockage dans un schéma privé PostgreSQL avec RLS exige une session active en lecture et un administrateur en écriture. Les réponses ne sont pas mises en cache. Ne jamais déposer le fichier d’achat dans Git ou sous public/.
 
-## Vérification
-`npm run build` inclut les contrôles d’import et de permissions de l’API (non connecté, utilisateur, administrateur). Le test local de bout en bout utilise un projet isolé, jamais les dossiers de production.
+Les plans officiels Alpi ont un aperçu local et un lien fabricant ; ils restent décochés par défaut. Voir les tests du catalogue et de l’API dans npm run build.
