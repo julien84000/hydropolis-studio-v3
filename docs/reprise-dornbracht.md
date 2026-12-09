@@ -1,20 +1,21 @@
 # Passation Hydropolis Studio — état au 9 décembre 2026
 
-## État courant — lenteur des photos initiales Dornbracht
+## État final — lenteur des photos initiales Dornbracht
 
-- Production vérifiée sur https://hydropolis-studio-v3.onrender.com/ : **V11.64.110**, commit main `a27590870b8470d11f1374df327683897de7fa9f`, déploiement Render `dep-dccgu6jtqb8s73b681d0` en état live. PR #168 est déjà fusionnée.
-- Branche de travail : `fix/dornbracht-first-screen-photos-2026-12-09`, créée depuis main après PR #168.
-- Retour de Julien : le changement de finition est rapide ; l'attente restante concerne l'affichage des photos Chrome au début du parcours.
-- Relevé de départ dans Chrome réel, session déjà chaude : clic Catalogue 324 ms, filtre/référence VAIA 20705809 311 ms, ouverture du configurateur 296 ms, sélection de collection VAIA 298 ms, réouvertures chaudes VAIA 290 et 285 ms. Ces mesures décrivent le retour du clic, pas la fin de téléchargement/décodage des photos. **Le froid n'a pas été isolé**.
-- Sur la grille VAIA, 16 images ont fini par charger dans cette session : 8 URLs servies depuis `/dornbracht-verified/` et 8 depuis le CDN fabricant ; toutes étaient en `loading="lazy"`, y compris la vignette du modèle sélectionné. Toutes étaient complètes au moment du relevé. Ces constats confirment un problème de priorité/démarrage des vignettes ; ils ne prouvent pas à eux seuls que le CDN est l'unique cause.
-- Cause code confirmée : `renderModels()` différait toutes les vignettes alors que seule la grande photo active avait une priorité haute.
-- Correctif proposé V11.64.111 : chargement eager des images du premier écran (6 mobile, 10 tablette, 16 bureau), priorité haute pour le modèle actif et les premières vignettes, priorité auto pour le reste du premier écran ; le reste demeure lazy. Aucun URL ni association modèle/finition modifié.
-- Fichiers modifiés : `public/dornbracht-configurator.js`, `tests/dornbracht-navigation-browser.js`, `package.json`, `package-lock.json`, `docs/reprise-dornbracht.md`.
-- Garde-fous conservés : photo toujours liée à sa référence exacte ; prix et choix de finitions inchangés ; vérification des accessoires avant ajout non supprimée ; aucun changement aux dessins, fiches, exports ou projets.
-- Tests passés au commit de code a45708675dc4a4c1e64e45adff6153ee87d4c5ca : Dornbracht navigation #8 / https://github.com/julien84000/hydropolis-studio-v3/actions/runs/48262910547 et Release validation #1104 / https://github.com/julien84000/hydropolis-studio-v3/actions/runs/48262910570 ; Chromium dédié, npm test, build et suite navigateur générale réussis. Fixture Chromium : clic finition 38 ms sur le nouveau module contre 51 ms sur l'ancien ; c'est un temps de clic, pas une mesure d'arrivée photo. L'assertion de test vérifie la source exacte de la photo Chrome. Aucune mesure avant/après de l'affichage photo après ce changement en production : la branche n'est ni fusionnée ni déployée.
-- Aucun projet client modifié, aucun test de charge, aucune modification du forfait Render.
+- Production : **V11.64.111**, PR #169 fusionnée ; commit main et Render : 5bc73015a37b99e8160ae4b2a77a4d47d5108473.
+- Déploiement Render dep-dcchdo142hec73ehhmog en état live depuis 08:53:57 UTC / 09:53:57 heure de Paris. URL : https://hydropolis-studio-v3.onrender.com/.
+- Branche code/mesures et PR fermée/mergée : https://github.com/julien84000/hydropolis-studio-v3/tree/fix/dornbracht-first-screen-photos-2026-12-09 ; PR https://github.com/julien84000/hydropolis-studio-v3/pull/169.
+- Correctif : vignettes du premier écran eager (6 mobile, 10 tablette, 16 bureau) ; priorité haute au modèle actif et aux premières vignettes. Les sources exactes, finitions, prix et règles d’accessoires restent inchangés.
+- Chrome réel après déploiement, session chaude : VAIA première photo 20705809-00 prête au premier contrôle à 273 ms depuis le début de l’action (clic navigateur 261 ms) ; réouverture chaude première photo 279 ms. Photo exacte 20705809-46 prête à 277 ms, même référence validée.
+- MEM 20713782-00, photo fabricant CDN non préchargée localement : première image prête à 271 ms ; changement vers 20713782-46, photo exacte prête à 279 ms. Le clic navigateur a duré 261 ms ; les mesures sont issues d’un contrôle périodique de 50 ms et d’un cache chaud.
+- Coalbrook BA1005CP : configurateur ouvert en 257 ms ; changement de finition vers BA1005BB en 19 ms ; visuel exact déjà chargé au contrôle en 32 ms.
+- Vérification avant ajout : VAIA ~1,4 s et MEM ~4,5 s ; les deux ont conclu « aucun accessoire nécessaire ». Aucun bouton Ajouter cliqué.
+- Avant V11.64.110, parcours chaud : Catalogue 324 ms, filtre/référence VAIA 311 ms, ouverture configurateur 296 ms, sélection VAIA 298 ms, réouvertures 290/285 ms. Ces mesures étaient des retours de clics ; pas des timings photo comparables.
+- Validation : Dornbracht navigation #9 réussie sur la PR ; Release validation #1104 (syntax, tests Node, build, suite navigateur) réussie sur le commit de code. Le code app déployé est exactement celui testé ; le dernier commit sur la branche est documentation seulement.
+- Limite : pas de vrai cache froid mesuré. Les observations après indiquent quand la photo était prête lors du premier contrôle, elles ne sont pas un profilage réseau froid/chaud précis.
+- Aucun projet client modifié, aucun article ajouté, aucun test de charge et aucun changement de forfait Render.
 
-**PR ouverte :** https://github.com/julien84000/hydropolis-studio-v3/pull/169. Commit de code et mesures : 568faf197efb75ec5df0e5e62a35313893cf42cd. Workflow Chromium et validations PR : en attente au moment de cette mise à jour.\n\n**Prochaine action exacte :** conserver la PR ouverte et demander le feu vert de Julien avant toute fusion ou publication. Après feu vert seulement, reprendre dans Chrome le même parcours froid puis chaud : Dornbracht VAIA 20705809-46, modèle non préchargé MEM 20713782-46, puis Coalbrook DO1003CP ; mesurer interface, première vignette, photo exacte et contrôle avant ajout. Ne toucher à aucun projet.
+**Prochaine tâche demandée :** créer un configurateur Alpi sur le modèle des autres robinettiers, en partant du main actuel ; auditer d’abord les données et le parcours existants, puis vérifier les références, finitions, prix et photos avant d’implémenter.
 
 ## Historique et mesures originales
 
