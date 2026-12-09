@@ -13,8 +13,45 @@
     } catch { return ''; }
   };
 
+  const FINISHES = Object.freeze({
+    CR:['Chromé','#b9bec5'], BI:['Blanc mat','#f6f4ee'], NE:['Noir mat','#272727'],
+    NK:['Nickel brossé','#ac9b88'], BR:['Vieux bronze','#685045'],
+    PGS:['Gun métal brossé PVD','#64646a'], POI:['Or anglais PVD','#c0a466'],
+    POR:['Doré PVD','#cfac54'], POS:['Or brossé PVD','#bba067'], PRS:['Perlé PVD','#bbb2aa']
+  });
+  const HANDLE_LABELS = Object.freeze({MBO:'Marbre blanc de Carrare',MNO:'Marbre noir Marquinia',MTL:'Laiton ciselé'});
+  const COLLECTIONS = Object.freeze({
+    VERO:['Vero','vero'], PORTOFINO:['Portofino','portofino'], LEGRAND:['Le Grand','legrand'],
+    ALLEN:['Allen','allen'], NU:['Nu','nu'], LONDON:['London','london'], GUM:['Gum','gum'],
+    GINGER:['Ginger','ginger'], BLUE:['Blue','blue'], UNA:['Una18','una18'], FRED:['Fred','fred'],
+    GROOVE:['Groove','groove'], FADE:['Fade','fade'], LOUD:['Loud','loud'], AURA:['Aura','aura'],
+    UP:['Up','up'], TRACK:['Track','track'], FREDOUTDOOR:['Fred Outdoor','fred-outdoor'],
+    SWING:['Swing','swing'], SANTA:['Santa','santa-2'], PREMIUM:['Accessoires Premium','accessori-premium'],
+    HYDROTHERAPIE:['Hydrothérapie','pommeaux-de-douche-et-accessoires'], WELLNESS:['Wellness','pommeaux-de-douche-de-tete']
+  });
+  const finishLabel = row => FINISHES[row?.finishCode]?.[0] || row?.finish || 'Standard';
+  const displayCollection = name => COLLECTIONS[norm(name)]?.[0] || name;
+  const compoundCode = value => String(value || '').match(/^(.+?)(PGS|POR|POI|POS|PRS|CR|NK|BI|NE|BR)(MBO|MNO|MTL)$/);
+  const compound = row => {
+    const m=compoundCode(row?.reference);
+    return m&&m[2]===row.finishCode ? m : null;
+  };
+  const groupBase = row => compound(row)?.[1] || row.base || row.reference;
+  const modelLabel = row => {
+    let title=String(row?.designation||'').trim();
+    // Only remove the exact finishing words declared for this tariff row.
+    const extra=String(row?.finish||'').trim();
+    if(extra){
+      const offset=title.toLocaleLowerCase('fr').lastIndexOf(' '+extra.toLocaleLowerCase('fr'));
+      if(offset>=0&&(compound(row)||offset+extra.length+1===title.length))title=title.slice(0,offset).trim();
+    }
+    return title ? title[0].toLocaleUpperCase('fr')+title.slice(1) : groupBase(row);
+  };
+
   let photoPromise = null;
   let photoIndex = null;
+  let modelIndex = new Map();
+  let gallery = {collections:{},exact:{}};
   let photoStatus = 'idle';
   let relationPromise = null;
   let relations = null;
@@ -22,31 +59,46 @@
   function loadPhotos() {
     if (photoPromise) return photoPromise;
     photoStatus = 'loading';
-    photoPromise = fetch('/alpi_official_products.json', {cache:'force-cache'})
-      .then(response => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.json(); })
-      .then(data => {
-        const index = new Map();
-        for (const product of data.products || []) {
+    const load=async path=>{
+      const response=await fetch(path,{cache:'no-cache'});
+      if(!response.ok)throw Error('HTTP '+response.status);
+      return response.json();
+    };
+    photoPromise = Promise.allSettled([load('/alpi_official_products.json'),load('/alpi-gallery-media.json')])
+      .then(([official,supplement]) => {
+        if(supplement.status==='fulfilled')gallery=supplement.value;
+        const index = new Map(), models = new Map();
+        const add=(map,key,record)=>{
+          if(!key)return;
+          if(!map.has(key))map.set(key,[]);
+          const bucket=map.get(key);
+          if(!bucket.some(x=>x.id===record.id&&x.image===record.image&&norm(x.reference)===norm(record.reference)))bucket.push(record);
+        };
+        for (const product of official.value?.products || []) {
           const key = norm(product.reference);
           const image = trustedUrl(product.image);
           if (!key || !image) continue;
-          if (!index.has(key)) index.set(key, []);
-          const bucket = index.get(key);
-          if (!bucket.some(item => item.id === String(product.id || '') && item.image === image)) {
-            bucket.push({id:String(product.id || ''), image});
-          }
+          const record={id:String(product.id||''), image, reference:product.reference};
+          add(index,key,record);
+          const parts=compoundCode(key), withFinish=key.match(/^(.+?\d[A-Z0-9/]*?)(PGS|POR|POI|POS|PRS|CR|NK|BI|NE|BR)$/);
+          add(models,key,record);
+          if(parts)add(models,parts[1],record);
+          else if(withFinish)add(models,withFinish[1],record);
         }
-        photoIndex = index;
-        photoStatus = 'ready';
+        photoIndex = index; modelIndex=models;
+        photoStatus = official.status==='fulfilled'||supplement.status==='fulfilled'?'ready':'unavailable';
+        if(photoStatus==='unavailable')photoPromise=null;
         return index;
-      })
-      .catch(error => { photoStatus = 'unavailable'; photoPromise = null; throw error; });
+      });
     return photoPromise;
   }
 
   function exactPhoto(row) {
-    if (!photoIndex || !row) return null;
-    const records = photoIndex.get(norm(row.reference)) || [];
+    if (!row) return null;
+    const supplement=gallery.exact?.[row.reference];
+    const verified=trustedUrl(supplement?.image);
+    if(verified&&supplement.finish===row.finishCode)return {image:verified,match:'official-finish-file',kind:'exact',reference:row.reference};
+    const records = photoIndex?.get(norm(row.reference)) || [];
     if (!records.length) return null;
     const byId = row.officialProductId
       ? records.filter(product => product.id === String(row.officialProductId))
@@ -54,7 +106,23 @@
     const candidates = byId.length ? byId : records;
     const urls = [...new Set(candidates.map(product => product.image))];
     if (urls.length !== 1) return null;
-    return {image:urls[0], match:byId.length ? 'reference+officialProductId' : 'unique-reference'};
+    return {image:urls[0], match:byId.length ? 'reference+officialProductId' : 'unique-reference',kind:'exact',reference:row.reference};
+  }
+
+  function displayPhoto(row,group) {
+    const exact=exactPhoto(row);
+    if(exact)return exact;
+    // A reference/shape may be official with no picture of this finish.
+    // These are browsing aids only; never export or save as the ordered photo.
+    const verified=(group?.variants||[]).filter(v=>v.reference!==row?.reference)
+      .sort((a,b)=>Number(b.finishCode==='CR')-Number(a.finishCode==='CR'))
+      .map(exactPhoto).find(Boolean);
+    if(verified)return {...verified,kind:'model',match:'same-model-other-variant'};
+    const candidates = row ? modelIndex.get(norm(groupBase(row))) || [] : [];
+    const byId=row?.officialProductId?candidates.filter(v=>v.id===String(row.officialProductId)):[];
+    const records=byId.length?byId:candidates;
+    if(new Set(records.map(x=>x.image)).size!==1)return null;
+    return {...records[0],kind:'model',match:'official-model-only'};
   }
 
   function loadRelations() {
@@ -104,8 +172,9 @@
   function makeGroups(items) {
     const map = new Map();
     for (const row of items) {
-      const key = [row.collection || 'Sans collection', row.category || 'Autres', row.base || row.reference].join('|');
-      if (!map.has(key)) map.set(key, {key, collection:row.collection || 'Sans collection', category:row.category || 'Autres', base:row.base || row.reference, variants:[]});
+      const base=groupBase(row);
+      const key = [row.collection || 'Sans collection', row.category || 'Autres', base].join('|');
+      if (!map.has(key)) map.set(key, {key, collection:row.collection || 'Sans collection', category:row.category || 'Autres', base, variants:[]});
       const group = map.get(key);
       if (!group.variants.some(item => item.reference === row.reference)) group.variants.push(row);
     }
@@ -115,7 +184,7 @@
     }).sort((a,b) => String(a.collection).localeCompare(String(b.collection), 'fr') || String(a.category).localeCompare(String(b.category), 'fr') || String(a.base).localeCompare(String(b.base), 'fr'));
   }
 
-  function open(initial, roomId, inputRows, onCommit) {
+  async function open(initial, roomId, inputRows, onCommit) {
     const items = (inputRows || []).filter(row => row?.manufacturer === 'Alpi' && row.reference && Number.isFinite(Number(row.price)) && Number(row.price) > 0);
     if (!items.length) throw new Error('Le tarif Alpi 2025 n’est pas chargé. Relancez le catalogue puis réessayez.');
     if (typeof onCommit !== 'function') throw new Error('Le parcours d’ajout Alpi n’est pas disponible.');
@@ -123,11 +192,12 @@
 
     const groups = makeGroups(items);
     const byRef = new Map(items.map(row => [row.reference, row]));
+    const groupsByRef = new Map(groups.flatMap(group=>group.variants.map(row=>[row.reference,group])));
     const collections = [...new Set(groups.map(group => group.collection))].sort((a,b) => a.localeCompare(b, 'fr'));
     const categories = [...new Set(groups.map(group => group.category))].sort((a,b) => a.localeCompare(b, 'fr'));
     const initialGroup = initial ? groups.find(group => group.variants.some(row => row.reference === initial.reference)) : null;
     const state = {
-      view: initialGroup ? 'detail' : 'grid', groupKey:initialGroup?.key || '', selectedRef:initial?.reference || '',
+      view: initialGroup ? 'detail' : 'collections', groupKey:initialGroup?.key || '', selectedRef:initial?.reference || '',
       collection:initialGroup?.collection || '', category:'', query:'', checked:false, related:[], error:'', busy:false,
       relatedSelected:new Set(), relatedRefs:new Map(), manualAck:false, checkFailed:false
     };
@@ -154,10 +224,44 @@
     const groupByKey = key => groups.find(group => group.key === key);
     const currentGroup = () => groupByKey(state.groupKey);
     const selectedRow = () => byRef.get(state.selectedRef);
-    const fallbackVariant = group => group?.variants.find(row => row.finishCode === 'CR') || group?.variants[0];
+    const fallbackVariant = group => group?.variants.find(row => row.finishCode === 'CR' && exactPhoto(row)) ||
+      group?.variants.find(row=>exactPhoto(row)) || group?.variants.find(row=>row.finishCode==='CR') || group?.variants[0];
+    const collectionCover = name => gallery.collections?.[COLLECTIONS[norm(name)]?.[1]] || {};
+    function retryOfficialImages(){
+      for(const img of content.querySelectorAll('img[data-alpi-remote]:not([data-alpi-wired])')){
+        img.dataset.alpiWired='1';
+        img.addEventListener('error',()=>{
+          const path=trustedUrl(img.dataset.alpiRemote);
+          if(path&&!img.dataset.proxied){img.dataset.proxied='1';img.src='/api/image-proxy?url='+encodeURIComponent(path);return;}
+          if(img.closest('.alpi-collection-card')){img.hidden=true;return;}
+          const parent=img.parentElement;
+          img.remove();
+          if(parent)parent.insertAdjacentText('afterbegin','Photo fabricant indisponible · référence conservée');
+        });
+      }
+    }
+    const renderCollections = () => {
+      state.view='collections';
+      clearAccessoryCheck();
+      const names=[...collections].sort((a,b)=>Number(!!COLLECTIONS[norm(b)])-Number(!!COLLECTIONS[norm(a)])||
+        displayCollection(a).localeCompare(displayCollection(b),'fr'));
+      const counts=new Map();
+      for(const group of groups)counts.set(group.collection,(counts.get(group.collection)||0)+1);
+      content.innerHTML='<header class="alpi-step"><b>01 / COLLECTION</b><h3>Choisir une collection</h3>'+
+        '<p>Parcourez les gammes illustrées ou cherchez directement un modèle par son nom ou sa référence.</p>'+
+        '<button type="button" class="btn ghost" data-all-models>Tous les modèles / recherche</button></header>'+
+        '<div class="alpi-collections">'+names.map(name=>{
+          const cover=trustedUrl(collectionCover(name).image);
+          return '<button type="button" data-open-collection="'+esc(name)+'" class="alpi-collection-card">'+
+            (cover?'<img loading="lazy" decoding="async" data-alpi-remote="'+esc(cover)+'" alt="Visuel de collection '+esc(displayCollection(name))+'" src="'+esc(cover)+'">':
+             '<span class="alpi-collection-placeholder">'+esc(displayCollection(name).slice(0,2).toUpperCase())+'</span>')+
+            '<span class="alpi-collection-title"><strong>'+esc(displayCollection(name))+'</strong><small>'+counts.get(name)+' modèle(s)</small></span></button>';
+        }).join('')+'</div>';
+      retryOfficialImages();
+    };
     const exactPhotoNode = (row, mode='card') => {
       const statusText = photoStatus === 'loading' || photoStatus === 'idle' ? 'Chargement des visuels exacts…' : photoStatus === 'unavailable' ? 'Index photo indisponible · tarif accessible' : 'Aucune photo officielle exacte pour cette référence';
-      return `<div class="alpi-photo alpi-photo-${mode}" data-photo-ref="${esc(row?.reference || '')}"><span>${esc(statusText)}</span></div>`;
+      return `<div class="alpi-photo alpi-photo-${mode}" data-photo-ref="${esc(row?.reference || '')}" data-photo-mode="${mode}"><span>${esc(statusText)}</span></div>`;
     };
     const getFilteredGroups = () => {
       const query = norm(state.query);
@@ -180,8 +284,9 @@
         const preview = fallbackVariant(group);
         return `<article class="alpi-model-card">
           ${exactPhotoNode(preview)}
-          <div class="alpi-model-info"><span class="alpi-card-path">${esc(group.collection)} · ${esc(group.category)}</span><h3>${esc(group.base)}</h3><p>${group.variants.length} finition${group.variants.length > 1 ? 's' : ''} au tarif</p>
-          <small>Aperçu tarif : ${esc(labelFinish(preview))}</small><button type="button" class="btn primary" data-open-model="${esc(group.key)}">Choisir ce modèle</button></div>
+          <div class="alpi-model-info"><span class="alpi-card-path">${esc(displayCollection(group.collection))} · ${esc(group.category)}</span><h3>${esc(modelLabel(preview))}</h3>
+          <small>Réf. ${esc(group.base)} · ${new Set(group.variants.map(row=>finishLabel(row))).size} finition(s)</small>
+          <small>Dès ${money(Math.min(...group.variants.map(row=>Number(row.price))))} HT</small><button type="button" class="btn primary" data-open-model="${esc(group.key)}">Choisir ce modèle</button></div>
         </article>`;
       }).join('');
       content.querySelector('.alpi-results-count').textContent = `${visible.length.toLocaleString('fr-FR')} modèles · ${items.length.toLocaleString('fr-FR')} références tarifées${visible.length > pageSize ? ` · page ${state.page+1}/${pageCount}` : ''}`;
@@ -199,8 +304,10 @@
       state.manualAck = false;
       state.checkFailed = false;
       addButton.disabled = true;
-      content.innerHTML = `<div class="alpi-filter-row">
-        <label>Collection<select class="alpi-filter-collection"><option value="">Toutes</option>${collections.map(value => `<option value="${esc(value)}" ${state.collection===value?'selected':''}>${esc(value)}</option>`).join('')}</select></label>
+      content.innerHTML = `<div class="alpi-breadcrumb"><button type="button" class="alpi-back" data-back-collections>← Collections</button><span> / </span><b>${esc(displayCollection(state.collection)||'Tous les modèles')}</b></div>
+      <header class="alpi-step"><b>02 / MODÈLE</b><h3>Choisir un modèle</h3></header>
+      <div class="alpi-filter-row">
+        <label>Collection<select class="alpi-filter-collection"><option value="">Toutes</option>${collections.map(value => `<option value="${esc(value)}" ${state.collection===value?'selected':''}>${esc(displayCollection(value))}</option>`).join('')}</select></label>
         <label>Catégorie<select class="alpi-filter-category"><option value="">Toutes</option>${categories.map(value => `<option value="${esc(value)}" ${state.category===value?'selected':''}>${esc(value)}</option>`).join('')}</select></label>
         <label class="alpi-search-label">Recherche<input class="alpi-search" type="search" value="${esc(state.query)}" placeholder="Collection, modèle ou référence"></label>
       </div>
@@ -225,6 +332,26 @@
         }).join('')}</div>${state.related.some(entry => !entry.rows.length) ? `<label class="alpi-manual-check"><input type="checkbox" class="alpi-manual-ack" ${state.manualAck?'checked':''}> Certaines références liées sont absentes du tarif : j’ai vérifié manuellement les accessoires requis.</label>` : ''}</div>`;
     };
 
+    const variantControls = (group,row) => {
+      const current=row.finishCode||'';
+      const finishRows = new Map();
+      for(const variant of group.variants){
+        const code=variant.finishCode||'';
+        if(!finishRows.has(code))finishRows.set(code,[]);
+        finishRows.get(code).push(variant);
+      }
+      const variants=finishRows.get(current)||[row];
+      return '<div class="alpi-finish-options"><b>Finition</b><div class="alpi-finish-tiles" role="group" aria-label="Finitions">'+
+        [...finishRows].map(([code,opts])=>{
+          const ink=FINISHES[code]?.[1];
+          return '<button type="button" data-alpi-finish="'+esc(code)+'" aria-pressed="'+(code===current)+'">'+
+            '<i aria-hidden="true"'+(ink?' style="--alpi-swatch:'+ink+'"':'')+'></i><span>'+esc(finishLabel(opts[0]))+'</span></button>';
+        }).join('')+'</div></div>'+
+        (variants.length>1?'<label>Poignée / variante exacte<select class="alpi-finish-select">'+
+          variants.map(variant=>'<option value="'+esc(variant.reference)+'"'+(variant.reference===row.reference?' selected':'')+'>'+
+            esc([HANDLE_LABELS[compound(variant)?.[3]],variant.reference].filter(Boolean).join(' · '))+' · '+esc(money(variant.price))+' HT</option>').join('')+
+          '</select></label>':'');
+    };
     const renderDetail = () => {
       const group = currentGroup();
       if (!group) return renderGrid();
@@ -235,9 +362,9 @@
       addButton.disabled = !state.checked || state.busy || (needsManualAck && !state.manualAck);
       const manufacturerUrl = trustedUrl(row.manufacturerUrl) || 'https://alpirubinetterie.com/fr/produits/';
       content.innerHTML = `<button type="button" class="alpi-back">← Retour aux modèles</button>
-        <div class="alpi-detail-grid"><div class="alpi-detail-media">${exactPhotoNode(row,'detail')}<small class="alpi-media-note">Le visuel n’apparaît que s’il correspond à la référence et à la finition choisies.</small></div>
-          <section class="alpi-detail-info"><div class="alpi-card-path">${esc(group.collection)} · ${esc(group.category)}</div><h3>${esc(group.base)}</h3>
-            <label>Finition et référence exactes<select class="alpi-finish-select">${group.variants.map(variant => `<option value="${esc(variant.reference)}" ${variant.reference===row.reference?'selected':''}>${esc(labelFinish(variant))} · ${money(variant.price)} HT</option>`).join('')}</select></label>
+        <div class="alpi-detail-grid"><div class="alpi-detail-media">${exactPhotoNode(row,'detail')}<small class="alpi-media-note">Seule une photo de la référence et finition exactes est reprise au projet.</small></div>
+          <section class="alpi-detail-info"><div class="alpi-card-path">03 / FINITION · ${esc(displayCollection(group.collection))} · ${esc(group.category)}</div><h3>${esc(modelLabel(row))}</h3>
+            ${variantControls(group,row)}
             <p class="alpi-designation">${esc(row.designation || group.base)}</p><div class="alpi-price-panel"><span>Prix public HT</span><strong>${money(row.price)}</strong><small>Réf. ${esc(row.reference)} · ${esc(row.source || 'Tarif Alpi France 2025')} · p. ${esc(row.sourcePage || '—')}</small></div>
             <p class="alpi-purchase-note">Remise d’achat fournisseur portée par le tarif : ${esc(row.purchaseDiscount ?? 55)} %. Elle reste distincte du prix public affiché.</p>
             <a class="alpi-maker-link" href="${esc(manufacturerUrl)}" target="_blank" rel="noopener noreferrer">Ouvrir les produits sur le site Alpi</a>
@@ -249,17 +376,20 @@
     function updatePhotoNodes() {
       for (const node of content.querySelectorAll('.alpi-photo[data-photo-ref]')) {
         const row = byRef.get(node.dataset.photoRef);
-        const photo = exactPhoto(row);
+        const photo = displayPhoto(row,row&&groupsByRef.get(row.reference));
         if (photo) {
-          if (node.dataset.loadedImage === photo.image) continue;
-          node.dataset.loadedImage = photo.image;
-          node.innerHTML = `<img src="${esc(photo.image)}" alt="Alpi ${esc(row.reference)} · ${esc(row.finish || 'finition non indiquée')}" loading="lazy" decoding="async"><small>Photo exacte · ${esc(row.reference)}</small>`;
-          node.querySelector('img').onerror = () => { node.innerHTML = '<span>Photo fabricant indisponible · référence conservée</span>'; };
+          const key=photo.kind+'|'+photo.image+'|'+photo.reference;
+          if (node.dataset.loadedImage === key) continue;
+          node.dataset.loadedImage = key;
+          const note=photo.kind==='exact'?'Photo officielle · '+row.reference:
+            'Photo du modèle · finition ou variante indicative ('+photo.reference+')';
+          node.innerHTML = `<img src="${esc(photo.image)}" data-alpi-remote="${esc(photo.image)}" alt="${esc(note)}" ${node.dataset.photoMode==='detail'?'fetchpriority="high"':'loading="lazy"'} decoding="async"><small>${esc(note)}</small>`;
         } else {
           node.dataset.loadedImage = '';
           node.innerHTML = `<span>${photoStatus==='loading'||photoStatus==='idle'?'Chargement du visuel exact…':photoStatus==='unavailable'?'Index photo indisponible · prix et finition conservés':'Pas de photo officielle non ambiguë pour '+esc(row?.reference || 'cette référence')}</span>`;
         }
       }
+      retryOfficialImages();
     }
 
     function clearAccessoryCheck() {
@@ -321,7 +451,18 @@
     content.addEventListener('click', event => {
       const button = event.target.closest('button');
       if (!button) return;
-      if (button.matches('[data-open-model]')) {
+      if(button.matches('[data-open-collection],[data-all-models]')){
+        state.collection=button.dataset.openCollection||'';
+        state.category='';state.query='';state.page=0;renderGrid();
+      } else if(button.matches('[data-back-collections]')){
+        renderCollections();
+      } else if(button.matches('[data-alpi-finish]')){
+        const options=(currentGroup()?.variants||[]).filter(row=>(row.finishCode||'')===button.dataset.alpiFinish);
+        const old=selectedRow();
+        const chosen=options.find(row=>row.reference===old?.reference)||
+          options.find(row=>compound(row)?.[3]===compound(old)?.[3])||options[0];
+        if(chosen&&chosen.reference!==old?.reference){state.selectedRef=chosen.reference;clearAccessoryCheck();renderDetail();}
+      } else if (button.matches('[data-open-model]')) {
         state.groupKey = button.dataset.openModel;
         const group = currentGroup();
         state.selectedRef = fallbackVariant(group)?.reference || '';
@@ -373,10 +514,14 @@
       }
     };
 
-    renderGrid();
-    if (initialGroup) renderDetail();
-    loadPhotos().then(updatePhotoNodes).catch(error => console.warn('[Alpi configurator] Official photo index unavailable; tariff remains usable.', error));
+    if(initialGroup)renderDetail();else renderCollections();
+    loadPhotos().then(()=>{
+      if(!overlay.isConnected)return;
+      if(state.view==='collections')renderCollections();
+      else if(state.view==='grid')gridCards();
+      else updatePhotoNodes();
+    }).catch(error => console.warn('[Alpi configurator] Official photo index unavailable; tariff remains usable.', error));
   }
 
-  window.HydroAlpiConfigurator = {open, loadPhotos};
+  window.HydroAlpiConfigurator = {open, loadPhotos, makeGroups, exactPhoto, displayPhoto};
 })();
