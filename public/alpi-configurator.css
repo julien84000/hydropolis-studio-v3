@@ -1,0 +1,61 @@
+.alpi-config-overlay{position:fixed;inset:0;z-index:10020;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(17,24,39,.58)}
+.alpi-config-modal{display:flex;flex-direction:column;width:min(1120px,100%);max-height:min(92vh,920px);overflow:hidden;background:#fff;border-radius:18px;box-shadow:0 24px 80px rgba(0,0,0,.28);color:#18211f}
+.alpi-config-header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:22px 26px 18px;border-bottom:1px solid #e6e9e7}
+.alpi-eyebrow{font-size:11px;font-weight:800;letter-spacing:.11em;color:#52705f}
+.alpi-config-header h2{margin:5px 0;font-size:25px;line-height:1.15}
+.alpi-config-header p{margin:0;color:#65716c;font-size:13px}
+.alpi-close{flex:none;width:38px;height:38px;border:0;border-radius:50%;background:#f1f3f2;font-size:25px;cursor:pointer}
+.alpi-config-content{overflow:auto;padding:20px 26px;min-height:180px}
+.alpi-filter-row{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:12px;margin-bottom:12px}
+.alpi-filter-row label,.alpi-detail-info>label,.alpi-related-select{display:flex;flex-direction:column;gap:6px;color:#40504a;font-size:12px;font-weight:700}
+.alpi-filter-row select,.alpi-filter-row input,.alpi-detail-info select,.alpi-related-select select{width:100%;min-height:40px;padding:8px 10px;border:1px solid #cfd7d2;border-radius:8px;background:#fff;color:#18211f;font:inherit;font-weight:500}
+.alpi-source-note{margin:10px 0 16px;padding:10px 12px;border-radius:8px;background:#f4f7f5;color:#51605a;font-size:12px}
+.alpi-results-count{margin:0 0 12px;color:#65716c;font-size:12px;font-weight:700}
+.alpi-model-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.alpi-model-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid #e0e6e2;border-radius:12px;background:#fff}
+.alpi-photo{display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f4f6f5;color:#66736d;text-align:center;font-size:12px}
+.alpi-photo-card{height:170px;padding:12px}
+.alpi-photo-detail{min-height:350px;padding:18px;border-radius:12px}
+.alpi-photo img{display:block;width:100%;height:100%;object-fit:contain;background:#fff}
+.alpi-photo-detail img{max-height:430px}
+.alpi-photo small{align-self:flex-end;margin-top:auto;padding-top:6px;color:#66736d;font-size:10px}
+.alpi-model-info{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:7px;padding:13px}
+.alpi-card-path{color:#64736c;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.alpi-model-info h3{margin:0;font-size:18px}
+.alpi-model-info p,.alpi-model-info small{margin:0;color:#5f6c66;font-size:12px}
+.alpi-model-info button{margin-top:auto;padding:8px 12px}
+.alpi-pagination{display:flex;justify-content:center;gap:8px;margin:16px 0 4px}
+.alpi-empty{grid-column:1/-1;padding:32px;text-align:center;color:#65716c}
+.alpi-back{margin:0 0 16px;padding:7px 10px;border:0;border-radius:7px;background:#f1f4f2;color:#30433a;cursor:pointer}
+.alpi-detail-grid{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(320px,1.1fr);gap:22px}
+.alpi-detail-media{display:flex;flex-direction:column;gap:8px}
+.alpi-media-note{color:#65716c;font-size:11px}
+.alpi-detail-info{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.alpi-detail-info h3{margin:0;font-size:25px}
+.alpi-detail-info>label{width:100%}
+.alpi-designation{margin:0;color:#59665f;line-height:1.45}
+.alpi-price-panel{display:flex;flex-direction:column;gap:4px;width:100%;padding:14px;border:1px solid #dfe6e2;border-radius:10px;background:#f8faf9}
+.alpi-price-panel span,.alpi-price-panel small{color:#627069;font-size:12px}
+.alpi-price-panel strong{font-size:27px;color:#1f382c}
+.alpi-purchase-note{margin:0;color:#68756f;font-size:11px}
+.alpi-maker-link{color:#355c49;font-size:12px;font-weight:700}
+.alpi-accessory-section{margin-top:22px;padding-top:18px;border-top:1px solid #e6e9e7}
+.alpi-accessory-section h4{margin:0 0 8px;font-size:15px}
+.alpi-accessory-check{padding:12px;border-radius:10px;background:#f5f7f6;color:#4f5c56;font-size:12px}
+.alpi-accessory-check p{margin:0 0 9px;line-height:1.5}
+.alpi-accessory-check small{font-size:11px}
+.alpi-no-links{border-left:3px solid #c9a15b}
+.alpi-related-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.alpi-related-item{display:flex;flex-direction:column;gap:9px;padding:11px;border:1px solid #e0e5e2;border-radius:9px;background:#fff}
+.alpi-related-toggle{display:flex;align-items:flex-start;gap:8px;color:#28352e;font-size:12px}
+.alpi-related-toggle input{margin-top:3px}
+.alpi-related-toggle span{display:flex;flex-direction:column;gap:4px}
+.alpi-related-toggle small{color:#68756f;font-size:10px}
+.alpi-related-price{color:#59665f;font-size:11px}
+.alpi-related-item>a{color:#355c49;font-size:11px;font-weight:700}
+.alpi-manual-check{display:block;margin-top:10px;padding:10px;border:1px solid #dfcfaa;border-radius:8px;background:#fffdf7;font-size:12px}
+.alpi-config-error{padding:0 26px;color:#a3392e;font-size:12px}
+.alpi-config-footer{display:flex;align-items:center;justify-content:flex-end;gap:9px;padding:16px 26px;border-top:1px solid #e6e9e7}
+.alpi-source-label{margin-right:auto;color:#68756f;font-size:11px}
+@media(max-width:820px){.alpi-model-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.alpi-photo-detail{min-height:280px}.alpi-related-list{grid-template-columns:1fr}}
+@media(max-width:620px){.alpi-config-overlay{padding:0}.alpi-config-modal{width:100%;height:100%;max-height:100vh;border-radius:0}.alpi-config-header,.alpi-config-content{padding-left:16px;padding-right:16px}.alpi-filter-row{grid-template-columns:1fr}.alpi-model-grid{grid-template-columns:1fr}.alpi-model-card{display:grid;grid-template-columns:110px 1fr}.alpi-photo-card{height:100%;min-height:150px}.alpi-detail-grid{grid-template-columns:1fr}.alpi-photo-detail{min-height:230px}.alpi-config-footer{flex-wrap:wrap;padding:12px 16px}.alpi-source-label{flex-basis:100%}}
