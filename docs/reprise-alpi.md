@@ -45,6 +45,14 @@
 - Tests automatiques et parcours navigateur : non lancés. Revue statique du câblage et des règles effectuée ; le parcours réel dans l’application reste à vérifier.
 - Pas de fusion ni déploiement.
 
+## PR et mise en ligne
+
+- PR #170 : https://github.com/julien84000/hydropolis-studio-v3/pull/170 — version proposée V11.64.112, basée sur la V11.64.111.
+- Le 9 décembre 2026, Julien a autorisé la mise en ligne.
+- Le contrôle local `node --check public/alpi-configurator.js` passe. Aucun test automatisé ni parcours navigateur n’a été exécuté.
+- Le connecteur Render indique qu’aucun espace de travail n’est sélectionné. Conformément à sa règle d’accès, ne pas fusionner la PR ni déclencher le déploiement avant que Julien ait choisi l’espace, puis vérifier le service, la branche liée et le déploiement actif.
+- L’application en production reste V11.64.111 tant que cette étape n’est pas débloquée.
+
 ## Prochaine action exacte
 
-Ouvrir une PR de revue sur `main`, inclure les limites de tarif 2025 et de photos/compatibilités non couvertes, puis vérifier le parcours dans un aperçu de branche si un environnement de prévisualisation est disponible. Ne pas fusionner ni déployer avant le feu vert de Julien.
+Julien choisit l’espace Render parmi les options retournées par `list_workspaces`. Ensuite vérifier le service Hydropolis Studio et sa stratégie auto-deploy, fusionner la PR #170 sur `main`, suivre le déploiement jusqu’à l’état `live`, puis ouvrir le configurateur Alpi en ligne sans modifier de projet.
