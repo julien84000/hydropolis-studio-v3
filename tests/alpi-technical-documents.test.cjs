@@ -52,3 +52,38 @@ test('London and Le Grand official drawings are offered to existing projects wit
  assert.match(fs.readFileSync(require.resolve('../public/alpi-project-visual.js'),'utf8'),/alpi-add-technical-pdf/);
  assert.match(app,/Inclure le plan coté/);
 });
+
+test('French catalogue fallback exposes only isolated plans for verified SKUs, not tariff pages',async()=>{
+ const zlib=require('node:zlib'),vm=require('node:vm');
+ const manifests=require('../public/alpi-catalogue-drawings.json');
+ const members=require('../alpi-catalogue-packs/members.json');
+ const rows=JSON.parse(zlib.gunzipSync(fs.readFileSync(require.resolve('../public/catalog_alpi_supplier.json.gz'))));
+ const byRef=new Map(rows.map(x=>[x.reference,x]));
+ assert.equal(Object.keys(members).length,190);
+ assert.equal(Object.keys(manifests.references).length,873);
+ for(const [ref,d] of Object.entries(manifests.references)){
+  const r=byRef.get(ref);assert(r&&d.base===r.base&&d.collection===r.collection);
+  assert.equal(d.printedPage,r.alpiTariffSource.printedPage);
+  assert.equal(d.volume,r.alpiTariffSource.volume);
+  assert(members[d.id]);
+  assert(!data.references[ref]?.drawing,'Existing manufacturer drawings retain priority');
+  assert.deepEqual(Object.keys(d).sort(),['base','collection','id','printedPage','volume']);
+ }
+ const sandbox={window:{},URL,fetch:async url=>{
+  const file=JSON.parse(fs.readFileSync(__dirname+'/../public'+url,'utf8'));
+  return {ok:true,json:async()=>file};
+ }};
+ vm.runInNewContext(fs.readFileSync(require.resolve('../public/alpi-configurator.js'),'utf8'),sandbox);
+ const guide=sandbox.window.HydroAlpiConfigurator;
+ await guide.loadDocuments();
+ const ref='LO41L863DPOR',chosen=byRef.get(ref);
+ assert(chosen);
+ const drawing=guide.documentFields(chosen);
+ assert.match(drawing.drawingUrl,/^\/alpi-catalogue-drawings\/[a-f0-9]{16}\.webp$/);
+ assert.match(drawing.drawingLabel,/catalogue p\. 73$/);
+ assert.equal(drawing.drawingType,'image');
+ assert.equal(drawing.includeDrawing,undefined);
+ assert.equal(drawing.technicalSheetUrl,undefined);
+ assert.equal(guide.documentFields({...chosen,base:'another'}).drawingUrl,undefined);
+ assert.match(guide.documentFields(byRef.get('LO41100POR')).drawingUrl,/^https:\/\/alpirubinetterie\.com\//);
+});
