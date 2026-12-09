@@ -1,18 +1,20 @@
-# Passation Hydropolis Studio — état actuel au 9 décembre 2026
+# Passation Hydropolis Studio — état au 9 décembre 2026
 
-## À lire en premier — reprise Gilbert
-- PR ouverte : https://github.com/julien84000/hydropolis-studio-v3/pull/168
-- Branche : fix/dornbracht-performance-bottleneck-2026-12-08 ; base main b35e01dcd5be6381c38d984de4a0815d62ba332f (V11.64.109).
-- Code validé : b62b8eecaa4bed2d3fce55282fe6c30c9e855aff, candidat V11.64.110. Aucune fusion ni publication. La version en ligne observée initialement reste V11.64.109 ; elle n'a pas été modifiée par ce travail.
-- VALIDATION : Release validation #1100 / https://github.com/julien84000/hydropolis-studio-v3/actions/runs/48255085215 réussie (check, tous tests Node, build, suite navigateur complète). Dornbracht navigation #5 / 48255085169 et stockage photos #35 / 48255085242 réussis.
-- Dornbracht : catalogue générique sans scrapes automatiques par carte ; grille conservée au changement de finition, liste mémorisée, requêtes de vignettes abandonnées annulées et réponses tardives ignorées. Images exactes et contrôle accessoires préservés. Les mesures avant/après de scénario sont ci-dessous ; elles ne prouvent pas encore un gain réel sur Render. Le vrai froid n'a pas été mesuré. Aucun forfait modifié, aucun test de charge.
-- Bette, demandé ensuite par Julien : Couture est bien tarifé dans le PDF fourni. L'ancien « non chiffrable » était un défaut d'import. Pages imprimées 87/255, physiques 89/257 : baignoire 3466 TX et vasque A220 TX / HLW1,TX rétablies, 193 variantes. Trois tissus 850/852/853, habillage obligatoire B804 (10376 EUR HT) ou B805 (5404 EUR HT) en ligne liée séparée. Blanc : base baignoire 2584, base vasque 861 EUR HT ; avec tissu hors vidage, 12960 / 6265 EUR HT.
-- Test navigateur réussi pour les deux produits : ajout interdit sans tissu, ajout produit + tissu, prix séparés, deux lignes du devis, réouverture conservant le tissu. Test effectué sur projet temporaire CI uniquement.
-- Comparaison locale des données décodées : les 93 groupes / 62264 variantes préexistants sont strictement inchangés. Nouveau total : 95 groupes / 62457 variantes ; 61743 prix confirmés 2027, 714 anciens non confirmés inchangés.
-- Limites Bette : perçage spécial HLZ personnalisé non automatisé ; aucune capture de tissu déclarée exacte sans vérification. Nuancier îlot : blanc, Key Colours, Natura ; autres Bespoke exclus selon la couverture du PDF.
-- Script reproductible : scripts/import-bette-couture-2027.py. Fichiers et détails dans l'historique ci-dessous.
-- PROCHAINE ACTION EXACTE : faire relire la PR à Julien. Sans son feu vert, ne pas fusionner ni déployer. Après autorisation et publication, reprendre les mesures Render VAIA 20705809-46 / MEM 20713782-46 / Coalbrook DO1003CP, froid puis chaud, en séparant UI, première vignette, photo exacte et contrôle accessoires. Ne pas modifier ses projets.
-- Le reste du document est l'historique : les mentions anciennes « CI en cours » ou « Couture non chiffrable » sont remplacées par cet état.
+## État courant — lenteur des photos initiales Dornbracht
+
+- Production vérifiée sur https://hydropolis-studio-v3.onrender.com/ : **V11.64.110**, commit main `a27590870b8470d11f1374df327683897de7fa9f`, déploiement Render `dep-dccgu6jtqb8s73b681d0` en état live. PR #168 est déjà fusionnée.
+- Branche de travail : `fix/dornbracht-first-screen-photos-2026-12-09`, créée depuis main après PR #168.
+- Retour de Julien : le changement de finition est rapide ; l'attente restante concerne l'affichage des photos Chrome au début du parcours.
+- Relevé de départ dans Chrome réel, session déjà chaude : clic Catalogue 324 ms, filtre/référence VAIA 20705809 311 ms, ouverture du configurateur 296 ms, sélection de collection VAIA 298 ms, réouvertures chaudes VAIA 290 et 285 ms. Ces mesures décrivent le retour du clic, pas la fin de téléchargement/décodage des photos. **Le froid n'a pas été isolé**.
+- Sur la grille VAIA, 16 images ont fini par charger dans cette session : 8 URLs servies depuis `/dornbracht-verified/` et 8 depuis le CDN fabricant ; toutes étaient en `loading="lazy"`, y compris la vignette du modèle sélectionné. Toutes étaient complètes au moment du relevé. Ces constats confirment un problème de priorité/démarrage des vignettes ; ils ne prouvent pas à eux seuls que le CDN est l'unique cause.
+- Cause code confirmée : `renderModels()` différait toutes les vignettes alors que seule la grande photo active avait une priorité haute.
+- Correctif proposé V11.64.111 : chargement eager des images du premier écran (6 mobile, 10 tablette, 16 bureau), priorité haute pour le modèle actif et les premières vignettes, priorité auto pour le reste du premier écran ; le reste demeure lazy. Aucun URL ni association modèle/finition modifié.
+- Fichiers modifiés : `public/dornbracht-configurator.js`, `tests/dornbracht-navigation-browser.js`, `package.json`, `package-lock.json`, `docs/reprise-dornbracht.md`.
+- Garde-fous conservés : photo toujours liée à sa référence exacte ; prix et choix de finitions inchangés ; vérification des accessoires avant ajout non supprimée ; aucun changement aux dessins, fiches, exports ou projets.
+- Tests : test Chromium isolé ajouté pour vérifier l'eager/high priority et l'URL Chrome exacte de la vignette active, sans accès à un projet client. À lancer en CI après le push. Pas de mesure après sur Render : cette branche n'est ni fusionnée ni déployée.
+- Aucun projet client modifié, aucun test de charge, aucune modification du forfait Render.
+
+**Prochaine action exacte :** pousser le correctif et ce relevé, vérifier le workflow navigateur Chromium et les validations de PR ; ensuite demander l'autorisation de Julien avant toute fusion ou publication. Après feu vert seulement, reprendre les mesures froides/chaudes en production et comparer le délai de la première vignette et des photos exactes.
 
 ## Historique et mesures originales
 
@@ -181,3 +183,11 @@ Prochaine action exacte : vérifier Release validation de ce commit, en particul
 Le premier CI Couture (48254828237) a signalé trois tests historiques comptant encore 93 groupes/62264 variantes. Compteurs actualisés à 95/62457, sans retirer leurs contrôles de contenu. Compteur tarif vérifié actualisé à 61743. URLs officielles des deux groupes renseignées.
 Le test navigateur dédié Bette est désormais dans test:browser : création baignoire TX + B804 et vasque HLW1,TX + B805 dans un projet temporaire de test, vérification des prix distincts et lignes devis, réouverture et conservation du tissu. Le test ne touche aucun projet de production.
 Prochaine action : attendre les tests du commit suivant et vérifier leurs logs ; les 15 tests ciblés locaux restent validés.
+
+
+## 2026-12-09 — Fusion et mise en ligne terminées
+- PR #168 fusionnée dans main à 08:19:36 UTC le 9 décembre 2026 ; commit de fusion squash `a27590870b8470d11f1374df327683897de7fa9f`.
+- Render service `hydropolis-studio-v3`, branche suivie main, déploiement `dep-dccgu6jtqb8s73b681d0` terminé avec statut `live` à 08:20:46 UTC. Il sert le commit de fusion V11.64.110. URL : https://hydropolis-studio-v3.onrender.com/.
+- Validation avant fusion : toutes les validations GitHub au head final réussies (Release validation #1101, Dornbracht navigation #6, Free article/photo storage #36). La suite navigateur générale inclut le test du parcours Couture.
+- Aucun projet client utilisé/modifié. Le retest de vitesse Dornbracht à froid/à chaud dans Render demeure à faire en production avec le parcours VAIA 20705809-46, MEM 20713782-46 et Coalbrook DO1003CP, sans ajouter/enregistrer d’article.
+- Étape suivante exacte : ouvrir le site en session utilisateur et reproduire les mesures de chargement en production pour confirmer si les 13,8 secondes d’attente photo ont diminué. Les tests de laboratoire prouvent la grille conservée, annulation des requêtes périmées, exactitude du visuel et blocage d’ajout sans accessoires; ils ne constituent pas une mesure de vitesse en production.

@@ -33,6 +33,16 @@ async function until(predicate){for(let i=0;i<60;i++){if(predicate())return;awai
   await page.addScriptTag({content:fs.readFileSync(process.env.DORNBRACHT_MODULE_PATH||path.join(__dirname,'../public/dornbracht-configurator.js'),'utf8')});
   await page.evaluate(()=>window.HydroDornbrachtConfigurator.open(window.testRows,'fixture',()=>{},window.testRows[0]));
   await until(()=>requests.some(r=>r.reference==='20705819-00'));
+  if(!baseline){
+   const collectionPhoto=page.locator('[data-collection="VAIA"] img');
+   const selectedPhoto=page.locator('[data-model="20705809"] img');
+   assert.equal(await collectionPhoto.getAttribute('loading'),'eager','The active collection photo must not be deferred');
+   assert.equal(await collectionPhoto.getAttribute('fetchpriority'),'high','The active collection photo gets first priority');
+   assert.equal(await selectedPhoto.getAttribute('loading'),'eager','The active Chrome model photo must load immediately');
+   assert.equal(await selectedPhoto.getAttribute('fetchpriority'),'high','The active Chrome model photo gets high priority');
+   assert.equal(await selectedPhoto.getAttribute('decoding'),'async');
+   assert.equal(await selectedPhoto.getAttribute('src'),await page.evaluate(()=>window.testImages.chrome),'The Chrome thumbnail must stay tied to the exact Chrome reference');
+  }
   await page.evaluate(()=>window.originalGridCard=document.querySelector('[data-model="20705809"]'));
   const started=Date.now();
   await page.locator('[data-dornbracht-finish="20705809-46"]').click();
