@@ -141,3 +141,12 @@ Workflow dédié Dornbracht `48181801904`, job `147886429101` : les deux scénar
 À la demande explicite de Julien, correction de l'erreur Bette dans `tests/browser-consolidated.js` : deux assertions exigeaient des textes d'une ancienne navigation non vérifiée. Le module actuel `brand-configurators.js` utilise `bette-official-navigation.js`; les tests unitaires existants vérifient déjà les listes. Les assertions navigateur remplacées vérifient maintenant l'appartenance de chaque carte à la liste France, les huit modèles îlot et l'unique BetteLux Oval Couture non chiffrable (lien officiel, aucun bouton de configuration). Aucun tarif, accessoire ou classement Bette n'est changé pour satisfaire un ancien texte.
 
 Parse JavaScript du test modifié : réussi. Prochaine action exacte : attendre la suite navigateur générale sur ce commit, confirmer le passage des nouvelles assertions Bette et traiter tout échec révélé. PR toujours ouverte; aucune fusion ni publication.
+
+
+## 2026-12-09 — Couture confirmé dans le PDF fourni
+Source relue : BETTE - Tarif 012027 PP HT bd.pdf, pages physiques 88–89 et 256–257 (imprimées 86–87 et 254–255). Le constat précédent « Couture non chiffrable » décrit un défaut des données intégrées, pas une absence du tarif. Julien avait raison.
+- Baignoire 3466 TX, 1800 × 800 × 450 : blanc 2584 EUR HT, Key Colours 2780, Bespoke 2959. Habillage obligatoire B804-850/852/853 (Ivory/Elephant/Carbon) : 10376 EUR HT, commandé séparément. Vidages B642 479, B643 879, B601 chromé 235, B605 chromé 666.
+- Vasque A220 TX et A220 HLW1,TX, 500 × 500 × 100 : blanc 861 EUR HT, Key Colours 989, Bespoke 1128. Habillage obligatoire B805-850/852/853 : 5404 EUR HT.
+- Aucune donnée Couture modifiée à ce stade. Prochaine action exacte : décoder les groupes Bette existants, identifier les variantes TX éventuellement mal classées et relier les deux modèles aux bons groupes, en imposant l'habillage correspondant avant ajout ; remplacer les assertions qui figent Couture comme non chiffrable.
+- CI de de95ead : Release validation #1097 / 48182187992, Free article/photo storage #32 / 48182187991 et Dornbracht navigation #2 / 48182188062 : toutes réussies.
+- PR https://github.com/julien84000/hydropolis-studio-v3/pull/168 toujours ouverte, aucune fusion ni publication.
