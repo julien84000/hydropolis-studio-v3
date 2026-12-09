@@ -56,3 +56,12 @@
 ## Prochaine action exacte
 
 Julien choisit l’espace Render parmi les options retournées par `list_workspaces`. Ensuite vérifier le service Hydropolis Studio et sa stratégie auto-deploy, fusionner la PR #170 sur `main`, suivre le déploiement jusqu’à l’état `live`, puis ouvrir le configurateur Alpi en ligne sans modifier de projet.
+
+## Fusion et déploiement — 9 décembre 2026
+
+- PR #170 fusionnée en squash : https://github.com/julien84000/hydropolis-studio-v3/pull/170
+- Commit main : `44ec84791c59b8d43b4150917e0a58a616f1eb56`.
+- Service Render confirmé : `hydropolis-studio-v3`, lié au dépôt demandé et à la branche `main`, auto-deploy actif.
+- Déploiement déclenché automatiquement : `dep-dcci00u7bikc738njdlg`, statut observé `build_in_progress`.
+- Le build Render exécute `npm install && npm run build` (contrôle syntaxique et suite de tests du dépôt). Résultat final et vérification navigateur à ajouter après le passage à `live`.
+- Prochaine action exacte : surveiller ce déploiement, vérifier le code en ligne et ouvrir le configurateur Alpi sans modifier de projet.
