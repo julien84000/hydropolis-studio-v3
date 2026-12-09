@@ -22,7 +22,7 @@
   const HANDLE_LABELS = Object.freeze({MBO:'Marbre blanc de Carrare',MNO:'Marbre noir Marquinia',MTL:'Laiton ciselé'});
   const COLLECTIONS = Object.freeze({
     VERO:['Vero','vero'], PORTOFINO:['Portofino','portofino'], LEGRAND:['Le Grand','legrand'],
-    ALLEN:['Allen','allen'], NU:['Nu','nu'], LONDON:['London','london'], GUM:['Gum','gum'],
+    ALLEN:['Allen','allen'], NU:['Nu','nu'], NU24:['Nu 24','nu'], LONDON:['London','london'], GUM:['Gum','gum'],
     GINGER:['Ginger','ginger'], BLUE:['Blue','blue'], UNA:['Una18','una18'], FRED:['Fred','fred'],
     GROOVE:['Groove','groove'], FADE:['Fade','fade'], LOUD:['Loud','loud'], AURA:['Aura','aura'],
     UP:['Up','up'], TRACK:['Track','track'], FREDOUTDOOR:['Fred Outdoor','fred-outdoor'],
@@ -52,6 +52,7 @@
   let photoIndex = null;
   let modelIndex = new Map();
   let gallery = {collections:{},exact:{}};
+  let productMedia = {exact:{},models:{}};
   let photoStatus = 'idle';
   let relationPromise = null;
   let relations = null;
@@ -64,8 +65,9 @@
       if(!response.ok)throw Error('HTTP '+response.status);
       return response.json();
     };
-    photoPromise = Promise.allSettled([load('/alpi_official_products.json'),load('/alpi-gallery-media.json')])
-      .then(([official,supplement]) => {
+    photoPromise = Promise.allSettled([load('/alpi_official_products.json'),load('/alpi-gallery-media.json'),load('/alpi-product-media.json')])
+      .then(([official,supplement,products]) => {
+        if(products.status==='fulfilled')productMedia=products.value;
         if(supplement.status==='fulfilled')gallery=supplement.value;
         const index = new Map(), models = new Map();
         const add=(map,key,record)=>{
@@ -86,7 +88,7 @@
           else if(withFinish)add(models,withFinish[1],record);
         }
         photoIndex = index; modelIndex=models;
-        photoStatus = official.status==='fulfilled'||supplement.status==='fulfilled'?'ready':'unavailable';
+        photoStatus = official.status==='fulfilled'||supplement.status==='fulfilled'||products.status==='fulfilled'?'ready':'unavailable';
         if(photoStatus==='unavailable')photoPromise=null;
         return index;
       });
@@ -99,14 +101,21 @@
     const verified=trustedUrl(supplement?.image);
     if(verified&&supplement.finish===row.finishCode)return {image:verified,match:'official-finish-file',kind:'exact',reference:row.reference};
     const records = photoIndex?.get(norm(row.reference)) || [];
-    if (!records.length) return null;
+    if (!records.length) return catalogExactPhoto(row);
     const byId = row.officialProductId
       ? records.filter(product => product.id === String(row.officialProductId))
       : [];
     const candidates = byId.length ? byId : records;
     const urls = [...new Set(candidates.map(product => product.image))];
-    if (urls.length !== 1) return null;
+    if (urls.length !== 1) return catalogExactPhoto(row);
     return {image:urls[0], match:byId.length ? 'reference+officialProductId' : 'unique-reference',kind:'exact',reference:row.reference};
+  }
+
+  function catalogExactPhoto(row) {
+    const record=productMedia.exact?.[row.reference];
+    const image=trustedUrl(record?.image);
+    return image&&record.kind==='photo'&&norm(record.reference)===norm(row.reference)&&record.finish===(row.finishCode||'')
+      ? {image,match:'official-collection-card',kind:'exact',reference:row.reference} : null;
   }
 
   function displayPhoto(row,group) {
@@ -118,11 +127,14 @@
       .sort((a,b)=>Number(b.finishCode==='CR')-Number(a.finishCode==='CR'))
       .map(exactPhoto).find(Boolean);
     if(verified)return {...verified,kind:'model',match:'same-model-other-variant'};
+    const preview=row&&productMedia.models?.[norm(row.base)];
+    const image=trustedUrl(preview?.image);
+    if(image&&preview.kind==='photo')return {...preview,image,kind:'model',match:'official-collection-preview'};
     const candidates = row ? modelIndex.get(norm(groupBase(row))) || [] : [];
     const byId=row?.officialProductId?candidates.filter(v=>v.id===String(row.officialProductId)):[];
     const records=byId.length?byId:candidates;
-    if(new Set(records.map(x=>x.image)).size!==1)return null;
-    return {...records[0],kind:'model',match:'official-model-only'};
+    if(new Set(records.map(x=>x.image)).size===1)return {...records[0],kind:'model',match:'official-model-only'};
+    return image&&preview.kind==='drawing' ? {...preview,image,kind:'drawing',match:'official-collection-drawing'} : null;
   }
 
   function loadRelations() {
@@ -382,7 +394,8 @@
           if (node.dataset.loadedImage === key) continue;
           node.dataset.loadedImage = key;
           const note=photo.kind==='exact'?'Photo officielle · '+row.reference:
-            'Photo du modèle · finition ou variante indicative ('+photo.reference+')';
+            photo.kind==='drawing'?'Dessin fabricant · aperçu indicatif ('+photo.reference+')':
+            'Visuel fabricant · finition ou variante indicative ('+photo.reference+')';
           node.innerHTML = `<img src="${esc(photo.image)}" data-alpi-remote="${esc(photo.image)}" alt="${esc(note)}" ${node.dataset.photoMode==='detail'?'fetchpriority="high"':'loading="lazy"'} decoding="async"><small>${esc(note)}</small>`;
         } else {
           node.dataset.loadedImage = '';

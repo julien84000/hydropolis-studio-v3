@@ -49,6 +49,17 @@ const nap=ms=>new Promise(r=>setTimeout(r,ms));
   const added=await page.evaluate(()=>state.selected.find(x=>x.reference==='PO177NKMBO'));
   assert.equal(added.imageFinishMatch,'missing');
   assert.equal(added.alpiConfiguration.photoMatch,'missing');
+  await page.locator('.alpi-configurator-open').click();
+  await page.locator('[data-open-collection=LONDON]').click();
+  await page.locator('.alpi-search').fill('LO41L163D');
+  const london = page.locator('.alpi-model-card').filter({has:page.locator('[data-open-model$="|LO41L163D"]')});
+  assert.match(await london.locator('img').getAttribute('src'),/LO41L163D_F-400x600.jpg$/);
+  await london.locator('[data-open-model]').click();
+  assert.match(await page.locator('.alpi-photo-detail').innerText(),/indicative.*LO ELV163D CR/);
+  assert.match(await page.locator('.alpi-price-panel').innerText(),/LO41L163DCR/);
+  await page.locator('[data-alpi-finish=BR]').click();
+  assert.match(await page.locator('.alpi-price-panel').innerText(),/LO41L163DBR/);
+  assert.match(await page.locator('.alpi-photo-detail').innerText(),/indicative/);
   assert(!failures.some(msg=>/catch/.test(msg)),failures.join('\n'));
   console.log('Alpi : entrée catalogue, collection, Portofino, finitions et poignées, ajout de la référence avec aucune photo indicative exportée.');
  }finally{await browser?.close();server.kill();fs.rmSync(dir,{recursive:true,force:true});}
