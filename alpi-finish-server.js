@@ -9,7 +9,7 @@ function install(app,{assertPublicHttpUrl,readRemote,render=renderHotbathFinish}
  const cache=new Map();
  let bytesCached=0;
  app.get('/api/alpi-finish-simulation',async(req,res)=>{
-  const src=media.source(req.query.source),code=media.targetCode(req.query.finish);
+  const src=media.simulationSource(req.query.source),code=media.targetCode(req.query.finish);
   const target=Object.hasOwn(media.targets,code)?media.targets[code]:null;
   if(!src||!target)return res.status(400).json({error:'Photo ou finition Alpi non prise en charge'});
   const key=src+'|'+code;

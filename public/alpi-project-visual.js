@@ -20,10 +20,15 @@ const targets={
 const localCopies=Object.freeze({
  'https://alpirubinetterie.com/wp-content/uploads/2022/09/LG14600_F-400x600.jpg':'/alpi-model-media/lg14600-cr.webp'
 });
+const simulationCopies=Object.freeze({
+ ...localCopies,
+ 'https://alpirubinetterie.com/wp-content/uploads/2022/08/LO41100_F-1-400x600.jpg':'/alpi-model-media/lo41100-cr.webp',
+ 'https://alpirubinetterie.com/wp-content/uploads/2022/08/LO89163_F-400x600.jpg':'/alpi-model-media/lo89163-cr.webp'
+});
 function alpi(row){return row?.manufacturer==='Alpi';}
 function source(value){
  if(typeof value!=='string'||value.length>800)return '';
- if(/^\/alpi-pdf-media\/[a-z\d]+\.webp$/.test(value)||Object.values(localCopies).includes(value))return value;
+ if(/^\/alpi-pdf-media\/[a-z\d]+\.webp$/.test(value)||Object.values(simulationCopies).includes(value))return value;
  try{
   const u=new URL(value);
   return u.protocol==='https:'&&u.hostname==='alpirubinetterie.com'&&!u.port&&!u.username&&!u.password&&!u.search&&!u.hash
@@ -43,8 +48,9 @@ function supports(p){
  return alpi(p)&&!p.customImage&&p.imageFinishMatch==='model-only'&&!!source(p.image)&&
    !/(?:MBO|MNO|MTL)$/.test(p.reference||'')&&Object.hasOwn(targets,targetCode(p.finishCode));
 }
+function simulationSource(value){const src=source(value);return simulationCopies[src]||src;}
 function urlFor(p){
- return supports(p)?'/api/alpi-finish-simulation?source='+encodeURIComponent(source(p.image))+'&finish='+encodeURIComponent(targetCode(p.finishCode)):'';
+ return supports(p)?'/api/alpi-finish-simulation?source='+encodeURIComponent(simulationSource(p.image))+'&finish='+encodeURIComponent(targetCode(p.finishCode)):'';
 }
 function view(p){
  if(!alpi(p))return null;
@@ -73,6 +79,14 @@ function mount(selected,save,refresh){
   const p=byId.get(String(label.dataset.id));if(!p)continue;
   const actions=label.closest('.room-product')?.querySelector('.image-actions');if(!actions)continue;
   actions.parentElement.querySelector('.alpi-photo-controls')?.remove();
+  actions.querySelector('.alpi-add-technical-pdf')?.remove();
+  const input=actions.parentElement.querySelector('.article-editor .edit-tech-file');
+  if(input&&!p.customTechnicalSheet){
+   const upload=root.document.createElement('button');upload.type='button';
+   upload.className='tiny alpi-add-technical-pdf';upload.textContent='Ajouter une fiche PDF';
+   upload.onclick=()=>{input.closest('details').open=true;input.click();};
+   actions.prepend(upload);
+  }
   const shown=view(p);if(!shown?.src||shown.scope==='custom')continue;
   const holder=root.document.createElement('div');holder.className='hotbath-photo-controls alpi-photo-controls';
   const group=root.document.createElement('div');group.className='hotbath-photo-tabs';group.setAttribute('role','group');
@@ -108,5 +122,5 @@ function mount(selected,save,refresh){
   }
  }
 }
-return {alpi,source,targets,targetCode,photoFields,view,fallbackUrl,supports,urlFor,setMode,mount};
+return {alpi,source,simulationSource,targets,targetCode,photoFields,view,fallbackUrl,supports,urlFor,setMode,mount};
 });
