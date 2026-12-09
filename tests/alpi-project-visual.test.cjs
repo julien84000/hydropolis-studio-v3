@@ -58,3 +58,16 @@ test('Sidebar import left no overlay control; purchase-conditions API remains un
  assert.match(app,/alpi\.caption/);
  assert.match(app,/api\/purchase-conditions\/alpi/);
 });
+
+test('London chrome detail keeps the same working manufacturer URL as its catalogue tile',async()=>{
+ const api=guide();await api.loadPhotos();
+ const row=catalogue.find(x=>x.reference==='LO41100CR');
+ const group=api.makeGroups(catalogue).find(g=>g.variants.some(x=>x.reference===row.reference));
+ const card=api.displayPhoto(row,group),detail=media.view({...row,...api.projectPhoto(row,group)});
+ assert.equal(card.kind,'exact');
+ assert.equal(detail.scope,'exact');
+ assert.match(detail.src,/^https:\/\/alpirubinetterie\.com\/.*LO41100_F/);
+ assert.equal(detail.src,card.image);
+ assert.match(media.fallbackUrl(detail.src),/^\/api\/image-proxy\?url=/);
+ assert.equal(media.fallbackUrl('/api/alpi-finish-simulation?source=a'),'');
+});

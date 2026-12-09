@@ -22,6 +22,32 @@ with tempfile.TemporaryDirectory() as work:
     page.goto(ORIGIN,wait_until='domcontentloaded')
     page.wait_for_function("() => typeof catalogIndex!=='undefined' && catalogIndex.maker('Alpi').length===3095",timeout=35000)
     assert page.get_by_text('Importer les conditions Alpi',exact=True).count()==0
+    # Match the user's grid-to-details failure: the manufacturer's image works;
+    # requesting the application proxy first would fail, even though the tile is fine.
+    london_path=Path(os.environ['HYDRO_ALPI_LONDON_IMAGE'])
+    page.route('https://alpirubinetterie.com/**/LO41100_F*', lambda route:route.fulfill(status=200,content_type='image/jpeg',body=london_path.read_bytes()))
+    page.route('**/api/image-proxy?**LO41100_F*', lambda route:route.fulfill(status=502,body='proxy unavailable for this regression test'))
+    page.evaluate("""() => {
+      showView('catalog');document.querySelector('#manufacturerFilter').value='Alpi';renderCatalog();
+    }""")
+    page.locator('.alpi-configurator-open').click()
+    page.locator('[data-open-collection="LONDON"]').click()
+    page.locator('.alpi-search').fill('LO41100CR')
+    tile=page.locator('.alpi-model-card').first
+    tile_img=tile.locator('img')
+    tile_img.wait_for()
+    tile_src=tile_img.get_attribute('src')
+    assert tile_src.startswith('https://alpirubinetterie.com/') and 'LO41100_F' in tile_src
+    tile.locator('[data-open-model]').click()
+    detail=page.locator('.alpi-photo-detail img')
+    detail.wait_for()
+    page.wait_for_function("() => {const img=document.querySelector('.alpi-photo-detail img');return img?.complete&&img.naturalWidth>0;}")
+    assert detail.get_attribute('src')==tile_src
+    assert '867,08' in page.locator('.alpi-price-panel').inner_text()
+    page.locator('[data-alpi-finish="BR"]').click()
+    assert detail.get_attribute('src')==tile_src
+    assert page.get_by_role('button',name='Simuler finition',exact=True).is_visible()
+    page.locator('.alpi-close').click()
     page.evaluate("""() => {
       const row=catalogIndex.maker('Alpi').find(p=>p.reference==='LG14600POI');
       const room=state.rooms[0].id;
