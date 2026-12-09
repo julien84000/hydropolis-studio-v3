@@ -56,3 +56,13 @@
 ## Prochaine action exacte
 
 Julien choisit l’espace Render parmi les options retournées par `list_workspaces`. Ensuite vérifier le service Hydropolis Studio et sa stratégie auto-deploy, fusionner la PR #170 sur `main`, suivre le déploiement jusqu’à l’état `live`, puis ouvrir le configurateur Alpi en ligne sans modifier de projet.
+
+## Refonte visuelle (V11.64.113 proposée)
+
+- Repart de V11.64.112 (`44ec84791c59b8d43b4150917e0a58a616f1eb56`), la version vérifiée en ligne avant la refonte.
+- Parcours visuel inspiré de Hotbath : collections illustrées, catégories et modèles avec recherche, puis pastilles de finition et sélection de la poignée quand le tarif distingue plusieurs variantes. Les 3 041 lignes HT sont conservées. Portofino PO177, par exemple, est présenté comme un modèle, avec cinq finitions et quinze combinaisons tarifées.
+- Sources : [produits Alpi France](https://alpirubinetterie.com/fr/produits/) et médiathèque publique du site officiel. Ajout de 97 associations photo–référence dont 87 nouvelles par rapport à l’index précédent (429 exactes au total contre 342). Le générateur exige un code complet de référence dans le fichier, corroboré par le filtre officiel ou par le titre du média, et met de côté les conflits. 33 photos de collection sont indexées. Ces photos de collection ne servent pas à illustrer une référence.
+- 382 des 1 030 groupes de modèles disposent d’une photo exacte ou d’une photo officielle du même modèle clairement signalée comme indicative. Le nombre dépend des variantes réellement publiées ; les modèles sans visuel vérifiable restent sans photo. Les aperçus indicatifs ne sont ni copiés dans un projet, ni repris dans son export.
+- La simulation de finition n’est pas activée. Si elle est ajoutée ensuite, réutiliser exclusivement une photo du même modèle et de la même configuration, sans recolorer les poignées, et garder le statut « Simulation de finition · indicative » distinct d’une photo fabricant.
+- Vérification Chromium sur instance isolée : ouverture depuis Catalogue → Alpi → Portofino, changement de finition et de poignée, conservation du prix et de la référence, contrôle des accessoires, et ajout de la variante exacte sans enregistrer son aperçu indicatif. URLs d’images isolées dans le test UI, et rendu de plusieurs images officielles contrôlé séparément à partir des fichiers récupérés.
+- Aucun projet réel modifié. PR à relire avant publication.

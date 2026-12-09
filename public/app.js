@@ -1638,7 +1638,8 @@ async function enrichSelectedPhoto(id,force=false){
 
     // Preserve a finish-certified source while refreshing technical documents.
     const keepDornbracht=p.manufacturer==='Dornbracht'&&((p.imageFinishMatch==='exact'&&!!p.image)||(p.dornbrachtConfigured&&p.imageFinishMatch==='missing'));
-    if(img.src&&!keepDornbracht){
+    const keepAlpi=p.manufacturer==='Alpi'&&p.configuratorType==='alpi-configured';
+    if(img.src&&!keepDornbracht&&!keepAlpi){
       p.image=img.src;
       p.images=img.images||[img.src].filter(Boolean);
       p.pdfImage=img.src;
@@ -1653,6 +1654,8 @@ async function enrichSelectedPhoto(id,force=false){
       p.customImage=false;
       if(/recor/i.test(p.manufacturer||"") && p.category==="Bain")p.recorImageQualityVersion=2;
       if(/nicolazzi/i.test(p.manufacturer||""))p.nicolazziVisualVersion=2;
+    }else if(keepAlpi){
+      p.imageStatus=p.image?"Photo de configuration conservée":"Photo officielle de cette finition non disponible";
     }else if(!p.image&&!keepDornbracht){
       p.imageStatus="Photo fabricant indisponible";
     }
@@ -2346,6 +2349,7 @@ function renderCatalog(){
       if(!main)throw new Error("Impossible d’enregistrer le produit Alpi.");
       main.alpiConfiguration=chosen.alpiConfiguration||{};
       main.configuratorType="alpi-configured";
+      applyConfiguredAlpiPhoto(main,chosen);
       const records=[main];
       for(const accessory of accessories){
         if(accessory.alpiRelation?.relatedTo!==chosen.reference)throw new Error("Composant Alpi sans lien de compatibilité vérifié.");
@@ -2353,6 +2357,7 @@ function renderCatalog(){
         if(!linked)throw new Error("Référence de composant Alpi absente du tarif : "+accessory.reference);
         const record=createSelectedProductRecord({...linked,image:accessory.image||"",images:accessory.images||[],imageSource:accessory.imageSource||"",imageFinishMatch:accessory.imageFinishMatch||"missing",configuratorType:"alpi-configured"},selectedRoom,main.id);
         if(!record)throw new Error("Composant Alpi non enregistré : "+accessory.reference);
+        applyConfiguredAlpiPhoto(record,accessory);
         record.accessoryFor=main.id;record.alpiLinkedComponent=true;record.alpiRelation=accessory.alpiRelation;records.push(record);
       }
       commitSelectedRecords(records);return main.id;
@@ -2626,6 +2631,14 @@ function closeRecorConfigurator(){
 function normalizedRoomId(roomId){
   return roomById(roomId)?.id || state.rooms[0]?.id || roomId || "";
 }
+function applyConfiguredAlpiPhoto(record,selection){
+  const photo=selection?.imageFinishMatch==="exact"&&HydroOfficialMedia.allowed(selection.image,record)?selection.image:"";
+  Object.assign(record,{image:photo,images:photo?[photo]:[],pdfImage:photo,pdfImages:photo?[photo]:[],
+    remoteImageUrl:photo,remoteImages:photo?[photo]:[],imageSource:photo?selection.imageSource:"",
+    imageFinishMatch:photo?"exact":"missing",mediaVersion:HydroOfficialMedia.VERSION,imageSimulation:false,
+    imageStatus:photo?"Photo officielle · finition exacte":"Photo officielle de cette finition non disponible"});
+}
+
 function createSelectedProductRecord(p,roomId,parentId=""){
   if(!p)return null;
   p={...p,...(window.HydroSbordoniDocuments?.fields(p)||{})};
