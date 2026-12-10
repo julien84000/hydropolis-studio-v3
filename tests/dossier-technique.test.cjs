@@ -45,7 +45,7 @@ test('Technical PDF includes the requested original page and full selected notic
  const r=await build({PDFLib:lib,model,resolve:async d=>({bytes:sources[d.url],type:'pdf'})});
  assert.equal(r.success,2);assert.equal(r.missing.length,1);
  const pages=await extract(r.bytes);
- assert.equal(pages.length,4);assert.match(pages[0],/Villa Démo.*Salle de bains.*Douche.*0111750023.*p\. 2.*RE044.*p\. 3 à 4.*MISSING.*Indisponible/);
+ assert.equal(pages.length,4);assert.match(pages[0],/Villa Démo.*Salle de bains.*Douche.*0111750023.*p\. 2.*RE044.*p\. 3 à 4.*MISSING.*Non intégré/);
  assert.equal(pages[1],'DRAWING ONLY');assert.equal(pages[2],'NOTICE FIRST');assert.equal(pages[3],'NOTICE LAST');
 });
 test('Multipage index uses correct numbering, dedupes shared PDFs and stays downloadable without documents',async()=>{
@@ -59,10 +59,10 @@ test('Multipage index uses correct numbering, dedupes shared PDFs and stays down
  const withoutFiles=await build({PDFLib:lib,model,resolve:async()=>null});
  assert.equal(withoutFiles.success,0);
  assert.equal(withoutFiles.missing.length,38);
- assert.match((await extract(withoutFiles.bytes)).join(' '),/R-37.*Indisponible/);
+ assert.match((await extract(withoutFiles.bytes)).join(' '),/R-37.*Non intégré/);
  const blank=collect({selected:[{designation:'Accessoire sans fiche'}]});
  const blankPdf=await build({PDFLib:lib,model:blank,resolve:async()=>assert.fail('Nothing to fetch')});
- assert.match((await extract(blankPdf.bytes))[0],/Accessoire sans fiche.*Aucun document technique disponible/);
+ assert.match((await extract(blankPdf.bytes))[0],/Accessoire sans fiche.*Aucun document technique associé/);
 });
 test('Manufacturer document download accepts verified HTTPS PDFs and rechecks every redirect',async()=>{
  const hostAllowed=h=>h==='example.com';

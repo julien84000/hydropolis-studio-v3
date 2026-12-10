@@ -93,6 +93,23 @@
       const pdf=doc.type==='pdf';
       if(!source&&!preview)throw Error('Lien absent.');
       if(doc.type==='dwg'||doc.type==='cad'||doc.type==='link')throw Error('Format non imprimable.');
+      async function prepared(){
+        const images=[];
+        for(const path of doc.fallbackPages){
+          const local=safeDocumentUrl(path);
+          if(!local?.local||local.embedded)throw Error('Prévisualisation indisponible.');
+          const bytes=await getBytes(local.url,''),type=signature(bytes);
+          if(type==='png'||type==='jpg')images.push({bytes,type});
+          else if(type==='webp')images.push({bytes:await pngFromWebp(bytes),type:'png'});
+          else throw Error('Prévisualisation indisponible.');
+        }
+        return {images};
+      }
+      // Exact full notices available locally are usable even if the vendor times out.
+      // If any page is missing, fall back to the original, never a partial file.
+      if(pdf&&doc.preferLocal){
+        try{return await prepared();}catch{}
+      }
       const candidates=[];
       if(!pdf){
         const local=preview||safeDocumentUrl(doc.fallbackPages?.[0]);
@@ -117,19 +134,7 @@
           if(!pdf&&type==='webp')return {bytes:await pngFromWebp(bytes),type:'png'};
         }catch{}
       }
-      // Use prepared high-definition pages only if the complete document is represented.
-      if(pdf&&doc.fallbackPages?.length){
-        const images=[];
-        for(const path of doc.fallbackPages){
-          const local=safeDocumentUrl(path);
-          if(!local?.local||local.embedded)throw Error('Prévisualisation indisponible.');
-          const bytes=await getBytes(local.url,''),type=signature(bytes);
-          if(type==='png'||type==='jpg')images.push({bytes,type});
-          else if(type==='webp')images.push({bytes:await pngFromWebp(bytes),type:'png'});
-          else throw Error('Prévisualisation indisponible.');
-        }
-        return {images};
-      }
+      if(pdf&&doc.fallbackPages?.length&&!doc.preferLocal)return prepared();
       throw Error('Document indisponible.');
     };
   }
@@ -193,11 +198,14 @@
       ]);
       const model=engine.collect(snapshot,{isProduct:isRealSelectedProduct,
         drawingPages:p=>window.HydroAmphoraTechnicalDocs?.pageCount(p,'drawing',p.drawingUrl)||1,
+        preferLocal:(p,doc)=>doc.kind==='notice'&&!!window.HydroAmphoraTechnicalDocs?.preparedGuide(p,doc.url).length,
         localPages:(p,doc)=>{
           const amphora=window.HydroAmphoraTechnicalDocs;
           let numbers=doc.pages||[];
-          if(doc.kind==='notice'&&amphora?.lookup(p.reference||p.base).installationGuide?.url===doc.url)
-            numbers=Array.from({length:amphora.pageCount(p,'installationGuide',doc.url)},(_,i)=>i+1);
+          if(doc.kind==='notice'){
+            const local=amphora?.preparedGuide(p,doc.url);
+            if(local?.length)return local;
+          }
           const dornbracht=window.HydroDornbrachtTechnicalDocs;
           const kind={drawing:'drawing',sheet:'technicalSheet',notice:'installationGuide'}[doc.kind];
           const pages=dornbracht?.get(p)?.[kind]?.previews;
@@ -214,7 +222,7 @@
       const a=document.createElement('a');a.href=url;a.download=engine.fileName(model.project);
       document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),45000);
       const incomplete=result.missing.length||result.undocumented;
-      const s=incomplete?'PDF téléchargé. Les documents manquants sont signalés au sommaire.':'Dossier technique téléchargé.';
+      const s=incomplete?'PDF téléchargé. Les documents non intégrés ou non associés sont signalés au sommaire.':'Dossier technique téléchargé.';
       status(s);toast(s);
     }catch(e){const s='Export impossible. '+e.message;status(s);toast(s);}
     finally{busy(false);}

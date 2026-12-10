@@ -28,3 +28,21 @@ test('replace bad saved Amphora anchor; preserve inclusion and custom notice',()
  assert.equal(custom.installationGuideUrl,'https://example.test/guide.pdf');
  assert.equal(docs.pageCount(custom,'installationGuide',custom.installationGuideUrl),1);
 });
+test('known public notices recover old product links and all prepared pages, but not different or private documents',()=>{
+ const fs=require('node:fs'),path=require('node:path');
+ for(const [sku,slug,pages] of [['RE044.BS','re044',2],['RE002L.EXT.BS','re002',8]]){
+  const item={manufacturer:'Amphora',reference:sku,installationGuideUrl:'https://www.amphoradesign.it/prodotto/'+slug+'/#content'};
+  docs.hydrate([item]);
+  const canonical=docs.lookup(sku).installationGuide.url;
+  assert.equal(item.installationGuideUrl,canonical);
+  const local=docs.preparedGuide(item,canonical+'?download=1#page=1');
+  assert.equal(local.length,pages);
+  local.forEach((f,i)=>{
+   assert.equal(f,'/amphora-docs/'+slug+'-guide-'+(i+1)+'.webp');
+   const b=fs.readFileSync(path.join(__dirname,'../public',f));
+   assert.equal(b.toString('ascii',8,12),'WEBP');
+  });
+  assert.deepEqual(docs.preparedGuide({...item,installationGuideAsset:{file:'private'}},canonical),[]);
+  assert.deepEqual(docs.preparedGuide(item,'https://www.amphoradesign.it/wp-content/uploads/2025/06/another.pdf'),[]);
+ }
+});
