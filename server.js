@@ -38,11 +38,11 @@ app.use(async(req,res,next)=>{
 });
 // In-memory limits are suitable for one Render instance; centralize if scaled.
 const requestBuckets=new Map();
-function requestLimit(max,windowMs){
+function requestLimit(max,windowMs,scope=""){
   return (req,res,next)=>{
     // Express strips the mounted route from req.path inside middleware. Keep
     // image requests from consuming the simulation (or authentication) budget.
-    const key=`${req.baseUrl||""}${req.path}:${req.ip||req.socket.remoteAddress||"unknown"}`;
+    const key=`${scope||((req.baseUrl||"")+req.path)}:${req.ip||req.socket.remoteAddress||"unknown"}`;
     const now=Date.now(),old=requestBuckets.get(key);
     if(requestBuckets.size>10000){
       for(const [k,b] of requestBuckets)if(b.until<=now)requestBuckets.delete(k);
@@ -60,6 +60,7 @@ function requestLimit(max,windowMs){
 app.use(["/api/auth/login","/api/auth/setup"],requestLimit(12,10*60*1000));
 app.use("/api/pdf-page-image",requestLimit(60,60*1000));
 app.use("/api/image-proxy",requestLimit(120,60*1000));
+app.use("/api/gessi/technical-pdf",requestLimit(36,60*1000,"gessi-technical-pdf"));
 
 const SBORDONI_MEDIA_ROOT=path.join(__dirname,"public","sbordoni");
 let SBORDONI_MEDIA_INDEX=null;

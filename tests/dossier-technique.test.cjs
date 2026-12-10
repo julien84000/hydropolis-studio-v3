@@ -128,3 +128,12 @@ test('All sheets use exact A4 portrait: vector PDFs keep crop and rotation, wide
   assert.match((await (await rendered.getPage(7)).getTextContent()).items.map(x=>x.str).join(' '),/Plan coté.*IMAGE/);
  }finally{await rendered.destroy();}
 });
+
+test('A Studio-generated Gessi summary is never labelled a manufacturer sheet in the technical export',()=>{
+ const model=collect({selected:[
+  {manufacturer:'Gessi',reference:'75051#031',designation:'Incastri',technicalSheetUrl:'/api/gessi/technical-pdf/75051'},
+  {manufacturer:'Gessi',reference:'66001#031',designation:'Origini',technicalSheetUrl:'https://www.gessi.com/official.pdf'},
+ ]});
+ assert.equal(model.rooms[0].items[0].docs[0].label,'Synthèse technique Studio');
+ assert.equal(model.rooms[0].items[1].docs[0].label,undefined);
+});

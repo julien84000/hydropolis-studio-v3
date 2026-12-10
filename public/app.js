@@ -1643,7 +1643,7 @@ async function enrichSelectedPhoto(id,force=false){
     // Preserve a finish-certified source while refreshing technical documents.
     const keepDornbracht=p.manufacturer==='Dornbracht'&&((p.imageFinishMatch==='exact'&&!!p.image)||(p.dornbrachtConfigured&&p.imageFinishMatch==='missing'));
     const keepAlpi=p.manufacturer==='Alpi'&&p.configuratorType==='alpi-configured';
-    if(img.src&&!keepDornbracht&&!keepAlpi){
+    if(img.src&&!keepDornbracht&&!keepAlpi&&!(p.gessiOfficialSelectionImage&&p.imageFinishMatch==="exact"&&img.finishMatch!=="exact")){
       p.image=img.src;
       p.images=img.images||[img.src].filter(Boolean);
       p.pdfImage=img.src;
@@ -2380,10 +2380,11 @@ function renderCatalog(){
      const keys=new Set(rows.map(productKey));
      for(const p of serverSearchRows)if(p.manufacturer===brand&&!keys.has(productKey(p))){rows.push(p);keys.add(productKey(p));}
      window.HydroManufacturerGuide?.open?.(brand,rows,$("#targetRoom")?.value||state.rooms[0]?.id||"",
-       p=>{
+       (p,gessiChoice)=>{
          const room=$("#targetRoom")?.value||state.rooms[0]?.id||"";
          // Legacy Resigres/Vismara/TDA addCatalogProduct wrappers discard 4th argument.
          // Preserve the configured Hotbath collection by using the canonical addProduct path.
+         if(p.manufacturer==='Gessi')return addProduct(p.reference,room,"",productKey(p),"",gessiChoice);
          if(p.manufacturer==='Naxani'&&p.naxaniAssembly)return addNaxaniConfigured(p,room);
          return p.manufacturer==='Hotbath'
            ?addProduct(p.reference,room,"",productKey(p),p.hotbathSelectedCollection||"",p)
@@ -3243,9 +3244,15 @@ async function addProduct(ref,roomId,parentId="",key="",selectedCollection="",ch
        hotbathVisualMode:"photo"}:{};
   const chosen=p.manufacturer==='Hotbath'?
     {...p,hotbathSelectedCollection:selectedCollection||p.collection,
-      purchaseDiscount:/^Archie$/i.test(selectedCollection||p.collection)?59.5:55,...imagePatch}:p;
+      purchaseDiscount:/^Archie$/i.test(selectedCollection||p.collection)?59.5:55,...imagePatch}:
+      p.manufacturer==='Gessi'?{...p,...window.HydroGessiAreaPro?.selectionMedia?.(p,chosenPhoto)}:p;
   const record=createSelectedProductRecord(chosen,roomId,parentId);
   if(!record)return null;
+  if(chosen.gessiOfficialSelectionImage){
+    Object.assign(record,{image:chosen.image,images:[chosen.image],pdfImage:chosen.image,pdfImages:[chosen.image],
+      imageSource:chosen.imageSource,imageStatus:chosen.imageSource,imageFinishMatch:chosen.imageFinishMatch,
+      remoteImageUrl:'',remoteImages:[]});
+  }
   commitSelectedRecords([record]);
   // commitSelectedRecords owns the universal background lookup.
   return record.id;
@@ -4253,7 +4260,7 @@ function renderRoomsCore(){
             <button class="tiny reset-article-text" data-id="${p.id}" type="button">Rétablir désignation + prix</button>
           </div>
         </details>
-        <div class="image-actions"><button class="tiny enrich-btn" data-id="${p.id}">${p.image?"Actualiser photo + documents":"Chercher photo + documents"}</button>${hotbathNeedsFinishFallback(p)?`<button class="tiny hotbath-web-selected" data-id="${p.id}">Chercher finition web</button>`:""}<a target="_blank" href="${p.resolvedManufacturerUrl||p.manufacturerUrl}">Fiche officielle ↗</a>${technicalSheetHref(p)?`<a target="_blank" class="technical-sheet-link" href="${technicalSheetHref(p)}">${p.customTechnicalSheet?"Fiche personnalisée":(/zucchetti/i.test(p.manufacturer||"")?"Fiche technique complète":"Fiche technique")} ↗</a>`:`${/^Ritmonio$/i.test(String(p.manufacturer||""))?`<button class="tiny ritmonio-tech-refresh" data-id="${p.id}">Récupérer la Scheda tecnica</button>`:`<span class="tech">${/lefroy brooks/i.test(p.manufacturer||"")?"Fiche technique Lefroy à récupérer":"Fiche technique à récupérer"}</span>`}`}${installationGuideHref(p)?`<a target="_blank" href="${esc(installationGuideHref(p))}">Notice installation ↗</a>`:""}${p.drawingUrl?`<a target="_blank" href="${p.drawingUrl}">${/zucchetti/i.test(p.manufacturer||"")?"Dessin technique p.3":p.manufacturer==="Alpi"?"Plan coté Alpi":p.manufacturer==="Catalano"?esc(p.drawingLabel||"Plan coté Catalano"):"Drawing 2D"} ↗</a>${["dwg","cad"].includes(p.drawingType)?`<span class="tech">DWG consultable, non intégrable au PDF</span>`:""}`:`<span class="tech">Drawing 2D à récupérer</span>`}${p.cadDrawingUrl?`<a target="_blank" href="${p.cadDrawingUrl}">Fichier 2D CAD ↗</a>`:""}${(!p.image && p.fallbackImage)?`<button class="tiny fallback-btn" data-id="${p.id}">Catalogue en secours</button>`:""}</div></div>
+        <div class="image-actions"><button class="tiny enrich-btn" data-id="${p.id}">${p.image?"Actualiser photo + documents":"Chercher photo + documents"}</button>${hotbathNeedsFinishFallback(p)?`<button class="tiny hotbath-web-selected" data-id="${p.id}">Chercher finition web</button>`:""}<a target="_blank" href="${p.resolvedManufacturerUrl||p.manufacturerUrl}">Fiche officielle ↗</a>${technicalSheetHref(p)?`<a target="_blank" class="technical-sheet-link" href="${technicalSheetHref(p)}">${p.customTechnicalSheet?"Fiche personnalisée":(/^\/api\/gessi\/technical-pdf\//.test(p.technicalSheetUrl||"")?"Synthèse technique Studio":(/zucchetti/i.test(p.manufacturer||"")?"Fiche technique complète":"Fiche technique"))} ↗</a>`:`${/^Ritmonio$/i.test(String(p.manufacturer||""))?`<button class="tiny ritmonio-tech-refresh" data-id="${p.id}">Récupérer la Scheda tecnica</button>`:`<span class="tech">${/lefroy brooks/i.test(p.manufacturer||"")?"Fiche technique Lefroy à récupérer":"Fiche technique à récupérer"}</span>`}`}${installationGuideHref(p)?`<a target="_blank" href="${esc(installationGuideHref(p))}">Notice installation ↗</a>`:""}${p.drawingUrl?`<a target="_blank" href="${p.drawingUrl}">${/zucchetti/i.test(p.manufacturer||"")?"Dessin technique p.3":p.manufacturer==="Alpi"?"Plan coté Alpi":p.manufacturer==="Catalano"?esc(p.drawingLabel||"Plan coté Catalano"):"Drawing 2D"} ↗</a>${["dwg","cad"].includes(p.drawingType)?`<span class="tech">DWG consultable, non intégrable au PDF</span>`:""}`:`<span class="tech">Drawing 2D à récupérer</span>`}${p.cadDrawingUrl?`<a target="_blank" href="${p.cadDrawingUrl}">Fichier 2D CAD ↗</a>`:""}${(!p.image && p.fallbackImage)?`<button class="tiny fallback-btn" data-id="${p.id}">Catalogue en secours</button>`:""}</div></div>
         <div class="room-product-controls">
         <div class="article-leadtime-panel article-dossier-panel">
           <label class="drawing-toggle article-dossier-toggle"><input type="checkbox" class="dossier-visibility-check" data-id="${p.id}" ${p.hideFromDossier?"":"checked"}> Afficher dans le dossier photo client</label>

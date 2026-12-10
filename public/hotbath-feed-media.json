@@ -1,0 +1,503 @@
+{
+  "models": {
+    "AR035": {
+      "collection": "Archie",
+      "finishes": {
+        "BGP": {
+          "bytes": 47188,
+          "image": "https://hotbath.com/images/compano/AR035/AR035BGP_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "AR035BGP",
+          "product": "https://hotbath.com/nl-nl/product/tech-accessoires-ar035/bgp/",
+          "sha256": "0348f19499a3ffe9092ba504e0677c1c49c09892c9e26cb7ff1252a2592d0617"
+        },
+        "IX": {
+          "bytes": 48021,
+          "image": "https://hotbath.com/images/compano/AR035/AR035IX_01.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "AR035IX",
+          "product": "https://hotbath.com/nl-nl/product/tech-accessoires-ar035/ix/",
+          "sha256": "b203eaf18649bdf7d7422dcd0f95633e9c519be8ed549a23475b28a9bc2d5b7a"
+        }
+      },
+      "model": "AR035"
+    },
+    "CB09515": {
+      "collection": "Cobber",
+      "finishes": {
+        "AB": {
+          "bytes": 50799,
+          "image": "https://hotbath.com/images/compano/CB095/CB095-15AB_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "CB095-15AB",
+          "product": "https://hotbath.com/nl-nl/product/cobber-cb095/ab/",
+          "sha256": "c024840060076b13c31fdc6a3eaf21a5b3d82bb959a3751fa080b847ebe388b1"
+        },
+        "BCP": {
+          "bytes": 49453,
+          "image": "https://hotbath.com/images/compano/CB095/CB095-15BCP_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "CB095-15BCP",
+          "product": "https://hotbath.com/nl-nl/product/cobber-cb095/bcp/",
+          "sha256": "b694516119930e3187997a6e2af3ec4799832c468a513ffc166548e575b65571"
+        },
+        "GN": {
+          "bytes": 43684,
+          "image": "https://hotbath.com/images/compano/CB095/CB095-15GN_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "CB095-15GN",
+          "product": "https://hotbath.com/nl-nl/product/cobber-cb095/gn/",
+          "sha256": "3db535eee0509c73eb895055652560ac86f73c3070074a560226e12cd389e3d8"
+        },
+        "MBP": {
+          "bytes": 34565,
+          "image": "https://hotbath.com/images/compano/CB095/CB095-15MBP_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "CB095-15MBP",
+          "product": "https://hotbath.com/nl-nl/product/cobber-cb095/mbp/",
+          "sha256": "b73775ccbafbcd6714e2efe167e84322ba25d5242a2c2ba429bd9ccf950c4a60"
+        }
+      },
+      "model": "CB095-15"
+    },
+    "CB450": {
+      "collection": "Cobber",
+      "finishes": {
+        "BBP": {
+          "bytes": 29398,
+          "image": "https://hotbath.com/images/compano/CB450/CB450BBP_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "CB450BBP",
+          "product": "https://hotbath.com/nl-nl/product/mate-cb450/bbp/",
+          "sha256": "922b77aad75a322ad7ed92164e2bfbd6a72dce2953867109a3c369265befc82c"
+        },
+        "CR": {
+          "bytes": 24858,
+          "image": "https://hotbath.com/images/compano/CB450/CB450CR_01.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "CB450CR",
+          "product": "https://hotbath.com/nl-nl/product/mate-cb450/cr/",
+          "sha256": "25ec77f005eebf7b956395b7afce42449418758f150d146a934a2745a82587bd"
+        },
+        "MBP": {
+          "bytes": 15832,
+          "image": "https://hotbath.com/images/compano/CB450/CB450MBP_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "CB450MBP",
+          "product": "https://hotbath.com/nl-nl/product/mate-cb450/mbp/",
+          "sha256": "d7416fac8e05612b0360cfbaf7ed3b67317e5676ea2b2e50c6a7ccf0bd77a268"
+        }
+      },
+      "model": "CB450"
+    },
+    "CB452": {
+      "collection": "Cobber",
+      "finishes": {
+        "CR": {
+          "bytes": 14215,
+          "image": "https://hotbath.com/images/compano/CB452/CB452CR_01.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "CB452CR",
+          "product": "https://hotbath.com/nl-nl/product/mate-cb452/cr/",
+          "sha256": "f16087cd911cbeb53e4a6cd1df52cf8b52af2ef10a3aa5990d6ee05a06b66f3c"
+        }
+      },
+      "model": "CB452"
+    },
+    "CX003C": {
+      "collection": "Cobber-X",
+      "finishes": {
+        "BBP": {
+          "bytes": 34291,
+          "image": "https://hotbath.com/images/compano/CX003C/CX003CBBP_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "CX003CBBP",
+          "product": "https://hotbath.com/nl-nl/product/cobber-x-cx003c/bbp/",
+          "sha256": "2a0a071feecf10ffdbed6f4f613094f0c0a5675a3f91a79342992eb38db55dc6"
+        },
+        "CR": {
+          "bytes": 42606,
+          "image": "https://hotbath.com/images/compano/CX003C/CX003CCR_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "CX003CCR",
+          "product": "https://hotbath.com/nl-nl/product/cobber-x-cx003c/cr/",
+          "sha256": "792cb0c2851d31472df1e3c6db1caa0f388e778d51c9117e15bf0dbbee1bff0b"
+        }
+      },
+      "model": "CX003C"
+    },
+    "CX003HC": {
+      "collection": "Cobber-X",
+      "finishes": {
+        "BBP": {
+          "bytes": 55445,
+          "image": "https://hotbath.com/images/compano/CX003HC/CX003HCBBP_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "CX003HCBBP",
+          "product": "https://hotbath.com/nl-nl/product/cobber-x-cx003hc/bbp/",
+          "sha256": "2635620b0e915feb3c86b7ea7f44f32c1dcedec7ee0fe7d0f0065e1eade3df1e"
+        },
+        "CR": {
+          "bytes": 42499,
+          "image": "https://hotbath.com/images/compano/CX003HC/CX003HCCR_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "CX003HCCR",
+          "product": "https://hotbath.com/nl-nl/product/cobber-x-cx003hc/cr/",
+          "sha256": "88739eb3d56896523660832093da5f06fc2020aca6098891a24b135a2450a968"
+        }
+      },
+      "model": "CX003HC"
+    },
+    "CX003MC": {
+      "collection": "Cobber-X",
+      "finishes": {
+        "BBP": {
+          "bytes": 44097,
+          "image": "https://hotbath.com/images/compano/CX003MC/CX003MCBBP_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "CX003MCBBP",
+          "product": "https://hotbath.com/nl-nl/product/cobber-x-cx003mc/bbp/",
+          "sha256": "65804c2799334ecdd52e802ba99645898f4b9d26e7eb8f44debb9bd68217d948"
+        },
+        "CR": {
+          "bytes": 48214,
+          "image": "https://hotbath.com/images/compano/CX003MC/CX003MCCR_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "CX003MCCR",
+          "product": "https://hotbath.com/nl-nl/product/cobber-x-cx003mc/cr/",
+          "sha256": "e23fe849e61b1321f574a0212c06e6fa3585f4ce48373686fa5dde15e5a5c8fc"
+        }
+      },
+      "model": "CX003MC"
+    },
+    "CX004": {
+      "collection": "Cobber-X",
+      "finishes": {
+        "BBP": {
+          "bytes": 56416,
+          "image": "https://hotbath.com/images/compano/CX004/CX004BBP_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "CX004BBP",
+          "product": "https://hotbath.com/nl-nl/product/cobber-x-cx004/bbp/",
+          "sha256": "59f75156a7720019d4a4cb80fa60a83d65b410c7361d52d24e93ffa1b9b1811f"
+        },
+        "CR": {
+          "bytes": 58370,
+          "image": "https://hotbath.com/images/compano/CX004/CX004CR_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "CX004CR",
+          "product": "https://hotbath.com/nl-nl/product/cobber-x-cx004/cr/",
+          "sha256": "5b8f469e5c21aae76a3400b7224d68a3c0c827ae21c5ec6f3b9577c6650e7169"
+        }
+      },
+      "model": "CX004"
+    },
+    "M318": {
+      "collection": "Cobber",
+      "finishes": {
+        "CR": {
+          "bytes": 30453,
+          "image": "https://hotbath.com/images/compano/M318/M318CR_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "M318CR",
+          "product": "https://hotbath.com/nl-nl/product/mate-m318/cr/",
+          "sha256": "6a0f59b3ab1fc55d7d484be5a69d33a75bc570b12e3b59ef01cb2e301fa6c112"
+        }
+      },
+      "model": "M318"
+    },
+    "M355": {
+      "collection": "Cobber",
+      "finishes": {
+        "BBP": {
+          "bytes": 46605,
+          "image": "https://hotbath.com/images/compano/M355/M355BBP_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "M355BBP",
+          "product": "https://hotbath.com/nl-nl/product/mate-m355/bbp/",
+          "sha256": "45bca46c6119a235242a99f05b22a49161a6cb44b8f6f23ac3fd89de364cb8a8"
+        },
+        "CR": {
+          "bytes": 107115,
+          "image": "https://hotbath.com/images/compano/M355/M355CR_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "M355CR",
+          "product": "https://hotbath.com/nl-nl/product/mate-m355/cr/",
+          "sha256": "db9495d6650edecb370697e324c514f5f85d1088c88711fba808db6be733f15a"
+        }
+      },
+      "model": "M355"
+    },
+    "M445": {
+      "collection": "Cobber",
+      "finishes": {
+        "GN": {
+          "bytes": 53239,
+          "image": "https://hotbath.com/images/compano/M445/M445GN_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "M445GN",
+          "product": "https://hotbath.com/nl-nl/product/mate-m445/gn/",
+          "sha256": "2f5ab0839bb7038503c83bf2f673d7e835d97d5dda5de4c8b35d1997e3b53715"
+        }
+      },
+      "model": "M445"
+    },
+    "M446": {
+      "collection": "Cobber",
+      "finishes": {
+        "GN": {
+          "bytes": 68967,
+          "image": "https://hotbath.com/images/compano/M446/M446GN_01.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "M446GN",
+          "product": "https://hotbath.com/nl-nl/product/mate-m446/gn/",
+          "sha256": "d41ce3eb49647e328c020224a376a770df38ef85db707d46c8dc86fca13187b7"
+        }
+      },
+      "model": "M446"
+    },
+    "M447": {
+      "collection": "Cobber",
+      "finishes": {
+        "CR": {
+          "bytes": 30590,
+          "image": "https://hotbath.com/images/compano/M447/M447CR_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "M447CR",
+          "product": "https://hotbath.com/nl-nl/product/mate-m447/cr/",
+          "sha256": "052158e76cdc64ccdb57e3450d799a9b0e7fd6044a4f83b4b693807d41560e46"
+        }
+      },
+      "model": "M447"
+    },
+    "M448": {
+      "collection": "Cobber",
+      "finishes": {
+        "CR": {
+          "bytes": 35091,
+          "image": "https://hotbath.com/images/compano/M448/M448CR_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "M448CR",
+          "product": "https://hotbath.com/nl-nl/product/mate-m448/cr/",
+          "sha256": "4628a9dde561b01c5b3153235cdba31a185848dcd0585176081141f6238500a4"
+        }
+      },
+      "model": "M448"
+    },
+    "P708": {
+      "collection": "Cobber",
+      "finishes": {
+        "MBP": {
+          "bytes": 58393,
+          "image": "https://hotbath.com/images/compano/P708/P708MBP_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "P708MBP",
+          "product": "https://hotbath.com/nl-nl/product/tech-accessoires-p708/mbp/",
+          "sha256": "4b2b867c8790dcf06ead72761d5a98f8283ddb2404defae9ce89243a34093237"
+        },
+        "WH": {
+          "bytes": 77649,
+          "image": "https://hotbath.com/images/compano/P708/P708WH_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "P708WH",
+          "product": "https://hotbath.com/nl-nl/product/tech-accessoires-p708/wh/",
+          "sha256": "8f850f9a78d069a62c67bf037a53bacb6c9af5e3f4c25487dc2c660b706d2d0a"
+        }
+      },
+      "model": "P708"
+    },
+    "P710": {
+      "collection": "Cobber",
+      "finishes": {
+        "AB": {
+          "bytes": 137240,
+          "image": "https://hotbath.com/images/compano/P710/P710AB_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "P710AB",
+          "product": "https://hotbath.com/nl-nl/product/tech-accessoires-p710/ab/",
+          "sha256": "17ab604722694518f137b1f4390c5655514e41e5e40e74bb3fa095e969d4927b"
+        },
+        "AI": {
+          "bytes": 122629,
+          "image": "https://hotbath.com/images/compano/P710/P710AI_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "P710AI",
+          "product": "https://hotbath.com/nl-nl/product/tech-accessoires-p710/ai/",
+          "sha256": "504287b1b854e8e1b4d957fb1b020bceb8e6b48d1fbfbc940fa382a3e05273dd"
+        },
+        "BB": {
+          "bytes": 153826,
+          "image": "https://hotbath.com/images/compano/P710/P710BB_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "P710BB",
+          "product": "https://hotbath.com/nl-nl/product/tech-accessoires-p710/bb/",
+          "sha256": "0aacde74517b6323d985354c102af271b4a0a0e16adecde167bacbe158a6426b"
+        },
+        "BBP": {
+          "bytes": 149687,
+          "image": "https://hotbath.com/images/compano/P710/P710BBP_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "P710BBP",
+          "product": "https://hotbath.com/nl-nl/product/tech-accessoires-p710/bbp/",
+          "sha256": "996bef3ebc7e0151053a76d5df5357e5eb496ec429ba8baa0fcaae1961f67280"
+        },
+        "BCP": {
+          "bytes": 139736,
+          "image": "https://hotbath.com/images/compano/P710/P710BCP_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "P710BCP",
+          "product": "https://hotbath.com/nl-nl/product/tech-accessoires-p710/bcp/",
+          "sha256": "3dc77257954ad31f732fdf8efc717dd64f38c5cb8cc015790ee72adfd94efd8b"
+        },
+        "CR": {
+          "bytes": 101584,
+          "image": "https://hotbath.com/images/compano/P710/P710CR_01.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "P710CR",
+          "product": "https://hotbath.com/nl-nl/product/tech-accessoires-p710/cr/",
+          "sha256": "c4fc9cf6814de94bf68795b04914c0053c2f9a43e1dcc58f095bbec4a3d6b33f"
+        },
+        "GN": {
+          "bytes": 117091,
+          "image": "https://hotbath.com/images/compano/P710/P710GN_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "P710GN",
+          "product": "https://hotbath.com/nl-nl/product/tech-accessoires-p710/gn/",
+          "sha256": "76577194f8e722c8c85cff9235e52b1c8d7b029f38767d30be325fb1bb261c01"
+        },
+        "MBP": {
+          "bytes": 26520,
+          "image": "https://hotbath.com/images/compano/P710/P710MBP_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "P710MBP",
+          "product": "https://hotbath.com/nl-nl/product/tech-accessoires-p710/mbp/",
+          "sha256": "4e169faeb6feb96d4109dcc78cc2ae5a0f730e409439ebf1093d2d75d79d799e"
+        },
+        "WH": {
+          "bytes": 81592,
+          "image": "https://hotbath.com/images/compano/P710/P710WH_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "P710WH",
+          "product": "https://hotbath.com/nl-nl/product/tech-accessoires-p710/wh/",
+          "sha256": "6b8bf2fb53860ce4956730dac13d32ad52291b769dee683bfc86551ce17fbdd9"
+        }
+      },
+      "model": "P710"
+    },
+    "RARH501": {
+      "collection": "Sparky",
+      "finishes": {
+        "BCP": {
+          "bytes": 15439,
+          "image": "https://hotbath.com/images/compano/RARH50.1/RARH50-1BCP_01.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "RARH50-1BCP",
+          "product": "https://hotbath.com/nl-nl/product/more-rarh50-1/bcp/",
+          "sha256": "390f5cbc8bc466fd1d5c009a25bdfc3991c00a155189f5acff2bc1fe621fad6a"
+        },
+        "BGP": {
+          "bytes": 13471,
+          "image": "https://hotbath.com/images/compano/RARH50.1/RARH50-1BGP_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "RARH50-1BGP",
+          "product": "https://hotbath.com/nl-nl/product/more-rarh50-1/bgp/",
+          "sha256": "29946271a0db6cdab800e7c7628b18550d2c0a6ee262f1df341c0529128c0eff"
+        },
+        "GN": {
+          "bytes": 14821,
+          "image": "https://hotbath.com/images/compano/RARH50.1/RARH50-1GN_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "RARH50-1GN",
+          "product": "https://hotbath.com/nl-nl/product/more-rarh50-1/gn/",
+          "sha256": "98efa08859e6f7f53e9012930588ec2045837f1532e47e68274329f513d22aa7"
+        },
+        "TB": {
+          "bytes": 14106,
+          "image": "https://hotbath.com/images/compano/RARH50.1/RARH50-1TB_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "RARH50-1TB",
+          "product": "https://hotbath.com/nl-nl/product/more-rarh50-1/tb/",
+          "sha256": "46dec77e0af6559da52b45cafb4052ac4864cf25b817bd3b4c860fe28e688d30"
+        }
+      },
+      "model": "RARH50-1"
+    },
+    "RARH502": {
+      "collection": "Sparky",
+      "finishes": {
+        "BBP": {
+          "bytes": 20104,
+          "image": "https://hotbath.com/images/compano/RARH50.2/RARH50-2BBP_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "RARH50-2BBP",
+          "product": "https://hotbath.com/nl-nl/product/more-rarh50-2/bbp/",
+          "sha256": "7b350155a0979c0a1c7db1c6fed9b95e65916ef11f697f45dbaa53f5b1f89e9e"
+        },
+        "BCP": {
+          "bytes": 22293,
+          "image": "https://hotbath.com/images/compano/RARH50.2/RARH50-2BCP_01.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "RARH50-2BCP",
+          "product": "https://hotbath.com/nl-nl/product/more-rarh50-2/bcp/",
+          "sha256": "e27a60b3d276124b5bfbf01a8f419ebdd7467a7700198613271707822be00007"
+        },
+        "CR": {
+          "bytes": 15540,
+          "image": "https://hotbath.com/images/compano/RARH50.2/RARH50-2CR_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "RARH50-2CR",
+          "product": "https://hotbath.com/nl-nl/product/more-rarh50-2/cr/",
+          "sha256": "e4cd776306f95ff48249ccbb2a85d68ccca041c7fe9387959112ff77eb951d12"
+        }
+      },
+      "model": "RARH50-2"
+    },
+    "RARH503": {
+      "collection": "Sparky",
+      "finishes": {
+        "TB": {
+          "bytes": 26628,
+          "image": "https://hotbath.com/images/compano/RARH50.3/RARH50-3TB_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "RARH50-3TB",
+          "product": "https://hotbath.com/nl-nl/product/more-rarh50-3/tb/",
+          "sha256": "493ab19a940b3b83a535e0a1ab710894579bb7a3151dde56f6ed3ae00191b904"
+        }
+      },
+      "model": "RARH50-3"
+    },
+    "RARV1351": {
+      "collection": "Sparky",
+      "finishes": {
+        "BCP": {
+          "bytes": 21482,
+          "image": "https://hotbath.com/images/compano/RARV135.1/RARV135-1BCP_01.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "RARV135-1BCP",
+          "product": "https://hotbath.com/nl-nl/product/more-rarv135-1/bcp/",
+          "sha256": "4e4374385146f66c11dc8ad25d6024acc6c33040305a289803ca96eaab110201"
+        }
+      },
+      "model": "RARV135-1"
+    },
+    "RARV1352": {
+      "collection": "Sparky",
+      "finishes": {
+        "BCP": {
+          "bytes": 34522,
+          "image": "https://hotbath.com/images/compano/RARV135.2/RARV135-2BCP_01.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "RARV135-2BCP",
+          "product": "https://hotbath.com/nl-nl/product/more-rarv135-2/bcp/",
+          "sha256": "4f57de19719341feeadfbe9c7468093e272c70cb8b09e52405a692214a8c5714"
+        }
+      },
+      "model": "RARV135-2"
+    },
+    "RARV1353": {
+      "collection": "Sparky",
+      "finishes": {
+        "BBP": {
+          "bytes": 34713,
+          "image": "https://hotbath.com/images/compano/RARV135.3/RARV135-3BBP_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "RARV135-3BBP",
+          "product": "https://hotbath.com/nl-nl/product/more-rarv135-3/bbp/",
+          "sha256": "dbf2c304e30cdb319c6ab1417cb45de76045ca2d238bacaee6354e0a2ea2fca7"
+        },
+        "BCP": {
+          "bytes": 47344,
+          "image": "https://hotbath.com/images/compano/RARV135.3/RARV135-3BCP_01.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "RARV135-3BCP",
+          "product": "https://hotbath.com/nl-nl/product/more-rarv135-3/bcp/",
+          "sha256": "f9d8344176fe2f6ac7fb82e999b5947fec58b8b1e2dda490c2a02d745e62c0d4"
+        },
+        "BGP": {
+          "bytes": 29966,
+          "image": "https://hotbath.com/images/compano/RARV135.3/RARV135-3BGP_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "RARV135-3BGP",
+          "product": "https://hotbath.com/nl-nl/product/more-rarv135-3/bgp/",
+          "sha256": "bf9066ec5d2358f891d9be71eae914076b8ebdff66fa46588f07670dbb83ebd5"
+        },
+        "CR": {
+          "bytes": 23281,
+          "image": "https://hotbath.com/images/compano/RARV135.3/RARV135-3CR_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "RARV135-3CR",
+          "product": "https://hotbath.com/nl-nl/product/more-rarv135-3/cr/",
+          "sha256": "2a9467181043585f34427e149491bbc498bba31dd1e85337badb1dfd29edd4c8"
+        },
+        "GN": {
+          "bytes": 34466,
+          "image": "https://hotbath.com/images/compano/RARV135.3/RARV135-3GN_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "RARV135-3GN",
+          "product": "https://hotbath.com/nl-nl/product/more-rarv135-3/gn/",
+          "sha256": "16184e3e32d023a92b1f5cb2b4d6374def0e4f48cb3ba577dd38545efcf6d092"
+        },
+        "TB": {
+          "bytes": 29560,
+          "image": "https://hotbath.com/images/compano/RARV135.3/RARV135-3TB_02.png?resolution=600x600&quality=85&isLogo=true",
+          "mpn": "RARV135-3TB",
+          "product": "https://hotbath.com/nl-nl/product/more-rarv135-3/tb/",
+          "sha256": "f459325724ea62644026177d83b101b768bdc23ad22cd4f7ba3cf201b2e15753"
+        }
+      },
+      "model": "RARV135-3"
+    }
+  },
+  "schema": 1,
+  "source": "https://hotbath.com/sitemap.xml?type=products",
+  "verifiedOn": "2026-12-10"
+}

@@ -118,3 +118,6 @@ test('Client tabs, dossier disclaimer and original project fields are wired into
  assert(app.includes('Simulation de finition — rendu indicatif non contractuel'));
  assert(app.includes('Photo générique du modèle — finition illustrative'));
 });
+
+// Run the official-feed regression with the regular Hotbath test suite.
+require("./hotbath-feed-media.test");

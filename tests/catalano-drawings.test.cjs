@@ -84,7 +84,7 @@ test('New official Catalano sheets load independently and only for exact publish
   assert.equal(p.technicalSheetUrl,x.url);
   assert.equal(p.price,123);
   assert.equal(p.includeDrawing,false);
-  assert.equal(docs.lookupTechnicalSheet({...p,collection:'Sfera'}),'');
+  assert.equal(docs.lookupTechnicalSheet({...p,collection:'Collection hors index'}),'');
   assert.equal(docs.lookupTechnicalSheet({...p,base:'000000'}),'');
   const custom={...row(sku),technicalSheetUrl:'/private.pdf',customTechnicalSheet:true};
   docs.apply(custom);
