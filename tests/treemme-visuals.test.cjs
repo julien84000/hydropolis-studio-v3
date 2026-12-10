@@ -1,0 +1,51 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),z=require('node:zlib');
+const a=require('node:assert/strict'),{test}=require('node:test');
+const media=require('../public/treemme-media'),cfg=require('../public/treemme-configurator');
+const dir=path.join(__dirname,'../public');
+const jsonGz=n=>JSON.parse(z.gunzipSync(fs.readFileSync(path.join(dir,n))));
+const model=jsonGz('catalog_treemme.json.gz');
+const payload=jsonGz('treemme-product-media.json.gz');
+const covers=require('../public/treemme-collection-media.json').collections;
+test('All 49 actual collection groups have their own supported photograph or a labelled catalogue representative',()=>{
+ const cards=cfg.collectionCards(model,covers);
+ a.equal(cards.length,49);a.equal(Object.keys(covers).length,49);
+ for(const card of cards){
+  a.ok(card.image,card.name);a.ok(['collection','representative','catalogue'].includes(card.kind));
+  if(card.kind==='catalogue'){
+   const f=path.join(dir,card.image);
+   a.match(card.image,/^\/treemme\/media\//);
+   a.equal(fs.readFileSync(f).subarray(8,12).toString(),'WEBP');
+  }
+ }
+ a.equal(cfg.collectionCards([{collection:'Fausse',image:'https://example.net/fake.jpg'}],{})[0].image,'');
+});
+test('Authoritative assets promote only exact reference; fallback preserves geometry and selected handle',()=>{
+ const rows=structuredClone(model);
+ const coverage=media.hydrate(rows,payload);
+ a.equal(coverage.total,14306);
+ a.ok(coverage.exact>=1300,JSON.stringify(coverage));
+ a.ok(coverage.illustrated>8500,JSON.stringify(coverage));
+ const row=rows.find(x=>x.reference==='IT2514015FZZ');
+ a.equal(row.imageFinishMatch,'exact');a.equal(row.treemmeImageKind,'render');
+ a.equal(row.treemmeImageReference,row.reference);
+ a.match(row.image,/it2514015fzz\.webp$/);
+ a.equal(row.treemmeViewerFinish,'PVD01');
+ a.ok(row.treemmeOfficialViewerUrl.includes('model=IT2514IS5FZZ'));
+ a.notEqual(media.composition(rows.find(x=>x.reference==='IT7A16DDK2ZZ')),media.composition(rows.find(x=>x.reference==='IT7A16DDKOZZ')));
+ a.ok(Object.keys(payload.viewers).length>11000);
+ for(const p of rows){
+  a.ok(!('purchasePrice'in p));a.ok(!('purchaseDiscount'in p));
+ }
+});
+test('Treemme technical mappings preserve custom and already-linked documents',()=>{
+ const refs=Object.keys(payload.documents),ref=refs.find(k=>payload.documents[k].technicalSheetUrl);
+ a.ok(refs.length>=140);
+ const src=payload.documents[ref].technicalSheetUrl;
+ const saved={manufacturer:'Treemme',reference:ref};media.applyDocuments(saved,payload);
+ a.equal(saved.technicalSheetUrl,src);
+ const custom={manufacturer:'Treemme',reference:ref,technicalSheetUrl:'/private.pdf',customTechnicalSheet:true};
+ media.applyDocuments(custom,payload);a.equal(custom.technicalSheetUrl,'/private.pdf');
+ const spoof={manufacturer:'Treemme',reference:'bogus'};media.applyDocuments(spoof,{documents:{bogus:{technicalSheetUrl:'https://other.invalid/fr/prd-data-sheet/x.pdf'}}});
+ a.equal(spoof.technicalSheetUrl,undefined);
+});

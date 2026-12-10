@@ -184,6 +184,11 @@
       window.HydroAmphoraTechnicalDocs?.hydrate(items);
       window.HydroBetteTechnicalDocs?.hydrate(items,window.HydroBetteTechnicalIndex);
       window.HydroDornbrachtTechnicalDocs?.hydrate(items);
+      if(items.some(p=>p.manufacturer==='Treemme')){
+        const treemme=window.HydroTreemmeMedia;
+        const documents=await treemme?.load();
+        if(documents)for(const p of items)treemme.applyDocuments(p,documents);
+      }
       await Promise.allSettled([
         items.some(p=>p.manufacturer==='Catalano')&&catalano?.load().then(ok=>{
           if(ok)items.filter(p=>p.manufacturer==='Catalano').forEach(p=>catalano.apply(p));
