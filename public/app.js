@@ -3420,10 +3420,12 @@ function clearQuoteLineOverrides(obj){
   ["quoteReferenceOverride","quoteDesignationOverride","quoteLeadTimeOverride","quoteUnitOverride","quoteDiscountOverride"].forEach(k=>delete obj[k]);
 }
 
+let treemmePurchaseTerms=null;
 function supplierDiscountRate(manufacturer){
   const configured=state.commercial?.supplierDiscounts?.[manufacturer];
   if(configured!==undefined&&configured!==null&&configured!=="")return clampPercent(configured);
   if(manufacturer==="Alpi"&&alpiConditions)return clampPercent(alpiConditions.purchaseDiscount);
+  if(manufacturer==="Treemme"&&treemmePurchaseTerms?.token===cloud.token)return treemmePurchaseTerms.rate;
   return clampPercent(DEFAULT_SUPPLIER_DISCOUNTS[manufacturer]??0);
 }
 function selectedCatalogTotal(){
@@ -3505,7 +3507,8 @@ function purchaseCostFor(p){
   const raw=p?.purchasePrice;
   const explicit=(raw===null||raw===undefined||raw==="")?NaN:Number(raw);
   if(Number.isFinite(explicit) && explicit>=0)return explicit;
-  return catalogPurchaseBase(p)*(1-purchaseDiscountFor(p)/100);
+  const baseCost=catalogPurchaseBase(p)*(1-purchaseDiscountFor(p)/100);
+  return p?.manufacturer==="Treemme"?Math.round((baseCost+Number.EPSILON)*100)/100:baseCost;
 }
 function projectPurchaseCost(){
   return (state.selected||[]).filter(isRealSelectedProduct).reduce((sum,p)=>sum+purchaseCostFor(p)*itemQuantity(p),0);
@@ -3769,6 +3772,7 @@ function renderMarginDashboard(){
     const radawayPending=(state.selected||[]).filter(p=>p?.manufacturer==='Radaway'&&p.radawayPendingQuote).length;
     warn.innerHTML=(missing.length?`<b>À compléter :</b> remise fournisseur non renseignée pour ${missing.join(", ")}. `:"")+
       (f.negotiatedFreight.naxaniFreightPending?`<b>Port Naxani à confirmer :</b> le mémo indique simultanément « franco 1 000 € » et « si &gt; 1 000 € : 55 €/65 € ». Le miroir seul est indiqué à 75 €. Aucun port Naxani automatique calculé. `:""); 
+    if(makers.includes("Treemme")&&treemmePurchaseTerms?.token!==cloud.token&&state.commercial?.supplierDiscounts?.Treemme==null)warn.innerHTML+="<b>Treemme :</b> remise d’achat non renseignée ; marge à vérifier. ";
     if(makers.includes("Alpi")&&!alpiConditions)warn.innerHTML+="<b>Alpi :</b> conditions d’achat non activées ; le transport fournisseur n’est pas calculé. ";
     if(radawayPending)warn.innerHTML+=`<b>Radaway :</b> ${radawayPending} article(s) sans prix fournisseur, masqué(s) dans le dossier client. `;
     if(f.negotiatedFreight.radawayFreightPending)warn.innerHTML+=`<b>Transport Radaway :</b> ${f.negotiatedFreight.radawayWarning} `;
@@ -6159,7 +6163,11 @@ async function startHydropolisWorkspace(){
   const loadTerms=session?authRequest("/api/purchase-conditions/alpi").then(data=>{
     if(cloud.token===session&&data.schema==="hydropolis-alpi-conditions-v1")alpiConditions=data;
   }).catch(e=>{if(e.status!==404)console.warn("[Alpi] Conditions d’achat indisponibles.");}):Promise.resolve();
-  await Promise.all([loadSupplierCatalogs(),loadTerms]);renderMarginDashboard();
+  const loadTreemmeTerms=session?authRequest("/api/purchase-conditions/treemme").then(data=>{
+    const rate=data.purchaseDiscount;
+    if(cloud.token===session&&Number.isFinite(rate)&&rate>=0&&rate<=100)treemmePurchaseTerms={token:session,rate};
+  }).catch(e=>{if(e.status!==404)console.warn("[Treemme] Remise d’achat indisponible.");}):Promise.resolve();
+  await Promise.all([loadSupplierCatalogs(),loadTerms,loadTreemmeTerms]);renderMarginDashboard();
   harmonizeSavedCatalogProducts();
   await refreshLegacyRecorBathImages();
   await refreshLegacyRitmonioTechnicalSheets();

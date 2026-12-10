@@ -1,5 +1,5 @@
 {
-  "total": 109523,
+  "total": 110951,
   "chunks": [
     {
       "file": "amphora_catalog.json",
@@ -190,6 +190,11 @@
       "file": "catalog_galassia.json",
       "label": "Galassia · Listino 32",
       "count": 1090
+    },
+    {
+      "file": "catalog_treemme.json.gz",
+      "label": "Treemme · Accessoires, cuisine et encastrement",
+      "count": 1428
     }
   ],
   "manufacturersManifest": "manufacturers_manifest.json",
