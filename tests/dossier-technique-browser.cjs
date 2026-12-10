@@ -73,6 +73,11 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   await p.locator('#projectTechnicalPdfBtn').click();
   const download=await evt;assert.match(download.suggestedFilename(),/^Dossier technique - Villa Démo\.pdf$/);
   const output=process.env.HYDRO_TECH_SAMPLE||path.join(data,'sample.pdf');await download.saveAs(output);
+  const composed=await PDFDocument.load(fs.readFileSync(output));
+  for(const pg of composed.getPages()){
+    assert.deepEqual(pg.getSize(),{width:595.28,height:841.89});
+    assert.equal(pg.getRotation().angle,0);
+  }
   const {getDocument}=await import('pdfjs-dist/legacy/build/pdf.mjs');
   const outputPdf=await getDocument({data:new Uint8Array(fs.readFileSync(output)),useSystemFonts:true}).promise;
   assert.equal(outputPdf.numPages,10);
