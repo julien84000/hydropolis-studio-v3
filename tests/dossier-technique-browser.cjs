@@ -36,6 +36,10 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
       const drawing=await PDFDocument.create();drawing.addPage().drawText('AMPHORA PLAN', {x:40,y:730});
       return route.fulfill({contentType:'application/pdf',body:Buffer.from(await drawing.save())});
     }
+    if(/^https:\/\/www\.ceramicacatalano\.it\/download-cms\/schede-tecniche\//.test(url)){
+      const sheet=await PDFDocument.create();sheet.addPage().drawText('CATALANO SHEET', {x:40,y:730});
+      return route.fulfill({contentType:'application/pdf',body:Buffer.from(await sheet.save())});
+    }
     assert.equal(url,new URL(u).searchParams.get('url'));
     await route.fulfill({contentType:'application/pdf',body:Buffer.from(bytes)});
   });
@@ -68,10 +72,10 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   const output=process.env.HYDRO_TECH_SAMPLE||path.join(data,'sample.pdf');await download.saveAs(output);
   const {getDocument}=await import('pdfjs-dist/legacy/build/pdf.mjs');
   const outputPdf=await getDocument({data:new Uint8Array(fs.readFileSync(output)),useSystemFonts:true}).promise;
-  assert.equal(outputPdf.numPages,8);
+  assert.equal(outputPdf.numPages,10);
   let all='';
   for(let i=1;i<=outputPdf.numPages;i++)all+=(await (await outputPdf.getPage(i)).getTextContent()).items.map(x=>x.str).join(' ')+'\n';
-  assert.match(all,/Suite principale.*Salle de bains.*0111750023.*p\. 2.*0551250023.*p\. 3.*RE044\.BS.*p\. 4.*p\. 5 à 6.*CLIENT-01.*p\. 7 à 8.*PAS-DE-FICHE.*Aucun document technique disponible/);
+  assert.match(all,/Suite principale.*Salle de bains.*0111750023.*p\. 2.*p\. 3.*0551250023.*p\. 4.*p\. 5.*RE044\.BS.*p\. 6.*p\. 7 à 8.*CLIENT-01.*p\. 9 à 10.*PAS-DE-FICHE.*Aucun document technique disponible/);
   assert.match(all,/PRIVATE FIXTURE PAGE B/);
   assert.doesNotMatch(all,/999999|Indisponible/);
   await outputPdf.destroy();
@@ -84,7 +88,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   assert.match(await p.locator('#exportsTechnicalStatus').innerText(),/Aucun article/);
   assert.equal(await p.locator('#exportsPdfBtn').count(),1);
   assert.equal(await p.locator('#exportsHydropolisDevisBtn').count(),1);
-  console.log('Chromium: one click downloads a complete eight-page PDF; both Catalano plans, Amphora plan and original notice, private PDF and missing-document article; client presentation has no technical annex.');
+  console.log('Chromium: one click downloads a complete ten-page PDF; both Catalano plans and datasheets, Amphora plan and original notice, private PDF and missing-document article; client presentation has no technical annex.');
  }catch(e){console.error(logs.slice(-3000));throw e;}
  finally{if(browser)await browser.close();server.kill();fs.rmSync(data,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exitCode=1;});
