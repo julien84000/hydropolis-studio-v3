@@ -49,3 +49,30 @@ test('Treemme technical mappings preserve custom and already-linked documents',(
  const spoof={manufacturer:'Treemme',reference:'bogus'};media.applyDocuments(spoof,{documents:{bogus:{technicalSheetUrl:'https://other.invalid/fr/prd-data-sheet/x.pdf'}}});
  a.equal(spoof.technicalSheetUrl,undefined);
 });
+test('X-Change Mono 235 has nine distinct exact official product renders, never a swatch',()=>{
+ const rows=structuredClone(model);
+ media.hydrate(rows,payload);
+ const scoped=rows.filter(x=>/^RWIT75C6[A-Z]{2}01$/.test(x.reference));
+ a.equal(scoped.length,9);
+ for(const p of scoped){
+  a.equal(p.imageFinishMatch,'exact');
+  a.equal(p.treemmeImageKind,'render');
+  a.equal(p.treemmeImageReference,p.reference);
+  a.equal(p.image,'/treemme/media/'+p.reference.toLowerCase()+'.webp');
+  a.match(p.treemmeOfficialSwatch,/swatch-/);
+  a.equal(fs.readFileSync(path.join(dir,p.image)).subarray(8,12).toString(),'WEBP');
+ }
+ a.equal(new Set(scoped.map(p=>fs.readFileSync(path.join(dir,p.image)).toString('base64'))).size,9);
+ const good=scoped.find(p=>p.finishCode==='DZ');
+ const old={manufacturer:'Treemme',reference:good.reference,id:'old',priceOverride:500,
+  image:'https://configuratore.rubinetterie3m.it/images/materials/DZ.jpg',imageFinishMatch:'exact'};
+ a.ok(media.applyProjectImage(old,good));
+ a.equal(old.image,good.image);a.equal(old.pdfImage,good.image);a.equal(old.priceOverride,500);
+ a.equal(media.applyProjectImage(old,good),false);
+ a.equal(media.projectImage(old,scoped.find(p=>p.finishCode==='CC')).src,'');
+ a.equal(media.projectImage(old,{...good,image:old.image,treemmeImageReference:'wrong'}).src,'');
+ a.equal(media.projectImage(old,{...good,image:good.treemmeOfficialSwatch,imageFinishMatch:'model-only'}).src,'');
+ const manual={...old,customImage:true,image:'/user-photo.jpg'};
+ a.equal(media.applyProjectImage(manual,good),false);
+ a.equal(manual.image,'/user-photo.jpg');
+});

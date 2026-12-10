@@ -6,7 +6,7 @@
  'use strict';
  function imageUrl(u){
   try{
-   if(/^\/treemme\/media\/[a-zA-Z0-9._/-]+\.(?:webp|png|jpg)$/.test(u)&&!u.includes('..'))return u;
+   if(/^\/treemme\/media\/[a-zA-Z0-9._/-]+\.(?:webp|png|jpg)$/.test(u)&&!u.includes('..')&&!u.startsWith('/treemme/media/swatch-'))return u;
    const p=new URL(u);
    return p.protocol==='https:'&&p.hostname==='cdn.rubinetterie3m.it'&&/^\/storage\/prodotti\/immagini\//i.test(p.pathname)&&!p.username&&!p.password?p.href:'';
   }catch{return '';}
@@ -57,15 +57,18 @@
   const q=new URLSearchParams({model:d.model,lang:'fr'});
   p.treemmeOfficialViewerUrl='https://configuratore.rubinetterie3m.it/?'+q.toString();
   p.treemmeViewerFinish=d.finish;
-  const u=data.swatches?.[d.finish];
-  if(u==='https://configuratore.rubinetterie3m.it/images/materials/'+d.finish+'.jpg')p.treemmeOfficialSwatch=u;
+ }
+ function applySwatch(p,data){
+  const code=p.treemmeViewerFinish||p.finishCode;
+  const u=data?.swatches&&Object.hasOwn(data.swatches,code)?data.swatches[code]:null;
+  if(u==='https://configuratore.rubinetterie3m.it/images/materials/'+code+'.jpg'||(u&&u==='/treemme/media/swatch-'+code.toLowerCase()+'.webp'))p.treemmeOfficialSwatch=u;
  }
  function hydrate(rows,data){
   const exact=new Map();
   let changed=0,illustrations=0;
   const scoped=rows.filter(x=>x?.manufacturer==='Treemme');
   for(const p of scoped){
-   applyDocuments(p,data);applyViewer(p,data);
+   applyDocuments(p,data);applyViewer(p,data);applySwatch(p,data);
    const f=fields(data,p.reference);
    if(f&&(!imageUrl(p.image)||p.imageFinishMatch!=='exact'||p.treemmeImageKind==='render'&&f.treemmeImageKind==='photo')){
     const previous=imageUrl(p.image);
@@ -92,6 +95,26 @@
   return {exact:scoped.filter(p=>p.imageFinishMatch==='exact'&&imageUrl(p.image)).length,
    illustrated:scoped.filter(p=>imageUrl(p.image)).length,changed,illustrations,total:scoped.length};
  }
+ function projectImage(p,c){
+  if(p?.manufacturer!=='Treemme')return null;
+  if(p.customImage||p.customImageAsset?.file)return {src:p.image||'',manual:true};
+  const verified=c?.manufacturer==='Treemme'&&c.reference===p.reference&&c.imageFinishMatch==='exact'&&
+   (!c.treemmeImageReference||c.treemmeImageReference===p.reference)&&imageUrl(c.image);
+  return {src:verified||'',catalogue:verified?c:null};
+ }
+ function applyProjectImage(p,c){
+  const view=projectImage(p,c);
+  if(!view||view.manual)return false;
+  const src=view.src,imgs=src?[src]:[],source=view.catalogue?.imageSource||'';
+  const fields={image:src,images:imgs,pdfImage:src,pdfImages:imgs,remoteImageUrl:src,remoteImages:imgs,
+   imageSource:source,imageStatus:source||'Visuel de la finition non disponible',imageFinishMatch:src?'exact':'missing',
+   treemmeImageKind:view.catalogue?.treemmeImageKind||'',treemmeImageReference:src?p.reference:'',
+   treemmeImageSourceUrl:view.catalogue?.treemmeImageSourceUrl||''};
+  const changed=Object.keys(fields).some(k=>Array.isArray(fields[k])?
+    !Array.isArray(p[k])||p[k].length!==fields[k].length||p[k][0]!==fields[k][0]:p[k]!==fields[k]);
+  if(changed)Object.assign(p,fields);
+  return changed;
+ }
  let pending;
  function load(){
   if(!pending)pending=fetch('/treemme-product-media.json.gz',{cache:'no-cache'}).then(async r=>{
@@ -100,5 +123,5 @@
   }).catch(()=>{pending=null;return null;});
   return pending;
  }
- return {hydrate,load,imageUrl,composition,applyDocuments};
+ return {hydrate,load,imageUrl,composition,applyDocuments,projectImage,applyProjectImage};
 });

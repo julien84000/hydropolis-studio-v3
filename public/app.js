@@ -1339,6 +1339,7 @@ function selectedImageNeedsForcedRefresh(p){
 function enqueueSelectedImageSearch(p,force=selectedImageNeedsForcedRefresh(p)){
   if(window.HydroDornbrachtTechnicalDocs?.get(p))return;
   if(p?.manufacturer==='Bette'&&p.collection==='Accessoires Bette')return;
+  if(p?.manufacturer==="Treemme")return;
   if(p?.manufacturer==='Dornbracht'&&p.dornbrachtConfigured&&['exact','missing'].includes(p.imageFinishMatch))return;
   if(!p?.id||p.requiredRoughIn||p.customImage||selectedImageQueued.has(p.id))return;
   if(!force&&p.manufacturer==='Coalbrook'&&p.image&&p.coalbrookConfiguration?.compositionImage===p.image)return;
@@ -1599,6 +1600,11 @@ async function lookupCatalogPhoto(reference,button,key=""){
 async function enrichSelectedPhoto(id,force=false){
   const p=state.selected.find(x=>x.id===id);
   if(!p)return;
+  if(p.manufacturer==="Treemme"){
+    if(window.HydroTreemmeMedia?.applyProjectImage(p,treemmeExactCatalogueProduct(p)))saveState();
+    renderRooms();renderSelection();
+    return;
+  }
   if(p.manufacturer==="Dornbracht"&&window.HydroDornbrachtTechnicalDocs){
     const provider=window.HydroDornbrachtTechnicalDocs;
     if(provider.get(p)){
@@ -2682,9 +2688,10 @@ function createSelectedProductRecord(p,roomId,parentId=""){
     hotbathResolver?.original({...p,
       image:cached?.src||p.image||"",remoteImageUrl:cached?.remoteUrl||p.remoteImageUrl||"",
       imageFinishMatch:cached?.finishMatch||p.imageFinishMatch||""}):null;
-  const treemmeExact=p.manufacturer==="Treemme"&&p.imageFinishMatch==="exact"&&window.HydroTreemmeMedia?.imageUrl(p.image);
-  const chosenSrc=treemmeExact|| (p.manufacturer==="Hotbath"?(hotbathSource?.src||""):(cached?.src||catalogMain));
-  const chosenMediaSource=(treemmeExact&&p.imageSource)||hotbathSource?.source||cached?.source||p.imageSource||(chosenSrc?"Visuel catalogue":"Photo fabricant à rechercher");
+  const treemme=p.manufacturer==="Treemme";
+  const treemmeExact=treemme&&window.HydroTreemmeMedia?.projectImage(p,p)?.src;
+  const chosenSrc=treemme?(treemmeExact||""):(p.manufacturer==="Hotbath"?(hotbathSource?.src||""):(cached?.src||catalogMain));
+  const chosenMediaSource=treemme?(treemmeExact?p.imageSource:""):(hotbathSource?.source||cached?.source||p.imageSource||(chosenSrc?"Visuel catalogue":"Photo fabricant à rechercher"));
   const id=crypto.randomUUID?crypto.randomUUID():Math.random().toString(36);
   return {
     ...p,id,roomId:targetRoomId,
@@ -2694,14 +2701,14 @@ function createSelectedProductRecord(p,roomId,parentId=""){
     originalDesignation:p.designation||"",
     customTechnicalSheet:false,
     image:chosenSrc,
-    images:treemmeExact?[chosenSrc]:p.manufacturer==="Hotbath"?(chosenSrc?[chosenSrc]:[]):(cached?.images||catalogImages),
+    images:treemme?(treemmeExact?[chosenSrc]:[]):p.manufacturer==="Hotbath"?(chosenSrc?[chosenSrc]:[]):(cached?.images||catalogImages),
     pdfImage:chosenSrc,
-    pdfImages:treemmeExact?[chosenSrc]:p.manufacturer==="Hotbath"?(chosenSrc?[chosenSrc]:[]):(cached?.images||catalogImages),
-    remoteImageUrl:treemmeExact?chosenSrc:p.manufacturer==="Hotbath"?(hotbathResolver?.originalRemote(chosenSrc)||""):(cached?.remoteUrl||""),
-    remoteImages:treemmeExact?[chosenSrc]:p.manufacturer==="Hotbath"?(hotbathResolver?.originalRemote(chosenSrc)?[hotbathResolver.originalRemote(chosenSrc)]:[]):(cached?.remoteImages||[]),
+    pdfImages:treemme?(treemmeExact?[chosenSrc]:[]):p.manufacturer==="Hotbath"?(chosenSrc?[chosenSrc]:[]):(cached?.images||catalogImages),
+    remoteImageUrl:treemme?(treemmeExact?chosenSrc:""):p.manufacturer==="Hotbath"?(hotbathResolver?.originalRemote(chosenSrc)||""):(cached?.remoteUrl||""),
+    remoteImages:treemme?(treemmeExact?[chosenSrc]:[]):p.manufacturer==="Hotbath"?(hotbathResolver?.originalRemote(chosenSrc)?[hotbathResolver.originalRemote(chosenSrc)]:[]):(cached?.remoteImages||[]),
     imageSource:chosenMediaSource,
-    imageFinishMatch:treemmeExact?"exact":hotbathSource?(hotbathSource.scope==="exact"?"exact":"model-only"):(cached?.finishMatch||p.imageFinishMatch||""),
-    imageStatus:treemmeExact?p.imageSource:hotbathSource?(hotbathSource.scope==="exact"?"Photo fabricant — finition exacte":"Photo générique du même modèle — finition illustrative"):
+    imageFinishMatch:treemme?(treemmeExact?"exact":"missing"):hotbathSource?(hotbathSource.scope==="exact"?"exact":"model-only"):(cached?.finishMatch||p.imageFinishMatch||""),
+    imageStatus:treemme?(treemmeExact?p.imageSource:"Visuel de la finition non disponible"):hotbathSource?(hotbathSource.scope==="exact"?"Photo fabricant — finition exacte":"Photo générique du même modèle — finition illustrative"):
       (cached?imageBadge(cached,p):(chosenSrc?(p.imageSource||"Visuel catalogue"):"Recherche fabricant…")),
     hotbathPhotoOriginal:hotbathSource?.src||p.hotbathPhotoOriginal||"",
     hotbathVisualMode:p.manufacturer==="Hotbath"?"photo":p.hotbathVisualMode,
@@ -4221,7 +4228,7 @@ function productImageFrameHtml(src,p,alt="",imgClass=""){
   const backupAttr=fallback?` data-alpi-photo-backup="${esc(fallback)}" onerror="if(this.dataset.alpiPhotoBackup){var next=this.dataset.alpiPhotoBackup;delete this.dataset.alpiPhotoBackup;this.src=next;}"`:"";
   return `<div class="product-visual-frame">
     <img src="${esc(src)}"${backupAttr} alt="${esc(alt||p?.designation||p?.reference||"")}"${classAttr} referrerpolicy="no-referrer" decoding="async"${cls.includes("catalog")?' loading="lazy"':''}>
-    ${finishSwatchBadgeHtml(p)}
+    ${p?.manufacturer==="Treemme"?"":finishSwatchBadgeHtml(p)}
   </div>`;
 }
 function catalogThumbHtml(p,catalogVisual,finishLabel,favorite,img=null){
@@ -5002,7 +5009,15 @@ function canonicalImageKey(src){
   s=s.replace(/([/_-])(?:thumb|thumbnail|small|medium|large|preview)(?=[/_\.-])/ig,"$1");
   return s.toLowerCase();
 }
+let treemmeCatalogMediaReady=false;
+function treemmeExactCatalogueProduct(p){
+  return catalogIndex.maker("Treemme").find(c=>c.reference===p.reference);
+}
 function productVisuals(p){
+  if(p.manufacturer==="Treemme"){
+    const src=window.HydroTreemmeMedia?.projectImage(p,treemmeExactCatalogueProduct(p))?.src;
+    return src?[src]:[];
+  }
   const seen=new Set(), out=[];
   const keyOf=src=>{
     if(!src || typeof src!=="string")return "";
@@ -5045,6 +5060,7 @@ function productVisuals(p){
 function boardVisualHtml(p){
   const all=productVisuals(p);
   if(!all.length){
+    if(p.manufacturer==="Treemme")return '<div class="board-image-fallback">Visuel de la finition non disponible</div>';
     return `<div class="board-image-fallback">Photo fabricant<br>à rechercher${finishSwatchBadgeHtml(p)}</div>`;
   }
 
@@ -6079,6 +6095,10 @@ function harmonizeSavedCatalogProducts(){
   const byKey=new Map(CATALOG.map(p=>[productKey(p),p]));
 
   for(const p of state.selected||[]){
+    if(p.manufacturer==="Treemme"){
+      if(treemmeCatalogMediaReady)window.HydroTreemmeMedia?.applyProjectImage(p,byKey.get(productKey(p))||treemmeExactCatalogueProduct(p));
+      continue;
+    }
     if(p.manufacturer==="Amphora"||p.manufacturer==="Alpi"||p.requiredRoughIn||p.configuratorType||p.sbordoniConfiguration)continue;
     const c=byKey.get(productKey(p));
     if(!c)continue;
@@ -6200,7 +6220,7 @@ async function startHydropolisWorkspace(){
   }).catch(e=>{if(e.status!==404)console.warn("[Treemme] Remise d’achat indisponible.");}):Promise.resolve();
   const loadCatalogAndTreemmeMedia=async()=>{
     const [_,media]=await Promise.all([loadSupplierCatalogs(),window.HydroTreemmeMedia?.load()]);
-    if(media)window.HydroTreemmeMedia.hydrate(catalogIndex.maker("Treemme"),media);
+    if(media){window.HydroTreemmeMedia.hydrate(catalogIndex.maker("Treemme"),media);treemmeCatalogMediaReady=true;}
   };
   await Promise.all([loadCatalogAndTreemmeMedia(),loadTerms,loadTreemmeTerms]);renderMarginDashboard();
   harmonizeSavedCatalogProducts();
@@ -6208,6 +6228,7 @@ async function startHydropolisWorkspace(){
   await refreshLegacyRitmonioTechnicalSheets();
   await refreshLegacyNicolazziV1131Images();
   renderSelection();renderRooms();renderCatalog();
+  if($("#view-preview")?.classList.contains("active"))buildDocument();
 }
 async function bootstrap(){
   registerOfflineSupport();
