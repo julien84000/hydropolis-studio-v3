@@ -1,5 +1,5 @@
 {
-  "total": 109523,
+  "total": 123829,
   "chunks": [
     {
       "file": "amphora_catalog.json",
@@ -190,6 +190,11 @@
       "file": "catalog_galassia.json",
       "label": "Galassia · Listino 32",
       "count": 1090
+    },
+    {
+      "file": "catalog_treemme.json.gz",
+      "label": "Treemme · Général et inox 2026",
+      "count": 14306
     }
   ],
   "manufacturersManifest": "manufacturers_manifest.json",

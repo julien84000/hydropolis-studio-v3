@@ -597,6 +597,7 @@ function requireAdmin(req,res,next){
   if(!req.user || req.user.role!=="admin")return res.status(403).json({error:"Administrateur requis"});
   next();
 }
+require("./treemme-purchase-server").install(app,{requireAuth});
 require("./alpi-private-server").install(app,{requireAuth,requireAdmin,pgPool,dataDir:HYDRO_DATA_DIR,production:process.env.NODE_ENV==="production" || !!process.env.RENDER});
 function publicUser(u){
   return {
@@ -4149,6 +4150,7 @@ function isPrivateIp(ip){
 const REMOTE_HOST_SUFFIXES=[
   "zucchettidesign.it","zucchettikos.it","lefroybrooks.com","hotbath.it",
   "coalbrookuk.co.uk",
+  "www.rubinetterie3m.it",
   // Coalbrook serves product photography and technical files from dedicated
   // image/file CDN hosts, not from coalbrookuk.co.uk itself. Keep the allowlist
   // deliberately narrow to Coalbrook-owned hostnames rather than all svdcdn.com.

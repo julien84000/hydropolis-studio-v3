@@ -299,6 +299,16 @@
         "purchase-discount-50",
         "ambiguous-price-quarantine"
       ]
+    },
+    {
+      "name": "Treemme",
+      "catalog": "catalog_treemme.json.gz",
+      "capabilities": [
+        "catalog",
+        "official-site-image",
+        "official-technical-sheet",
+        "required-rough-in"
+      ]
     }
   ]
 }

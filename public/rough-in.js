@@ -18,7 +18,8 @@
       // Old Alpi orders must continue to use their saved tariff, not the current catalogue.
       if(p.manufacturer==='Alpi' && p.configuratorType==='alpi-configured')continue;
       const canonical=lookup(p);
-      const source=p.manufacturer==='Alpi' && canonical?.alpiTariffStatus ? p : (canonical||p);
+      const treemmeChoice=p.manufacturer==='Treemme'&&p.configuratorType==='treemme-electronic'&&p.treemmeChosenBody===p.internalReference;
+      const source=treemmeChoice || (p.manufacturer==='Alpi' && canonical?.alpiTariffStatus) ? p : (canonical||p);
       const ref=String(source.internalReference||'').trim(),price=Number(source.internalPrice);
       // An unpriced or unverified component must never become a free quote line.
       if(!ref||!Number.isFinite(price)||price<=0)continue;
