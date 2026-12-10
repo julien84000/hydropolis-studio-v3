@@ -19,7 +19,7 @@
         pages:drawingPdf?(drawCount>1?Array.from({length:Math.min(drawCount,601)},(_,i)=>i+1):[/zucchetti/i.test(p.manufacturer||'')?3:pageNumber(p.drawingPage)]):null,
         preview:clean(p.alpiDrawingPreview,4096),productUrl:clean(p.resolvedManufacturerUrl||p.manufacturerUrl,4096)});
       if(p.technicalSheetUrl||(p.customTechnicalSheet&&p.technicalSheetAsset?.file))docs.push({kind:'sheet',
-        label:p.manufacturer==='Gessi'&&!p.customTechnicalSheet&&/^\/api\/gessi\/technical-pdf\/\d{5}$/.test(p.technicalSheetUrl||'')?'Synthèse technique Studio':undefined,
+        label:p.manufacturer==='Gessi'&&!p.customTechnicalSheet&&/^\/api\/gessi\/technical-pdf\/\d{5}$/.test(p.technicalSheetUrl||'')?'Synthèse technique Studio':p.technicalSheetLabel==='Fiche fabricant Gessi'&&!p.customTechnicalSheet?'Fiche fabricant Gessi':undefined,
         url:clean(p.technicalSheetUrl,4096),
         file:clean(p.customTechnicalSheet&&p.technicalSheetAsset?.file||'',255),type:'pdf',pages:null});
       if(p.installationGuideUrl||p.installationGuideAsset?.file)docs.push({kind:'notice',url:clean(p.installationGuideUrl,4096),

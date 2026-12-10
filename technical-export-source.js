@@ -1,17 +1,21 @@
 'use strict';
 // Bounded authenticated read of original manufacturer PDFs. No PDF parsing or
 // conversion takes place on the production server.
+const {createHash}=require('node:crypto');
+const {hash:verifiedPdfHash}=require('./public/verified-manufacturer-docs');
 const {createPool}=require('./metadata-cache');
 const MAX_BYTES=12*1024*1024;
 function allowed(raw,hostAllowed){
   const u=new URL(String(raw||''));
   if(u.href.length>4096||u.protocol!=='https:'||u.port||u.username||u.password)throw Error('URL non autorisée');
   const catalano=u.hostname==='www.ceramicacatalano.it'&&/^\/download-cms\/(?:schede-tecniche|istruzioni_montaggio)\//i.test(u.pathname);
-  if(!catalano&&!hostAllowed(u.hostname))throw Error('Fabricant non autorisé');
-  u.hash='';return u;
+  u.hash='';
+  if(!catalano&&!verifiedPdfHash(u.href)&&!hostAllowed(u.hostname))throw Error('Fabricant non autorisé');
+  return u;
 }
 async function read(raw,{hostAllowed,assertPublic,request,signal}){
   let current=allowed(raw,hostAllowed);
+  const expectedHash=verifiedPdfHash(current.href);
   const seen=new Set();
   for(let n=0;n<4;n++){
     if(signal?.aborted||seen.has(current.href))throw Error('Download canceled or repeated');
@@ -25,6 +29,7 @@ async function read(raw,{hostAllowed,assertPublic,request,signal}){
     if(r.status>=300&&r.headers.location){current=allowed(new URL(r.headers.location,current).href,hostAllowed);continue;}
     const b=Buffer.from(r.data||[]);
     if(!b.length||b.length>MAX_BYTES||b.subarray(0,5).toString('ascii')!=='%PDF-')throw Error('Ressource non PDF');
+    if(expectedHash&&createHash('sha256').update(b).digest('hex')!==expectedHash)throw Error('Document fabricant modifié');
     return b;
   }
   throw Error('Trop de redirections');
