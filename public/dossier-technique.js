@@ -62,9 +62,24 @@
     if(line)lines.push(line);
     return lines;
   }
+  // Fit the visible whole page on A4 without resampling vector drawings.
+  function printablePage(source){
+    const crop=source.getCropBox(), media=source.getMediaBox();
+    const left=Math.max(crop.x,media.x),bottom=Math.max(crop.y,media.y);
+    const right=Math.min(crop.x+crop.width,media.x+media.width),top=Math.min(crop.y+crop.height,media.y+media.height);
+    if(![left,bottom,right,top].every(Number.isFinite)||right<=left||top<=bottom)throw Error('Format source invalide');
+    const rotation=((source.getRotation().angle%360)+360)%360;
+    if(rotation%90!==0)throw Error('Rotation source invalide');
+    const width=right-left,height=top-bottom,sideways=rotation%180!==0;
+    const visibleWidth=sideways?height:width,visibleHeight=sideways?width:height,margin=18;
+    const scale=Math.min((A4[0]-2*margin)/visibleWidth,(A4[1]-2*margin)/visibleHeight);
+    const x=(A4[0]-visibleWidth*scale)/2+(rotation===180?width*scale:rotation===270?height*scale:0);
+    const y=(A4[1]-visibleHeight*scale)/2+(rotation===90?width*scale:rotation===180?height*scale:0);
+    return {box:{left,bottom,right,top},rotation,x,y,scale};
+  }
   async function build({PDFLib,model,resolve,renderPrintable,progress=()=>{},date=new Date()}){
     if(!model.itemCount)return {bytes:null,success:0,missing:[],undocumented:0};
-    const {PDFDocument,PDFName,StandardFonts,rgb}=PDFLib;
+    const {PDFDocument,PDFName,StandardFonts,degrees,rgb}=PDFLib;
     const out=await PDFDocument.create();
     const [regular,bold]=await Promise.all([out.embedFont(StandardFonts.Helvetica),out.embedFont(StandardFonts.HelveticaBold)]);
     const ink=rgb(.10,.15,.17), accent=rgb(.02,.38,.38), muted=rgb(.31,.36,.38), line=rgb(.82,.88,.88), amber=rgb(.58,.30,.11);
@@ -114,20 +129,27 @@
             if(source){
               const count=source.getPageCount(), indices=doc.pages?doc.pages.map(n=>n-1):Array.from({length:count},(_,i)=>i);
               if(!indices.length||indices.some(n=>n>=count)||out.getPageCount()+indices.length>600)throw Error('Pages du document non disponibles');
-              // Keep original pages, crop boxes and vector dimensions; do not copy annotation actions.
-              for(const i of indices){
-                const node=source.getPage(i).node;
-                for(const key of ['Annots','AA','Dur','Trans','PresSteps'])node.delete(PDFName.of(key));
+              const prepared=indices.map(i=>{
+                const page=source.getPage(i);
+                for(const key of ['Annots','AA','Dur','Trans','PresSteps'])page.node.delete(PDFName.of(key));
+                return {page,hasContent:!!page.node.Contents(),...printablePage(page)};
+              });
+              const nonblank=prepared.filter(x=>x.hasContent);
+              const embedded=await out.embedPages(nonblank.map(x=>x.page),nonblank.map(x=>x.box));
+              // Embedding before adding any pages prevents a broken source from
+              // leaving a partial document in the dossier.
+              for(const embed of embedded)await embed.embed();
+              for(const part of prepared){
+                const sheet=out.addPage(A4);
+                if(part.hasContent)sheet.drawPage(embedded.shift(),{x:part.x,y:part.y,xScale:part.scale,yScale:part.scale,rotate:degrees(-part.rotation)});
               }
-              const pages=await out.copyPages(source,indices);
-              for(const pg of pages)out.addPage(pg);
             }else{
               if(out.getPageCount()+parts.length>600)throw Error('Limite de pages atteinte');
               const images=[];
               for(const part of parts)images.push(part.type==='jpg'?await out.embedJpg(part.bytes):await out.embedPng(part.bytes));
               for(let i=0;i<images.length;i++){
-              const img=images[i], landscape=img.width/img.height>1.28;
-              const pg=out.addPage(landscape?[A4[1],A4[0]]:A4);
+              const img=images[i];
+              const pg=out.addPage(A4);
               const w=pg.getWidth(),h=pg.getHeight();
               base(pg,labels[doc.kind]+(images.length>1?' · '+(i+1)+'/'+images.length:''));
               let y=text(pg,[room.title,room.space].filter(Boolean).join(' / '),44,h-88,{size:9,color:muted,width:w-88});
@@ -188,7 +210,7 @@
     const indexStart=out.getPageCount(), draft=table(0), indexCount=draft.length;
     for(let i=0;i<indexCount;i++)out.removePage(indexStart);
     const pages=table(indexCount);
-    // Move the generated summary to the front without modifying original PDF content.
+    // Move the generated summary to the front without changing document order or references.
     for(let i=0;i<pages.length;i++){out.removePage(indexStart+i);out.insertPage(i,pages[i]);}
     for(let i=0;i<pages.length;i++){
       const label=String(i+1);pages[i].drawText(label,{x:540,y:23,font:regular,size:8,color:muted});

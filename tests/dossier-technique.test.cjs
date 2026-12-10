@@ -83,3 +83,48 @@ test('Client presentation does not append technical pages or show retired opt-in
  assert.doesNotMatch(template,/drawing-page|technicalDocumentPage|includeDrawing|includeTechnicalSheet|includeInstallationGuide/);
  assert.doesNotMatch(source,/class="(?:drawing-check|techsheet-check|install-check)"/);
 });
+
+test('All sheets use exact A4 portrait: vector PDFs keep crop and rotation, wide image is fitted, blank source page is retained',async()=>{
+ const original=await lib.PDFDocument.create();
+ const horizontal=original.addPage([1000,470]);
+ horizontal.setCropBox(100,50,800,370);
+ horizontal.drawText('LANDSCAPE TEXT',{x:475,y:235,size:20});
+ horizontal.drawText('OUTSIDE CROP',{x:10,y:15,size:15});
+ for(const rotation of [90,180,270]){
+  const pg=original.addPage([500,690]);
+  pg.setCropBox(45,70,410,550);
+  pg.setRotation(lib.degrees(rotation));
+  pg.drawText('ROTATED '+rotation,{x:220,y:325,size:18});
+ }
+ original.addPage([400,500]);
+ const {createCanvas}=require('@napi-rs/canvas');
+ const canvas=createCanvas(850,320),ctx=canvas.getContext('2d');ctx.fillStyle='#336688';ctx.fillRect(0,0,850,320);
+ const png=canvas.toBuffer('image/png'),pdf=await original.save();
+ const model=collect({project:{name:'Formats mélangés'},selected:[
+   {reference:'VECTEUR',designation:'Notice originale',technicalSheetUrl:'/source.pdf'},
+   {reference:'IMAGE',designation:'Dessin horizontal',drawingType:'image',drawingUrl:'/image.png'},
+ ]});
+ const r=await build({PDFLib:lib,model,resolve:async d=>d.kind==='drawing'?{bytes:png,type:'png'}:{bytes:pdf,type:'pdf'}});
+ assert.equal(r.success,2);assert.equal(r.missing.length,0);
+ const doc=await lib.PDFDocument.load(r.bytes);
+ assert.equal(doc.getPageCount(),7);
+ for(const pg of doc.getPages()){
+  assert.deepEqual(pg.getSize(),{width:595.28,height:841.89});assert.equal(pg.getRotation().angle,0);
+ }
+ const {getDocument}=await import('pdfjs-dist/legacy/build/pdf.mjs');
+ const rendered=await getDocument({data:new Uint8Array(r.bytes),useSystemFonts:true}).promise;
+ try{
+  for(const [index,angle] of [[2,0],[3,90],[4,180],[5,270]]){
+   const pg=await rendered.getPage(index), content=(await pg.getTextContent()).items;
+   const text=content.find(t=>t.str===(angle?'ROTATED '+angle:'LANDSCAPE TEXT'));
+   assert.ok(text);
+   assert.ok(text.transform[4]>18&&text.transform[4]<577.28);
+   assert.ok(text.transform[5]>18&&text.transform[5]<823.89);
+   if(angle===90)assert.ok(text.transform[1]<0);
+   if(angle===180)assert.ok(text.transform[0]<0);
+   if(angle===270)assert.ok(text.transform[1]>0);
+  }
+  assert.equal((await (await rendered.getPage(6)).getTextContent()).items.length,0);
+  assert.match((await (await rendered.getPage(7)).getTextContent()).items.map(x=>x.str).join(' '),/Plan coté.*IMAGE/);
+ }finally{await rendered.destroy();}
+});
