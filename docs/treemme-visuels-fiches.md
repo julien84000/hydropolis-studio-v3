@@ -12,3 +12,9 @@
 Le sélecteur Treemme présente les finitions compatibles sous forme de boutons avec échantillons fabricant, sans utiliser ces échantillons comme photos produit. Les neuf références `RWIT 75C6 [BB, CC, CZ, DZ, HH, NF, NL, NN, SZ] 01` utilisent des rendus de la géométrie fabricant du mitigeur X-Change Mono 235. Source : [configurateur Treemme](https://configuratore.rubinetterie3m.it/?collection=x-change-mono&lang=fr&model=RWIT%2075C6%20CC%2001). Pour chaque fichier, le code intégral affiché par le configurateur et sa finition ont été vérifiés avant export en WebP.
 
 Le projet et la présentation client prennent l’image du catalogue correspondant à la référence complète. Les anciennes lignes se corrigent au chargement, sans toucher à leur prix ni aux photos personnalisées. En l’absence de visuel exact, on n’affiche ni le visuel d’une autre finition ni une pastille à sa place. L’illustration d’un modèle avant le choix de la finition est conservée. Le corps d’encastrement reste une ligne distincte.
+
+## 11.64.135 : Bliss et pastilles inox/PVD
+
+Le tarif inox imprime six codes sans le préfixe `PVD`. Le sélecteur les associe aux mêmes échantillons fabricant, sans exiger la présence d'un lien 3D. Le code de commande, le tarif et la remise ne changent pas.
+
+Pour le bec mural Bliss 176 `IT 1E63 … ZZ ZZ`, la photo inox fabricant est servie localement. Six images PVD sont rendues par Studio avec le [GLB public exact Treemme](https://configuratore.rubinetterie3m.it/models/IT1E63ISZZZZ.glb), les valeurs et textures du [nuancier 3D fabricant](https://configuratore.rubinetterie3m.it/materials.php) et une lumière studio. Elles portent la mention « Rendu 3D d’après le modèle et la finition Treemme », y compris dans la présentation client, et ne sont pas présentées comme des photographies. Le GLB et son lecteur ne sont pas chargés dans l’application. La variante HF n’est pas assimilée au bec standard.

@@ -87,7 +87,7 @@
   const picture=(p,showLabel=true,exactOnly=false)=>{
    if(exactOnly&&p?.imageFinishMatch!=='exact')return '<div class="tm-empty">Visuel de la finition non disponible</div>';
    const u=safeImage(p?.image);
-   return u?`<img src="${esc(u)}" ${!exactOnly&&safeImage(p.treemmeImageFallback)?`data-fallback="${esc(safeImage(p.treemmeImageFallback))}"`:""} loading="lazy" decoding="async" alt="">${showLabel?`<small>${p.imageFinishMatch==='exact'?(p.treemmeImageKind==='render'?'Rendu officiel de la finition':'Photo fabricant de la référence'):'Même modèle · finition illustrative'}</small>`:''}`:'<div class="tm-empty">Visuel non disponible</div>';
+   return u?`<img src="${esc(u)}" ${!exactOnly&&safeImage(p.treemmeImageFallback)?`data-fallback="${esc(safeImage(p.treemmeImageFallback))}"`:""} loading="lazy" decoding="async" alt="">${showLabel?`<small>${p.imageFinishMatch==='exact'?(p.treemmeImageKind==='render'?'Rendu officiel de la finition':p.treemmeImageKind==='model-render'?'Rendu 3D d’après le modèle et la finition Treemme':'Photo fabricant de la référence'):'Même modèle · finition illustrative'}</small>`:''}`:'<div class="tm-empty">Visuel non disponible</div>';
   };
   const select=(key,label,list,current,empty)=>{
    return `<label class="tm-field"><span>${label}</span><select data-tm="${key}"><option value="">${empty}</option>${list.map(([v,t])=>`<option value="${esc(v)}" ${v===current?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
