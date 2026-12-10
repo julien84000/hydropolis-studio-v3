@@ -27,8 +27,8 @@
   let source;
   try{const x=new URL(info.source);source=x.protocol==='https:'&&['www.rubinetterie3m.it','configuratore.rubinetterie3m.it'].includes(x.hostname)&&!x.username&&!x.password?x.href:'';}catch{}
   if(!source)return null;
-  const kind=info.kind==='render'?'render':'photo';
-  return {image:u,imageSource:kind==='render'?'Treemme · rendu officiel de la finition':'Treemme · photo fabricant de la référence',
+  const kind=['render','model-render'].includes(info.kind)?info.kind:'photo';
+  return {image:u,imageSource:kind==='render'?'Treemme · rendu officiel de la finition':kind==='model-render'?'Rendu 3D Studio · modèle et finition Treemme':'Treemme · photo fabricant de la référence',
    imageFinishMatch:'exact',treemmeImageKind:kind,treemmeImageReference:ref,treemmeImageSourceUrl:source};
  }
  function pdfUrl(u,type){
@@ -59,7 +59,11 @@
   p.treemmeViewerFinish=d.finish;
  }
  function applySwatch(p,data){
-  const code=p.treemmeViewerFinish||p.finishCode;
+  const finish=p.finishCode;
+  // The printed stainless-steel tariff drops the PVD prefix. The six codes
+  // have a single meaning in this tariff, also for products without a 3D viewer.
+  const inoxPvd=p.treemmeTariff==='inox-2026'&&/^(01|03|04|06|08|09)$/.test(finish);
+  const code=p.treemmeViewerFinish||(inoxPvd?'PVD'+finish:finish);
   const u=data?.swatches&&Object.hasOwn(data.swatches,code)?data.swatches[code]:null;
   if(u==='https://configuratore.rubinetterie3m.it/images/materials/'+code+'.jpg'||(u&&u==='/treemme/media/swatch-'+code.toLowerCase()+'.webp'))p.treemmeOfficialSwatch=u;
  }
@@ -70,7 +74,7 @@
   for(const p of scoped){
    applyDocuments(p,data);applyViewer(p,data);applySwatch(p,data);
    const f=fields(data,p.reference);
-   if(f&&(!imageUrl(p.image)||p.imageFinishMatch!=='exact'||p.treemmeImageKind==='render'&&f.treemmeImageKind==='photo')){
+   if(f&&(!imageUrl(p.image)||p.imageFinishMatch!=='exact'||['render','model-render'].includes(p.treemmeImageKind)&&f.treemmeImageKind==='photo')){
     const previous=imageUrl(p.image);
     if(previous&&p.imageFinishMatch==='model-only'&&previous!==f.image)p.treemmeImageFallback=previous;
     Object.assign(p,f);changed++;

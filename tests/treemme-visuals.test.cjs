@@ -76,3 +76,21 @@ test('X-Change Mono 235 has nine distinct exact official product renders, never 
  a.equal(media.applyProjectImage(manual,good),false);
  a.equal(manual.image,'/user-photo.jpg');
 });
+test('Bliss 176 non-viewer PVD variants map to the official swatch and the exact product geometry',()=>{
+ const rows=structuredClone(model);
+ media.hydrate(rows,payload);
+ const scoped=rows.filter(p=>/^IT1E63(?:0[134689]|IS)ZZZZ$/.test(p.reference));
+ a.equal(scoped.length,7);
+ for(const p of scoped){
+  a.equal(p.treemmeOfficialViewerUrl,undefined);
+  a.equal(p.imageFinishMatch,'exact');a.equal(p.treemmeImageReference,p.reference);
+  a.equal(p.treemmeImageKind,p.finishCode==='IS'?'photo':'model-render');
+  a.equal(p.image,'/treemme/media/'+p.reference.toLowerCase()+'.webp');
+  a.equal(p.treemmeOfficialSwatch,'/treemme/media/swatch-'+(p.finishCode==='IS'?'is':'pvd'+p.finishCode)+'.webp');
+  a.equal(p.price,p.finishCode==='IS'?307:446);
+  a.equal(fs.readFileSync(path.join(dir,p.image)).subarray(8,12).toString(),'WEBP');
+ }
+ a.equal(rows.find(p=>p.reference==='IT1E6306ZZHF').imageFinishMatch,'model-only');
+ const allPvd=rows.filter(p=>p.treemmeTariff==='inox-2026'&&/^(01|03|04|06|08|09)$/.test(p.finishCode));
+ a.equal(allPvd.length,1476);for(const p of allPvd)a.ok(p.treemmeOfficialSwatch,p.reference);
+});

@@ -5146,6 +5146,7 @@ function boardItemHtml(p,idx,originLabel=""){
      <h3>${esc(designation)}</h3>
      ${p.isFreeArticle||itemQuantity(p)>1||leadTime?`<div class="board-finish">${p.isFreeArticle||itemQuantity(p)>1?`Quantité : ${itemQuantity(p)}`:""}${leadTime?`${p.isFreeArticle||itemQuantity(p)>1?" · ":""}Délai : ${esc(leadTime)}`:""}</div>`:""}
      ${dossierFinish?`<div class="board-finish">${esc(dossierFinish)}</div>`:""}
+     ${p.manufacturer==="Treemme"&&!p.dossierImage&&window.HydroTreemmeMedia?.projectImage(p,treemmeExactCatalogueProduct(p))?.catalogue?.treemmeImageKind==="model-render"?'<div class="board-simulation-note">Rendu 3D d’après le modèle et la finition Treemme</div>':""}
      ${hotbathDossierPhotoDisclaimer(p)||(p.dossierPhotoSource?`<div class="board-simulation-note">Photo d’ambiance fabricant · finition et accessoires illustrés non contractuels</div>`:(clientVisualNeedsDisclaimer(p)?`<div class="board-simulation-note">Visuel non contractuel</div>`:""))}
      ${state.showSupplierReferences!==false && reference?`<div class="board-ref">Réf. ${esc(reference)}</div>`:""}
      ${state.showClientPrices!==false?`<div class="price commercial-price">${commercialPriceHtml(p.totalPrice??p.price,p)}${itemQuantity(p)>1?`<small> · Total ${euro(quoteLineNetUnit(p)*itemQuantity(p))} HT</small>`:""}</div>`:""}
