@@ -40,11 +40,11 @@ test('Catalano Up-Fix uses current official technical plans, keeps explicit docu
  assert(!guide.apply({...row('0511750001'),reference:'0511754051'}));
  assert(!guide.apply({...row('0511750001'),drawingType:'pdf',drawingUrl:'/existing.pdf'}));
 });
-test('Plans are available from saved Catalano project items and reuse the optional dossier renderer',()=>{
+test('Plans are available from saved Catalano project items and remain accessible from the project',()=>{
  const app=fs.readFileSync(path.join(__dirname,'../public/app.js'),'utf8');
  const html=fs.readFileSync(path.join(__dirname,'../public/index.html'),'utf8');
  assert.match(app,/hydrateAlpiDocuments\(\);hydrateAlpiProjectPhotos\(\);hydrateCatalanoDrawings\(\);/);
- assert.match(app,/Inclure le plan coté/);
+ assert.match(app,/Plan coté Catalano/);
  assert.match(html,/catalano-drawings\.js\?v=__APP_VERSION__/);
 });
 test('The saved Cemento WC and seat resolve to separate exact manufacturer sheets',()=>{
