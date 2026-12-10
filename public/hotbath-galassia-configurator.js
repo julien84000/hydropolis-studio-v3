@@ -87,6 +87,7 @@ function open(rows,roomId,onAdd){
     const urls=[];
     urls.push(italianPhoto(c,m)); // Exact manufacturer product-page model before curated imagery
     if(curatedModel(c,m))urls.push(curatedModel(c,m));
+    urls.push(validUrl(verified?.publishedFeedPhoto?.(m,'',validUrl)?.src));
     if(c==='Ray'){
       const rayPhoto=ray?.specification(m)?.photo;
       if(rayPhoto)urls.push(rayPhoto);
@@ -119,6 +120,9 @@ function open(rows,roomId,onAdd){
     const curatedPhoto=curatedExact(collection,m,p?.finishCode||'');
     if(curatedPhoto&&modelUrl(curatedPhoto))
       return {url:curatedPhoto,caption:'Photo fabricant — finition exacte '+(p.finishCode||''),scope:'exact'};
+    const feed=resolver?.publishedFeedPhoto?.(m,p?.finishCode,validUrl);
+    if(feed?.scope==='exact'&&modelUrl(validUrl(feed.src)))return {url:feed.src,
+      caption:'Photo fabricant — finition exacte '+(p.finishCode||''),scope:'exact'};
     if(collection==='Ray'){
       const manufacturer=ray?.media(p);
       if(manufacturer?.src&&modelUrl(manufacturer.src))
@@ -407,7 +411,8 @@ function open(rows,roomId,onAdd){
      busy=false;renderSelection();alert('Ajout Hotbath impossible : '+(e?.message||String(e)));
     }
    };
-   if(p.finishCode&&!curatedExact(collection,m.base,p.finishCode))requestImage(collection,m.base,p.finishCode);
+   if(p.finishCode&&!curatedExact(collection,m.base,p.finishCode)&&
+     root?.HydroHotbathFinishMedia?.publishedFeedPhoto?.(m.base,p.finishCode)?.scope!=='exact')requestImage(collection,m.base,p.finishCode);
    requestImage(collection,m.base);
   }
   function render(resetSearch=true){
@@ -428,7 +433,8 @@ function open(rows,roomId,onAdd){
    fetch('/brand-guide-hotbath-media.json?v=__APP_VERSION__',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Photos');return r.json()}),
    fetch('/hotbath-italian-product-media.json?v=__APP_VERSION__',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Catalogue Italie');return r.json()}),
    fetch('/hotbath-exact-alternative-media.json?v=__APP_VERSION__',{cache:'no-cache'}).then(r=>r.ok?r.json():{byCollection:{}}).catch(()=>({byCollection:{}})),
-   fetch('/hotbath-curated-finishes-2026.json?v=__APP_VERSION__',{cache:'no-cache'}).then(r=>r.ok?r.json():{collections:{}}).catch(()=>({collections:{}}))
+   fetch('/hotbath-curated-finishes-2026.json?v=__APP_VERSION__',{cache:'no-cache'}).then(r=>r.ok?r.json():{collections:{}}).catch(()=>({collections:{}})),
+   root?.HydroHotbathFinishMedia?.load?.()
   ]).then(([a,b,c,d,e])=>{taxonomy=a;media=b;italian=c;supplemental=d;curated=e;render()}).catch(e=>{
    $('.hotbath-models').textContent='Catalogue Hotbath indisponible : '+(e.message||e);
   });

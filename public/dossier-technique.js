@@ -18,7 +18,9 @@
       if(p.drawingUrl||p.alpiDrawingPreview)docs.push({kind:'drawing',url:clean(p.drawingUrl,4096),type:p.drawingType||'image',
         pages:drawingPdf?(drawCount>1?Array.from({length:Math.min(drawCount,601)},(_,i)=>i+1):[/zucchetti/i.test(p.manufacturer||'')?3:pageNumber(p.drawingPage)]):null,
         preview:clean(p.alpiDrawingPreview,4096),productUrl:clean(p.resolvedManufacturerUrl||p.manufacturerUrl,4096)});
-      if(p.technicalSheetUrl||(p.customTechnicalSheet&&p.technicalSheetAsset?.file))docs.push({kind:'sheet',url:clean(p.technicalSheetUrl,4096),
+      if(p.technicalSheetUrl||(p.customTechnicalSheet&&p.technicalSheetAsset?.file))docs.push({kind:'sheet',
+        label:p.manufacturer==='Gessi'&&!p.customTechnicalSheet&&/^\/api\/gessi\/technical-pdf\/\d{5}$/.test(p.technicalSheetUrl||'')?'Synthèse technique Studio':undefined,
+        url:clean(p.technicalSheetUrl,4096),
         file:clean(p.customTechnicalSheet&&p.technicalSheetAsset?.file||'',255),type:'pdf',pages:null});
       if(p.installationGuideUrl||p.installationGuideAsset?.file)docs.push({kind:'notice',url:clean(p.installationGuideUrl,4096),
         file:clean(p.installationGuideAsset?.file,255),type:'pdf',pages:null});
@@ -109,7 +111,7 @@
         if(!item.docs.length)undocumented++;
         for(const doc of item.docs){
           progress(++done,model.documentCount);
-          const label=labels[doc.kind];
+          const label=doc.label||labels[doc.kind];
           const key=JSON.stringify([doc.file,doc.url,doc.preview,doc.type,doc.pages,doc.fallbackPages,doc.type==='pdf'&&!doc.fallbackPages.length?'':item.reference||item.designation]);
           if(completed.has(key)){records.push({label,...completed.get(key)});continue;}
           try{
@@ -154,7 +156,7 @@
               const img=images[i];
               const pg=out.addPage(A4);
               const w=pg.getWidth(),h=pg.getHeight();
-              base(pg,labels[doc.kind]+(images.length>1?' · '+(i+1)+'/'+images.length:''));
+              base(pg,label+(images.length>1?' · '+(i+1)+'/'+images.length:''));
               let y=text(pg,[room.title,room.space].filter(Boolean).join(' / '),44,h-88,{size:9,color:muted,width:w-88});
               y=text(pg,item.designation,44,y-3,{font:bold,size:13,width:w-88});
               y=text(pg,meta(item),44,y-3,{size:10,width:w-88});
@@ -169,8 +171,8 @@
             completed.set(key,range);records.push({label,...range});success++;
           }catch(error){
             console.warn("[Dossier technique]",error?.message);
-            missing.push({room:room.title,reference:item.reference,label:labels[doc.kind]});
-            records.push({label:labels[doc.kind],missing:true});
+            missing.push({room:room.title,reference:item.reference,label});
+            records.push({label,missing:true});
           }
         }
         summary.push({room,item,records});

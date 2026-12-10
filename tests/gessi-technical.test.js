@@ -34,11 +34,11 @@ test('Gessi technical route deduplicates inflight requests and bounds memory',as
  assert.equal(a,b);assert.equal(n,1);
  await service.load('59004');await service.load('59005');assert.equal(service.cache.size,2);
 });
-test('Gessi server registers one read-only route without supplier write calls',async()=>{
- let route='';
- const app={get(name,callback){route=name;assert.equal(typeof callback,'function');}};
+test('Gessi server registers read-only routes without supplier write calls',async()=>{
+ const routes=[];
+ const app={get(name,callback){routes.push(name);assert.equal(typeof callback,'function');}};
  const service=require('../gessi-technical-server')(app,{get:async()=>make()});
- assert.ok(service);assert.equal(route,'/api/gessi/technical/:code');
+ assert.ok(service);assert.deepEqual(routes,['/api/gessi/technical-pdf/:code','/api/gessi/technical/:code']);
  // Check wiring in main Express server and no technical PDF is fabricated.
  const fs=require('node:fs');
  const server=fs.readFileSync(require('node:path').join(__dirname,'../server.js'),'utf8');
@@ -47,4 +47,19 @@ test('Gessi server registers one read-only route without supplier write calls',a
  assert.match(js,/\/api\/gessi\/technical\//);
  assert.match(js,/Fiche technique/);
  assert.doesNotMatch(js,/\/api\/gessi\/bim|\/api\/gessi\/cad/);
+});
+
+test('Gessi renderer produces an A4 Studio summary, clearly not a PDF manufacturer',async()=>{
+ const {technicalPdf}=require('../gessi-technical-server');
+ const data=await technicalPdf(normalise(make('59003'),'59003'));
+ const {PDFDocument}=require('pdf-lib');
+ const pages=(await PDFDocument.load(data)).getPages();
+ assert.deepEqual(pages[0].getSize(),{width:595.28,height:841.89});
+ const {getDocument}=await import('pdfjs-dist/legacy/build/pdf.mjs');
+ const pdf=await getDocument({data:new Uint8Array(data),useSystemFonts:true}).promise;
+ try{
+  const pg=await pdf.getPage(1),value=(await pg.getTextContent()).items.map(x=>x.str).join(' ');
+  assert.match(value,/Gessi · Synthèse des caractéristiques.*59003.*Synthèse générée par Hydropolis Studio.*Ce document n.est pas un PDF fabricant.*Hauteur.*297 mm/);
+ }finally{await pdf.destroy();}
+ assert.equal(await technicalPdf({code:'59003',technical:[]}),null);
 });

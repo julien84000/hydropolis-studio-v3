@@ -71,7 +71,7 @@
       if(!/^https?:$/.test(u.protocol)||u.username||u.password)return null;
       if(u.origin===location.origin){
         const api=/^\/api\//.test(u.pathname);
-        if(api&&!/^\/api\/(?:project-assets\/|catalog-pdf-page$|nicolazzi-pdf-asset$|hotbath-drawing-image$|image-proxy$|bette-)/.test(u.pathname))return null;
+        if(api&&!/^\/api\/(?:project-assets\/|catalog-pdf-page$|nicolazzi-pdf-asset$|hotbath-drawing-image$|image-proxy$|gessi\/technical-pdf\/\d{5}$|bette-)/.test(u.pathname))return null;
         return {url:u.href,local:true};
       }
       return {url:u.href,local:false};

@@ -93,3 +93,27 @@ test('V11.63.8: same supplier collection in three Area Pro universes never dupli
  assert.equal(idx.total,4);
  assert.equal(g.selectArea({...unknown,universe:'Kitchen'},'Inciso',site.areas).id,'kitchen');
 });
+test('Official Incastri and Origini assets cover all 28 priced type cards; no guessed variant becomes exact',()=>{
+ const seed=JSON.parse(read('gessi-verified-product-media.json'));
+ const rows=JSON.parse(require('node:zlib').gunzipSync(fs.readFileSync(path.join(pub,'catalog_gessi.json.gz'))));
+ for(const [name,count] of [['Incastri',61],['ORIGINI',45]]){
+  const media=Object.values(seed.collections).find(c=>c.name===name);
+  const scope=rows.filter(p=>p.collection.toLowerCase()===name.toLowerCase());
+  const view={officialMedia:g.mediaByModel(media)};
+  assert.equal(view.officialMedia.size,count);
+  const families=g.typesFor(scope);assert.equal(families.length,14);
+  for(const f of families)assert.ok(f.rows.some(p=>g.findImage(p,view).src),name+' '+f.name);
+  for(const p of scope){
+    const pic=g.findImage(p,view);assert.ok(pic.src);
+    if(pic.match==='exact')assert.match(pic.src,new RegExp('/'+p.base+'%23'+p.finishCode+'\.png$'));
+    else assert.match(pic.src,new RegExp('/PF'+p.base+'\.jpg$'));
+  }
+  const f=scope[0],fake={...f,reference:f.base+'#999',finishCode:'999'};
+  assert.equal(g.findImage(fake,view).match,'illustrative');
+  assert.equal(g.selectionMedia(fake,{photo:{src:'https://gessistorage.blob.core.windows.net/zi4/99999%23999.png',match:'exact'}}).image,undefined);
+ }
+ const p={manufacturer:'Gessi',base:'75051'};
+ assert.equal(g.selectionMedia(p,{technicalCode:'75051'}).technicalSheetUrl,'/api/gessi/technical-pdf/75051');
+ assert.equal(g.selectionMedia({...p,customTechnicalSheet:true},{technicalCode:'75051'}).technicalSheetUrl,undefined);
+ assert.equal(g.selectionMedia(p,{technicalCode:'66001'}).technicalSheetUrl,undefined);
+});
