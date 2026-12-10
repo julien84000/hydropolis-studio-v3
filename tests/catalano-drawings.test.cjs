@@ -8,8 +8,8 @@ const members=require('../catalano-drawing-packs/members.json');
 const guide=require('../public/catalano-drawings');
 const row=sku=>rows.find(r=>r.reference===sku);
 test('Every reviewed Catalano plan is a valid cropped asset with an exact configuration',()=>{
- assert.equal(Object.keys(index.references).length,404);
- assert.equal(Object.keys(members).length,106);
+ assert.equal(Object.keys(index.references).length,500);
+ assert.equal(Object.keys(members).length,137);
  const cache=new Map();
  for(const [id,[part,offset,bytes,sha]] of Object.entries(members)){
   assert.match(id,/^[a-f0-9]{16}$/);
@@ -30,7 +30,7 @@ test('Every reviewed Catalano plan is a valid cropped asset with an exact config
 test('Catalano Up-Fix uses current official technical plans, keeps explicit document choices, no wrong article fallback',async()=>{
  const fetch=async()=>({ok:true,json:async()=>index});
  assert(await guide.load(fetch));
- for(const sku of ['0511750029','0511700032','0720451001']){
+ for(const sku of ['0511750029','0511700032','0720451001','0111750023','0551250023']){
   const p={...row(sku),includeDrawing:false,price:999};
   assert(guide.apply(p));assert.equal(p.includeDrawing,false);assert.equal(p.price,999);
   assert.match(p.drawingUrl,guide.safePath);assert(!guide.apply(p));
@@ -46,4 +46,12 @@ test('Plans are available from saved Catalano project items and reuse the option
  assert.match(app,/hydrateAlpiDocuments\(\);hydrateAlpiProjectPhotos\(\);hydrateCatalanoDrawings\(\);/);
  assert.match(app,/Inclure le plan coté/);
  assert.match(html,/catalano-drawings\.js\?v=__APP_VERSION__/);
+});
+test('The saved Cemento WC and seat resolve to separate exact manufacturer sheets',()=>{
+ const wc=index.references['0111750023'], seat=index.references['0551250023'];
+ assert.equal(wc.reference,'0111750001');assert.equal(seat.reference,'0551250001');
+ assert.match(wc.source,/Zero\/WC_sosp_Zero_55x35_01%201175%200001_IT\.pdf$/);
+ assert.match(seat.source,/Sedili\/Seat_and_cover_05%205125%200001_IT\.pdf$/);
+ assert.notEqual(wc.id,seat.id);
+ assert.notEqual(wc.id,index.references['0511750023'].id);
 });
