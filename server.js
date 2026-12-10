@@ -4268,6 +4268,7 @@ async function fetchRecorProtectedPdf(pdfUrl,productUrl){
   throw new Error(lastError);
 }
 
+require('./technical-export-source').install(app,{requireAuth,requestLimit,hostAllowed:isAllowedHydropolisRemoteHost,assertPublic:assertPublicHttpUrl,request:axios.get.bind(axios)});
 const pdfRenderQueue=require('./pdf-render-queue').createPdfRenderQueue();
 app.get("/api/pdf-page-image",async(req,res)=>{
   const url=req.query.url;

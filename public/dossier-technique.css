@@ -1,0 +1,4 @@
+.technical-quick-export{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin:0 0 16px}
+.technical-quick-export small,#exportsTechnicalStatus{display:block;color:var(--muted,#455b61);margin-top:4px;line-height:1.35}
+.technical-quick-export [role=status]:empty,#exportsTechnicalStatus:empty{display:none}
+@media(max-width:600px){.technical-quick-export button{width:100%;white-space:normal}}
