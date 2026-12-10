@@ -1,0 +1,8 @@
+# Hydropolis Studio — Dossier technique PDF
+
+- Entry points: Projet par pièce and Exports. A click downloads a PDF; no preview and no browser print dialog.
+- The active project order and room/sub-space labels are kept. Only explicitly checked plans, technical sheets and installation notices are included, even on an article hidden from the photo dossier. Article references and finishes are kept, but the exporter does not read or print commercial amounts.
+- The opening summary identifies each document and its page range. If a checked document is inaccessible it is listed as unavailable; if none can be read no empty export is downloaded.
+- Original PDF page geometry and vector content are retained. The identified page(s) are used for PDFs indexed as drawings, with complete original files for sheets and notices. Catalog drawings already available as images are printed in a large, orientation-aware layout. Upstream failures can use explicitly indexed, complete local previews when available.
+- PDF assembly runs in the browser. The server serves only the pinned PDF library and performs bounded authenticated reads of original manufacturer PDFs. Uploaded documents use the existing project read tickets. Commercial and photo exports were not changed.
+- Verification: full Render-style build, Chrome download with the Catalano Cemento plan, original two-page Amphora notice bytes, and a private two-page PDF. The local offline-DNS test uses the actual downloaded Amphora PDF as a browser fixture; live Render vendor retrieval needs checking when published. Also verified the unchecked Catalano seat is excluded and the mobile empty state.
