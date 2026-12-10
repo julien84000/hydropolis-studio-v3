@@ -118,7 +118,7 @@
       if(source?.local)candidates.push([source.url,'']);
       else if(source&&pdf){
         if(token)candidates.push(['/api/technical-export-pdf?'+new URLSearchParams({url:source.url}),'TOKEN']);
-        candidates.push([source.url,'']);
+        if(!window.HydroVerifiedManufacturerDocs?.hash(source.url))candidates.push([source.url,'']);
       }else if(source){
         const h=hotbathDrawingProxyUrl({manufacturer:'Hotbath',drawingUrl:source.url,manufacturerUrl:doc.productUrl});
         if(h&&/(^|\.)hotbath\.it$/i.test(new URL(source.url).hostname))candidates.push([h,'']);
@@ -180,6 +180,7 @@
     busy(true);status('Préparation du dossier technique…');
     try{
       const items=snapshot.selected, catalano=window.HydroCatalanoDrawings, alpi=window.HydroAlpiConfigurator;
+      for(const item of items)window.HydroVerifiedManufacturerDocs?.apply(item);
       window.HydroAmphoraTechnicalDocs?.hydrate(items);
       window.HydroBetteTechnicalDocs?.hydrate(items,window.HydroBetteTechnicalIndex);
       window.HydroDornbrachtTechnicalDocs?.hydrate(items);

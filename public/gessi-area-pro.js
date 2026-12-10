@@ -167,7 +167,12 @@ function selectionMedia(p,choice){
  if(image)Object.assign(out,{image,images:[image],pdfImage:image,pdfImages:[image],
   imageSource:isExact?'Photo officielle Gessi · finition exacte':'Photo officielle du modèle Gessi · finition illustrative',
   imageFinishMatch:isExact?'exact':'model-only',gessiOfficialSelectionImage:true});
- if(choice?.technicalCode===code)Object.assign(out,technicalDocument(p));
+ if(root.HydroVerifiedManufacturerDocs){
+  const hydrated=root.HydroVerifiedManufacturerDocs.apply({...p},code);
+  for(const key of ['technicalSheetUrl','technicalSheetType','technicalSheetLabel','installationGuideUrl','installationGuideType','installationGuideLabel'])
+    if(hydrated[key]&&hydrated[key]!==p[key])out[key]=hydrated[key];
+ }
+ if(choice?.technicalCode===code&&!out.technicalSheetUrl)Object.assign(out,technicalDocument(p));
  return out;
 }
 function technicalDocument(p){
@@ -178,10 +183,13 @@ function technicalDocument(p){
 }
 function technicalMarkup(record){
  const fields=Array.isArray(record?.technical)?record.technical:[];
- if(!fields.length)return '<p class="gessi-tech-empty">Caractéristiques détaillées non communiquées par le service officiel. Consultez la fiche du fabricant pour les PDF disponibles.</p>';
- const exact=/^\d{5}$/.test(String(record?.code||''))?'<a class="gessi-site-link" href="/api/gessi/technical-pdf/'+record.code+'" target="_blank" rel="noopener noreferrer">Ouvrir la synthèse PDF Studio ↗</a>':'';
+ const docs=root.HydroVerifiedManufacturerDocs?.fields({manufacturer:'Gessi'},record?.code)||{};
+ const link=(url,label)=>url?'<a class="gessi-site-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>':'';
+ const originals=link(docs.sheet,'Fiche fabricant PDF')+link(docs.notice,'Notice de pose PDF')+link(docs.planLink,'Plan coté : source externe');
+ if(!fields.length)return originals||'<p class="gessi-tech-empty">Caractéristiques détaillées non communiquées par le service officiel. Consultez la fiche du fabricant pour les PDF disponibles.</p>';
+ const exact=!docs.sheet&&/^\d{5}$/.test(String(record?.code||''))?'<a class="gessi-site-link" href="/api/gessi/technical-pdf/'+record.code+'" target="_blank" rel="noopener noreferrer">Ouvrir la synthèse PDF Studio ↗</a>':'';
  return '<dl class="gessi-tech-list">'+fields.slice(0,60).map(x=>'<div><dt>'+esc(x.name)+'</dt><dd>'+esc(x.value)+'</dd></div>').join('')+'</dl>'+
- '<p class="gessi-tech-source">Caractéristiques officielles Gessi · la synthèse PDF est mise en page par Hydropolis Studio.</p>'+exact;
+ '<p class="gessi-tech-source">Caractéristiques officielles Gessi'+(exact?' · la synthèse PDF est mise en page par Hydropolis Studio.':'.')+'</p>'+originals+exact;
 }
 function open(rows,roomId,onAdd){
  const source=(rows||[]).filter(p=>p?.manufacturer==='Gessi');
@@ -208,7 +216,7 @@ function open(rows,roomId,onAdd){
        if(payload.code!==base)throw Error('Référence technique non concordante');
        record=payload;technicalCache.set(base,record);
      }catch(error){
-       record={technical:[]};
+       record={code:base,technical:[]};
        // An upstream failure must not disable pricing, configuration or adding an item.
      }
    }
@@ -370,6 +378,7 @@ function open(rows,roomId,onAdd){
    const variants=model.variants;
    if(!variants.some(p=>p.reference===reference))reference=variants[0]?.reference||'';
    const p=variants.find(x=>x.reference===reference)||variants[0],pic=findImage(p,viewMedia),code=finishCode(p);
+   const officialDocs=root.HydroVerifiedManufacturerDocs?.fields(p,model.base);
    const img=pic.src?'<img src="'+esc(pic.src)+'" '+(pic.fallback?'data-model-fallback="'+esc(pic.fallback)+'" ':'')+'alt="Produit '+esc(model.base)+'">':'';
    html='<div class="gessi-detail"><div class="gessi-large-photo">'+img+'<div class="gessi-image-placeholder">Visuel non disponible</div>'+
     '<small>'+(pic.match==='exact'?'Photographie Gessi correspondant au code finition '+esc(code):pic.match==='illustrative'?'Photo du modèle : la finition représentée peut différer':'Aucune photographie vérifiée pour cette référence')+'</small></div>'+
@@ -385,7 +394,7 @@ function open(rows,roomId,onAdd){
     '<div class="gessi-selection">Référence finale <b>'+esc(p.reference)+'</b></div>'+
     (hasPrice(p)?'<strong class="gessi-price">'+money(p.totalPrice??p.price)+' <small>HT · tarif Hydropolis</small></strong>':'<p class="gessi-no-price">Prix public non disponible : ajout impossible</p>')+
     (p.internalReference?'<p class="gessi-required">Corps / complément : '+esc(p.internalReference)+' · '+money(Number(p.internalPrice||0))+' HT'+(Number(p.totalPrice)>Number(p.price)?' (prix total indiqué ci-dessus)':'')+'</p>':'')+
-    '<section class="gessi-tech-panel" aria-label="Fiche technique Gessi"><h4>Fiche technique du produit</h4><div id="gessi-tech-content" aria-live="polite">Chargement des données fabricant…</div></section>'+ 
+    '<section class="gessi-tech-panel" aria-label="Fiche technique Gessi"><h4>Fiche technique du produit</h4><div id="gessi-tech-content" aria-live="polite">'+(officialDocs?.sheet||officialDocs?.notice||officialDocs?.planLink?technicalMarkup({code:model.base}):'Chargement des données fabricant…')+'</div></section>'+
     '<a class="gessi-site-link" href="'+esc(productPage(p))+'" target="_blank" rel="noopener noreferrer">Consulter la fiche Gessi et ses éventuels PDF ↗</a>'+
     '<button id="gessi-add" type="button" class="gessi-add" '+(hasPrice(p)?'':'disabled')+'>Ajouter cette référence au projet</button></div></div>';
   }

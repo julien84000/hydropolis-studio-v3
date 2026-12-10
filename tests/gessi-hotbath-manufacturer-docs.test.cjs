@@ -1,0 +1,50 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const lib=require('pdf-lib');
+const dir=process.env.HYDRO_VERIFIED_PDF_FIXTURES;
+const docs=require('../public/verified-manufacturer-docs');
+const {allowed,read}=require('../technical-export-source');
+const {collect,build}=require('../public/dossier-technique');
+const p=(reference,extra={})=>({manufacturer:'Gessi',reference,...extra});
+const a=docs.fields(p('75051#031')), b=docs.fields(p('75036.031')), c=docs.fields(p('66001#031'));
+const h=docs.fields({manufacturer:'Hotbath',reference:'GL515.BBP'});
+test('Known exact manufacturer documents keep distinct purposes and no cross-brand or nearby-match substitutions',()=>{
+ assert.ok(a.sheet&&a.notice&&a.planLink&&b.sheet&&!b.notice&&!c.sheet&&c.notice&&c.planLink&&h.drawing);
+ assert.equal(docs.fields(p('75053')).notice,a.notice);
+ assert.equal(docs.fields(p('66007')).notice,c.notice);
+ assert.equal(docs.fields(p('66008')).notice,'');
+ assert.equal(docs.fields(p('750510')).sheet,undefined);
+ assert.ok(!docs.fields({manufacturer:'Alpi',reference:'75051'}).sheet);
+ assert.ok(!docs.fields({manufacturer:'Hotbath',reference:'GL5150.BBP'}).drawing);
+ assert.equal(docs.apply(p('66001')).drawingUrl,undefined);
+ assert.equal(docs.apply(p('75051',{technicalSheetUrl:'/api/gessi/technical-pdf/75051'})).technicalSheetUrl,a.sheet);
+ assert.equal(docs.apply(p('75051',{customTechnicalSheet:true,technicalSheetUrl:'/custom'})).technicalSheetUrl,'/custom');
+ assert.equal(docs.apply(p('75051',{installationGuideAsset:{file:'existing'}})).installationGuideUrl,undefined);
+ const client={};for(const f of ['verified-manufacturer-docs.js','gessi-area-pro.js'])vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../public',f),'utf8'),{window:client});
+ const ui=client.HydroGessiAreaPro;
+ assert.match(ui.technicalMarkup({code:'75051'}),/Fiche fabricant PDF.*Notice de pose PDF.*Plan coté : source externe/);
+ assert.equal(ui.selectionMedia(p('75051')).technicalSheetUrl,a.sheet);
+ assert.equal(ui.selectionMedia(p('75051',{customTechnicalSheet:true})).technicalSheetUrl,undefined);
+});
+test('Export downloader allows only the reviewed full URLs on new hosts and rejects changed content',async()=>{
+ for(const url of [a.sheet,b.sheet,a.notice,c.notice,h.drawing])assert.equal(allowed(url,()=>false).href,url);
+ for(const url of [a.planLink,c.planLink,a.sheet+'?another=1',new URL('/unreviewed.pdf',b.sheet).href])assert.throws(()=>allowed(url,()=>false));
+ await assert.rejects(read(a.sheet,{hostAllowed:()=>false,assertPublic:async()=>{},request:async()=>({status:200,data:Buffer.from('%PDF-foreign')})}),/modifié/);
+ assert.equal(collect({selected:[docs.apply(p('75051'))]}).rooms[0].items[0].docs[0].label,'Fiche fabricant Gessi');
+});
+test('Real manufacturer PDFs produce uniform A4 pages; shared notices are not printed twice',{skip:!dir},async()=>{
+ const names={[a.sheet]:'sheet75051',[b.sheet]:'sheet75036',[a.notice]:'notice75051',[c.notice]:'notice66001',[h.drawing]:'GL515'};
+ const resolver=async(doc)=>({type:'pdf',bytes:await read(doc.url,{hostAllowed:()=>false,assertPublic:async()=>{},
+   request:async url=>({status:200,data:fs.readFileSync(path.join(dir,names[url]+'.pdf'))})})});
+ const model=collect({selected:[p('75051'),p('75053'),p('75036'),p('66001'),p('66002'),{manufacturer:'Hotbath',reference:'GL515.CR'}].map(x=>docs.apply(x))});
+ const r=await build({PDFLib:lib,model,resolve:resolver});
+ assert.deepEqual(r.missing,[]);
+ assert.equal(r.success,5);
+ assert.equal(r.undocumented,0);
+ const pdf=await lib.PDFDocument.load(r.bytes);
+ assert.equal(pdf.getPageCount(),38);
+ for(const pg of pdf.getPages())assert.deepEqual(pg.getSize(),{width:595.28,height:841.89});
+ if(process.env.HYDRO_VERIFIED_PDF_OUTPUT)fs.writeFileSync(process.env.HYDRO_VERIFIED_PDF_OUTPUT,r.bytes);
+});
