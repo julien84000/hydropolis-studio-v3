@@ -1,0 +1,268 @@
+{
+  "collections": {
+    "3.6 & 3.6+": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/12/61a0ddd64ec21.jpg",
+      "source": "https://www.rubinetterie3m.it/it/design/36",
+      "kind": "collection"
+    },
+    "5mm": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/13/61a0dddf11b92.jpg",
+      "source": "https://www.rubinetterie3m.it/it/design/5mm",
+      "kind": "collection"
+    },
+    "8200": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/25/61a0de6dedd19.jpg",
+      "source": "https://www.rubinetterie3m.it/it/classico/8200",
+      "kind": "collection"
+    },
+    "Albatros": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/57/66e40c8c7370d.jpg",
+      "source": "https://www.rubinetterie3m.it/it/moderno/albatros",
+      "kind": "collection"
+    },
+    "Appia": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/54/656889da841c8.jpg",
+      "source": "https://www.rubinetterie3m.it/it/design/appia",
+      "kind": "collection"
+    },
+    "Arché": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/14/61a0dde9a6a02.jpg",
+      "source": "https://www.rubinetterie3m.it/it/design/arche",
+      "kind": "collection"
+    },
+    "Aurelia": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/53/656889e44cd1a.jpg",
+      "source": "https://www.rubinetterie3m.it/it/design/aurelia",
+      "kind": "collection"
+    },
+    "Bamboo": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/5/61a0dd65b8d78.jpg",
+      "source": "https://www.rubinetterie3m.it/it/design/bamboo",
+      "kind": "collection"
+    },
+    "Band": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/68/6abe0f239b55a.jpg",
+      "source": "https://www.rubinetterie3m.it/it/moderno/band",
+      "kind": "collection"
+    },
+    "Bliss": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/67/6b166b7a9635b.jpg",
+      "source": "https://www.rubinetterie3m.it/it/design/bliss",
+      "kind": "collection"
+    },
+    "Cleaning - Flushing": {
+      "image": "https://cdn.rubinetterie3m.it/storage/prodotti/immagini/6787a03110f9c.jpg",
+      "source": "https://www.rubinetterie3m.it/en/design/q30/rwit-4bd4-cc-30",
+      "kind": "representative",
+      "reference": "RWIT4BD4CC30"
+    },
+    "Corps d’encastrement": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/43/68d12a719a888.png",
+      "source": "https://www.rubinetterie3m.it/it/parti-incasso?fromStock=1",
+      "kind": "collection"
+    },
+    "Cuisine Design": {
+      "image": "https://cdn.rubinetterie3m.it/storage/prodotti/immagini/it5501ccllzz.jpg",
+      "source": "https://www.rubinetterie3m.it/fr/contract/kitchen/it5501ccllzz-pmitigeur-eacutevierp",
+      "kind": "representative",
+      "reference": "IT5501CCLLZZ"
+    },
+    "Cuisine Rétro": {
+      "image": "https://cdn.rubinetterie3m.it/storage/prodotti/immagini/it2134ccplzz.jpg",
+      "source": "https://www.rubinetterie3m.it/fr/contract/kitchen/it2134ccplzz-pmitigeur-eacutevierp",
+      "kind": "representative",
+      "reference": "IT2134CCPLZZ"
+    },
+    "Electronic washbasin tap": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/41/61dda36023387.jpg",
+      "source": "https://www.rubinetterie3m.it/it/moderno/elettronici",
+      "kind": "collection"
+    },
+    "Flou": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/66/6abe0d4cf166f.jpg",
+      "source": "https://www.rubinetterie3m.it/it/design/flou",
+      "kind": "collection"
+    },
+    "Fly": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/65/6b166b6077c80.jpg",
+      "source": "https://www.rubinetterie3m.it/it/design/fly",
+      "kind": "collection"
+    },
+    "Hask": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/26/61a0de76cf24d.jpg",
+      "source": "https://www.rubinetterie3m.it/it/moderno/hask",
+      "kind": "collection"
+    },
+    "Hedó": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/16/61a0ddf86e294.jpg",
+      "source": "https://www.rubinetterie3m.it/it/design/hedo",
+      "kind": "collection"
+    },
+    "Ios": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/17/61a0de023360f.jpg",
+      "source": "https://www.rubinetterie3m.it/it/design/ios",
+      "kind": "collection"
+    },
+    "Kea": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/18/61a0de0ba49b7.jpg",
+      "source": "https://www.rubinetterie3m.it/it/design/kea",
+      "kind": "collection"
+    },
+    "Line": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/28/61a0de8c75e93.jpg",
+      "source": "https://www.rubinetterie3m.it/it/moderno/line",
+      "kind": "collection"
+    },
+    "Nanotech": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/29/61a0de977ba98.jpg",
+      "source": "https://www.rubinetterie3m.it/it/moderno/nanotech",
+      "kind": "collection"
+    },
+    "Old Italy": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/2/61a0d86a966e1.jpg",
+      "source": "https://www.rubinetterie3m.it/it/classico/old-italy",
+      "kind": "collection"
+    },
+    "Pa36": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/30/61a0dea076ff1.jpg",
+      "source": "https://www.rubinetterie3m.it/it/moderno/pa36",
+      "kind": "collection"
+    },
+    "Piccadilly": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/3/61a0d8740ab7e.jpg",
+      "source": "https://www.rubinetterie3m.it/it/classico/piccadilly",
+      "kind": "collection"
+    },
+    "Pièces détachées et accessoires": {
+      "image": "https://cdn.rubinetterie3m.it/storage/prodotti/immagini/634fee17a56bd.jpg",
+      "source": "https://www.rubinetterie3m.it/fr/contract/mars/it-rtsa-117-cc-68ef5f257e618-pbonde-click-clack-universelle-avec-option-eacutecoulement-librep",
+      "kind": "representative",
+      "reference": "ITRTSA117CC"
+    },
+    "Q30": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/20/61a0de1d703df.jpg",
+      "source": "https://www.rubinetterie3m.it/it/design/q30",
+      "kind": "collection"
+    },
+    "Ran": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/32/61a0deb56a558.jpg",
+      "source": "https://www.rubinetterie3m.it/it/moderno/ran",
+      "kind": "collection"
+    },
+    "Romantica": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/4/61a0d882852cb.jpg",
+      "source": "https://www.rubinetterie3m.it/it/classico/romantica",
+      "kind": "collection"
+    },
+    "Showers & Thermostatics": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/39/61dda42dd0b0e.jpg",
+      "source": "https://www.rubinetterie3m.it/it/moderno/shower-and-thermostatic",
+      "kind": "collection"
+    },
+    "T30": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/21/61a0de4868c49.jpg",
+      "source": "https://www.rubinetterie3m.it/it/design/t30",
+      "kind": "collection"
+    },
+    "TAG# Filo": {
+      "image": "https://cdn.rubinetterie3m.it/storage/prodotti/immagini/it-2z73-cc-zz-zz-1499.jpg",
+      "source": "https://www.rubinetterie3m.it/fr/moderne/tag/it-2z73-cc-zz-zz",
+      "kind": "representative",
+      "reference": "IT2Z73CCZZZZ"
+    },
+    "TAG# Quadra": {
+      "image": "https://cdn.rubinetterie3m.it/storage/prodotti/immagini/it-1z04-bb-zz-10-1501.jpg",
+      "source": "https://www.rubinetterie3m.it/fr/moderne/tag/it-1z04-bb-zz-10",
+      "kind": "representative",
+      "reference": "IT1Z04BBZZ10"
+    },
+    "TAG# Tonda": {
+      "image": "https://cdn.rubinetterie3m.it/storage/prodotti/immagini/it-2z05-cc-zz-zz-1526.jpg",
+      "source": "https://www.rubinetterie3m.it/fr/moderne/tag/it-2z05-cc-zz-zz",
+      "kind": "representative",
+      "reference": "IT2Z05CCZZZZ"
+    },
+    "Thermostatics": {
+      "image": "https://cdn.rubinetterie3m.it/storage/prodotti/immagini/6abb95b189d22.png",
+      "source": "https://www.rubinetterie3m.it/fr/design/5mm/rwit-1df7-is-01-pthermostatique-agrave-encastrer-avec-inverseur-agrave-2-sortiesp",
+      "kind": "representative",
+      "reference": "RWIT1DF7IS01"
+    },
+    "Up+": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/36/61a0dee52d300.jpg",
+      "source": "https://www.rubinetterie3m.it/it/moderno/up-up",
+      "kind": "collection"
+    },
+    "W-70s": {
+      "image": "https://cdn.rubinetterie3m.it/storage/notizie/thumb/56/6419a9dc60348.jpg",
+      "source": "https://www.rubinetterie3m.it/it/news/w-70s-la-nuova-collezione-firmata-rubinetterie-treemme",
+      "kind": "collection"
+    },
+    "W-Smart": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/59/6abe0d013a2e8.jpg",
+      "source": "https://www.rubinetterie3m.it/it/design/w-smart",
+      "kind": "collection"
+    },
+    "W-Touch": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/58/6abe0c28ac463.jpg",
+      "source": "https://www.rubinetterie3m.it/it/design/w-touch",
+      "kind": "collection"
+    },
+    "Watt": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/22/61a0de584f9b2.jpg",
+      "source": "https://www.rubinetterie3m.it/it/design/watt",
+      "kind": "collection"
+    },
+    "Watt · W-70s · W-Touch · W-Smart": {
+      "image": "https://cdn.rubinetterie3m.it/storage/prodotti/immagini/rwit-2b86-zz-30-8608.jpg",
+      "source": "https://www.rubinetterie3m.it/fr/contract/elements-encastrables/rwit-2b86-zz-30-pthermostatique-agrave-encastrer-avec-2-sorties-corps-agrave-encastrerp",
+      "kind": "representative",
+      "reference": "RWIT2B86ZZ30"
+    },
+    "X-Change": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/37/67e508d982569.jpg",
+      "source": "https://www.rubinetterie3m.it/it/moderno/x-change",
+      "kind": "collection"
+    },
+    "X-Change_mono": {
+      "image": "https://cdn.rubinetterie3m.it/storage/collezioni/thumbs/42/61dda3598bc1a.jpg",
+      "source": "https://www.rubinetterie3m.it/it/moderno/x-changemono",
+      "kind": "collection"
+    },
+    "Cartouches et têtes": {
+      "image": "/treemme/media/cover-itrtvt292zz.webp",
+      "source": "https://www.rubinetterie3m.it/fr/catalogues",
+      "sourcePage": 805,
+      "reference": "ITRTVT292ZZ",
+      "kind": "catalogue"
+    },
+    "Clés de service": {
+      "image": "/treemme/media/cover-itrtat105zz.webp",
+      "source": "https://www.rubinetterie3m.it/fr/catalogues",
+      "sourcePage": 809,
+      "reference": "ITRTAT105ZZ",
+      "kind": "catalogue"
+    },
+    "Kits de rallonge": {
+      "image": "/treemme/media/cover-rwit2b89zz55.webp",
+      "source": "https://www.rubinetterie3m.it/fr/catalogues",
+      "sourcePage": 791,
+      "reference": "RWIT2B89ZZ55",
+      "kind": "catalogue"
+    },
+    "Retrò": {
+      "image": "/treemme/media/cover-rwit4467cc06.webp",
+      "source": "https://www.rubinetterie3m.it/fr/catalogues",
+      "sourcePage": 721,
+      "reference": "RWIT4467CC06",
+      "kind": "catalogue"
+    },
+    "Supports de pose": {
+      "image": "/treemme/media/cover-rwit51c5zz90.webp",
+      "source": "https://www.rubinetterie3m.it/fr/catalogues",
+      "sourcePage": 774,
+      "reference": "RWIT51C5ZZ90",
+      "kind": "catalogue"
+    }
+  }
+}

@@ -4150,7 +4150,7 @@ function isPrivateIp(ip){
 const REMOTE_HOST_SUFFIXES=[
   "zucchettidesign.it","zucchettikos.it","lefroybrooks.com","hotbath.it",
   "coalbrookuk.co.uk",
-  "www.rubinetterie3m.it",
+  "www.rubinetterie3m.it","cdn.rubinetterie3m.it",
   // Coalbrook serves product photography and technical files from dedicated
   // image/file CDN hosts, not from coalbrookuk.co.uk itself. Keep the allowlist
   // deliberately narrow to Coalbrook-owned hostnames rather than all svdcdn.com.

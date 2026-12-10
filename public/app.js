@@ -2307,7 +2307,7 @@ function renderCatalog(){
    const visibleRows=rows.slice(catalogPage*CATALOG_PAGE_SIZE,(catalogPage+1)*CATALOG_PAGE_SIZE);
    const productCards=visibleRows.map(p=>{
      const cached=cachedManufacturerImage(p),finishLabel=exactFinishLabel(p)||"",price=p.manufacturer==="Treemme"&&p.internalReference?Math.round((Number(p.price)+Number(p.internalPrice))*100)/100:catalogDisplayPrice(p),key=productKey(p),avail=availabilityInfo(p),compared=compareRefs.has(key),favorite=favoriteRefs.has(key);
-     const candidateVisual=/^Sbordoni$/i.test(String(p.manufacturer||""))?((window.HydroSbordoniConfigurator?.catalogImage?.(p))||p.image||((Array.isArray(p.images)&&p.images[0])||"")):(cached?.src||p.image||((Array.isArray(p.images)&&p.images[0])||""));
+     const candidateVisual=/^Sbordoni$/i.test(String(p.manufacturer||""))?((window.HydroSbordoniConfigurator?.catalogImage?.(p))||p.image||((Array.isArray(p.images)&&p.images[0])||"")):((p.manufacturer==="Treemme"&&p.imageFinishMatch==="exact"?p.image:"")||cached?.src||p.image||((Array.isArray(p.images)&&p.images[0])||""));
      const hotbathCard=p.manufacturer==="Hotbath"?
        window.HydroHotbathFinishMedia?.original({...p,image:cached?.src||p.image||"",
          remoteImageUrl:cached?.remoteUrl||p.remoteImageUrl||"",
@@ -2682,8 +2682,9 @@ function createSelectedProductRecord(p,roomId,parentId=""){
     hotbathResolver?.original({...p,
       image:cached?.src||p.image||"",remoteImageUrl:cached?.remoteUrl||p.remoteImageUrl||"",
       imageFinishMatch:cached?.finishMatch||p.imageFinishMatch||""}):null;
-  const chosenSrc=p.manufacturer==="Hotbath"?(hotbathSource?.src||""):(cached?.src||catalogMain);
-  const chosenMediaSource=hotbathSource?.source||cached?.source||p.imageSource||(chosenSrc?"Visuel catalogue":"Photo fabricant à rechercher");
+  const treemmeExact=p.manufacturer==="Treemme"&&p.imageFinishMatch==="exact"&&window.HydroTreemmeMedia?.imageUrl(p.image);
+  const chosenSrc=treemmeExact|| (p.manufacturer==="Hotbath"?(hotbathSource?.src||""):(cached?.src||catalogMain));
+  const chosenMediaSource=(treemmeExact&&p.imageSource)||hotbathSource?.source||cached?.source||p.imageSource||(chosenSrc?"Visuel catalogue":"Photo fabricant à rechercher");
   const id=crypto.randomUUID?crypto.randomUUID():Math.random().toString(36);
   return {
     ...p,id,roomId:targetRoomId,
@@ -2693,14 +2694,14 @@ function createSelectedProductRecord(p,roomId,parentId=""){
     originalDesignation:p.designation||"",
     customTechnicalSheet:false,
     image:chosenSrc,
-    images:p.manufacturer==="Hotbath"?(chosenSrc?[chosenSrc]:[]):(cached?.images||catalogImages),
+    images:treemmeExact?[chosenSrc]:p.manufacturer==="Hotbath"?(chosenSrc?[chosenSrc]:[]):(cached?.images||catalogImages),
     pdfImage:chosenSrc,
-    pdfImages:p.manufacturer==="Hotbath"?(chosenSrc?[chosenSrc]:[]):(cached?.images||catalogImages),
-    remoteImageUrl:p.manufacturer==="Hotbath"?(hotbathResolver?.originalRemote(chosenSrc)||""):(cached?.remoteUrl||""),
-    remoteImages:p.manufacturer==="Hotbath"?(hotbathResolver?.originalRemote(chosenSrc)?[hotbathResolver.originalRemote(chosenSrc)]:[]):(cached?.remoteImages||[]),
+    pdfImages:treemmeExact?[chosenSrc]:p.manufacturer==="Hotbath"?(chosenSrc?[chosenSrc]:[]):(cached?.images||catalogImages),
+    remoteImageUrl:treemmeExact?chosenSrc:p.manufacturer==="Hotbath"?(hotbathResolver?.originalRemote(chosenSrc)||""):(cached?.remoteUrl||""),
+    remoteImages:treemmeExact?[chosenSrc]:p.manufacturer==="Hotbath"?(hotbathResolver?.originalRemote(chosenSrc)?[hotbathResolver.originalRemote(chosenSrc)]:[]):(cached?.remoteImages||[]),
     imageSource:chosenMediaSource,
-    imageFinishMatch:hotbathSource?(hotbathSource.scope==="exact"?"exact":"model-only"):(cached?.finishMatch||""),
-    imageStatus:hotbathSource?(hotbathSource.scope==="exact"?"Photo fabricant — finition exacte":"Photo générique du même modèle — finition illustrative"):
+    imageFinishMatch:treemmeExact?"exact":hotbathSource?(hotbathSource.scope==="exact"?"exact":"model-only"):(cached?.finishMatch||p.imageFinishMatch||""),
+    imageStatus:treemmeExact?p.imageSource:hotbathSource?(hotbathSource.scope==="exact"?"Photo fabricant — finition exacte":"Photo générique du même modèle — finition illustrative"):
       (cached?imageBadge(cached,p):(chosenSrc?(p.imageSource||"Visuel catalogue"):"Recherche fabricant…")),
     hotbathPhotoOriginal:hotbathSource?.src||p.hotbathPhotoOriginal||"",
     hotbathVisualMode:p.manufacturer==="Hotbath"?"photo":p.hotbathVisualMode,
@@ -6197,7 +6198,11 @@ async function startHydropolisWorkspace(){
     const rate=data.purchaseDiscount;
     if(cloud.token===session&&Number.isFinite(rate)&&rate>=0&&rate<=100)treemmePurchaseTerms={token:session,rate};
   }).catch(e=>{if(e.status!==404)console.warn("[Treemme] Remise d’achat indisponible.");}):Promise.resolve();
-  await Promise.all([loadSupplierCatalogs(),loadTerms,loadTreemmeTerms]);renderMarginDashboard();
+  const loadCatalogAndTreemmeMedia=async()=>{
+    const [_,media]=await Promise.all([loadSupplierCatalogs(),window.HydroTreemmeMedia?.load()]);
+    if(media)window.HydroTreemmeMedia.hydrate(catalogIndex.maker("Treemme"),media);
+  };
+  await Promise.all([loadCatalogAndTreemmeMedia(),loadTerms,loadTreemmeTerms]);renderMarginDashboard();
   harmonizeSavedCatalogProducts();
   await refreshLegacyRecorBathImages();
   await refreshLegacyRitmonioTechnicalSheets();
