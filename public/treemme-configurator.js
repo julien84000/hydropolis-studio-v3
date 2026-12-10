@@ -84,12 +84,21 @@
   const st={range:seed?.treemmeTariff||'',collection:seed?.collection||'',category:seed?.category||'',model:seed?modelKey(seed):'',
     finish:seed?.finishCode||'',handle:seed?.treemmeHandleCode||'',body:'',search:'',page:0};
   const get=(k,v)=>el.querySelector(`[data-tm="${k}"]`)?.value??v;
-  const picture=(p,showLabel=true)=>{
+  const picture=(p,showLabel=true,exactOnly=false)=>{
+   if(exactOnly&&p?.imageFinishMatch!=='exact')return '<div class="tm-empty">Visuel de la finition non disponible</div>';
    const u=safeImage(p?.image);
-   return u?`<img src="${esc(u)}" ${safeImage(p.treemmeImageFallback)?`data-fallback="${esc(safeImage(p.treemmeImageFallback))}"`:""} loading="lazy" decoding="async" alt="">${showLabel?`<small>${p.imageFinishMatch==='exact'?(p.treemmeImageKind==='render'?'Rendu officiel de la finition':'Photo fabricant de la référence'):'Même modèle · finition illustrative'}</small>`:''}`:'<div class="tm-empty">Visuel non disponible</div>';
+   return u?`<img src="${esc(u)}" ${!exactOnly&&safeImage(p.treemmeImageFallback)?`data-fallback="${esc(safeImage(p.treemmeImageFallback))}"`:""} loading="lazy" decoding="async" alt="">${showLabel?`<small>${p.imageFinishMatch==='exact'?(p.treemmeImageKind==='render'?'Rendu officiel de la finition':'Photo fabricant de la référence'):'Même modèle · finition illustrative'}</small>`:''}`:'<div class="tm-empty">Visuel non disponible</div>';
   };
   const select=(key,label,list,current,empty)=>{
    return `<label class="tm-field"><span>${label}</span><select data-tm="${key}"><option value="">${empty}</option>${list.map(([v,t])=>`<option value="${esc(v)}" ${v===current?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
+  };
+  const finishPicker=(list,model,current)=>{
+   const buttons=list.map(([code,label])=>{
+    const row=model.rows.find(p=>p.finishCode===code);
+    const img=safeImage(row?.treemmeOfficialSwatch);
+    return `<button type="button" class="tm-finish-button" data-finish-code="${esc(code)}" aria-label="${esc(label)}" aria-pressed="${code===current}" title="${esc(label)}">${img?`<span class="tm-finish-dot"><img src="${esc(img)}" alt=""></span>`:''}<span>${esc(label.replace(/ \(.*\)$/,''))}</span></button>`;
+   }).join('');
+   return `<fieldset class="tm-finishes"><legend>Finition</legend><div class="tm-finish-list">${buttons}</div></fieldset>`;
   };
   const pairs=a=>a.map(v=>[v,v]);
   const clear=(...keys)=>keys.forEach(k=>st[k]='');
@@ -127,10 +136,9 @@
    <div><div class="tm-stage-title"><h3>${collectionCaption}</h3>${st.collection?`<button type="button" class="btn ghost" data-action="collections">Toutes les collections</button>`:''}</div>${select('model','Modèle',shown.map(x=>[x.key,x.label+' · '+x.key]),st.model,'Choisir un modèle')}
     ${!m?`<p class="tm-muted">${shown.length} modèle${shown.length===1?'':'s'}</p><div class="tm-grid">${visible.map((x,i)=>`<button type="button" class="tm-card" data-model="${i}">${picture(x.picture,false)}<span>${esc(x.label)}</span><small>${esc(x.code)}</small></button>`).join('')||'<p>Aucun modèle pour ces filtres.</p>'}</div>${shown.length>24?`<div class="tm-pagination"><button type="button" data-page="-1" ${st.page===0?'disabled':''}>Précédent</button><span>${st.page+1} / ${Math.ceil(shown.length/24)}</span><button type="button" data-page="1" ${(st.page+1)*24>=shown.length?'disabled':''}>Suivant</button></div>`:''}`:''}</div>
    <div class="tm-detail">${m?`<h3>${esc(m.label)}</h3>
-    <div class="tm-picture">${picture(chosen||m.picture,!!chosen)}</div>
-    ${chosen?.treemmeOfficialSwatch?`<p class="tm-swatch"><img src="${esc(safeImage(chosen.treemmeOfficialSwatch))}" alt=""><span>Échantillon fabricant : ${esc(chosen.finish.split(' · manette')[0])}</span></p>`:''}
+    <div class="tm-picture">${picture(chosen||m.picture,!!chosen,!!st.finish)}</div>
     ${chosen?.treemmeOfficialViewerUrl&&chosen.imageFinishMatch!=='exact'?`<p class="tm-muted">Dans la vue 3D Treemme, choisis la finition ${esc(chosen.treemmeViewerFinish)}.</p>`:''}
-    ${select('finish','Finition',finishOptions,st.finish,'Choisir la finition')}
+    ${finishPicker(finishOptions,m,st.finish)}
     ${handles.length?select('handle','Manette',handles.map(h=>[h,byFinish.find(p=>p.treemmeHandleCode===h).treemmeHandle+' ('+h+')']),st.handle,'Choisir la manette'):''}
     ${chosen?.treemmeBodyChoices?.length?select('body','Corps obligatoire',chosen.treemmeBodyChoices.map(b=>[b.reference,b.label+' · '+b.reference+' · '+eu(b.price)+' HT']),st.body,'Choisir le corps'):''}
     ${chosen?`<p><b>${esc(chosen.sourceReference)}</b><br><small>${chosen.treemmeTariff==='inox-2026'?'Tarif inox 2026':'Catalogue général'} · ${eu(chosen.price)} HT${calc?.body?' hors corps':''}</small></p>`:''}
@@ -148,6 +156,7 @@
    });
    el.querySelectorAll('[data-page]').forEach(e=>e.onclick=()=>{st.page+=Number(e.dataset.page);render();});
    el.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>{
+    if(img.closest('.tm-finish-dot')){img.parentElement.remove();return;}
     const label=img.nextElementSibling;
     if(img.dataset.fallback){
      const u=img.dataset.fallback;delete img.dataset.fallback;img.src=u;
@@ -157,6 +166,10 @@
      if(label?.matches('small'))label.remove();
     }
    }));
+   el.querySelectorAll('[data-finish-code]').forEach(e=>e.onclick=()=>{
+    st.finish=e.dataset.finishCode;clear('handle','body');render({keepScroll:true});
+    [...el.querySelectorAll('[data-finish-code]')].find(x=>x.dataset.finishCode===st.finish)?.focus({preventScroll:true});
+   });
    el.querySelectorAll('select').forEach(e=>e.onchange=()=>{
     st[e.dataset.tm]=e.value;st.page=0;
     if(e.dataset.tm==='range')clear('collection','category','model','finish','handle','body','search');
@@ -170,7 +183,7 @@
    const search=el.querySelector('[data-tm="search"]');
    let timer;
    search.oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>{st.search=get('search','');st.page=0;clear('model','finish','handle','body');render();const i=el.querySelector('[data-tm="search"]');i?.focus();i?.setSelectionRange(i.value.length,i.value.length);},110);};
-   el.querySelectorAll('[data-model]').forEach(e=>e.onclick=()=>{st.model=visible[Number(e.dataset.model)]?.key||'';clear('finish','handle','body');render();el.querySelector('[data-tm="finish"]')?.focus();});
+   el.querySelectorAll('[data-model]').forEach(e=>e.onclick=()=>{st.model=visible[Number(e.dataset.model)]?.key||'';clear('finish','handle','body');render();el.querySelector('[data-finish-code]')?.focus();});
    const add=el.querySelector('[data-action="add"]');
    if(add&&calc)add.onclick=async()=>{add.disabled=true;try{if(await onAdd?.(chosen,calc.body))el.close();else add.disabled=false;}catch{add.disabled=false;}};
   }
