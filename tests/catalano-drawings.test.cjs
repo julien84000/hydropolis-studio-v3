@@ -38,13 +38,15 @@ test('Catalano Up-Fix uses current official technical plans, keeps explicit docu
  assert(!guide.apply({...row('0511750001'),manufacturer:'Alpi'}));
  assert(!guide.apply({...row('0511750001'),base:'051170'}));
  assert(!guide.apply({...row('0511750001'),reference:'0511754051'}));
- assert(!guide.apply({...row('0511750001'),drawingType:'pdf',drawingUrl:'/existing.pdf'}));
+ const existing={...row('0511750001'),drawingType:'pdf',drawingUrl:'/existing.pdf'};
+ guide.apply(existing);
+ assert.equal(existing.drawingUrl,'/existing.pdf');
 });
-test('Plans are available from saved Catalano project items and reuse the optional dossier renderer',()=>{
+test('Plans are available from saved Catalano project items and remain accessible from the project',()=>{
  const app=fs.readFileSync(path.join(__dirname,'../public/app.js'),'utf8');
  const html=fs.readFileSync(path.join(__dirname,'../public/index.html'),'utf8');
  assert.match(app,/hydrateAlpiDocuments\(\);hydrateAlpiProjectPhotos\(\);hydrateCatalanoDrawings\(\);/);
- assert.match(app,/Inclure le plan coté/);
+ assert.match(app,/Plan coté Catalano/);
  assert.match(html,/catalano-drawings\.js\?v=__APP_VERSION__/);
 });
 test('The saved Cemento WC and seat resolve to separate exact manufacturer sheets',()=>{
@@ -54,4 +56,17 @@ test('The saved Cemento WC and seat resolve to separate exact manufacturer sheet
  assert.match(seat.source,/Sedili\/Seat_and_cover_05%205125%200001_IT\.pdf$/);
  assert.notEqual(wc.id,seat.id);
  assert.notEqual(wc.id,index.references['0511750023'].id);
+});
+
+test('Only audited direct Catalano product sheets are attached, including the Cemento WC and seat',()=>{
+ const rows=require('../public/catalog_catalano.json');
+ const matched=rows.map(row=>({...row})).filter(row=>{guide.apply(row);return row.technicalSheetUrl;});
+ assert.equal(matched.length,114);
+ for(const code of ['0111750023','0551250023']){
+  const row=matched.find(r=>r.reference===code);
+  assert.match(row.technicalSheetUrl,/\/schede-tecniche\/.*\.pdf$/);
+  const own={...row,technicalSheetUrl:'/private.pdf',customTechnicalSheet:true};
+  guide.apply(own);
+  assert.equal(own.technicalSheetUrl,'/private.pdf');
+ }
 });

@@ -8,6 +8,7 @@
  let refs={},pending=null,loaded=false;
  const clean=v=>String(v||'').replace(/\s+/g,'');
  const safePath=/^\/catalano-drawings\/[0-9a-f]{16}\.webp$/;
+ const safeSheet=/^https:\/\/www\.ceramicacatalano\.it\/download-cms\/schede-tecniche\/[A-Za-z0-9%_/-]+\.pdf$/;
  const safeSource=/^https:\/\/www\.(?:catalano\.it\/wp-content\/uploads\/2025\/09\/CATALANO-Catalogo-Generale-2024\.pdf#page=\d+|ceramicacatalano\.it\/download-cms\/schede-tecniche\/[A-Za-z0-9%_/-]+\.pdf)$/;
  function load(fetcher=root?.fetch){
    if(loaded)return Promise.resolve(true);
@@ -37,9 +38,15 @@
  }
  function apply(row){
    const fields=lookup(row);
-   // Keep any already-usable private or official drawing. A CAD-only result is
-   // not an optional dossier drawing and may be supplemented without deleting it.
-   if(!fields||(row.drawingUrl&&['pdf','image'].includes(row.drawingType)))return false;
+   if(!fields)return false;
+   let changed=false;
+   // Direct manufacturer sheets explicitly matched in the validated drawing index.
+   // A catalogue page is never passed off as a product datasheet.
+   if(safeSheet.test(fields.source)&&!row.technicalSheetUrl&&!row.technicalSheetAsset?.file&&!row.customTechnicalSheet){
+     Object.assign(row,{technicalSheetUrl:fields.source,technicalSheetType:'pdf',technicalSheetLabel:'Fiche technique officielle Catalano'});
+     changed=true;
+   }
+   if(row.drawingUrl&&['pdf','image'].includes(row.drawingType))return changed;
    if(row.drawingUrl&&row.drawingType==='dwg'&&!row.cadDrawingUrl)row.cadDrawingUrl=row.drawingUrl;
    const {source,...drawing}=fields;
    Object.assign(row,drawing,{drawingPage:1});

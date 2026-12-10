@@ -91,15 +91,18 @@
       const source=safeDocumentUrl(doc.file?await fetchProjectAssetHref(doc.file):doc.url);
       const preview=!doc.file&&doc.preview&&safeDocumentUrl(doc.preview);
       const pdf=doc.type==='pdf';
-      if(!source)throw Error('Lien absent.');
+      if(!source&&!preview)throw Error('Lien absent.');
       if(doc.type==='dwg'||doc.type==='cad'||doc.type==='link')throw Error('Format non imprimable.');
       const candidates=[];
-      if(preview?.local && !preview.embedded && !pdf)candidates.push([preview.url,'']);
-      if(source.local)candidates.push([source.url,'']);
-      else if(pdf){
+      if(!pdf){
+        const local=preview||safeDocumentUrl(doc.fallbackPages?.[0]);
+        if(local?.local&&!local.embedded)candidates.push([local.url,'']);
+      }
+      if(source?.local)candidates.push([source.url,'']);
+      else if(source&&pdf){
         if(token)candidates.push(['/api/technical-export-pdf?'+new URLSearchParams({url:source.url}),'TOKEN']);
         candidates.push([source.url,'']);
-      }else{
+      }else if(source){
         const h=hotbathDrawingProxyUrl({manufacturer:'Hotbath',drawingUrl:source.url,manufacturerUrl:doc.productUrl});
         if(h&&/(^|\.)hotbath\.it$/i.test(new URL(source.url).hostname))candidates.push([h,'']);
         candidates.push(['/api/image-proxy?url='+encodeURIComponent(source.url),'']);
@@ -130,38 +133,88 @@
       throw Error('Document indisponible.');
     };
   }
+  let printableModule;
+  async function renderPrintable(bytes,pages,freePages){
+    if(!printableModule)printableModule=import('/vendor/pdfjs-pdf.mjs').catch(e=>{printableModule=null;throw e;});
+    const pdfjs=await printableModule;
+    pdfjs.GlobalWorkerOptions.workerSrc='/vendor/pdfjs-pdf.worker.mjs';
+    const loading=pdfjs.getDocument({data:bytes.slice(),password:'',isEvalSupported:false,useSystemFonts:true,
+      disableFontFace:false,maxImageSize:16000000,stopAtErrors:true});
+    const images=[];let total=0;
+    try{
+      const pdf=await loading.promise,permissions=await pdf.getPermissions();
+      // A PDF requiring an opening password is not available to the export.
+      // Empty-password, printable sources can be included as full-page images.
+      if(!permissions?.includes(pdfjs.PermissionFlag.PRINT))throw Error('Impression non autorisée');
+      const indices=pages||Array.from({length:Math.min(pdf.numPages,601)},(_,i)=>i+1);
+      if(!indices.length||indices.length>Math.min(freePages,60)||indices.some(i=>i>pdf.numPages))throw Error('Trop de pages à imprimer');
+      const maxSide=permissions.includes(pdfjs.PermissionFlag.PRINT_HIGH_QUALITY)?2060:1300;
+      for(const i of indices){
+        const pg=await pdf.getPage(i),unit=pg.getViewport({scale:1});
+        const viewport=pg.getViewport({scale:Math.min(3,maxSide/Math.max(unit.width,unit.height))});
+        const canvas=document.createElement('canvas');
+        canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+        try{
+          await pg.render({canvas,viewport,intent:'print'}).promise;
+          const blob=await new Promise(ok=>canvas.toBlob(ok,'image/png'));
+          if(!blob||(total+=blob.size)>42*1024*1024)throw Error('Fiche imprimable trop volumineuse');
+          images.push({bytes:new Uint8Array(await blob.arrayBuffer()),type:'png'});
+        }finally{canvas.width=1;canvas.height=1;pg.cleanup();}
+      }
+      return images;
+    }finally{await loading.destroy();}
+  }
   async function run(){
     if(active)return;
     const project=state.project,projectId=cloud.currentProjectId,token=cloud.token;
-    const model=engine.collect(state,{isProduct:isRealSelectedProduct,
-      drawingPages:p=>window.HydroAmphoraTechnicalDocs?.pageCount(p,'drawing',p.drawingUrl)||1,
-      localPages:(p,doc)=>{
-        const amphora=window.HydroAmphoraTechnicalDocs;
-        let numbers=doc.pages||[];
-        if(doc.kind==='notice'&&amphora?.lookup(p.reference||p.base).installationGuide?.url===doc.url)
-          numbers=Array.from({length:amphora.pageCount(p,'installationGuide',doc.url)},(_,i)=>i+1);
-        const previews=numbers.map(n=>amphora?.localPreview(p,doc.url,n)||window.HydroDornbrachtTechnicalDocs?.localPreview(p,doc.url,n)||(numbers.length===1?doc.preview:''));
-        return previews.length&&previews.every(Boolean)?previews:[];
-      }});
-    if(!model.documentCount){
-      const message='Aucun document coché. Dans Projet par pièce, coche les plans, fiches ou notices à joindre.';
-      status(message);toast(message);return;
+    const snapshot={project:{...project},rooms:(state.rooms||[]).map(r=>({...r})),
+      selected:[...(state.selected||[]),...(state.rooms||[]).flatMap(manualItemsForDocument)].filter(isRealSelectedProduct).map(p=>({...p}))};
+    if(!snapshot.selected.length){
+      const message='Aucun article dans le projet.';status(message);toast(message);return;
     }
     busy(true);status('Préparation du dossier technique…');
     try{
-      const result=await engine.build({PDFLib:await loadPdfLib(),model,resolve:resolver(projectId,token),
+      const items=snapshot.selected, catalano=window.HydroCatalanoDrawings, alpi=window.HydroAlpiConfigurator;
+      window.HydroAmphoraTechnicalDocs?.hydrate(items);
+      window.HydroBetteTechnicalDocs?.hydrate(items,window.HydroBetteTechnicalIndex);
+      window.HydroDornbrachtTechnicalDocs?.hydrate(items);
+      await Promise.allSettled([
+        items.some(p=>p.manufacturer==='Catalano')&&catalano?.load().then(ok=>{
+          if(ok)items.filter(p=>p.manufacturer==='Catalano').forEach(p=>catalano.apply(p));
+        }),
+        items.some(p=>p.manufacturer==='Alpi')&&alpi?.loadDocuments().then(()=>{
+          for(const p of items.filter(p=>p.manufacturer==='Alpi')){
+            const f=alpi.documentFields(p);
+            if(!p.drawingUrl&&f.drawingUrl){p.drawingUrl=f.drawingUrl;p.drawingType=f.drawingType;}
+            if(p.drawingUrl&&p.drawingUrl===f.drawingUrl&&f.alpiDrawingPreview)p.alpiDrawingPreview=f.alpiDrawingPreview;
+            if(!p.customTechnicalSheet&&!p.technicalSheetUrl&&f.technicalSheetUrl){p.technicalSheetUrl=f.technicalSheetUrl;p.technicalSheetType=f.technicalSheetType;}
+          }
+        })
+      ]);
+      const model=engine.collect(snapshot,{isProduct:isRealSelectedProduct,
+        drawingPages:p=>window.HydroAmphoraTechnicalDocs?.pageCount(p,'drawing',p.drawingUrl)||1,
+        localPages:(p,doc)=>{
+          const amphora=window.HydroAmphoraTechnicalDocs;
+          let numbers=doc.pages||[];
+          if(doc.kind==='notice'&&amphora?.lookup(p.reference||p.base).installationGuide?.url===doc.url)
+            numbers=Array.from({length:amphora.pageCount(p,'installationGuide',doc.url)},(_,i)=>i+1);
+          const dornbracht=window.HydroDornbrachtTechnicalDocs;
+          const kind={drawing:'drawing',sheet:'technicalSheet',notice:'installationGuide'}[doc.kind];
+          const pages=dornbracht?.get(p)?.[kind]?.previews;
+          if(!numbers.length&&pages)numbers=Object.keys(pages).map(Number).sort((a,b)=>a-b);
+          const previews=numbers.map(n=>amphora?.localPreview(p,doc.url,n)||window.HydroDornbrachtTechnicalDocs?.localPreview(p,doc.url,n)||(numbers.length===1?doc.preview:''));
+          return previews.length&&previews.every(Boolean)?previews:[];
+        }});
+      const result=await engine.build({PDFLib:await loadPdfLib(),model,resolve:resolver(projectId,token),renderPrintable,
         progress:(n,total)=>status('Préparation du document '+n+' sur '+total+'…')});
       if(project!==state.project||projectId!==cloud.currentProjectId){
         status('Le projet a changé. Relance l’export dans le projet voulu.');return;
       }
-      if(!result.bytes){
-        const s='Aucun des documents cochés n’a pu être récupéré. Vérifie les liens ou les fichiers des articles.';
-        status(s);toast(s);return;
-      }
       const url=URL.createObjectURL(new Blob([result.bytes],{type:'application/pdf'}));
       const a=document.createElement('a');a.href=url;a.download=engine.fileName(model.project);
       document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),45000);
-      const s=result.missing.length?'PDF téléchargé. '+result.missing.length+' document(s) indisponible(s), signalé(s) au sommaire.':'Dossier technique téléchargé.';
+      const incomplete=result.missing.length||result.undocumented;
+      const s=incomplete?'PDF téléchargé. Les documents manquants sont signalés au sommaire.':'Dossier technique téléchargé.';
       status(s);toast(s);
     }catch(e){const s='Export impossible. '+e.message;status(s);toast(s);}
     finally{busy(false);}

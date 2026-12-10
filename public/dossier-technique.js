@@ -5,7 +5,7 @@
   if(root)root.HydroDossierTechnique=api;
 })(typeof window==='object'?window:null,function(){
   'use strict';
-  const A4=[595.28,841.89], LIMIT=300, MAX_BYTES=12*1024*1024;
+  const A4=[595.28,841.89], MAX_BYTES=12*1024*1024;
   const labels={drawing:'Plan coté',sheet:'Fiche technique',notice:'Notice de pose'};
   const clean=(v,n=240)=>String(v??'').replace(/[\x00-\x1f\x7f]/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
   const pageNumber=n=>Number.isSafeInteger(Number(n))&&Number(n)>0?Number(n):1;
@@ -15,20 +15,19 @@
       if(!p||!isProduct(p))continue;
       const drawingPdf=p.drawingType==='pdf',drawCount=pageNumber(drawingPages(p));
       const docs=[];
-      if(p.includeDrawing===true)docs.push({kind:'drawing',url:clean(p.drawingUrl,4096),type:p.drawingType||'image',
-        pages:drawingPdf?(drawCount>1?Array.from({length:Math.min(drawCount,LIMIT)},(_,i)=>i+1):[/zucchetti/i.test(p.manufacturer||'')?3:pageNumber(p.drawingPage)]):null,
+      if(p.drawingUrl||p.alpiDrawingPreview)docs.push({kind:'drawing',url:clean(p.drawingUrl,4096),type:p.drawingType||'image',
+        pages:drawingPdf?(drawCount>1?Array.from({length:Math.min(drawCount,601)},(_,i)=>i+1):[/zucchetti/i.test(p.manufacturer||'')?3:pageNumber(p.drawingPage)]):null,
         preview:clean(p.alpiDrawingPreview,4096),productUrl:clean(p.resolvedManufacturerUrl||p.manufacturerUrl,4096)});
-      if(p.includeTechnicalSheet===true)docs.push({kind:'sheet',url:clean(p.technicalSheetUrl,4096),
+      if(p.technicalSheetUrl||(p.customTechnicalSheet&&p.technicalSheetAsset?.file))docs.push({kind:'sheet',url:clean(p.technicalSheetUrl,4096),
         file:clean(p.customTechnicalSheet&&p.technicalSheetAsset?.file||'',255),type:'pdf',pages:null});
-      if(p.includeInstallationGuide===true)docs.push({kind:'notice',url:clean(p.installationGuideUrl,4096),
+      if(p.installationGuideUrl||p.installationGuideAsset?.file)docs.push({kind:'notice',url:clean(p.installationGuideUrl,4096),
         file:clean(p.installationGuideAsset?.file,255),type:'pdf',pages:null});
-      if(!docs.length)continue;
       for(const doc of docs)doc.fallbackPages=doc.file?[]:localPages(p,doc);
       const id=String(p.roomId??'');
       if(!groups.has(id))groups.set(id,[]);
       groups.get(id).push({designation:clean(p.designation||p.label||'Article'),manufacturer:clean(p.manufacturer,100),
         reference:clean(p.reference||p.labelReference,150),finish:clean([...new Set([clean(p.finish),clean(p.finishCode,50)].filter(Boolean))].join(' · ')),
-        docs});
+        quantity:Math.min(999,Math.max(1,Math.trunc(Number(p.quantity)||1))),docs});
     }
     const rooms=[];
     for(const room of state.rooms||[]){
@@ -39,7 +38,8 @@
       groups.delete(id);
     }
     if(groups.size)rooms.push({title:'Pièce non renseignée',space:'',items:[...groups.values()].flat()});
-    return {project:clean(state.project?.name||'Projet sans nom'),rooms,documentCount:rooms.flatMap(r=>r.items).reduce((a,p)=>a+p.docs.length,0)};
+    const items=rooms.flatMap(r=>r.items);
+    return {project:clean(state.project?.name||'Projet sans nom'),rooms,itemCount:items.length,documentCount:items.reduce((a,p)=>a+p.docs.length,0)};
   }
   function fileName(name){
     const s=clean(name,90).normalize('NFC').replace(/[<>:"/\\|?*]+/g,' ').replace(/\s+/g,' ').replace(/[. ]+$/g,'').trim();
@@ -62,9 +62,8 @@
     if(line)lines.push(line);
     return lines;
   }
-  async function build({PDFLib,model,resolve,progress=()=>{},date=new Date()}){
-    if(!model.documentCount)return {bytes:null,success:0,missing:[]};
-    if(model.documentCount>LIMIT)throw Error('Plus de '+LIMIT+' documents cochés. Réduis la sélection avant de réessayer.');
+  async function build({PDFLib,model,resolve,renderPrintable,progress=()=>{},date=new Date()}){
+    if(!model.itemCount)return {bytes:null,success:0,missing:[],undocumented:0};
     const {PDFDocument,PDFName,StandardFonts,rgb}=PDFLib;
     const out=await PDFDocument.create();
     const [regular,bold]=await Promise.all([out.embedFont(StandardFonts.Helvetica),out.embedFont(StandardFonts.HelveticaBold)]);
@@ -76,7 +75,7 @@
       for(const s of wrap(font,value,size,width)){pg.drawText(s,{x,y,font,size,color});y-=size+4;}
       return y;
     };
-    const meta=p=>[p.manufacturer,p.reference&&'Réf. '+p.reference,p.finish&&'Finition : '+p.finish].filter(Boolean).join('  ·  ');
+    const meta=p=>[p.manufacturer,p.reference&&'Réf. '+p.reference,p.finish&&'Finition : '+p.finish,'Qté : '+p.quantity].filter(Boolean).join('  ·  ');
     function base(pg,label){
       const {width:w,height:h}=pg.getSize();
       pg.drawRectangle({x:0,y:h-10,width:w,height:10,color:accent});
@@ -85,21 +84,34 @@
       pg.drawLine({start:{x:44,y:39},end:{x:w-44,y:39},thickness:.6,color:line});
       text(pg,'Dossier technique  ·  '+dateLabel,44,23,{size:8,color:muted,width:w-88});
     }
-    const summary=[];const missing=[];let success=0,done=0,sourceBytes=0;
+    const summary=[];const missing=[], completed=new Map();let success=0,done=0,sourceBytes=0,undocumented=0;
     for(const room of model.rooms){
       for(const item of room.items){
         const records=[];
+        if(!item.docs.length)undocumented++;
         for(const doc of item.docs){
           progress(++done,model.documentCount);
+          const label=labels[doc.kind];
+          const key=JSON.stringify([doc.file,doc.url,doc.preview,doc.type,doc.pages,doc.fallbackPages,doc.type==='pdf'&&!doc.fallbackPages.length?'':item.reference||item.designation]);
+          if(completed.has(key)){records.push({label,...completed.get(key)});continue;}
           try{
-            const raw=await resolve(doc);
+            if(sourceBytes>=96*1024*1024||out.getPageCount()>=600)throw Error('Limite d’export atteinte');
+            let raw=await resolve(doc),source=null;
+            if(raw?.type==='pdf'&&raw.bytes?.byteLength<=MAX_BYTES){
+              try{source=await PDFDocument.load(raw.bytes,{updateMetadata:false});}
+              catch(e){
+                if(!renderPrintable)throw e;
+                // Respect the manufacturer's print permission. Do not copy
+                // the encrypted objects or attempt to remove restrictions.
+                raw={images:await renderPrintable(raw.bytes,doc.pages,600-out.getPageCount())};
+              }
+            }
             const parts=Array.isArray(raw?.images)?raw.images:[raw];
             if(!parts.length||parts.some(x=>!x?.bytes?.byteLength||x.bytes.byteLength>MAX_BYTES))throw Error('Fichier absent ou trop volumineux');
             const byteCount=parts.reduce((sum,x)=>sum+x.bytes.byteLength,0);
             if(sourceBytes+byteCount>96*1024*1024)throw Error('Limite de taille du dossier atteinte');
             const start=out.getPageCount()+1;
-            if(raw.type==='pdf'){
-              const source=await PDFDocument.load(raw.bytes,{updateMetadata:false});
+            if(source){
               const count=source.getPageCount(), indices=doc.pages?doc.pages.map(n=>n-1):Array.from({length:count},(_,i)=>i);
               if(!indices.length||indices.some(n=>n>=count)||out.getPageCount()+indices.length>600)throw Error('Pages du document non disponibles');
               // Keep original pages, crop boxes and vector dimensions; do not copy annotation actions.
@@ -128,8 +140,10 @@
               }
             }
             sourceBytes+=byteCount;
-            records.push({label:labels[doc.kind],start,end:out.getPageCount()});success++;
+            const range={start,end:out.getPageCount()};
+            completed.set(key,range);records.push({label,...range});success++;
           }catch(error){
+            console.warn("[Dossier technique]",error?.message);
             missing.push({room:room.title,reference:item.reference,label:labels[doc.kind]});
             records.push({label:labels[doc.kind],missing:true});
           }
@@ -137,20 +151,19 @@
         summary.push({room,item,records});
       }
     }
-    if(!success)return {bytes:null,success,missing};
     function table(offset){
       const sheets=[];let pg,y,prev=null;
       function newPage(){
         pg=out.addPage(A4);sheets.push(pg);base(pg,sheets.length===1?'Dossier technique':'Sommaire · suite');
         y=text(pg,model.project,44,727,{font:bold,size:22})-14;
         if(sheets.length===1){
-          y=text(pg,success+' document(s) intégré(s)'+(missing.length?'  ·  '+missing.length+' document(s) indisponible(s)':''),44,y,{size:10,color:missing.length?amber:muted})-14;
+          y=text(pg,model.itemCount+' article(s)  ·  '+success+' document(s) intégré(s)'+(missing.length?'  ·  '+missing.length+' document(s) indisponible(s)':'')+(undocumented?'  ·  '+undocumented+' article(s) sans document':''),44,y,{size:10,color:missing.length?amber:muted})-14;
         }
         prev=null;
       }
       newPage();
       for(const {room,item,records} of summary){
-        const h=wrap(bold,item.designation,11,490).length*15+wrap(regular,meta(item),9,490).length*13+records.length*14+14;
+        const h=wrap(bold,item.designation,11,490).length*15+wrap(regular,meta(item),9,490).length*13+Math.max(records.length,1)*14+14;
         const heading=[room.title,room.space].filter(Boolean).join(' / ');
         if(y-h-(prev!==room?36:0)<57)newPage();
         if(prev!==room){
@@ -160,6 +173,7 @@
         }
         y=text(pg,item.designation,44,y,{font:bold,size:11});
         if(meta(item))y=text(pg,meta(item),44,y,{size:9,color:muted});
+        if(!records.length)y=text(pg,'Aucun document technique disponible',55,y,{size:9,color:muted});
         for(const r of records){
           const pages=r.missing?'Indisponible':r.start===r.end?'p. '+(r.start+offset):'p. '+(r.start+offset)+' à '+(r.end+offset);
           const color=r.missing?amber:ink;
@@ -179,7 +193,7 @@
     for(let i=0;i<pages.length;i++){
       const label=String(i+1);pages[i].drawText(label,{x:540,y:23,font:regular,size:8,color:muted});
     }
-    return {bytes:await out.save({updateFieldAppearances:false}),success,missing};
+    return {bytes:await out.save({updateFieldAppearances:false}),success,missing,undocumented};
   }
   return {collect,build,fileName,MAX_BYTES};
 });

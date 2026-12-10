@@ -29,18 +29,13 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
    renderRooms();showView('project');
   });
   for(const [id,code] of [['snow','1450'],['flanell','1730']]){
-   const sheet=page.locator('.techsheet-check[data-id="'+id+'"]');
-   const plan=page.locator('.drawing-check[data-id="'+id+'"]');
-   await sheet.check();await plan.check();
    const docs=await page.evaluate(id=>state.selected.find(x=>x.id===id),id);
-   assert(docs.includeTechnicalSheet&&docs.includeDrawing);
-   assert.match(docs.drawingUrl,new RegExp('BE2D_Starlet_'+code+'\\.pdf$'));
+   assert.match(docs.drawingUrl,new RegExp('BE2D_Starlet_'+code+'\.pdf$'));
    assert.match(docs.technicalSheetUrl,/DS-BetteStarlet-BW_0054-FR\.pdf$/);
+   await page.locator('a[href$="BE2D_Starlet_'+code+'.pdf"]').waitFor();
   }
   await page.evaluate(()=>{showView('preview');buildDocument();});
-  assert.equal(await page.locator('.drawing-visual img[src*="BE2D_Starlet_1450"]').count(),1);
-  assert.equal(await page.locator('.drawing-visual img[src*="BE2D_Starlet_1730"]').count(),1);
-  assert((await page.locator('img[src*="DS-BetteStarlet-BW_0054-FR"]').count())>=1);
-  console.log('Projet Bette déjà enregistré : fiches et dessins cochables et intégrés dans le dossier, sources du fabricant exactes.');
+  assert.equal(await page.locator('.drawing-page').count(),0);
+  console.log('Bette : documents fabricant exacts, sans annexe dans la présentation.');
  }finally{await browser?.close();server.kill();fs.rmSync(dir,{recursive:true,force:true});}
 })().catch(err=>{console.error(err);process.exitCode=1;});

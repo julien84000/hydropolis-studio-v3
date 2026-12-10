@@ -50,7 +50,7 @@ test('London and Le Grand official drawings are offered to existing projects wit
  }
  const app=fs.readFileSync(require.resolve('../public/app.js'),'utf8');
  assert.match(fs.readFileSync(require.resolve('../public/alpi-project-visual.js'),'utf8'),/alpi-add-technical-pdf/);
- assert.match(app,/Inclure le plan coté/);
+ assert.match(app,/Plan coté Alpi/);
 });
 
 test('French catalogue fallback exposes only isolated plans for verified SKUs, not tariff pages',async()=>{

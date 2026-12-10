@@ -4253,7 +4253,7 @@ function renderRoomsCore(){
             <button class="tiny reset-article-text" data-id="${p.id}" type="button">Rétablir désignation + prix</button>
           </div>
         </details>
-        <div class="image-actions"><button class="tiny enrich-btn" data-id="${p.id}">${p.image?"Actualiser photo + documents":"Chercher photo + documents"}</button>${hotbathNeedsFinishFallback(p)?`<button class="tiny hotbath-web-selected" data-id="${p.id}">Chercher finition web</button>`:""}<a target="_blank" href="${p.resolvedManufacturerUrl||p.manufacturerUrl}">Fiche officielle ↗</a>${technicalSheetHref(p)?`<a target="_blank" class="technical-sheet-link" href="${technicalSheetHref(p)}">${p.customTechnicalSheet?"Fiche personnalisée":(/zucchetti/i.test(p.manufacturer||"")?"Fiche technique complète":"Fiche technique")} ↗</a>${technicalSheetIsPdf(p)&&!/zucchetti/i.test(p.manufacturer||"")?`<label class="drawing-toggle"><input type="checkbox" class="techsheet-check" data-id="${p.id}" ${p.includeTechnicalSheet?"checked":""}> ${/^Ritmonio$/i.test(String(p.manufacturer||""))?"Inclure la Scheda tecnica":"Inclure la fiche technique"}</label>`:""}`:`${/^Ritmonio$/i.test(String(p.manufacturer||""))?`<button class="tiny ritmonio-tech-refresh" data-id="${p.id}">Récupérer la Scheda tecnica</button>`:`<span class="tech">${/lefroy brooks/i.test(p.manufacturer||"")?"Fiche technique Lefroy à récupérer":"Fiche technique à récupérer"}</span>`}`}${installationGuideHref(p)?`<a target="_blank" href="${esc(installationGuideHref(p))}">Notice installation ↗</a><label class="drawing-toggle"><input type="checkbox" class="install-check" data-id="${p.id}" ${p.includeInstallationGuide?"checked":""}> Inclure la notice</label>`:""}${p.drawingUrl?`<a target="_blank" href="${p.drawingUrl}">${/zucchetti/i.test(p.manufacturer||"")?"Dessin technique p.3":p.manufacturer==="Alpi"?"Plan coté Alpi":p.manufacturer==="Catalano"?esc(p.drawingLabel||"Plan coté Catalano"):"Drawing 2D"} ↗</a>${["pdf","image"].includes(p.drawingType)?`<label class="drawing-toggle"><input type="checkbox" class="drawing-check" data-id="${p.id}" ${p.includeDrawing?"checked":""}> ${/zucchetti/i.test(p.manufacturer||"")?"Inclure le dessin p.3":/^(?:Alpi|Catalano)$/.test(p.manufacturer||"")?"Inclure le plan coté":"Inclure le drawing"}</label>`:`<span class="tech">DWG consultable, non intégrable au PDF</span>`}`:`<span class="tech">Drawing 2D à récupérer</span>`}${p.cadDrawingUrl?`<a target="_blank" href="${p.cadDrawingUrl}">Fichier 2D CAD ↗</a>`:""}${(!p.image && p.fallbackImage)?`<button class="tiny fallback-btn" data-id="${p.id}">Catalogue en secours</button>`:""}</div></div>
+        <div class="image-actions"><button class="tiny enrich-btn" data-id="${p.id}">${p.image?"Actualiser photo + documents":"Chercher photo + documents"}</button>${hotbathNeedsFinishFallback(p)?`<button class="tiny hotbath-web-selected" data-id="${p.id}">Chercher finition web</button>`:""}<a target="_blank" href="${p.resolvedManufacturerUrl||p.manufacturerUrl}">Fiche officielle ↗</a>${technicalSheetHref(p)?`<a target="_blank" class="technical-sheet-link" href="${technicalSheetHref(p)}">${p.customTechnicalSheet?"Fiche personnalisée":(/zucchetti/i.test(p.manufacturer||"")?"Fiche technique complète":"Fiche technique")} ↗</a>`:`${/^Ritmonio$/i.test(String(p.manufacturer||""))?`<button class="tiny ritmonio-tech-refresh" data-id="${p.id}">Récupérer la Scheda tecnica</button>`:`<span class="tech">${/lefroy brooks/i.test(p.manufacturer||"")?"Fiche technique Lefroy à récupérer":"Fiche technique à récupérer"}</span>`}`}${installationGuideHref(p)?`<a target="_blank" href="${esc(installationGuideHref(p))}">Notice installation ↗</a>`:""}${p.drawingUrl?`<a target="_blank" href="${p.drawingUrl}">${/zucchetti/i.test(p.manufacturer||"")?"Dessin technique p.3":p.manufacturer==="Alpi"?"Plan coté Alpi":p.manufacturer==="Catalano"?esc(p.drawingLabel||"Plan coté Catalano"):"Drawing 2D"} ↗</a>${["dwg","cad"].includes(p.drawingType)?`<span class="tech">DWG consultable, non intégrable au PDF</span>`:""}`:`<span class="tech">Drawing 2D à récupérer</span>`}${p.cadDrawingUrl?`<a target="_blank" href="${p.cadDrawingUrl}">Fichier 2D CAD ↗</a>`:""}${(!p.image && p.fallbackImage)?`<button class="tiny fallback-btn" data-id="${p.id}">Catalogue en secours</button>`:""}</div></div>
         <div class="room-product-controls">
         <div class="article-leadtime-panel article-dossier-panel">
           <label class="drawing-toggle article-dossier-toggle"><input type="checkbox" class="dossier-visibility-check" data-id="${p.id}" ${p.hideFromDossier?"":"checked"}> Afficher dans le dossier photo client</label>
@@ -4337,9 +4337,6 @@ function renderRoomsCore(){
      }
    };
  });
- $$(".drawing-check").forEach(ch=>ch.onchange=()=>{let p=state.selected.find(x=>x.id===ch.dataset.id);if(!p)return;p.includeDrawing=ch.checked;saveState();});
- $$(".techsheet-check").forEach(ch=>ch.onchange=()=>{let p=state.selected.find(x=>x.id===ch.dataset.id);if(!p)return;p.includeTechnicalSheet=ch.checked;saveState();});
- $$(".install-check").forEach(ch=>ch.onchange=()=>{let p=state.selected.find(x=>x.id===ch.dataset.id);if(!p)return;p.includeInstallationGuide=ch.checked;saveState();});
  $$(".dossier-visibility-check").forEach(ch=>ch.onchange=()=>{
    const p=state.selected.find(x=>x.id===ch.dataset.id);if(!p)return;
    p.hideFromDossier=!ch.checked;
@@ -4566,7 +4563,7 @@ function hydrateAlpiDocuments(){
         p.technicalSheetLabel=fields.technicalSheetLabel;changed=true;
       }
     }
-    // Existing choices and price snapshots stay intact; hydration just exposes checkboxes.
+    // Existing choices and price snapshots stay intact; hydration exposes the official documents.
     if(changed)renderRooms();
   }).catch(error=>console.warn("[Alpi documents]",error));
 }
@@ -4852,20 +4849,6 @@ function pdfPageImageProxyUrl(p,url,pageNumber=1,scale=1.8){
   }
   return `/api/pdf-page-image?${qs.toString()}`;
 }
-function technicalDocumentPage(r,p,url,label,no,pageNumber=1){
-  const page=Math.max(1,Number(pageNumber)||1);
-  const src=pdfPageImageProxyUrl(p,url,page,1.8);
-  return `<section class="page drawing-page">
-    <div class="pagehead"><div><h2>${esc(r.title)} · ${esc(label)}</h2><p>${esc(p.manufacturer)} ${esc(p.collection)}${state.showSupplierReferences!==false?` · ${esc(p.reference)}`:""}</p></div><div style="font-family:Georgia;color:var(--gold)">Hydropolis</div></div>
-    <div class="drawing-sheet">
-      <div class="drawing-meta"><div class="maker">${esc(p.manufacturer)} · ${esc(p.collection)}</div><div class="title">${esc(p.designation)}</div><div class="finish">${esc(p.finish)}</div>${state.showSupplierReferences!==false?`<div class="refsmall">Réf. ${esc(p.reference)}</div>`:""}</div>
-      <div class="drawing-visual"><img src="${src}" alt="${label} ${p.reference}" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><a class="drawing-pdf-fallback" href="${esc(url)}" target="_blank" rel="noopener" hidden>Ouvrir le document technique officiel ↗</a></div>
-    </div>
-    <div class="page-no">${no}</div><div class="bottom"></div>
-  </section>`;
-}
-
-
 function isRealSelectedProduct(p){
   if(!p || typeof p!=="object")return false;
   // Defensive exclusions: suggestions shown in the editor must never enter the client dossier
@@ -5725,75 +5708,6 @@ function buildDocument(){
      no=gallery.nextNo;
    });
 
-   // Optional official technical documents. Dedupe identical PDF/page pairs:
-   // for Zucchetti, page 3 of the technical PDF is also the technical drawing.
-   const emittedTechnicalDocs=new Set();
-
-   products.filter(p=>p.includeTechnicalSheet&&technicalSheetHref(p)&&technicalSheetIsPdf(p)).forEach(p=>{
-     const page=/zucchetti/i.test(p.manufacturer||"")
-       ?3
-       :Math.max(1,Number(p.technicalSheetPage||1));
-     const url=technicalSheetHref(p);
-     const key=`${url}|${page}`;
-     if(emittedTechnicalDocs.has(key))return;
-     emittedTechnicalDocs.add(key);
-     const label=/zucchetti/i.test(p.manufacturer||"")?"Dessin technique · page 3":"Fiche technique";
-     html+=technicalDocumentPage(r,p,url,label,no++,page);
-   });
-
-   // Optional official installation manuals.
-   products.filter(p=>p.includeInstallationGuide&&installationGuideHref(p)&&(p.installationGuideAsset?.file||/\.pdf(?:\?|$)/i.test(installationGuideHref(p)))).forEach(p=>{
-     const url=installationGuideHref(p);
-     const pages=window.HydroAmphoraTechnicalDocs?.pageCount(p,'installationGuide',url)||1;
-     for(let page=1;page<=pages;page++){
-       const key=`${url}|${page}`;
-       if(pages>1&&emittedTechnicalDocs.has(key))continue;
-       if(pages>1)emittedTechnicalDocs.add(key);
-       html+=technicalDocumentPage(r,p,url,pages===1?"Notice d’installation":`Notice d’installation · ${page}/${pages}`,no++,page);
-     }
-   });
-
-   // Optional technical drawing pages, one page per selected product.
-   products.filter(p=>p.includeDrawing&&p.drawingUrl&&["pdf","image"].includes(p.drawingType)).forEach(p=>{
-     const page=/zucchetti/i.test(p.manufacturer||"")
-       ?3
-       :Math.max(1,Number(p.drawingPage||1));
-     const key=`${p.drawingUrl}|${page}`;
-     if(emittedTechnicalDocs.has(key))return;
-     emittedTechnicalDocs.add(key);
-
-     const amphoraPages=window.HydroAmphoraTechnicalDocs?.pageCount(p,'drawing',p.drawingUrl)||1;
-     if(amphoraPages>1){
-       for(let n=1;n<=amphoraPages;n++){
-         const pageKey=`${p.drawingUrl}|${n}`;
-         if(n!==page&&emittedTechnicalDocs.has(pageKey))continue;
-         emittedTechnicalDocs.add(pageKey);
-         html+=technicalDocumentPage(r,p,p.drawingUrl,`Dessin technique · ${n}/${amphoraPages}`,no++,n);
-       }
-       return;
-     }
-
-     const hotbathJpg=isHotbathDrawingJpg(p);
-     const alpiLocal=p.manufacturer==="Alpi" && /^\/alpi-drawings\/[0-9a-f]{16}\.webp$/.test(p.alpiDrawingPreview||"") ? p.alpiDrawingPreview : "";
-     const drawingLocal=alpiLocal||window.HydroDornbrachtTechnicalDocs?.localPreview(p,p.drawingUrl,page);
-     const drawingSrc=drawingLocal||(p.drawingType==="pdf"
-       ?pdfPageImageProxyUrl(p,p.drawingUrl,page,1.8)
-       :(hotbathJpg?hotbathDrawingProxyUrl(p):(/^(?:data:|blob:|\/)/i.test(String(p.drawingUrl||""))?p.drawingUrl:`/api/image-proxy?url=${encodeURIComponent(p.drawingUrl)}`)));
-     const drawingFallback=hotbathJpg?p.drawingUrl:"";
-
-     const drawingTitle=/zucchetti/i.test(p.manufacturer||"")
-       ?"Dessin technique · page 3"
-       :(/hotbath|catalano/i.test(p.manufacturer||"")?"Dessin technique":"Drawing technique");
-
-     html+=`<section class="page drawing-page">
-       <div class="pagehead"><div><h2>${r.title} · ${drawingTitle}</h2><p>${p.manufacturer} ${p.collection}${state.showSupplierReferences!==false?` · ${p.reference}`:""}</p></div><div style="font-family:Georgia;color:var(--gold)">Hydropolis</div></div>
-       <div class="drawing-sheet">
-         <div class="drawing-meta"><div class="maker">${esc(p.manufacturer)} · ${esc(p.collection)}</div><div class="title">${esc(p.designation)}</div><div class="finish">${esc(p.finish)}</div>${state.showSupplierReferences!==false?`<div class="refsmall">Réf. ${esc(p.reference)}</div>`:""}</div>
-         <div class="drawing-visual"><img src="${drawingSrc}" ${drawingFallback?`data-drawing-fallback="${drawingFallback}" onerror="if(this.dataset.fallbackTried!=='1'){this.dataset.fallbackTried='1';this.src=this.dataset.drawingFallback}else{this.hidden=true;this.nextElementSibling.hidden=false}"`:`onerror="this.hidden=true;this.nextElementSibling.hidden=false"`} alt="${drawingTitle} ${p.reference}" referrerpolicy="no-referrer"><a class="drawing-pdf-fallback" href="${esc(p.drawingUrl)}" target="_blank" rel="noopener" hidden>Ouvrir le drawing officiel ↗</a></div>
-       </div>
-       <div class="page-no">${no++}</div><div class="bottom"></div>
-     </section>`;
-   });
  });
  html+=salespersonContactPage(no++);
  const quote=quotePages(no);
@@ -8004,8 +7918,6 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
         <label>Fiche technique — URL<input name="technicalUrl" type="url" placeholder="https://…" value="${/^https?:/i.test(p.technicalSheetUrl||'')?escF(p.technicalSheetUrl):''}"></label>
         <label>Notice — PDF<input name="noticePdf" type="file" accept=".pdf,application/pdf"><small>${escF(p.installationGuideAsset?.name||p.installationGuideLabel||'PDF facultatif · 10 Mo maximum')}</small></label>
         <label>Notice — URL<input name="noticeUrl" type="url" placeholder="https://…" value="${/^https?:/i.test(p.installationGuideUrl||'')?escF(p.installationGuideUrl):''}"></label>
-        <label class="free-check"><input name="includeTech" type="checkbox" ${!current||p.includeTechnicalSheet?'checked':''}> Inclure la fiche technique au dossier</label>
-        <label class="free-check"><input name="includeNotice" type="checkbox" ${!current||p.includeInstallationGuide?'checked':''}> Inclure la notice au dossier</label>
       </div><div class="free-total" aria-live="polite"></div></div>
       <div class="v1153-error" aria-live="polite"></div><footer><button type="button" class="btn ghost close-free">Annuler</button><button type="submit" class="btn primary">${current?'Enregistrer':'Ajouter l’article'}</button></footer>
     </form>`;
@@ -8035,10 +7947,9 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
         }else if(imageUrl){record.image=imageUrl;record.images=[imageUrl];record.pdfImage=imageUrl;record.pdfImages=[imageUrl];record.customImage=true;record.imageStatus='Photo personnalisée';}
         if(technicalUrl&&technicalUrl!==record.technicalSheetUrl){delete record.technicalSheetAsset;record.technicalSheetUrl=technicalUrl;record.technicalSheetType=/\.pdf(?:\?|$)/i.test(technicalUrl)?'pdf':'link';record.customTechnicalSheet=false;}
         if(noticeUrl&&noticeUrl!==record.installationGuideUrl){delete record.installationGuideAsset;record.installationGuideUrl=noticeUrl;}
-        record.includeTechnicalSheet=field('includeTech').checked;record.includeInstallationGuide=field('includeNotice').checked;
         saveState();
-        if(tech){await uploadTechnicalSheet(record,tech);record.includeTechnicalSheet=field('includeTech').checked;field('technicalPdf').value='';}
-        if(notice){await uploadNotice(record,notice);record.includeInstallationGuide=field('includeNotice').checked;field('noticePdf').value='';}
+        if(tech){await uploadTechnicalSheet(record,tech);field('technicalPdf').value='';}
+        if(notice){await uploadNotice(record,notice);field('noticePdf').value='';}
         if(!saveState())throw new Error('Le stockage local est plein. Le projet reste en mémoire ; enregistrez-le en ligne.');
         if(cloud.user)await saveCloudProject();
         renderRooms();renderSelection();renderMarginDashboard();closeEditor();
