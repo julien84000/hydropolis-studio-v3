@@ -18,3 +18,15 @@ Le projet et la présentation client prennent l’image du catalogue corresponda
 Le tarif inox imprime six codes sans le préfixe `PVD`. Le sélecteur les associe aux mêmes échantillons fabricant, sans exiger la présence d'un lien 3D. Le code de commande, le tarif et la remise ne changent pas.
 
 Pour le bec mural Bliss 176 `IT 1E63 … ZZ ZZ`, la photo inox fabricant est servie localement. Six images PVD sont rendues par Studio avec le [GLB public exact Treemme](https://configuratore.rubinetterie3m.it/models/IT1E63ISZZZZ.glb), les valeurs et textures du [nuancier 3D fabricant](https://configuratore.rubinetterie3m.it/materials.php) et une lumière studio. Elles portent la mention « Rendu 3D d’après le modèle et la finition Treemme », y compris dans la présentation client, et ne sont pas présentées comme des photographies. Le GLB et son lecteur ne sont pas chargés dans l’application. La variante HF n’est pas assimilée au bec standard.
+
+## 11.64.136 : audit de tout Treemme, simulation et plans cotés
+
+`node scripts/audit-treemme-media.cjs [rapport.json]` recense les 14 306 références des 49 collections et familles, en distinguant image de la référence, simulation éligible, illustration et absence de photo. Les champs non renseignés ne sont pas interprétés comme une indisponibilité chez Treemme.
+
+Les photos recadrées viennent du catalogue fabricant fourni. Une référence avec la mauvaise manette (ex. Romantica VE au lieu de PV) ne confirme pas un visuel. Les photos groupées K_ et R_ de Kea illustrent seulement la forme et la famille de manette (marbre ou cristal) ; elles ne sont ni simulées ni copiées dans la présentation client comme si elles montraient la finition sélectionnée. À défaut de photo, on peut afficher un plan coté, identifié comme tel.
+
+« Simuler la finition » n’est proposé que pour une photo vérifiée du même modèle (montage, dimensions et manette inchangés), avec une couleur extraite du nuancier public du configurateur Treemme. Le résultat est facultatif et réversible, indiqué « Simulation de finition · rendu indicatif non contractuel ». Les photos exactes et personnalisées sont prioritaires. Le simulateur reprend le détourage Hotbath, refuse les images sur lesquelles il ne peut pas isoler le produit et ne reçoit qu’une référence catalogue, jamais une URL. Les rendus sont calculés un par un et mis en cache dans une taille limitée.
+
+L’export technique utilise désormais les champs `drawings` du manifeste et les recadrages statiques WebP du catalogue. Ce sont des plans cotés, pas des fiches complètes. Les fiches fabricant et notices existantes ainsi que les plans ajoutés manuellement sont conservés. Les images rangées dans les packs ne contiennent ni tableau de prix ni pages entières du catalogue.
+
+Les cinq références de pièces de rechange 8200 illustrées seulement par un pictogramme constructeur sont signalées comme telles et sans simulation. La ligne importée `ITRTBR394SZ64` est isolée : la page 615 imprime `IT RTBR 394 SZ` puis le prix 640,00 €, pas un suffixe « 64 ». Ne pas associer un visuel de substitution à ce code ni modifier ce tarif dans cette mise à jour des médias.

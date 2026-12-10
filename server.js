@@ -3968,6 +3968,7 @@ app.post("/api/hotbath-web-image",async(req,res)=>{
 
 app.use("/api/alpi-finish-simulation",requestLimit(24,60*1000));
 require("./alpi-finish-server")(app,{assertPublicHttpUrl});
+require("./treemme-finish-server").install(app,{publicDir:path.join(__dirname,"public"),safeRemoteGet,requestLimit});
 
 app.get("/api/finish-simulation",async(req,res)=>{
   const url=String(req.query.url||"");
