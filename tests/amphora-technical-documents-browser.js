@@ -17,7 +17,8 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   const auth=await (await fetch(base+'/api/auth/setup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Test Amphora',username:'amphora-test',password:'isolated-amphora-test-password'})})).json();
   assert.ok(auth.token);
   const payload={project:{name:'Projet Amphora test'},rooms:[{id:'room',title:'Salle de bains de test',manual:[]}],selected:[
-   {id:'re044',roomId:'room',manufacturer:'Amphora',reference:'RE044.BS',designation:'Siphon pour lavabo',collection:'REEL',finish:'Acier brossé',price:100,qty:1,includeDrawing:true,drawingType:'image',drawingUrl:'https://www.amphoradesign.it/prodotto/re044/#content'}
+   {id:'re044',roomId:'room',manufacturer:'Amphora',reference:'RE044.BS',designation:'Siphon pour lavabo',collection:'REEL',finish:'Acier brossé',price:100,qty:1,includeDrawing:true,drawingType:'image',drawingUrl:'https://www.amphoradesign.it/prodotto/re044/#content',installationGuideUrl:'https://www.amphoradesign.it/prodotto/re044/#content'},
+   {id:'re002l',roomId:'room',manufacturer:'Amphora',reference:'RE002L.EXT.BS',designation:'Mitigeur mural bec long',collection:'REEL',finish:'Acier brossé',price:100,qty:1,installationGuideUrl:'https://www.amphoradesign.it/prodotto/re002l/#content'}
   ]};
   const created=await (await fetch(base+'/api/projects',{method:'POST',headers:{Authorization:'Bearer '+auth.token,'Content-Type':'application/json'},body:JSON.stringify({name:'Projet Amphora test',data:payload})})).json();
   assert.ok(created.project?.id);
@@ -30,7 +31,11 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   await page.evaluate(()=>showView('project'));
   await page.locator('a[href*="RE044TD.pdf"]').waitFor();
   await page.route(/https:\/\/www\.amphoradesign\.it\//,route=>route.abort());
-  await page.route('**/api/technical-export-pdf?*',route=>route.abort());
+  const attemptedNoticeRequests=[];
+  await page.route('**/api/technical-export-pdf?*',route=>{
+   if(decodeURIComponent(route.request().url()).includes('ISTRUZIONI'))attemptedNoticeRequests.push(route.request().url());
+   return route.abort();
+  });
   const event=page.waitForEvent('download');
   await page.locator('#projectTechnicalPdfBtn').click();
   const pdfPath=path.join(dir,'technique.pdf');
@@ -38,8 +43,13 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   const txt=execFileSync('pdftotext',['-layout',pdfPath,'-'],{encoding:'utf8'});
   assert.match(txt,/RE044\.BS/);
   assert.match(txt,/Notice de pose.*p\. 3 à 4/);
+  assert.match(txt,/Plan coté.*Non intégré/);
+  assert.match(txt,/Notice de pose.*p\. 5 à 12/);
+  assert.match(txt,/concerne uniquement le document indiqué/);
+  assert.deepEqual(attemptedNoticeRequests,[]);
+  assert.match(execFileSync('pdfinfo',[pdfPath],{encoding:'utf8'}),/^Pages:\s+12$/m);
   await page.evaluate(()=>{showView('preview');buildDocument();});
   assert.equal(await page.locator('.drawing-page').count(),0);
-  console.log('Amphora : plan et notice complète dans le PDF technique séparé.');
+  console.log('Amphora : deux notices complètes hors réseau, et libellé précis si le plan manque.');
  }finally{await browser?.close();server.kill();fs.rmSync(dir,{recursive:true,force:true});}
 })().catch(err=>{console.error(err);process.exitCode=1;});

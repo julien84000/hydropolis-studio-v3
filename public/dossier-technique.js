@@ -9,7 +9,7 @@
   const labels={drawing:'Plan coté',sheet:'Fiche technique',notice:'Notice de pose'};
   const clean=(v,n=240)=>String(v??'').replace(/[\x00-\x1f\x7f]/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
   const pageNumber=n=>Number.isSafeInteger(Number(n))&&Number(n)>0?Number(n):1;
-  function collect(state,{isProduct=()=>true,drawingPages=()=>1,localPages=()=>[]}={}){
+  function collect(state,{isProduct=()=>true,drawingPages=()=>1,localPages=()=>[],preferLocal=()=>false}={}){
     const groups=new Map();
     for(const p of state.selected||[]){
       if(!p||!isProduct(p))continue;
@@ -22,7 +22,10 @@
         file:clean(p.customTechnicalSheet&&p.technicalSheetAsset?.file||'',255),type:'pdf',pages:null});
       if(p.installationGuideUrl||p.installationGuideAsset?.file)docs.push({kind:'notice',url:clean(p.installationGuideUrl,4096),
         file:clean(p.installationGuideAsset?.file,255),type:'pdf',pages:null});
-      for(const doc of docs)doc.fallbackPages=doc.file?[]:localPages(p,doc);
+      for(const doc of docs){
+        doc.fallbackPages=doc.file?[]:localPages(p,doc);
+        doc.preferLocal=!!doc.fallbackPages.length&&preferLocal(p,doc);
+      }
       const id=String(p.roomId??'');
       if(!groups.has(id))groups.set(id,[]);
       groups.get(id).push({designation:clean(p.designation||p.label||'Article'),manufacturer:clean(p.manufacturer,100),
@@ -179,7 +182,8 @@
         pg=out.addPage(A4);sheets.push(pg);base(pg,sheets.length===1?'Dossier technique':'Sommaire · suite');
         y=text(pg,model.project,44,727,{font:bold,size:22})-14;
         if(sheets.length===1){
-          y=text(pg,model.itemCount+' article(s)  ·  '+success+' document(s) intégré(s)'+(missing.length?'  ·  '+missing.length+' document(s) indisponible(s)':'')+(undocumented?'  ·  '+undocumented+' article(s) sans document':''),44,y,{size:10,color:missing.length?amber:muted})-14;
+          y=text(pg,model.itemCount+' article(s)  ·  '+success+' document(s) intégré(s)'+(missing.length?'  ·  '+missing.length+' document(s) non intégré(s)':'')+(undocumented?'  ·  '+undocumented+' article(s) sans document':''),44,y,{size:10,color:missing.length?amber:muted})-14;
+          if(missing.length)y=text(pg,'« Non intégré » concerne uniquement le document indiqué, pas les autres documents de l’article.',44,y,{size:9,color:muted})-12;
         }
         prev=null;
       }
@@ -195,9 +199,9 @@
         }
         y=text(pg,item.designation,44,y,{font:bold,size:11});
         if(meta(item))y=text(pg,meta(item),44,y,{size:9,color:muted});
-        if(!records.length)y=text(pg,'Aucun document technique disponible',55,y,{size:9,color:muted});
+        if(!records.length)y=text(pg,'Aucun document technique associé à cet article',55,y,{size:9,color:muted});
         for(const r of records){
-          const pages=r.missing?'Indisponible':r.start===r.end?'p. '+(r.start+offset):'p. '+(r.start+offset)+' à '+(r.end+offset);
+          const pages=r.missing?'Non intégré':r.start===r.end?'p. '+(r.start+offset):'p. '+(r.start+offset)+' à '+(r.end+offset);
           const color=r.missing?amber:ink;
           text(pg,r.label,55,y,{size:9,color});
           pg.drawText(pages,{x:551-regular.widthOfTextAtSize(pages,9),y,font:regular,size:9,color});

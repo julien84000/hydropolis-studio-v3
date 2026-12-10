@@ -40,7 +40,7 @@ const catalog=require('../public/catalog_catalano.json');
   const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#exportsTechnicalPdfBtn').click()]);
   const output=path.join(dir,'dossier.pdf');await download.saveAs(output);
   const text=execFileSync('pdftotext',['-layout',output,'-'],{encoding:'utf8'});
-  assert.match(text,new RegExp(sku));assert.match(text,/Fiche technique.*p\. \d/);assert.doesNotMatch(text,/Fiche technique.*Indisponible/);
+  assert.match(text,new RegExp(sku));assert.match(text,/Fiche technique.*p\. \d/);assert.doesNotMatch(text,/Fiche technique.*Non intégré/);
   assert(fetched);
   console.log('Official Catalano sheet opens from the project and is included without selection in the technical PDF:',sku);
  }finally{if(browser)await browser.close();server.kill();fs.rmSync(dir,{recursive:true,force:true});}

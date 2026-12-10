@@ -11,6 +11,10 @@ function officialPdf(value){
  const u=officialUrl(value);
  return !!u&&u.pathname.startsWith('/wp-content/uploads/')&&/\.pdf$/i.test(u.pathname);
 }
+function sameDocument(left,right){
+ const a=officialUrl(left),b=officialUrl(right);
+ return !!a&&!!b&&a.pathname===b.pathname;
+}
 function download(row,label){
  if(!row||!officialPdf(row[0]))return null;
  return {url:row[0],pages:Math.max(1,Math.min(100,Number(row[1])||1)),type:'pdf',page:1,label,source:'amphora-official-product-download'};
@@ -30,7 +34,9 @@ function hydrate(products){
   }else if(!docs.drawing&&broken){
    Object.assign(p,{drawingUrl:'',drawingType:'',drawingLabel:''});
   }
-  if(docs.installationGuide&&!p.installationGuideAsset?.file&&!p.installationGuideUrl){
+  const savedGuide=officialUrl(p.installationGuideUrl);
+  const oldProductLink=savedGuide&&/^\/prodotto\//i.test(savedGuide.pathname)&&!officialPdf(p.installationGuideUrl);
+  if(docs.installationGuide&&!p.installationGuideAsset?.file&&(!p.installationGuideUrl||oldProductLink)){
    Object.assign(p,{installationGuideUrl:docs.installationGuide.url,installationGuideLabel:docs.installationGuide.label});
   }
  }
@@ -38,15 +44,28 @@ function hydrate(products){
 function pageCount(p,field,url){
  if(!/^amphora$/i.test(String(p?.manufacturer||'')))return 1;
  const item=lookup(p.reference||p.base)[field];
- return item?.url===url?item.pages:1;
+ return sameDocument(item?.url,url)?item.pages:1;
 }
-function localPreview(p,url,page){
- if(!/^amphora$/i.test(String(p?.manufacturer||''))||referenceBase(p.reference||p.base)!=='RE044')return '';
- const docs=lookup(p.reference||p.base);
- const n=Number(page);
- if(docs.drawing?.url===url&&n===1)return '/amphora-docs/re044-plan-1.webp';
- if(docs.installationGuide?.url===url&&(n===1||n===2))return '/amphora-docs/re044-guide-'+n+'.webp';
+function preparedGuide(p,url){
+ if(!/^amphora$/i.test(String(p?.manufacturer||''))||p.installationGuideAsset?.file)return [];
+ const ref=referenceBase(p.reference||p.base), guide=lookup(ref).installationGuide;
+ if(!sameDocument(guide?.url,url))return [];
+ const group=groupFor(ref,guide.url);
+ if(!group)return [];
+ return Array.from({length:guide.pages},(_,i)=>'/amphora-docs/'+group+'-guide-'+(i+1)+'.webp');
+}
+function groupFor(ref,url){
+ if(ref==='RE044'&&sameDocument(url,'https://www.amphoradesign.it/wp-content/uploads/2025/06/ISTRUZIONI-RE044-R1.pdf'))return 're044';
+ if(['RE002','RE002L','RE003','RE003L','RE012','RE012L'].includes(ref)&&
+    sameDocument(url,'https://www.amphoradesign.it/wp-content/uploads/2024/06/ISTRUZIONI-RE002-R1.pdf'))return 're002';
  return '';
 }
-return {referenceBase,lookup,hydrate,pageCount,officialPdf,localPreview};
+function localPreview(p,url,page){
+ if(!/^amphora$/i.test(String(p?.manufacturer||'')))return '';
+ const docs=lookup(p.reference||p.base), n=Number(page);
+ if(referenceBase(p.reference||p.base)==='RE044'&&sameDocument(docs.drawing?.url,url)&&n===1)return '/amphora-docs/re044-plan-1.webp';
+ return preparedGuide(p,url)[n-1]||'';
+}
+
+return {referenceBase,lookup,hydrate,pageCount,officialPdf,localPreview,preparedGuide};
 });
