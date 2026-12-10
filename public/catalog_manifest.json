@@ -1,5 +1,5 @@
 {
-  "total": 110951,
+  "total": 123829,
   "chunks": [
     {
       "file": "amphora_catalog.json",
@@ -193,8 +193,8 @@
     },
     {
       "file": "catalog_treemme.json.gz",
-      "label": "Treemme · Accessoires, cuisine et encastrement",
-      "count": 1428
+      "label": "Treemme · Général et inox 2026",
+      "count": 14306
     }
   ],
   "manufacturersManifest": "manufacturers_manifest.json",
