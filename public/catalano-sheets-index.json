@@ -1,0 +1,523 @@
+{
+  "schema": 1,
+  "references": {
+    "0120310001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_30x38_01%202031%201001_EN.pdf",
+      "reference": "0120311001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-30/",
+      "match": "listed-variant"
+    },
+    "0120310021": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_30x38_01%202031%201001_EN.pdf",
+      "reference": "0120311001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-30/",
+      "match": "listed-variant"
+    },
+    "0120310022": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_30x38_01%202031%201001_EN.pdf",
+      "reference": "0120311001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-30/",
+      "match": "listed-variant"
+    },
+    "0120310023": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_30x38_01%202031%201001_EN.pdf",
+      "reference": "0120311001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-30/",
+      "match": "listed-variant"
+    },
+    "0120310029": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_30x38_01%202031%201001_EN.pdf",
+      "reference": "0120311001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-30/",
+      "match": "listed-variant"
+    },
+    "0120311001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_30x38_01%202031%201001_EN.pdf",
+      "reference": "0120311001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-30/",
+      "match": "exact"
+    },
+    "0120311021": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_30x38_01%202031%201001_EN.pdf",
+      "reference": "0120311001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-30/",
+      "match": "listed-variant"
+    },
+    "0120311022": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_30x38_01%202031%201001_EN.pdf",
+      "reference": "0120311001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-30/",
+      "match": "listed-variant"
+    },
+    "0120311023": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_30x38_01%202031%201001_EN.pdf",
+      "reference": "0120311001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-30/",
+      "match": "listed-variant"
+    },
+    "0120311029": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_30x38_01%202031%201001_EN.pdf",
+      "reference": "0120311001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-30/",
+      "match": "listed-variant"
+    },
+    "0120500001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_50x50_01%202050%201001_EN.pdf",
+      "reference": "0120501001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-50x50/",
+      "match": "listed-variant"
+    },
+    "0120501001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_50x50_01%202050%201001_EN.pdf",
+      "reference": "0120501001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-50x50/",
+      "match": "exact"
+    },
+    "0120600001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_60x50_01%202060%201001_EN.pdf",
+      "reference": "0120601001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-60x50/",
+      "match": "listed-variant"
+    },
+    "0120601001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_60x50_01%202060%201001_EN.pdf",
+      "reference": "0120601001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-60x50/",
+      "match": "exact"
+    },
+    "0120750001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_75x50_01%202075%201001_EN.pdf",
+      "reference": "0120751001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-75x50/",
+      "match": "listed-variant"
+    },
+    "0120751001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_75x50_01%202075%201001_EN.pdf",
+      "reference": "0120751001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-75x50/",
+      "match": "exact"
+    },
+    "0120780001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_75x50_01%202078%201001_EN.pdf",
+      "reference": "0120781001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-75x50-right-basin/",
+      "match": "listed-variant"
+    },
+    "0120781001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_75x50_01%202078%201001_EN.pdf",
+      "reference": "0120781001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-75x50-right-basin/",
+      "match": "exact"
+    },
+    "0120790001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_75x50_01%202079%201001_EN.pdf",
+      "reference": "0120791001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-75x50-left-basin/",
+      "match": "listed-variant"
+    },
+    "0120791001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_75x50_01%202079%201001_EN.pdf",
+      "reference": "0120791001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-75x50-left-basin/",
+      "match": "exact"
+    },
+    "0121000001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_100x50_01%202100%201001_EN.pdf",
+      "reference": "0121001001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-100x50/",
+      "match": "listed-variant"
+    },
+    "0121001001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_100x50_01%202100%201001_EN.pdf",
+      "reference": "0121001001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-100x50/",
+      "match": "exact"
+    },
+    "0121002001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_100x50_01%202100%201001_EN.pdf",
+      "reference": "0121001001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-100x50/",
+      "match": "listed-variant"
+    },
+    "0121010001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_100x50_01%202101%201001_EN.pdf",
+      "reference": "0121011001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-100x50-side-tops/",
+      "match": "listed-variant"
+    },
+    "0121011001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_100x50_01%202101%201001_EN.pdf",
+      "reference": "0121011001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-100x50-side-tops/",
+      "match": "exact"
+    },
+    "0121030001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_100x50_01%202103%201001_EN.pdf",
+      "reference": "0121031001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-100x50-right-basin/",
+      "match": "listed-variant"
+    },
+    "0121031001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_100x50_01%202103%201001_EN.pdf",
+      "reference": "0121031001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-100x50-right-basin/",
+      "match": "exact"
+    },
+    "0121040001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_100x50_01%202104%201001_EN.pdf",
+      "reference": "0121041001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-100x50-left-basin/",
+      "match": "listed-variant"
+    },
+    "0121041001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_100x50_01%202104%201001_EN.pdf",
+      "reference": "0121041001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-100x50-left-basin/",
+      "match": "exact"
+    },
+    "0121260001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_125x50_01%202126%201001_EN.pdf",
+      "reference": "0121261001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-125x50-side-tops/",
+      "match": "listed-variant"
+    },
+    "0121261001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_125x50_01%202126%201001_EN.pdf",
+      "reference": "0121261001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-125x50-side-tops/",
+      "match": "exact"
+    },
+    "0121270001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_125x50_01%202127%202001_EN.pdf",
+      "reference": "0121272001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-125x50-double-basin/",
+      "match": "listed-variant"
+    },
+    "0121272001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_125x50_01%202127%202001_EN.pdf",
+      "reference": "0121272001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-125x50-double-basin/",
+      "match": "exact"
+    },
+    "0121520001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_150x50_01%202152%202001_EN.pdf",
+      "reference": "0121522001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-150x50-double-basin/",
+      "match": "listed-variant"
+    },
+    "0121522001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_150x50_01%202152%202001_EN.pdf",
+      "reference": "0121522001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-150x50-double-basin/",
+      "match": "exact"
+    },
+    "0122250001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_25x25_h12_01%202225%200001_EN.pdf",
+      "reference": "0122250001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-25x25/",
+      "match": "exact"
+    },
+    "0122250021": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_25x25_h12_01%202225%200001_EN.pdf",
+      "reference": "0122250001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-25x25/",
+      "match": "listed-variant"
+    },
+    "0122250022": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_25x25_h12_01%202225%200001_EN.pdf",
+      "reference": "0122250001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-25x25/",
+      "match": "listed-variant"
+    },
+    "0122250023": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_25x25_h12_01%202225%200001_EN.pdf",
+      "reference": "0122250001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-25x25/",
+      "match": "listed-variant"
+    },
+    "0122250029": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_25x25_h12_01%202225%200001_EN.pdf",
+      "reference": "0122250001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-25x25/",
+      "match": "listed-variant"
+    },
+    "0122250032": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_25x25_h12_01%202225%200001_EN.pdf",
+      "reference": "0122250001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-25x25/",
+      "match": "listed-variant"
+    },
+    "0122320001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_32_h_12_01%202232%200001_EN.pdf",
+      "reference": "0122320001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-32/",
+      "match": "exact"
+    },
+    "0122320021": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_32_h_12_01%202232%200001_EN.pdf",
+      "reference": "0122320001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-32/",
+      "match": "listed-variant"
+    },
+    "0122320022": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_32_h_12_01%202232%200001_EN.pdf",
+      "reference": "0122320001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-32/",
+      "match": "listed-variant"
+    },
+    "0122320023": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_32_h_12_01%202232%200001_EN.pdf",
+      "reference": "0122320001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-32/",
+      "match": "listed-variant"
+    },
+    "0122320029": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_32_h_12_01%202232%200001_EN.pdf",
+      "reference": "0122320001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-32/",
+      "match": "listed-variant"
+    },
+    "0122320032": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_32_h_12_01%202232%200001_EN.pdf",
+      "reference": "0122320001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-32/",
+      "match": "listed-variant"
+    },
+    "0122500001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_50x35_h_12_01%202250%200001_EN.pdf",
+      "reference": "0122500001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-50x35-sit-on/",
+      "match": "exact"
+    },
+    "0122500021": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_50x35_h_12_01%202250%200001_EN.pdf",
+      "reference": "0122500001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-50x35-sit-on/",
+      "match": "listed-variant"
+    },
+    "0122500022": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_50x35_h_12_01%202250%200001_EN.pdf",
+      "reference": "0122500001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-50x35-sit-on/",
+      "match": "listed-variant"
+    },
+    "0122600001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_60x35_h_12_01%202260%200001_EN.pdf",
+      "reference": "0122600001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-60x35-sit-on/",
+      "match": "exact"
+    },
+    "0122600021": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_60x35_h_12_01%202260%200001_EN.pdf",
+      "reference": "0122600001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-60x35-sit-on/",
+      "match": "listed-variant"
+    },
+    "0122600022": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_60x35_h_12_01%202260%200001_EN.pdf",
+      "reference": "0122600001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-60x35-sit-on/",
+      "match": "listed-variant"
+    },
+    "0122700001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_70x35_h_12_01%202270%200001_EN.pdf",
+      "reference": "0122700001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-70x35/",
+      "match": "exact"
+    },
+    "0122700021": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_70x35_h_12_01%202270%200001_EN.pdf",
+      "reference": "0122700001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-70x35/",
+      "match": "listed-variant"
+    },
+    "0122700022": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_70x35_h_12_01%202270%200001_EN.pdf",
+      "reference": "0122700001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-70x35/",
+      "match": "listed-variant"
+    },
+    "0123250001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_25_h12_01%202325%200001_EN.pdf",
+      "reference": "0123250001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-25/",
+      "match": "exact"
+    },
+    "0123250021": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_25_h12_01%202325%200001_EN.pdf",
+      "reference": "0123250001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-25/",
+      "match": "listed-variant"
+    },
+    "0123250022": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_25_h12_01%202325%200001_EN.pdf",
+      "reference": "0123250001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-25/",
+      "match": "listed-variant"
+    },
+    "0123250023": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_25_h12_01%202325%200001_EN.pdf",
+      "reference": "0123250001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-25/",
+      "match": "listed-variant"
+    },
+    "0123250029": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_25_h12_01%202325%200001_EN.pdf",
+      "reference": "0123250001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-25/",
+      "match": "listed-variant"
+    },
+    "0123250032": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_25_h12_01%202325%200001_EN.pdf",
+      "reference": "0123250001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-25/",
+      "match": "listed-variant"
+    },
+    "0123400001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_40_h_13_01%202340%200001_EN.pdf",
+      "reference": "0123400001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-40/",
+      "match": "exact"
+    },
+    "0123400021": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_40_h_13_01%202340%200001_EN.pdf",
+      "reference": "0123400001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-40/",
+      "match": "listed-variant"
+    },
+    "0123400022": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_40_h_13_01%202340%200001_EN.pdf",
+      "reference": "0123400001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-40/",
+      "match": "listed-variant"
+    },
+    "0123450001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_45_h_13_01%202345%200001_EN.pdf",
+      "reference": "0123450001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-45/",
+      "match": "exact"
+    },
+    "0123450021": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_45_h_13_01%202345%200001_EN.pdf",
+      "reference": "0123450001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-45/",
+      "match": "listed-variant"
+    },
+    "0123450022": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_45_h_13_01%202345%200001_EN.pdf",
+      "reference": "0123450001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-45/",
+      "match": "listed-variant"
+    },
+    "0124610001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_60x37_01%202461%200001_EN.pdf",
+      "reference": "0124610001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-60x37-inset-undercounter/",
+      "match": "exact"
+    },
+    "0124610021": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_60x37_01%202461%200001_EN.pdf",
+      "reference": "0124610001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-60x37-inset-undercounter/",
+      "match": "listed-variant"
+    },
+    "0124810001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_80x37_01%202481%200001_EN.pdf",
+      "reference": "0124810001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-80x37/",
+      "match": "exact"
+    },
+    "0124810021": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_80x37_01%202481%200001_EN.pdf",
+      "reference": "0124810001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-80x37/",
+      "match": "listed-variant"
+    },
+    "0126550001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_55x47_01%202655%201001_EN.pdf",
+      "reference": "0126551001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-55-seminset/",
+      "match": "listed-variant"
+    },
+    "0126551001": {
+      "url": "https://www.ceramicacatalano.it/download-cms/schede-tecniche/Zero/Zero_55x47_01%202655%201001_EN.pdf",
+      "reference": "0126551001",
+      "collection": "Zero",
+      "productPage": "https://www.catalano.it/en/products/washbasins/zero-55-seminset/",
+      "match": "exact"
+    }
+  }
+}

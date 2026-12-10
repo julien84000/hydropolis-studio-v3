@@ -20,7 +20,8 @@ function entry(p){
  const maker=p.manufacturer, ref=p.reference;
  if(maker==='Catalano'){
   const d=catalano.lookup(p);
-  if(d?.source.includes('/schede-tecniche/'))return ['fiche_index_verifie',d.source];
+  const sheet=catalano.lookupTechnicalSheet(p);
+  if(sheet)return ['fiche_index_verifie',sheet];
   if(d)return ['plan_ou_notice_seulement',d.source];
  }
  if(maker==='Dornbracht'){
@@ -42,7 +43,7 @@ function entry(p){
 }
 const csv=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
 (async()=>{
- await catalano.load(async()=>({ok:true,json:()=>read('catalano-drawings-index.json')}));
+ await catalano.load(async url=>({ok:true,json:()=>read(path.basename(url))}));
  const entries=new Map();
  for(const x of manifest.chunks){
   if(!/^[a-z0-9_.-]+$/i.test(x.file))throw Error('Nom de catalogue invalide');
