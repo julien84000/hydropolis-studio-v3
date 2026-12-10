@@ -27,7 +27,7 @@
    bucket.get(key).push(p);
   }
   return [...bucket.entries()].map(([key,rows])=>({key,rows,label:rows[0].designation,code:rows[0].base||rows[0].reference,
-    picture:rows.find(p=>p.imageFinishMatch==='exact'&&p.image)||rows.find(p=>p.image)||null
+    picture:rows.find(p=>p.imageFinishMatch==='exact'&&p.image)||rows.find(p=>p.image)||rows.find(p=>p.drawingUrl)||null
   })).sort((a,b)=>sort(a.label,b.label)||sort(a.code,b.code)||sort(a.key,b.key));
  }
  function priceFor(row,choice){
@@ -75,7 +75,7 @@
   return [...cards.values()].sort((a,b)=>sort(a.name,b.name));
  }
 
- const safeLink=u=>{try{const p=new URL(u);return p.protocol==='https:'&&['www.rubinetterie3m.it','configuratore.rubinetterie3m.it'].includes(p.hostname)?p.href:'';}catch{return '';}};
+ const safeLink=u=>{if(typeof u==='string'&&/^\/treemme\/drawings\/[a-f0-9]{16}\.webp$/.test(u))return u;try{const p=new URL(u);return p.protocol==='https:'&&['www.rubinetterie3m.it','configuratore.rubinetterie3m.it'].includes(p.hostname)?p.href:'';}catch{return '';}};
  function open(source,{seed=null,onAdd}={}){
   const rows=source.filter(p=>p?.manufacturer==='Treemme');
   if(!rows.length||typeof document==='undefined')return null;
@@ -83,11 +83,15 @@
   const el=document.createElement('dialog');el.id='treemme-configurateur';el.className='tm-dialog';el.setAttribute('aria-label','Configurateur Treemme');
   const st={range:seed?.treemmeTariff||'',collection:seed?.collection||'',category:seed?.category||'',model:seed?modelKey(seed):'',
     finish:seed?.finishCode||'',handle:seed?.treemmeHandleCode||'',body:'',search:'',page:0};
+  const simulation=(window.HydroTreemmeMedia||{}), previews=new Map();
+  let activePreview='', requestedPreview='';
   const get=(k,v)=>el.querySelector(`[data-tm="${k}"]`)?.value??v;
   const picture=(p,showLabel=true,exactOnly=false)=>{
    if(exactOnly&&p?.imageFinishMatch!=='exact')return '<div class="tm-empty">Visuel de la finition non disponible</div>';
    const u=safeImage(p?.image);
-   return u?`<img src="${esc(u)}" ${!exactOnly&&safeImage(p.treemmeImageFallback)?`data-fallback="${esc(safeImage(p.treemmeImageFallback))}"`:""} loading="lazy" decoding="async" alt="">${showLabel?`<small>${p.imageFinishMatch==='exact'?(p.treemmeImageKind==='render'?'Rendu officiel de la finition':p.treemmeImageKind==='model-render'?'Rendu 3D d’après le modèle et la finition Treemme':'Photo fabricant de la référence'):'Même modèle · finition illustrative'}</small>`:''}`:'<div class="tm-empty">Visuel non disponible</div>';
+   if(!u&&/^\/treemme\/drawings\/[a-f0-9]{16}\.webp$/.test(p?.drawingUrl||''))
+    return `<img src="${esc(p.drawingUrl)}" loading="lazy" decoding="async" alt="Plan coté"> <small>Plan coté fabricant · pas de photo vérifiée</small>`;
+   return u?`<img src="${esc(u)}" ${!exactOnly&&safeImage(p.treemmeImageFallback)?`data-fallback="${esc(safeImage(p.treemmeImageFallback))}"`:""} loading="lazy" decoding="async" alt="">${(showLabel||p.treemmeImageKind==='pictogram')?`<small>${p.imageFinishMatch==='exact'?(p.treemmeImageKind==='render'?'Rendu officiel de la finition':p.treemmeImageKind==='model-render'?'Rendu 3D d’après le modèle et la finition Treemme':'Photo fabricant de la référence'):p.treemmeImageKind==='pictogram'?'Pictogramme fabricant · pas de photo':p.treemmeImageKind==='handle-illustration'?'Même modèle · manette et finition illustratives':'Même modèle · finition illustrative'}</small>`:''}`:'<div class="tm-empty">Visuel non disponible</div>';
   };
   const select=(key,label,list,current,empty)=>{
    return `<label class="tm-field"><span>${label}</span><select data-tm="${key}"><option value="">${empty}</option>${list.map(([v,t])=>`<option value="${esc(v)}" ${v===current?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
@@ -119,11 +123,19 @@
    const handles=names(byFinish,p=>p.treemmeHandleCode||'');
    const chosen=byFinish.find(p=>handles.length?p.treemmeHandleCode===st.handle:!p.treemmeHandleCode);
    const calc=priceFor(chosen,st.body);
+   const previewUrl=simulation.simulationUrl?.(chosen)||'';
+   const simulated=!!previewUrl&&activePreview===chosen.reference;
+   const previewStatus=chosen?previews.get(chosen.reference):'';
+   const preview=simulated?`<img src="${esc(previewUrl)}" alt="${esc(chosen.designation)}"><small>${esc(simulation.simulationNote)}</small>`:
+    picture(chosen||m?.picture,true,!!st.finish&&!chosen);
+   const selectedRef=chosen?.reference||'';
+   if(requestedPreview&&requestedPreview!==selectedRef)requestedPreview='';
+   if(activePreview&&activePreview!==selectedRef)activePreview='';
    const finishOptions=m?names(m.rows,p=>p.finishCode).map(code=>{
     const p=m.rows.find(p=>p.finishCode===code);
     return [code,p.finish.split(' · manette')[0]+' ('+code+')'];
    }):[];
-   const links=chosen?[['Fiche technique',chosen.technicalSheetUrl],['Notice de pose',chosen.installationGuideUrl],['Voir sur le site Treemme',chosen.manufacturerUrl],['Ouvrir le modèle 3D Treemme',chosen.treemmeOfficialViewerUrl||chosen.treemmeConfiguratorUrl]].filter(x=>safeLink(x[1])):[];
+   const links=chosen?[['Plan coté',chosen.drawingUrl],['Fiche technique',chosen.technicalSheetUrl],['Notice de pose',chosen.installationGuideUrl],['Voir sur le site Treemme',chosen.manufacturerUrl],['Ouvrir le modèle 3D Treemme',chosen.treemmeOfficialViewerUrl||chosen.treemmeConfiguratorUrl]].filter(x=>safeLink(x[1])):[];
    el.innerHTML=`<header class="tm-top"><div><small>HYDROPOLIS STUDIO</small><h2>Configurer Treemme</h2></div><button type="button" class="btn ghost" data-action="close" aria-label="Fermer">×</button></header>
    <div class="tm-filters">
     ${select('range','Tarif',[['general-2024','Catalogue général'],['inox-2026','Sélection inox 2026']],st.range,'Tous les tarifs')}
@@ -136,7 +148,8 @@
    <div><div class="tm-stage-title"><h3>${collectionCaption}</h3>${st.collection?`<button type="button" class="btn ghost" data-action="collections">Toutes les collections</button>`:''}</div>${select('model','Modèle',shown.map(x=>[x.key,x.label+' · '+x.key]),st.model,'Choisir un modèle')}
     ${!m?`<p class="tm-muted">${shown.length} modèle${shown.length===1?'':'s'}</p><div class="tm-grid">${visible.map((x,i)=>`<button type="button" class="tm-card" data-model="${i}">${picture(x.picture,false)}<span>${esc(x.label)}</span><small>${esc(x.code)}</small></button>`).join('')||'<p>Aucun modèle pour ces filtres.</p>'}</div>${shown.length>24?`<div class="tm-pagination"><button type="button" data-page="-1" ${st.page===0?'disabled':''}>Précédent</button><span>${st.page+1} / ${Math.ceil(shown.length/24)}</span><button type="button" data-page="1" ${(st.page+1)*24>=shown.length?'disabled':''}>Suivant</button></div>`:''}`:''}</div>
    <div class="tm-detail">${m?`<h3>${esc(m.label)}</h3>
-    <div class="tm-picture">${picture(chosen||m.picture,!!chosen,!!st.finish)}</div>
+    <div class="tm-picture">${preview}</div>
+    ${previewUrl?`<div class="tm-simulation-actions"><button type="button" class="btn ghost" data-action="simulate" ${previewStatus==='loading'?'disabled':''}>${simulated?'Voir le visuel d’origine':previewStatus==='loading'?'Simulation en cours…':'Simuler la finition'}</button>${previewStatus==='error'?'<small role="status">Simulation indisponible sur ce visuel. La photo d’origine est conservée.</small>':''}</div>`:''}
     ${chosen?.treemmeOfficialViewerUrl&&chosen.imageFinishMatch!=='exact'?`<p class="tm-muted">Dans la vue 3D Treemme, choisis la finition ${esc(chosen.treemmeViewerFinish)}.</p>`:''}
     ${finishPicker(finishOptions,m,st.finish)}
     ${handles.length?select('handle','Manette',handles.map(h=>[h,byFinish.find(p=>p.treemmeHandleCode===h).treemmeHandle+' ('+h+')']),st.handle,'Choisir la manette'):''}
@@ -184,8 +197,24 @@
    let timer;
    search.oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>{st.search=get('search','');st.page=0;clear('model','finish','handle','body');render();const i=el.querySelector('[data-tm="search"]');i?.focus();i?.setSelectionRange(i.value.length,i.value.length);},110);};
    el.querySelectorAll('[data-model]').forEach(e=>e.onclick=()=>{st.model=visible[Number(e.dataset.model)]?.key||'';clear('finish','handle','body');render();el.querySelector('[data-finish-code]')?.focus();});
+   const sim=el.querySelector('[data-action="simulate"]');
+   if(sim)sim.onclick=()=>{
+    if(simulated){activePreview='';render({keepScroll:true});return;}
+    const ref=chosen.reference;requestedPreview=ref;
+    if(previews.get(ref)==='ready'){activePreview=ref;render({keepScroll:true});return;}
+    previews.set(ref,'loading');render({keepScroll:true});
+    const img=new Image();
+    const done=ok=>{
+     clearTimeout(timer);
+     if(previews.get(ref)!=='loading')return;
+     previews.set(ref,ok?'ready':'error');
+     if(el.open&&requestedPreview===ref){if(ok)activePreview=ref;render({keepScroll:true});}
+    };
+    const timer=setTimeout(()=>done(false),12000);
+    img.onload=()=>done(true);img.onerror=()=>done(false);img.src=previewUrl;
+   };
    const add=el.querySelector('[data-action="add"]');
-   if(add&&calc)add.onclick=async()=>{add.disabled=true;try{if(await onAdd?.(chosen,calc.body))el.close();else add.disabled=false;}catch{add.disabled=false;}};
+   if(add&&calc)add.onclick=async()=>{add.disabled=true;try{if(await onAdd?.(simulated?{...chosen,treemmeVisualMode:'simulation'}:chosen,calc.body))el.close();else add.disabled=false;}catch{add.disabled=false;}};
   }
   document.body.append(el);el.addEventListener('close',()=>el.remove(),{once:true});
   render();el.showModal();

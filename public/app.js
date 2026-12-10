@@ -3263,6 +3263,7 @@ function launchTreemmeConfigurator(seed,roomId){
     }
     const configured=createSelectedProductRecord(data,roomId);
     if(!configured)return false;
+    window.HydroTreemmeMedia?.applyProjectImage(configured,p);
     commitSelectedRecords([configured]);return true;
   }});
 }
@@ -4237,7 +4238,9 @@ function catalogThumbHtml(p,catalogVisual,finishLabel,favorite,img=null){
 function roomProductImageHtml(p){
 
   const src=window.HydroAlpiProjectVisual?.view(p)?.src||p.image;
-  return `<label data-id="${p.id}">${src?productImageFrameHtml(src,p,p.designation,"room-live-image"):"＋ Photo"}${nicolazziHandlePreviewHtml(p,{selectedHandle:p.nicolazziSelectedHandle})}<input class="prod-file" type="file" accept="image/*" hidden></label>`;
+  const treemme=window.HydroTreemmeMedia;
+  const toggle=p.manufacturer==="Treemme"&&!p.customImage&&!p.customImageAsset?.file&&treemme?.simulationUrl(treemmeExactCatalogueProduct(p));
+  return `<label data-id="${p.id}">${src?productImageFrameHtml(src,p,p.designation,"room-live-image"):"＋ Photo"}${nicolazziHandlePreviewHtml(p,{selectedHandle:p.nicolazziSelectedHandle})}<input class="prod-file" type="file" accept="image/*" hidden></label>${toggle?`<button type="button" class="btn ghost treemme-room-simulation" data-id="${esc(p.id)}">${p.treemmeVisualMode==="simulation"?"Retirer la simulation":"Simuler la finition"}</button>`:""}`;
 }
 
 function migrateLegacySbordoniGroupedConfigurations(){
@@ -4373,6 +4376,23 @@ function renderRoomsCore(){
    }
  });
  $$(".hotbath-web-selected").forEach(b=>b.onclick=()=>useHotbathWebImageForProduct(b.dataset.id,b));
+ $$(".treemme-room-simulation").forEach(b=>b.onclick=async()=>{
+  const product=state.selected.find(x=>x.id===b.dataset.id),media=window.HydroTreemmeMedia;
+  if(!product||product.customImage||product.customImageAsset?.file||!media)return;
+  const c=treemmeExactCatalogueProduct(product),url=media.simulationUrl(c);
+  if(!url)return;
+  if(product.treemmeVisualMode==="simulation"){delete product.treemmeVisualMode;}
+  else {
+    b.disabled=true;b.textContent="Simulation…";
+    try{
+      const img=new Image();img.src=url;
+      let timer;try{await Promise.race([img.decode(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("timeout")),12000);})]);}finally{clearTimeout(timer);}
+      if(!state.selected.includes(product)||product.customImage||product.customImageAsset?.file)return;
+      product.treemmeVisualMode="simulation";
+    }catch{toast("Simulation indisponible sur ce visuel.");renderRooms();return;}
+  }
+  media.applyProjectImage(product,c);saveState();renderRooms();renderSelection();
+ });
  $$(".hotbath-sim-selected").forEach(b=>b.onclick=()=>simulateHotbathFinishForProduct(b.dataset.id,b));
  $$(".room-live-image").forEach(img=>{
    img.onerror=()=>{
@@ -5126,6 +5146,13 @@ function boardVisualWithRecorOptions(p){
   if(!rail)return base;
   return `<div class="recor-bath-composite"><div class="recor-bath-main">${base}</div>${rail}</div>`;
 }
+function treemmeBoardVisualNote(p){
+ const media=window.HydroTreemmeMedia;
+ if(p.manufacturer!=="Treemme"||p.dossierImage||!media)return "";
+ const view=media.projectImage(p,treemmeExactCatalogueProduct(p));
+ const note=view?.simulated?media.simulationNote:view?.catalogue?.treemmeImageKind==="model-render"?"Rendu 3D d’après le modèle et la finition Treemme":"";
+ return note?`<div class="board-simulation-note">${esc(note)}</div>`:"";
+}
 function boardItemHtml(p,idx,originLabel=""){
  const isManual=!!p.manual && !p.isFreeArticle;
  const dossierText=ensurePresentationLayoutState().itemTexts?.[String(p.id)]||{};
@@ -5146,7 +5173,7 @@ function boardItemHtml(p,idx,originLabel=""){
      <h3>${esc(designation)}</h3>
      ${p.isFreeArticle||itemQuantity(p)>1||leadTime?`<div class="board-finish">${p.isFreeArticle||itemQuantity(p)>1?`Quantité : ${itemQuantity(p)}`:""}${leadTime?`${p.isFreeArticle||itemQuantity(p)>1?" · ":""}Délai : ${esc(leadTime)}`:""}</div>`:""}
      ${dossierFinish?`<div class="board-finish">${esc(dossierFinish)}</div>`:""}
-     ${p.manufacturer==="Treemme"&&!p.dossierImage&&window.HydroTreemmeMedia?.projectImage(p,treemmeExactCatalogueProduct(p))?.catalogue?.treemmeImageKind==="model-render"?'<div class="board-simulation-note">Rendu 3D d’après le modèle et la finition Treemme</div>':""}
+     ${treemmeBoardVisualNote(p)}
      ${hotbathDossierPhotoDisclaimer(p)||(p.dossierPhotoSource?`<div class="board-simulation-note">Photo d’ambiance fabricant · finition et accessoires illustrés non contractuels</div>`:(clientVisualNeedsDisclaimer(p)?`<div class="board-simulation-note">Visuel non contractuel</div>`:""))}
      ${state.showSupplierReferences!==false && reference?`<div class="board-ref">Réf. ${esc(reference)}</div>`:""}
      ${state.showClientPrices!==false?`<div class="price commercial-price">${commercialPriceHtml(p.totalPrice??p.price,p)}${itemQuantity(p)>1?`<small> · Total ${euro(quoteLineNetUnit(p)*itemQuantity(p))} HT</small>`:""}</div>`:""}
