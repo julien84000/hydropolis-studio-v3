@@ -70,3 +70,24 @@ test('Only audited direct Catalano product sheets are attached, including the Ce
   assert.equal(own.technicalSheetUrl,'/private.pdf');
  }
 });
+
+test('New official Catalano sheets load independently and only for exact published data',async()=>{
+ const path=require.resolve('../public/catalano-drawings');
+ delete require.cache[path];
+ const docs=require(path);
+ const verified=require('../public/catalano-sheets-index.json');
+ await docs.load(async url=>({ok:true,json:async()=>url.includes('sheets-index')?verified:index}));
+ for(const [sku,x] of Object.entries(verified.references)){
+  const p={...row(sku),price:123,includeDrawing:false};
+  assert.equal(docs.lookupTechnicalSheet(p),x.url);
+  assert(docs.apply(p));
+  assert.equal(p.technicalSheetUrl,x.url);
+  assert.equal(p.price,123);
+  assert.equal(p.includeDrawing,false);
+  assert.equal(docs.lookupTechnicalSheet({...p,collection:'Sfera'}),'');
+  assert.equal(docs.lookupTechnicalSheet({...p,base:'000000'}),'');
+  const custom={...row(sku),technicalSheetUrl:'/private.pdf',customTechnicalSheet:true};
+  docs.apply(custom);
+  assert.equal(custom.technicalSheetUrl,'/private.pdf');
+ }
+});
