@@ -29,6 +29,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   const args=process.env.HYDRO_CHROMIUM_BINARY?['--no-sandbox','--disable-dev-shm-usage']:[];
   browser=await chromium.launch({executablePath:process.env.HYDRO_CHROMIUM_BINARY,headless:true,args});
   const p=await browser.newPage({viewport:{width:1440,height:950},serviceWorkers:'block',acceptDownloads:true});
+  if(process.env.HYDRO_TECH_TRACE)p.on('console',m=>console.log('HANDOFF',m.text()));
   await p.route('**/api/technical-export-pdf?*',async route=>{
     assert.equal(route.request().headers().authorization,'Bearer '+token);
     const url=new URL(route.request().url()).searchParams.get('url');
@@ -37,6 +38,8 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
       return route.fulfill({contentType:'application/pdf',body:Buffer.from(await drawing.save())});
     }
     if(/^https:\/\/www\.ceramicacatalano\.it\/download-cms\/schede-tecniche\//.test(url)){
+      const match=url.includes('/Zero/')?'HYDRO_CATALANO_WC':'HYDRO_CATALANO_SEAT';
+      if(process.env[match])return route.fulfill({contentType:'application/pdf',body:fs.readFileSync(process.env[match])});
       const sheet=await PDFDocument.create();sheet.addPage().drawText('CATALANO SHEET', {x:40,y:730});
       return route.fulfill({contentType:'application/pdf',body:Buffer.from(await sheet.save())});
     }
@@ -77,6 +80,8 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   for(let i=1;i<=outputPdf.numPages;i++)all+=(await (await outputPdf.getPage(i)).getTextContent()).items.map(x=>x.str).join(' ')+'\n';
   assert.match(all,/Suite principale.*Salle de bains.*0111750023.*p\. 2.*p\. 3.*0551250023.*p\. 4.*p\. 5.*RE044\.BS.*p\. 6.*p\. 7 à 8.*CLIENT-01.*p\. 9 à 10.*PAS-DE-FICHE.*Aucun document technique disponible/);
   assert.match(all,/PRIVATE FIXTURE PAGE B/);
+  if(process.env.HYDRO_CATALANO_WC)assert.match(all.split('\n')[2],/Fiche technique.*0111750023/);
+  if(process.env.HYDRO_CATALANO_SEAT)assert.match(all.split('\n')[4],/Fiche technique.*0551250023/);
   assert.doesNotMatch(all,/999999|Indisponible/);
   await outputPdf.destroy();
   await p.evaluate(()=>{state.selected=state.selected.filter(p=>p.id==='sans');showView('exports');});

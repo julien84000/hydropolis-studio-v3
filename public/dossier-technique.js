@@ -62,7 +62,7 @@
     if(line)lines.push(line);
     return lines;
   }
-  async function build({PDFLib,model,resolve,progress=()=>{},date=new Date()}){
+  async function build({PDFLib,model,resolve,renderPrintable,progress=()=>{},date=new Date()}){
     if(!model.itemCount)return {bytes:null,success:0,missing:[],undocumented:0};
     const {PDFDocument,PDFName,StandardFonts,rgb}=PDFLib;
     const out=await PDFDocument.create();
@@ -96,14 +96,22 @@
           if(completed.has(key)){records.push({label,...completed.get(key)});continue;}
           try{
             if(sourceBytes>=96*1024*1024||out.getPageCount()>=600)throw Error('Limite d’export atteinte');
-            const raw=await resolve(doc);
+            let raw=await resolve(doc),source=null;
+            if(raw?.type==='pdf'&&raw.bytes?.byteLength<=MAX_BYTES){
+              try{source=await PDFDocument.load(raw.bytes,{updateMetadata:false});}
+              catch(e){
+                if(!renderPrintable)throw e;
+                // Respect the manufacturer's print permission. Do not copy
+                // the encrypted objects or attempt to remove restrictions.
+                raw={images:await renderPrintable(raw.bytes,doc.pages,600-out.getPageCount())};
+              }
+            }
             const parts=Array.isArray(raw?.images)?raw.images:[raw];
             if(!parts.length||parts.some(x=>!x?.bytes?.byteLength||x.bytes.byteLength>MAX_BYTES))throw Error('Fichier absent ou trop volumineux');
             const byteCount=parts.reduce((sum,x)=>sum+x.bytes.byteLength,0);
             if(sourceBytes+byteCount>96*1024*1024)throw Error('Limite de taille du dossier atteinte');
             const start=out.getPageCount()+1;
-            if(raw.type==='pdf'){
-              const source=await PDFDocument.load(raw.bytes,{updateMetadata:false});
+            if(source){
               const count=source.getPageCount(), indices=doc.pages?doc.pages.map(n=>n-1):Array.from({length:count},(_,i)=>i);
               if(!indices.length||indices.some(n=>n>=count)||out.getPageCount()+indices.length>600)throw Error('Pages du document non disponibles');
               // Keep original pages, crop boxes and vector dimensions; do not copy annotation actions.
@@ -135,6 +143,7 @@
             const range={start,end:out.getPageCount()};
             completed.set(key,range);records.push({label,...range});success++;
           }catch(error){
+            console.warn("[Dossier technique]",error?.message);
             missing.push({room:room.title,reference:item.reference,label:labels[doc.kind]});
             records.push({label:labels[doc.kind],missing:true});
           }

@@ -133,6 +133,37 @@
       throw Error('Document indisponible.');
     };
   }
+  let printableModule;
+  async function renderPrintable(bytes,pages,freePages){
+    if(!printableModule)printableModule=import('/vendor/pdfjs-pdf.mjs').catch(e=>{printableModule=null;throw e;});
+    const pdfjs=await printableModule;
+    pdfjs.GlobalWorkerOptions.workerSrc='/vendor/pdfjs-pdf.worker.mjs';
+    const loading=pdfjs.getDocument({data:bytes.slice(),password:'',isEvalSupported:false,useSystemFonts:true,
+      disableFontFace:false,maxImageSize:16000000,stopAtErrors:true});
+    const images=[];let total=0;
+    try{
+      const pdf=await loading.promise,permissions=await pdf.getPermissions();
+      // A PDF requiring an opening password is not available to the export.
+      // Empty-password, printable sources can be included as full-page images.
+      if(!permissions?.includes(pdfjs.PermissionFlag.PRINT))throw Error('Impression non autorisée');
+      const indices=pages||Array.from({length:Math.min(pdf.numPages,601)},(_,i)=>i+1);
+      if(!indices.length||indices.length>Math.min(freePages,60)||indices.some(i=>i>pdf.numPages))throw Error('Trop de pages à imprimer');
+      const maxSide=permissions.includes(pdfjs.PermissionFlag.PRINT_HIGH_QUALITY)?2060:1300;
+      for(const i of indices){
+        const pg=await pdf.getPage(i),unit=pg.getViewport({scale:1});
+        const viewport=pg.getViewport({scale:Math.min(3,maxSide/Math.max(unit.width,unit.height))});
+        const canvas=document.createElement('canvas');
+        canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+        try{
+          await pg.render({canvas,viewport,intent:'print'}).promise;
+          const blob=await new Promise(ok=>canvas.toBlob(ok,'image/png'));
+          if(!blob||(total+=blob.size)>42*1024*1024)throw Error('Fiche imprimable trop volumineuse');
+          images.push({bytes:new Uint8Array(await blob.arrayBuffer()),type:'png'});
+        }finally{canvas.width=1;canvas.height=1;pg.cleanup();}
+      }
+      return images;
+    }finally{await loading.destroy();}
+  }
   async function run(){
     if(active)return;
     const project=state.project,projectId=cloud.currentProjectId,token=cloud.token;
@@ -174,7 +205,7 @@
           const previews=numbers.map(n=>amphora?.localPreview(p,doc.url,n)||window.HydroDornbrachtTechnicalDocs?.localPreview(p,doc.url,n)||(numbers.length===1?doc.preview:''));
           return previews.length&&previews.every(Boolean)?previews:[];
         }});
-      const result=await engine.build({PDFLib:await loadPdfLib(),model,resolve:resolver(projectId,token),
+      const result=await engine.build({PDFLib:await loadPdfLib(),model,resolve:resolver(projectId,token),renderPrintable,
         progress:(n,total)=>status('Préparation du document '+n+' sur '+total+'…')});
       if(project!==state.project||projectId!==cloud.currentProjectId){
         status('Le projet a changé. Relance l’export dans le projet voulu.');return;

@@ -33,6 +33,10 @@ function install(app,{requireAuth,requestLimit,hostAllowed,assertPublic,request}
   const pool=createPool(2,8);
   app.get('/vendor/pdf-lib-1.17.1.min.js',(req,res)=>res.set('Cache-Control','public, max-age=31536000, immutable')
     .sendFile(require.resolve('pdf-lib/dist/pdf-lib.min.js')));
+  // The encrypted-but-printable fallback runs in the browser, never on Render.
+  for(const name of ['pdf','pdf.worker'])app.get('/vendor/pdfjs-'+name+'.mjs',(_req,res)=>
+    res.set('Cache-Control','public, max-age=3600').type('application/javascript')
+      .sendFile(require.resolve('pdfjs-dist/legacy/build/'+name+'.mjs')));
   app.get('/api/technical-export-pdf',requireAuth,requestLimit(100,60000),async(req,res)=>{
     const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),17000);
     const close=()=>{if(!res.writableEnded)ctrl.abort();};
