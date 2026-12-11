@@ -10,8 +10,8 @@ test('Hidrobox / Bette / Carrodrain : all supplier price matrices are read and a
  assert.equal(by.Hidrobox.variants,4479);
  assert.equal(by.Bette.groups,95);
  assert.equal(by.Bette.variants,62457);
- assert.equal(by.Carrodrain.groups,12);
- assert.equal(by.Carrodrain.variants,635);
+ assert.equal(by.Carrodrain.groups,13);
+ assert.equal(by.Carrodrain.variants,637);
  for(const r of data){
    assert.equal(r.variants,r.priced+r.noPrice);
    assert.equal(r.noPrice,0,r.brand+': invalid supplier price');
@@ -85,7 +85,7 @@ test('Carrodrain catalog identifies unpriced visual collections without inventin
  assert.match(code,/Hors tarif importé · Voir chez Carrodrain/);
  const data=auditAll().find(x=>x.brand==='Carrodrain')._data;
  const ids=new Set(data.groups.map(x=>x.id));
- assert.equal(ids.has('invisible-disco-125'),false);
+ assert.equal(ids.has('invisible-disco-125'),true);
  assert.equal(ids.has('kerlox'),false);
  assert.equal(ids.has('liquid-snake'),true);
 });

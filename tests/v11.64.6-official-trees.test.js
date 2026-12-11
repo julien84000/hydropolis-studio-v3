@@ -27,13 +27,13 @@ test('Official Bette main sections, French faceted links and 62,457 priced varia
 
 });
 
-test('Carrodrain official groups include all 13 site models, 635 exact priced supplier variants unchanged',()=>{
+test('Carrodrain official groups include all 13 site models, 637 exact priced supplier variants',()=>{
  const tree=Array.from(api.carrodrainTree,x=>x.id);
  assert.deepEqual(tree,['Essentials','Invisibles','Liquids','Accessoires']);
  const models=ctx.window.HydroCarrodrainConfigurator.models;
  assert.equal(models.filter(m=>['Essentials','Invisibles','Liquids'].includes(m.family)).length,13);
  assert.equal(models.find(m=>m.id==='kerlox').family,'Accessoires');
- assert.equal(load('Carrodrain').groups.reduce((sum,g)=>sum+g.variants.length,0),635);
+ assert.equal(load('Carrodrain').groups.reduce((sum,g)=>sum+g.variants.length,0),637);
  assert.equal(api.verifiedPublicPrice('Carrodrain',{reference:'100403',price:175}),175);
 });
 

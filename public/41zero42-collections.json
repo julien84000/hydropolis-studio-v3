@@ -1,0 +1,436 @@
+[
+  {
+    "name": "Tapí",
+    "url": "https://www.41zero42.com/it/collezioni/tapi-it/",
+    "sourceImage": "https://cdn.41zero42.com/2026/09/tapi-41zero42-13-724x1024.webp",
+    "image": "/41zero42/tapi.webp",
+    "wide": true,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_TAPI_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_TAPI_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_TAPI_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "Peperino",
+    "url": "https://www.41zero42.com/it/collezioni/peperino-it/",
+    "sourceImage": "https://cdn.41zero42.com/2026/09/peperino-41zero42-01-765x1024.webp",
+    "image": "/41zero42/peperino.webp",
+    "wide": true,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_PEPERINO_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_PEPERINO_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_PEPERINO_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "Milano70",
+    "url": "https://www.41zero42.com/it/collezioni/milano70-it/",
+    "sourceImage": "https://cdn.41zero42.com/2025/04/milano70-out-cover-15-684x1024.webp",
+    "image": "/41zero42/milano70.webp",
+    "wide": false,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_MILANO70_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_MILANO70_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_MILANO70_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "Chicco",
+    "url": "https://www.41zero42.com/it/collezioni/chicco-it/",
+    "sourceImage": "https://cdn.41zero42.com/2025/04/chicco-out-cover-10-724x1024.webp",
+    "image": "/41zero42/chicco.webp",
+    "wide": false,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_CHICCO_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_CHICCO_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_CHICCO_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "Stories",
+    "url": "https://www.41zero42.com/it/collezioni/stories-it/",
+    "sourceImage": "https://cdn.41zero42.com/2025/09/stories-41zero42-amb-24-737x1024.webp",
+    "image": "/41zero42/stories.webp",
+    "wide": false,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_STORIES_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_STORIES_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_STORIES_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "Brutus",
+    "url": "https://www.41zero42.com/it/collezioni/brutus-it/",
+    "sourceImage": "https://cdn.41zero42.com/2025/09/brutus-41zero42-amb-12-543x1024.webp",
+    "image": "/41zero42/brutus.webp",
+    "wide": false,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_BRUTUS_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_BRUTUS_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_BRUTUS_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "Nok",
+    "url": "https://www.41zero42.com/it/collezioni/nok-it/",
+    "sourceImage": "https://cdn.41zero42.com/2024/09/nok-21-cover-724x1024.jpg",
+    "image": "/41zero42/nok.webp",
+    "wide": true,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_NOK_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_NOK_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_NOK_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "Dandy",
+    "url": "https://www.41zero42.com/it/collezioni/dandy-it/",
+    "sourceImage": "https://cdn.41zero42.com/2024/09/dandy-01-cover-683x1024.jpg",
+    "image": "/41zero42/dandy.webp",
+    "wide": false,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_DANDY_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_DANDY_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_DANDY_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "Superclassica SCG",
+    "url": "https://www.41zero42.com/it/collezioni/superclassica-scg-it/",
+    "sourceImage": "https://cdn.41zero42.com/2023/09/SUPERCLASSICA_SCG_01_Crack_Bistrot-724x1024.jpg",
+    "image": "/41zero42/superclassicascg.webp",
+    "wide": false,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_SCG_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_SCG_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_SUPERCLASSICA-SCG_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "Two",
+    "url": "https://www.41zero42.com/it/collezioni/two-it/",
+    "sourceImage": "https://cdn.41zero42.com/2023/07/04_Azzurro_Shop-724x1024.jpg",
+    "image": "/41zero42/two.webp",
+    "wide": true,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_TWO_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_TWO_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_TWO_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "Mou",
+    "url": "https://www.41zero42.com/it/collezioni/mou-it/",
+    "sourceImage": "https://cdn.41zero42.com/2023/11/41ZERO42_MOU_23_06_BUTTER_MIX_LUX_02-683x1024.jpg",
+    "image": "/41zero42/mou.webp",
+    "wide": false,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_MOU_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_MOU_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_MOU_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "Italic",
+    "url": "https://www.41zero42.com/it/collezioni/italic-it/",
+    "sourceImage": "https://cdn.41zero42.com/2023/03/41zero42_ITALIC_23_CARRARA_0002_OK-683x1024.jpg",
+    "image": "/41zero42/italic.webp",
+    "wide": true,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_ITALIC_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_ITALIC_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_ITALIC_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "Superclassica SCW",
+    "url": "https://www.41zero42.com/it/collezioni/superclassica-scw-it/",
+    "sourceImage": "https://cdn.41zero42.com/2022/07/01_Honed_Living-COVER-724x1024.jpg",
+    "image": "/41zero42/superclassicascw.webp",
+    "wide": false,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_SCW_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_SCW_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_SUPERCLASSICA-SCW_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "Kappa",
+    "url": "https://www.41zero42.com/it/collezioni/kappa-it/",
+    "sourceImage": "https://cdn.41zero42.com/2022/09/kappa-15-887x1024.jpg",
+    "image": "/41zero42/kappa.webp",
+    "wide": true,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_KAPPA_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_KAPPA_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_KAPPA_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "Pixel41",
+    "url": "https://www.41zero42.com/it/collezioni/pixel41-it/",
+    "sourceImage": "https://cdn.41zero42.com/2021/04/41Zero42_Pixel_16_016-717x1024.jpg",
+    "image": "/41zero42/pixel41.webp",
+    "wide": true,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_PIXEL41_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_PIXEL41_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_PIXEL41_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "Superclassica SCB",
+    "url": "https://www.41zero42.com/it/collezioni/superclassica-scb-it/",
+    "sourceImage": "https://cdn.41zero42.com/2021/09/02_Crack_Dining_02-724x1024.jpg",
+    "image": "/41zero42/superclassicascb.webp",
+    "wide": true,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_SCB_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_SCB_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_SUPERCLASSICA-SCB_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "Paper41 Up",
+    "url": "https://www.41zero42.com/it/collezioni/paper41-up-it/",
+    "sourceImage": "https://cdn.41zero42.com/2021/09/41Zero42_Paper_Diana_OK-683x1024.jpg",
+    "image": "/41zero42/paper41up.webp",
+    "wide": true,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_PAPER41_UP_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_PAPER41_UP_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_PAPER41-UP_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "One",
+    "url": "https://www.41zero42.com/it/collezioni/one-ita/",
+    "sourceImage": "https://cdn.41zero42.com/2020/11/07_one-Bagno-724x1024.jpg",
+    "image": "/41zero42/one.webp",
+    "wide": false,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_ONE_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_ONE_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_ONE_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "Cosmo",
+    "url": "https://www.41zero42.com/it/collezioni/cosmo-ita/",
+    "sourceImage": "https://cdn.41zero42.com/2025/07/cosmo-30-713x1024.webp",
+    "image": "/41zero42/cosmo.webp",
+    "wide": true,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_COSMO_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_COSMO_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_COSMO_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "Paper41 Lux",
+    "url": "https://www.41zero42.com/it/collezioni/paper41-lux-ita/",
+    "sourceImage": "https://cdn.41zero42.com/2019/09/paper-lux-01-cover-724x1024.jpg",
+    "image": "/41zero42/paper41lux.webp",
+    "wide": true,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_PAPER41_LUX_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_PAPER41_LUX_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_PAPER41-LUX_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "Spectre",
+    "url": "https://www.41zero42.com/it/collezioni/spectre-ita/",
+    "sourceImage": "https://cdn.41zero42.com/2019/09/41Zero42_SPECTRE-BIANCO_2_Part_0019_OK-586x1024.jpg",
+    "image": "/41zero42/spectre.webp",
+    "wide": false,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_SPECTRE_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_SPECTRE_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_SPECTRE_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "Biscuit",
+    "url": "https://www.41zero42.com/it/collezioni/biscuit-ita/",
+    "sourceImage": "https://cdn.41zero42.com/2024/04/41ZERO42_BISCUIT_24_01_BORDEAUX_DUNE_PLAIN_067_OK-679x1024.jpg",
+    "image": "/41zero42/biscuit.webp",
+    "wide": true,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_BISCUIT_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_BISCUIT_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_BISCUIT_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "Nano Gap",
+    "url": "https://www.41zero42.com/it/collezioni/nano-gap-it/",
+    "sourceImage": "https://cdn.41zero42.com/2018/02/mosaico-picolo-bianco41zero42-Febbraio28811-1024x1014.jpg",
+    "image": "/41zero42/nanogap.webp",
+    "wide": false,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_NANO_GAP_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_NANO_GAP_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_NANO_GAP_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "Solo",
+    "url": "https://www.41zero42.com/it/collezioni/solo-it/",
+    "sourceImage": "https://cdn.41zero42.com/2025/07/solo-41zero42-03-765x1024.webp",
+    "image": "/41zero42/solo.webp",
+    "wide": true,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_SOLO_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_SOLO_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_SOLO_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "Futura",
+    "url": "https://www.41zero42.com/it/collezioni/futura-it/",
+    "sourceImage": "https://cdn.41zero42.com/2018/02/futura-masonry-747x1024.jpg",
+    "image": "/41zero42/futura.webp",
+    "wide": true,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_FUTURA_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_FUTURA_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_FUTURA_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "Supreme",
+    "url": "https://www.41zero42.com/it/collezioni/supreme-it/",
+    "sourceImage": "https://cdn.41zero42.com/2018/02/supreme-masonry-724x1024.jpg",
+    "image": "/41zero42/supreme.webp",
+    "wide": false,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_SUPREME_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_SUPREME_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_SUPREME_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "Pietre41 Chevron",
+    "url": "https://www.41zero42.com/it/collezioni/pietre41-chevron-it/",
+    "sourceImage": "https://cdn.41zero42.com/2018/02/Pietre41_hipster_grey-784x1024.jpg",
+    "image": "/41zero42/pietre41chevron.webp",
+    "wide": false,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_PIETRE41_CHEVRON_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_PIETRE41_CHEVRON_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_PIETRE41_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "Hops",
+    "url": "https://www.41zero42.com/it/collezioni/hops/",
+    "sourceImage": "https://cdn.41zero42.com/2018/02/hops-masonry-750x1024.jpg",
+    "image": "/41zero42/hops.webp",
+    "wide": true,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_HOPS_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_HOPS_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_HOPS_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "WigWag",
+    "url": "https://www.41zero42.com/it/collezioni/wigwag-it/",
+    "sourceImage": "https://cdn.41zero42.com/2018/02/wigwag-masonry-1024x740.jpg",
+    "image": "/41zero42/wigwag.webp",
+    "wide": true,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_WIGWAG_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_WIGWAG_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_WIGWAG_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "Rigo",
+    "url": "https://www.41zero42.com/it/collezioni/rigo-it/",
+    "sourceImage": "https://cdn.41zero42.com/2018/02/rigo-masonry-1024x682.jpg",
+    "image": "/41zero42/rigo.webp",
+    "wide": true,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_RIGO_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_RIGO_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_RIGO_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  },
+  {
+    "name": "Paper41 Pro",
+    "url": "https://www.41zero42.com/it/collezioni/paper41-pro-it/",
+    "sourceImage": "https://cdn.41zero42.com/2018/04/paper-41-pro-01_Happy_Azzurra_Bagno-web-724x1024.jpg",
+    "image": "/41zero42/paper41pro.webp",
+    "wide": true,
+    "technicalSheetUrl": "https://cdn.41zero42.com/info-tech/41zero42_PAPER41_PRO_INFO_TECH.pdf",
+    "documents": [
+      "https://cdn.41zero42.com/info-tech/41zero42_PAPER41_PRO_INFO_TECH.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_PAPER41-PRO_CATALOGUE.pdf",
+      "https://cdn.41zero42.com/cataloghi/41zero42_general-catalogue_2027.pdf",
+      "https://www.41zero42.com/wp-content/uploads/condizioni-di-vendita.pdf"
+    ]
+  }
+]

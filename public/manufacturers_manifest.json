@@ -1,6 +1,16 @@
 {
   "manufacturers": [
     {
+      "name": "41zero42",
+      "catalog": "catalog_41zero42.json",
+      "capabilities": [
+        "catalog",
+        "visual-collections",
+        "box-rounding-sqm",
+        "technical-docs"
+      ]
+    },
+    {
       "name": "Alpi",
       "catalog": "catalog_alpi_supplier.json.gz",
       "capabilities": [
