@@ -21,18 +21,28 @@
   }
   return {requested:q,quantity,packs,total:Math.round(cents*quantity+1e-8)/100};
  }
- let dataTask, swatchesTask;
+ const verifiedGrade=(p,grades)=>{const grade=grades?.[key(p)];return /^R(?:9|10|11|12|13)$/.test(grade||'')?grade:'';};
+ const thickness=p=>{const value=Number(String(p.florimThickness??'').replace(',','.'));return Number.isFinite(value)&&value>0?number(value)+' mm':'';};
+ function matches(p,filters,grades){
+  const {format,finish,thick,slip,modelSearch}=filters;
+  return (!format||p.format===format)&&(!finish||p.finish===finish)&&(!thick||thickness(p)===thick)
+   &&(!slip||(slip==='Non renseignée'?!verifiedGrade(p,grades):verifiedGrade(p,grades)===slip))
+   &&n([p.variantName,p.reference,p.designation].join(' ')).includes(n(modelSearch));
+ }
+ const technical=(p,grades)=>[p.format,p.finish,thickness(p),verifiedGrade(p,grades)].filter(Boolean);
+ let dataTask, swatchesTask, gradesTask;
+ const grades=()=>gradesTask??=fetch('/florim-slip-grades.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json();}).catch(()=>{gradesTask=null;return null;});
  const swatches=()=>swatchesTask??=fetch("/florim-swatches.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>{swatchesTask=null;return {};});
  const data=()=>dataTask??=fetch('/florim-collections.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).catch(e=>{dataTask=null;throw e});
  function open(rows,{seed,brand='',getPrices,onAdd}={}){
   const dialog=document.createElement('dialog');dialog.id='florim-configurator';dialog.className='z42-dialog fl-dialog';dialog.setAttribute('aria-label','Configurateur Florim et CEDIT');document.querySelector('#florim-configurator')?.close();
   const byCollection=new Map();for(const p of rows){const k=p.manufacturer+'|'+p.florimCollectionKey;if(!byCollection.has(k))byCollection.set(k,[]);byCollection.get(k).push(p);}
-  const st={brand:brand||seed?.manufacturer||'',mode:'effect',effect:'',collection:seed?seed.manufacturer+'|'+seed.florimCollectionKey:'',ref:seed?key(seed):'',filter:'',modelSearch:'',format:'',finish:'',limit:48,amount:'',prices:null,pending:true,meta:null,swatches:{},error:false};
+  const st={brand:brand||seed?.manufacturer||'',mode:'effect',effect:'',collection:seed?seed.manufacturer+'|'+seed.florimCollectionKey:'',ref:seed?key(seed):'',filter:'',modelSearch:'',format:'',finish:'',thick:'',slip:'',limit:48,amount:'',prices:null,pending:true,meta:null,swatches:{},grades:null,gradesPending:true,error:false};
   const get=()=>byCollection.get(st.collection)?.find(p=>key(p)===st.ref);
   const pill=(attr,v,label,active)=>`<button type="button" class="fl-pill" data-${attr}="${esc(v)}" aria-pressed="${active}">${esc(label)}</button>`;
   const input=(k,label,val)=>`<label class="z42-field">${esc(label)}<input type="search" data-fl="${k}" value="${esc(val)}"></label>`;
-  const select=(k,label,vals,sel,empty)=>`<label class="z42-field">${esc(label)}<select data-fl="${k}"><option value="">${esc(empty)}</option>${vals.map(i=>`<option value="${esc(i)}"${sel===i?' selected':''}>${esc(i)}</option>`).join('')}</select></label>`;
-  const uniq=(a,k)=>[...new Set(a.map(x=>x[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr',{numeric:true}));
+  const select=(k,label,vals,sel,empty)=>`<label class="z42-field">${esc(label)}<select aria-label="${esc(label)}" data-fl="${k}"><option value="">${esc(empty)}</option>${vals.map(i=>`<option value="${esc(i)}"${sel===i?' selected':''}>${esc(i)}</option>`).join('')}</select></label>`;
+  const uniq=(a,getValue)=>[...new Set(a.map(getValue).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr',{numeric:true}));
   function amount(){
    const p=get(),out=dialog.querySelector('.z42-quote'),add=dialog.querySelector('[data-fl-add]');
    if(!p||!out||!add)return;
@@ -54,7 +64,9 @@
     <div class="fl-title"><p>${esc(c?.brand||list[0]?.manufacturer||'')}</p><h3>${esc(c?.label||list[0]?.collection||'Collection')}</h3>${source(c?.catalogUrl)?`<a href="${esc(source(c.catalogUrl))}" target="_blank" rel="noopener noreferrer">Catalogue de la collection ↗</a>`:''}</div>`:'';
    const docs=c?.documents?.filter(x=>source(x.url))||[];
    const collectionDocs=docs.length?`<details class="fl-docs"><summary>Documents fabricant de la collection</summary><ul>${docs.map(d=>`<li><a href="${esc(source(d.url))}" target="_blank" rel="noopener noreferrer">${esc(d.label)} ↗</a></li>`).join('')}</ul></details>`:'';
-   const filtered=list.filter(p=>(!st.format||p.format===st.format)&&(!st.finish||p.finish===st.finish)&&n([p.variantName,p.reference,p.designation].join(' ')).includes(n(st.modelSearch)));
+   const filtered=list.filter(p=>matches(p,st,st.grades));
+   const slipOptions=uniq(list,p=>verifiedGrade(p,st.grades));
+   if(st.grades&&list.some(p=>!verifiedGrade(p,st.grades)))slipOptions.push('Non renseignée');
    const img=(x,w,alt)=>image(x,w)?`<img loading="lazy" decoding="async" src="${esc(image(x,w))}" alt="${esc(alt)}">`:'<span class="z42-no-model">Visuel non vérifié</span>';
    function visual(p,w){
     const sw=st.swatches[p.florimSwatch];
@@ -64,12 +76,13 @@
     return {src:"",label:"Visuel non vérifié"};
    }
    function photo(p,w){const v=visual(p,w);return v.src?`<img loading="lazy" decoding="async" src="${esc(v.src)}" alt="${esc(p.variantName+' · '+v.label)}">`:'<span class="z42-no-model">Visuel non vérifié</span>'}
-   const renderModels=()=>`<div class="fl-filters">${input('modelSearch','Décor ou référence',st.modelSearch)}${select('format','Format',uniq(list,'format'),st.format,'Tous les formats')}${select('finish','Finition',uniq(list,'finish'),st.finish,'Toutes les finitions')}</div>
-    <div class="z42-model-grid">${filtered.slice(0,st.limit).map(p=>`<button class="z42-model" type="button" data-model="${esc(key(p))}" aria-pressed="${st.ref===key(p)}">${photo(p,360)}<b>${esc(p.variantName)}</b><small>${esc([p.format,p.finish].filter(Boolean).join(' · '))}</small><small>Réf. ${esc(p.reference)}</small>${!p.image&&(p.florimSwatch||p.florimRelatedImage)?`<small class="fl-photo-kind">${esc(visual(p,360).label)}</small>`:""}</button>`).join('')}</div>
+   const renderModels=()=>`<div class="fl-filters">${input('modelSearch','Décor ou référence',st.modelSearch)}${select('format','Format',uniq(list,p=>p.format),st.format,'Tous les formats')}${select('thick','Épaisseur',uniq(list,thickness),st.thick,'Toutes les épaisseurs')}${select('finish','Finition',uniq(list,p=>p.finish),st.finish,'Toutes les finitions')}${st.grades?select('slip','Antidérapance',slipOptions,st.slip,'Toutes les classes'):''}</div>
+    ${!st.grades?'<p role="status">'+(st.gradesPending?'Chargement des classes d’antidérapance…':'Classes d’antidérapance indisponibles pour le moment.')+'</p>':''}
+    <div class="z42-model-grid">${filtered.slice(0,st.limit).map(p=>`<button class="z42-model" type="button" data-model="${esc(key(p))}" aria-pressed="${st.ref===key(p)}">${photo(p,360)}<b>${esc(p.variantName)}</b><small>${esc(technical(p,st.grades).join(' · '))}</small><small>Réf. ${esc(p.reference)}</small>${!p.image&&(p.florimSwatch||p.florimRelatedImage)?`<small class="fl-photo-kind">${esc(visual(p,360).label)}</small>`:""}</button>`).join('')}</div>
     <p>${filtered.length?filtered.length+' références':'Aucune référence tarifaire ne correspond.'}</p>${filtered.length>st.limit?'<button class="btn ghost" type="button" data-fl-more>Afficher plus de modèles</button>':''}`;
    const v=selected?visual(selected,1000):null;
    const detail=selected?`<div class="z42-detail fl-detail"><figure>${photo(selected,1000)}<figcaption>${esc(v.label)}${v.url&&v.page?` · <a href="${esc(v.url+'#page='+v.page)}" target="_blank" rel="noopener noreferrer">voir la page ${v.page} ↗</a>`:''}</figcaption></figure><section>
-      <div class="z42-spec"><b>${esc(selected.variantName)}</b><span>Réf. ${esc(selected.reference)} · ${esc(selected.format)} · ${esc(selected.finish)}</span>
+      <div class="z42-spec"><b>${esc(selected.variantName)}</b><span>Réf. ${esc(selected.reference)} · ${esc(technical(selected,st.grades).join(' · '))}</span>
       ${selected.florimPackArea?`<span>${number(selected.florimPackArea)} m² / ${selected.florimPackKind==='box'?'boîte':'unité de conditionnement'}${selected.florimPcsPerPack?' · '+number(selected.florimPcsPerPack)+' pièces':''}</span>`:''}
       ${selected.florimPackage?`<span>Emballage fabricant : ${esc(selected.florimPackage)}</span>`:''}
       ${selected.florimCrateCapacity?'<small>Frais de caisse éventuels à confirmer avant commande.</small>':''}</div>
@@ -97,7 +110,7 @@
    if(b.hasAttribute('data-fl-back')){st.collection='';st.ref='';render('[data-fl="filter"]',true);return;}
    if(b.hasAttribute('data-fl-more')){st.limit+=48;render();return;}
    if(b.hasAttribute('data-fl-add')){const p=get(),c=st.prices?.prices?.[key(p||{})],q=quote(p,st.amount,c);if(q&&onAdd?.(p,q,c))dialog.close();return;}
-   if(b.dataset.collection){Object.assign(st,{collection:b.dataset.collection,ref:'',format:'',finish:'',modelSearch:'',limit:48});render('[data-fl="modelSearch"]',true);return;}
+   if(b.dataset.collection){Object.assign(st,{collection:b.dataset.collection,ref:'',format:'',finish:'',thick:'',slip:'',modelSearch:'',limit:48});render('[data-fl="modelSearch"]',true);return;}
    if(b.dataset.model){st.ref=b.dataset.model;st.amount='';render('[data-fl="amount"]',true);return;}
    for(const k of ['mode','brand','effect'])if(k in b.dataset){st[k]=b.dataset[k];if(k==='brand')st.effect='';render(`[data-${k}][aria-pressed="true"]`);return;}
   });
@@ -105,14 +118,15 @@
    const k=e.target.dataset.fl;if(k==='amount'){st.amount=e.target.value;amount();return;}
    if(k==='filter'||k==='modelSearch'){const pos=e.target.selectionStart;st[k]=e.target.value;st.limit=48;render(`[data-fl="${k}"]`);dialog.querySelector(`[data-fl="${k}"]`)?.setSelectionRange(pos,pos);}
   });
-  dialog.addEventListener('change',e=>{const k=e.target.dataset.fl;if(k==='format'||k==='finish'){st[k]=e.target.value;st.ref='';st.limit=48;render(`[data-fl="${k}"]`);}});
+  dialog.addEventListener('change',e=>{const k=e.target.dataset.fl;if(['format','finish','thick','slip'].includes(k)){st[k]=e.target.value;st.ref='';st.limit=48;render(`[data-fl="${k}"]`);}});
   dialog.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement){e.target.alt='Visuel indisponible';e.target.removeAttribute('src');}},true);
   dialog.addEventListener('close',()=>dialog.remove(),{once:true});
   document.body.appendChild(dialog);render();dialog.showModal();
   swatches().then(m=>{st.swatches=m;if(dialog.open&&st.collection)render();});
+  grades().then(m=>{st.grades=m;st.gradesPending=false;if(dialog.open&&st.collection){const f=document.activeElement?.dataset.fl;const pos=f==='modelSearch'?document.activeElement.selectionStart:null;render(f?`[data-fl="${f}"]`:'');if(pos!=null)dialog.querySelector('[data-fl="modelSearch"]')?.setSelectionRange(pos,pos);}});
   data().then(m=>{st.meta=m;if(dialog.open)render()}).catch(()=>{st.error=true;if(dialog.open)render()});
   Promise.resolve().then(()=>getPrices?.()).then(v=>{st.prices=v}).catch(()=>{}).finally(()=>{st.pending=false;if(dialog.open)amount();});
   return dialog;
  }
- return {open,quote,units,image};
+ return {open,quote,units,image,matches,verifiedGrade,thickness};
 });

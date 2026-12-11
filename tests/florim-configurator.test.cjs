@@ -49,3 +49,20 @@ test('Link distinct I Filati faces, keep samples and related colour separate fro
  const arow=by('792663');
  assert.equal(arow.image,undefined);assert.ok(arow.florimSwatch||arow.florimRelatedImage);
 });
+test('Combine exact manufacturer antislip labels with finish, format and thickness',()=>{
+ const {verifiedGrade,thickness,matches}=require('../public/florim-configurator');
+ const grades=require('../public/florim-slip-grades.json');
+ const cast=by('785379'), matte=by('785358'), foglio=by('785652',cedit), glossy=by('786016');
+ assert.equal(verifiedGrade(cast,grades),'R11');
+ assert.equal(verifiedGrade(matte,grades),'R10');
+ assert.equal(verifiedGrade(foglio,grades),'R11');
+ assert.equal(verifiedGrade(glossy,grades),'');
+ assert.equal(thickness(glossy),'8,5 mm');
+ assert.equal(thickness({florimThickness:'#'}),'');
+ assert.ok(matches(cast,{slip:'R11',finish:'GRIP',thick:'9 mm',format:'60X120',modelSearch:'785379'},grades));
+ assert.ok(!matches(cast,{slip:'R10',finish:'GRIP'},grades));
+ assert.ok(!matches(cast,{slip:'R11',thick:'20 mm'},grades));
+ assert.ok(!matches(glossy,{slip:'R10'},grades));
+ assert.ok(matches(glossy,{slip:'Non renseignée'},grades));
+ assert.ok(Object.entries(grades).every(([k,v])=>/^(Florim|CEDIT)\|\d{6}$/.test(k)&&/^R(?:9|10|11|12|13)$/.test(v)));
+});
