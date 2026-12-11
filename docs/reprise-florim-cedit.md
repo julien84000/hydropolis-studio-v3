@@ -11,3 +11,6 @@ Pour les tests : `npm test` ; `node tests/florim-browser.cjs` avec Chromium Play
 ## Deuxième passe visuelle
 - 5 839 visuels exacts, dont les 136 faces A/B/C/D d’I Filati. Deux références 120×280 et 120×240 identiques lient chaque ligne du PDF officiel à sa famille sur le site ; les quatre colonnes du PDF et noms de face des images permettent un rapprochement sans déduire le visuel de la finition.
 - 162 références affichent un échantillon, une pastille, un profil ou un exemple de composition du catalogue avec lien à la page d’origine. 108 références affichent un aperçu de leur décor officiel et signalent que le format ou la finition sélectionnés ne sont pas représentés. Ces médias indicatifs ne sont pas importés comme photo exacte dans le projet ni le PDF client. 301 références restent sans illustration vérifiée.
+
+## V11.64.141 : filtres techniques
+Les filtres sont cumulables : format, épaisseur en millimètres, finition du tarif et classe R. Les classes sont attribuées uniquement si la référence exacte est accompagnée d’une classe explicite dans les tables officielles Florim et CEDIT ; l’étiquette « Grip » seule ne suffit pas. Le manifeste ne contient ni prix ni remises. Régénération : `python scripts/build-florim-slip-index.py CACHE_FABRICANT public`. 2 406 classes confirmées : 621 R9, 1 271 R10, 509 R11, 5 R12.
