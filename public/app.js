@@ -1931,7 +1931,7 @@ function renderV11Overview(activeView=""){
   if($("#v11SalesKpi"))$("#v11SalesKpi").textContent=sales;
   if($("#v11TotalKpi"))$("#v11TotalKpi").textContent=`${euro(f.net)} HT`;
   if($("#v11DiscountKpi"))$("#v11DiscountKpi").textContent=f.discountRate?`− ${Number(f.discountRate).toLocaleString("fr-FR",{maximumFractionDigits:1})} %`:`0 %`;
-  if($("#v11MarginKpi"))$("#v11MarginKpi").textContent=f.productsNet?`${Number(f.marginOnSales).toLocaleString("fr-FR",{maximumFractionDigits:1})} % · ${euro(f.margin)}`:"—";
+  if($("#v11MarginKpi"))$("#v11MarginKpi").textContent=f.productsNet&&!f.marazziMissingCosts?`${Number(f.marginOnSales).toLocaleString("fr-FR",{maximumFractionDigits:1})} % · ${euro(f.margin)}`:"—";
   if($("#v11ProjectHeroName"))$("#v11ProjectHeroName").textContent=name;
   if($("#v11ProjectHeroMeta"))$("#v11ProjectHeroMeta").textContent=[client,location].filter(x=>x&&x!=="—").join(" · ")||"Projet Hydropolis";
 }
@@ -2302,6 +2302,8 @@ function renderCatalog(){
    const betteLauncher=betteActive?`<section class="galassia-launcher bette-direct-launcher"><div><span class="eyebrow">BETTE · CONFIGURATEUR DIRECT</span><h3>Configurer Bette</h3><p>Accès immédiat au configurateur Hydropolis : baignoires, receveurs, vasques, modèles, dimensions et finitions. Photos fabricant illustratives si la variante exacte n’est pas prouvée.</p></div><button type="button" class="bette-direct-open">Configurer Bette</button></section>`:"";
    const alpiActive=/^Alpi$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^alpi\b/i.test(String(q).trim()));
    const alpiLauncher=alpiActive?`<section class="galassia-launcher alpi-launcher"><div><span class="eyebrow">ALPI · PRIX PUBLICS HT</span><h3>Configurer Alpi</h3><p>Collection → catégorie → modèle → finition → référence exacte. Le tarif reste consultable si les visuels fabricant ne sont pas disponibles.</p></div><button type="button" class="alpi-configurator-open">Configurer Alpi</button></section>`:"";
+   const marazziActive=fs.manufacturer==='Marazzi'||(!fs.manufacturer&&/^marazzi\b/i.test(String(q).trim()));
+   const marazziLauncher=marazziActive?`<section class="galassia-launcher"><div><span class="eyebrow">MARAZZI · TARIF 2027</span><h3>Explorer les collections Marazzi</h3><p>Par effet ou par collection · commande par boîte.</p></div><button type="button" class="marazzi-open">Configurer Marazzi</button></section>`:"";
    const florimActive=isFlorimManufacturer(fs.manufacturer)||(!fs.manufacturer&&/^(florim|cedit)\b/i.test(String(q).trim()));
    const florimLauncher=florimActive?`<section class="galassia-launcher"><div><span class="eyebrow">FLORIM / CEDIT · CONFIGURATEUR VISUEL</span><h3>Explorer les collections Florim et CEDIT</h3><p>Par effet ou par collection · tarifs fabricant 2027.</p></div><button type="button" class="florim-open">Ouvrir le configurateur</button></section>`:"";
    const zero42Active=fs.manufacturer==="41zero42"||(!fs.manufacturer&&/^41zero42\b/i.test(String(q).trim()));
@@ -2340,8 +2342,9 @@ function renderCatalog(){
      '<div><span class="eyebrow">RECOR · CATALOGUE 2026</span><h3>Configurer les baignoires Recor</h3>'+
      '<p>Famille → modèle → dimensions → pieds → couleur RAL ou matière → vidage. Photos et plans techniques officiels.</p></div>'+
      '<button class="btn primary recor-explorer-open" type="button">Explorer les collections Recor</button></section>':'';
-   results.innerHTML=carrodrainLauncher+florimLauncher+zero42Launcher+treemmeLauncher+recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+alpiLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||`<div class="empty">Aucun résultat.</div>`);
+   results.innerHTML=carrodrainLauncher+marazziLauncher+florimLauncher+zero42Launcher+treemmeLauncher+recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+alpiLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||`<div class="empty">Aucun résultat.</div>`);
    results.querySelector(".carrodrain-open")?.addEventListener("click",()=>window.HydroCarrodrainConfigurator?.open({manufacturer:"Carrodrain"},$("#targetRoom")?.value||state.rooms[0]?.id||"").catch(e=>toast(e.message)));
+   results.querySelector(".marazzi-open")?.addEventListener("click",()=>launchFlorim(null,$("#targetRoom")?.value||state.rooms[0]?.id||"","Marazzi"));
    results.querySelector(".florim-open")?.addEventListener("click",()=>launchFlorim(null,$("#targetRoom")?.value||state.rooms[0]?.id||"",fs.manufacturer));
    results.querySelector(".zero42-open")?.addEventListener("click",()=>launchZero42(null,$("#targetRoom")?.value||state.rooms[0]?.id||""));
    results.querySelector(".treemme-open")?.addEventListener("click",()=>launchTreemmeConfigurator(null,$("#targetRoom")?.value||state.rooms[0]?.id||""));
@@ -2757,7 +2760,7 @@ function commitSelectedRecords(records,{showProject=false}={}){
     const isRitmonio=/^Ritmonio$/i.test(item.manufacturer||"");
     // A grouped Sbordoni result already owns its exact catalogue composition image.
     // Do not replace it with a generic manufacturer lookup.
-    if(item.configuratorType!=="tda-2026-tariff" && item.manufacturer!=="41zero42" && item.configuratorType!=="florim-2027" && !item.recorConfiguration && !item.lefroyGuidedConfiguration && !item.lefroyGuidedChild && !item.lefroyOfficialTapImage && !item.sbordoniGrouped && !item.sbordoniWCConfiguration && !item.sbordoniWCConfigurationAccessory && !(item.siraConfiguration && item.image) && item.manufacturer!=="Galassia" && !(item.manufacturer==="Vismaravetro" && item.image && item.imageFinishMatch==="collection-only") && !(item.manufacturer==="Hidrobox" && item.hidroboxConfiguration?.officialConfiguratorImage))enqueueSelectedImageSearch(item);
+    if(item.configuratorType!=="tda-2026-tariff" && item.manufacturer!=="41zero42" && item.configuratorType!=="florim-2027" && item.configuratorType!=="marazzi-2027" && !item.recorConfiguration && !item.lefroyGuidedConfiguration && !item.lefroyGuidedChild && !item.lefroyOfficialTapImage && !item.sbordoniGrouped && !item.sbordoniWCConfiguration && !item.sbordoniWCConfigurationAccessory && !(item.siraConfiguration && item.image) && item.manufacturer!=="Galassia" && !(item.manufacturer==="Vismaravetro" && item.image && item.imageFinishMatch==="collection-only") && !(item.manufacturer==="Hidrobox" && item.hidroboxConfiguration?.officialConfiguratorImage))enqueueSelectedImageSearch(item);
     if(isRitmonio && !item.technicalSheetUrl){
       fetchRitmonioDocuments(item).then(docs=>{
         if(docs?.technicalSheet?.url){saveState();renderRooms();}
@@ -3204,7 +3207,7 @@ function addCatalogProduct(ref,roomId,key="",selectedCollection=""){
     return;
   }
   const targetRoomId=normalizedRoomId(roomId);
-  if(isFlorimManufacturer(p.manufacturer)){launchFlorim(p,targetRoomId);return;}
+  if(isSurfaceConfigurator(p.manufacturer)){launchFlorim(p,targetRoomId);return;}
   if(p.manufacturer==="41zero42"){launchZero42(p,targetRoomId);return;}
   if(p.manufacturer==="Treemme"){launchTreemmeConfigurator(p,targetRoomId);return;}
   if(p.manufacturer==='Recor'&&p.category==='Bain'){
@@ -3263,12 +3266,14 @@ function addCatalogProduct(ref,roomId,key="",selectedCollection=""){
 }
 
 function isFlorimManufacturer(m){return m==="Florim"||m==="CEDIT";}
+function isSurfaceConfigurator(m){return m==="Marazzi"||isFlorimManufacturer(m);}
 function launchFlorim(seed,roomId,brand){
-  if(!window.HydroFlorim?.open){toast("Configurateur Florim indisponible.");return;}
-  return window.HydroFlorim.open([...catalogIndex.maker("Florim"),...catalogIndex.maker("CEDIT")],{
-    seed,brand:isFlorimManufacturer(brand)?brand:"",getPrices:async()=>{
+  const isMarazzi=(seed?.manufacturer||brand)==='Marazzi';
+  if(!window.HydroFlorim?.open){toast("Configurateur de surfaces indisponible.");return;}
+  return window.HydroFlorim.open(isMarazzi?catalogIndex.maker("Marazzi"):[...catalogIndex.maker("Florim"),...catalogIndex.maker("CEDIT")],{
+    seed,brand:isMarazzi?"Marazzi":(isFlorimManufacturer(brand)?brand:""),getPrices:async()=>{
       if(!cloud.token)return null;
-      const r=await fetch("/api/catalogue-prices/florim",{headers:{Authorization:`Bearer ${cloud.token}`},cache:"no-store"});
+      const r=await fetch(isMarazzi?"/api/catalogue-prices/marazzi":"/api/catalogue-prices/florim",{headers:{Authorization:`Bearer ${cloud.token}`},cache:"no-store"});
       const data=r.ok?await r.json():null;return data?.period==="2027"?data:null;
     },onAdd:(p,q,cents)=>{
       const exact=catalogIndex.get(p.manufacturer+"|"+p.reference);
@@ -3278,7 +3283,7 @@ function launchFlorim(seed,roomId,brand){
         ...exact,image:img,images:img?[img]:[],imageSource:img?"Visuel fabricant · référence exacte":"",
         imageFinishMatch:img?"exact":"missing",price:cents/100,totalPrice:cents/100,
         quantity:q.requested,florimRequested:q.requested,
-        pricingStatus:"verified",configuratorType:"florim-2027"
+        pricingStatus:"verified",configuratorType:isMarazzi?"marazzi-2027":"florim-2027"
       },roomId);
       if(!record)return false;
       commitSelectedRecords([record]);return true;
@@ -3323,7 +3328,7 @@ function launchTreemmeConfigurator(seed,roomId){
 }
 async function addProduct(ref,roomId,parentId="",key="",selectedCollection="",chosenPhoto=null){
   const p=productFromCatalogSources(ref,key);if(!p)return null;
-  if(isFlorimManufacturer(p.manufacturer)){launchFlorim(p,roomId);return null;}
+  if(isSurfaceConfigurator(p.manufacturer)){launchFlorim(p,roomId);return null;}
   if(p.manufacturer==="41zero42"){launchZero42(p,roomId);return null;}
   if(p.manufacturer==="Treemme"&&!parentId){
     if(p.treemmeBodyNeedsReview){toast("Treemme : corps d’encastrement à confirmer.");return null;}
@@ -3496,7 +3501,7 @@ function quoteLineReference(p){return quoteTextOverride(p,"quoteReferenceOverrid
 function quoteLineDesignation(p){
   let fallback=clientFacingDesignation(p);
   if(p?.manufacturer==="41zero42" && p.pricingUnit==="sqm")fallback+=` · Prix au m² · ${window.HydroZero42?.quote(p,p.requestedSqm||p.quantity,1)?.boxes||0} boîte(s)`;
-  if(isFlorimManufacturer(p?.manufacturer)){
+  if(isSurfaceConfigurator(p?.manufacturer)){
     const unit=window.HydroFlorim?.units?.[p.pricingUnit], q=window.HydroFlorim?.quote(p,p.florimRequested??p.quantity,1);
     if(unit)fallback+=` · Prix par ${unit}`;
     if(q?.packs&&p.florimPackKind==="box")fallback+=` · ${q.packs} boîte(s)`;
@@ -3544,7 +3549,11 @@ function clearQuoteLineOverrides(obj){
 
 let treemmePurchaseTerms=null;
 let zero42PurchaseTerms=null;
-let florimPurchaseTerms=null;
+let florimPurchaseTerms=null, marazziPurchaseTerms=null;
+function marazziNet(p){
+  const n=marazziPurchaseTerms?.token===cloud.token?marazziPurchaseTerms?.net?.['Marazzi|'+p.reference]:null;
+  return Number.isSafeInteger(n)&&n>0?n/100:null;
+}
 let florimPackagingIndex=null;
 function florimPackaging(){
   const productRows=(state.rooms||[]).flatMap(room=>(state.selected||[]).filter(p=>p.roomId===room.id&&isRealSelectedProduct(p)));
@@ -3648,6 +3657,7 @@ function purchaseDiscountFor(p){
   return supplierDiscountRate(p?.manufacturer);
 }
 function purchaseCostFor(p){
+  if(p?.manufacturer==="Marazzi")return marazziNet(p);
   const raw=p?.purchasePrice;
   const explicit=(raw===null||raw===undefined||raw==="")?NaN:Number(raw);
   if(Number.isFinite(explicit) && explicit>=0)return explicit;
@@ -3693,6 +3703,7 @@ function projectFinancials(){
   // supplier carriage is an internal purchasing cost, not an automatic client fee.
   const net=netBeforeShipping+shipping+supplierShippingManual+recorSupplierShipping;
 
+  const marazziMissingCosts=(state.selected||[]).filter(p=>isRealSelectedProduct(p)&&p?.manufacturer==="Marazzi"&&marazziNet(p)===null).length;
   const purchaseProducts=projectPurchaseCost();
   const purchase=purchaseProducts+shipping+supplierShipping+packaging.total;
 
@@ -3707,7 +3718,7 @@ function projectFinancials(){
   return {
     list,discountRate:clientDiscountRate(),discountAmount,
     productsNet,manualNet,shipping,supplierShipping,supplierShippingManual,recorSupplierShipping,negotiatedSupplierShipping,negotiatedFreight,net,
-    purchase,purchaseProducts,packaging,margin,marginOnSales,marginOnCost,
+    purchase,purchaseProducts,packaging,margin,marginOnSales,marginOnCost,marazziMissingCosts,
     vatRate,vat,ttc:net+vat,catalogNet:productsNet
   };
 }
@@ -3885,7 +3896,7 @@ function renderMarginDashboard(){
   const makers=commercialManufacturers();
   const supplierHost=$("#supplierDiscounts");
   if(supplierHost){
-    supplierHost.innerHTML=makers.length?makers.map(m=>`
+    supplierHost.innerHTML=makers.length?makers.map(m=>m==="Marazzi"?`<div class="supplier-discount-row"><span><b>Marazzi</b><small>Prix net fournisseur par référence · tarif 2027</small></span><span class="supplier-rate">Net HT</span></div>`:`
       <label class="supplier-discount-row">
         <span><b>${m}</b><small>${m==="Hotbath"?"Remise achat fournisseur · Archie 55 %":m==="Recor"?"Prix net fabricant · public ×2,6":m==="Dornbracht"?"45 % puis 10 % (50,5 % équivalents)":"Remise achat fournisseur"}</small></span>
         <span class="supplier-rate"><input class="supplier-discount-input" data-maker="${m}" type="number" min="0" max="100" step="0.1" value="${supplierDiscountRate(m)}"><em>%</em></span>
@@ -3912,15 +3923,16 @@ function renderMarginDashboard(){
     <div class="margin-kpi"><span>Vente produits après remises</span><strong>${euro(f.productsNet)} HT</strong><small>Remise globale + éventuelles remises article</small></div>
     <div class="margin-kpi"><span>Frais de port facturés</span><strong>${euro(f.shipping)} HT</strong><small>Ajoutés au devis</small></div>
     <div class="margin-kpi"><span>Port fournisseur</span><strong>${euro(f.supplierShipping)} HT</strong><small>${f.negotiatedSupplierShipping?`${euro(f.negotiatedSupplierShipping)} HT de port négocié déduit de la marge · `:""}${f.recorSupplierShipping?`${euro(f.recorSupplierShipping)} HT Recor · `:""}port manuel séparé</small></div>
-    <div class="margin-kpi"><span>Coût d'achat produits</span><strong>${euro(f.purchaseProducts)} HT</strong></div>
-    <div class="margin-kpi highlight"><span>Marge brute après port fournisseur automatique</span><strong>${euro(f.margin)} HT</strong><small>Taux de marque ${f.marginOnSales.toLocaleString("fr-FR",{maximumFractionDigits:1})}% · taux de marge ${f.marginOnCost.toLocaleString("fr-FR",{maximumFractionDigits:1})}%</small></div>`;
+    <div class="margin-kpi"><span>Coût d'achat produits</span><strong>${f.marazziMissingCosts?"Non calculé":euro(f.purchaseProducts)+" HT"}</strong></div>
+    <div class="margin-kpi highlight"><span>Marge brute après port fournisseur automatique</span><strong>${f.marazziMissingCosts?"Non calculée":euro(f.margin)+" HT"}</strong>${f.marazziMissingCosts?"":`<small>Taux de marque ${f.marginOnSales.toLocaleString("fr-FR",{maximumFractionDigits:1})}% · taux de marge ${f.marginOnCost.toLocaleString("fr-FR",{maximumFractionDigits:1})}%</small>`}</div>`;
 
   const warn=$("#marginWarning");
   if(warn){
-    const missing=makers.filter(m=>supplierDiscountRate(m)===0);
+    const missing=makers.filter(m=>m!=="Marazzi"&&supplierDiscountRate(m)===0);
     const radawayPending=(state.selected||[]).filter(p=>p?.manufacturer==='Radaway'&&p.radawayPendingQuote).length;
     warn.innerHTML=(missing.length?`<b>À compléter :</b> remise fournisseur non renseignée pour ${missing.join(", ")}. `:"")+
       (f.negotiatedFreight.naxaniFreightPending?`<b>Port Naxani à confirmer :</b> le mémo indique simultanément « franco 1 000 € » et « si &gt; 1 000 € : 55 €/65 € ». Le miroir seul est indiqué à 75 €. Aucun port Naxani automatique calculé. `:""); 
+    if(f.marazziMissingCosts)warn.innerHTML+='<b>Marazzi :</b> prix net fournisseur indisponible pour certaines références ; marge non calculée. ';
     if(makers.includes("Treemme")&&treemmePurchaseTerms?.token!==cloud.token&&state.commercial?.supplierDiscounts?.Treemme==null)warn.innerHTML+="<b>Treemme :</b> remise d’achat non renseignée ; marge à vérifier. ";
     if(makers.includes("Alpi")&&!alpiConditions)warn.innerHTML+="<b>Alpi :</b> conditions d’achat non activées ; le transport fournisseur n’est pas calculé. ";
     if(f.packaging.pending.length)warn.innerHTML+=`<b>Emballage Florim / CEDIT à confirmer :</b> ${f.packaging.pending.length} référence(s) grand format sans correspondance tarifaire ou capacité vérifiée. `;
@@ -3939,8 +3951,9 @@ function renderMarginDashboard(){
       const carrier=f.negotiatedFreight.byManufacturer?.[m]?.freightHT||0;
       const mg=sale-cost-carrier;
       const tm=sale?mg/sale*100:0;
-      const purchaseLabel=isFlorimManufacturer(m)&&new Set(ps.map(purchaseDiscountFor)).size>1?[...new Set(ps.map(purchaseDiscountFor))].sort((a,b)=>a-b).map(r=>r+" %").join(" / "):isFlorimManufacturer(m)?(ps[0]?purchaseDiscountFor(ps[0]):supplierDiscountRate(m))+" %":m==="Hotbath"?`${supplierDiscountRate(m).toLocaleString("fr-FR",{maximumFractionDigits:1})}% · Archie 55%`:m==="Recor"?"Net fourni · coeff. public 2,6":`${supplierDiscountRate(m).toLocaleString("fr-FR",{maximumFractionDigits:1})}%`;
-      return `<tr><td>${m}</td><td>${qty}</td><td>${euro(list)}</td><td>${purchaseLabel}</td><td>${euro(cost+carrier)}</td><td>${euro(sale)}</td><td class="${mg<0?"negative":""}">${euro(mg)} <small>${tm.toLocaleString("fr-FR",{maximumFractionDigits:1})}%</small></td></tr>`;
+      const pending=m==="Marazzi"&&ps.some(p=>marazziNet(p)===null);
+      const purchaseLabel=m==="Marazzi"?"Net par référence":isFlorimManufacturer(m)&&new Set(ps.map(purchaseDiscountFor)).size>1?[...new Set(ps.map(purchaseDiscountFor))].sort((a,b)=>a-b).map(r=>r+" %").join(" / "):isFlorimManufacturer(m)?(ps[0]?purchaseDiscountFor(ps[0]):supplierDiscountRate(m))+" %":m==="Hotbath"?`${supplierDiscountRate(m).toLocaleString("fr-FR",{maximumFractionDigits:1})}% · Archie 55%`:m==="Recor"?"Net fourni · coeff. public 2,6":`${supplierDiscountRate(m).toLocaleString("fr-FR",{maximumFractionDigits:1})}%`;
+      return `<tr><td>${m}</td><td>${qty}</td><td>${euro(list)}</td><td>${purchaseLabel}</td><td>${pending?"—":euro(cost+carrier)}</td><td>${euro(sale)}</td><td class="${mg<0?"negative":""}">${pending?"—":`${euro(mg)} <small>${tm.toLocaleString("fr-FR",{maximumFractionDigits:1})}%</small>`}</td></tr>`;
     }).join("");
     detail.innerHTML=makers.length?`<div class="margin-table-wrap"><table class="margin-table"><thead><tr><th>Fabricant</th><th>Qté</th><th>Tarif HT</th><th>Remise achat</th><th>Coût HT</th><th>Vente nette HT</th><th>Marge brute</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="margin-empty">Aucun produit sélectionné.</div>`;
   }
@@ -6068,10 +6081,10 @@ function exportExcel(){
   const xmlEsc=v=>String(v??"").replace(/[&<>]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[ch]));
   const rows=quoteRows().map(row=>{
     const product=row.manual?null:((Number.isInteger(row.sourceIndex)?(state.selected||[])[row.sourceIndex]:null) || (state.selected||[]).find(p=>p.manufacturer===row.manufacturer&&p.reference===row.reference&&String(p.finish||"")===String(row.finish||"")));
-    const purchaseUnit=row.packaging?row.unit:product?purchaseCostFor(product):"";
+    const purchaseUnit=row.packaging?row.unit:product?(purchaseCostFor(product)??""):"";
     const totalNet=Number(row.netUnit||0)*Number(row.qty||1);
-    const totalPurchase=row.packaging||product?Number(purchaseUnit||0)*Number(row.qty||1):"";
-    const margin=row.packaging||product?totalNet-Number(totalPurchase||0):"";
+    const totalPurchase=(row.packaging||product)&&purchaseUnit!==""?Number(purchaseUnit)*Number(row.qty||1):"";
+    const margin=totalPurchase!==""?totalNet-Number(totalPurchase):"";
     const avail=product?availabilityInfo(product).label:"";
     return [row.room,row.manufacturer,row.reference,row.designation,row.finish,row.qty,Number(row.unit||0),Number(row.discount||0),Number(row.netUnit||0),totalNet,purchaseUnit,totalPurchase,margin,row.leadTime,avail,product?.source||""];
   });
@@ -6080,7 +6093,7 @@ function exportExcel(){
   const cell=(v,num=false)=>`<Cell><Data ss:Type="${num&&v!==""?"Number":"String"}">${xmlEsc(v)}</Data></Cell>`;
   const body=[headers,...rows].map((r,i)=>`<Row>${r.map((v,j)=>cell(v,i>0&&numeric.has(j))).join("")}</Row>`).join("");
   const f=projectFinancials();
-  const summary=[["Synthèse","Valeur"],["Tarif public produits HT",f.list],["Port fournisseur HT",f.supplierShipping],["dont port Recor automatique HT",f.recorSupplierShipping],["Vente HT",f.net],["Coût achat HT",f.purchase],["Marge brute produits HT",f.margin],["Taux de marque %",f.marginOnSales],["TVA %",f.vatRate],["Total TTC",f.ttc]];
+  const summary=[["Synthèse","Valeur"],["Tarif public produits HT",f.list],["Port fournisseur HT",f.supplierShipping],["dont port Recor automatique HT",f.recorSupplierShipping],["Vente HT",f.net],["Coût achat HT",f.marazziMissingCosts?"":f.purchase],["Marge brute produits HT",f.marazziMissingCosts?"":f.margin],["Taux de marque %",f.marazziMissingCosts?"":f.marginOnSales],["TVA %",f.vatRate],["Total TTC",f.ttc]];
   const summaryXml=summary.map((r,i)=>`<Row>${r.map((v,j)=>cell(v,i>0&&j===1)).join("")}</Row>`).join("");
   const xml=`<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Sélection"><Table>${body}</Table></Worksheet><Worksheet ss:Name="Synthèse"><Table>${summaryXml}</Table></Worksheet></Workbook>`;
   downloadBlob(new Blob([xml],{type:"application/vnd.ms-excel;charset=utf-8"}),`Hydropolis_${(state.project.name||"Projet").replace(/[^a-z0-9_-]+/gi,"_")}.xls`);toast("Export Excel enrichi généré");
@@ -6365,12 +6378,15 @@ async function startHydropolisWorkspace(){
     const valid=v=>Number.isFinite(v)&&v>=0&&v<=100;
     if(cloud.token===session&&valid(data.base)&&valid(data.extra)&&Array.isArray(data.collections))florimPurchaseTerms={token:session,base:data.base,extra:data.extra,collections:new Set(data.collections),packagingCents:data.packagingCents};
   }).catch(e=>{if(e.status!==404)console.warn("[Florim] Remise d’achat indisponible.");}):Promise.resolve();
+  const loadMarazziTerms=session?authRequest("/api/purchase-conditions/marazzi").then(data=>{
+    if(cloud.token===session&&data.period==="2027"&&data.net&&typeof data.net==="object")marazziPurchaseTerms={token:session,net:data.net};
+  }).catch(()=>{}):Promise.resolve();
   const loadCatalogAndTreemmeMedia=async()=>{
     const [_,media]=await Promise.all([loadSupplierCatalogs(),window.HydroTreemmeMedia?.load()]);
     if(media){window.HydroTreemmeMedia.hydrate(catalogIndex.maker("Treemme"),media);treemmeCatalogMediaReady=true;}
   };
   const loadFlorimPackaging=session?fetch("/florim-packaging-index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(index=>{if(cloud.token===session)florimPackagingIndex=index;}).catch(()=>{}):Promise.resolve();
-  await Promise.all([loadCatalogAndTreemmeMedia(),loadTerms,loadTreemmeTerms,loadZero42Terms,loadFlorimTerms,loadFlorimPackaging]);renderMarginDashboard();
+  await Promise.all([loadCatalogAndTreemmeMedia(),loadTerms,loadTreemmeTerms,loadZero42Terms,loadFlorimTerms,loadFlorimPackaging,loadMarazziTerms]);renderMarginDashboard();
   harmonizeSavedCatalogProducts();
   await refreshLegacyRecorBathImages();
   await refreshLegacyRitmonioTechnicalSheets();
@@ -6673,7 +6689,7 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
       }else if(/^Fioranese$/i.test(p.manufacturer||"") && p.pricingUnit==="piece"){
         if(price)price.innerHTML=`${euro(p.price)} HT <small>/pièce</small>`;
       }
-      if(isFlorimManufacturer(p.manufacturer)){if(price)price.textContent="Voir le tarif dans le configurateur";if(button){button.textContent="Configurer";button.disabled=false;}}
+      if(isSurfaceConfigurator(p.manufacturer)){if(price)price.textContent="Voir le tarif dans le configurateur";if(button){button.textContent="Configurer";button.disabled=false;}}
       if(p.manufacturer==="41zero42"){
         if(price)price.textContent="Voir le tarif dans le configurateur";
         if(button){button.textContent="Configurer";button.disabled=false;}
@@ -7011,7 +7027,7 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
       }else if(/^Fioranese$/i.test(p.manufacturer||"") && p.pricingUnit==="piece"){
         if(price)price.innerHTML=`${euro(p.price)} HT <small>/pièce</small>`;
       }
-      if(isFlorimManufacturer(p.manufacturer)){if(price)price.textContent="Voir le tarif dans le configurateur";if(button){button.textContent="Configurer";button.disabled=false;}}
+      if(isSurfaceConfigurator(p.manufacturer)){if(price)price.textContent="Voir le tarif dans le configurateur";if(button){button.textContent="Configurer";button.disabled=false;}}
       if(p.manufacturer==="41zero42"){
         if(price)price.textContent="Voir le tarif dans le configurateur";
         if(button){button.textContent="Configurer";button.disabled=false;}
@@ -8305,7 +8321,7 @@ window.addEventListener("hydro-hotbath-media-ready",()=>{
 
 ;(() => {
   const baseQuantity=itemQuantity, baseSet=setProductQuantity, baseRender=renderQuoteEditor, baseEnhance=enhanceProductQuantities;
-  const isLine=p=>p?.configuratorType==="florim-2027";
+  const isLine=p=>p?.configuratorType==="florim-2027"||p?.configuratorType==="marazzi-2027";
   const calc=(p,v)=>window.HydroFlorim?.quote(p,v,1);
   itemQuantity=p=>isLine(p)?(calc(p,p.florimRequested??p.quantity)?.quantity??baseQuantity(p)):baseQuantity(p);
   setProductQuantity=(id,value)=>{
@@ -8317,7 +8333,8 @@ window.addEventListener("hydro-hotbath-media-ready",()=>{
   };
   function editInput(input,p){
     if(!input||!isLine(p))return;
-    input.min=String(p.florimMin||(p.pricingUnit==="piece"?1:.001));input.step=p.pricingUnit==="piece"?"1":"0.001";
+    const step=p.pricingUnit==="piece"?1:(p.configuratorType==="marazzi-2027" ? .0001 : .001);
+    input.min=String(p.florimMin||step);input.step=String(step);
     input.max="100000";input.value=String(p.florimRequested??p.quantity);
     input.title="Quantité demandée en "+window.HydroFlorim.units[p.pricingUnit];
   }

@@ -20,7 +20,7 @@ with tempfile.TemporaryDirectory() as work:
     page=browser.new_page(service_workers='block',viewport={'width':1250,'height':920})
     page.add_init_script('localStorage.setItem("hydropolis-auth-token",'+json.dumps(auth['token'])+')')
     page.goto(ORIGIN,wait_until='domcontentloaded')
-    page.wait_for_function("() => typeof catalogIndex!=='undefined' && catalogIndex.maker('Alpi').length===3095",timeout=35000)
+    page.wait_for_function("() => typeof catalogIndex!=='undefined' && catalogIndex.maker('Alpi').length===4646",timeout=35000)
     assert page.get_by_text('Importer les conditions Alpi',exact=True).count()==0
     # Match the user's grid-to-details failure: the manufacturer's image works;
     # requesting the application proxy first would fail, even though the tile is fine.

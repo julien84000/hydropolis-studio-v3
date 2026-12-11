@@ -1,5 +1,5 @@
 {
-  "total": 130700,
+  "total": 138410,
   "chunks": [
     {
       "file": "catalog_41zero42.json",
@@ -17,14 +17,19 @@
       "count": 5889
     },
     {
+      "file": "catalog_marazzi.json.gz",
+      "label": "Marazzi · Tarif 2027",
+      "count": 6159
+    },
+    {
       "file": "amphora_catalog.json",
       "label": "Amphora REEL 2026",
       "count": 171
     },
     {
       "file": "catalog_alpi_supplier.json.gz",
-      "label": "Alpi · Prix publics HT",
-      "count": 3095
+      "label": "Alpi · France 06-2026 · Prix publics HT",
+      "count": 4646
     },
     {
       "file": "catalog_coalbrook.json",

@@ -59,10 +59,12 @@ test('French catalogue fallback exposes only isolated plans for verified SKUs, n
  const members=require('../alpi-catalogue-packs/members.json');
  const rows=JSON.parse(zlib.gunzipSync(fs.readFileSync(require.resolve('../public/catalog_alpi_supplier.json.gz'))));
  const byRef=new Map(rows.map(x=>[x.reference,x]));
- assert.equal(Object.keys(members).length,190);
+ assert.equal(new Set(Object.values(manifests.references).map(d=>d.id)).size,190);
  assert.equal(Object.keys(manifests.references).length,873);
  for(const [ref,d] of Object.entries(manifests.references)){
-  const r=byRef.get(ref);assert(r&&d.base===r.base&&d.collection===r.collection);
+  const r=byRef.get(ref);assert(r);
+  if(r.alpiTariffStatus==='confirmed-2026'){assert(members[d.id]);continue;}
+  assert(d.base===r.base&&d.collection===r.collection);
   assert.equal(d.printedPage,r.alpiTariffSource.printedPage);
   assert.equal(d.volume,r.alpiTariffSource.volume);
   assert(members[d.id]);

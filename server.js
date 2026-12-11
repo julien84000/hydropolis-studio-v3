@@ -601,6 +601,7 @@ require("./treemme-purchase-server").install(app,{requireAuth});
 require("./41zero42-price-server").install(app,{requireAuth});
 require("./41zero42-price-server").installPurchaseConditions(app,{requireAuth});
 require("./florim-price-server").install(app,{requireAuth});
+require("./marazzi-price-server").install(app,{requireAuth});
 require("./alpi-private-server").install(app,{requireAuth,requireAdmin,pgPool,dataDir:HYDRO_DATA_DIR,production:process.env.NODE_ENV==="production" || !!process.env.RENDER});
 function publicUser(u){
   return {
@@ -4154,7 +4155,7 @@ function isPrivateIp(ip){
 const REMOTE_HOST_SUFFIXES=[
   "zucchettidesign.it","zucchettikos.it","lefroybrooks.com","hotbath.it",
   "coalbrookuk.co.uk",
-  "www.rubinetterie3m.it","cdn.rubinetterie3m.it","www.41zero42.com","cdn.41zero42.com","florim-cdn.thron.com",
+  "www.rubinetterie3m.it","cdn.rubinetterie3m.it","www.41zero42.com","cdn.41zero42.com","florim-cdn.thron.com","www.marazzi.fr","www.marazzi.it",
   // Coalbrook serves product photography and technical files from dedicated
   // image/file CDN hosts, not from coalbrookuk.co.uk itself. Keep the allowlist
   // deliberately narrow to Coalbrook-owned hostnames rather than all svdcdn.com.
