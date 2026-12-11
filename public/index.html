@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="florim-configurator.css?v=__APP_VERSION__">
 <link rel="stylesheet" href="treemme-configurator.css?v=__APP_VERSION__">
 <link rel="stylesheet" href="tda-visual-configurator.css?v=__APP_VERSION__">
+<link rel="stylesheet" href="workspace-navigation.css?v=__APP_VERSION__">
 </head>
 <body>
 
@@ -60,8 +61,6 @@
     <button class="nav active" data-view="dashboard"><span class="nav-symbol">✦</span><span>Accueil</span></button>
     <button class="nav" data-view="catalog"><span class="nav-symbol">▤</span><span>Catalogue</span></button>
     <button class="nav" data-view="projects"><span class="nav-symbol">▣</span><span>Mes projets</span></button>
-    <button class="nav" data-view="favorites"><span class="nav-symbol">♡</span><span>Favoris</span></button>
-    <button class="nav" data-view="compare"><span class="nav-symbol">⇄</span><span>Comparateur</span></button>
     <button class="nav" data-view="exports"><span class="nav-symbol">⇩</span><span>Exports</span></button>
     <button class="nav" data-view="project"><span class="nav-symbol">□</span><span>Projet par pièce</span></button>
     <button class="nav" data-view="margin"><span class="nav-symbol">◫</span><span>Marge & devis</span></button>
@@ -158,7 +157,6 @@
         <div class="dashboard-mini-kpis">
           <div><small>Projet actif</small><strong id="dashboardProjectName">Projet sans nom</strong></div>
           <div><small>Références</small><strong id="dashboardCatalogKpi">—</strong></div>
-          <div><small>Favoris</small><strong id="dashboardFavoritesKpi">0</strong></div>
         </div>
       </div>
       <div class="dashboard-hero-visual">
@@ -167,7 +165,7 @@
           <div class="dashboard-ui-body">
             <div class="dashboard-ui-sidebar">
               <b>Hydropolis</b><span>Studio</span>
-              <small>Catalogue</small><small>Projets</small><small>Comparateur</small><small>Exports</small>
+              <small>Catalogue</small><small>Projets</small><small>Exports</small>
             </div>
             <div class="dashboard-ui-main">
               <div class="dashboard-ui-title">Hydropolis Studio V__APP_VERSION__</div>
@@ -202,21 +200,10 @@
     <section class="dashboard-features-grid">
       <article class="card ecosystem-card"><div class="ecosystem-icon">⌕</div><h3>Recherche multi-sources</h3><p>Un moteur plus intelligent, plus complet.</p><button class="btn ghost ecosystem-action" data-go-view="catalog">Ouvrir le catalogue</button></article>
       <article class="card ecosystem-card"><div class="ecosystem-icon">✦</div><h3>Suggestions intelligentes</h3><p>Des alternatives pertinentes pour aller plus loin.</p><button class="btn ghost ecosystem-action" data-go-view="catalog" data-suggest="1">Explorer</button></article>
-      <article class="card ecosystem-card"><div class="ecosystem-icon">⇄</div><h3>Comparatif produit</h3><p>Visualisez et choisissez en un coup d’œil.</p><button class="btn ghost ecosystem-action" data-go-view="compare">Voir le comparateur</button></article>
       <article class="card ecosystem-card"><div class="ecosystem-icon">◌</div><h3>Prix, finitions, disponibilités</h3><p>Des informations fiables et toujours à jour.</p><button class="btn ghost ecosystem-action" data-go-view="catalog">Consulter</button></article>
       <article class="card ecosystem-card"><div class="ecosystem-icon">⇩</div><h3>Exports enrichis</h3><p>PDF, Excel, moodboard et visuels HD.</p><button class="btn ghost ecosystem-action" data-go-view="exports">Accéder aux exports</button></article>
     </section>
   </div>
-</section>
-
-<section id="view-favorites" class="view">
-  <div class="section-head"><div><div class="eyebrow">Sélection</div><h2>Mes favoris</h2><span>Conservez vos produits préférés pour les retrouver en un clic.</span></div></div>
-  <div id="favoritesGrid" class="results favorites-grid"></div>
-</section>
-
-<section id="view-compare" class="view">
-  <div class="section-head"><div><div class="eyebrow">Comparaison</div><h2>Comparatif produit</h2><span>Comparez jusqu’à 4 produits.</span></div><button class="btn ghost" id="compareClearViewBtn">Vider la sélection</button></div>
-  <div id="compareViewGrid" class="compare-view-grid"></div>
 </section>
 
 <section id="view-exports" class="view">
@@ -254,7 +241,6 @@
     <div><div class="section-head"><div><b>Résultats</b><span id="resultCount"></span></div></div><section id="tdaCatalogLauncher" class="galassia-launcher" hidden><div><span class="eyebrow">TDA · TARIF 2026</span><h3>Configurer une paroi TDA</h3><p>Implantation, ouverture et dimensions, puis les collections compatibles. Assemblages et références exactes du tarif TDA.</p></div><button type="button" class="btn primary tda-direct-open">Configurer TDA</button></section><section id="vismaraCatalogLauncher" class="galassia-launcher vismara-direct-launcher" hidden><div><span class="eyebrow">VISMARAVETRO · TARIF 2027</span><h3>Configurer une paroi de douche</h3><p>Choisissez l’implantation sur un schéma, puis une collection compatible, les dimensions et les finitions.</p></div><button type="button" class="vismara-direct-open">Configurer Vismara</button></section><div id="results" class="results"></div></div>
     <aside class="basket"><div class="section-head"><div><b>Projet</b><span id="selectionCount"></span></div></div><div id="selectionMini"></div><button class="btn primary wide" id="goProjectBtn">Voir les pièces</button></aside>
   </div>
-  <div id="compareDock" class="compare-dock hidden"></div>
 </section>
 
 <section id="view-project" class="view">
@@ -406,7 +392,6 @@
 </section>
 </main>
 </div>
-<div id="compareModal" class="compare-modal hidden" aria-hidden="true"></div>
 
 
 
