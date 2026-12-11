@@ -1,6 +1,11 @@
 {
-  "total": 123829,
+  "total": 124290,
   "chunks": [
+    {
+      "file": "catalog_41zero42.json",
+      "label": "41zero42 · Janvier 2027",
+      "count": 461
+    },
     {
       "file": "amphora_catalog.json",
       "label": "Amphora REEL 2026",

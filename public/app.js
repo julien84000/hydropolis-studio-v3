@@ -2288,6 +2288,8 @@ function renderCatalog(){
    const vismaraActive=/^Vismaravetro$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^vismara(?:vetro)?\b/i.test(String(q).trim()));
    const vismaraLauncher=$("#vismaraCatalogLauncher");
    if(vismaraLauncher)vismaraLauncher.hidden=!vismaraActive;
+   const tdaLauncher=$("#tdaCatalogLauncher");
+   if(tdaLauncher)tdaLauncher.hidden=!(fs.manufacturer==="TDA"||(!fs.manufacturer&&/^tda\b/i.test(String(q).trim())));
    const radawayActive=/^Radaway$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^radaway\b/i.test(String(q).trim()));
    const radawayLauncher=radawayActive?`<section class="galassia-launcher radaway-direct-launcher"><div><span class="eyebrow">RADAWAY · PAROIS DE DOUCHE</span><h3>Configurer Radaway</h3><p>Modèles photographiés sur le site officiel · catégorie, collection, dimensions et lien configurateur fabricant. Tarifs à confirmer.</p></div><button type="button" class="radaway-direct-open">Configurer Radaway</button></section>`:"";
    const amphoraActive=/^Amphora$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^amphora\b/i.test(String(q).trim()));
@@ -2300,6 +2302,9 @@ function renderCatalog(){
    const betteLauncher=betteActive?`<section class="galassia-launcher bette-direct-launcher"><div><span class="eyebrow">BETTE · CONFIGURATEUR DIRECT</span><h3>Configurer Bette</h3><p>Accès immédiat au configurateur Hydropolis : baignoires, receveurs, vasques, modèles, dimensions et finitions. Photos fabricant illustratives si la variante exacte n’est pas prouvée.</p></div><button type="button" class="bette-direct-open">Configurer Bette</button></section>`:"";
    const alpiActive=/^Alpi$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^alpi\b/i.test(String(q).trim()));
    const alpiLauncher=alpiActive?`<section class="galassia-launcher alpi-launcher"><div><span class="eyebrow">ALPI · PRIX PUBLICS HT</span><h3>Configurer Alpi</h3><p>Collection → catégorie → modèle → finition → référence exacte. Le tarif reste consultable si les visuels fabricant ne sont pas disponibles.</p></div><button type="button" class="alpi-configurator-open">Configurer Alpi</button></section>`:"";
+   const zero42Active=fs.manufacturer==="41zero42"||(!fs.manufacturer&&/^41zero42\b/i.test(String(q).trim()));
+   const zero42Launcher=zero42Active?`<section class="galassia-launcher"><div><span class="eyebrow">41ZERO42 · CONFIGURATEUR VISUEL</span><h3>Explorer les collections 41zero42</h3><p>31 collections photographiées · formats, décors et conditionnement · tarif janvier 2027.</p></div><button type="button" class="zero42-open">Voir les collections</button></section>`:"";
+   const carrodrainLauncher=(/^Carrodrain$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^carrodrain\b/i.test(String(q).trim())))?`<section class="galassia-launcher"><div><span class="eyebrow">CARRODRAIN · CONFIGURATEUR</span><h3>Choisir un caniveau Carrodrain</h3><p>Famille → modèle → LOW/PRO → longueur → finition. Le corps et le siphon sont inclus dans le kit.</p></div><button type="button" class="carrodrain-open">Configurer Carrodrain</button></section>`:"";
    const treemmeActive=fs.manufacturer==="Treemme"||(!fs.manufacturer&&/^treemme\b/i.test(String(q).trim()));
    const treemmeLauncher=treemmeActive?`<section class="galassia-launcher treemme-launcher"><div><span class="eyebrow">TREEMME · CONFIGURATEUR</span><h3>Explorer les collections Treemme</h3><p>Catalogue général et sélection inox 2026. Vérifiez la finition, les options et les corps avant d’ajouter au devis.</p></div><button type="button" class="treemme-open">Configurer Treemme</button></section>`:"";
    const catalanoActive=/^Catalano$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^catalano\b/i.test(String(q).trim()));
@@ -2333,7 +2338,9 @@ function renderCatalog(){
      '<div><span class="eyebrow">RECOR · CATALOGUE 2026</span><h3>Configurer les baignoires Recor</h3>'+
      '<p>Famille → modèle → dimensions → pieds → couleur RAL ou matière → vidage. Photos et plans techniques officiels.</p></div>'+
      '<button class="btn primary recor-explorer-open" type="button">Explorer les collections Recor</button></section>':'';
-   results.innerHTML=treemmeLauncher+recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+alpiLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||`<div class="empty">Aucun résultat.</div>`);
+   results.innerHTML=carrodrainLauncher+zero42Launcher+treemmeLauncher+recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+alpiLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||`<div class="empty">Aucun résultat.</div>`);
+   results.querySelector(".carrodrain-open")?.addEventListener("click",()=>window.HydroCarrodrainConfigurator?.open({manufacturer:"Carrodrain"},$("#targetRoom")?.value||state.rooms[0]?.id||"").catch(e=>toast(e.message)));
+   results.querySelector(".zero42-open")?.addEventListener("click",()=>launchZero42(null,$("#targetRoom")?.value||state.rooms[0]?.id||""));
    results.querySelector(".treemme-open")?.addEventListener("click",()=>launchTreemmeConfigurator(null,$("#targetRoom")?.value||state.rooms[0]?.id||""));
    results.querySelector(".recor-explorer-open")?.addEventListener("click",()=>{
      const room=$("#targetRoom")?.value||state.rooms[0]?.id||"";
@@ -2746,7 +2753,7 @@ function commitSelectedRecords(records,{showProject=false}={}){
     const isRitmonio=/^Ritmonio$/i.test(item.manufacturer||"");
     // A grouped Sbordoni result already owns its exact catalogue composition image.
     // Do not replace it with a generic manufacturer lookup.
-    if(!item.recorConfiguration && !item.lefroyGuidedConfiguration && !item.lefroyGuidedChild && !item.sbordoniGrouped && !item.sbordoniWCConfiguration && !item.sbordoniWCConfigurationAccessory && !(item.siraConfiguration && item.image) && item.manufacturer!=="Galassia" && !(item.manufacturer==="Vismaravetro" && item.image && item.imageFinishMatch==="collection-only") && !(item.manufacturer==="Hidrobox" && item.hidroboxConfiguration?.officialConfiguratorImage))enqueueSelectedImageSearch(item);
+    if(item.configuratorType!=="tda-2026-tariff" && item.manufacturer!=="41zero42" && !item.recorConfiguration && !item.lefroyGuidedConfiguration && !item.lefroyGuidedChild && !item.sbordoniGrouped && !item.sbordoniWCConfiguration && !item.sbordoniWCConfigurationAccessory && !(item.siraConfiguration && item.image) && item.manufacturer!=="Galassia" && !(item.manufacturer==="Vismaravetro" && item.image && item.imageFinishMatch==="collection-only") && !(item.manufacturer==="Hidrobox" && item.hidroboxConfiguration?.officialConfiguratorImage))enqueueSelectedImageSearch(item);
     if(isRitmonio && !item.technicalSheetUrl){
       fetchRitmonioDocuments(item).then(docs=>{
         if(docs?.technicalSheet?.url){saveState();renderRooms();}
@@ -3193,6 +3200,7 @@ function addCatalogProduct(ref,roomId,key="",selectedCollection=""){
     return;
   }
   const targetRoomId=normalizedRoomId(roomId);
+  if(p.manufacturer==="41zero42"){launchZero42(p,targetRoomId);return;}
   if(p.manufacturer==="Treemme"){launchTreemmeConfigurator(p,targetRoomId);return;}
   if(p.manufacturer==='Recor'&&p.category==='Bain'){
    launchRecorGuidedConfigurator(p,targetRoomId);return;
@@ -3249,6 +3257,24 @@ function addCatalogProduct(ref,roomId,key="",selectedCollection=""){
   return addProduct(ref,targetRoomId,"",key,selectedCollection);
 }
 
+function launchZero42(seed,roomId){
+  if(!window.HydroZero42?.open){toast("Configurateur 41zero42 indisponible.");return;}
+  return window.HydroZero42.open(catalogIndex.maker("41zero42"),{seed,getPrices:async()=>{
+    if(!cloud.token)return null;
+    const r=await fetch("/api/catalogue-prices/41zero42",{headers:{Authorization:`Bearer ${cloud.token}`},cache:"no-store"});
+    return r.ok?r.json():null;
+  },onAdd:(p,q,cents)=>{
+    const exact=catalogIndex.get("41zero42|"+p.reference);
+    if(!exact||!window.HydroZero42.quote(exact,q.requested,cents))return false;
+    const configured=createSelectedProductRecord({
+      ...exact,price:cents/100,totalPrice:cents/100,quantity:q.requested,
+      ...(p.pricingUnit==="sqm"?{requestedSqm:q.requested}:{}),
+      pricingStatus:"verified",configuratorType:"41zero42"
+    },roomId);
+    if(!configured)return false;
+    commitSelectedRecords([configured]);return true;
+  }});
+}
 function launchTreemmeConfigurator(seed,roomId){
   if(!window.HydroTreemmeConfigurator){toast("Configurateur Treemme indisponible.");return;}
   return window.HydroTreemmeConfigurator.open(catalogIndex.maker("Treemme"),{seed,onAdd:(p,body)=>{
@@ -3269,6 +3295,7 @@ function launchTreemmeConfigurator(seed,roomId){
 }
 async function addProduct(ref,roomId,parentId="",key="",selectedCollection="",chosenPhoto=null){
   const p=productFromCatalogSources(ref,key);if(!p)return null;
+  if(p.manufacturer==="41zero42"){launchZero42(p,roomId);return null;}
   if(p.manufacturer==="Treemme"&&!parentId){
     if(p.treemmeBodyNeedsReview){toast("Treemme : corps d’encastrement à confirmer.");return null;}
     if(p.treemmeBodyChoices?.length){launchTreemmeConfigurator(p,roomId);return null;}
@@ -3419,7 +3446,11 @@ function quoteTextOverride(obj,key,fallback=""){
   return String(fallback??"");
 }
 function quoteLineReference(p){return quoteTextOverride(p,"quoteReferenceOverride",p?.reference||"")}
-function quoteLineDesignation(p){return quoteTextOverride(p,"quoteDesignationOverride",clientFacingDesignation(p))}
+function quoteLineDesignation(p){
+  let fallback=clientFacingDesignation(p);
+  if(p?.manufacturer==="41zero42" && p.pricingUnit==="sqm")fallback+=` · Prix au m² · ${window.HydroZero42?.quote(p,p.requestedSqm||p.quantity,1)?.boxes||0} boîte(s)`;
+  return quoteTextOverride(p,"quoteDesignationOverride",fallback);
+}
 function quoteLineLeadTime(p){return quoteTextOverride(p,"quoteLeadTimeOverride",p?.leadTime||"")}
 function quoteLineUnit(p){
   const raw=p?.quoteUnitOverride;
@@ -6402,7 +6433,7 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
     return round(positive(value,positive(product?.requestedSqm,positive(product?.quantity,1))),3);
   }
   function isFioraneseSqm(product){
-    return /^Fioranese$/i.test(String(product?.manufacturer||"")) && product?.pricingUnit==="sqm" && positive(product?.sqmPerBox)>0;
+    return /^(?:Fioranese|41zero42)$/i.test(String(product?.manufacturer||"")) && product?.pricingUnit==="sqm" && positive(product?.sqmPerBox)>0;
   }
   function boxCount(product,value){
     if(!isFioraneseSqm(product))return 0;
@@ -6552,6 +6583,11 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
         if(internal)internal.innerHTML=`Boîte : <b>${fmt(p.sqmPerBox)} m²</b>${p.pcsPerBox?` · ${p.pcsPerBox} pce${p.pcsPerBox>1?"s":""}`:""}`;
       }else if(/^Fioranese$/i.test(p.manufacturer||"") && p.pricingUnit==="piece"){
         if(price)price.innerHTML=`${euro(p.price)} HT <small>/pièce</small>`;
+      }
+      if(p.manufacturer==="41zero42"){
+        if(price)price.textContent="Voir le tarif dans le configurateur";
+        if(button){button.textContent="Configurer";button.disabled=false;}
+        if(internal)internal.textContent=p.sqmPerBox?`${fmt(p.sqmPerBox)} m² par boîte`:"Tarif fabricant par pièce";
       }
       if(p.configuratorType==="fioranese-source"){
         if(price)price.textContent="Tarif PDF";
@@ -6708,7 +6744,7 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
   const round=(v,d=4)=>{const f=10**d;return Math.round((Number(v)+Number.EPSILON)*f)/f};
   const positive=(v,fallback=0)=>{const n=Number(v);return Number.isFinite(n)&&n>0?n:fallback};
   function requestedSqm(product,value){return round(positive(value,positive(product?.requestedSqm,positive(product?.quantity,1))),3)}
-  function isFioraneseSqm(product){return /^Fioranese$/i.test(String(product?.manufacturer||""))&&product?.pricingUnit==="sqm"&&positive(product?.sqmPerBox)>0}
+  function isFioraneseSqm(product){return /^(?:Fioranese|41zero42)$/i.test(String(product?.manufacturer||""))&&product?.pricingUnit==="sqm"&&positive(product?.sqmPerBox)>0}
   function boxCount(product,value){if(!isFioraneseSqm(product))return 0;return Math.max(1,Math.ceil((requestedSqm(product,value)-1e-9)/positive(product.sqmPerBox)))}
   function orderedSqm(product,value){if(!isFioraneseSqm(product))return requestedSqm(product,value);return round(boxCount(product,value)*positive(product.sqmPerBox),4)}
   function fioraneseLine(product,value){const requested=requestedSqm(product,value),boxes=boxCount(product,requested),ordered=orderedSqm(product,requested),unitPrice=Math.max(0,Number(product?.priceOverride??product?.price??product?.totalPrice??0)||0);return{requestedSqm:requested,boxes,orderedSqm:ordered,unitPrice,total:round(ordered*unitPrice,2),wasteSqm:round(Math.max(0,ordered-requested),4)}}
@@ -6884,6 +6920,11 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
         if(internal)internal.innerHTML=`Boîte : <b>${fmt(p.sqmPerBox)} m²</b>${p.pcsPerBox?` · ${p.pcsPerBox} pce${p.pcsPerBox>1?"s":""}`:""}`;
       }else if(/^Fioranese$/i.test(p.manufacturer||"") && p.pricingUnit==="piece"){
         if(price)price.innerHTML=`${euro(p.price)} HT <small>/pièce</small>`;
+      }
+      if(p.manufacturer==="41zero42"){
+        if(price)price.textContent="Voir le tarif dans le configurateur";
+        if(button){button.textContent="Configurer";button.disabled=false;}
+        if(internal)internal.textContent=p.sqmPerBox?`${fmt(p.sqmPerBox)} m² par boîte`:"Tarif fabricant par pièce";
       }
       if(p.configuratorType==="fioranese-source"){
         if(price)price.textContent="Tarif PDF";
@@ -8086,45 +8127,30 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
 })();
 
 ;
-/* SOURCE public/tda-configurator.js */
-/* TDA 2026 : choix exact dans le classeur fournisseur, sans interpolation */
+/* SOURCE public/tda-visual-configurator.js */
 (()=>{
  'use strict';
- const escT=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const opts=(rows,selected='')=>'<option value="">Choisir…</option>'+rows.map(x=>`<option value="${escT(x.value)}" ${x.value===selected?'selected':''}>${escT(x.label)}</option>`).join('');
- async function openTda(p,roomId){
-  document.getElementById('tdaTariffModal')?.remove();const o=document.createElement('div');o.id='tdaTariffModal';o.className='v1153-overlay';
-  o.innerHTML=`<div class="v1153-modal" role="dialog" aria-modal="true"><header><div><div class="eyebrow">TDA · TARIF 2026</div><h2>Configurer une paroi</h2><p>Gamme → modèle → dimension → finition → verre</p></div><button class="icon close-tda">×</button></header><div class="v1153-body"><div class="v1153-grid">${[['gamme','Gamme'],['model','Modèle'],['base','Dimension / élément'],['profile','Finition du profil'],['glass','Verre']].map(([key,label])=>`<label>${label}<select data-field="${key}" disabled></select></label>`).join('')}<label>Référence complète<select data-field="reference" disabled></select></label></div><div class="v1153-info tda-info">Chargement du tarif…</div><div class="v1153-price-panel"><b>Prix public HT</b><strong class="tda-price">—</strong></div><div class="v1153-note">Le prix correspond à cet élément. Pour un angle ou plusieurs côtés, ajoutez chaque élément de la composition.</div></div><div class="v1153-error" aria-live="polite"></div><footer><button class="btn ghost close-tda">Annuler</button><button class="btn primary tda-add" disabled>Ajouter l’article</button></footer></div>`;
-  document.body.appendChild(o);o.querySelectorAll('.close-tda').forEach(b=>b.onclick=()=>o.remove());
-  const keys=['gamme','model','base','profile','glass','reference'],select=k=>o.querySelector(`[data-field="${k}"]`),mapping={gamme:'gammes',model:'models',base:'bases',profile:'profiles',glass:'glasses'};let entry=null,seq=0;
-  async function refresh(changed=-1){
-   const ticket=++seq,query=new URLSearchParams();entry=null;o.querySelector('.tda-add').disabled=true;o.querySelector('.tda-price').textContent='—';
-   keys.forEach((k,i)=>{if(i<=changed&&select(k).value)query.set(k,select(k).value);if(i>changed){select(k).innerHTML='<option>—</option>';select(k).disabled=true;}});
-   try{const resp=await fetch('/api/tda-tariff?'+query),data=await resp.json();if(!resp.ok)throw new Error(data.error);if(ticket!==seq)return;
-    const next=keys[changed+1];
-    if(next&&next!=='reference'){let rows=data[mapping[next]]||[];select(next).innerHTML=opts(rows);select(next).disabled=false;
-      const initial=next==='gamme'?rows.find(x=>x.value.toLowerCase()===String(p.collection).toLowerCase()):null;
-      if(initial){select(next).value=initial.value;return refresh(0);}
-      if(rows.length===1){select(next).value=rows[0].value;return refresh(changed+1);}
-    }
-    if(changed>=4){const seen=new Set(),matches=data.matches.filter(x=>{const key=x.reference+'|'+x.price;if(seen.has(key))return false;seen.add(key);return true;});select('reference').innerHTML=opts(matches.map(x=>({value:x.reference,label:`${x.reference} · ${euro(x.price)} HT · ${x.series}`})));select('reference').disabled=false;
-      if(matches.length===1){select('reference').value=matches[0].reference;entry=matches[0];}
-      else if(changed===5){const chosen=matches.filter(x=>x.reference===query.get('reference'));if(chosen.length===1){entry=chosen[0];select('reference').value=entry.reference;}}
-    }
-    o.querySelector('.tda-info').textContent=entry?`${entry.designation} · réglage ${entry.range} · ${entry.profile} · ${entry.glass} · coût achat : ${euro(entry.price*.5)} HT`:`${data.count.toLocaleString('fr-FR')} combinaison(s) · tarif fournisseur 2026`;
-    if(entry){o.querySelector('.tda-price').textContent=euro(entry.price)+' HT';o.querySelector('.tda-add').disabled=false;}
-   }catch(e){if(ticket===seq)o.querySelector('.v1153-error').textContent=e.message;}
-  }
-  keys.forEach((k,i)=>select(k).onchange=()=>refresh(i));
-  o.querySelector('.tda-add').onclick=()=>{if(!entry)return;const e=entry;
-   const record=createSelectedProductRecord({...p,reference:e.reference,collection:e.gamme,designation:e.designation,finish:`${e.profile} · ${e.glass}`,price:e.price,totalPrice:e.price,purchaseDiscount:50},roomId);
-   Object.assign(record,{price:e.price,totalPrice:e.price,catalogPrice:e.price,catalogTotalPrice:e.price,purchaseDiscount:50,pricingStatus:'verified-tda-2026-xlsx',pricingSource:'TDA France tarif parois 2026 · référence complète '+e.reference,showerConfiguration:{manufacturer:'TDA',collection:e.gamme,model:e.model,baseReference:e.base,profile:e.profile,glass:e.glass,range:e.range,series:e.series},configuratorType:'tda-2026-tariff'});
-   commitSelectedRecords([record],{showProject:true});o.remove();
-  };
-  await refresh();
+ function launch(p,roomId){
+  if(!window.HydroTdaVisual?.open){alert('Configurateur TDA non chargé.');return;}
+  return window.HydroTdaVisual.open(p,normalizedRoomId(roomId),(choices,selectedRoom)=>{
+   if(!choices?.length||choices.some(x=>x.manufacturer!=='TDA'||!x.reference||!Number.isFinite(x.price)||x.price<=0))
+    throw new Error('Un élément ne dispose pas d’une référence et d’un prix TDA exacts.');
+   const records=choices.map(x=>{
+    const record=createSelectedProductRecord(x,selectedRoom);
+    if(!record)throw new Error('Impossible de préparer la ligne TDA.');
+    const visuals=x.image?[x.image]:[];
+    return Object.assign(record,x,{catalogPrice:x.price,catalogTotalPrice:x.price,pdfImage:x.image||'',images:visuals,pdfImages:visuals});
+   });
+   commitSelectedRecords(records,{showProject:true});
+  }).catch(e=>{console.error('[TDA]',e);alert('TDA : '+(e.message||e));});
  }
+ $("#tdaCatalogLauncher .tda-direct-open")?.addEventListener('click',()=>launch(null,$("#targetRoom")?.value||state.rooms[0]?.id||""));
  const previous=addCatalogProduct;
- addCatalogProduct=function(ref,roomId,key=''){const p=productFromCatalogSources(ref,key);if(/^TDA$/i.test(p?.manufacturer||'')){openTda(p,roomId).catch(e=>alert(e.message));return;}return previous(ref,roomId,key);};
+ addCatalogProduct=function(ref,roomId,key='',...args){
+  const p=productFromCatalogSources(ref,key);
+  if(/^TDA$/i.test(p?.manufacturer||''))return launch(p,roomId);
+  return previous(ref,roomId,key,...args);
+ };
 })();
 
 ;

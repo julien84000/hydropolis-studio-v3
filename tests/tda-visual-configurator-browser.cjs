@@ -1,0 +1,52 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+const {spawn}=require('node:child_process'),{chromium}=require('playwright');
+const root=path.resolve(__dirname,'..'),port=process.env.TDA_TEST_PORT||10342,base='http://127.0.0.1:'+port;
+(async()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'hydro-tda-'));
+ const server=spawn(process.execPath,['server.js'],{cwd:root,env:{...process.env,PORT:String(port),HYDRO_DATA_DIR:dir,DATABASE_URL:''},stdio:['ignore','ignore','pipe']});
+ server.stderr.on('data',v=>process.stderr.write(v));let browser;
+ try {
+  for(let i=0;i<100;i++){try{if((await fetch(base+'/api/auth/status')).ok)break}catch{}await new Promise(r=>setTimeout(r,140))}
+  const auth=await fetch(base+'/api/auth/setup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Test TDA',username:'tda-test',password:'tda-test-password-2026'})}).then(x=>x.json());assert.ok(auth.token);
+  browser=await chromium.launch(process.env.HYDRO_CHROMIUM_PATH?{executablePath:process.env.HYDRO_CHROMIUM_PATH,args:['--no-sandbox']}:{}); 
+  const page=await browser.newPage({serviceWorkers:'block',viewport:{width:1270,height:900}});
+  await page.addInitScript(token=>localStorage.setItem('hydropolis-auth-token',token),auth.token);
+  await page.route(/https:\/\/www\.tda\.it\//,r=>r.abort());
+  await page.goto(base,{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>window.HydroTdaVisual&&state.rooms.length&&catalogIndex.maker('TDA').length>=20,null,{timeout:60000});
+  await page.locator('.nav[data-view="catalog"]').click();await page.locator('#brandRail [data-maker="TDA"]').click();
+  let requests=[];page.on('request',r=>{if(r.url().includes('/api/tda-tariff?')) requests.push(r.url())});
+  await page.getByRole('button',{name:'Configurer TDA',exact:true}).click();
+  const ui=page.getByRole('dialog',{name:'Configurer une paroi TDA'});
+  await page.setViewportSize({width:390,height:850});
+  assert.ok(await ui.evaluate(e=>e.scrollWidth<=e.clientWidth));
+  await page.setViewportSize({width:1270,height:900});
+  const act=(a,k)=>ui.locator('button[data-action="'+a+'"][data-key="'+k+'"]');
+  await act('layout','angle').click();await act('opening','coulissante').click();
+  assert.ok(await ui.locator('input[name="dim-0"]').getAttribute('min'));
+  assert.ok(await ui.locator('input[name="dim-1"]').getAttribute('max'));
+  await ui.locator('input[name="dim-0"]').fill('99');await ui.locator('input[name="dim-1"]').fill('79');
+  await ui.locator('select[name="height"]').selectOption('200');
+  await ui.getByRole('button',{name:'Voir les collections compatibles'}).click();await act('collection','Enzo').click();
+  assert.equal(requests.length,0);
+  await act('recipe','Enzo|angle|EN-PSCF|EN-F').click();
+  await ui.locator('select[data-select="base-0"]').selectOption('0');
+  await ui.locator('select[data-select="base-1"]').selectOption('0');
+  const profile=ui.locator('select[data-select="profile"]');await profile.waitFor();
+  await profile.selectOption({index:1});
+  await ui.locator('select[data-select="glass"]').selectOption({index:1});
+  const ref1=await ui.locator('select[data-select="ref-0"]').inputValue();
+  const ref2=await ui.locator('select[data-select="ref-1"]').inputValue();
+  const expected=await Promise.all(requests.filter(u=>u.includes('EN-PSCF')||u.includes('EN-F')).map(async u=>await fetch(u).then(x=>x.json())));
+  const source=expected.flatMap(r=>r.matches);
+  const a=source.find(x=>x.reference===ref1),b=source.find(x=>x.reference===ref2);
+  assert.ok(a?.price>0&&b?.price>0);
+  const add=ui.getByRole('button',{name:'Ajouter les 2 éléments'});assert.equal(await add.isDisabled(),true);
+  await ui.getByRole('checkbox').check();await add.click();await ui.waitFor({state:'hidden'});
+  const committed=await page.evaluate(([ref1,ref2])=>state.selected.filter(p=>[ref1,ref2].includes(p.reference)).map(p=>[p.reference,p.price,p.showerConfiguration.range,p.technicalSheetUrl]),[ref1,ref2]);
+  assert.deepEqual(committed.map(x=>x.slice(0,3)),[[a.reference,a.price,a.range],[b.reference,b.price,b.range]]);
+  assert.ok(committed[0][3].endsWith('_SCHD_EN.pdf'));
+  console.log('TDA browser: real angle, Enzo, two exact compatible price rows; assembly added with technical sheet.');
+ }finally{if(browser)await browser.close();server.kill();fs.rmSync(dir,{recursive:true,force:true})}
+})().catch(e=>{console.error(e);process.exitCode=1});

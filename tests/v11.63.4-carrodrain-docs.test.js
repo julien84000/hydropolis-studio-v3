@@ -17,7 +17,7 @@ test('Carrodrain: 14 official product pages and only supplier-hosted published P
        assert.match(r[key],/^https:\/\/cdn\.shopify\.com\/s\/files\/1\/0400\/4459\/3315\/files\/[\w-]+\.pdf\?v=\d+$/);
      }
      if(r.technicalScope==='exact-version'){
-       assert.ok(r.technicalSheetUrl.includes(version),'wrong LOW/PRO specification '+id);
+       assert.ok(r.technicalSheetUrl.includes(version)||(id==='invisibledisco'&&version==='LOW'&&r.technicalSheetUrl.includes('Invisible_Disco_125_Technical')),'wrong LOW/PRO specification '+id);
      }
    }
  }
@@ -34,7 +34,7 @@ test('Carrodrain: LOW and PRO files are never swapped and family documents remai
    assert.match(lo.technicalSheetUrl,/(?:LOW|_125_Technical)/);
    assert.match(hi.technicalSheetUrl,/PRO/);
  }
- assert.equal(docs.resolve('invisibledisco','LOW').technicalScope,'family','unlabelled generic PDF is not certified LOW');
+ assert.equal(docs.resolve('invisibledisco','LOW').technicalScope,'exact-version','manufacturer sheet explicitly prints LOW SKU 405803');
  assert.equal(docs.resolve('invisibledisco','PRO').technicalScope,'exact-version');
  assert.equal(docs.resolve('cayman','PRO').technicalScope,'family');
  assert.equal(docs.resolve('invisible','LOW').technicalScope,'family');
@@ -48,14 +48,27 @@ test('Carrodrain: documents loaded before configurator and preserved in project 
  assert.match(source,/technicalSheetLabel:media\.technicalScope/);
  assert.match(source,/Notice de pose · famille/);
 });
-test('Carrodrain: 2027 tariff remains 635 variants with no changes to reference or price',()=>{
+test('Carrodrain: 2027 tariff covers 637 distinct system variants',()=>{
  const zip=fs.readFileSync(path.join(dir,'brand-data','carrodrain-config-01.b64'),'utf8').trim();
  const data=JSON.parse(zlib.gunzipSync(Buffer.from(zip,'base64')).toString('utf8'));
- assert.equal(data.groups.length,12);
+ assert.equal(data.groups.length,13);
  const rows=data.groups.flatMap(g=>g.variants);
- assert.equal(rows.length,635);
+ assert.equal(rows.length,637);
  assert.ok(rows.every(r=>String(r.reference||'').trim()&&Number.isFinite(Number(r.price))&&Number(r.price)>0));
  const low=rows.find(x=>x.version==='LOW'),pro=rows.find(x=>x.version==='PRO');
  assert.ok(low&&pro);
  assert.match(source,/purchaseDiscount:50/);
+});
+test('Invisible Quattro et Disco : deux paires exactes, kit complet',()=>{
+ const zip=fs.readFileSync(path.join(dir,'brand-data','carrodrain-config-01.b64'),'utf8').trim();
+ const {groups}=JSON.parse(zlib.gunzipSync(Buffer.from(zip,'base64')));
+ for(const [id,length,expected] of [
+  ['invisible-quattro-100','100',[['LOW','404803',319],['PRO','404805',379]]],
+  ['invisible-disco-125','125',[['LOW','405803',319],['PRO','405805',379]]]
+ ]){
+  const rows=groups.find(g=>g.id===id).variants;
+  assert.ok(rows.every(r=>r.finish==='À carreler'&&r.length===length));
+  assert.deepEqual(rows.map(x=>[x.version,x.reference,x.price]),expected);
+ }
+ assert.match(source,/corps d’avaloir et siphon/);
 });

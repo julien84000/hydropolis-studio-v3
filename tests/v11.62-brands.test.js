@@ -25,8 +25,8 @@ test('V11.62 Bette tariff matrix is complete and configurable',()=>{
 
 test('V11.62 Carrodrain matrix follows collection version length finish',()=>{
   const data=loadB64Gzip(['carrodrain-config-01.b64']);
-  assert.equal(data.groups.length,12);
-  assert.equal(data.groups.reduce((n,g)=>n+g.variants.length,0),635);
+  assert.equal(data.groups.length,13);
+  assert.equal(data.groups.reduce((n,g)=>n+g.variants.length,0),637);
   const cayman=data.groups.find(g=>g.id==='cayman');
   assert.ok(cayman.variants.some(v=>v.version==='LOW'&&v.length==='600'&&v.finish==='INOX stainless steel'&&v.reference==='100403'));
   assert.ok(cayman.variants.some(v=>v.version==='PRO'));
