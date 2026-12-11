@@ -17,16 +17,16 @@
     CR:['Chromé','#b9bec5'], BI:['Blanc mat','#f6f4ee'], NE:['Noir mat','#272727'],
     NK:['Nickel brossé','#ac9b88'], BR:['Vieux bronze','#685045'],
     PGS:['Gun métal brossé PVD','#64646a'], POI:['Or anglais PVD','#c0a466'],
-    POR:['Doré PVD','#cfac54'], POS:['Or brossé PVD','#bba067'], PRS:['Perlé PVD','#bbb2aa']
+    POR:['Doré PVD','#cfac54'], ACS:['Acier inoxydable brossé','#afb0af'], EBA:['Ébène','#493c34'], SAB:['Sable','#c9b392'], TRA:['Terre','#98624c'], POS:['Or brossé PVD','#bba067'], PRS:['Perlé PVD','#bbb2aa']
   });
-  const HANDLE_LABELS = Object.freeze({MBO:'Marbre blanc de Carrare',MNO:'Marbre noir Marquinia',MTL:'Laiton ciselé'});
+  const HANDLE_LABELS = Object.freeze({MPR:'Verre pur',MPL:'Verre pulegoso',MAM:'Verre ambré',MBO:'Marbre blanc de Carrare',MNO:'Marbre noir Marquinia',MTL:'Laiton ciselé'});
   const COLLECTIONS = Object.freeze({
     VERO:['Vero','vero'], PORTOFINO:['Portofino','portofino'], LEGRAND:['Le Grand','legrand'],
     ALLEN:['Allen','allen'], NU:['Nu','nu'], NU24:['Nu 24','nu'], LONDON:['London','london'], GUM:['Gum','gum'],
     GINGER:['Ginger','ginger'], BLUE:['Blue','blue'], UNA:['Una18','una18'], FRED:['Fred','fred'],
     GROOVE:['Groove','groove'], FADE:['Fade','fade'], LOUD:['Loud','loud'], AURA:['Aura','aura'],
     UP:['Up','up'], TRACK:['Track','track'], FREDOUTDOOR:['Fred Outdoor','fred-outdoor'],
-    SWING:['Swing','swing'], SANTA:['Santa','santa-2'], PREMIUM:['Accessoires Premium','accessori-premium'],
+    SWING:['Swing','swing'], SANTA:['Santa','santa-2'], PREMIUM:['Accessoires Premium','accessori-premium'], LEGRANDOUTDOOR:['Le Grand Outdoor','le-grand-outdoor'], STEELE:['Steel’e','steele'],
     HYDROTHERAPIE:['Hydrothérapie','pommeaux-de-douche-et-accessoires'], WELLNESS:['Wellness','pommeaux-de-douche-de-tete']
   });
   const finishLabel = row => FINISHES[row?.finishCode]?.[0] || row?.finish || 'Standard';
@@ -36,7 +36,7 @@
     const m=compoundCode(row?.reference);
     return m&&m[2]===row.finishCode ? m : null;
   };
-  const groupBase = row => compound(row)?.[1] || row.base || row.reference;
+  const groupBase = row => row?.sourceYear===2026&&row.alpiTariffStatus==='confirmed-2026' ? (row.base||row.reference) : (compound(row)?.[1] || row.base || row.reference);
   const modelLabel = row => {
     let title=String(row?.designation||'').trim();
     // Only remove the exact finishing words declared for this tariff row.
@@ -57,21 +57,22 @@
   let pdfMedia = {};
   let photoStatus = 'idle';
   let relationPromise = null;
-  let relations = null;
+  let relations = null, tariffRelations={};
   let includedBodies = {};
   let facadeCrosswalk = {};
   let facadePromise = null;
-  let docPromise=null, documentIndex={}, catalogueDrawings={};
+  let docPromise=null, documentIndex={}, catalogueDrawings={}, updatedDrawings={};
   function loadDocuments(){
     const read=url=>fetch(url,{cache:'no-cache'}).then(response=>{
       if(!response.ok)throw Error('HTTP '+response.status);
       return response.json();
     });
     if(!docPromise)docPromise=Promise.allSettled([
-      read('/alpi-technical-documents.json'),read('/alpi-catalogue-drawings.json')
-    ]).then(([site,catalogue])=>{
+      read('/alpi-technical-documents.json'),read('/alpi-catalogue-drawings.json'),read('/alpi-2026-drawings.json')
+    ]).then(([site,catalogue,updated])=>{
       if(site.status==='fulfilled')documentIndex=site.value.references||{};
       if(catalogue.status==='fulfilled'&&catalogue.value.schema===1)catalogueDrawings=catalogue.value.references||{};
+      if(updated.status==='fulfilled'&&updated.value.schema===1)updatedDrawings=updated.value.references||{};
       return documentIndex;
     });
     return docPromise;
@@ -89,12 +90,12 @@
     if(drawing && /^\/alpi-drawings\/[0-9a-f]{16}\.webp$/.test(doc?.drawing?.localPreview||''))
       fields.alpiDrawingPreview=doc.drawing.localPreview;
     if(!fields.drawingUrl){
-      const book=catalogueDrawings[row.reference];
+      const book=updatedDrawings[row.reference]||catalogueDrawings[row.reference];
       if(book?.base===row.base&&book.collection===row.collection&&/^[a-f0-9]{16}$/.test(book.id||'')&&
         Number.isSafeInteger(book.printedPage)&&book.printedPage>0){
         fields.drawingUrl='/alpi-catalogue-drawings/'+book.id+'.webp';
         fields.drawingType='image';
-        fields.drawingLabel='Plan coté Alpi · catalogue p. '+book.printedPage;
+        fields.drawingLabel=book.edition?'Plan coté Alpi · 06-2026, p. '+book.printedPage:'Plan coté Alpi · catalogue p. '+book.printedPage;
       }
     }
     const sheet=safe(doc?.technicalSheet,'pdf');
@@ -232,8 +233,8 @@
       return response.json();
     };
     relationPromise = Promise.all([load('/alpi_rough_in_sources.json'),
-        loadFacades(),load('/alpi-included-bodies.json').catch(()=>({}))])
-      .then(([data,crosswalk,included])=>{relations=data;facadeCrosswalk=crosswalk;includedBodies=included.includedBodies||{};return data;})
+        loadFacades(),load('/alpi-included-bodies.json').catch(()=>({})),load('/alpi-2026-rough-in.json').catch(()=>({}))])
+      .then(([data,crosswalk,included,updated])=>{relations=data;facadeCrosswalk=crosswalk;includedBodies=included.includedBodies||{};tariffRelations=updated;return data;})
       .catch(error=>{relationPromise=null;throw error;});
     return relationPromise;
   }
@@ -247,11 +248,30 @@
     const tables = relations?.tables || [];
     const selectedRef = norm(selected.reference), selectedBase = norm(selected.base || selected.reference);
     const found = [];
+    if(selected.alpiTariffStatus==='confirmed-2026'){
+      const official=tariffRelations.included?.[selected.reference]?.[0];
+      if(official)return [{kind:'included',reference:selected.reference,rows:[],page:official.printedPage,edition:'06-2026'}];
+      if(selected.internalReference){
+        const body=items.find(r=>r.reference===selected.internalReference && r.alpiTariffStatus==='confirmed-2026');
+        const table=(tariffRelations.tables||[]).find(t=>t.body===selected.internalReference);
+        return [{kind:'body',reference:selected.internalReference,rows:body?[body]:[],required:true,page:table?.page,edition:'06-2026'}];
+      }
+      const table=(tariffRelations.tables||[]).find(t=>t.body===selected.reference);
+      if(table){
+        const parts=new Set(table.parts);
+        for(const part of parts){
+          const rows=items.filter(r=>r.internalReference===selected.reference && r.alpiTariffStatus==='confirmed-2026' &&
+            (r.base===part || /^\d{2}$/.test(r.base?.slice(part.length)) && r.base.startsWith(part)));
+          if(rows.length)found.push({kind:'face',reference:part,rows,page:table.page,edition:'06-2026'});
+        }
+        return found;
+      }
+    }
     const model=norm(groupBase(selected));
     const legacyModel=selected.reference?.match(/^(FD93L(?:163|863)D)(?:PGS|POR|POI|POS|CR|NK)NE$/)?.[1] ||
       selected.reference?.match(/^(GN99876)(?:PGS|POS|BI|NE|CR|NK)\/18$/)?.[1] || '';
-    const provided=includedBodies[selectedRef]?.[0]||includedBodies[model]?.[0]||
-      (legacyModel?includedBodies[legacyModel]?.[0]:null);
+    const provided=selected.alpiTariffStatus==='confirmed-2026' ? null : (includedBodies[selectedRef]?.[0]||includedBodies[model]?.[0]||
+      (legacyModel?includedBodies[legacyModel]?.[0]:null));
     if(provided)return [{kind:'included',reference:selected.reference,rows:[],page:provided.printedPage,volume:provided.volume}];
     const recorded=selected.internalReference && norm(selected.internalReference);
     if(recorded){
@@ -264,7 +284,7 @@
     for (const table of tables) {
       const bodyKey = norm(table.body);
       const parts = table.parts || [];
-      const direct=parts.some(part=>norm(part)===selectedBase||norm(part)===selectedRef);
+      const direct=selected.alpiTariffStatus!=='confirmed-2026' && parts.some(part=>norm(part)===selectedBase||norm(part)===selectedRef);
       const bridged=!direct&&facade?.part&&parts.some(part=>norm(part)===facade.part);
       if (direct || bridged) {
         const row = items.find(item => norm(item.reference) === bodyKey);
@@ -308,7 +328,9 @@
 
   async function open(initial, roomId, inputRows, onCommit) {
     const docsReady=loadDocuments();
-    const items = (inputRows || []).filter(row => row?.manufacturer === 'Alpi' && row.reference && Number.isFinite(Number(row.price)) && Number(row.price) > 0);
+    const allItems = (inputRows || []).filter(row => row?.manufacturer === 'Alpi' && row.reference && Number.isFinite(Number(row.price)) && Number(row.price) > 0);
+    const currentEdition=allItems.some(r=>r.alpiTariffStatus==='confirmed-2026');
+    const items=currentEdition?allItems.filter(r=>r.alpiTariffStatus==='confirmed-2026'||r.reference===initial?.reference):allItems;
     if (!items.length) throw new Error('Le tarif Alpi n’est pas chargé. Relancez le catalogue puis réessayez.');
     if (typeof onCommit !== 'function') throw new Error('Le parcours d’ajout Alpi n’est pas disponible.');
     document.getElementById('alpiConfigurator')?.remove();
@@ -332,7 +354,7 @@
     overlay.innerHTML = `<section class="alpi-config-modal" role="dialog" aria-modal="true" aria-labelledby="alpiConfigTitle">
       <header class="alpi-config-header"><div><span class="alpi-eyebrow">ALPI · ${isCurrentTariff?"TARIF FOURNISSEUR":"TARIF HISTORIQUE"}</span><h2 id="alpiConfigTitle">Configurer un produit</h2><p>Collection → catégorie → modèle → finition et référence exacte</p></div><button type="button" class="alpi-close" aria-label="Fermer">×</button></header>
       <main class="alpi-config-content"></main><div class="alpi-config-error" aria-live="polite"></div>
-      <footer class="alpi-config-footer"><span class="alpi-source-label">Prix public HT · ${isCurrentTariff?"tarif fournisseur actualisé":"tarif antérieur à confirmer"}</span><button type="button" class="btn ghost alpi-cancel">Annuler</button><button type="button" class="btn primary alpi-add" disabled>Ajouter au projet</button></footer>
+      <footer class="alpi-config-footer"><span class="alpi-source-label">Prix public HT · ${currentEdition?"France · édition 06-2026":(isCurrentTariff?"tarif fournisseur actualisé":"tarif antérieur à confirmer")}</span><button type="button" class="btn ghost alpi-cancel">Annuler</button><button type="button" class="btn primary alpi-add" disabled>Ajouter au projet</button></footer>
     </section>`;
     document.body.appendChild(overlay);
 
@@ -480,7 +502,7 @@
     const manualControl = text => `<label class="alpi-manual-check"><input type="checkbox" class="alpi-manual-ack" ${state.manualAck?'checked':''}> ${esc(text)}</label>`;
     const relatedMarkup = () => {
       if (!state.checked) return '<div class="alpi-accessory-check"><p>Contrôlez les corps et façades compatibles avant l’ajout. Les relations affichées sont celles des tableaux Alpi importés.</p><button type="button" class="btn ghost alpi-check-accessories">Vérifier les corps et façades</button></div>';
-      if (included()) return `<div class="alpi-accessory-check"><b>Corps d’encastrement fourni</b><p>Inclus dans le prix du produit. Tarif Alpi, volume ${esc(state.related[0].volume)} · p. ${esc(state.related[0].page)}.</p>${needsAck()?manualControl('J’ai vérifié le prix avant d’ajouter cet article.'):''}</div>`;
+      if (included()) return `<div class="alpi-accessory-check"><b>Corps d’encastrement fourni</b><p>Inclus dans le prix du produit. Tarif Alpi, ${state.related[0].edition?'édition '+esc(state.related[0].edition):'volume '+esc(state.related[0].volume)} · p. ${esc(state.related[0].page)}.</p>${needsAck()?manualControl('J’ai vérifié le prix avant d’ajouter cet article.'):''}</div>`;
       if (!state.related.length) return `<div class="alpi-accessory-check alpi-no-links"><p>${state.checkFailed?'Le tableau de compatibilité Alpi est indisponible.':'Aucune relation de corps/façade n’est confirmée dans les tableaux importés pour cette référence.'} Cela ne signifie pas qu’aucun accessoire n’est nécessaire : vérifiez la fiche Alpi avant l’ajout.</p><small>Contrôle à confirmer manuellement.</small><label class="alpi-manual-check"><input type="checkbox" class="alpi-manual-ack" ${state.manualAck?'checked':''}> J’ai vérifié manuellement les accessoires requis.</label></div>`;
       return `<div class="alpi-accessory-check"><p>Relations relevées dans les tableaux Alpi. Sélectionnez uniquement les composants à ajouter ; ils ne sont pas ajoutés automatiquement.</p>
         <div class="alpi-related-list">${state.related.map((entry,index) => {
@@ -491,7 +513,7 @@
           const advisory=entry.advisory?'Compatible avec la façade Alpi '+esc(entry.facade)+
             '. Vérifier si le corps est déjà inclus dans la référence tarifée.'+(entry.priced?'':' Corps hors tarif importé.'):
             'Référence absente du tarif importé : vérifier manuellement';
-          return `<div class="alpi-related-item"><label class="alpi-related-toggle"><input type="checkbox" data-related-toggle="${index}" ${checked?'checked':''} ${entry.rows.length?'':'disabled'}><span><b>${entry.required?'Corps à commander séparément':entry.kind==='body'?'Corps compatible':'Façade / composant compatible'} · ${esc(entry.reference)}</b><small>${esc(entry.source ? `Table Alpi · p. ${entry.page || '—'}` : 'Table Alpi importée')}</small></span></label>
+          return `<div class="alpi-related-item"><label class="alpi-related-toggle"><input type="checkbox" data-related-toggle="${index}" ${checked?'checked':''} ${entry.rows.length?'':'disabled'}><span><b>${entry.required?'Corps à commander séparément':entry.kind==='body'?'Corps compatible':'Façade / composant compatible'} · ${esc(entry.reference)}</b><small>${esc((entry.edition||entry.source) ? `Table Alpi · p. ${entry.page || '—'}` : 'Table Alpi importée')}</small></span></label>
             ${entry.rows.length > 1 ? `<label class="alpi-related-select">Référence / finition<select data-related-ref="${index}">${entry.rows.map(row => `<option value="${esc(row.reference)}" ${row.reference===selectedRelated?.reference?'selected':''}>${esc(labelFinish(row))} · ${money(row.price)} HT</option>`).join('')}</select></label>` : selectedRelated ? `<span class="alpi-related-price">${esc(selectedRelated.reference)} · ${money(selectedRelated.price)} HT${historical(selectedRelated)?' · ancien prix à confirmer':''}</span>` : '<span class="alpi-related-price">'+advisory+'</span>'}
             ${entry.source ? `<a href="${esc(entry.source)}#page=${Number(entry.page)||1}" target="_blank" rel="noopener noreferrer">Source Alpi · page ${esc(entry.page || '—')}</a>` : ''}
           </div>`;
@@ -515,7 +537,7 @@
         }).join('')+'</div></div>'+
         (variants.length>1?'<label>Poignée / variante exacte<select class="alpi-finish-select">'+
           variants.map(variant=>'<option value="'+esc(variant.reference)+'"'+(variant.reference===row.reference?' selected':'')+'>'+
-            esc([HANDLE_LABELS[compound(variant)?.[3]],variant.reference].filter(Boolean).join(' · '))+' · '+esc(money(variant.price))+' HT</option>').join('')+
+            esc([HANDLE_LABELS[variant.alpiHandleCode||compound(variant)?.[3]],variant.reference].filter(Boolean).join(' · '))+' · '+esc(money(variant.price))+' HT</option>').join('')+
           '</select></label>':'');
     };
     const renderDetail = () => {
@@ -601,6 +623,10 @@
           if(automatic&&!related.length)return;
           state.related=related;
           state.checked = true;
+          for(const [index,entry] of related.entries())if(entry.edition && entry.required && entry.rows.length===1){
+            state.relatedSelected.add(index);
+            state.relatedRefs.set(index,entry.rows[0].reference);
+          }
           state.checkFailed = false;
           state.manualAck = false;
           renderDetail();

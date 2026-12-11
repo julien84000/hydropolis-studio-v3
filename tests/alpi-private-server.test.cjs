@@ -24,9 +24,9 @@ test('Alpi terms are separate from a validated public catalogue',()=>{
     {...demo,purchaseDiscount:150},{...demo,purchaseDiscount:'31'}])assert.throws(()=>validate(gzip(d)));
  assert.throws(()=>validate(Buffer.alloc(1024*600)));
  const catalogue=JSON.parse(zlib.gunzipSync(fs.readFileSync(path.resolve(__dirname,'../public/catalog_alpi_supplier.json.gz'))));
- assert.equal(catalogue.length,3095);
+ assert.equal(catalogue.length,4646);
  for(const x of catalogue)assert(!('purchaseDiscount' in x)&&!('purchasePrice' in x)&&!('freight' in x));
- const example=catalogue.find(x=>x.reference==='LO41L163DCR');assert.equal(example.price,1327.12);
+ const example=catalogue.find(x=>x.reference==='LO41100POR');assert.equal(example.price,1655.72);
  const x={manufacturer:'Alpi',netPurchase:233};
  assert.equal(freight.calculate([x]).byManufacturer.Alpi,undefined);
  assert.equal(freight.calculate([x],{alpiRule:demo.freight}).byManufacturer.Alpi.freightHT,21);
@@ -55,7 +55,7 @@ test('Real app: anonymous denied; only admin can activate; logged-in accounts re
   assert.deepEqual(await (await get(admin)).json(),demo);
   assert.equal((await get()).status,401);
   const manifest=await (await fetch(origin+'/catalog_manifest.json')).json();
-  assert(manifest.chunks.some(x=>x.file==='catalog_alpi_supplier.json.gz'&&x.count===3095));
+  assert(manifest.chunks.some(x=>x.file==='catalog_alpi_supplier.json.gz'&&x.count===4646));
   const publicFile=await fetch(origin+'/catalog_alpi_supplier.json.gz');assert.equal(publicFile.status,200);
   assert.equal(zlib.gunzipSync(Buffer.from(await publicFile.arrayBuffer())).includes('purchaseDiscount'),false);
   assert(!manifest.chunks.some(x=>/private|conditions/i.test(x.file)));

@@ -1,5 +1,5 @@
 {
-  "total": 130700,
+  "total": 132251,
   "chunks": [
     {
       "file": "catalog_41zero42.json",
@@ -23,8 +23,8 @@
     },
     {
       "file": "catalog_alpi_supplier.json.gz",
-      "label": "Alpi · Prix publics HT",
-      "count": 3095
+      "label": "Alpi · France 06-2026 · Prix publics HT",
+      "count": 4646
     },
     {
       "file": "catalog_coalbrook.json",
