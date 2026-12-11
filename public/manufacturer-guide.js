@@ -177,6 +177,13 @@ function findModelVisual(brand,p,base,media){
  const officialTap=brand==='Lefroy Brooks'?lefroyModelRecord(base,media):null;
  const exactTap=safeUrl(officialTap?.finishes?.[finish]);
  if(exactTap)return {image:exactTap,officialTap:true,caption:'Photographie fabricant de la finition '+finish,match:'exact'};
+ // A current item record is authoritative. When no exact model photo is
+ // attested, an old nearby reference must not appear as this model.
+ if(officialTap){
+  const image=safeUrl(officialTap.image);
+  return image?{image,officialTap:true,caption:'Photographie officielle du modèle · finition illustrative',match:'model'}:
+   {image:'',caption:'Visuel fabricant du modèle non confirmé',match:'missing'};
+ }
  const catalogueExact=brand==='Lefroy Brooks'?safeUrl(media?.lefroyCatalogue?.finishes?.[reduced]?.[finish]):'';
  if(exactOfficial||catalogueExact)return {image:exactOfficial||catalogueExact,caption:'Photographie fabricant de la finition '+finish,match:'exact'};
  const owned=safeUrl(p?.image)||(Array.isArray(p?.images)?safeUrl(p.images[0]):'');
@@ -187,7 +194,6 @@ function findModelVisual(brand,p,base,media){
  const exactImage=owned&&(/\b(exact|référence précise|finish-specific)\b/i.test(exactFlag)
    ||(finishCode&&finishPattern.test(filename)&&filename.toUpperCase().includes(reduced)));
  if(exactImage)return {image:owned,caption:'Visuel catalogue de la finition sélectionnée',match:'exact'};
- if(officialTap?.image)return {image:safeUrl(officialTap.image),officialTap:true,caption:'Photographie officielle du modèle · finition illustrative',match:'model'};
  if(official)return {image:official,caption:'Photographie officielle du modèle · finition illustrative',match:'model'};
  if(brand==='Lefroy Brooks'){
   const verifiedCatalogue=safeUrl(media?.lefroyCatalogue?.models?.[reduced]?.image);
@@ -207,8 +213,9 @@ function finishTiles(brand,variants,active,base,media){
    // image, filename heuristic or unverified imageSource flag for a finish tile.
    const finish=String(p.finishCode||'').trim().toUpperCase();
    const record=brand==='Lefroy Brooks'?lefroyModelRecord(base,media):null;
-   const exact=finish?((safeUrl(record?.finishes?.[finish]))||safeUrl(media?.collections?.finishModels?.[brand]?.[nrm(base).toUpperCase()]?.[finish]) ||
+   const fallbackExact=finish?(safeUrl(media?.collections?.finishModels?.[brand]?.[nrm(base).toUpperCase()]?.[finish]) ||
      (brand==='Lefroy Brooks'?(safeUrl(media?.lefroy?.finishes?.[nrm(base).toUpperCase()]?.[finish])||safeUrl(media?.lefroyCatalogue?.finishes?.[nrm(base).toUpperCase()]?.[finish])):'')):'';
+   const exact=record?safeUrl(record?.finishes?.[finish]):fallbackExact;
    const pressed=p.reference===active;
    return '<button type="button" class="mg-visual-finish'+(pressed?' is-current':'')+'" data-mg-finish="'+esc(p.reference)+'" aria-pressed="'+pressed+'">'+
     (exact?'<img src="'+esc(record?.finishes?.[finish]?lefroySizedImage(exact,300):exact)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="mg-finish-image-missing" aria-hidden="true">Finition à confirmer sur photo</span>')+
