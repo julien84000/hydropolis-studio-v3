@@ -53,7 +53,7 @@ server.stderr.on('data',d=>logs+=d);server.stdout.on('data',d=>logs+=d);
   await dialog.getByLabel('Antidérapance').selectOption('R11');
   await dialog.getByLabel('Épaisseur').selectOption('9 mm');
   await dialog.getByLabel('Finition').selectOption('GRIP');
-  await dialog.getByLabel('Format',{exact:true}).selectOption('60X120');
+  await dialog.getByLabel('Format',{exact:true}).selectOption('60 × 120 cm');
   await dialog.locator('[data-model="Florim|785379"]').waitFor();
   assert.equal(await dialog.locator('[data-model="Florim|785358"]').count(),0);
   await dialog.getByLabel('Antidérapance').selectOption('R10');

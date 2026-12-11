@@ -15,3 +15,7 @@
 .fl-stock{display:grid;gap:3px;margin:10px 0;color:#3e3a32}.fl-stock small{display:block;color:inherit}
 
 .florim-room-packaging{display:block;color:#575721;background:#f5f2e6;border-radius:6px;padding:5px 7px;margin-top:5px;line-height:1.35}
+.supplier-freight-tile{background:var(--card,#fff);padding:16px;margin-block:16px;border:1px solid #d5ccbd;border-radius:12px}
+.tile-freight-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end;margin:10px 0}
+.tile-freight-fields .z42-field input{width:100%;min-width:0}
+.fl-safety{display:flex;align-items:center;gap:8px;margin:6px 0 12px;font-weight:650}

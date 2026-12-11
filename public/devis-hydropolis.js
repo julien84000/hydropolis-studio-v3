@@ -13,6 +13,7 @@
   const finite=value=>Number.isFinite(Number(value))?Number(value):0;
   const cents=value=>Math.round((finite(value)+Number.EPSILON)*100);
   const number=value=>NUM.format(finite(value));
+  const qtyNumber=new Intl.NumberFormat("fr-FR",{maximumFractionDigits:4,useGrouping:false});
   const pct=value=>PCT.format(finite(value));
   const dash=value=>str(value)||"—";
   const wrap=(value,max=41)=>str(value).split(/\r?\n/).flatMap(paragraph=>{
@@ -62,13 +63,13 @@
       const group={key:JSON.stringify([row.roomId||row.room,row.spaceLabel]),room:row.room,space:row.spaceLabel};
       const meta=[row.manual?"":row.manufacturer,row.finish,row.leadTime?"Délai : "+row.leadTime:""].filter(Boolean).join(" · ");
       const labels=wrap(upper(row.designation)||"Article sans désignation");
-      const details=wrap(meta);
+      const details=[...wrap(row.packing),...wrap(meta)];
       const ref=wrap(row.reference,14);
       // Put a second line of a long reference in the designation (no silent truncation).
       if(ref.length>1)details.unshift(...wrap("Réf. : "+str(row.reference)));
       const lines=[...labels.map(text=>({type:"designation",text})),...details.map(text=>({type:"detail",text}))];
       if(entries.length&&lines.length<=SLOTS-4&&entries.length+(previous===group.key?0:4)+lines.length>SLOTS)finish();
-      put(group,lines,{qty:row.qty,unit:row.unit,netUnit:row.netUnit,discount:row.discount,amount},ref[0]||"");
+      put(group,lines,{qty:row.qty,hasPacking:!!row.packing,unit:row.unit,netUnit:row.netUnit,discount:row.discount,amount},ref[0]||"");
     }
     if(str(terms)){
       const lines=wrap(terms,100).map(text=>({type:"term",text}));
@@ -86,7 +87,7 @@
       <thead><tr>${header.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${body.map(r=>{
         if(r.type==="term")return `<tr class="term"><td></td><td colspan="7">${esc(r.text)}</td></tr>`;
         const p=r.priced;
-        const values=p?[number(p.qty),number(p.unit),p.discount?pct(p.discount):"",number(p.netUnit),number(p.amount/100),pct(vat)+"%"]:["","","","","",""];
+        const values=p?[p.hasPacking?qtyNumber.format(finite(p.qty)):number(p.qty),number(p.unit),p.discount?pct(p.discount):"",number(p.netUnit),number(p.amount/100),pct(vat)+"%"]:["","","","","",""];
         return `<tr class="${r.type||"blank"}"><td>${esc(r.ref)}</td><td>${esc(r.text)}</td>${values.map(v=>`<td class="numeric">${esc(v)}</td>`).join("")}</tr>`;
       }).join("")}</tbody></table>`;
   }

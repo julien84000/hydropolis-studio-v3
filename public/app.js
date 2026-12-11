@@ -2302,6 +2302,8 @@ function renderCatalog(){
    const betteLauncher=betteActive?`<section class="galassia-launcher bette-direct-launcher"><div><span class="eyebrow">BETTE · CONFIGURATEUR DIRECT</span><h3>Configurer Bette</h3><p>Accès immédiat au configurateur Hydropolis : baignoires, receveurs, vasques, modèles, dimensions et finitions. Photos fabricant illustratives si la variante exacte n’est pas prouvée.</p></div><button type="button" class="bette-direct-open">Configurer Bette</button></section>`:"";
    const alpiActive=/^Alpi$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^alpi\b/i.test(String(q).trim()));
    const alpiLauncher=alpiActive?`<section class="galassia-launcher alpi-launcher"><div><span class="eyebrow">ALPI · PRIX PUBLICS HT</span><h3>Configurer Alpi</h3><p>Collection → catégorie → modèle → finition → référence exacte. Le tarif reste consultable si les visuels fabricant ne sont pas disponibles.</p></div><button type="button" class="alpi-configurator-open">Configurer Alpi</button></section>`:"";
+   const fioraneseActive=fs.manufacturer==='Fioranese'||(!fs.manufacturer&&/^fioranese\b/i.test(String(q).trim()));
+   const fioraneseLauncher=fioraneseActive?`<section class="galassia-launcher"><div><span class="eyebrow">FIORANESE · CONFIGURATEUR VISUEL</span><h3>Explorer les collections Fioranese</h3><p>Par effet ou collection · prix publics du tarif janvier 2025.</p></div><button type="button" class="fioranese-open">Configurer Fioranese</button></section>`:"";
    const marazziActive=fs.manufacturer==='Marazzi'||(!fs.manufacturer&&/^marazzi\b/i.test(String(q).trim()));
    const marazziLauncher=marazziActive?`<section class="galassia-launcher"><div><span class="eyebrow">MARAZZI · TARIF 2027</span><h3>Explorer les collections Marazzi</h3><p>Par effet ou par collection · commande par boîte.</p></div><button type="button" class="marazzi-open">Configurer Marazzi</button></section>`:"";
    const florimActive=isFlorimManufacturer(fs.manufacturer)||(!fs.manufacturer&&/^(florim|cedit)\b/i.test(String(q).trim()));
@@ -2342,8 +2344,9 @@ function renderCatalog(){
      '<div><span class="eyebrow">RECOR · CATALOGUE 2026</span><h3>Configurer les baignoires Recor</h3>'+
      '<p>Famille → modèle → dimensions → pieds → couleur RAL ou matière → vidage. Photos et plans techniques officiels.</p></div>'+
      '<button class="btn primary recor-explorer-open" type="button">Explorer les collections Recor</button></section>':'';
-   results.innerHTML=carrodrainLauncher+marazziLauncher+florimLauncher+zero42Launcher+treemmeLauncher+recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+alpiLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||`<div class="empty">Aucun résultat.</div>`);
+   results.innerHTML=carrodrainLauncher+fioraneseLauncher+marazziLauncher+florimLauncher+zero42Launcher+treemmeLauncher+recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+alpiLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||`<div class="empty">Aucun résultat.</div>`);
    results.querySelector(".carrodrain-open")?.addEventListener("click",()=>window.HydroCarrodrainConfigurator?.open({manufacturer:"Carrodrain"},$("#targetRoom")?.value||state.rooms[0]?.id||"").catch(e=>toast(e.message)));
+   results.querySelector(".fioranese-open")?.addEventListener("click",()=>launchFlorim(null,$("#targetRoom")?.value||state.rooms[0]?.id||"","Fioranese"));
    results.querySelector(".marazzi-open")?.addEventListener("click",()=>launchFlorim(null,$("#targetRoom")?.value||state.rooms[0]?.id||"","Marazzi"));
    results.querySelector(".florim-open")?.addEventListener("click",()=>launchFlorim(null,$("#targetRoom")?.value||state.rooms[0]?.id||"",fs.manufacturer));
    results.querySelector(".zero42-open")?.addEventListener("click",()=>launchZero42(null,$("#targetRoom")?.value||state.rooms[0]?.id||""));
@@ -3266,12 +3269,14 @@ function addCatalogProduct(ref,roomId,key="",selectedCollection=""){
 }
 
 function isFlorimManufacturer(m){return m==="Florim"||m==="CEDIT";}
-function isSurfaceConfigurator(m){return m==="Marazzi"||isFlorimManufacturer(m);}
+function isSurfaceConfigurator(m){return m==="Marazzi"||m==="Fioranese"||isFlorimManufacturer(m);}
 function launchFlorim(seed,roomId,brand){
-  const isMarazzi=(seed?.manufacturer||brand)==='Marazzi';
+  const isMarazzi=(seed?.manufacturer||brand)==='Marazzi',isFio=(seed?.manufacturer||brand)==='Fioranese';
   if(!window.HydroFlorim?.open){toast("Configurateur de surfaces indisponible.");return;}
-  return window.HydroFlorim.open(isMarazzi?catalogIndex.maker("Marazzi"):[...catalogIndex.maker("Florim"),...catalogIndex.maker("CEDIT")],{
-    seed,brand:isMarazzi?"Marazzi":(isFlorimManufacturer(brand)?brand:""),getPrices:async()=>{
+  const surfaceRows=isFio?catalogIndex.maker("Fioranese").filter(p=>["sqm","piece"].includes(p.pricingUnit)):(isMarazzi?catalogIndex.maker("Marazzi"):[...catalogIndex.maker("Florim"),...catalogIndex.maker("CEDIT")]);
+  return window.HydroFlorim.open(surfaceRows,{
+    seed,brand:isMarazzi?"Marazzi":isFio?"Fioranese":(isFlorimManufacturer(brand)?brand:""),getPrices:async()=>{
+      if(isFio)return {prices:Object.fromEntries(surfaceRows.filter(p=>Number(p.price)>0&&p.pricingStatus==="verified").map(p=>["Fioranese|"+p.reference,Math.round(Number(p.price)*100)]))};
       if(!cloud.token)return null;
       const r=await fetch(isMarazzi?"/api/catalogue-prices/marazzi":"/api/catalogue-prices/florim",{headers:{Authorization:`Bearer ${cloud.token}`},cache:"no-store"});
       const data=r.ok?await r.json():null;return data?.period==="2027"?data:null;
@@ -3280,10 +3285,11 @@ function launchFlorim(seed,roomId,brand){
       if(!exact||!window.HydroFlorim.quote(exact,q.requested,cents))return false;
       const img=window.HydroFlorim.image(exact.image,1000);
       const record=createSelectedProductRecord({
-        ...exact,image:img,images:img?[img]:[],imageSource:img?"Visuel fabricant · référence exacte":"",
+        ...exact,image:img,images:img?[img]:[],imageSource:img?(exact.marazziImageKind==="manufacturer-swatch"?"Échantillon fabricant · référence exacte":"Visuel fabricant · référence exacte"):"",
         imageFinishMatch:img?"exact":"missing",price:cents/100,totalPrice:cents/100,
-        quantity:q.requested,florimRequested:q.requested,
-        pricingStatus:"verified",configuratorType:isMarazzi?"marazzi-2027":"florim-2027"
+        quantity:q.requested,...(isFio?{requestedSqm:q.requested}: {florimRequested:q.requested}),
+        ...(q.safetyRequested>0?{tileSafetyRequested:q.safetyRequested}:{}),
+        pricingStatus:"verified",configuratorType:isMarazzi?"marazzi-2027":isFio?"fioranese-2025":"florim-2027"
       },roomId);
       if(!record)return false;
       commitSelectedRecords([record]);return true;
@@ -3302,6 +3308,7 @@ function launchZero42(seed,roomId){
     const configured=createSelectedProductRecord({
       ...exact,price:cents/100,totalPrice:cents/100,quantity:q.requested,
       ...(p.pricingUnit==="sqm"?{requestedSqm:q.requested}:{}),
+      ...(q.safetyRequested>0?{tileSafetyRequested:q.safetyRequested}:{}),
       pricingStatus:"verified",configuratorType:"41zero42"
     },roomId);
     if(!configured)return false;
@@ -3498,15 +3505,21 @@ function quoteTextOverride(obj,key,fallback=""){
   return String(fallback??"");
 }
 function quoteLineReference(p){return quoteTextOverride(p,"quoteReferenceOverride",p?.reference||"")}
+const tileQtyFormat=new Intl.NumberFormat("fr-FR",{maximumFractionDigits:4,useGrouping:false});
+function quoteTilePacking(p,ordered){
+ if(p?.pricingUnit!=="sqm"||!["Florim","CEDIT","Marazzi","41zero42","Fioranese"].includes(p.manufacturer))return "";
+ if(["Florim","CEDIT"].includes(p.manufacturer)&&p.florimPackKind!=="box")return "";
+ const area=Number(p.manufacturer==="Marazzi"?p.marazziPackStep:(p.sqmPerBox||p.florimPackArea));
+ if(!Number.isFinite(area)||area<=0||!Number.isFinite(ordered)||ordered<=0)return "";
+ const cartons=Math.round(ordered/area);
+ if(!cartons||Math.abs(cartons*area-ordered)>.00011)return "";
+ return cartons+(cartons===1?" boîte":" boîtes")+" × "+tileQtyFormat.format(area)+" m² = "+tileQtyFormat.format(ordered)+" m² commandés"+(Number(p.tileSafetyRequested)>0?" · marge de 10 % incluse":"");
+}
 function quoteLineDesignation(p){
-  let fallback=clientFacingDesignation(p);
-  if(p?.manufacturer==="41zero42" && p.pricingUnit==="sqm")fallback+=` · Prix au m² · ${window.HydroZero42?.quote(p,p.requestedSqm||p.quantity,1)?.boxes||0} boîte(s)`;
-  if(isSurfaceConfigurator(p?.manufacturer)){
-    const unit=window.HydroFlorim?.units?.[p.pricingUnit], q=window.HydroFlorim?.quote(p,p.florimRequested??p.quantity,1);
-    if(unit)fallback+=` · Prix par ${unit}`;
-    if(q?.packs&&p.florimPackKind==="box")fallback+=` · ${q.packs} boîte(s)`;
-  }
-  return quoteTextOverride(p,"quoteDesignationOverride",fallback);
+ let fallback=clientFacingDesignation(p);
+ const unit=window.HydroFlorim?.units?.[p.pricingUnit];
+ if(unit&&(isSurfaceConfigurator(p?.manufacturer)||p?.manufacturer==="41zero42"))fallback+=` · Prix par ${unit}`;
+ return quoteTextOverride(p,"quoteDesignationOverride",fallback);
 }
 function quoteLineLeadTime(p){return quoteTextOverride(p,"quoteLeadTimeOverride",p?.leadTime||window.HydroFlorim?.preparation(p)||"")}
 function quoteLineUnit(p){
@@ -3680,6 +3693,53 @@ function negotiatedSupplierFreight(){
   return window.HydroSupplierFreight?.calculate(items,{department,alpiRule:alpiConditions?.freight})||
     {total:0,byManufacturer:{},naxaniFreightPending:false,naxaniWarning:''};
 }
+let tileFreightIndex=null,tileFreightTerms=null;
+function tileFreight(){
+ return window.HydroTileFreight?.calculate((state.selected||[]).filter(isRealSelectedProduct),{
+  index:tileFreightIndex||{},rates:tileFreightTerms?.token===cloud.token?tileFreightTerms.data:null,
+  input:state.commercial?.tileFreight||{},quantity:itemQuantity
+ })||{hasRows:false,total:null};
+}
+function renderTileFreight(f){
+ const anchor=$("#marginKpis");
+ $("#tileFreightSection")?.remove();
+ if(!anchor||!f?.hasRows)return;
+ const x=state.commercial?.tileFreight||{};
+ const section=document.createElement("section");
+ section.id="tileFreightSection";section.className="supplier-freight-tile";
+ const kg=n=>Number(n).toLocaleString("fr-FR",{maximumFractionDigits:3})+" kg";
+ const money=n=>n===null?"À confirmer":euro(n);
+ const format=n=>String(n||"").replace("x"," × ");
+ const waiting=[!f.configured?"Barème interne non disponible":null,
+  f.missing.length&&!f.knownOverride?f.missing.length+" référence(s) sans poids vérifié":null,
+  !f.hasPickups?"Nombre d’enlèvements par le transporteur à renseigner (0 si dépôt à Sassuolo)":null,
+  f.unknownCrates.length&&!x.confirmCrates?f.unknownCrates.length+" référence(s) avec caisse ou format de transport à confirmer":null,
+  f.gross>22000&&!f.fullTruck?"Plus de 22 t : confirmer camion complet ou préciser les expéditions":null,
+  f.tarePending?"Poids documentaire : certains supports n’ont pas de tare connue. Remplacer par le brut réel avant la commande si nécessaire.":null].filter(Boolean);
+ const checks=`<label class="z42-field">Poids brut confirmé (kg)<input data-tf="grossKg" type="number" min="0.001" max="50000" step="0.001" value="${esc(x.grossKg??"")}" placeholder="Poids calculé si laissé vide"></label>
+ <label class="z42-field">Enlèvements par Gazzotti<input data-tf="pickups" type="number" min="0" max="100" step="1" value="${esc(x.pickups??"")}" placeholder="À renseigner"></label>
+ <label><input data-tf="fullTruck" type="checkbox" ${x.fullTruck?"checked":""}> Camion complet confirmé</label>
+ <label><input data-tf="confirmCrates" type="checkbox" ${x.confirmCrates?"checked":""}> Saisir les caisses et suppléments confirmés</label>`;
+ const crates=x.confirmCrates?`<div class="tile-freight-fields">${window.HydroTileFreight.formats.map(k=>`<label class="z42-field">Caisses ${format(k)} cm<input data-tf="crate:${k}" type="number" min="0" max="300" step="1" value="${esc(x.crates?.[k]??0)}"></label>`).join("")}
+  <label class="z42-field">Autres suppléments confirmés (€)<input data-tf="extraEuro" type="number" min="0" max="100000" step="0.01" value="${esc(x.extraEuro??"")}" placeholder="Par ex. format hors barème"></label></div>`:"";
+ const trs=f.groups.map(g=>`<tr><td>${esc(g.key.replace("|"," · "))}</td><td>${g.format?format(g.format)+" cm":"—"}</td><td>${g.packageFormat?format(g.packageFormat)+" cm":"—"}</td><td>${g.pk||"—"}</td><td>${g.kg?kg(g.kg):"À renseigner"}</td></tr>`).join("");
+ section.innerHTML=`<h3>Port fournisseur carrelage</h3><p>Sassuolo → Le Pontet · Gazzotti · barème du 01/04/2026. Un seul envoi groupé pour le projet. Gasoil inclus. Coût interne, non ajouté au devis client.</p>
+ <div class="tile-freight-fields">${checks}</div>${crates}
+ <p><b>${f.gross===null?"Poids brut incomplet":kg(f.gross)} · ${f.total!==null?money(f.total)+" de port fournisseur":f.estimate!==null?money(f.estimate)+" estimés avant éléments à confirmer":"Port à confirmer"}</b></p>
+ <p>Transport ${money(f.base)} · caisses et suppléments ${money(f.crates)} · enlèvements ${money(f.pickupCost)}</p>
+ ${waiting.length?`<p role="status">${waiting.map(esc).join(" · ")}</p>`:""}
+ <details><summary>Détail des poids et formats par référence</summary><div class="margin-table-wrap"><table class="margin-table"><thead><tr><th>Référence</th><th>Format carreau</th><th>Format caisse connu</th><th>Colis</th><th>Poids estimé</th></tr></thead><tbody>${trs}</tbody></table></div></details>`;
+ section.onchange=event=>{
+  const e=event.target,k=e.dataset.tf;if(!k||!e.checkValidity())return;
+  const prev=state.commercial.tileFreight||{};
+  const value=e.type==="checkbox"?e.checked:e.value;
+  if(k.startsWith("crate:"))state.commercial.tileFreight={...prev,crates:{...(prev.crates||{}),[k.slice(6)]:value}};
+  else if(k==="confirmCrates"&&value&&!prev.crates)state.commercial.tileFreight={...prev,confirmCrates:true,crates:{...f.crateCounts}};
+  else state.commercial.tileFreight={...prev,[k]:value};
+  saveState();renderMarginDashboard();
+ };
+ anchor.after(section);
+}
 function projectFinancials(){
   const productList=selectedCatalogTotal();
   const manualList=selectedManualTotal();
@@ -3697,7 +3757,8 @@ function projectFinancials(){
   const recorSupplierShipping=recorAutomaticSupplierShipping();
   const supplierShippingManual=manualSupplierShipping();
   const negotiatedFreight=negotiatedSupplierFreight();
-  const negotiatedSupplierShipping=negotiatedFreight.total;
+  const tileTransport=tileFreight();
+  const negotiatedSupplierShipping=negotiatedFreight.total+(tileTransport.total||0);
   const supplierShipping=supplierShippingManual+recorSupplierShipping+negotiatedSupplierShipping;
   // Historical manual/Recor freight is expressly recharged. Newly negotiated
   // supplier carriage is an internal purchasing cost, not an automatic client fee.
@@ -3717,7 +3778,7 @@ function projectFinancials(){
 
   return {
     list,discountRate:clientDiscountRate(),discountAmount,
-    productsNet,manualNet,shipping,supplierShipping,supplierShippingManual,recorSupplierShipping,negotiatedSupplierShipping,negotiatedFreight,net,
+    productsNet,manualNet,shipping,supplierShipping,supplierShippingManual,recorSupplierShipping,negotiatedSupplierShipping,negotiatedFreight,tileTransport,net,
     purchase,purchaseProducts,packaging,margin,marginOnSales,marginOnCost,marazziMissingCosts,
     vatRate,vat,ttc:net+vat,catalogNet:productsNet
   };
@@ -3926,6 +3987,7 @@ function renderMarginDashboard(){
     <div class="margin-kpi"><span>Coût d'achat produits</span><strong>${f.marazziMissingCosts?"Non calculé":euro(f.purchaseProducts)+" HT"}</strong></div>
     <div class="margin-kpi highlight"><span>Marge brute après port fournisseur automatique</span><strong>${f.marazziMissingCosts?"Non calculée":euro(f.margin)+" HT"}</strong>${f.marazziMissingCosts?"":`<small>Taux de marque ${f.marginOnSales.toLocaleString("fr-FR",{maximumFractionDigits:1})}% · taux de marge ${f.marginOnCost.toLocaleString("fr-FR",{maximumFractionDigits:1})}%</small>`}</div>`;
 
+  renderTileFreight(f.tileTransport);
   const warn=$("#marginWarning");
   if(warn){
     const missing=makers.filter(m=>m!=="Marazzi"&&supplierDiscountRate(m)===0);
@@ -4000,7 +4062,7 @@ function quoteRows(){
       roomRows.push({
         room:room.title,roomId:room.id,space,spaceLabel:room.subtitle||"",sourceOrder:sourceIndex,
         reference:quoteLineReference(p),designation:quoteLineDesignation(p),finish:p.finish||"",
-        manufacturer:p.manufacturer||"",qty,unit,netUnit:unit*(1-discount/100),
+        manufacturer:p.manufacturer||"",qty,unit,packing:quoteTilePacking(p,qty),netUnit:unit*(1-discount/100),
         freight:0,leadTime:quoteLineLeadTime(p),manual:false,discount,sourceIndex,sourceId:p.id||""
       });
     });
@@ -4095,9 +4157,9 @@ function quotePages(startNo){
       previousSpace=row.space;
       return prefix+`<tr class="quote-product-row">
         ${state.showSupplierReferences!==false?`<td>${esc(row.reference||"—")}</td>`:""}
-        <td><b>${esc(row.designation)}</b><small>${esc(row.manufacturer)}${row.finish?` · ${esc(row.finish)}`:""}</small></td>
+        <td><b>${esc(row.designation)}</b><small>${esc(row.manufacturer)}${row.finish?` · ${esc(row.finish)}`:""}</small>${row.packing?`<small>${esc(row.packing)}</small>`:""}</td>
         <td>${esc(row.leadTime||"—")}</td>
-        <td>${row.qty}</td>
+        <td>${row.packing?tileQtyFormat.format(row.qty)+" m²":row.qty}</td>
         <td>${euro(row.unit)}</td>
         ${showDiscountColumn?`<td>${row.discount?`${row.discount.toLocaleString("fr-FR",{maximumFractionDigits:1})}%`:"—"}</td>`:""}
         <td>${euro(row.netUnit*row.qty)}</td>
@@ -6086,7 +6148,7 @@ function exportExcel(){
     const totalPurchase=(row.packaging||product)&&purchaseUnit!==""?Number(purchaseUnit)*Number(row.qty||1):"";
     const margin=totalPurchase!==""?totalNet-Number(totalPurchase):"";
     const avail=product?availabilityInfo(product).label:"";
-    return [row.room,row.manufacturer,row.reference,row.designation,row.finish,row.qty,Number(row.unit||0),Number(row.discount||0),Number(row.netUnit||0),totalNet,purchaseUnit,totalPurchase,margin,row.leadTime,avail,product?.source||""];
+    return [row.room,row.manufacturer,row.reference,[row.designation,row.packing].filter(Boolean).join(" · "),row.finish,row.qty,Number(row.unit||0),Number(row.discount||0),Number(row.netUnit||0),totalNet,purchaseUnit,totalPurchase,margin,row.leadTime,avail,product?.source||""];
   });
   const headers=["Pièce","Fabricant","Référence","Désignation","Finition","Qté","Prix public unitaire HT","Remise client %","Prix net unitaire HT","Total vente HT","Coût achat unitaire HT","Coût achat total HT","Marge brute ligne HT","Délai","Disponibilité","Source"];
   const numeric=new Set([5,6,7,8,9,10,11,12]);
@@ -6381,12 +6443,16 @@ async function startHydropolisWorkspace(){
   const loadMarazziTerms=session?authRequest("/api/purchase-conditions/marazzi").then(data=>{
     if(cloud.token===session&&data.period==="2027"&&data.net&&typeof data.net==="object")marazziPurchaseTerms={token:session,net:data.net};
   }).catch(()=>{}):Promise.resolve();
+  const loadTileTransport=session?Promise.allSettled([
+    authRequest("/api/purchase-conditions/tile-freight"),
+    fetch("/tile-freight-logistics.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null)
+  ]).then(([terms,index])=>{if(cloud.token!==session)return;if(terms.status==="fulfilled")tileFreightTerms={token:session,data:terms.value};if(index.status==="fulfilled")tileFreightIndex=index.value;}):Promise.resolve();
   const loadCatalogAndTreemmeMedia=async()=>{
     const [_,media]=await Promise.all([loadSupplierCatalogs(),window.HydroTreemmeMedia?.load()]);
     if(media){window.HydroTreemmeMedia.hydrate(catalogIndex.maker("Treemme"),media);treemmeCatalogMediaReady=true;}
   };
   const loadFlorimPackaging=session?fetch("/florim-packaging-index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(index=>{if(cloud.token===session)florimPackagingIndex=index;}).catch(()=>{}):Promise.resolve();
-  await Promise.all([loadCatalogAndTreemmeMedia(),loadTerms,loadTreemmeTerms,loadZero42Terms,loadFlorimTerms,loadFlorimPackaging,loadMarazziTerms]);renderMarginDashboard();
+  await Promise.all([loadCatalogAndTreemmeMedia(),loadTerms,loadTreemmeTerms,loadZero42Terms,loadFlorimTerms,loadFlorimPackaging,loadMarazziTerms,loadTileTransport]);renderMarginDashboard();
   harmonizeSavedCatalogProducts();
   await refreshLegacyRecorBathImages();
   await refreshLegacyRitmonioTechnicalSheets();
@@ -6535,7 +6601,7 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
   const round=(v,d=4)=>{const f=10**d;return Math.round((Number(v)+Number.EPSILON)*f)/f};
   function positive(v,fallback=0){const n=Number(v);return Number.isFinite(n)&&n>0?n:fallback}
   function requestedSqm(product,value){
-    return round(positive(value,positive(product?.requestedSqm,positive(product?.quantity,1))),3);
+    return round(positive(value,positive(product?.requestedSqm,positive(product?.quantity,1))),4);
   }
   function isFioraneseSqm(product){
     return /^(?:Fioranese|41zero42)$/i.test(String(product?.manufacturer||"")) && product?.pricingUnit==="sqm" && positive(product?.sqmPerBox)>0;
@@ -6594,7 +6660,7 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
   const baseHarmonizeSavedCatalogProducts=harmonizeSavedCatalogProducts;
   const baseAddCatalogProduct=addCatalogProduct;
 
-  const fmt=(n,d=3)=>Number(n||0).toLocaleString("fr-FR",{maximumFractionDigits:d});
+  const fmt=(n,d=4)=>Number(n||0).toLocaleString("fr-FR",{maximumFractionDigits:d});
   const esc45=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const slug45=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g,"-").replace(/^-|-$/g,"");
 
@@ -6666,7 +6732,7 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
   // destroy Fioranese/Resigres runtime choices. Snapshot and restore user/runtime data.
   harmonizeSavedCatalogProducts=function(){
     const fields=[
-      "designation","finish","finishCode","quantity","requestedSqm","pricingUnit","sqmPerBox","pcsPerBox",
+      "designation","finish","finishCode","quantity","requestedSqm","tileSafetyRequested","pricingUnit","sqmPerBox","pcsPerBox",
       "resigresConfiguration","pricingStatus","pricingSource","sourcePage","price","totalPrice","priceOverride",
       "quoteReferenceOverride","quoteDesignationOverride","quoteLeadTimeOverride","quoteUnitOverride","quoteDiscountOverride",
       "leadTime","clientDiscountOverride","catalogPrice","catalogTotalPrice","originalDesignation"
@@ -6849,7 +6915,7 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
   "use strict";
   const round=(v,d=4)=>{const f=10**d;return Math.round((Number(v)+Number.EPSILON)*f)/f};
   const positive=(v,fallback=0)=>{const n=Number(v);return Number.isFinite(n)&&n>0?n:fallback};
-  function requestedSqm(product,value){return round(positive(value,positive(product?.requestedSqm,positive(product?.quantity,1))),3)}
+  function requestedSqm(product,value){return round(positive(value,positive(product?.requestedSqm,positive(product?.quantity,1))),4)}
   function isFioraneseSqm(product){return /^(?:Fioranese|41zero42)$/i.test(String(product?.manufacturer||""))&&product?.pricingUnit==="sqm"&&positive(product?.sqmPerBox)>0}
   function boxCount(product,value){if(!isFioraneseSqm(product))return 0;return Math.max(1,Math.ceil((requestedSqm(product,value)-1e-9)/positive(product.sqmPerBox)))}
   function orderedSqm(product,value){if(!isFioraneseSqm(product))return requestedSqm(product,value);return round(boxCount(product,value)*positive(product.sqmPerBox),4)}
@@ -6932,7 +6998,7 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
   const baseHarmonizeSavedCatalogProducts=harmonizeSavedCatalogProducts;
   const baseAddCatalogProduct=addCatalogProduct;
 
-  const fmt=(n,d=3)=>Number(n||0).toLocaleString("fr-FR",{maximumFractionDigits:d});
+  const fmt=(n,d=4)=>Number(n||0).toLocaleString("fr-FR",{maximumFractionDigits:d});
   const esc45=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const slug45=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g,"-").replace(/^-|-$/g,"");
 
@@ -7004,7 +7070,7 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
   // destroy Fioranese/Resigres runtime choices. Snapshot and restore user/runtime data.
   harmonizeSavedCatalogProducts=function(){
     const fields=[
-      "designation","finish","finishCode","quantity","requestedSqm","pricingUnit","sqmPerBox","pcsPerBox",
+      "designation","finish","finishCode","quantity","requestedSqm","tileSafetyRequested","pricingUnit","sqmPerBox","pcsPerBox",
       "resigresConfiguration","pricingStatus","pricingSource","sourcePage","price","totalPrice","priceOverride",
       "quoteReferenceOverride","quoteDesignationOverride","quoteLeadTimeOverride","quoteUnitOverride","quoteDiscountOverride",
       "leadTime","clientDiscountOverride","catalogPrice","catalogTotalPrice","originalDesignation"
@@ -8326,24 +8392,32 @@ window.addEventListener("hydro-hotbath-media-ready",()=>{
   itemQuantity=p=>isLine(p)?(calc(p,p.florimRequested??p.quantity)?.quantity??baseQuantity(p)):baseQuantity(p);
   setProductQuantity=(id,value)=>{
     const p=(state.selected||[]).find(x=>x.id===id);
-    if(!isLine(p))return baseSet(id,value);
+    const safe=Number(p?.tileSafetyRequested)>0&&p?.pricingUnit==="sqm";
+    const raw=Number(value),effective=safe?window.HydroFlorim?.surfaceTarget(raw,true):raw;
+    if(safe&&!Number.isFinite(effective)){toast("Surface demandée non valide.");return false;}
+    if(!isLine(p)){
+      const ok=baseSet(id,safe?effective:value);
+      if(ok&&safe)p.tileSafetyRequested=raw;
+      return ok;
+    }
+    value=safe?effective:value;
     const q=calc(p,value);
     if(!q){toast(p.florimMin?"Quantité minimale : "+p.florimMin+" "+window.HydroFlorim.units[p.pricingUnit]+".":"Quantité non valide.");return false;}
-    p.quantity=p.florimRequested=q.requested;return true;
+    p.quantity=p.florimRequested=q.requested;if(safe)p.tileSafetyRequested=raw;return true;
   };
   function editInput(input,p){
-    if(!input||!isLine(p))return;
-    const step=p.pricingUnit==="piece"?1:(p.configuratorType==="marazzi-2027" ? .0001 : .001);
+    if(!input||!p||!isLine(p)&&!(p.tileSafetyRequested>0))return;
+    const step=p.pricingUnit==="piece"?1:0.0001;
     input.min=String(p.florimMin||step);input.step=String(step);
-    input.max="100000";input.value=String(p.florimRequested??p.quantity);
-    input.title="Quantité demandée en "+window.HydroFlorim.units[p.pricingUnit];
+    input.max="100000";input.value=String(p.tileSafetyRequested??p.florimRequested??p.requestedSqm??p.quantity);
+    input.title="Quantité demandée en "+window.HydroFlorim.units[p.pricingUnit]+(p.tileSafetyRequested>0?" avant marge de 10 %":"");
   }
   renderQuoteEditor=()=>{baseRender();document.querySelectorAll('.qe-qty[data-kind="product"]').forEach(el=>editInput(el,state.selected[Number(el.dataset.index)]));};
   enhanceProductQuantities=()=>{baseEnhance();
    const packingByProduct=new Map(florimPackaging().rows.map(row=>[row.sourceProductId,row]));
    document.querySelectorAll(".room-product").forEach(card=>{
     const id=card.querySelector(".del-prod,.fallback-del-prod")?.dataset.id;
-    const p=state.selected.find(x=>x.id===id);if(!isLine(p))return;
+    const p=state.selected.find(x=>x.id===id);if(!isLine(p)&&!(p?.tileSafetyRequested>0))return;
     editInput(card.querySelector('.article-quantity-input'),p);
     const box=card.querySelector('.article-quantity-total');if(box)box.textContent="Commandé : "+itemQuantity(p).toLocaleString("fr-FR",{maximumFractionDigits:4})+" "+window.HydroFlorim.units[p.pricingUnit]+" · "+euro(quoteLineUnit(p)*itemQuantity(p))+" HT";
     card.querySelector('.florim-room-packaging')?.remove();
