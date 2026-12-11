@@ -10,6 +10,7 @@
  const number=x=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:4}).format(x);
  const euro=x=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(x);
  const photo=s=>/^\/41zero42\/[a-z0-9]+\.webp$/.test(s)?s:'';
+ const modelPhoto=v=>/^\/41zero42\/models\/410[0-9]{4}\.webp$/.test(v)?v:'';
  const link=v=>{try{const u=new URL(v);return u.protocol==='https:'&&['www.41zero42.com','cdn.41zero42.com'].includes(u.hostname)&&!u.username&&!u.password?u.href:''}catch{return ''}};
  function quote(p,value,cents){
   const q=Number(value);
@@ -23,14 +24,15 @@
   }else if(p.pricingUnit!=='piece'||!Number.isInteger(q))return null;
   return {requested:q,quantity,boxes,total:Math.round(cents*quantity+1e-8)/100,partialPallet};
  }
- let coverTask;
+ let coverTask, modelTask;
+ const models=()=>modelTask??=(fetch('/41zero42-models.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).catch(e=>{modelTask=null;throw e}));
  const covers=()=>coverTask??=(fetch('/41zero42-collections.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).catch(e=>{coverTask=null;throw e}));
  function open(articles,{seed=null,getPrices,onAdd}={}){
   if(typeof document==='undefined')return null;
   const rows=articles.filter(x=>x.manufacturer==='41zero42');
   const el=document.createElement('dialog');el.id='zero42-configurator';el.className='z42-dialog';el.setAttribute('aria-label','Configurateur 41zero42');
   document.querySelector('#zero42-configurator')?.close();
-  const st={covers:null,mediaError:false,prices:null,pricePending:true,collection:seed?.collection||'',format:seed?.format||'',ref:seed?.reference||'',filter:'',amount:''};
+  const st={covers:null,models:null,mediaError:false,prices:null,pricePending:true,collection:seed?.collection||'',format:seed?.format||'',ref:seed?.reference||'',filter:'',amount:''};
   const getRow=()=>rows.find(r=>r.reference===st.ref&&r.collection===st.collection);
   const select=(name,label,vals,current,empty)=>`<label class="z42-field">${label}<select data-z42="${name}"><option value="">${empty}</option>${vals.map(([v,t])=>`<option value="${esc(v)}"${current===v?' selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
   function compute(){const p=getRow();return quote(p,st.amount,st.prices?.prices?.[p?.reference]);}
@@ -49,19 +51,26 @@
    const choices=scoped.filter(r=>!st.format||r.format===st.format).sort((a,b)=>ord(a.variantName,b.variantName)||ord(a.format,b.format));
    const cards=(st.covers||[]).filter(c=>norm(c.name).includes(norm(st.filter))).map(c=>`<button class="z42-cover${c.wide?' z42-wide':''}" type="button" data-collection="${esc(c.name)}"><img src="${photo(c.image)}" alt="" loading="lazy" decoding="async"><span>${esc(c.name)}</span></button>`).join('');
    const p=getRow();
+   const modelImg=r=>modelPhoto(st.models?.[r?.reference]?.image);
+   const preview=p&&modelImg(p);
+   const previewKind=st.models?.[p?.reference]?.match||'';
+   const previewLabel=previewKind.startsWith('schema')?'Schéma fabricant':previewKind.includes('filet')?'Échantillon fabricant (filet non illustré)':previewKind.includes('panache')?'Échantillon fabricant (largeur 30 cm)':previewKind.includes('finition')?'Échantillon fabricant':previewKind.includes('motifs communs')?'Motifs fabricant (mat et brillant)':'Visuel fabricant';
+   const modelCards=choices.map(r=>`<button class="z42-model${r.reference===st.ref?' active':''}" type="button" aria-pressed="${r.reference===st.ref}" data-z42-model="${esc(r.reference)}">${modelImg(r)?`<img src="${modelImg(r)}" alt="" loading="lazy" decoding="async" width="220" height="160">`:`<span class="z42-no-model">${st.models?'Visuel fabricant non retrouvé':'Visuel non chargé'}</span>`}<span class="z42-model-name">${esc(r.variantName)}</span><small>${esc(r.format)} · ${esc(r.reference)}</small></button>`).join('');
+   const modelGrid=`<section class="z42-models" aria-label="Modèles de la collection"><h4>Modèles <span>${choices.length}</span></h4><div class="z42-model-grid">${modelCards}</div></section>`;
    const status=!st.covers?(st.mediaError?'Les collections n’ont pas pu être chargées.':'Chargement des collections…'):!cards?'Aucune collection ne correspond.':'';
    el.innerHTML=`<header class="z42-head"><div><p>HYDROPOLIS STUDIO / SURFACES</p><h2>41zero42<span>.</span></h2></div><button type="button" class="btn ghost" data-close-z42 autofocus>Fermer</button></header>
    <div class="z42-content">${!st.collection?`<div class="z42-intro"><div><h3>Les collections</h3><p>Choisissez une ambiance pour découvrir ses formats, décors et références.</p></div><label class="z42-field">Rechercher une collection <input data-z42="filter" type="search" value="${esc(st.filter)}" placeholder="Biscuit, Tapí, Peperino…"></label></div><div class="z42-grid">${cards}</div>${status?`<p role="status">${status}</p>`:''}`:
    `<button class="btn ghost" type="button" data-back-z42>‹ Toutes les collections</button>
-   <div class="z42-detail"><figure>${photo(collection?.image)?`<img src="${photo(collection.image)}" alt="Ambiance ${esc(st.collection)}"><figcaption>Photo d’ambiance officielle · collection ${esc(st.collection)}</figcaption>`:''}</figure><section>
-   <h3>${esc(st.collection)}</h3>
+   <div class="z42-model-heading"><h3>${esc(st.collection)}</h3>
    ${select('format','Format',formats.map(x=>[x,x]),st.format,'Tous les formats')}
-   ${select('ref','Décor / référence',choices.map(r=>[r.reference,`${r.variantName}${st.format?'':' · '+r.format} · ${r.reference}`]),st.ref,'Choisir un décor')}
+   ${select('ref','Décor / référence',choices.map(r=>[r.reference,`${r.variantName}${st.format?'':' · '+r.format} · ${r.reference}`]),st.ref,'Choisir un décor')}</div>
+   ${!p?modelGrid:''}
+   <div class="z42-detail"><figure>${preview?`<img class="z42-preview" src="${preview}" alt="${esc(p.variantName)} · ${esc(p.format)}"><figcaption>${previewLabel} · ${esc(p.variantName)} · ${esc(p.reference)}</figcaption>`:p?`<p class="z42-no-model">${st.models?'Pas de visuel fabricant vérifié pour cette référence.':'Visuel non chargé.'}</p>`:photo(collection?.image)?`<img loading="lazy" src="${photo(collection.image)}" alt="Ambiance ${esc(st.collection)}"><figcaption>Photo d’ambiance officielle · collection ${esc(st.collection)}</figcaption>`:''}</figure><section>
    ${p?`<div class="z42-spec"><b>${esc(p.variantName)}</b><span>${esc(p.format)} · réf. ${esc(p.reference)}</span>${p.sqmPerBox?`<span>${p.pcsPerBox} carreaux / boîte · ${number(p.sqmPerBox)} m² / boîte</span>`:''}</div>
    <label class="z42-field">${p.pricingUnit==='sqm'?'Surface à couvrir (m²)':'Nombre de pièces'}<input type="number" inputmode="${p.pricingUnit==='sqm'?'decimal':'numeric'}" step="${p.pricingUnit==='sqm'?'0.001':'1'}" min="${p.pricingUnit==='sqm'?'0.001':'1'}" max="999" data-z42="amount" value="${esc(st.amount)}"></label>
    <div class="z42-quote" role="status"></div><button class="btn primary" type="button" data-add-z42 disabled>Ajouter au devis</button>`:'<p>Sélectionnez un décor pour afficher le conditionnement et le tarif.</p>'}
    <div class="z42-links">${link(collection?.technicalSheetUrl)?`<a href="${esc(link(collection.technicalSheetUrl))}" target="_blank" rel="noopener noreferrer">Fiche technique de la collection ↗</a>`:''}
-   ${link(collection?.url)?`<a href="${esc(link(collection.url))}" target="_blank" rel="noopener noreferrer">Voir chez 41zero42 ↗</a>`:''}</div></section></div>`}</div>`;
+   ${link(collection?.url)?`<a href="${esc(link(collection.url))}" target="_blank" rel="noopener noreferrer">Voir chez 41zero42 ↗</a>`:''}</div></section></div>${p?modelGrid:''}`}</div>`;
    amountChanged();
   }
   function rerender(focusSelector){
@@ -77,6 +86,7 @@
    if(b.matches('[data-close-z42]'))el.close();
    if(b.matches('[data-back-z42]')){st.collection='';st.format='';st.ref='';st.amount='';rerender('[data-z42="filter"]');}
    if(b.dataset.collection){st.collection=b.dataset.collection;st.format='';st.ref='';st.amount='';rerender('[data-z42="format"]');}
+   if(b.dataset.z42Model&&rows.some(r=>r.collection===st.collection&&r.reference===b.dataset.z42Model)){st.ref=b.dataset.z42Model;st.amount='';rerender('[data-z42="ref"]');el.querySelector('.z42-content')?.scrollTo(0,0);}
    if(b.matches('[data-add-z42]')){
     const p=getRow(), a=compute();
     if(a&&onAdd?.(p,a,st.prices.prices[p.reference]))el.close();
@@ -97,6 +107,7 @@
   el.addEventListener('close',()=>el.remove(),{once:true});
   render();document.body.appendChild(el);el.showModal();
   covers().then(c=>{st.covers=c;if(el.open)render()}).catch(()=>{st.mediaError=true;if(el.open)render()});
+  models().then(data=>{st.models=data;if(el.open&&st.collection){const q=el.querySelector('.z42-content');const top=q?.scrollTop||0;render();el.querySelector('.z42-content')?.scrollTo(0,top)}}).catch(()=>{});
   Promise.resolve().then(()=>getPrices?.()).then(p=>{st.prices=p?.period==='2027-01'?p:null}).catch(()=>{}).finally(()=>{st.pricePending=false;if(el.open)amountChanged()});
   return el;
  }
