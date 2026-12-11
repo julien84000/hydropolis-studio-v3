@@ -1,5 +1,5 @@
 {
-  "total": 132251,
+  "total": 138410,
   "chunks": [
     {
       "file": "catalog_41zero42.json",
@@ -15,6 +15,11 @@
       "file": "catalog_florim.json.gz",
       "label": "Florim · Tarif 2027",
       "count": 5889
+    },
+    {
+      "file": "catalog_marazzi.json.gz",
+      "label": "Marazzi · Tarif 2027",
+      "count": 6159
     },
     {
       "file": "amphora_catalog.json",
