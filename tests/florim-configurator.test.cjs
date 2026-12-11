@@ -66,3 +66,27 @@ test('Combine exact manufacturer antislip labels with finish, format and thickne
  assert.ok(matches(glossy,{slip:'Non renseignée'},grades));
  assert.ok(Object.entries(grades).every(([k,v])=>/^(Florim|CEDIT)\|\d{6}$/.test(k)&&/^R(?:9|10|11|12|13)$/.test(v)));
 });
+test('Exact packaging references, rounded supplier capacity, and no small-format charge',()=>{
+ const {calculate}=require('../public/florim-packaging');
+ const {packagingCents}=require('../florim-price-server');
+ const index=require('../public/florim-packaging-index.json');
+ const fees={VOX128:11100,VOX129:9900,VOX138:2100,VOX139:3100,VOX140:4100,VOX147:12100};
+ assert.deepEqual(packagingCents(JSON.stringify(fees)),fees);
+ assert.equal(packagingCents('{"VOX129":1000}'),null);
+ assert.deepEqual(index['Florim|751186'],['VOX129',57.6]);
+ assert.deepEqual(index['Florim|751188'],['VOX139',69.12]);
+ assert.equal(index['Florim|786016'],undefined);
+ assert.ok(Object.values(index).every(([code,capacity])=>code in fees&&capacity>0));
+ const p=by('751186');
+ const rows=[{...p,roomId:'a',quantity:28.8},{...p,roomId:'b',quantity:28.8},{...by('786016'),quantity:9},{...by('782489'),quantity:1.44}];
+ const cfg={index,cents:fees};
+ const result=calculate(rows,cfg);
+ assert.equal(result.rows.length,1);
+ assert.equal(result.rows[0].roomId,'a');
+ assert.equal(result.rows[0].qty,1);
+ assert.equal(result.total,99);
+ assert.deepEqual(result.pending,['Florim|782489']);
+ rows[1].quantity=31.68;
+ assert.equal(calculate(rows,cfg).total,198);
+ assert.equal(calculate(rows,{index,cents:null}).total,0);
+});
