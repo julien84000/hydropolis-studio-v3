@@ -8,7 +8,7 @@ const rows=require('../public/catalog_41zero42.json');
 const fixture={period:'2027-01',prices:Object.fromEntries(rows.map(r=>[r.reference,12345])),crateCents:8500};
 fixture.prices['4101164']=10768;fixture.prices['4101290']=2184;
 const encoded=process.env.ZERO42_TEST_PRICES_PATH?fs.readFileSync(process.env.ZERO42_TEST_PRICES_PATH).toString('base64'):Buffer.from(JSON.stringify(fixture)).toString('base64');
-const server=spawn(process.execPath,['server.js'],{cwd,env:{...process.env,PORT:String(port),HYDRO_DATA_DIR:data,DATABASE_URL:'',ZERO42_TARIFF_2027_B64:encoded},stdio:['ignore','pipe','pipe']});
+const server=spawn(process.execPath,['server.js'],{cwd,env:{...process.env,PORT:String(port),HYDRO_DATA_DIR:data,DATABASE_URL:'',ZERO42_TARIFF_2027_B64:encoded,ZERO42_PURCHASE_DISCOUNT:'42.5'},stdio:['ignore','pipe','pipe']});
 let browser,logs='';
 server.stderr.on('data',d=>logs+=d);server.stdout.on('data',d=>logs+=d);
 (async()=>{
@@ -16,6 +16,11 @@ server.stderr.on('data',d=>logs+=d);server.stdout.on('data',d=>logs+=d);
  const acct=await (await fetch(base+'/api/auth/setup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Test Z42',username:'zero42-test',password:'zero42-test-strong-password'})})).json();
  assert.ok(acct.token,logs.slice(-1000));
  assert.equal((await fetch(base+'/api/catalogue-prices/41zero42')).status,401);
+ const terms='/api/purchase-conditions/41zero42';
+ assert.equal((await fetch(base+terms)).status,401);
+ const reply=await fetch(base+terms,{headers:{Authorization:'Bearer '+acct.token}});
+ assert.match(reply.headers.get('cache-control'),/private, no-store/);
+ assert.deepEqual(await reply.json(),{purchaseDiscount:42.5});
  let browserArgs={headless:true};if(process.env.CHROMIUM_BIN)browserArgs={...browserArgs,executablePath:process.env.CHROMIUM_BIN,args:['--no-sandbox','--disable-dev-shm-usage']};
  browser=await chromium.launch(browserArgs);
  for(const width of [1440,390]){
@@ -51,6 +56,10 @@ server.stderr.on('data',d=>logs+=d);server.stdout.on('data',d=>logs+=d);
   await modal.getByText('3 boîte(s) · 1,38 m² commandés').waitFor();
   await modal.getByRole('button',{name:'Ajouter au devis'}).click();
   assert.deepEqual(await page.evaluate(()=>{const p=state.selected.find(x=>x.reference==='4101164'); return [p.requestedSqm,itemQuantity(p),quoteLineUnit(p),quoteRows().find(x=>x.reference==='4101164')?.qty];}),[1,1.38,107.68,1.38]);
+  assert.deepEqual(await page.evaluate(()=>{
+    const p=state.selected.find(x=>x.reference==='4101164');
+    return [supplierDiscountRate('41zero42'),Math.round(projectFinancials().purchaseProducts*100)/100,quoteLineDiscount(p)];
+  }),[42.5,85.44,0]);
   const selected=await page.evaluate(()=>{const p=state.selected.find(x=>x.reference==='4101164');return [p.id, p.technicalSheetUrl];});
   assert.ok(selected[1]);
   await page.evaluate(id=>setProductQuantity(id,0.92),selected[0]);

@@ -3510,11 +3510,13 @@ function clearQuoteLineOverrides(obj){
 }
 
 let treemmePurchaseTerms=null;
+let zero42PurchaseTerms=null;
 function supplierDiscountRate(manufacturer){
   const configured=state.commercial?.supplierDiscounts?.[manufacturer];
   if(configured!==undefined&&configured!==null&&configured!=="")return clampPercent(configured);
   if(manufacturer==="Alpi"&&alpiConditions)return clampPercent(alpiConditions.purchaseDiscount);
   if(manufacturer==="Treemme"&&treemmePurchaseTerms?.token===cloud.token)return treemmePurchaseTerms.rate;
+  if(manufacturer==="41zero42"&&zero42PurchaseTerms&&zero42PurchaseTerms.token===cloud.token)return zero42PurchaseTerms.rate;
   return clampPercent(DEFAULT_SUPPLIER_DISCOUNTS[manufacturer]??0);
 }
 function selectedCatalogTotal(){
@@ -3588,7 +3590,7 @@ function purchaseDiscountFor(p){
   const explicit=(raw===null||raw===undefined||raw==="")?NaN:Number(raw);
   if(maker==='Alpi' && !Number.isFinite(explicit))return supplierDiscountRate(maker);
   if(maker==='Hotbath')return /^Archie$/i.test(String(p?.hotbathSelectedCollection||p?.collection||'').trim())?59.5:55;
-  if(/^(Lefroy Brooks|Ritmonio|Nicolazzi|Gessi|Sbordoni|Dornbracht|Hidrobox|Bette|Carrodrain|Galassia|Radaway)$/i.test(maker)) return supplierDiscountRate(maker);
+  if(/^(Lefroy Brooks|Ritmonio|Nicolazzi|Gessi|Sbordoni|Dornbracht|Hidrobox|Bette|Carrodrain|Galassia|Radaway|41zero42)$/i.test(maker)) return supplierDiscountRate(maker);
   if(Number.isFinite(explicit) && explicit>=0) return clampPercent(explicit);
   return supplierDiscountRate(p?.manufacturer);
 }
@@ -6296,11 +6298,15 @@ async function startHydropolisWorkspace(){
     const rate=data.purchaseDiscount;
     if(cloud.token===session&&Number.isFinite(rate)&&rate>=0&&rate<=100)treemmePurchaseTerms={token:session,rate};
   }).catch(e=>{if(e.status!==404)console.warn("[Treemme] Remise d’achat indisponible.");}):Promise.resolve();
+  const loadZero42Terms=session?authRequest("/api/purchase-conditions/41zero42").then(data=>{
+    const rate=data.purchaseDiscount;
+    if(cloud.token===session&&Number.isFinite(rate)&&rate>=0&&rate<=100)zero42PurchaseTerms={token:session,rate};
+  }).catch(e=>{if(e.status!==404)console.warn("[41zero42] Remise d’achat indisponible.");}):Promise.resolve();
   const loadCatalogAndTreemmeMedia=async()=>{
     const [_,media]=await Promise.all([loadSupplierCatalogs(),window.HydroTreemmeMedia?.load()]);
     if(media){window.HydroTreemmeMedia.hydrate(catalogIndex.maker("Treemme"),media);treemmeCatalogMediaReady=true;}
   };
-  await Promise.all([loadCatalogAndTreemmeMedia(),loadTerms,loadTreemmeTerms]);renderMarginDashboard();
+  await Promise.all([loadCatalogAndTreemmeMedia(),loadTerms,loadTreemmeTerms,loadZero42Terms]);renderMarginDashboard();
   harmonizeSavedCatalogProducts();
   await refreshLegacyRecorBathImages();
   await refreshLegacyRitmonioTechnicalSheets();
