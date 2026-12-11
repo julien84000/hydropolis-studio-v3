@@ -1,0 +1,51 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const zlib=require('node:zlib'),{spawn}=require('node:child_process'),{chromium}=require('playwright');
+const cwd=path.resolve(__dirname,'..'),port=10148,base='http://127.0.0.1:'+port;
+const data=fs.mkdtempSync(path.join(os.tmpdir(),'hydro-fl-'));
+const rows=[...JSON.parse(zlib.gunzipSync(fs.readFileSync(require.resolve('../public/catalog_florim.json.gz')))),...JSON.parse(zlib.gunzipSync(fs.readFileSync(require.resolve('../public/catalog_cedit.json.gz'))))];
+const prices=Object.fromEntries(rows.map(r=>[r.manufacturer+'|'+r.reference,10000]));
+const encoded=zlib.gzipSync(JSON.stringify(prices)).toString('base64');
+const server=spawn(process.execPath,['server.js'],{cwd,env:{...process.env,PORT:String(port),HYDRO_DATA_DIR:data,DATABASE_URL:'',FLORIM_TARIFF_2027_GZ_B64:encoded,FLORIM_PURCHASE_DISCOUNTS:'40,43'},stdio:['ignore','pipe','pipe']});
+let browser,logs='';
+server.stderr.on('data',d=>logs+=d);server.stdout.on('data',d=>logs+=d);
+(async()=>{
+ for(let i=0;i<130;i++){try{if((await fetch(base+'/api/auth/status')).ok)break}catch{}await new Promise(r=>setTimeout(r,150));}
+ const acct=await (await fetch(base+'/api/auth/setup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Test Florim',username:'florim-test',password:'florim-test-strong-password'})})).json();
+ assert.ok(acct.token,logs.slice(-1800));
+ for(const route of ['/api/catalogue-prices/florim','/api/purchase-conditions/florim'])assert.equal((await fetch(base+route)).status,401);
+ let browserArgs={headless:true};if(process.env.CHROMIUM_BIN)browserArgs={...browserArgs,executablePath:process.env.CHROMIUM_BIN,args:['--no-sandbox','--disable-dev-shm-usage']};
+ browser=await chromium.launch(browserArgs);
+ for(const width of [1440,390]){
+  const page=await browser.newPage({viewport:{width,height:900},serviceWorkers:'block'});
+  await page.addInitScript(token=>localStorage.setItem('hydropolis-auth-token',token),acct.token);
+  await page.goto(base,{waitUntil:'domcontentloaded'});
+  await page.locator('#manufacturerFilter option[value="Florim"]').waitFor({state:'attached',timeout:85000});
+  await page.evaluate(()=>{showView('catalog');document.querySelector('#manufacturerFilter').value='Florim';document.querySelector('#manufacturerFilter').dispatchEvent(new Event('change'));});
+  await page.locator('.florim-open').click();
+  const dialog=page.locator('#florim-configurator');
+  await dialog.getByRole('button',{name:'Par effet',exact:true}).waitFor();
+  await dialog.getByRole('button',{name:'Bois',exact:true}).click();
+  assert.ok(await dialog.locator('[data-collection]').count()>0);
+  await dialog.getByRole('button',{name:'Par collection',exact:true}).click();
+  await dialog.getByLabel('Rechercher une collection').fill('SensiColore');
+  await dialog.locator('[data-collection="Florim|sensicolore"]').click();
+  assert.ok(await dialog.evaluate(e=>e.scrollWidth<=e.clientWidth));
+  await dialog.getByLabel('Décor ou référence').fill('787148');
+  await dialog.locator('[data-model="Florim|787148"]').click();
+  await dialog.locator('[data-fl="amount"]').fill('1');
+  await dialog.getByText('3 boîte(s)',{exact:false}).waitFor();
+  await dialog.getByRole('button',{name:'Ajouter au devis'}).click();
+  assert.deepEqual(await page.evaluate(()=>{const p=state.selected.find(x=>x.reference==='787148');return [p.florimRequested,itemQuantity(p),quoteLineUnit(p),purchaseDiscountFor(p),purchaseDiscountFor({...p,florimSeries:'RINASCENZA'}),quoteRows().find(x=>x.reference==='787148').discount];}),[1,1.35,100,40,43,0]);
+  assert.equal(await page.evaluate(()=>{const p=state.selected.find(x=>x.reference==='787148');setProductQuantity(p.id,.55);return itemQuantity(p);}),.9);
+  await page.evaluate(()=>launchFlorim(null,state.rooms[0]?.id,'CEDIT'));
+  await dialog.locator('[data-collection="CEDIT|araldica"]').waitFor();
+  await dialog.locator('[data-collection="CEDIT|araldica"]').click();
+  await dialog.getByLabel('Décor ou référence').fill('763506');
+  await dialog.locator('[data-model="CEDIT|763506"]').click();
+  await dialog.locator('[data-fl="amount"]').fill('3');
+  await dialog.getByText('5,76 m²',{exact:false}).waitFor();
+  await page.close();
+ }
+ console.log('Florim et CEDIT : navigateur desktop/mobile, effet, collection, quantités, devis et marge.');
+})().catch(e=>{console.error(e,logs.slice(-2200));process.exitCode=1;}).finally(async()=>{if(browser)await browser.close();server.kill();});

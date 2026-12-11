@@ -11,6 +11,26 @@
       ]
     },
     {
+      "name": "CEDIT",
+      "catalog": "catalog_cedit.json.gz",
+      "capabilities": [
+        "catalog",
+        "visual-collections",
+        "effect-navigation",
+        "pack-rounding-sqm"
+      ]
+    },
+    {
+      "name": "Florim",
+      "catalog": "catalog_florim.json.gz",
+      "capabilities": [
+        "catalog",
+        "visual-collections",
+        "effect-navigation",
+        "pack-rounding-sqm"
+      ]
+    },
+    {
       "name": "Alpi",
       "catalog": "catalog_alpi_supplier.json.gz",
       "capabilities": [

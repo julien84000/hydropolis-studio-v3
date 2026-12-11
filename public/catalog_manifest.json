@@ -1,10 +1,20 @@
 {
-  "total": 124290,
+  "total": 130700,
   "chunks": [
     {
       "file": "catalog_41zero42.json",
       "label": "41zero42 · Janvier 2027",
       "count": 461
+    },
+    {
+      "file": "catalog_cedit.json.gz",
+      "label": "CEDIT · Tarif 2027",
+      "count": 521
+    },
+    {
+      "file": "catalog_florim.json.gz",
+      "label": "Florim · Tarif 2027",
+      "count": 5889
     },
     {
       "file": "amphora_catalog.json",
