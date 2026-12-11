@@ -1,0 +1,55 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const {spawn}=require('node:child_process'),{chromium}=require('playwright');
+const port=10163,base='http://127.0.0.1:'+port;
+const data=fs.mkdtempSync(path.join(os.tmpdir(),'hydro-lefroy-taps-'));
+const server=spawn(process.execPath,['server.js'],{cwd:path.resolve(__dirname,'..'),env:{...process.env,PORT:String(port),HYDRO_DATA_DIR:data,DATABASE_URL:''},stdio:['ignore','pipe','pipe']});
+let browser,logs='';
+server.stderr.on('data',d=>logs+=d);server.stdout.on('data',d=>logs+=d);
+(async()=>{
+ for(let i=0;i<130;i++){try{if((await fetch(base+'/api/auth/status')).ok)break}catch{}await new Promise(r=>setTimeout(r,150));}
+ const acct=await (await fetch(base+'/api/auth/setup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Test Lefroy',username:'lefroy-taps-test',password:'lefroy-taps-test-strong-password'})})).json();
+ assert.ok(acct.token,logs.slice(-1000));
+ browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_BIN?{executablePath:process.env.CHROMIUM_BIN,args:['--no-sandbox','--disable-dev-shm-usage','--ignore-certificate-errors']}: {})});
+ for(const width of [1440,390]){
+  const page=await browser.newPage({viewport:{width,height:900},serviceWorkers:'block'});
+  await page.addInitScript(token=>localStorage.setItem('hydropolis-auth-token',token),acct.token);
+  await page.goto(base,{waitUntil:'domcontentloaded'});
+  await page.locator('#manufacturerFilter option[value="Lefroy Brooks"]').waitFor({state:'attached',timeout:60000});
+  await page.evaluate(()=>{showView('catalog');document.querySelector('#manufacturerFilter').value='Lefroy Brooks';document.querySelector('#manufacturerFilter').dispatchEvent(new Event('change'));});
+  await page.locator('#results .manufacturer-guide-open').click();
+  const modal=page.locator('#manufacturerGuidedSelector');
+  const go=(dest,value)=>modal.locator('[data-go="'+dest+'"][data-value="'+value+'"]');
+  await go('collection','1900 Classic').click();
+  await go('category','Bidet').waitFor();
+  await go('category','Cuisine').waitFor();
+  await go('category','Bain').click();
+  await go('subcategory','Mélangeurs bain-douche au sol').locator('img').waitFor({state:'attached'});
+  await go('subcategory','Mélangeurs bain-douche muraux').locator('img').waitFor({state:'attached'});
+  await go('subcategory','Mélangeurs bain-douche sur plage').locator('img').waitFor({state:'attached'});
+  assert.ok(await modal.locator('[data-value^="Robinetterie de baignoire"]').count());
+  await go('subcategory','Mélangeurs bain-douche au sol').click();
+  await go('model','WTEBL1144').click();
+  assert.equal(await modal.locator('#mgAdd').isDisabled(),true);
+  assert.equal(await modal.getByRole('link',{name:'Fiche technique fabricant ↗'}).count(),0);
+  await modal.getByText('Non chiffrable dans Hydropolis',{exact:true}).waitFor();
+  await modal.locator('[data-step="categories"]').click();
+  await go('category','Douche').click();
+  await go('subcategory','Colonnes de douche').locator('img').waitFor({state:'attached'});
+  await go('subcategory','Kits de douche').locator('img').waitFor({state:'attached'});
+  await go('subcategory','Mélangeurs bain-douche sur plage').click();
+  await modal.locator('#mgSearch').fill('LS1701');
+  await go('model','LS1701').click();
+  await modal.locator('[data-mg-finish="LS1701CP"]').click();
+  const img=modal.locator('.mg-detail .mg-photo img');
+  assert.match(await img.getAttribute('src'),/LS-1701-CP\.jpg(?:\?format=750w)?$/);
+  await modal.getByRole('link',{name:'Fiche technique fabricant ↗'}).waitFor();
+  assert.match(await modal.locator('.mg-price').innerText(),/3[\s\u202f]146,00/);
+  const old=await page.evaluate(()=>state.selected.length);
+  await modal.locator('#mgAdd').click();
+  await page.waitForFunction(n=>state.selected.length===n+1,old);
+  assert.deepEqual(await page.evaluate(()=>{const p=state.selected.at(-1);return [p.reference,p.price,p.imageFinishMatch,Boolean(p.technicalSheetUrl)];}),['LS1701CP',3146,'exact',true]);
+  await page.close();
+ }
+ console.log('Lefroy Brooks Chromium : Bain, Bidet, Cuisine, Douche, fiche et prix exacts, ajout projet bureau/mobile.');
+})().catch(e=>{console.error(e,logs.slice(-1800));process.exitCode=1;}).finally(async()=>{if(browser)await browser.close();server.kill();});
