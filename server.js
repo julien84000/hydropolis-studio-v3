@@ -602,6 +602,7 @@ require("./41zero42-price-server").install(app,{requireAuth});
 require("./41zero42-price-server").installPurchaseConditions(app,{requireAuth});
 require("./florim-price-server").install(app,{requireAuth});
 require("./marazzi-price-server").install(app,{requireAuth});
+require("./tile-freight-server").install(app,{requireAuth});
 require("./alpi-private-server").install(app,{requireAuth,requireAdmin,pgPool,dataDir:HYDRO_DATA_DIR,production:process.env.NODE_ENV==="production" || !!process.env.RENDER});
 function publicUser(u){
   return {

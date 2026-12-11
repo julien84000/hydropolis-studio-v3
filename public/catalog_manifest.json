@@ -1,5 +1,5 @@
 {
-  "total": 138410,
+  "total": 138431,
   "chunks": [
     {
       "file": "catalog_41zero42.json",
@@ -109,7 +109,7 @@
     {
       "file": "catalog_fioranese_2025.json",
       "label": "Fioranese 2025",
-      "count": 1135
+      "count": 1156
     },
     {
       "file": "catalog_resigres_2026.json",
