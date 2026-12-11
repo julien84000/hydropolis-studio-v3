@@ -11,3 +11,8 @@
 - Accès direct depuis la marque, par galerie des gammes Essentials, Invisibles, Liquids et accessoires. Plages de recoupe Twiggi visibles. Le corps d’avaloir et le siphon de la version choisie sont dans le kit (pas de ligne obligatoire en double).
 - 637 références exactes pour 13 modèles complets. Correction de la fusion de deux colonnes du tarif : Invisible Quattro 100 404803/404805 et Invisible Disco 125 405803/405805, identités LOW/PRO et fiches séparées. Pas de modification silencieuse des références dans les projets existants.
 - Kerlox est consultable, mais ses accessoires ne sont pas ajoutés automatiquement. Tests : tests/v11.63.4-carrodrain-docs.test.js et tests/carrodrain-direct-browser.cjs.
+
+## TDA
+- Parcours pose → ouverture → cotes → collections → assemblage et options, avec bornes de chaque élément avant saisie.
+- 233 assemblages conformes aux données du fabricant, 20 collections chiffrables. Prix et référence exacts par élément, aucun prix déduit des modèles voisins.
+- Tests, sources et limites dans docs/reprise-tda-configurateur.md.

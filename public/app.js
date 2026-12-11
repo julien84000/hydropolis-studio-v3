@@ -2288,6 +2288,8 @@ function renderCatalog(){
    const vismaraActive=/^Vismaravetro$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^vismara(?:vetro)?\b/i.test(String(q).trim()));
    const vismaraLauncher=$("#vismaraCatalogLauncher");
    if(vismaraLauncher)vismaraLauncher.hidden=!vismaraActive;
+   const tdaLauncher=$("#tdaCatalogLauncher");
+   if(tdaLauncher)tdaLauncher.hidden=!(fs.manufacturer==="TDA"||(!fs.manufacturer&&/^tda\b/i.test(String(q).trim())));
    const radawayActive=/^Radaway$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^radaway\b/i.test(String(q).trim()));
    const radawayLauncher=radawayActive?`<section class="galassia-launcher radaway-direct-launcher"><div><span class="eyebrow">RADAWAY · PAROIS DE DOUCHE</span><h3>Configurer Radaway</h3><p>Modèles photographiés sur le site officiel · catégorie, collection, dimensions et lien configurateur fabricant. Tarifs à confirmer.</p></div><button type="button" class="radaway-direct-open">Configurer Radaway</button></section>`:"";
    const amphoraActive=/^Amphora$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^amphora\b/i.test(String(q).trim()));
@@ -2751,7 +2753,7 @@ function commitSelectedRecords(records,{showProject=false}={}){
     const isRitmonio=/^Ritmonio$/i.test(item.manufacturer||"");
     // A grouped Sbordoni result already owns its exact catalogue composition image.
     // Do not replace it with a generic manufacturer lookup.
-    if(item.manufacturer!=="41zero42" && !item.recorConfiguration && !item.lefroyGuidedConfiguration && !item.lefroyGuidedChild && !item.sbordoniGrouped && !item.sbordoniWCConfiguration && !item.sbordoniWCConfigurationAccessory && !(item.siraConfiguration && item.image) && item.manufacturer!=="Galassia" && !(item.manufacturer==="Vismaravetro" && item.image && item.imageFinishMatch==="collection-only") && !(item.manufacturer==="Hidrobox" && item.hidroboxConfiguration?.officialConfiguratorImage))enqueueSelectedImageSearch(item);
+    if(item.configuratorType!=="tda-2026-tariff" && item.manufacturer!=="41zero42" && !item.recorConfiguration && !item.lefroyGuidedConfiguration && !item.lefroyGuidedChild && !item.sbordoniGrouped && !item.sbordoniWCConfiguration && !item.sbordoniWCConfigurationAccessory && !(item.siraConfiguration && item.image) && item.manufacturer!=="Galassia" && !(item.manufacturer==="Vismaravetro" && item.image && item.imageFinishMatch==="collection-only") && !(item.manufacturer==="Hidrobox" && item.hidroboxConfiguration?.officialConfiguratorImage))enqueueSelectedImageSearch(item);
     if(isRitmonio && !item.technicalSheetUrl){
       fetchRitmonioDocuments(item).then(docs=>{
         if(docs?.technicalSheet?.url){saveState();renderRooms();}
@@ -8125,45 +8127,30 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
 })();
 
 ;
-/* SOURCE public/tda-configurator.js */
-/* TDA 2026 : choix exact dans le classeur fournisseur, sans interpolation */
+/* SOURCE public/tda-visual-configurator.js */
 (()=>{
  'use strict';
- const escT=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const opts=(rows,selected='')=>'<option value="">Choisir…</option>'+rows.map(x=>`<option value="${escT(x.value)}" ${x.value===selected?'selected':''}>${escT(x.label)}</option>`).join('');
- async function openTda(p,roomId){
-  document.getElementById('tdaTariffModal')?.remove();const o=document.createElement('div');o.id='tdaTariffModal';o.className='v1153-overlay';
-  o.innerHTML=`<div class="v1153-modal" role="dialog" aria-modal="true"><header><div><div class="eyebrow">TDA · TARIF 2026</div><h2>Configurer une paroi</h2><p>Gamme → modèle → dimension → finition → verre</p></div><button class="icon close-tda">×</button></header><div class="v1153-body"><div class="v1153-grid">${[['gamme','Gamme'],['model','Modèle'],['base','Dimension / élément'],['profile','Finition du profil'],['glass','Verre']].map(([key,label])=>`<label>${label}<select data-field="${key}" disabled></select></label>`).join('')}<label>Référence complète<select data-field="reference" disabled></select></label></div><div class="v1153-info tda-info">Chargement du tarif…</div><div class="v1153-price-panel"><b>Prix public HT</b><strong class="tda-price">—</strong></div><div class="v1153-note">Le prix correspond à cet élément. Pour un angle ou plusieurs côtés, ajoutez chaque élément de la composition.</div></div><div class="v1153-error" aria-live="polite"></div><footer><button class="btn ghost close-tda">Annuler</button><button class="btn primary tda-add" disabled>Ajouter l’article</button></footer></div>`;
-  document.body.appendChild(o);o.querySelectorAll('.close-tda').forEach(b=>b.onclick=()=>o.remove());
-  const keys=['gamme','model','base','profile','glass','reference'],select=k=>o.querySelector(`[data-field="${k}"]`),mapping={gamme:'gammes',model:'models',base:'bases',profile:'profiles',glass:'glasses'};let entry=null,seq=0;
-  async function refresh(changed=-1){
-   const ticket=++seq,query=new URLSearchParams();entry=null;o.querySelector('.tda-add').disabled=true;o.querySelector('.tda-price').textContent='—';
-   keys.forEach((k,i)=>{if(i<=changed&&select(k).value)query.set(k,select(k).value);if(i>changed){select(k).innerHTML='<option>—</option>';select(k).disabled=true;}});
-   try{const resp=await fetch('/api/tda-tariff?'+query),data=await resp.json();if(!resp.ok)throw new Error(data.error);if(ticket!==seq)return;
-    const next=keys[changed+1];
-    if(next&&next!=='reference'){let rows=data[mapping[next]]||[];select(next).innerHTML=opts(rows);select(next).disabled=false;
-      const initial=next==='gamme'?rows.find(x=>x.value.toLowerCase()===String(p.collection).toLowerCase()):null;
-      if(initial){select(next).value=initial.value;return refresh(0);}
-      if(rows.length===1){select(next).value=rows[0].value;return refresh(changed+1);}
-    }
-    if(changed>=4){const seen=new Set(),matches=data.matches.filter(x=>{const key=x.reference+'|'+x.price;if(seen.has(key))return false;seen.add(key);return true;});select('reference').innerHTML=opts(matches.map(x=>({value:x.reference,label:`${x.reference} · ${euro(x.price)} HT · ${x.series}`})));select('reference').disabled=false;
-      if(matches.length===1){select('reference').value=matches[0].reference;entry=matches[0];}
-      else if(changed===5){const chosen=matches.filter(x=>x.reference===query.get('reference'));if(chosen.length===1){entry=chosen[0];select('reference').value=entry.reference;}}
-    }
-    o.querySelector('.tda-info').textContent=entry?`${entry.designation} · réglage ${entry.range} · ${entry.profile} · ${entry.glass} · coût achat : ${euro(entry.price*.5)} HT`:`${data.count.toLocaleString('fr-FR')} combinaison(s) · tarif fournisseur 2026`;
-    if(entry){o.querySelector('.tda-price').textContent=euro(entry.price)+' HT';o.querySelector('.tda-add').disabled=false;}
-   }catch(e){if(ticket===seq)o.querySelector('.v1153-error').textContent=e.message;}
-  }
-  keys.forEach((k,i)=>select(k).onchange=()=>refresh(i));
-  o.querySelector('.tda-add').onclick=()=>{if(!entry)return;const e=entry;
-   const record=createSelectedProductRecord({...p,reference:e.reference,collection:e.gamme,designation:e.designation,finish:`${e.profile} · ${e.glass}`,price:e.price,totalPrice:e.price,purchaseDiscount:50},roomId);
-   Object.assign(record,{price:e.price,totalPrice:e.price,catalogPrice:e.price,catalogTotalPrice:e.price,purchaseDiscount:50,pricingStatus:'verified-tda-2026-xlsx',pricingSource:'TDA France tarif parois 2026 · référence complète '+e.reference,showerConfiguration:{manufacturer:'TDA',collection:e.gamme,model:e.model,baseReference:e.base,profile:e.profile,glass:e.glass,range:e.range,series:e.series},configuratorType:'tda-2026-tariff'});
-   commitSelectedRecords([record],{showProject:true});o.remove();
-  };
-  await refresh();
+ function launch(p,roomId){
+  if(!window.HydroTdaVisual?.open){alert('Configurateur TDA non chargé.');return;}
+  return window.HydroTdaVisual.open(p,normalizedRoomId(roomId),(choices,selectedRoom)=>{
+   if(!choices?.length||choices.some(x=>x.manufacturer!=='TDA'||!x.reference||!Number.isFinite(x.price)||x.price<=0))
+    throw new Error('Un élément ne dispose pas d’une référence et d’un prix TDA exacts.');
+   const records=choices.map(x=>{
+    const record=createSelectedProductRecord(x,selectedRoom);
+    if(!record)throw new Error('Impossible de préparer la ligne TDA.');
+    const visuals=x.image?[x.image]:[];
+    return Object.assign(record,x,{catalogPrice:x.price,catalogTotalPrice:x.price,pdfImage:x.image||'',images:visuals,pdfImages:visuals});
+   });
+   commitSelectedRecords(records,{showProject:true});
+  }).catch(e=>{console.error('[TDA]',e);alert('TDA : '+(e.message||e));});
  }
+ $("#tdaCatalogLauncher .tda-direct-open")?.addEventListener('click',()=>launch(null,$("#targetRoom")?.value||state.rooms[0]?.id||""));
  const previous=addCatalogProduct;
- addCatalogProduct=function(ref,roomId,key=''){const p=productFromCatalogSources(ref,key);if(/^TDA$/i.test(p?.manufacturer||'')){openTda(p,roomId).catch(e=>alert(e.message));return;}return previous(ref,roomId,key);};
+ addCatalogProduct=function(ref,roomId,key='',...args){
+  const p=productFromCatalogSources(ref,key);
+  if(/^TDA$/i.test(p?.manufacturer||''))return launch(p,roomId);
+  return previous(ref,roomId,key,...args);
+ };
 })();
 
 ;
