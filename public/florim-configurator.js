@@ -41,7 +41,7 @@
   const get=()=>byCollection.get(st.collection)?.find(p=>key(p)===st.ref);
   const pill=(attr,v,label,active)=>`<button type="button" class="fl-pill" data-${attr}="${esc(v)}" aria-pressed="${active}">${esc(label)}</button>`;
   const input=(k,label,val)=>`<label class="z42-field">${esc(label)}<input type="search" data-fl="${k}" value="${esc(val)}"></label>`;
-  const select=(k,label,vals,sel,empty)=>`<label class="z42-field">${esc(label)}<select data-fl="${k}"><option value="">${esc(empty)}</option>${vals.map(i=>`<option value="${esc(i)}"${sel===i?' selected':''}>${esc(i)}</option>`).join('')}</select></label>`;
+  const select=(k,label,vals,sel,empty)=>`<label class="z42-field">${esc(label)}<select aria-label="${esc(label)}" data-fl="${k}"><option value="">${esc(empty)}</option>${vals.map(i=>`<option value="${esc(i)}"${sel===i?' selected':''}>${esc(i)}</option>`).join('')}</select></label>`;
   const uniq=(a,getValue)=>[...new Set(a.map(getValue).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr',{numeric:true}));
   function amount(){
    const p=get(),out=dialog.querySelector('.z42-quote'),add=dialog.querySelector('[data-fl-add]');
