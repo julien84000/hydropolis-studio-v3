@@ -19,4 +19,13 @@ function install(app,{requireAuth,encoded=process.env.ZERO42_TARIFF_2027_B64}){
   next();
  },requireAuth,(req,res)=>priceList?res.json(priceList):res.status(503).json({error:'Tarif 41zero42 non configuré.'}));
 }
-module.exports={install,load};
+function installPurchaseConditions(app,{requireAuth,env=process.env}){
+ const {readRate}=require('./treemme-purchase-server');
+ app.get('/api/purchase-conditions/41zero42',requireAuth,(_req,res)=>{
+  res.set({'Cache-Control':'private, no-store, max-age=0','Vary':'Authorization'});
+  const rate=readRate(env.ZERO42_PURCHASE_DISCOUNT);
+  if(rate===null)return res.status(404).json({error:'Remise d’achat 41zero42 non renseignée.'});
+  return res.json({purchaseDiscount:rate});
+ });
+}
+module.exports={install,load,installPurchaseConditions};
