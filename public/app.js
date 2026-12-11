@@ -2406,6 +2406,7 @@ function renderCatalog(){
          // Legacy Resigres/Vismara/TDA addCatalogProduct wrappers discard 4th argument.
          // Preserve the configured Hotbath collection by using the canonical addProduct path.
          if(p.manufacturer==='Gessi')return addProduct(p.reference,room,"",productKey(p),"",gessiChoice);
+         if(p.manufacturer==='Lefroy Brooks'&&!p.officialOnly)return addProduct(p.reference,room,"",productKey(p),"",p);
          if(p.manufacturer==='Naxani'&&p.naxaniAssembly)return addNaxaniConfigured(p,room);
          return p.manufacturer==='Hotbath'
            ?addProduct(p.reference,room,"",productKey(p),p.hotbathSelectedCollection||"",p)
@@ -2753,7 +2754,7 @@ function commitSelectedRecords(records,{showProject=false}={}){
     const isRitmonio=/^Ritmonio$/i.test(item.manufacturer||"");
     // A grouped Sbordoni result already owns its exact catalogue composition image.
     // Do not replace it with a generic manufacturer lookup.
-    if(item.configuratorType!=="tda-2026-tariff" && item.manufacturer!=="41zero42" && !item.recorConfiguration && !item.lefroyGuidedConfiguration && !item.lefroyGuidedChild && !item.sbordoniGrouped && !item.sbordoniWCConfiguration && !item.sbordoniWCConfigurationAccessory && !(item.siraConfiguration && item.image) && item.manufacturer!=="Galassia" && !(item.manufacturer==="Vismaravetro" && item.image && item.imageFinishMatch==="collection-only") && !(item.manufacturer==="Hidrobox" && item.hidroboxConfiguration?.officialConfiguratorImage))enqueueSelectedImageSearch(item);
+    if(item.configuratorType!=="tda-2026-tariff" && item.manufacturer!=="41zero42" && !item.recorConfiguration && !item.lefroyGuidedConfiguration && !item.lefroyGuidedChild && !item.lefroyOfficialTapImage && !item.sbordoniGrouped && !item.sbordoniWCConfiguration && !item.sbordoniWCConfigurationAccessory && !(item.siraConfiguration && item.image) && item.manufacturer!=="Galassia" && !(item.manufacturer==="Vismaravetro" && item.image && item.imageFinishMatch==="collection-only") && !(item.manufacturer==="Hidrobox" && item.hidroboxConfiguration?.officialConfiguratorImage))enqueueSelectedImageSearch(item);
     if(isRitmonio && !item.technicalSheetUrl){
       fetchRitmonioDocuments(item).then(docs=>{
         if(docs?.technicalSheet?.url){saveState();renderRooms();}
@@ -3308,12 +3309,30 @@ async function addProduct(ref,roomId,parentId="",key="",selectedCollection="",ch
        imageSource:chosenPhoto.imageSource||"Photo générique du modèle",
        imageFinishMatch:chosenPhoto.imageFinishMatch==="exact"?"exact":"model-only",
        hotbathVisualMode:"photo"}:{};
+  const lefroyChoice=p.manufacturer==='Lefroy Brooks'&&chosenPhoto?.reference===p.reference&&!chosenPhoto.officialOnly?chosenPhoto:null;
+  const lefroyDocument=(url)=>/^https:\/\/uk\.lefroybrooks\.com\/s\/[^?#]+\.pdf$/i.test(url||'')?url:'';
+  const lefroyFields=lefroyChoice?{
+    manufacturerUrl:/^https:\/\/uk\.lefroybrooks\.com\/[a-z0-9/-]+$/i.test(lefroyChoice.manufacturerUrl||'')?lefroyChoice.manufacturerUrl:p.manufacturerUrl,
+    ...(lefroyDocument(lefroyChoice.technicalSheetUrl)?{technicalSheetUrl:lefroyChoice.technicalSheetUrl,technicalSheetLabel:lefroyChoice.technicalSheetLabel,technicalSheetType:'pdf'}:{}),
+    ...(lefroyDocument(lefroyChoice.installationGuideUrl)?{installationGuideUrl:lefroyChoice.installationGuideUrl,installationGuideLabel:lefroyChoice.installationGuideLabel}:{}),
+  }:{};
   const chosen=p.manufacturer==='Hotbath'?
     {...p,hotbathSelectedCollection:selectedCollection||p.collection,
       purchaseDiscount:/^Archie$/i.test(selectedCollection||p.collection)?59.5:55,...imagePatch}:
-      p.manufacturer==='Gessi'?{...p,...window.HydroGessiAreaPro?.selectionMedia?.(p,chosenPhoto)}:p;
+      p.manufacturer==='Gessi'?{...p,...window.HydroGessiAreaPro?.selectionMedia?.(p,chosenPhoto)}:lefroyChoice?{...p,...lefroyFields}:p;
   const record=createSelectedProductRecord(chosen,roomId,parentId);
   if(!record)return null;
+  if(lefroyChoice){
+    // Use the canonical local price row and precise product document. A
+    // different-finish preview is not persisted as the selected finish.
+    Object.assign(record,lefroyFields,{resolvedManufacturerUrl:lefroyFields.manufacturerUrl});
+    const exactPhoto=lefroyChoice.imageFinishMatch==='exact'&&/^https:\/\/images\.squarespace-cdn\.com\/content\/v1\//i.test(lefroyChoice.remoteImageUrl||'');
+    if(exactPhoto){
+      const url='/api/image-proxy?url='+encodeURIComponent(lefroyChoice.remoteImageUrl);
+      Object.assign(record,{image:url,images:[url],pdfImage:url,pdfImages:[url],remoteImageUrl:lefroyChoice.remoteImageUrl,
+        imageSource:lefroyChoice.imageSource,imageStatus:lefroyChoice.imageSource,imageFinishMatch:'exact',lefroyOfficialTapImage:true});
+    }
+  }
   if(chosen.gessiOfficialSelectionImage){
     Object.assign(record,{image:chosen.image,images:[chosen.image],pdfImage:chosen.image,pdfImages:[chosen.image],
       imageSource:chosen.imageSource,imageStatus:chosen.imageSource,imageFinishMatch:chosen.imageFinishMatch,

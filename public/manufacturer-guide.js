@@ -74,6 +74,43 @@ function groupModels(rows){
  return [...grouped].map(([base,variants])=>({base,variants})).sort((a,b)=>a.base.localeCompare(b.base,'fr',{numeric:true}));
 }
 function typeLabel(p){return String(p?.productType||p?.type||'').trim();}
+function lefroyModelRecord(base,media){
+ return media?.lefroyTaps?.models?.[nrm(base).toUpperCase()]||null;
+}
+function lefroySizedImage(url,width){
+ return /^https:\/\/images\.squarespace-cdn\.com\/content\/v1\/[^?#]+$/i.test(url||'')?url+'?format='+width+'w':url;
+}
+function lefroyGuideRows(source,media){
+ const idx=media?.lefroyTaps?.models;
+ if(!idx)return source;
+ const existing=new Map();
+ for(const p of source){
+  const k=nrm(modelBase(p)).toUpperCase();
+  if(!existing.has(k))existing.set(k,[]);
+  existing.get(k).push(p);
+ }
+ const out=source.filter(p=>!idx[nrm(modelBase(p)).toUpperCase()]);
+ for(const record of Object.values(idx)){
+  const tariff=existing.get(record.base)||[];
+  const byExact=new Set(tariff.map(p=>nrm(p.reference).toUpperCase()));
+  const tags={manufacturer:'Lefroy Brooks',collection:record.collection,category:record.category,
+   productType:record.subcategory,manufacturerUrl:record.productUrl};
+  const mediaFields={...tags,
+   ...(record.documents?.technical?{technicalSheetUrl:record.documents.technical,technicalSheetLabel:'Fiche technique officielle Lefroy Brooks',technicalSheetType:'pdf'}:{}),
+   ...(record.documents?.installation?{installationGuideUrl:record.documents.installation,installationGuideLabel:'Notice de pose Lefroy Brooks'}:{})};
+  const official=(record.variants||[]).filter(v=>!byExact.has(v.reference)&&(v.finishCode||!tariff.length))
+   .map(v=>({...v,...mediaFields,base:record.base,designation:record.title,officialOnly:true}));
+  const main=tariff.map(p=>({...p,...mediaFields,base:record.base}));
+  const variants=[...main,...official];out.push(...variants);
+  const seen=new Set();
+  for(const path of record.placements||[]){
+   const code=[path.collection,path.category,path.subcategory].join('|');
+   if(seen.has(code))continue;seen.add(code);
+   out.push(...variants.map(p=>({...p,collection:path.collection,category:path.category,productType:path.subcategory})));
+  }
+ }
+ return out;
+}
 function subtypeLabel(p){
  const named=typeLabel(p);
  if(named)return named;
@@ -83,9 +120,9 @@ function subtypeLabel(p){
  if(/\b(deck[\s-]?mounted|sur plage|sur plan|sur gorge)\b/.test(d))return 'Montage sur plage';
  return '';
 }
-const validPrice=p=>Number.isFinite(Number(p?.totalPrice??p?.price))&&Number(p?.totalPrice??p?.price)>0;
-let mediaPromise=null;
-async function getMedia(){
+const validPrice=p=>!p?.officialOnly&&Number.isFinite(Number(p?.totalPrice??p?.price))&&Number(p?.totalPrice??p?.price)>0;
+let mediaPromise=null, lefroyTapPromise=null;
+async function getMedia(brand){
  if(!mediaPromise){
    let failed=false;
    // Zucchetti/Lefroy Brooks must retain their own photos if Hotbath media
@@ -103,7 +140,12 @@ async function getMedia(){
      return {collections,hotbath,lefroy,lefroyCatalogue};
    });
  }
- return mediaPromise;
+ if(brand!=='Lefroy Brooks')return mediaPromise;
+ if(!lefroyTapPromise)lefroyTapPromise=fetch('/lefroy-tap-official-index.json?v=1',{cache:'force-cache'})
+   .then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()})
+   .catch(err=>{lefroyTapPromise=null;console.warn('[ManufacturerGuide] Lefroy taps index unavailable',err);return {models:{}};});
+ const [shared,lefroyTaps]=await Promise.all([mediaPromise,lefroyTapPromise]);
+ return {...shared,lefroyTaps};
 }
 function findCollectionVisual(brand,name,media){
  if(brand==='Lefroy Brooks'){
@@ -132,6 +174,9 @@ function findModelVisual(brand,p,base,media){
  const finish=String(p?.finishCode||'').trim().toUpperCase();
  const exactOfficial=safeUrl(media.collections.finishModels?.[brand]?.[reduced]?.[finish]) ||
    (brand==='Lefroy Brooks'?safeUrl(media?.lefroy?.finishes?.[reduced]?.[finish]):'');
+ const officialTap=brand==='Lefroy Brooks'?lefroyModelRecord(base,media):null;
+ const exactTap=safeUrl(officialTap?.finishes?.[finish]);
+ if(exactTap)return {image:exactTap,officialTap:true,caption:'Photographie fabricant de la finition '+finish,match:'exact'};
  const catalogueExact=brand==='Lefroy Brooks'?safeUrl(media?.lefroyCatalogue?.finishes?.[reduced]?.[finish]):'';
  if(exactOfficial||catalogueExact)return {image:exactOfficial||catalogueExact,caption:'Photographie fabricant de la finition '+finish,match:'exact'};
  const owned=safeUrl(p?.image)||(Array.isArray(p?.images)?safeUrl(p.images[0]):'');
@@ -142,6 +187,7 @@ function findModelVisual(brand,p,base,media){
  const exactImage=owned&&(/\b(exact|référence précise|finish-specific)\b/i.test(exactFlag)
    ||(finishCode&&finishPattern.test(filename)&&filename.toUpperCase().includes(reduced)));
  if(exactImage)return {image:owned,caption:'Visuel catalogue de la finition sélectionnée',match:'exact'};
+ if(officialTap?.image)return {image:safeUrl(officialTap.image),officialTap:true,caption:'Photographie officielle du modèle · finition illustrative',match:'model'};
  if(official)return {image:official,caption:'Photographie officielle du modèle · finition illustrative',match:'model'};
  if(brand==='Lefroy Brooks'){
   const verifiedCatalogue=safeUrl(media?.lefroyCatalogue?.models?.[reduced]?.image);
@@ -160,12 +206,13 @@ function finishTiles(brand,variants,active,base,media){
    // Verified model+finish associations only: never trust a generic catalogue
    // image, filename heuristic or unverified imageSource flag for a finish tile.
    const finish=String(p.finishCode||'').trim().toUpperCase();
-   const exact=finish?(safeUrl(media?.collections?.finishModels?.[brand]?.[nrm(base).toUpperCase()]?.[finish]) ||
+   const record=brand==='Lefroy Brooks'?lefroyModelRecord(base,media):null;
+   const exact=finish?((safeUrl(record?.finishes?.[finish]))||safeUrl(media?.collections?.finishModels?.[brand]?.[nrm(base).toUpperCase()]?.[finish]) ||
      (brand==='Lefroy Brooks'?(safeUrl(media?.lefroy?.finishes?.[nrm(base).toUpperCase()]?.[finish])||safeUrl(media?.lefroyCatalogue?.finishes?.[nrm(base).toUpperCase()]?.[finish])):'')):'';
    const pressed=p.reference===active;
    return '<button type="button" class="mg-visual-finish'+(pressed?' is-current':'')+'" data-mg-finish="'+esc(p.reference)+'" aria-pressed="'+pressed+'">'+
-    (exact?'<img src="'+esc(exact)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="mg-finish-image-missing" aria-hidden="true">Finition à confirmer sur photo</span>')+
-    '<span>'+esc(p.finish||p.finishCode||'Standard')+'</span><small>'+esc(p.reference)+'</small></button>';
+    (exact?'<img src="'+esc(record?.finishes?.[finish]?lefroySizedImage(exact,300):exact)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="mg-finish-image-missing" aria-hidden="true">Finition à confirmer sur photo</span>')+
+    '<span>'+esc(p.finish||p.finishCode||'Standard')+'</span><small>'+esc(p.reference)+(p.officialOnly?' · Non tarifé':'')+'</small></button>';
   }).join('')+'</div>';
 }
 function isSupported(brand){return BRANDS.includes(brand)}
@@ -175,7 +222,8 @@ function open(brand,rows,roomId,onAdd){
  const source=Array.isArray(rows)?rows.filter(p=>p?.manufacturer===brand):[];
  let stage='collections',collection=null,category='',subcategory='',model=null,finishRef='',modelSearch='',modelPage=0,media={collections:{collections:{},models:{}},hotbath:{models:{},collections:{}}},overlay;
  const state={brand,rows:source,roomId,media};
- const groups=groupProducts(source,brand);
+ let groups=groupProducts(source,brand);
+ const visibleModelImage=(p,w=500)=>{const v=findModelVisual(brand,p,modelBase(p),media);return v.officialTap?lefroySizedImage(v.image,w):v.image;};
  const shown=()=>collection?.products||[];
  const filtered=()=>shown().filter(p=>(!category||String(p.category||'Autres')===category)&&(!subcategory||subtypeLabel(p)===subcategory));
  const tiles=(items,cls)=>'<div class="mg-grid '+cls+'">'+items.map(x=>{
@@ -194,7 +242,7 @@ function open(brand,rows,roomId,onAdd){
    if(stage==='collections'){
      header='Choisir une collection';
      const options=groups.map(g=>{const official=findCollectionVisual(brand,g.name,media);
-       const firstImage=g.products.map(p=>findModelVisual(brand,p,modelBase(p),media).image).find(Boolean);
+       const firstImage=g.products.map(p=>visibleModelImage(p)).find(Boolean);
        return {name:g.name,key:g.name,action:'collection',image:official.image||firstImage||'',note:groupModels(g.products).length+' modèles'};
      });
      content=tiles(options,'mg-collections');
@@ -205,15 +253,15 @@ function open(brand,rows,roomId,onAdd){
      for(const p of shown()){const key=String(p.category||'Autres').trim()||'Autres';if(!by.has(key))by.set(key,[]);by.get(key).push(p);}
      const out=[...by].sort((a,b)=>a[0].localeCompare(b[0],'fr')).map(([name,list])=>{
        const hero=findCollectionVisual(brand,collection.name,media);
-       const img=list.map(p=>findModelVisual(brand,p,modelBase(p),media).image).find(Boolean)||hero.image;
+       const img=list.map(p=>visibleModelImage(p)).find(Boolean)||hero.image;
        return {name,key:name,action:'category',image:img,note:groupModels(list).length+' modèles · visuel illustratif'};
      });content=tiles(out,'mg-categories');
    }else if(stage==='subcategories'){
      header=collection.name+' · '+category;
      const subgroups=[...new Set(filtered().map(subtypeLabel).filter(Boolean))];
      if(subgroups.length>1){
-       const choices=[{name:'Tous les modèles',key:'',action:'subcategory',note:'Voir toute la catégorie',image:''},
-         ...subgroups.sort().map(n=>({name:n,key:n,action:'subcategory',note:'Filtre de type de produit',image:''}))];
+       const choices=[{name:'Tous les modèles',key:'',action:'subcategory',note:'Voir toute la catégorie',image:brand==='Lefroy Brooks'?filtered().map(p=>visibleModelImage(p)).find(Boolean):''},
+         ...subgroups.sort().map(n=>{const rows=filtered().filter(p=>subtypeLabel(p)===n);return {name:n,key:n,action:'subcategory',note:groupModels(rows).length+' modèles',image:brand==='Lefroy Brooks'?rows.map(p=>visibleModelImage(p)).find(Boolean):''}})];
        content=tiles(choices,'mg-subcategories');
      }else{stage='models';return render();}
    }else if(stage==='models'){
@@ -222,31 +270,35 @@ function open(brand,rows,roomId,onAdd){
      const choices=models.filter(g=>!term||nrm(g.base+' '+g.variants[0]?.designation).includes(term));
      const PAGE=48,visible=choices.slice(modelPage*PAGE,(modelPage+1)*PAGE);
      content='<div class="mg-search"><label>Rechercher un modèle <input type="search" id="mgSearch" placeholder="Référence, désignation…" value="'+esc(modelSearch)+'"></label><span>'+choices.length+' modèles</span></div>'+
-      tiles(visible.map(g=>{const p=g.variants.find(x=>safeUrl(x.image))||g.variants[0],v=findModelVisual(brand,p,g.base,media);
-       return {name:g.base,key:g.base,action:'model',image:v.image,note:String(p?.designation||'').slice(0,100)};
+      tiles(visible.map(g=>{const p=g.variants.find(x=>safeUrl(x.image))||g.variants.find(x=>x.finishCode==='CP')||g.variants[0];
+       return {name:g.base,key:g.base,action:'model',image:visibleModelImage(p),note:String(p?.designation||'').slice(0,100)+(g.variants.some(validPrice)?'':' · Non tarifé')};
       }),'mg-products mg-official-gallery')+(choices.length>PAGE?'<div class="mg-pagination"><button type="button" id="mgPrev" '+(modelPage===0?'disabled':'')+'>Précédent</button> Page '+(modelPage+1)+' / '+Math.ceil(choices.length/PAGE)+' <button type="button" id="mgNext" '+((modelPage+1)*PAGE>=choices.length?'disabled':'')+'>Suivant</button></div>':'');
      if(!choices.length)content='<div class="mg-empty">Aucun modèle ne correspond à cette recherche.</div>';
    }else if(stage==='finish'){
      header=collection.name+' · '+model.base;
-     const variants=model.variants,first=variants[0];
+     const variants=model.variants,first=variants.find(validPrice)||variants[0];
      if(!variants.some(p=>p.reference===finishRef))finishRef=first.reference;
      selected=variants.find(p=>p.reference===finishRef)||first;
      const imageResult=findModelVisual(brand,selected,model.base,media);
      const official=findCollectionVisual(brand,collection.name,media);
      const sku=nrm(model.base);
+     const tapRecord=brand==='Lefroy Brooks'?lefroyModelRecord(model.base,media):null;
      const supplierPage=Object.entries(media.collections.modelPages?.[brand]||{})
        .find(([candidate])=>nrm(candidate)===sku)?.[1];
      // A verified model detail is more useful than the supplier homepage.
-     const manufacturerPage=brand==='Lefroy Brooks'?safeUrl(media?.lefroyCatalogue?.models?.[sku.toUpperCase()]?.productUrl):'';
+     const manufacturerPage=brand==='Lefroy Brooks'?(safeUrl(tapRecord?.productUrl)||safeUrl(media?.lefroyCatalogue?.models?.[sku.toUpperCase()]?.productUrl)):'';
      const link=safeUrl(supplierPage)||manufacturerPage||safeUrl(selected.manufacturerUrl)||official.url;
      content='<section class="mg-detail"><div class="mg-photo">'+
-       (imageResult.image?'<img src="'+esc(imageResult.image)+'" alt="'+esc(model.base)+'" onerror="this.style.display=\'none\'">':'<div class="mg-noimage">Image de référence indisponible</div>')+
+       (imageResult.image?'<img src="'+esc(imageResult.officialTap?lefroySizedImage(imageResult.image,750):imageResult.image)+'" alt="'+esc(model.base)+'" onerror="this.style.display=\'none\'">':'<div class="mg-noimage">Image de référence indisponible</div>')+
        '<small>'+esc(imageResult.caption)+'</small></div><div class="mg-config"><div class="mg-ref">Référence de base : '+esc(model.base)+'</div><h3>'+esc(selected.designation||model.base)+'</h3>'+
-       '<div class="mg-finish-caption">Choisir une finition · référence tarifée</div>'+finishTiles(brand,variants,finishRef,model.base,media)+
+       '<div class="mg-finish-caption">Choisir une finition</div>'+finishTiles(brand,variants,finishRef,model.base,media)+
        '<div class="mg-finalref">Référence finale : <b>'+esc(selected.reference)+'</b></div>'+
-       (validPrice(selected)?'<strong class="mg-price">'+euro(Number(selected.totalPrice??selected.price))+' HT</strong>':'<strong>Prix à confirmer</strong>')+
+       (validPrice(selected)?'<strong class="mg-price">'+euro(Number(selected.totalPrice??selected.price))+' HT</strong>':(selected.officialOnly?'<strong>Non chiffrable dans Hydropolis</strong><small>Référence fabricant absente du tarif EUR importé.</small>':'<strong>Prix à confirmer</strong>'))+
        (selected.internalReference?'<p class="mg-roughin">Corps / complément requis : '+esc(selected.internalReference)+' · '+euro(Number(selected.internalPrice||0))+' HT'+(Number(selected.totalPrice)>Number(selected.price)?' (inclus dans le prix affiché)':'')+'</p>':'')+
        '<a class="mg-official" target="_blank" rel="noopener noreferrer" href="'+esc(link)+'">Voir chez le fabricant</a>'+
+       (tapRecord&&selected.technicalSheetUrl?'<a class="mg-official" target="_blank" rel="noopener noreferrer" href="'+esc(safeUrl(selected.technicalSheetUrl))+'">Fiche technique fabricant ↗</a>':'')+
+       (tapRecord?.notices||[]).map((n,i)=>'<a class="mg-official" title="'+esc(n.label)+'" target="_blank" rel="noopener noreferrer" href="'+esc(safeUrl(n.url))+'">Notice de pose'+(tapRecord.notices.length>1?' '+(i+1):'')+' ↗</a>').join('')+
+       (!selected.technicalSheetUrl&&(tapRecord?.relatedDocuments||[]).length?'<small>Le fabricant fournit un document associé, non confirmé pour cette référence exacte.</small>':'')+
        '<button type="button" class="btn primary" id="mgAdd" '+(validPrice(selected)?'':'disabled')+'>Ajouter au projet</button></div></section>';
    }
    overlay.querySelector('.mg-content').innerHTML='<div class="mg-section-head"><h2>'+esc(header)+'</h2><small>Visuels fabricants · références et prix issus du catalogue Hydropolis</small></div>'+breadcrumb()+content;
@@ -261,7 +313,7 @@ function open(brand,rows,roomId,onAdd){
    overlay.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
      const key=b.dataset.value,act=b.dataset.go;
      if(act==='collection'){collection=groups.find(g=>g.name===key);category='';subcategory='';stage='categories';}
-     else if(act==='category'){category=key;subcategory='';stage='subcategories';}
+     else if(act==='category'){category=key;subcategory='';stage='subcategories';modelSearch='';modelPage=0;}
      else if(act==='subcategory'){subcategory=key;stage='models';modelPage=0;modelSearch='';}
      else if(act==='model'){model=groupModels(filtered()).find(g=>g.base===key);finishRef='';stage='finish';}
      render();
@@ -276,7 +328,12 @@ function open(brand,rows,roomId,onAdd){
      [...overlay.querySelectorAll('[data-mg-finish]')].find(b=>b.dataset.mgFinish===finishRef)?.focus();
    });
    const add=overlay.querySelector('#mgAdd');
-   if(add)add.onclick=()=>{if(!selected||!validPrice(selected))return;try{onAdd(selected);close()}catch(err){alert('Impossible d’ajouter la référence : '+(err?.message||String(err)))}};
+   if(add)add.onclick=()=>{if(!selected||!validPrice(selected))return;try{
+    if(brand==='Lefroy Brooks'&&lefroyModelRecord(model.base,media)) {
+     const v=findModelVisual(brand,selected,model.base,media);
+     onAdd({...selected,...(v.image?{remoteImageUrl:v.image,imageSource:v.caption,imageFinishMatch:v.match}:{})});
+    }else onAdd(selected);
+    close()}catch(err){alert('Impossible d’ajouter la référence : '+(err?.message||String(err)))}};
  }
  function close(){overlay?.remove();root.removeEventListener('keydown',keyListener);}
  function keyListener(e){if(e.key==='Escape')close();}
@@ -288,8 +345,9 @@ function open(brand,rows,roomId,onAdd){
  overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
  root.addEventListener('keydown',keyListener);
  render();
- getMedia().then(m=>{if(!overlay.isConnected)return;media=m;state.media=m;render()});
+ getMedia(brand).then(m=>{if(!overlay.isConnected)return;media=m;state.media=m;
+  if(brand==='Lefroy Brooks'){const name=collection?.name;groups=groupProducts(lefroyGuideRows(source,media),brand);collection=name?groups.find(g=>g.name===name)||collection:null;}render()});
  return state;
 }
-root.HydroManufacturerGuide={isSupported,open,displayCollection,modelBase,groupProducts,groupModels,findCollectionVisual,findModelVisual,finishTiles,getMedia};
+root.HydroManufacturerGuide={isSupported,open,displayCollection,modelBase,groupProducts,groupModels,findCollectionVisual,findModelVisual,finishTiles,getMedia,lefroyGuideRows};
 })(window);
