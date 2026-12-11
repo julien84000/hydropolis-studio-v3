@@ -1,0 +1,8 @@
+/* Retrait de l’interface des favoris et du comparateur.
+   Les anciennes sélections enregistrées localement ne sont pas effacées. */
+#results .favorite-toggle,
+#results .compare-toggle,
+#smartSuggestionPanel .alt-compare,
+#dashboardSpotlight .dashboard-heart {
+  display: none !important;
+}
