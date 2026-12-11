@@ -66,3 +66,13 @@ test('Combine exact manufacturer antislip labels with finish, format and thickne
  assert.ok(matches(glossy,{slip:'Non renseignée'},grades));
  assert.ok(Object.entries(grades).every(([k,v])=>/^(Florim|CEDIT)\|\d{6}$/.test(k)&&/^R(?:9|10|11|12|13)$/.test(v)));
 });
+test('The myFlorim 6 mm preparation minimum is not a stock or delivery claim',()=>{
+ const {preparation,orderedArea}=require('../public/florim-configurator');
+ assert.match(preparation(by('751186')),/15 jours ouvrés.*après confirmation/);
+ assert.equal(preparation(by('751187')),'');
+ assert.equal(preparation({...by('751187'),format:'120 × 60 cm'}),'');
+ assert.equal(preparation(by('785379')),'');
+ assert.equal(preparation({...by('751186'),manufacturer:'Autre'}),'');
+ assert.match(preparation(by('763506',cedit)),/15 jours ouvrés/);
+ assert.equal(orderedArea(by('751186'),quote(by('751186'),2,1)),'2,88 m²');
+});

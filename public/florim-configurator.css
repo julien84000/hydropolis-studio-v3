@@ -12,3 +12,4 @@
 .fl-detail{margin:14px 0 20px}.fl-detail figure img{object-fit:contain!important}
 .fl-docs{margin:12px 0;padding:10px 12px;border:1px solid #d6cec4;border-radius:10px}.fl-docs summary{cursor:pointer;font-weight:650}.fl-docs ul{margin:.5rem 0;padding-left:1.2rem}.fl-docs a{color:#535516}
 .fl-photo-kind{color:#565924;font-size:.7rem}
+.fl-stock{display:grid;gap:3px;margin:10px 0;color:#3e3a32}.fl-stock small{display:block;color:inherit}

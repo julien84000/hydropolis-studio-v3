@@ -8,6 +8,16 @@
  const money=v=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(v);
  const number=v=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:4}).format(v);
  const key=p=>p.manufacturer+'|'+p.reference;
+ const stockPortal='https://www.florim.com/fr/dashboard/disponibilite';
+ const orderedArea=(p,q)=>p?.pricingUnit==='sqm'&&q?.quantity>0?number(q.quantity)+' m²':'';
+ function preparation(p){
+  if(!['Florim','CEDIT'].includes(p?.manufacturer)||p.configuratorType!=='florim-2027'||p.pricingUnit!=='sqm'||Number(String(p.florimThickness??'').replace(',','.'))!==6)return '';
+  const m=String(p.format||'').trim().match(/^(\d+(?:[.,]\d+)?)\s*[x×]\s*(\d+(?:[.,]\d+)?)(?=$|\s)/i);
+  if(!m)return '';
+  const dims=m.slice(1).map(v=>Number(v.replace(',','.'))).sort((a,b)=>a-b);
+  if(dims[0]===60&&dims[1]===120)return '';
+  return 'Préparation : 15 jours ouvrés min. après confirmation de commande';
+ }
  function quote(p,value,cents){
   const q=Number(value);
   if(!p||!Object.hasOwn(units,p.pricingUnit)||!(q>0&&q<=100000)||!Number.isInteger(cents)||cents<=0||q<(Number(p.florimMin)||0))return null;
@@ -54,6 +64,8 @@
     else msg+=p.pricingUnit==='sqm'&&!p.florimPackArea?'<small>Conditionnement à confirmer avant ajout.</small>':`<small>${p.florimMin?'Commande minimale : '+number(p.florimMin)+' '+esc(unit)+'.':'Saisissez la quantité souhaitée.'}</small>`;
    }
    out.innerHTML=msg;add.disabled=!q;
+   const stockArea=dialog.querySelector('[data-fl-stock-area]');
+   if(stockArea){const area=orderedArea(p,p.pricingUnit==='sqm'?quote(p,st.amount,1):null);stockArea.textContent=area?' · '+area+' à rechercher':'';}
   }
   function html(){
    const c=st.meta?.collections.find(x=>x.key===st.collection), list=byCollection.get(st.collection)||[];
@@ -87,6 +99,7 @@
       ${selected.florimPackage?`<span>Emballage fabricant : ${esc(selected.florimPackage)}</span>`:''}
       ${selected.florimCrateCapacity?'<small>Frais de caisse éventuels à confirmer avant commande.</small>':''}</div>
       <label class="z42-field">Quantité demandée (${esc(units[selected.pricingUnit])})<input data-fl="amount" type="number" step="${selected.pricingUnit==='piece'?1:.001}" min="0" value="${esc(st.amount)}"></label>
+      <div class="fl-stock"><a href="${stockPortal}" target="_blank" rel="noopener noreferrer">Vérifier sur myFlorim ↗</a><small>Réf. ${esc(selected.reference)}<span data-fl-stock-area></span>. Stock à vérifier sur le portail.</small>${preparation(selected)?`<small>${esc(preparation(selected))}. Transport non compris.</small>`:''}</div>
       <div class="z42-quote" role="status"></div><button class="btn primary" data-fl-add type="button" disabled>Ajouter au devis</button>
       ${source(selected.manufacturerUrl)?`<a href="${esc(source(selected.manufacturerUrl))}" target="_blank" rel="noopener noreferrer">Voir chez le fabricant ↗</a>`:''}
     </section></div>`:'';
@@ -128,5 +141,5 @@
   Promise.resolve().then(()=>getPrices?.()).then(v=>{st.prices=v}).catch(()=>{}).finally(()=>{st.pending=false;if(dialog.open)amount();});
   return dialog;
  }
- return {open,quote,units,image,matches,verifiedGrade,thickness};
+ return {open,quote,units,image,matches,verifiedGrade,thickness,preparation,orderedArea};
 });

@@ -3503,7 +3503,7 @@ function quoteLineDesignation(p){
   }
   return quoteTextOverride(p,"quoteDesignationOverride",fallback);
 }
-function quoteLineLeadTime(p){return quoteTextOverride(p,"quoteLeadTimeOverride",p?.leadTime||"")}
+function quoteLineLeadTime(p){return quoteTextOverride(p,"quoteLeadTimeOverride",p?.leadTime||window.HydroFlorim?.preparation(p)||"")}
 function quoteLineUnit(p){
   const raw=p?.quoteUnitOverride;
   if(raw!==undefined && raw!==null && raw!=="" && Number.isFinite(Number(raw)))return Math.max(0,Number(raw));

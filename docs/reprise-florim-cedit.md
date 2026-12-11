@@ -14,3 +14,6 @@ Pour les tests : `npm test` ; `node tests/florim-browser.cjs` avec Chromium Play
 
 ## V11.64.141 : filtres techniques
 Les filtres sont cumulables : format, épaisseur en millimètres, finition du tarif et classe R. Les classes sont attribuées uniquement si la référence exacte est accompagnée d’une classe explicite dans les tables officielles Florim et CEDIT ; l’étiquette « Grip » seule ne suffit pas. Le manifeste ne contient ni prix ni remises. Régénération : `python scripts/build-florim-slip-index.py CACHE_FABRICANT public`. 2 406 classes confirmées : 621 R9, 1 271 R10, 509 R11, 5 R12.
+
+## V11.64.144 : disponibilité myFlorim
+Le configurateur ouvre le portail professionnel avec la référence exacte et, pour les articles en m², la quantité réellement commandée affichée à côté du lien. Aucune connexion côté serveur, aucun cookie ou mot de passe, aucune mention de stock automatisée. La règle affichée sur myFlorim en décembre 2026 est reprise pour les formats métrés 6 mm sauf 60 × 120 : minimum de préparation de 15 jours ouvrés à compter de la confirmation de commande, sans transport. Un délai renseigné sur l’article ou saisi dans le devis garde la priorité. Les frais d’emballage préparés séparément ne sont pas inclus.
