@@ -1,0 +1,14 @@
+.fl-dialog .z42-head h2 span{color:#646820;font-size:.55em;letter-spacing:-.05em}
+.fl-title{margin:12px 0}.fl-title p{margin:3px 0 8px}.fl-title a,.fl-detail a{color:#535516;font-weight:650}
+.fl-pills{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}
+.fl-pill{border-radius:24px;padding:8px 13px;border:1px solid #c9c4af;background:#fffcf4;color:#29271e;cursor:pointer;font:inherit}
+.fl-pill[aria-pressed="true"]{background:#565924;color:#fff;border-color:#565924}
+.fl-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:14px 0}
+.fl-dialog .z42-cover small,.fl-dialog .z42-no-model{display:block}.fl-dialog .z42-cover .z42-no-model{color:#322c23;background:#e8e2d5}
+.fl-dialog .z42-cover>span:last-child{padding:32px 10px 12px}
+.fl-dialog .z42-cover small{margin-top:4px}.fl-dialog .z42-model img{object-fit:contain}
+.fl-dialog .z42-model b,.fl-dialog .z42-model small{overflow-wrap:anywhere}
+.fl-dialog .z42-model[aria-pressed="true"]{outline:2px solid #65691c}
+.fl-detail{margin:14px 0 20px}.fl-detail figure img{object-fit:contain!important}
+.fl-docs{margin:12px 0;padding:10px 12px;border:1px solid #d6cec4;border-radius:10px}.fl-docs summary{cursor:pointer;font-weight:650}.fl-docs ul{margin:.5rem 0;padding-left:1.2rem}.fl-docs a{color:#535516}
+.fl-photo-kind{color:#565924;font-size:.7rem}
