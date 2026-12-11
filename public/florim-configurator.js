@@ -21,12 +21,13 @@
   }
   return {requested:q,quantity,packs,total:Math.round(cents*quantity+1e-8)/100};
  }
- let dataTask;
+ let dataTask, swatchesTask;
+ const swatches=()=>swatchesTask??=fetch("/florim-swatches.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>{swatchesTask=null;return {};});
  const data=()=>dataTask??=fetch('/florim-collections.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).catch(e=>{dataTask=null;throw e});
  function open(rows,{seed,brand='',getPrices,onAdd}={}){
   const dialog=document.createElement('dialog');dialog.id='florim-configurator';dialog.className='z42-dialog fl-dialog';dialog.setAttribute('aria-label','Configurateur Florim et CEDIT');document.querySelector('#florim-configurator')?.close();
   const byCollection=new Map();for(const p of rows){const k=p.manufacturer+'|'+p.florimCollectionKey;if(!byCollection.has(k))byCollection.set(k,[]);byCollection.get(k).push(p);}
-  const st={brand:brand||seed?.manufacturer||'',mode:'effect',effect:'',collection:seed?seed.manufacturer+'|'+seed.florimCollectionKey:'',ref:seed?key(seed):'',filter:'',modelSearch:'',format:'',finish:'',limit:48,amount:'',prices:null,pending:true,meta:null,error:false};
+  const st={brand:brand||seed?.manufacturer||'',mode:'effect',effect:'',collection:seed?seed.manufacturer+'|'+seed.florimCollectionKey:'',ref:seed?key(seed):'',filter:'',modelSearch:'',format:'',finish:'',limit:48,amount:'',prices:null,pending:true,meta:null,swatches:{},error:false};
   const get=()=>byCollection.get(st.collection)?.find(p=>key(p)===st.ref);
   const pill=(attr,v,label,active)=>`<button type="button" class="fl-pill" data-${attr}="${esc(v)}" aria-pressed="${active}">${esc(label)}</button>`;
   const input=(k,label,val)=>`<label class="z42-field">${esc(label)}<input type="search" data-fl="${k}" value="${esc(val)}"></label>`;
@@ -55,10 +56,19 @@
    const collectionDocs=docs.length?`<details class="fl-docs"><summary>Documents fabricant de la collection</summary><ul>${docs.map(d=>`<li><a href="${esc(source(d.url))}" target="_blank" rel="noopener noreferrer">${esc(d.label)} ↗</a></li>`).join('')}</ul></details>`:'';
    const filtered=list.filter(p=>(!st.format||p.format===st.format)&&(!st.finish||p.finish===st.finish)&&n([p.variantName,p.reference,p.designation].join(' ')).includes(n(st.modelSearch)));
    const img=(x,w,alt)=>image(x,w)?`<img loading="lazy" decoding="async" src="${esc(image(x,w))}" alt="${esc(alt)}">`:'<span class="z42-no-model">Visuel non vérifié</span>';
+   function visual(p,w){
+    const sw=st.swatches[p.florimSwatch];
+    if(image(p.image,w))return {src:image(p.image,w),label:"Visuel de la référence"};
+    if(sw&&/^data:image\/webp;base64,[a-z0-9+/]+={0,2}$/i.test(sw.src))return {src:sw.src,label:sw.kind||"Échantillon du catalogue fabricant",url:source(sw.url),page:Number(sw.page)};
+    if(image(p.florimRelatedImage,w))return {src:image(p.florimRelatedImage,w),label:"Même décor · format ou finition non illustrés"};
+    return {src:"",label:"Visuel non vérifié"};
+   }
+   function photo(p,w){const v=visual(p,w);return v.src?`<img loading="lazy" decoding="async" src="${esc(v.src)}" alt="${esc(p.variantName+' · '+v.label)}">`:'<span class="z42-no-model">Visuel non vérifié</span>'}
    const renderModels=()=>`<div class="fl-filters">${input('modelSearch','Décor ou référence',st.modelSearch)}${select('format','Format',uniq(list,'format'),st.format,'Tous les formats')}${select('finish','Finition',uniq(list,'finish'),st.finish,'Toutes les finitions')}</div>
-    <div class="z42-model-grid">${filtered.slice(0,st.limit).map(p=>`<button class="z42-model" type="button" data-model="${esc(key(p))}" aria-pressed="${st.ref===key(p)}">${img(p.image,360,p.variantName)}<b>${esc(p.variantName)}</b><small>${esc([p.format,p.finish].filter(Boolean).join(' · '))}</small><small>Réf. ${esc(p.reference)}</small></button>`).join('')}</div>
+    <div class="z42-model-grid">${filtered.slice(0,st.limit).map(p=>`<button class="z42-model" type="button" data-model="${esc(key(p))}" aria-pressed="${st.ref===key(p)}">${photo(p,360)}<b>${esc(p.variantName)}</b><small>${esc([p.format,p.finish].filter(Boolean).join(' · '))}</small><small>Réf. ${esc(p.reference)}</small>${!p.image&&(p.florimSwatch||p.florimRelatedImage)?`<small class="fl-photo-kind">${esc(visual(p,360).label)}</small>`:""}</button>`).join('')}</div>
     <p>${filtered.length?filtered.length+' références':'Aucune référence tarifaire ne correspond.'}</p>${filtered.length>st.limit?'<button class="btn ghost" type="button" data-fl-more>Afficher plus de modèles</button>':''}`;
-   const detail=selected?`<div class="z42-detail fl-detail"><figure>${img(selected.image,1000,selected.variantName)}<figcaption>${selected.image?'Visuel fabricant · réf. '+esc(selected.reference):'Pas de photo vérifiée pour cette référence.'}</figcaption></figure><section>
+   const v=selected?visual(selected,1000):null;
+   const detail=selected?`<div class="z42-detail fl-detail"><figure>${photo(selected,1000)}<figcaption>${esc(v.label)}${v.url&&v.page?` · <a href="${esc(v.url+'#page='+v.page)}" target="_blank" rel="noopener noreferrer">voir la page ${v.page} ↗</a>`:''}</figcaption></figure><section>
       <div class="z42-spec"><b>${esc(selected.variantName)}</b><span>Réf. ${esc(selected.reference)} · ${esc(selected.format)} · ${esc(selected.finish)}</span>
       ${selected.florimPackArea?`<span>${number(selected.florimPackArea)} m² / ${selected.florimPackKind==='box'?'boîte':'unité de conditionnement'}${selected.florimPcsPerPack?' · '+number(selected.florimPcsPerPack)+' pièces':''}</span>`:''}
       ${selected.florimPackage?`<span>Emballage fabricant : ${esc(selected.florimPackage)}</span>`:''}
@@ -99,6 +109,7 @@
   dialog.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement){e.target.alt='Visuel indisponible';e.target.removeAttribute('src');}},true);
   dialog.addEventListener('close',()=>dialog.remove(),{once:true});
   document.body.appendChild(dialog);render();dialog.showModal();
+  swatches().then(m=>{st.swatches=m;if(dialog.open&&st.collection)render();});
   data().then(m=>{st.meta=m;if(dialog.open)render()}).catch(()=>{st.error=true;if(dialog.open)render()});
   Promise.resolve().then(()=>getPrices?.()).then(v=>{st.prices=v}).catch(()=>{}).finally(()=>{st.pending=false;if(dialog.open)amount();});
   return dialog;

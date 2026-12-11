@@ -7,3 +7,7 @@ Les prix et remises négociées ne sont pas dans les données publiques ni dans 
 Le configurateur utilise les superficies d’emballage du classeur, sans arrondir d’abord le m² souhaité à l’unité supérieure. Pour les plaques en caisse, l’unité de conditionnement est distinguée de la caisse complète. Les frais du tarif séparé d’emballages ne sont pas ajoutés automatiquement : la sélection de l’emballage commercial et son éventuelle facturation restent à confirmer. Les références à minimum explicite sont bloquées en dessous de ce seuil. Les unités pièce, mètre linéaire et litre ne sont pas converties en m².
 
 Pour les tests : `npm test` ; `node tests/florim-browser.cjs` avec Chromium Playwright. Les fixtures de tests n’emploient aucune condition commerciale réelle.
+
+## Deuxième passe visuelle
+- 5 839 visuels exacts, dont les 136 faces A/B/C/D d’I Filati. Deux références 120×280 et 120×240 identiques lient chaque ligne du PDF officiel à sa famille sur le site ; les quatre colonnes du PDF et noms de face des images permettent un rapprochement sans déduire le visuel de la finition.
+- 162 références affichent un échantillon, une pastille, un profil ou un exemple de composition du catalogue avec lien à la page d’origine. 108 références affichent un aperçu de leur décor officiel et signalent que le format ou la finition sélectionnés ne sont pas représentés. Ces médias indicatifs ne sont pas importés comme photo exacte dans le projet ni le PDF client. 301 références restent sans illustration vérifiée.

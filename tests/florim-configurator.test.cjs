@@ -36,3 +36,16 @@ test('Reject partial or malformed private data and use exact collection exceptio
  assert.equal(t.base,40);assert.equal(t.extra,43);
  assert.deepEqual(t.collections,['AUTHENTIC LUXE','SENSI TERRE BY THUN','REVES DE REX','ICONIC LIFE','FORMATECH','RINASCENZA']);
 });
+
+test('Link distinct I Filati faces, keep samples and related colour separate from exact product photographs',()=>{
+ const a=by('767125'),b=by('769133');
+ assert.match(a.florimMediaEvidence,/face A$/);assert.match(b.florimMediaEvidence,/face B$/);
+ assert.match(a.image,/_A\.jpg/i);assert.match(b.image,/_B\.jpg/i);assert.notEqual(a.image,b.image);
+ const etna=by('786055');
+ assert.equal(etna.image,undefined);
+ const swatches=require('../public/florim-swatches.json');
+ assert.match(swatches[etna.florimSwatch].src,/^data:image\/webp;base64,/);
+ assert.equal(swatches[etna.florimSwatch].page,28);
+ const arow=by('792663');
+ assert.equal(arow.image,undefined);assert.ok(arow.florimSwatch||arow.florimRelatedImage);
+});

@@ -45,6 +45,11 @@ server.stderr.on('data',d=>logs+=d);server.stdout.on('data',d=>logs+=d);
   await dialog.locator('[data-model="CEDIT|763506"]').click();
   await dialog.locator('[data-fl="amount"]').fill('3');
   await dialog.getByText('5,76 m²',{exact:false}).waitFor();
+  await dialog.getByRole('button',{name:'Fermer',exact:true}).click();
+  await page.evaluate(()=>launchFlorim(catalogIndex.get('Florim|786055'),state.rooms[0]?.id,'Florim'));
+  await dialog.locator('.fl-detail').getByText('Échantillon du catalogue fabricant',{exact:false}).waitFor();
+  assert.match(await dialog.locator('.fl-detail figure img').getAttribute('src'),/^data:image\/webp;base64,/);
+  assert.match(await dialog.locator('.fl-detail figcaption a').getAttribute('href'),/#page=28$/);
   await page.close();
  }
  console.log('Florim et CEDIT : navigateur desktop/mobile, effet, collection, quantités, devis et marge.');
