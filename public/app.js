@@ -4847,6 +4847,61 @@ function hydrateAlpiProjectPhotos(){
     if(changed){renderRooms();renderSelection();}
   }).catch(e=>console.warn("[Alpi photos]",e));
 }
+// This is an alternate view of the same records, not another selection.
+let studioRoomsView="edit";
+function studioRoomVisualCard(p,roomId){
+  const designation=p.manual?p.label:quoteLineDesignation(p);
+  const reference=p.manual?manualQuoteReference(p):quoteLineReference(p);
+  const detail=[p.manufacturer,p.collection,p.manual?"":safeExactFinishLabel(p)].filter(Boolean);
+  const src=p.manual?p.image:(window.HydroAlpiProjectVisual?.view(p)?.src||p.image);
+  const count=p.manual?manualItemQuantity(p):itemQuantity(p);
+  const unit=p.pricingUnit==="sqm"?" m²":p.pricingUnit==="lm"?" ml":"";
+  const picture=src?`<img src="${esc(src)}" alt="" referrerpolicy="no-referrer" decoding="async" loading="lazy">`
+                  :'<span class="studio-room-no-photo">Sans visuel</span>';
+  return `<button class="studio-room-product" type="button" data-studio-room="${esc(roomId)}"
+    ${!p.manual?`data-studio-item="${esc(p.id)}"`:""} aria-label="${esc("Modifier : "+designation)}">
+    <span class="studio-room-image">${picture}</span><span class="studio-room-product-body">
+    <strong>${esc(designation)}</strong>
+    ${detail.length?`<span>${esc(detail.join(" · "))}</span>`:""}
+    <span class="studio-room-product-meta"><span>${esc(reference||"")}</span><b>${esc(new Intl.NumberFormat("fr-FR",{maximumFractionDigits:4}).format(count)+unit)}</b></span></span></button>`;
+}
+function refreshStudioRoomView(){
+  const show=studioRoomsView==="visual", gallery=$("#studioRoomsVisual");
+  if(!gallery)return;
+  $("#studioRoomsVisualBtn").setAttribute("aria-pressed",String(show));
+  $("#studioRoomsEditBtn").setAttribute("aria-pressed",String(!show));
+  $("#studioRoomViewHint").textContent=show?"Relisez vos sélections. Cliquez sur un article pour l’ouvrir dans l’éditeur.":"Quantités, réglages et ordre des articles.";
+  gallery.hidden=!show;$("#roomsEditor").hidden=show;
+  if(!show){gallery.replaceChildren();return;}
+  const focus=document.activeElement?.dataset;
+  const itemKey=focus?.studioItem,roomKey=focus?.studioRoom;
+  const rooms=new Map((state.rooms||[]).map(r=>[String(r.id),[]]));
+  for(const p of state.selected||[])if(!isRecorBathLinkedAccessory(p)&&!p.sbordoniConfigurationAccessory)rooms.get(String(p.roomId))?.push(p);
+  gallery.innerHTML=(state.rooms||[]).map((r,i)=>{
+    const list=[...(rooms.get(String(r.id))||[]),...validManualItemsForRoom(r).map(m=>({...m,manual:true}))];
+    return `<article class="studio-visual-room"><div class="studio-visual-room-head">
+       <div><span class="studio-room-index">Pièce ${String(i+1).padStart(2,"0")}</span><h3>${esc(r.title||"Pièce sans nom")}</h3>
+       ${r.subtitle?`<p>${esc(r.subtitle)}</p>`:""}</div><div class="studio-visual-room-side">
+       <span>${list.length} ${list.length===1?"article":"articles"}</span><button class="btn ghost" type="button" data-studio-room="${esc(r.id)}">Modifier la pièce</button></div></div>
+       ${list.length?`<div class="studio-room-product-grid">${list.map(p=>studioRoomVisualCard(p,r.id)).join("")}</div>`:'<p class="studio-room-empty">Aucun article dans cette pièce.</p>'}</article>`;
+  }).join("")||'<p class="studio-room-empty">Ajoutez une pièce pour commencer.</p>';
+  gallery.querySelectorAll("img").forEach(img=>{
+    img.addEventListener("error",()=>{const tile=img.closest(".studio-room-image");if(tile&&img.complete&&!img.naturalWidth)tile.innerHTML='<span class="studio-room-no-photo">Visuel indisponible</span>';});
+  });
+  if(roomKey){
+    [...gallery.querySelectorAll("[data-studio-room]")].find(el=>el.dataset.studioRoom===roomKey&&el.dataset.studioItem===itemKey)?.focus({preventScroll:true});
+  }
+}
+function selectStudioRoomView(mode,roomId,itemId){
+  studioRoomsView=mode;refreshStudioRoomView();
+  if(!roomId)return;
+  const room=[...document.querySelectorAll("#roomsEditor [data-room-card]")].find(el=>el.dataset.roomCard===roomId);
+  const item=itemId?[...room?.querySelectorAll("[data-product-id]")||[]].find(el=>el.dataset.productId===itemId):null;
+  const details=item?.querySelector("details.article-editor");
+  if(details)details.open=true;
+  const anchor=details?.querySelector("summary")||room?.querySelector(".room-title");
+  anchor?.scrollIntoView({block:"center",behavior:"auto"});anchor?.focus({preventScroll:true});
+}
 function renderRooms(){
   // A supplier-media update must not tear down a card while its grip owns a pointer.
   // The drag controller flushes this deferred render after drop or cancellation.
@@ -4907,6 +4962,7 @@ function renderRooms(){
       onError:e=>toast(e?.message||'Déplacement impossible')
     });
   }catch(e){console.warn('[project article sorting]',e)}
+  refreshStudioRoomView();
 }
 
 
@@ -5017,6 +5073,12 @@ async function refreshLefroyDocuments(){
 
 function showView(v){
   if(v==="preview" && !validateRecorFeet(true)){v="project";}
+  if(v!=="preview" || !$("#view-preview")?.classList.contains("active"))presentationLayoutEditing=false;
+  document.body.classList.toggle("studio-presentation-open",v==="preview");
+  if(v!=="preview"){
+    document.body.classList.remove("presentation-layout-editing");
+    if(document.body.classList.contains("canvas-editing"))window.HydroDossierCanvas?.setEditing(false);
+  }
   $$(".nav").forEach(n=>n.classList.toggle("active",n.dataset.view===v));
   $$(".view").forEach(x=>x.classList.remove("active"));
   $("#view-"+v).classList.add("active");
@@ -5839,19 +5901,24 @@ function updatePresentationLayoutToolbar(){
     edit.textContent=presentationLayoutEditing
       ?"Terminer la mise en page"
       :"Modifier la mise en page";
-    edit.classList.toggle("primary",presentationLayoutEditing);
+    edit.setAttribute("aria-pressed",String(presentationLayoutEditing));
   }
 
   if(page)page.disabled=!presentationLayoutEditing;
   if(all)all.disabled=!Object.keys(ensurePresentationLayoutState().blocks).length&&!Object.keys(ensurePresentationLayoutState().assignments||{}).length;
 
   document.body.classList.toggle("presentation-layout-editing",presentationLayoutEditing);
+  $("#view-preview")?.classList.toggle("studio-reader",!presentationLayoutEditing);
+  $$("[data-studio-edit-only]").forEach(el=>{el.hidden=!presentationLayoutEditing;});
+  $("#studioReaderTitle").textContent=presentationLayoutEditing?"Mise en page":"Aperçu client";
+  $("#studioReaderDescription").textContent=presentationLayoutEditing?"Vos modifications sont enregistrées dans le projet.":"A4 paysage · Lecture seule · Non partagé";
 }
 function bindPresentationLayoutToolbar(){
   const edit=$("#layoutEditBtn"),page=$("#layoutResetPageBtn"),all=$("#layoutResetAllBtn");
 
   if(edit)edit.onclick=()=>{
     presentationLayoutEditing=!presentationLayoutEditing;
+    if(!presentationLayoutEditing&&document.body.classList.contains("canvas-editing"))window.HydroDossierCanvas?.setEditing(false);
     initPresentationLayoutEditor();
   };
   const designerEdit=$("#dossierDesignerEditBtn");
@@ -5878,7 +5945,7 @@ function initPresentationLayoutEditor(){
     return;
   }
 
-  doc.querySelectorAll(".layout-controls").forEach(x=>x.remove());
+  doc.querySelectorAll(".layout-controls,.layout-delete-page").forEach(x=>x.remove());
   doc.querySelectorAll(".layout-editable-block").forEach(x=>{
     x.classList.remove("layout-editable-block","layout-locked");
   });
@@ -5988,7 +6055,22 @@ function buildDocument(){
  $("#document").innerHTML=html;
  fitQuotationPages();
  initPresentationLayoutEditor();
+ fitStudioReader();
  initPreviewParallax();
+}
+
+function fitStudioReader(){
+ const host=$("#view-preview .preview-bg");
+ if(!host)return;
+ const resize=()=>{
+   const style=getComputedStyle(host);
+   const inner=host.clientWidth-parseFloat(style.paddingLeft||0)-parseFloat(style.paddingRight||0);
+   if(inner>0)host.style.setProperty("--studio-reader-zoom",String(Math.min(1,inner/(297*96/25.4))));
+ };
+ if(!host._readerObserver&&typeof ResizeObserver==="function"){
+   host._readerObserver=new ResizeObserver(resize);host._readerObserver.observe(host);
+ }
+ resize();
 }
 
 function initPreviewParallax(){
@@ -6079,6 +6161,8 @@ async function exportClientPdf(){
     return;
   }
 
+  presentationLayoutEditing=false;
+  if(document.body.classList.contains("canvas-editing"))window.HydroDossierCanvas?.setEditing(false);
   showView("preview");
   await refreshProjectAssetHrefs(true);
   buildDocument();
@@ -6100,7 +6184,7 @@ async function exportClientPdf(){
     restored=true;
     document.body.classList.remove("pdf-exporting");
     document.title=oldTitle;
-    btns.forEach(b=>{b.disabled=false;b.textContent=b.dataset.oldText||"Exporter PDF";});
+    btns.forEach(b=>{b.disabled=false;b.textContent=b.dataset.oldText||"Exporter le PDF";});
     window.removeEventListener("afterprint",restore);
   };
 
@@ -6513,9 +6597,19 @@ $("#clearSearch").onclick=()=>{
 };
 $("#newRoomQuick").onclick=newRoom;
 $("#addRoomBtn").onclick=newRoom;
+$("#studioRoomsVisualBtn").onclick=()=>selectStudioRoomView("visual");
+$("#studioRoomsEditBtn").onclick=()=>selectStudioRoomView("edit");
+$("#studioRoomsVisual").onclick=e=>{
+ const b=e.target.closest("[data-studio-room]");
+ if(b)selectStudioRoomView("edit",b.dataset.studioRoom,b.dataset.studioItem);
+};
 $("#goProjectBtn").onclick=()=>showView("project");
 if($("#v11BackProjects"))$("#v11BackProjects").onclick=()=>showView("projects");
 $("#previewTopBtn").onclick=()=>showView("preview");
+$("#projectClientReaderBtn").onclick=()=>{showView("preview");if($("#view-preview").classList.contains("active"))$("#studioReaderBack")?.focus({preventScroll:true});};
+$("#studioReaderBack").onclick=()=>{showView("project");$("#projectClientReaderBtn")?.focus();};
+$("#projectCatalogShortcut").onclick=()=>showView("catalog");
+$("#projectQuoteShortcut").onclick=()=>{showView("margin");$("#projectQuoteDestination")?.focus();};
 $("#printBtn").onclick=()=>exportClientPdf().catch(e=>alert("Export PDF impossible : "+e.message));
 $("#exportPdfTopBtn").onclick=()=>exportClientPdf().catch(e=>alert("Export PDF impossible : "+e.message));
 $("#exportExcelTopBtn").onclick=exportExcel;

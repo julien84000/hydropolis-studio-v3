@@ -26,7 +26,7 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
       body:JSON.stringify({name:'Print test', username:'print-test', password:'print-test-password'})
     })).json();
     assert.ok(auth.token);
-    browser = await chromium.launch({headless:true});
+    browser = await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
     const page = await browser.newPage({viewport:{width:1440, height:950}, serviceWorkers:'block'});
     await page.addInitScript(token => localStorage.setItem('hydropolis-auth-token', token), auth.token);
     await page.goto(base, {waitUntil:'domcontentloaded'});
@@ -37,7 +37,7 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
       showView('preview');
       buildDocument();
     });
-    const head = page.locator('#v12PreviewHead');
+    const head = page.locator('.preview-toolbar');
     assert.ok(await head.isVisible(), 'The editor heading remains available on screen');
     // Exercise the actual export action, intercepting only the native print dialog.
     await page.evaluate(() => { window.print = () => { window.printRequested = true; }; });
@@ -53,7 +53,7 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
       const geometry = await page.evaluate(() => {
         const pages = [...document.querySelectorAll('#document > .page')];
         return {
-          head:getComputedStyle(document.querySelector('#v12PreviewHead')).display,
+          head:getComputedStyle(document.querySelector('.preview-toolbar')).display,
           pages:pages.map(p => ({top:p.getBoundingClientRect().top + scrollY, height:p.getBoundingClientRect().height, width:p.getBoundingClientRect().width, display:getComputedStyle(p).display})),
           image:document.querySelector('.cover-image').naturalWidth,
           coverFit:getComputedStyle(document.querySelector('#document .editorial-cover-image img')).objectFit,

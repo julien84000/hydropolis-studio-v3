@@ -21,3 +21,23 @@
     transition:none!important;
   }
 }
+
+/* The review uses the same cover treatment as the export, while editing
+   keeps the original interactive display. No print rules are changed. */
+@media screen {
+  .studio-reader #document .editorial-cover-image {
+    overflow:visible!important;
+    transform:none!important;
+    filter:none!important;
+  }
+  .studio-reader #document .editorial-cover-image img,
+  .studio-reader #document[data-v12-template] .editorial-cover-image img {
+    object-fit:contain!important;
+    object-position:center center!important;
+    transform:none!important;
+    filter:none!important;
+    transition:none!important;
+    max-width:100%!important;
+    max-height:100%!important;
+  }
+}
