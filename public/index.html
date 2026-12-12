@@ -295,7 +295,17 @@
     </div>
   </div>
 
-  <div class="section-head room-titlebar"><div><div class="eyebrow">Composition</div><h2>Pièces et espaces</h2><span>Organisez la sélection par zone et accédez aux réglages seulement lorsque nécessaire.</span></div><button class="btn primary" id="addRoomBtn">＋ Ajouter une pièce</button></div>
+  <div class="section-head room-titlebar studio-room-bar">
+    <div><div class="eyebrow">Composition</div><h2>Pièces et espaces</h2><span id="studioRoomViewHint">Quantités, réglages et ordre des articles.</span></div>
+    <div class="studio-room-actions">
+      <div class="studio-room-views" role="group" aria-label="Affichage des pièces">
+        <button type="button" id="studioRoomsVisualBtn" aria-controls="studioRoomsVisual" aria-pressed="false">Vue visuelle</button>
+        <button type="button" id="studioRoomsEditBtn" aria-controls="roomsEditor" aria-pressed="true">Édition détaillée</button>
+      </div>
+      <button class="btn primary" id="addRoomBtn">＋ Ajouter une pièce</button>
+    </div>
+  </div>
+  <div id="studioRoomsVisual" class="studio-rooms-visual" aria-label="Vue visuelle des pièces" hidden></div>
   <div id="roomsEditor" class="rooms"></div>
 </section>
 
