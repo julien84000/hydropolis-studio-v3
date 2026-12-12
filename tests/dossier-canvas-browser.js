@@ -24,14 +24,15 @@ const wait=(ms)=>new Promise(resolve=>setTimeout(resolve,ms));
    body:JSON.stringify({name:'Test Canvas',username:'canvas-test',password:'canvas-test-password'})
   });
   const auth=await response.json();assert.ok(auth.token,'Authentication: '+JSON.stringify(auth));
-  browser=await chromium.launch({headless:true});
+  browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
   const page=await browser.newPage({viewport:{width:1440,height:950},serviceWorkers:'block'});
   await page.addInitScript(token=>localStorage.setItem('hydropolis-auth-token',token),auth.token);
   const errors=[];page.on('pageerror',err=>errors.push(err.message));
   await page.goto(base,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>typeof state!=='undefined' && !!state.rooms?.length && !!window.HydroDossierCanvas,{timeout:60000});
   await page.evaluate(()=>showView('preview'));
-  await page.locator('#canvasStudio').waitFor();
+  await page.locator('#canvasStudio').waitFor({state:'attached'});
+  await page.locator('#layoutEditBtn').click();
   await page.locator('#canvasEdit').click();
   await page.locator('[data-add="text"]').click();
   assert.equal(await page.locator('#document .cover-page .v12-canvas-block.canvas-text').count(),1);

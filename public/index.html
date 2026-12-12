@@ -83,7 +83,7 @@
     <span id="networkStatus" class="network-status online">En ligne</span>
     <span id="cloudProjectStatus" class="cloud-project-status"></span>
     <button class="btn ghost" id="saveBtn"><span class="btn-symbol">⌘</span> Enregistrer</button>
-    <button class="btn ghost" id="previewTopBtn">Aperçu A4</button>
+    <button class="btn ghost" id="previewTopBtn">Aperçu client</button>
     <button class="btn ghost" id="exportExcelTopBtn">Excel</button>
     <button class="btn ghost" id="exportMoodboardTopBtn">Moodboard</button>
     <button class="btn primary" id="exportPdfTopBtn"><span class="btn-symbol">⇩</span> Exporter PDF</button>
@@ -251,7 +251,15 @@
       <span class="v11-status-pill"><i></i> En cours</span>
     </div>
   </div>
-  <div class="card technical-quick-export"><div><strong>Dossier technique</strong><small>Tous les articles et leurs documents disponibles, dans un PDF séparé.</small><small id="projectTechnicalStatus" role="status" aria-live="polite"></small></div><button class="btn ghost" type="button" id="projectTechnicalPdfBtn">Télécharger le dossier technique</button></div>
+  <section class="studio-deliverables" aria-labelledby="studioDeliverablesTitle">
+    <div class="studio-deliverables-title"><h3 id="studioDeliverablesTitle">Documents du projet</h3><span>Trois documents issus de la même sélection.</span><button class="btn ghost" type="button" id="projectCatalogShortcut">Retour au catalogue</button></div>
+    <div class="studio-deliverables-grid">
+      <article><span class="studio-doc-type">01 · Présentation</span><h4>Présentation client</h4><p>Les choix, les photos et le devis récapitulatif.</p><button class="btn primary" type="button" id="projectClientReaderBtn">Voir l’aperçu client</button></article>
+      <article><span class="studio-doc-type">02 · Chiffrage</span><h4>Devis Hydropolis</h4><p>Le devis commercial seul, au format A4 portrait.</p><button class="btn ghost" type="button" id="projectQuoteShortcut">Ouvrir le devis</button></article>
+      <article><span class="studio-doc-type">03 · Exécution</span><h4>Dossier technique</h4><p>Les fiches et dessins disponibles, dans un PDF sans prix.</p><button class="btn ghost" type="button" id="projectTechnicalPdfBtn">Télécharger le dossier technique</button></article>
+    </div>
+    <small id="projectTechnicalStatus" role="status" aria-live="polite"></small>
+  </section>
   <div class="grid2 v11-project-info-grid">
     <div class="card"><div class="eyebrow">Projet</div><h2>Informations client</h2>
       <div class="fields two">
@@ -328,7 +336,7 @@
     <div id="marginByManufacturer"></div>
   </div>
 
-  <div class="card quote-editor-card">
+  <div class="card quote-editor-card" id="projectQuoteDestination" tabindex="-1">
     <div class="section-head quote-editor-head">
       <div>
         <div class="eyebrow">Export supplémentaire</div>
@@ -373,19 +381,21 @@
   </div>
 </section>
 
-<section id="view-preview" class="view">
+<section id="view-preview" class="view studio-reader">
   <div class="preview-toolbar">
     <div>
-      <b>Présentation client · aperçu A4 paysage</b>
-      <span>Chaque page du dossier est verrouillée au format A4 297 × 210 mm.</span>
+      <b id="studioReaderTitle">Aperçu client</b>
+      <span id="studioReaderDescription">A4 paysage · Lecture seule · Non partagé</span>
     </div>
     <div class="preview-layout-actions">
-      <label class="dossier-page-size">Vignettes par page <select id="dossierPageSize" aria-label="Nombre de vignettes par page"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option></select></label>
-      <button class="btn ghost" id="dossierDesignerEditBtn" type="button">Coordonnées du concepteur</button>
-      <button class="btn ghost" id="layoutEditBtn" type="button">Modifier la mise en page</button>
-      <button class="btn ghost" id="layoutResetPageBtn" type="button" disabled>Réinitialiser cette page</button>
-      <button class="btn ghost" id="layoutResetAllBtn" type="button">Réinitialiser tout</button>
-      <button class="btn primary" id="printBtn">Exporter PDF</button>
+      <button class="btn ghost" id="studioReaderBack" type="button">Retour au projet</button>
+      
+      <label class="dossier-page-size" data-studio-edit-only hidden>Vignettes par page <select id="dossierPageSize" aria-label="Nombre de vignettes par page"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option></select></label>
+      <button class="btn ghost" id="dossierDesignerEditBtn" data-studio-edit-only hidden type="button">Coordonnées du concepteur</button>
+      <button class="btn ghost" id="layoutEditBtn" type="button" aria-pressed="false">Modifier la mise en page</button>
+      <button class="btn ghost" id="layoutResetPageBtn" data-studio-edit-only hidden type="button" disabled>Réinitialiser cette page</button>
+      <button class="btn ghost" id="layoutResetAllBtn" data-studio-edit-only hidden type="button">Réinitialiser tout</button>
+      <button class="btn primary" id="printBtn">Exporter le PDF</button>
     </div>
   </div>
   <div class="preview-bg"><div id="document"></div></div>

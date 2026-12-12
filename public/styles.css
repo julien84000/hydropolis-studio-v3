@@ -3523,3 +3523,48 @@ main{background:transparent}
 /* Room actions stay legible in the two-column project editor. */
 .room-head .duplicate-room{grid-column:1 / 3;grid-row:2;justify-self:start}
 @media(max-width:900px){.room-head .duplicate-room{grid-column:1;grid-row:3}.room-head .go-cat{grid-column:1}.room-head .del-room{grid-column:2;grid-row:2}}
+
+/* Espace projet : hiérarchie neutre, documents et sélection au premier plan. */
+@media screen {
+  .studio-deliverables{--studio-rule:#e3e1dc;--studio-muted:#5a5650;margin:20px 0 24px;color:#292724}
+  .studio-deliverables-title{display:flex;align-items:baseline;gap:8px 18px;flex-wrap:wrap;margin:0 0 12px}
+  .studio-deliverables-title h3{margin:0;font:500 24px/1.16 Georgia,serif}
+  .studio-deliverables-title span,.studio-deliverables article p,.studio-doc-type{color:var(--studio-muted);font-size:13px;line-height:1.45}
+  .studio-deliverables-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--studio-rule);background:#fff;border-radius:12px}
+  .studio-deliverables-grid article{min-width:0;padding:16px;display:flex;flex-direction:column;align-items:flex-start}
+  .studio-deliverables-grid article+article{border-left:1px solid var(--studio-rule)}
+  .studio-doc-type{text-transform:uppercase;letter-spacing:.07em;font-size:10px;font-weight:650}
+  .studio-deliverables article h4{margin:6px 0 1px;font:500 19px/1.25 Georgia,serif}
+  .studio-deliverables article p{margin:4px 0 14px;flex:1}
+  .studio-deliverables .btn,.preview-toolbar .btn{min-height:40px;font-size:12px;line-height:1.25;white-space:normal}
+  .studio-deliverables .btn.primary,#view-preview .preview-toolbar #printBtn{background:#292724;border-color:#292724;color:#fff;box-shadow:none}
+  .studio-deliverables .btn.primary:hover,#view-preview .preview-toolbar #printBtn:hover{background:#45413c}
+  #projectTechnicalStatus:not(:empty){display:block;font-size:13px;margin-top:8px}
+  #view-project .room-product>div:nth-child(2)>b{font-size:13px;line-height:1.45}
+  #view-project .room-product .tech{font-size:11px;color:#625e58}
+  #view-project .room-product .price-total{font-size:12px}
+  #view-project .room-titlebar>div>span{font-size:12px!important;color:#5a5650}
+  .studio-presentation-open #v11ProjectBar,.studio-presentation-open header .head-actions{display:none!important}
+  #view-preview .preview-toolbar{position:relative;top:auto;border:1px solid #e3e1dc;gap:12px;background:#fff;border-radius:12px;padding:14px 16px;flex-wrap:wrap}
+  #view-preview .preview-toolbar b{font:500 22px/1.2 Georgia,serif}
+  #view-preview .preview-toolbar span{font-size:12px;color:#5a5650}
+  #view-preview .preview-layout-actions{gap:7px;flex-wrap:wrap;justify-content:flex-start}
+  #view-preview [hidden]{display:none!important}
+  #view-project #v12ProjectActions,#view-preview #v12PreviewHead,#view-preview #v12PageRail,
+  #view-preview.studio-reader #v12DossierStudio,#view-preview.studio-reader #canvasStudio{display:none!important}
+  .studio-deliverables-title .btn{margin-inline-start:auto}
+  .studio-reader #document{zoom:var(--studio-reader-zoom,1)}
+  .studio-reader #document .page{flex-shrink:0}
+
+  #view-preview .preview-bg{background:#efeeeb;padding:clamp(8px,2.4vw,25px);overflow:auto;border-radius:12px}
+  .studio-reader #document [data-parallax-layer]{transform:none!important;transition:none!important;will-change:auto}
+  .studio-reader #document .editorial-page,.studio-reader #document .editorial-page:hover{box-shadow:0 3px 14px rgba(36,33,27,.10)}
+  #view-preview #document>.page{scroll-margin-block-start:12px}
+  #projectQuoteDestination{scroll-margin-block-start:106px}
+  @media(max-width:720px){
+    .studio-deliverables-grid{grid-template-columns:1fr}
+    .studio-deliverables-grid article+article{border:0;border-top:1px solid var(--studio-rule)}
+    #view-preview .preview-toolbar{padding:10px 12px}
+    #view-preview .preview-layout-actions{width:100%}
+  }
+}

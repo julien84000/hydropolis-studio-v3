@@ -231,6 +231,9 @@ function init(){
   advanced=!advanced;refresh();
  });
  initPaginationNav(panel);
+ const pager=one('#v12PagedPreview');
+ pager.classList.add('btn','ghost');
+ one('#layoutEditBtn').before(pager);
  one('#v12PagedPreview').addEventListener('click',showPaginationPreview);
  apply();
 }

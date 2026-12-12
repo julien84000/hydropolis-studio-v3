@@ -5017,6 +5017,12 @@ async function refreshLefroyDocuments(){
 
 function showView(v){
   if(v==="preview" && !validateRecorFeet(true)){v="project";}
+  if(v!=="preview" || !$("#view-preview")?.classList.contains("active"))presentationLayoutEditing=false;
+  document.body.classList.toggle("studio-presentation-open",v==="preview");
+  if(v!=="preview"){
+    document.body.classList.remove("presentation-layout-editing");
+    if(document.body.classList.contains("canvas-editing"))window.HydroDossierCanvas?.setEditing(false);
+  }
   $$(".nav").forEach(n=>n.classList.toggle("active",n.dataset.view===v));
   $$(".view").forEach(x=>x.classList.remove("active"));
   $("#view-"+v).classList.add("active");
@@ -5839,19 +5845,24 @@ function updatePresentationLayoutToolbar(){
     edit.textContent=presentationLayoutEditing
       ?"Terminer la mise en page"
       :"Modifier la mise en page";
-    edit.classList.toggle("primary",presentationLayoutEditing);
+    edit.setAttribute("aria-pressed",String(presentationLayoutEditing));
   }
 
   if(page)page.disabled=!presentationLayoutEditing;
   if(all)all.disabled=!Object.keys(ensurePresentationLayoutState().blocks).length&&!Object.keys(ensurePresentationLayoutState().assignments||{}).length;
 
   document.body.classList.toggle("presentation-layout-editing",presentationLayoutEditing);
+  $("#view-preview")?.classList.toggle("studio-reader",!presentationLayoutEditing);
+  $$("[data-studio-edit-only]").forEach(el=>{el.hidden=!presentationLayoutEditing;});
+  $("#studioReaderTitle").textContent=presentationLayoutEditing?"Mise en page":"Aperçu client";
+  $("#studioReaderDescription").textContent=presentationLayoutEditing?"Vos modifications sont enregistrées dans le projet.":"A4 paysage · Lecture seule · Non partagé";
 }
 function bindPresentationLayoutToolbar(){
   const edit=$("#layoutEditBtn"),page=$("#layoutResetPageBtn"),all=$("#layoutResetAllBtn");
 
   if(edit)edit.onclick=()=>{
     presentationLayoutEditing=!presentationLayoutEditing;
+    if(!presentationLayoutEditing&&document.body.classList.contains("canvas-editing"))window.HydroDossierCanvas?.setEditing(false);
     initPresentationLayoutEditor();
   };
   const designerEdit=$("#dossierDesignerEditBtn");
@@ -5878,7 +5889,7 @@ function initPresentationLayoutEditor(){
     return;
   }
 
-  doc.querySelectorAll(".layout-controls").forEach(x=>x.remove());
+  doc.querySelectorAll(".layout-controls,.layout-delete-page").forEach(x=>x.remove());
   doc.querySelectorAll(".layout-editable-block").forEach(x=>{
     x.classList.remove("layout-editable-block","layout-locked");
   });
@@ -5988,7 +5999,22 @@ function buildDocument(){
  $("#document").innerHTML=html;
  fitQuotationPages();
  initPresentationLayoutEditor();
+ fitStudioReader();
  initPreviewParallax();
+}
+
+function fitStudioReader(){
+ const host=$("#view-preview .preview-bg");
+ if(!host)return;
+ const resize=()=>{
+   const style=getComputedStyle(host);
+   const inner=host.clientWidth-parseFloat(style.paddingLeft||0)-parseFloat(style.paddingRight||0);
+   if(inner>0)host.style.setProperty("--studio-reader-zoom",String(Math.min(1,inner/(297*96/25.4))));
+ };
+ if(!host._readerObserver&&typeof ResizeObserver==="function"){
+   host._readerObserver=new ResizeObserver(resize);host._readerObserver.observe(host);
+ }
+ resize();
 }
 
 function initPreviewParallax(){
@@ -6079,6 +6105,8 @@ async function exportClientPdf(){
     return;
   }
 
+  presentationLayoutEditing=false;
+  if(document.body.classList.contains("canvas-editing"))window.HydroDossierCanvas?.setEditing(false);
   showView("preview");
   await refreshProjectAssetHrefs(true);
   buildDocument();
@@ -6100,7 +6128,7 @@ async function exportClientPdf(){
     restored=true;
     document.body.classList.remove("pdf-exporting");
     document.title=oldTitle;
-    btns.forEach(b=>{b.disabled=false;b.textContent=b.dataset.oldText||"Exporter PDF";});
+    btns.forEach(b=>{b.disabled=false;b.textContent=b.dataset.oldText||"Exporter le PDF";});
     window.removeEventListener("afterprint",restore);
   };
 
@@ -6516,6 +6544,10 @@ $("#addRoomBtn").onclick=newRoom;
 $("#goProjectBtn").onclick=()=>showView("project");
 if($("#v11BackProjects"))$("#v11BackProjects").onclick=()=>showView("projects");
 $("#previewTopBtn").onclick=()=>showView("preview");
+$("#projectClientReaderBtn").onclick=()=>{showView("preview");if($("#view-preview").classList.contains("active"))$("#studioReaderBack")?.focus({preventScroll:true});};
+$("#studioReaderBack").onclick=()=>{showView("project");$("#projectClientReaderBtn")?.focus();};
+$("#projectCatalogShortcut").onclick=()=>showView("catalog");
+$("#projectQuoteShortcut").onclick=()=>{showView("margin");$("#projectQuoteDestination")?.focus();};
 $("#printBtn").onclick=()=>exportClientPdf().catch(e=>alert("Export PDF impossible : "+e.message));
 $("#exportPdfTopBtn").onclick=()=>exportClientPdf().catch(e=>alert("Export PDF impossible : "+e.message));
 $("#exportExcelTopBtn").onclick=exportExcel;
