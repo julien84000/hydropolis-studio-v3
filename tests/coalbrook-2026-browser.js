@@ -17,7 +17,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   assert.ok(ready,'Test server did not start: '+logs.slice(-1200));
   const setup=await fetch(base+'/api/auth/setup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Coalbrook Test',username:'coalbrook-test',password:'coalbrook-test-password'})});
   const auth=await setup.json();assert.ok(auth.token,'Auth: '+JSON.stringify(auth));
-  browser=await chromium.launch({headless:true});
+  browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
   const page=await browser.newPage({viewport:{width:1440,height:950},serviceWorkers:'block'});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(token=>localStorage.setItem('hydropolis-auth-token',token),auth.token);
@@ -43,7 +43,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
    if(reference==='DO1007CP'){
     await page.locator('.coalbrook-rough').waitFor();
     assert.match(await page.locator('.coalbrook-rough').innerText(),/CO1201/);
-    assert.match(await page.locator('.coalbrook-rough').innerText(),/355,22/);
+    assert.match(await page.locator('.coalbrook-amount').innerText(),/355,22/);
    }
    await page.locator('.coalbrook-add').click();
    const added=await page.evaluate(()=>window.__coalbrookAdded);
@@ -91,6 +91,22 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   await page.locator('select[aria-label="04 · Article"]').selectOption('DO1007');
   await page.locator('select[aria-label="05 · Finition"]').selectOption('DO1007CP');
   const countBefore=await page.evaluate(()=>state.selected.length);
+  assert.match(await page.locator('.coalbrook-tap-total').innerText(),/355,22/);
+  const chromePhoto=rows.find(p=>p.reference==='DO1007CP').image;
+  const brassPhoto=rows.find(p=>p.reference==='DO1007BB').image;
+  const finishRoute=url=>[chromePhoto,brassPhoto].includes(url.href);
+  await page.route(finishRoute,route=>route.fulfill({contentType:'image/svg+xml',body:fixtureSvg}));
+  await page.setViewportSize({width:390,height:844});
+  await page.locator('select[aria-label="05 · Finition"]').selectOption('DO1007BB');
+  assert.match(await page.locator('.coalbrook-selected-finish').innerText(),/laiton brossé/i);
+  assert.match(await page.locator('.coalbrook-tap-total').innerText(),/427,09/);
+  assert.equal(await page.getByRole('link',{name:'Plan du corps CO1201 ↗'}).count(),1);
+  assert.equal(await page.getByRole('link',{name:'Plan coté / fiche fabricant ↗'}).count(),1);
+  await page.waitForFunction(url=>document.querySelector('.coalbrook-product-media img')?.src===url&&document.querySelector('.coalbrook-product-media img')?.naturalWidth>0,brassPhoto);
+  assert.equal(await page.locator('.coalbrook-modal-grid').evaluate(el=>el.scrollWidth<=el.clientWidth+1),true);
+  await page.setViewportSize({width:1440,height:950});
+  await page.locator('select[aria-label="05 · Finition"]').selectOption('DO1007CP');
+  assert.match(await page.locator('.coalbrook-tap-total').innerText(),/355,22/);
   await page.locator('.coalbrook-add').click();
   const actual=await page.evaluate(()=>state.selected.slice(-2).map(p=>({
     ref:p.reference,id:p.id,accessoryFor:p.accessoryFor||null,

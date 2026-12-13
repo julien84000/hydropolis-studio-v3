@@ -538,8 +538,21 @@ function show(rows,roomId,onAdd,initial){
    photos.end();
   }
   const d=make('div','coalbrook-product-description');
+  const tap=info.hierarchy[0]==='Robinetterie';
+  d.classList.toggle('coalbrook-tap-decision',tap);
   d.append(make('span','coalbrook-breadcrumb',info.hierarchy.join('  /  ')),make('h3','',p.designation||p.originalDescription||p.reference),
-    make('div','coalbrook-reference',p.reference),make('div','coalbrook-amount',fmt(Number(p.price))+' HT'+(furnitureTop?' · meuble seul':'')));
+    make('div','coalbrook-reference',p.reference));
+  if(tap){
+   d.append(make('p','coalbrook-selected-finish',T.finish(p)||'Finition non renseignée'));
+   const total=make('section','coalbrook-tap-total');
+   total.setAttribute('aria-label','Prix de la configuration');total.setAttribute('aria-live','polite');
+   const priced=!required.ref||rough&&Number(rough.price)>0;
+   total.append(make('span','coalbrook-total-label',required.ref?'Total public · robinetterie + corps':'Prix public'));
+   total.append(make('strong','coalbrook-amount',priced?fmt((Math.round(Number(p.price)*100)+Math.round(Number(rough?.price||0)*100))/100)+' HT':'Total à confirmer'));
+   if(!priced)add.disabled=true;
+   if(required.ref)total.append(make('small','','Robinetterie '+fmt(Number(p.price))+' HT'));
+   d.append(total);
+  }else d.append(make('div','coalbrook-amount',fmt(Number(p.price))+' HT'+(furnitureTop?' · meuble seul':'')));
   renderFurnitureTop(furnitureTop,p,d);
   if(chosenTop){
    const selectedPlan=chosenTop.top;
@@ -564,7 +577,7 @@ function show(rows,roomId,onAdd,initial){
   for(const [name,value] of [['Finition',T.finish(p)],['Référence',p.reference],['Prix source','EUR HT'],['Pages spécifications',info.specificationPages.length?info.specificationPages.join(', ')+' (tarif 2026)':'À indexer']]){
    const row=make('div');row.append(make('dt','',name),make('dd','',value));props.append(row);
   }
-  d.append(props);
+  if(!tap)d.append(props);
   const handleNote=mixed?make('div','coalbrook-handle-note','Poignée sélectionnée : '+mixed.handleLabel):null;
   if(handleNote){
    const palette=make('a','coalbrook-official-link','Nuancier officiel Coalescence');
@@ -574,10 +587,11 @@ function show(rows,roomId,onAdd,initial){
   const technical=make('div','coalbrook-technical-alert');
   const previousDocs=coalbrookPreviousMedia(p);
   const specLink=safeUrl(p.technicalSheetUrl||previousDocs?.technicalSheetUrl),guideLink=safeUrl(p.installationGuideUrl||previousDocs?.installationGuideUrl);
+  if(tap)technical.append(make('strong','','Plans et documents'));
   if(specLink){
-   const link=make('a','coalbrook-doc-link','Ouvrir la fiche technique PDF officielle');
+   const link=make('a','coalbrook-doc-link',tap?'Plan coté / fiche fabricant ↗':'Ouvrir la fiche technique PDF officielle');
    link.href=specLink;link.target='_blank';link.rel='noopener noreferrer';technical.append(link);
-  }else technical.append(make('span','','Fiche PDF individuelle indisponible sur la fiche produit officielle.'));
+  }else technical.append(make('span','',tap?'Pas de plan PDF individuel relié à cette référence.':'Fiche PDF individuelle indisponible sur la fiche produit officielle.'));
   if(guideLink){
    const guide=make('a','coalbrook-doc-link','Notice d’installation PDF');
    guide.href=guideLink;guide.target='_blank';guide.rel='noopener noreferrer';technical.append(guide);
@@ -587,9 +601,16 @@ function show(rows,roomId,onAdd,initial){
   if(required.ref){
    const box=make('div','coalbrook-rough');
    box.append(make('strong','','Corps encastré obligatoire · '+required.ref),
-    make('span','',rough?fmt(Number(rough.price))+' HT · ajouté en ligne liée':'Référence absente du catalogue : ajout bloqué'));
-   if(rough)box.append(make('b','', 'Total articles : '+fmt(Number(p.price)+Number(rough.price))+' HT'));
-   d.append(box);
+    make('span','',rough&&(!tap||Number(rough.price)>0)?fmt(Number(rough.price))+' HT · ajouté en ligne liée':'Référence ou prix à confirmer : ajout bloqué'));
+   if(rough&&!tap)box.append(make('b','', 'Total articles : '+fmt(Number(p.price)+Number(rough.price))+' HT'));
+   if(tap&&rough){
+    const href=safeUrl(rough.technicalSheetUrl);
+    if(href){
+     const link=make('a','coalbrook-doc-link','Plan du corps '+required.ref+' ↗');
+     link.href=href;link.target='_blank';link.rel='noopener noreferrer';box.append(link);
+    }
+   }
+   if(tap)technical.before(box);else d.append(box);
   }
   const url=safeUrl(bodyProduct?.manufacturerUrl||p.manufacturerUrl);
   let officialLink=null;
@@ -606,7 +627,7 @@ function show(rows,roomId,onAdd,initial){
   const p=selection;
   if(!p||addingTop)return;
   const required=roughFor(p,products),rough=required.product;
-  if(required.ref&&!rough||T.furnitureTops(p,products)?.required&&!chosenTop)return;
+  if(required.ref&&(!rough||T.classification(p)[0]==='Robinetterie'&&!(Number(rough.price)>0))||T.furnitureTops(p,products)?.required&&!chosenTop)return;
   if(!onAdd){alert('Aucune salle du projet cible.');return}
   const top=chosenTop,lighting=chosenLighting;
   try{

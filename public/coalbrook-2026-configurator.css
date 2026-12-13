@@ -107,3 +107,12 @@ body .coalbrook-launch[hidden]{display:none!important}
 @media(min-width:1051px){.coalbrook-furniture-modal{width:min(1230px,100%)}}
 .coalbrook-modal-foot .coalbrook-footer-total{font-size:12px;font-weight:700;color:#35444d}
 @media(max-height:520px){.coalbrook-modal-foot .coalbrook-footer-total{display:block}}
+
+/* Fiche de décision robinetterie : finition, total complet et documents. */
+.coalbrook-tap-decision{gap:12px}
+.coalbrook-selected-finish{align-self:start;margin:0;padding:4px 9px;border-radius:20px;background:#ece9e2;color:#39352e;font-size:12px;font-weight:650}
+.coalbrook-tap-total{display:grid;gap:3px;padding:12px 0;border-block:1px solid #e6e8ec}
+.coalbrook-total-label{font-size:11px;color:#4a535b;font-weight:750}
+.coalbrook-tap-total small{font-size:11px;color:#4b545b}
+.coalbrook-tap-decision .coalbrook-doc-link{color:#634920;text-decoration:underline;text-underline-offset:3px;font-size:12px;line-height:1.55}
+.coalbrook-tap-decision .coalbrook-technical-alert{border-radius:8px;font-size:12px}
