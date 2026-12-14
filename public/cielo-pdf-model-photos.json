@@ -38,5 +38,455 @@
     "pdfPage": 155,
     "printedPage": 154,
     "match": "model-only"
+  },
+  {
+    "reference": "OTVSK",
+    "collection": "Otis",
+    "image": "/cielo-pdf-models/otvsk.webp",
+    "pdfPage": 57,
+    "printedPage": 56,
+    "match": "model-only",
+    "pdfXref": 395,
+    "pdfBbox": [
+      33.35,
+      84.49,
+      209.77,
+      196.83
+    ]
+  },
+  {
+    "reference": "OTBS",
+    "collection": "Otis",
+    "image": "/cielo-pdf-models/otbs.webp",
+    "pdfPage": 58,
+    "printedPage": 57,
+    "match": "model-only",
+    "pdfXref": 399,
+    "pdfBbox": [
+      33.47,
+      84.49,
+      209.89,
+      196.83
+    ]
+  },
+  {
+    "reference": "OTVAK",
+    "collection": "Otis",
+    "image": "/cielo-pdf-models/otvak.webp",
+    "pdfPage": 59,
+    "printedPage": 58,
+    "match": "model-only",
+    "pdfXref": 403,
+    "pdfBbox": [
+      33.35,
+      84.49,
+      209.77,
+      196.83
+    ]
+  },
+  {
+    "reference": "RSE5",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/rse5.webp",
+    "pdfPage": 61,
+    "printedPage": 60,
+    "match": "model-only",
+    "pdfXref": 413,
+    "pdfBbox": [
+      45.05,
+      226.27,
+      96.73,
+      256.65
+    ]
+  },
+  {
+    "reference": "CSTR27",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/cstr27.webp",
+    "pdfPage": 61,
+    "printedPage": 60,
+    "match": "model-only",
+    "pdfXref": 411,
+    "pdfBbox": [
+      35.21,
+      436.03,
+      97.93,
+      499.35
+    ]
+  },
+  {
+    "reference": "CSB27",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/csb27.webp",
+    "pdfPage": 61,
+    "printedPage": 60,
+    "match": "model-only",
+    "pdfXref": 3773,
+    "pdfBbox": [
+      37.79,
+      517.99,
+      98.35,
+      578.55
+    ]
+  },
+  {
+    "reference": "CSR9027",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/csr9027.webp",
+    "pdfPage": 61,
+    "printedPage": 60,
+    "match": "model-only",
+    "pdfXref": 3775,
+    "pdfBbox": [
+      36.23,
+      610.81,
+      89.35,
+      663.87
+    ]
+  },
+  {
+    "reference": "ITFI",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/itfi.webp",
+    "pdfPage": 79,
+    "printedPage": 78,
+    "match": "model-only",
+    "pdfXref": 481,
+    "pdfBbox": [
+      22.67,
+      609.55,
+      71.71,
+      644.67
+    ]
+  },
+  {
+    "reference": "ITFREEP",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/itfreep.webp",
+    "pdfPage": 83,
+    "printedPage": 82,
+    "match": "model-only",
+    "pdfXref": 498,
+    "pdfBbox": [
+      36.47,
+      164.17,
+      94.81,
+      256.11
+    ]
+  },
+  {
+    "reference": "RSE4",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/rse4.webp",
+    "pdfPage": 105,
+    "printedPage": 104,
+    "match": "model-only",
+    "pdfXref": 583,
+    "pdfBbox": [
+      42.59,
+      365.59,
+      91.09,
+      408.81
+    ]
+  },
+  {
+    "reference": "BATA",
+    "collection": "Le Bacinelle",
+    "image": "/cielo-pdf-models/bata.webp",
+    "pdfPage": 156,
+    "printedPage": 155,
+    "match": "model-only",
+    "pdfXref": 3799,
+    "pdfBbox": [
+      35.93,
+      227.47,
+      100.87,
+      271.47
+    ]
+  },
+  {
+    "reference": "THSPDX",
+    "collection": "Theo",
+    "image": "/cielo-pdf-models/thspdx.webp",
+    "pdfPage": 233,
+    "printedPage": 232,
+    "match": "model-only",
+    "pdfXref": 1085,
+    "pdfBbox": [
+      32.63,
+      136.21,
+      150.37,
+      248.49
+    ]
+  },
+  {
+    "reference": "THSPSX",
+    "collection": "Theo",
+    "image": "/cielo-pdf-models/thspsx.webp",
+    "pdfPage": 233,
+    "printedPage": 232,
+    "match": "model-only",
+    "pdfXref": 1086,
+    "pdfBbox": [
+      32.63,
+      257.23,
+      150.37,
+      369.69
+    ]
+  },
+  {
+    "reference": "THSPR",
+    "collection": "Theo",
+    "image": "/cielo-pdf-models/thspr.webp",
+    "pdfPage": 233,
+    "printedPage": 232,
+    "match": "model-only",
+    "pdfXref": 1083,
+    "pdfBbox": [
+      32.57,
+      378.37,
+      150.25,
+      490.77
+    ]
+  },
+  {
+    "reference": "CALAT45",
+    "collection": "I Catini",
+    "image": "/cielo-pdf-models/calat45.webp",
+    "pdfPage": 281,
+    "printedPage": 280,
+    "match": "model-only",
+    "pdfXref": 1338,
+    "pdfBbox": [
+      33.29,
+      169.69,
+      105.91,
+      212.37
+    ]
+  },
+  {
+    "reference": "CALAO65",
+    "collection": "I Catini",
+    "image": "/cielo-pdf-models/calao65.webp",
+    "pdfPage": 281,
+    "printedPage": 280,
+    "match": "model-only",
+    "pdfXref": 1340,
+    "pdfBbox": [
+      33.29,
+      441.73,
+      105.91,
+      484.35
+    ]
+  },
+  {
+    "reference": "CAVSK",
+    "collection": "I Catini",
+    "image": "/cielo-pdf-models/cavsk.webp",
+    "pdfPage": 283,
+    "printedPage": 282,
+    "match": "model-only",
+    "pdfXref": 1347,
+    "pdfBbox": [
+      33.29,
+      81.67,
+      209.83,
+      193.95
+    ]
+  },
+  {
+    "reference": "CABS",
+    "collection": "I Catini",
+    "image": "/cielo-pdf-models/cabs.webp",
+    "pdfPage": 284,
+    "printedPage": 283,
+    "match": "model-only",
+    "pdfXref": 1351,
+    "pdfBbox": [
+      32.93,
+      81.67,
+      209.47,
+      193.95
+    ]
+  },
+  {
+    "reference": "PDCA106",
+    "collection": "I Catini",
+    "image": "/cielo-pdf-models/pdca106.webp",
+    "pdfPage": 291,
+    "printedPage": 290,
+    "match": "model-only",
+    "pdfXref": 1379,
+    "pdfBbox": [
+      32.69,
+      96.61,
+      128.35,
+      181.29
+    ]
+  },
+  {
+    "reference": "CASPO",
+    "collection": "I Catini",
+    "image": "/cielo-pdf-models/caspo.webp",
+    "pdfPage": 307,
+    "printedPage": 306,
+    "match": "model-only",
+    "pdfXref": 1441,
+    "pdfBbox": [
+      33.53,
+      294.13,
+      192.91,
+      389.55
+    ]
+  },
+  {
+    "reference": "FEBAT",
+    "collection": "Arcadia",
+    "image": "/cielo-pdf-models/febat.webp",
+    "pdfPage": 449,
+    "printedPage": 448,
+    "match": "model-only",
+    "pdfXref": 2010,
+    "pdfBbox": [
+      29.69,
+      128.17,
+      130.69,
+      212.61
+    ]
+  },
+  {
+    "reference": "DABAT",
+    "collection": "Arcadia",
+    "image": "/cielo-pdf-models/dabat.webp",
+    "pdfPage": 450,
+    "printedPage": 449,
+    "match": "model-only",
+    "pdfXref": 2014,
+    "pdfBbox": [
+      28.97,
+      124.87,
+      141.49,
+      201.15
+    ]
+  },
+  {
+    "reference": "SPZIPGSXC",
+    "collection": "Arcadia",
+    "image": "/cielo-pdf-models/spzipgsxc.webp",
+    "pdfPage": 451,
+    "printedPage": 450,
+    "match": "model-only",
+    "pdfXref": 2020,
+    "pdfBbox": [
+      33.59,
+      438.67,
+      80.17,
+      527.49
+    ]
+  },
+  {
+    "reference": "SPALX",
+    "collection": "Arcadia",
+    "image": "/cielo-pdf-models/spalx.webp",
+    "pdfPage": 451,
+    "printedPage": 450,
+    "match": "model-only",
+    "pdfXref": 2022,
+    "pdfBbox": [
+      33.59,
+      537.73,
+      80.17,
+      626.55
+    ]
+  },
+  {
+    "reference": "SPLUQLSX",
+    "collection": "Arcadia",
+    "image": "/cielo-pdf-models/spluqlsx.webp",
+    "pdfPage": 452,
+    "printedPage": 451,
+    "match": "model-only",
+    "pdfXref": 2030,
+    "pdfBbox": [
+      33.71,
+      173.35,
+      80.29,
+      218.01
+    ]
+  },
+  {
+    "reference": "SPELSCL",
+    "collection": "Arcadia",
+    "image": "/cielo-pdf-models/spelscl.webp",
+    "pdfPage": 453,
+    "printedPage": 452,
+    "match": "model-only",
+    "pdfXref": 2040,
+    "pdfBbox": [
+      27.71,
+      486.79,
+      74.23,
+      575.55
+    ]
+  },
+  {
+    "reference": "SPSB",
+    "collection": "Arcadia",
+    "image": "/cielo-pdf-models/spsb.webp",
+    "pdfPage": 454,
+    "printedPage": 453,
+    "match": "model-only",
+    "pdfXref": 2046,
+    "pdfBbox": [
+      24.29,
+      254.83,
+      82.51,
+      306.87
+    ]
+  },
+  {
+    "reference": "SPPAN",
+    "collection": "Arcadia",
+    "image": "/cielo-pdf-models/sppan.webp",
+    "pdfPage": 455,
+    "printedPage": 454,
+    "match": "model-only",
+    "pdfXref": 2055,
+    "pdfBbox": [
+      40.43,
+      144.01,
+      103.09,
+      256.77
+    ]
+  },
+  {
+    "reference": "ACDIM",
+    "collection": "Accessori",
+    "image": "/cielo-pdf-models/acdim.webp",
+    "pdfPage": 486,
+    "printedPage": 485,
+    "match": "model-only",
+    "pdfXref": 2225,
+    "pdfBbox": [
+      40.79,
+      157.27,
+      88.99,
+      221.55
+    ]
+  },
+  {
+    "reference": "MRLAR",
+    "collection": "Mare",
+    "image": "/cielo-pdf-models/mrlar.webp",
+    "pdfPage": 499,
+    "printedPage": 498,
+    "match": "model-only",
+    "pdfXref": 2322,
+    "pdfBbox": [
+      31.97,
+      150.91,
+      125.47,
+      203.01
+    ]
   }
 ]
