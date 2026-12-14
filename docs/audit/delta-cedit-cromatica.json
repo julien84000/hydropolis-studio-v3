@@ -1,0 +1,402 @@
+{
+  "brand": "CEDIT",
+  "collection": "Cromatica",
+  "sources": {
+    "manufacturer": "https://www.florim.com/fr/entreprise/brand/cedit/auteurs/formafantasma-andrea-trimarchi-simone-farresin",
+    "technical": "https://florim-cdn.thron.com/api/v1/content-delivery/shares/rf8vac/contents/d831c71b-e6de-46ed-828a-23d71b9004d1/pdf/libro_autore_cromatica_fr.pdf",
+    "printed_pages": "116–117, tableaux formats et finitions",
+    "studio": "public/catalog_cedit.json.gz"
+  },
+  "counts": {
+    "studio_distinct": 50,
+    "confirmed_exact_distinct": 38,
+    "still_open": 12,
+    "manufacturer_assembly_codes_not_counted": 4,
+    "matching_image_filename": 38,
+    "verified_exact_image_contents": 0
+  },
+  "rows": [
+    {
+      "sku": "757466",
+      "format": "120x240",
+      "finish": "brillant",
+      "color": "BIANCO",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757467",
+      "format": "120x240",
+      "finish": "brillant",
+      "color": "GRIGIO",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757468",
+      "format": "120x240",
+      "finish": "brillant",
+      "color": "ROSA",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757469",
+      "format": "120x240",
+      "finish": "brillant",
+      "color": "VERDE",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757470",
+      "format": "120x240",
+      "finish": "brillant",
+      "color": "OPALE",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757471",
+      "format": "120x240",
+      "finish": "brillant",
+      "color": "COBALTO",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757472",
+      "format": "120x240",
+      "finish": "mat",
+      "color": "BIANCO",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757473",
+      "format": "120x240",
+      "finish": "mat",
+      "color": "GRIGIO",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757474",
+      "format": "120x240",
+      "finish": "mat",
+      "color": "ROSA",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757475",
+      "format": "120x240",
+      "finish": "mat",
+      "color": "VERDE",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757476",
+      "format": "120x240",
+      "finish": "mat",
+      "color": "OPALE",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757477",
+      "format": "120x240",
+      "finish": "mat",
+      "color": "COBALTO",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757482",
+      "format": "12x24",
+      "finish": "brillant",
+      "color": "BIANCO",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757483",
+      "format": "12x24",
+      "finish": "brillant",
+      "color": "GRIGIO",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757484",
+      "format": "12x24",
+      "finish": "brillant",
+      "color": "ROSA",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757485",
+      "format": "12x24",
+      "finish": "brillant",
+      "color": "VERDE",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757486",
+      "format": "12x24",
+      "finish": "brillant",
+      "color": "OPALE",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757487",
+      "format": "12x24",
+      "finish": "brillant",
+      "color": "COBALTO",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757488",
+      "format": "12x24",
+      "finish": "mat",
+      "color": "BIANCO",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757489",
+      "format": "12x24",
+      "finish": "mat",
+      "color": "GRIGIO",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757490",
+      "format": "12x24",
+      "finish": "mat",
+      "color": "ROSA",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757491",
+      "format": "12x24",
+      "finish": "mat",
+      "color": "VERDE",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757492",
+      "format": "12x24",
+      "finish": "mat",
+      "color": "OPALE",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757493",
+      "format": "12x24",
+      "finish": "mat",
+      "color": "COBALTO",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757494",
+      "format": "6x24",
+      "finish": "brillant",
+      "color": "BIANCO",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757495",
+      "format": "6x24",
+      "finish": "brillant",
+      "color": "GRIGIO",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757496",
+      "format": "6x24",
+      "finish": "brillant",
+      "color": "ROSA",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757497",
+      "format": "6x24",
+      "finish": "brillant",
+      "color": "VERDE",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757498",
+      "format": "6x24",
+      "finish": "brillant",
+      "color": "OPALE",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757499",
+      "format": "6x24",
+      "finish": "brillant",
+      "color": "COBALTO",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757500",
+      "format": "6x24",
+      "finish": "mat",
+      "color": "BIANCO",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757501",
+      "format": "6x24",
+      "finish": "mat",
+      "color": "GRIGIO",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757502",
+      "format": "6x24",
+      "finish": "mat",
+      "color": "ROSA",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757503",
+      "format": "6x24",
+      "finish": "mat",
+      "color": "VERDE",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757504",
+      "format": "6x24",
+      "finish": "mat",
+      "color": "OPALE",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757505",
+      "format": "6x24",
+      "finish": "mat",
+      "color": "COBALTO",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757479",
+      "format": "120x120",
+      "finish": "brillant",
+      "color": "CENERE",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    },
+    {
+      "sku": "757481",
+      "format": "120x120",
+      "finish": "mat",
+      "color": "CENERE",
+      "media_filename_sku": true,
+      "thickness_mm": 6
+    }
+  ],
+  "open": [
+    {
+      "sku": "757506",
+      "designation": "CROMATICA BIANCO ROSA A GLO 120X240 6MM",
+      "imagePresent": false
+    },
+    {
+      "sku": "757507",
+      "designation": "CROMATICA BIANCO ROSA B GLO 120X240 6MM",
+      "imagePresent": false
+    },
+    {
+      "sku": "757508",
+      "designation": "CROMATICA BIANCO ROSA C GLO 120X240 6MM",
+      "imagePresent": false
+    },
+    {
+      "sku": "757509",
+      "designation": "CROMATICA GRIGIO VERDE A GLO 120X240 6MM",
+      "imagePresent": false
+    },
+    {
+      "sku": "757511",
+      "designation": "CROMATICA GRIGIO VERDE B GLO 120X240 6MM",
+      "imagePresent": false
+    },
+    {
+      "sku": "757512",
+      "designation": "CROMATICA GRIGIO VERDE C GLO 120X240 6MM",
+      "imagePresent": false
+    },
+    {
+      "sku": "757513",
+      "designation": "CROMATICA BIANCO ROSA A MAT 120X240 6MM",
+      "imagePresent": false
+    },
+    {
+      "sku": "757514",
+      "designation": "CROMATICA BIANCO ROSA B MAT 120X240 6MM",
+      "imagePresent": false
+    },
+    {
+      "sku": "757515",
+      "designation": "CROMATICA BIANCO ROSA C MAT 120X240 6MM",
+      "imagePresent": false
+    },
+    {
+      "sku": "757516",
+      "designation": "CROMATICA GRIGIO VERDE A MAT 120X240 6MM",
+      "imagePresent": false
+    },
+    {
+      "sku": "757517",
+      "designation": "CROMATICA GRIGIO VERDE B MAT 120X240 6MM",
+      "imagePresent": false
+    },
+    {
+      "sku": "757518",
+      "designation": "CROMATICA GRIGIO VERDE C MAT 120X240 6MM",
+      "imagePresent": false
+    }
+  ],
+  "assemblies": {
+    "source_skus": [
+      "9000196",
+      "9000197",
+      "9000198",
+      "9000199"
+    ],
+    "note": "Codes des compositions Gradiente 360 × 240, pas équivalents prouvés aux 12 panneaux unitaires 120 × 240 lettres A/B/C en Studio. Ne pas propager le code ou l’image collective à un panneau."
+  },
+  "media": "Les 38 codes validés possèdent un lien CDN avec leur code dans le nom. Aucun contrôle du rendu réel par référence. Les 12 panneaux ouverts sont sans URL dans le snapshot.",
+  "style": {
+    "declared": "Formafantasma / CEDIT : travail de la couleur et de la composition.",
+    "studio": "Contemporain chromatique et graphique ; transitions de couleur et grands aplats modulaires. Pas d’attribution à une époque historique."
+  },
+  "exclusions": "Les codes 757927 à 757932 mentionnés dans des compositions de la brochure ne sont pas joints à ces lignes ; le relevé ne prouve ni disponibilité, ni classe R. Ne pas transformer la fiche de collection en PDF par SKU.",
+  "tests": "Assertions : format, couleur, 6 mm et finition concordent pour les 38 SKU, 50 uniques dans le snapshot, disjoints de la collection Florim SensiEtna. Six tests existants du configurateur Florim/CEDIT réussis dans le même instantané."
+}
