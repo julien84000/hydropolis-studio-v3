@@ -1,0 +1,23 @@
+# Audit stylistique des produits : formes et références historiques
+
+Deux relevés séparés : **style déclaré par le fabricant** (avec lien) et **style lu par Studio** (avec indices visibles, source visuelle et confiance). Distinguer inspiration revendiquée, rapprochement visuel et date réelle. Une création récente peut être d’inspiration Art déco ; l’année dans un nom de gamme ne date pas la pièce vendue.
+
+## Grille de lecture
+- **Art nouveau / Liberty / 1890–1914 environ** : courbes continues nerveuses ou enveloppantes, motifs végétaux, asymétrie intégrée ; une forme arrondie n’est pas suffisante. Voir le [V&A](https://www.vam.ac.uk/collections/art-nouveau), dont les [variantes géométriques](https://www.vam.ac.uk/articles/art-nouveau-an-international-style).
+- **Art déco / années 1920–1930** : symétrie, ressauts, stries/rayons, facettes ou angles assumés, géométrie ornementale. Ne pas confondre avec n’importe quel objet carré ni avec la sobriété moderniste. Voir le [V&A](https://www.vam.ac.uk/articles/art-deco-in-the-home) et le [Met](https://www.metmuseum.org/essays/design-1925-50).
+- **Classique et néoclassique** : axes et proportions ordonnés, profils moulurés, petits socles, détails d’architecture ou ornement retenu ; ne pas assimiler toute poignée à croisillon au même courant.
+- **Industriel / d’inspiration atelier** : commandes de machine (volant, moletage fonctionnel), tubes et assemblages lisibles, volumes d’organe mécanique. Un seul bouton moleté ou le noir mat ne suffit pas. C’est un registre formel, pas une date.
+- **Modernisme / années 1920–1950** : formes fonctionnelles simples, structure lisible, surfaces peu ornées ; à distinguer d’un minimalisme contemporain sans filiation attestée.
+- **Rétro 1950–1970, contemporain minimal, contemporain organique** : distinguer rondeurs et accents ludiques, réduction des détails, et continuité sculpturale des formes. Ne proposer une décennie précise que si le dessin et la documentation le justifient.
+
+## Premiers cas d’application
+| Cible | Lecture Studio et indices | Décision |
+|---|---|---|
+| [Lefroy Brooks TH 1044](https://uk.lefroybrooks.com/ten-ten-bath-shower-mixers/th-1044) | Volants de commande mécaniques + tuyaux d’alimentation visibles sur pieds : évocation d’atelier. L’[histoire fabricant](https://uk.lefroybrooks.com/our-story/) corrobore le registre Ten Ten. | Industriel, confiance forte. Ne pas réutiliser le trait « volant » pour la variante TL à leviers. |
+| [Sbordoni Neoclassica](https://www.sbordoniceramica.com/en/neoclassica.html) | Sur l’exemple de lavabo illustré : contours ordonnés et corps aux lignes tendues ; le texte situe le dessin dans les années 1930 et confirme l’Art déco, malgré le nom. | Art déco, déclaré et cohérent ; rattacher les dimensions à la référence, pas à ce style. |
+| [Sbordoni Palladio](https://www.sbordoniceramica.com/en/palladio.html) | Courbes de console et transitions adoucies sur les visuels fabricant ; la page confirme Liberty italien. Gamme dessinée dans les années 1940, inspiration antérieure. | Art nouveau / Liberty : distinguer date du dessin et style. |
+| [Sbordoni Michelangelo](https://www.sbordoniceramica.com/en/michelangelo.html) | Console à plan de marbre et vasque carrée sur l’exemple illustré : matériau traditionnel + angles nets. | Classique revisité, lecture plausible ; « marbre » ne justifie pas Art déco. |
+| [Nicolazzi New Olympus](https://www.nicolazzi.it/en/categoria-prodotto/modern/new-olympus/) | Volumes sobres avec un détail tactile moleté ; pas de faisceau d’indices mécaniques suffisant. | Minimaliste contemporain ; « moleté » comme détail, pas « industriel » automatique. |
+| [41zero42 Futura, T White / Grid White](https://www.41zero42.com/wp-content/uploads/cataloghi/41zero42_FUTURA_CATALOGUE.pdf#page=6) | Motifs géométriques répétitifs distincts même au sein d’une collection : trame régulière vs composition en T. | « Géométrique » par décor ; motif seul insuffisant pour Art déco ou une période. |
+
+Pour chaque produit : indice observé (forme, commande, profil, motif, ornement, texture), source produit et périmètre (modèle / décor / finition), attribution principale et secondaire si pertinente, justification courte, confiance forte / plausible / non classé. Exiger un faisceau de traces, pas la seule photo d’ambiance ni une désignation. Les traits source collection ne se propagent aux modèles qu’à titre de contexte ; les ensembles mixtes et références sans vue exploitable restent à qualifier. Les contraintes (R10, format, pose, percement et finition réelle) restent des champs techniques vérifiés, jamais déduits d’un style.
