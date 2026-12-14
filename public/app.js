@@ -3941,6 +3941,28 @@ function renderQuoteEditor(){
   };
 }
 
+let clouEstimateMode="standard";
+let clouLastEstimate={key:"",promise:null};
+function renderClouPurchaseEstimate(){
+ const old=document.getElementById("clouPurchaseEstimate");
+ const items=(state.selected||[]).filter(p=>p?.manufacturer==="Clou"&&isRealSelectedProduct(p)).map(p=>({reference:p.reference,quantity:itemQuantity(p)}));
+ if(!items.length||cloud.user?.role!=="admin"||!cloud.token){old?.remove();clouLastEstimate={key:"",promise:null};clouEstimateMode="standard";return;}
+ const target=$("#marginByManufacturer");if(!target)return;
+ const box=document.createElement("section");box.id="clouPurchaseEstimate";box.className="margin-kpi";
+ const label=document.createElement("label");label.textContent="Clou · estimation achat réservée à l’administration ";
+ const mode=document.createElement("select");for(const [v,t] of [["standard","Standard"],["exposition","Exposition"]]){const opt=document.createElement("option");opt.value=v;opt.textContent=t;mode.append(opt);}mode.value=clouEstimateMode;label.append(mode);box.append(label);
+ const msg=document.createElement("p");msg.setAttribute("role","status");msg.textContent="Calcul sur les références et quantités sélectionnées…";box.append(msg);
+ if(old)old.replaceWith(box);else target.before(box);
+ mode.onchange=()=>{clouEstimateMode=mode.value;renderClouPurchaseEstimate();};
+ const key=JSON.stringify([cloud.token,cloud.currentProjectId,clouEstimateMode,items]);
+ if(clouLastEstimate.key!==key){clouLastEstimate={key,promise:authRequest("/api/clou/purchase-estimate",{method:"POST",body:JSON.stringify({items,mode:clouEstimateMode})}).catch(e=>({status:e?.status===503?"not-configured":"error"}))};}
+ clouLastEstimate.promise.then(r=>{if(!box.isConnected||clouLastEstimate.key!==key)return;
+ msg.textContent=r.status==="estimated"?"Achat Clou : "+euro(r.netPurchase)+" HT · port fournisseur estimé : "+euro(r.estimatedFreight)+" HT."
+ :r.status==="review"?"Achat Clou : "+euro(r.netPurchase)+" HT · cas de port à confirmer."
+ :r.status==="not-configured"?"Conditions privées Clou non activées."
+ :"Estimation Clou indisponible.";
+ });
+}
 function renderMarginDashboard(){
   const root=$("#view-margin"); if(!root)return;
   const cd=$("#clientDiscount"), vat=$("#quoteVatRate"), ship=$("#shippingFee"), supplierShip=$("#supplierShippingFee");
@@ -3990,12 +4012,14 @@ function renderMarginDashboard(){
     <div class="margin-kpi highlight"><span>Marge brute après port fournisseur automatique</span><strong>${f.marazziMissingCosts?"Non calculée":euro(f.margin)+" HT"}</strong>${f.marazziMissingCosts?"":`<small>Taux de marque ${f.marginOnSales.toLocaleString("fr-FR",{maximumFractionDigits:1})}% · taux de marge ${f.marginOnCost.toLocaleString("fr-FR",{maximumFractionDigits:1})}%</small>`}</div>`;
 
   renderTileFreight(f.tileTransport);
+  renderClouPurchaseEstimate();
   const warn=$("#marginWarning");
   if(warn){
     const missing=makers.filter(m=>m!=="Marazzi"&&supplierDiscountRate(m)===0);
     const radawayPending=(state.selected||[]).filter(p=>p?.manufacturer==='Radaway'&&p.radawayPendingQuote).length;
     warn.innerHTML=(missing.length?`<b>À compléter :</b> remise fournisseur non renseignée pour ${missing.join(", ")}. `:"")+
       (f.negotiatedFreight.naxaniFreightPending?`<b>Port Naxani à confirmer :</b> le mémo indique simultanément « franco 1 000 € » et « si &gt; 1 000 € : 55 €/65 € ». Le miroir seul est indiqué à 75 €. Aucun port Naxani automatique calculé. `:""); 
+    if(makers.includes("Clou"))warn.innerHTML+="<b>Clou :</b> l’estimation d’achat et de port Clou est séparée ; elle n’est pas incluse dans les totaux de marge ci-dessus. ";
     if(f.marazziMissingCosts)warn.innerHTML+='<b>Marazzi :</b> prix net fournisseur indisponible pour certaines références ; marge non calculée. ';
     if(makers.includes("Treemme")&&treemmePurchaseTerms?.token!==cloud.token&&state.commercial?.supplierDiscounts?.Treemme==null)warn.innerHTML+="<b>Treemme :</b> remise d’achat non renseignée ; marge à vérifier. ";
     if(makers.includes("Alpi")&&!alpiConditions)warn.innerHTML+="<b>Alpi :</b> conditions d’achat non activées ; le transport fournisseur n’est pas calculé. ";
