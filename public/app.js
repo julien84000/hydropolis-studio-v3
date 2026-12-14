@@ -2310,6 +2310,7 @@ function renderCatalog(){
    const florimLauncher=florimActive?`<section class="galassia-launcher"><div><span class="eyebrow">FLORIM / CEDIT · CONFIGURATEUR VISUEL</span><h3>Explorer les collections Florim et CEDIT</h3><p>Par effet ou par collection · tarifs fabricant 2027.</p></div><button type="button" class="florim-open">Ouvrir le configurateur</button></section>`:"";
    const zero42Active=fs.manufacturer==="41zero42"||(!fs.manufacturer&&/^41zero42\b/i.test(String(q).trim()));
    const zero42Launcher=zero42Active?`<section class="galassia-launcher"><div><span class="eyebrow">41ZERO42 · CONFIGURATEUR VISUEL</span><h3>Explorer les collections 41zero42</h3><p>31 collections photographiées · formats, décors et conditionnement · tarif janvier 2027.</p></div><button type="button" class="zero42-open">Voir les collections</button></section>`:"";
+   const clouLauncher=(fs.manufacturer==='Clou'||(!fs.manufacturer&&/^clou\b/i.test(String(q).trim())))?'<section class="galassia-launcher"><div><span class="eyebrow">CLOU · TARIF 2027</span><h3>Explorer les familles Clou</h3></div><button type="button" class="clou-open">Configurer Clou</button></section>':"";
    const carrodrainLauncher=(/^Carrodrain$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^carrodrain\b/i.test(String(q).trim())))?`<section class="galassia-launcher"><div><span class="eyebrow">CARRODRAIN · CONFIGURATEUR</span><h3>Choisir un caniveau Carrodrain</h3><p>Famille → modèle → LOW/PRO → longueur → finition. Le corps et le siphon sont inclus dans le kit.</p></div><button type="button" class="carrodrain-open">Configurer Carrodrain</button></section>`:"";
    const treemmeActive=fs.manufacturer==="Treemme"||(!fs.manufacturer&&/^treemme\b/i.test(String(q).trim()));
    const treemmeLauncher=treemmeActive?`<section class="galassia-launcher treemme-launcher"><div><span class="eyebrow">TREEMME · CONFIGURATEUR</span><h3>Explorer les collections Treemme</h3><p>Catalogue général et sélection inox 2026. Vérifiez la finition, les options et les corps avant d’ajouter au devis.</p></div><button type="button" class="treemme-open">Configurer Treemme</button></section>`:"";
@@ -2344,7 +2345,8 @@ function renderCatalog(){
      '<div><span class="eyebrow">RECOR · CATALOGUE 2026</span><h3>Configurer les baignoires Recor</h3>'+
      '<p>Famille → modèle → dimensions → pieds → couleur RAL ou matière → vidage. Photos et plans techniques officiels.</p></div>'+
      '<button class="btn primary recor-explorer-open" type="button">Explorer les collections Recor</button></section>':'';
-   results.innerHTML=carrodrainLauncher+fioraneseLauncher+marazziLauncher+florimLauncher+zero42Launcher+treemmeLauncher+recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+alpiLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||`<div class="empty">Aucun résultat.</div>`);
+   results.innerHTML=clouLauncher+carrodrainLauncher+fioraneseLauncher+marazziLauncher+florimLauncher+zero42Launcher+treemmeLauncher+recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+alpiLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||`<div class="empty">Aucun résultat.</div>`);
+   results.querySelector(".clou-open")?.addEventListener("click",()=>window.HydroClouConfigurator?.open(CATALOG.filter(p=>p.manufacturer==="Clou"),p=>addCatalogProduct(p.reference,$("#targetRoom")?.value||state.rooms[0]?.id||"",productKey(p)),reference=>authRequest("/api/clou/media?ref="+encodeURIComponent(reference))));
    results.querySelector(".carrodrain-open")?.addEventListener("click",()=>window.HydroCarrodrainConfigurator?.open({manufacturer:"Carrodrain"},$("#targetRoom")?.value||state.rooms[0]?.id||"").catch(e=>toast(e.message)));
    results.querySelector(".fioranese-open")?.addEventListener("click",()=>launchFlorim(null,$("#targetRoom")?.value||state.rooms[0]?.id||"","Fioranese"));
    results.querySelector(".marazzi-open")?.addEventListener("click",()=>launchFlorim(null,$("#targetRoom")?.value||state.rooms[0]?.id||"","Marazzi"));
@@ -3939,6 +3941,28 @@ function renderQuoteEditor(){
   };
 }
 
+let clouEstimateMode="standard";
+let clouLastEstimate={key:"",promise:null};
+function renderClouPurchaseEstimate(){
+ const old=document.getElementById("clouPurchaseEstimate");
+ const items=(state.selected||[]).filter(p=>p?.manufacturer==="Clou"&&isRealSelectedProduct(p)).map(p=>({reference:p.reference,quantity:itemQuantity(p)}));
+ if(!items.length||cloud.user?.role!=="admin"||!cloud.token){old?.remove();clouLastEstimate={key:"",promise:null};clouEstimateMode="standard";return;}
+ const target=$("#marginByManufacturer");if(!target)return;
+ const box=document.createElement("section");box.id="clouPurchaseEstimate";box.className="margin-kpi";
+ const label=document.createElement("label");label.textContent="Clou · estimation achat réservée à l’administration ";
+ const mode=document.createElement("select");for(const [v,t] of [["standard","Standard"],["exposition","Exposition"]]){const opt=document.createElement("option");opt.value=v;opt.textContent=t;mode.append(opt);}mode.value=clouEstimateMode;label.append(mode);box.append(label);
+ const msg=document.createElement("p");msg.setAttribute("role","status");msg.textContent="Calcul sur les références et quantités sélectionnées…";box.append(msg);
+ if(old)old.replaceWith(box);else target.before(box);
+ mode.onchange=()=>{clouEstimateMode=mode.value;renderClouPurchaseEstimate();};
+ const key=JSON.stringify([cloud.token,cloud.currentProjectId,clouEstimateMode,items]);
+ if(clouLastEstimate.key!==key){clouLastEstimate={key,promise:authRequest("/api/clou/purchase-estimate",{method:"POST",body:JSON.stringify({items,mode:clouEstimateMode})}).catch(e=>({status:e?.status===503?"not-configured":"error"}))};}
+ clouLastEstimate.promise.then(r=>{if(!box.isConnected||clouLastEstimate.key!==key)return;
+ msg.textContent=r.status==="estimated"?"Achat Clou : "+euro(r.netPurchase)+" HT · port fournisseur estimé : "+euro(r.estimatedFreight)+" HT."
+ :r.status==="review"?"Achat Clou : "+euro(r.netPurchase)+" HT · cas de port à confirmer."
+ :r.status==="not-configured"?"Conditions privées Clou non activées."
+ :"Estimation Clou indisponible.";
+ });
+}
 function renderMarginDashboard(){
   const root=$("#view-margin"); if(!root)return;
   const cd=$("#clientDiscount"), vat=$("#quoteVatRate"), ship=$("#shippingFee"), supplierShip=$("#supplierShippingFee");
@@ -3979,21 +4003,24 @@ function renderMarginDashboard(){
   }
   const f=projectFinancials();
   const k=$("#marginKpis");
+  const clouSeparate=makers.includes("Clou");
   if(k) k.innerHTML=`
     <div class="margin-kpi"><span>Tarif public projet</span><strong>${euro(f.list)} HT</strong></div>
     <div class="margin-kpi"><span>Vente produits après remises</span><strong>${euro(f.productsNet)} HT</strong><small>Remise globale + éventuelles remises article</small></div>
     <div class="margin-kpi"><span>Frais de port facturés</span><strong>${euro(f.shipping)} HT</strong><small>Ajoutés au devis</small></div>
     <div class="margin-kpi"><span>Port fournisseur</span><strong>${euro(f.supplierShipping)} HT</strong><small>${f.negotiatedSupplierShipping?`${euro(f.negotiatedSupplierShipping)} HT de port négocié déduit de la marge · `:""}${f.recorSupplierShipping?`${euro(f.recorSupplierShipping)} HT Recor · `:""}port manuel séparé</small></div>
-    <div class="margin-kpi"><span>Coût d'achat produits</span><strong>${f.marazziMissingCosts?"Non calculé":euro(f.purchaseProducts)+" HT"}</strong></div>
-    <div class="margin-kpi highlight"><span>Marge brute après port fournisseur automatique</span><strong>${f.marazziMissingCosts?"Non calculée":euro(f.margin)+" HT"}</strong>${f.marazziMissingCosts?"":`<small>Taux de marque ${f.marginOnSales.toLocaleString("fr-FR",{maximumFractionDigits:1})}% · taux de marge ${f.marginOnCost.toLocaleString("fr-FR",{maximumFractionDigits:1})}%</small>`}</div>`;
+    <div class="margin-kpi"><span>Coût d'achat produits</span><strong>${(f.marazziMissingCosts||clouSeparate)?"Non calculé ici":euro(f.purchaseProducts)+" HT"}</strong></div>
+    <div class="margin-kpi highlight"><span>Marge brute après port fournisseur automatique</span><strong>${(f.marazziMissingCosts||clouSeparate)?"Non calculée ici":euro(f.margin)+" HT"}</strong>${(f.marazziMissingCosts||clouSeparate)?"":`<small>Taux de marque ${f.marginOnSales.toLocaleString("fr-FR",{maximumFractionDigits:1})}% · taux de marge ${f.marginOnCost.toLocaleString("fr-FR",{maximumFractionDigits:1})}%</small>`}</div>`;
 
   renderTileFreight(f.tileTransport);
+  renderClouPurchaseEstimate();
   const warn=$("#marginWarning");
   if(warn){
-    const missing=makers.filter(m=>m!=="Marazzi"&&supplierDiscountRate(m)===0);
+    const missing=makers.filter(m=>m!=="Clou"&&m!=="Marazzi"&&supplierDiscountRate(m)===0);
     const radawayPending=(state.selected||[]).filter(p=>p?.manufacturer==='Radaway'&&p.radawayPendingQuote).length;
     warn.innerHTML=(missing.length?`<b>À compléter :</b> remise fournisseur non renseignée pour ${missing.join(", ")}. `:"")+
       (f.negotiatedFreight.naxaniFreightPending?`<b>Port Naxani à confirmer :</b> le mémo indique simultanément « franco 1 000 € » et « si &gt; 1 000 € : 55 €/65 € ». Le miroir seul est indiqué à 75 €. Aucun port Naxani automatique calculé. `:""); 
+    if(makers.includes("Clou"))warn.innerHTML+="<b>Clou :</b> l’estimation d’achat et de port Clou est séparée ; elle n’est pas incluse dans les totaux de marge ci-dessus. ";
     if(f.marazziMissingCosts)warn.innerHTML+='<b>Marazzi :</b> prix net fournisseur indisponible pour certaines références ; marge non calculée. ';
     if(makers.includes("Treemme")&&treemmePurchaseTerms?.token!==cloud.token&&state.commercial?.supplierDiscounts?.Treemme==null)warn.innerHTML+="<b>Treemme :</b> remise d’achat non renseignée ; marge à vérifier. ";
     if(makers.includes("Alpi")&&!alpiConditions)warn.innerHTML+="<b>Alpi :</b> conditions d’achat non activées ; le transport fournisseur n’est pas calculé. ";
@@ -4013,8 +4040,8 @@ function renderMarginDashboard(){
       const carrier=f.negotiatedFreight.byManufacturer?.[m]?.freightHT||0;
       const mg=sale-cost-carrier;
       const tm=sale?mg/sale*100:0;
-      const pending=m==="Marazzi"&&ps.some(p=>marazziNet(p)===null);
-      const purchaseLabel=m==="Marazzi"?"Net par référence":isFlorimManufacturer(m)&&new Set(ps.map(purchaseDiscountFor)).size>1?[...new Set(ps.map(purchaseDiscountFor))].sort((a,b)=>a-b).map(r=>r+" %").join(" / "):isFlorimManufacturer(m)?(ps[0]?purchaseDiscountFor(ps[0]):supplierDiscountRate(m))+" %":m==="Hotbath"?`${supplierDiscountRate(m).toLocaleString("fr-FR",{maximumFractionDigits:1})}% · Archie 55%`:m==="Recor"?"Net fourni · coeff. public 2,6":`${supplierDiscountRate(m).toLocaleString("fr-FR",{maximumFractionDigits:1})}%`;
+      const pending=m==="Clou"||(m==="Marazzi"&&ps.some(p=>marazziNet(p)===null));
+      const purchaseLabel=m==="Clou"?"Estimation privée séparée":m==="Marazzi"?"Net par référence":isFlorimManufacturer(m)&&new Set(ps.map(purchaseDiscountFor)).size>1?[...new Set(ps.map(purchaseDiscountFor))].sort((a,b)=>a-b).map(r=>r+" %").join(" / "):isFlorimManufacturer(m)?(ps[0]?purchaseDiscountFor(ps[0]):supplierDiscountRate(m))+" %":m==="Hotbath"?`${supplierDiscountRate(m).toLocaleString("fr-FR",{maximumFractionDigits:1})}% · Archie 55%`:m==="Recor"?"Net fourni · coeff. public 2,6":`${supplierDiscountRate(m).toLocaleString("fr-FR",{maximumFractionDigits:1})}%`;
       return `<tr><td>${m}</td><td>${qty}</td><td>${euro(list)}</td><td>${purchaseLabel}</td><td>${pending?"—":euro(cost+carrier)}</td><td>${euro(sale)}</td><td class="${mg<0?"negative":""}">${pending?"—":`${euro(mg)} <small>${tm.toLocaleString("fr-FR",{maximumFractionDigits:1})}%</small>`}</td></tr>`;
     }).join("");
     detail.innerHTML=makers.length?`<div class="margin-table-wrap"><table class="margin-table"><thead><tr><th>Fabricant</th><th>Qté</th><th>Tarif HT</th><th>Remise achat</th><th>Coût HT</th><th>Vente nette HT</th><th>Marge brute</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="margin-empty">Aucun produit sélectionné.</div>`;
