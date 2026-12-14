@@ -1,0 +1,143 @@
+{
+  "modelId": "calma",
+  "primaryGroup": "baignoire",
+  "supportRequired": true,
+  "source": {
+    "document": "BATHTUBS_E_2026.pdf",
+    "page": 58,
+    "printedPages": [
+      114,
+      115
+    ],
+    "publicLanding": "https://sanycces.es/en/product/calma/"
+  },
+  "rows": [
+    {
+      "group": "baignoire",
+      "reference": "BN154170080WM",
+      "label": "Blanc mat",
+      "priceHT": 3061,
+      "thumbnail": "data:image/webp;base64,UklGRrwFAABXRUJQVlA4ILAFAABwHQCdASpzAHMAPlUqkkajoqGho5SaGHAKiWkAFtDsv/t32S9LI/a8w/4z90fy3CD7y/5nyQf5LeCQAfkH8n/xv9M/czmN70X8+/4Hnt/ZvAG+Y/5H/O+4B/C/53/nPu5+kX+A/wX5k/4z2R/l/9N/2H+E/dD6Av4t/Lf8p/bP3c/v////9H3GetX0GP0+IGwSewOhNfHxiVyGzdYUa/4fZu7lYvBaLkB/18eQC/Urq4FvVmCpQAE4VFIvuVvHEfmHVqItwN2uM9T7O5xycnEOemgoATiHFkWCDeUZ9c/HycPwH87R8JCVf63NW/tbBQu7tRSAAP782Sxy1Z/Ok05fMDzDgAFmbOFcNIvj/I9WyqZnuFyOcU91cbhKei293B4CQpv9f1lM4OjszCydS+Ud6RVw++rOWsDB/u31Dm3rL27vmTmlSk9WyXkidMSmR3g+Z7JceszhZu649vketAYv5gDz2FCf2CJuD64tdkgYbyjHuI8Qdxk0o3Kyhzvab8dKYgm4MlrsBoc4vq6VpljXgd6nNSvHPUoc6vc95rv6NitwClk5/3KT8spuqBp+pj+OO7OHrAwf/voiRI1nSpc/J64VrcMmy/JGL9Wuo8k2//e29mDMX5E7oQNLLou+l46vwQVD/3spTayt01wEE/WGU8T7yhe8/folUYtnZ5Ak4brL+yzeJlIDVtXRCwziLONC6Md554NRKMeLsChMDxIVEEsUpb9K89OTsPp2OU/ZBdt/Zp+MjCTyEIzR73+3yOXNbQkgfxbAXVg9rEVq3wVJNjRSbgnrYKtb2XwhxjGyUKHj4NSWBBWFb+w3AoO8zTftRP7tRKarKORz9/GbOfxKJsfMVPpDNButKPXfyc0vum7SqhiuxwpcCQeIzmbudW/KGEhArLFKdNjNQGCGP3C0L+lfY/HPRj92HWUrQq+9SEMuiq9XCzPOnDvOTIJ1kiM5E6C7Ij47uJn5B+X/8Rv7rty4jcHzsvfcuwHkDXQ38zgAB/1H90G291Jc4azrlj9nHNQOck7IxjjfBpTnTHCUW8aleHJL5SGS7Y/bSsn50QY17QZvdkVqzaOk/oOwtLMsrPCiT5H1HIYx1oDwLqU1rP1Kmrx+pL2zZsNDjN10IVCA1kOaPPduIFtCtzbO6XBug8jm3QLHOV1vuT0YhnR2v9IXK2Kg1bNW2+hiY1Ss7XVwqK/aHje7aAF5mGx7I72htZTSvVJ8GkIq+0Sh0A8PUw4MYDyCrQEbbUay3Uw2vvkrw0tdDFK1PdSWUr85gPMZ2Qmj7mS9PjSYQdHb/qPGlxHKYX4XqOMmH8c4cvbtHMix2A4To58D8Me6f6SuQl8H78k6MRKfh0KEy/O/okCnGKNojw2iEiMkHSTc5k/x4Z4CF6/hb85MALLx0H+MwD7aXzlEBLl7RdF4YiwEwHIbr3FQWvH4Qw+uK1jLV2lZtUroMvltSTmdlk83xB0JwhnlZU83Zk2q/B3HGpxvZybk/UWYd6dDrElBDZrgJc5EM6uJ4pa7DtkHQ1xS+t7jnbyay8WdN/OdJew4X8HapbdwaARe364JtGU5XOXe9K6UKxB0YAqvviEVAMVn6Pw6nuyDsy1p+NDlZ4qYmdinnmQtvghWmhQlRnc+6mvHLEIoj58/JBzTo9zsYvYkvJPWQ+DpxdLT/9vvXgiM7/G1f/zcfB26TQak3cP/O8YsumEdV4U8a6x+nXtpWSuI81jAa50kNabGriSkQX1YISEcFw5y8keQhGxpONeQPUiyd0yrAhroJX8khR/tiBn9aOao6WjSPuES4l4e2X/U8TRMXg6+UaRULIUYzZCQ1/P2fwpfAvY6Ll8Uu9yA0TqzrR3vJwLPjCn+ZeVseNq6WZyxT8u2VDIhV+QyarWrO8/8YADYGaYrnULtUTYxbVIvErdfH4UIYaMXykXiXqoFRjXxcAAA",
+      "thumbnailSource": "https://sanycces.es/CONFIGURADOR/calma/assets/images/calma-white.png"
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN154170080WG",
+      "label": "Blanc brillant",
+      "priceHT": 2888,
+      "thumbnail": "data:image/webp;base64,UklGRrwFAABXRUJQVlA4ILAFAABwHQCdASpzAHMAPlUqkkajoqGho5SaGHAKiWkAFtDsv/t32S9LI/a8w/4z90fy3CD7y/5nyQf5LeCQAfkH8n/xv9M/czmN70X8+/4Hnt/ZvAG+Y/5H/O+4B/C/53/nPu5+kX+A/wX5k/4z2R/l/9N/2H+E/dD6Av4t/Lf8p/bP3c/v////9H3GetX0GP0+IGwSewOhNfHxiVyGzdYUa/4fZu7lYvBaLkB/18eQC/Urq4FvVmCpQAE4VFIvuVvHEfmHVqItwN2uM9T7O5xycnEOemgoATiHFkWCDeUZ9c/HycPwH87R8JCVf63NW/tbBQu7tRSAAP782Sxy1Z/Ok05fMDzDgAFmbOFcNIvj/I9WyqZnuFyOcU91cbhKei293B4CQpv9f1lM4OjszCydS+Ud6RVw++rOWsDB/u31Dm3rL27vmTmlSk9WyXkidMSmR3g+Z7JceszhZu649vketAYv5gDz2FCf2CJuD64tdkgYbyjHuI8Qdxk0o3Kyhzvab8dKYgm4MlrsBoc4vq6VpljXgd6nNSvHPUoc6vc95rv6NitwClk5/3KT8spuqBp+pj+OO7OHrAwf/voiRI1nSpc/J64VrcMmy/JGL9Wuo8k2//e29mDMX5E7oQNLLou+l46vwQVD/3spTayt01wEE/WGU8T7yhe8/folUYtnZ5Ak4brL+yzeJlIDVtXRCwziLONC6Md554NRKMeLsChMDxIVEEsUpb9K89OTsPp2OU/ZBdt/Zp+MjCTyEIzR73+3yOXNbQkgfxbAXVg9rEVq3wVJNjRSbgnrYKtb2XwhxjGyUKHj4NSWBBWFb+w3AoO8zTftRP7tRKarKORz9/GbOfxKJsfMVPpDNButKPXfyc0vum7SqhiuxwpcCQeIzmbudW/KGEhArLFKdNjNQGCGP3C0L+lfY/HPRj92HWUrQq+9SEMuiq9XCzPOnDvOTIJ1kiM5E6C7Ij47uJn5B+X/8Rv7rty4jcHzsvfcuwHkDXQ38zgAB/1H90G291Jc4azrlj9nHNQOck7IxjjfBpTnTHCUW8aleHJL5SGS7Y/bSsn50QY17QZvdkVqzaOk/oOwtLMsrPCiT5H1HIYx1oDwLqU1rP1Kmrx+pL2zZsNDjN10IVCA1kOaPPduIFtCtzbO6XBug8jm3QLHOV1vuT0YhnR2v9IXK2Kg1bNW2+hiY1Ss7XVwqK/aHje7aAF5mGx7I72htZTSvVJ8GkIq+0Sh0A8PUw4MYDyCrQEbbUay3Uw2vvkrw0tdDFK1PdSWUr85gPMZ2Qmj7mS9PjSYQdHb/qPGlxHKYX4XqOMmH8c4cvbtHMix2A4To58D8Me6f6SuQl8H78k6MRKfh0KEy/O/okCnGKNojw2iEiMkHSTc5k/x4Z4CF6/hb85MALLx0H+MwD7aXzlEBLl7RdF4YiwEwHIbr3FQWvH4Qw+uK1jLV2lZtUroMvltSTmdlk83xB0JwhnlZU83Zk2q/B3HGpxvZybk/UWYd6dDrElBDZrgJc5EM6uJ4pa7DtkHQ1xS+t7jnbyay8WdN/OdJew4X8HapbdwaARe364JtGU5XOXe9K6UKxB0YAqvviEVAMVn6Pw6nuyDsy1p+NDlZ4qYmdinnmQtvghWmhQlRnc+6mvHLEIoj58/JBzTo9zsYvYkvJPWQ+DpxdLT/9vvXgiM7/G1f/zcfB26TQak3cP/O8YsumEdV4U8a6x+nXtpWSuI81jAa50kNabGriSkQX1YISEcFw5y8keQhGxpONeQPUiyd0yrAhroJX8khR/tiBn9aOao6WjSPuES4l4e2X/U8TRMXg6+UaRULIUYzZCQ1/P2fwpfAvY6Ll8Uu9yA0TqzrR3vJwLPjCn+ZeVseNq6WZyxT8u2VDIhV+QyarWrO8/8YADYGaYrnULtUTYxbVIvErdfH4UIYaMXykXiXqoFRjXxcAAA",
+      "thumbnailSource": "https://sanycces.es/CONFIGURADOR/calma/assets/images/calma-white.png"
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN154170080WMRAL",
+      "label": "ColorMateria extérieur · blanc mat",
+      "priceHT": 3795,
+      "thumbnail": "data:image/webp;base64,UklGRpQFAABXRUJQVlA4IIgFAAAQHwCdASpzAHMAPlUokkajoiGhpJOZ4HAKiWkAFtJtCvsPQ1+IvZnOL/XH8/wq7w/+Yf3reba5+MN80/w/248UT0Uf0T/Xeiv9u8K75Z/i/YA/jn86/3P9o90D9v/0H9i/cz+zey/8k/tH/D/MT6Af4x/Lf8z/ev3T/wv///9X2k+uv9qvYZ/U4haakS4U/2qQCxNGMOwGeac5cWRMFZbXdWapKuvuCXQUj6u8fGu2nHkp9atBH7P/KzZA2a4DXuqu4EWBErvqQ2CDmVsjv97BGdQ1SMqe2MJbq73ijrTL/quEMT2KMHTUi0Gt+Tf5PvyIgZpTRzJwyLTYuARRC7hgoAD+/Nkse9y5yC0uUDLXTXf9Ec1eKEAP4K2cRodkA3zfPx+6HvE1N6LDjpZQjTC2EdNcXqHX1rej/Ncx880nIz1sR3kI/VN6NipiqeTjReghf6yhXwrdX/66E2GIktkejUqruRWrW7pt4jkc54QCRu17iUDNwIQNMQt68PrxTtclPXpjWoMSrlo/ObVSjHhMNs+anujcyCWYdRGme8+bxd8sa3QwwvP8iNYJx//vpOYKtehCfk6o5moHqkeKxuhX5soh/+VufcPdX5xw7uizjUvNFw/GSTd3gmcz84YsyRTXsW1I/XDCxL6+9bMaMmdbDbOOyfMdHrMaWxAWpwnCoUN32kOqrUCpCqmwu26Rgs3UD1m+gNlFVXs0zEJM5nc2umMxOY7HeheZZneX2jB6O63KHRQ5axm9eiAoIB51NwBeupvcZFtC5Iiswuoal/NcPPvAiTJNxse4F/BdOayJRK5Huzl41R2RviYBkIrp2ongmGhlYi+E9rblvBXM3jpw08CL4l75v6YAAltjUFkHJf/mDa2gz1F6T+BxEixIMq15ROI9K8e+FnijPw75Vtn8XbJdH4Yhuvm7KqoJh/48oEGL3GR1NQEGFnaH2lv8JqB8e9Lva6Wy9AIjDSlsrV/81DEpyI9VJZ13qOfA7TwtZ6CeOoqNESWn7RdH1+rcDJVpb48PwW9ql6+r91XL0Cya55me7oJFRP31D5Tvow1SbgeaPAod+TFlvXc4ZwyglHdbTB+NT6x3KvbzlmEEeqOEDTABOEJfKYkCwWZVRmCrbPBRf8VjKWVBfYSqOOy+FYyPtqLCZxQaqWgzFwsZAt6VmnbdNp6vVvDCjwsj0/ClioeVaB+vfMaLeVLGrdCsrDIwaJwKTfXdvBoJgK/SBdI/gmAE/X6KxylWfGneBz41ob9n1DocDr88h0qbNCDsxatREwXunT3Df3dfWuFeJ3Uvr/joA+N8CXqNsHgT+HF1JDvLocSo1lPCPJcaFpbanH/mo+qv5ycowqNGSsa/733jLtUmzeMq/mH4cvQjU1ZMAEAVKaomcN2UPsyENCrv6yVIt3CRmycYQDfa5LztxNGSQtWsPnE+NXQV5lzEbtji/5ZK/TAqQ912wULkdA4bFCBJYne0CFERVh0m9hvsZH2wwsYJcpf77Y1ypooDAQhtMFhKSXnykcWwHKRktbSWlZVdRSFDmiolofRBgP6Lfn2I6rNdCvO4gdwthl2lHPVanHVz6qvO8Wk0seVnVNY4xCOOkUtyIWprKtS8zvXCRwpGMW59pPBvz16HsB68HSTsUNcWW48f+Yz3cZBf27EhWokqE0dDRoDRbJpKrD/G20T3O11q8y4AI7ckRHB/Yndycm6oGA76ms/mJmjLMgVwqlwBGo5Qr167yqg3wTBqAkSbebiJA2V3c2gWkMN0NlwIS5XVi1SCgux7YxEdRhbj5+yxuGtWxkzI2fQARP4DqBcp1Jn2OvCokb6tidDHrc1wb/9DOXS5xFzjP6yfnZH6O2h1Dgaw3b0B0BysDn1N/+jFhrh+V4IAAAA=",
+      "thumbnailSource": "https://sanycces.es/CONFIGURADOR/calma/assets/images/calma-ext.png",
+      "requiredInput": "RAL / NCS"
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN154170080WGRAL",
+      "label": "ColorMateria extérieur · blanc brillant",
+      "priceHT": 3630,
+      "thumbnail": "data:image/webp;base64,UklGRpQFAABXRUJQVlA4IIgFAAAQHwCdASpzAHMAPlUokkajoiGhpJOZ4HAKiWkAFtJtCvsPQ1+IvZnOL/XH8/wq7w/+Yf3reba5+MN80/w/248UT0Uf0T/Xeiv9u8K75Z/i/YA/jn86/3P9o90D9v/0H9i/cz+zey/8k/tH/D/MT6Af4x/Lf8z/ev3T/wv///9X2k+uv9qvYZ/U4haakS4U/2qQCxNGMOwGeac5cWRMFZbXdWapKuvuCXQUj6u8fGu2nHkp9atBH7P/KzZA2a4DXuqu4EWBErvqQ2CDmVsjv97BGdQ1SMqe2MJbq73ijrTL/quEMT2KMHTUi0Gt+Tf5PvyIgZpTRzJwyLTYuARRC7hgoAD+/Nkse9y5yC0uUDLXTXf9Ec1eKEAP4K2cRodkA3zfPx+6HvE1N6LDjpZQjTC2EdNcXqHX1rej/Ncx880nIz1sR3kI/VN6NipiqeTjReghf6yhXwrdX/66E2GIktkejUqruRWrW7pt4jkc54QCRu17iUDNwIQNMQt68PrxTtclPXpjWoMSrlo/ObVSjHhMNs+anujcyCWYdRGme8+bxd8sa3QwwvP8iNYJx//vpOYKtehCfk6o5moHqkeKxuhX5soh/+VufcPdX5xw7uizjUvNFw/GSTd3gmcz84YsyRTXsW1I/XDCxL6+9bMaMmdbDbOOyfMdHrMaWxAWpwnCoUN32kOqrUCpCqmwu26Rgs3UD1m+gNlFVXs0zEJM5nc2umMxOY7HeheZZneX2jB6O63KHRQ5axm9eiAoIB51NwBeupvcZFtC5Iiswuoal/NcPPvAiTJNxse4F/BdOayJRK5Huzl41R2RviYBkIrp2ongmGhlYi+E9rblvBXM3jpw08CL4l75v6YAAltjUFkHJf/mDa2gz1F6T+BxEixIMq15ROI9K8e+FnijPw75Vtn8XbJdH4Yhuvm7KqoJh/48oEGL3GR1NQEGFnaH2lv8JqB8e9Lva6Wy9AIjDSlsrV/81DEpyI9VJZ13qOfA7TwtZ6CeOoqNESWn7RdH1+rcDJVpb48PwW9ql6+r91XL0Cya55me7oJFRP31D5Tvow1SbgeaPAod+TFlvXc4ZwyglHdbTB+NT6x3KvbzlmEEeqOEDTABOEJfKYkCwWZVRmCrbPBRf8VjKWVBfYSqOOy+FYyPtqLCZxQaqWgzFwsZAt6VmnbdNp6vVvDCjwsj0/ClioeVaB+vfMaLeVLGrdCsrDIwaJwKTfXdvBoJgK/SBdI/gmAE/X6KxylWfGneBz41ob9n1DocDr88h0qbNCDsxatREwXunT3Df3dfWuFeJ3Uvr/joA+N8CXqNsHgT+HF1JDvLocSo1lPCPJcaFpbanH/mo+qv5ycowqNGSsa/733jLtUmzeMq/mH4cvQjU1ZMAEAVKaomcN2UPsyENCrv6yVIt3CRmycYQDfa5LztxNGSQtWsPnE+NXQV5lzEbtji/5ZK/TAqQ912wULkdA4bFCBJYne0CFERVh0m9hvsZH2wwsYJcpf77Y1ypooDAQhtMFhKSXnykcWwHKRktbSWlZVdRSFDmiolofRBgP6Lfn2I6rNdCvO4gdwthl2lHPVanHVz6qvO8Wk0seVnVNY4xCOOkUtyIWprKtS8zvXCRwpGMW59pPBvz16HsB68HSTsUNcWW48f+Yz3cZBf27EhWokqE0dDRoDRbJpKrD/G20T3O11q8y4AI7ckRHB/Yndycm6oGA76ms/mJmjLMgVwqlwBGo5Qr167yqg3wTBqAkSbebiJA2V3c2gWkMN0NlwIS5XVi1SCgux7YxEdRhbj5+yxuGtWxkzI2fQARP4DqBcp1Jn2OvCokb6tidDHrc1wb/9DOXS5xFzjP6yfnZH6O2h1Dgaw3b0B0BysDn1N/+jFhrh+V4IAAAA=",
+      "thumbnailSource": "https://sanycces.es/CONFIGURADOR/calma/assets/images/calma-ext.png",
+      "requiredInput": "RAL / NCS"
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN154170080CMA",
+      "label": "ColorMateria intégral",
+      "priceHT": 4290,
+      "thumbnail": "data:image/webp;base64,UklGRvgEAABXRUJQVlA4IOwEAADwGgCdASpzAHMAPlUmkUajoaGhJJHJ4HAKiWkAFs0s1/vvQn+gj6rDU/kPAHar3XfIP2O8oD59/qeMruP/OD/EeAN3n+nPwAfyX+0f7j2Sf3f/af3H8mfZN+Tf3D/Xe4H/G/53/pP7J+8X+J///iE/bf2K/1GIWnOT/qQordP8lM3aSTGlBU2NPZa25C2ltcvDIpJ/O21T155OtJlMNRpywcmAs6JkcCMkh3riUDRbmzBDebuOAROqnrWCSYTVxB6n7YtpaJa/PNQx8McAk46CE1AZBG6Q2z7yocK+2lDg4AD+/SRmZWtiWUTOl/hvrL/A1V8UB/QKCwslUpBvrpvPCcRwxBurWgb+F8Nf4sPEza7BFLjTyycKv+k/cI+mZqE2qS6cUAohju/Dw528Cvdn+GebpGHJl0v40jXtp52Sxn9weGH9XupIyWRmfFm5M9l4VhwwLWD8TkV8LeyjpxFpn37DDtl+cfXeNZEbn5u0OcglUPoiINbrSwuMuO82IrofEECWutmcCPpxeiYimFQrBPTFaRT/qzRNbMeY2KKfiH0uSnD4g8n0HWu73yVr3I8mtX1OeexOXf5N+8ZnEcXKFvHPyukY2Gdu+bPHNPhVmcf+2z4AQoTs+Oyifw1lBb5sF0EXY4IJMzTzN8Rmvzu7yGYSIVf5HUtRDIKTSWq79wdqqRXkbhZkRSFjA1GssfxFZF1fPDryKfovxiTsIRyvFvrzvxrTKDzU7v7/ttmQ9yrtVeponFnkxmd2byLS5kVVwgH6eXPMpzxcRtlU+CKhUH3X8lw4C8/XpA2y84210M9cMzH730J2fw5e1Cy7drflFZy6XgMxlowSt4otscT9yMEBfQjX80az3OuCSq/DhdubjkR0vOPoBC+GZe0yJNyrAj9jReJyMEiO18Cw6KnEM5imq092ggdlnmch/AP/H6PJB8E+Fh2ZPLvu3jyPJ0Mpwq4JX1k2/KiHjLGlmy+sam79/eWqdVTzt/kYloR/sD6ktLddTngs4awuf1v+np3WAAJZIusFSgQl1DZNCTH0VeXM1XbAYUW7maHCepeQeMU4ptEccurc12NzTR7ehR5OO8iwmbQ2MFPz9wZmsHWPQ7KOE/Ff/iMb2/xvQmi/UgLSRKE1+04D+BS0pOyT73WySw8Yf+h0IX2+CF+IeRbO3oP8Cg2+K4kzHA4sc7Zvv3Xze66bEacna1mmS+DDWE+Gv+Y3nweze0+YBCw6xHCIIZ7L9vx6uj2NRO85eyg+qYiCYbNNmov41LWJe1Db5RatYyZ9gOTQ87GwrmdtYrNvaJe/tYRb55M4ntkLqPOFBpijh92wEG1e5+Vt9vmoq9cU7nir5PU5AVvfmEcm7rxwddhzdYtRvpl1IKyowCdtt0LT+tCrpQoMrMmsQ+ZCikCB6Veqyar08bcWlmK+RITvIIR5ayDG9zwlmKLOBmCBIUHirsDQS4cCj+Yk3FMUXtt3pB5zLXwCCiTtniZXySw6FZPPqyJ7HUoIkrcWvQjmEm1V9Ss3fxiGSCYiu9qEVpyBXdvd1WSQsu3VdyJunSXJuSW7/X49L9+lGNzbSaJP92KnAbBxPboTvV7uE18G68BlFVOFG+x62zG+JPT3apxlc55fydeTTle+3gJZ8h1VZB3mGfatkVWFqwKbyW50fYtM5z5L+mKJKQDmgAA=",
+      "thumbnailSource": "https://sanycces.es/CONFIGURADOR/calma/assets/images/calma-total.png",
+      "requiredInput": "RAL / NCS"
+    },
+    {
+      "group": "support",
+      "reference": "ZOBN154170080WM",
+      "label": "Socle blanc mat",
+      "priceHT": 275,
+      "thumbnail": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQBgCdASpzAHMAPlUqk0ejoqGhIIgAcAqJaW7dCm+gE9tiLxBT4hVDYawGGI6NtJBGxBUcqdeNJtsReIKjlAAA/vyHHDKuVGq03vbtSywYZ5XD7ZBKfT/SiNOromAA",
+      "thumbnailSource": "https://sanycces.es/CONFIGURADOR/calma/assets/images/matt.png"
+    },
+    {
+      "group": "support",
+      "reference": "ZOBN154170080WG",
+      "label": "Socle blanc brillant",
+      "priceHT": 253,
+      "thumbnail": "data:image/webp;base64,UklGRhABAABXRUJQVlA4IAQBAAAQDQCdASpzAHMAPlUqkUajoqGhIIqocAqJaQZwPAAhtYBvbATDGcn+qi7lcG186fTmN2msmrVhUraawlaNCDjaZRXM4CjARAgF+oPEmNDVYgXgm4yIdufySptfj/OFzLNR2iJWCQ0ZP3q/aHBd6d87AAD++tS4aBBFzkwp4VkM+B3kA0P1N5NDWTdkwEndkKPOvMmjHcmfKdyRaNQeiE3NYIOJ79oDSkNIZFIhz0DrTIaEQfP5vYhj4Ck75FD8+Hw/TuhHjfSuRtkgdnXRksdEI2ai6xA8npZe4kMVWRzjFNE9QRknucty9CAEc2SoaYFDToqhIyh/YR2ibyLY8AxWIAAAAA==",
+      "thumbnailSource": "https://sanycces.es/CONFIGURADOR/calma/assets/images/gloss.png"
+    },
+    {
+      "group": "support",
+      "reference": "ZOBN154170080MA",
+      "label": "Socle en iroko",
+      "priceHT": 880,
+      "thumbnail": "data:image/webp;base64,UklGRpQEAABXRUJQVlA4IIgEAABQGgCdASpzAHMAPlUqkkajoqGhIpmZgHAKiWkAFtY+AOvz+2/jZ1O3lj2Pzif2G/VcIO0x/jd4I4z/LP8dpGv+c8+f5v4A1AD+T/2H/jexz+if5n/Afid7EfyP+h/5v+vft99AP8X/k/+F/sf7j/4f///+X7QPXT+pvsQ/p2Ly/KTOi/RF/Ak/CNk+VMr+um2pgwftxhF89FaLYsYAGRh/Z+ypsaaFp0vnWKQ9AlYxCxtaL3tYQkB4tLFUPPYqB7Aqn88FivrgCmei/R0hlxjfeYUm197sjBhxqwAA/vzZPuCS3VJhrvrrGcHYfF5sxeeeDn+fgPzWmrL7eS7ZRdngbrP8b01ggSAlFeHXXrl/rjJfN73/nvZ/5szlRf/8wd6fxGz3JsGJxeEF/8Bp//Sw9JFVHVyZB/D+7sGg/ZlLBChUkJQ13Zc230xk8w4KDmLPJwixkNvToP/NAcJE55Q8bGxO8diQ0H6YT0lobKjrl/DyZ8VwfBStFzHa3ZfHll6/QdJ/kEDXVmgzpQ7KDgkJmpnhqRr/tFyHqUuaKBg+f1PysyPS1GcDw0Gvp1kyt2/DgNHx758UfSlpS7DhMTcyY/wmrxK+GCHZZjaL2h7+RSIepoA//1lVxjRHmyvd+rFukuYq+uKOMm9DtfwbAAEzd0dj8qRnmX3EY+08G6Id4T+uySwqgCC544yXE1tvdDMvTYfKOk64dOYWyE9HrJWNdd+qt9cSKpY6RalX9GZl2WrusPpFZdVNLZ02+zyWwxYD8Ee19aVzZGJKpx0A9pxnGc9XGyQqES3dUdjMi5hPIlY3bCToowTqq2wFtOzL99jEnKKi4lpLbwyM3DF1S8FQ1JPgiWxWg9TzmrUOkESqlkq9NtXv9kkGfpKENN5VhKbSYosi9QHePhTuivEaPKQ8HgiaH+bXto0YBS5HN7mLg4JGfh2evG3lwsKXicv+XY+bSmDjbXnj8sWs+BRBqmYV6Tg/lXhfsnpbxVrR9/OefK/C/E9Cd8sO/7OLAhpp4Dvt1zpw97qJZ5Aam0lWOAJOAM1Dw55QK7X+Q3sVPhsu8kI+zx/oAYCcAxM/lBv38EN0PFsrAKgWnG/I4owsDn/1WW79/0rrm49x69kA2/A/essGpF1CWVBuDL0JSPZ6VSf/Wk/whDE1WvcwY/wNtj9jW/8R376dgpF/WuQ5HsFrIQJYx3GhWk/26VIGzJclxeJTAtWSbmsHyk9qm2Uqngpp9bzO22Q9tCGFGVgVjTUrbuqUICUFea+HALw7177oFg7Vcf2vcOrPh+b7gzZ526doJWT+muRYDbbMNFwg5RAoOv7/Bx17FtOYirD+Fg8I86zp4JCiY2EB5mzyuApYxgxc/1r66x4vYNjUv+vFEJq5eIOfWiZbKsTXJIRJW0FDkWRr5cNDUEq97zvwehNeAu/NmmtEZtJlnfsMUyYGpPNdqiPeR16+hBdQOhebvTW3IaTlkCOuEpLiR+mR+80yxaGx0Fc/dkQUxlMEGesbiidZFRwc21KAtPYd6S+n90YbnJGa8tOLMmAAAA==",
+      "thumbnailSource": "https://sanycces.es/CONFIGURADOR/calma/assets/images/calma-plinth.png"
+    },
+    {
+      "group": "support",
+      "reference": "ZOBN154170080WGRAL",
+      "label": "Socle ColorMateria",
+      "priceHT": 550,
+      "thumbnail": "data:image/webp;base64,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",
+      "thumbnailSource": "https://sanycces.es/CONFIGURADOR/calma/assets/images/colormateria.png",
+      "requiredInput": "RAL / NCS"
+    },
+    {
+      "group": "support",
+      "reference": "PIBN154170080BM",
+      "label": "Pieds en métal noir mat",
+      "priceHT": 715,
+      "thumbnail": "data:image/webp;base64,UklGRuQDAABXRUJQVlA4INgDAABwGACdASpzAHMAPlUqkkajoqGhJRgIcHAKiWlu4MDkCpAO0j+9c9r3m9bM4j9ofzniBuD/7L+S3AE8N/k/+z4wO2g4wb5F/QPUh/jP+f/sn5GfRd+u/6HyL/kH9a/xP3CfYF/Dv5n/kP7Z+8H9v///hE/Yz2F/1FF0xthtsNtiS/SIvhr4IBOxYUp0FbNGyduZVkkPhgZPE9mN2YoHX2P2XiYO2qwQR0UrnESSh9QN7nvwphO/JbZerTrNUsRuMtYcp3XL/A7nVDN1hPAA/t2ydTgZatiA2h7q+2msJ3WwCNFYhPY6Rm+Yi269iL16ZVqVegO4rf2QpaVMvca7A3TidSBILFZ/US387VFUZ+/8h46RLsj4+32gyxqfWyZM+IEv+o+zK1yosX6Gjlsxv3oC4SHIeF/DJV+1cJWvn/gTVGWXt1Tz1RkUQuFh74Ddt9PYpNzUpRIriO4zA7lZIh1N9Kk1/g2f9CYHw2Hl6VP8/eAkl/YO9qXAzZfNn8vWz8wTTsC/1Pj2vii1rVb51don+chFWs1mU1piilj/Tf1c9U9Wd79z/xTkHkOcMJWZxq9sj43U5TaKmU5vbSQmmpfxLSSrHrxqKPuVXqoBZw2+gqJYPw5uZFH6nL1v/PSN9U834OivLFj73rMeV//Yxvq1goZdAubzAdGE4JU5eqm4eljisewATaT6vNsb9zQFrVxU3ere4pXWn9gvbY+qP5jp6mLHt2A+ex+v4lMj5cnbK9ZtYFoPmnmX8kNwC/4jeL7P9m7LUNwPlj52YT/dx8S37iuNsTRgRHkGUtHM/SnoOxlWl4tlBqfxzZ0e6Rp90Q3gVngtDkZtZLYpFUi4f7R2d19QUUO5nXxP6WW0dVfCDstr+S/dwZCU3PLcCZhHaW6ks0vIlMhgUxxhbHUGrWDlLZqd5dY33ybfN03PjgaTX1n0UNfYw28fffpD3z+Q3Jyscq2E2ffhv/jTU2ZXvz3QfbHABAbHAFjIBdyUD/aDHFxY2PGEED6ev4zJzoUBWHWG019+vN24BbJUzO0OuIf3JkT+Nh7JA3HsZJe/eOOfIgMrMwUb0S/nd/8Q2n+FBmiPJk9HodC/80gJz8FuERLLSWQcjD/1T4ahbGm4KWMFiluTGWLqLNvYkEKm+1o/d1EWuN7XRt2gpzNt9muoDnOvUU7xxj/UN38JZm7LB9rWX6r74ezyaHpXa70QH630758/zLURQ8jwvbHooCmzhy1Mz1Za/zCzcs6si5sdGuoUHfXiVsSD4QW/gl5JXHiVLDOl5bho0Fl+YXhsE5EBuNZ/fJl0kYN9gAA=",
+      "thumbnailSource": "https://sanycces.es/CONFIGURADOR/calma/assets/images/calma-feet.png"
+    },
+    {
+      "group": "accessoire",
+      "reference": "BABN154170080MA",
+      "label": "Plateau Calma iroko",
+      "priceHT": 407,
+      "thumbnail": "data:image/webp;base64,UklGRjQEAABXRUJQVlA4ICgEAADwGACdASpzAHMAPlUqkUcjoqGhIxK5QHAKiWkAFtYsg/ynJhJEvvTEd77/3L0Cv5l/cN524b/Gv85+VX43dIHD5/KPAG7R/U/3JP6F6k37D/rP77+YHsO/JP6N/qPcA/jv8y/0/98/eL/Ef/////aB6o/289ib9NhcPZXIvkDTxawTFauw+zogE8+3I9ToyzbQVH87ipPoy8J8DKU9td02raBx9sophhsecR3pd74AfBs4kGFny580YyQBz/nxMiZfx3hUX+O8wKi/xpXItpMAAP79JG4Y8wcpOZEIyLP5lvsneU3yeeEUflssH2e6N7oy9dI/1aZwz2Qtj4iCVrrY5hGY7gPmoI1ZkJH+jUWuaF/+A9TnDhWFhMDli+RTJflS7gY2i6dpRLLFTRJxkl8l8Q2cv5hBIexWnHehvAqiT68FFXQK2kC+QXH3W/2cTM3rvxNR205gmYWhA/DPUoBOY3QnEcc9D22/17Pg/6Gwq+yv9s+E850MRVXDInNn8Ix9F7crn50v9ougXFnbnQopND54QjramnNPSq/0Adscc16YjkKFO+kI/wFt9QrGZadsOWZ+H+nWWvc2vV+jx9Kr8w9qs6AXKCP27hYo34zLl7wwQhGhy1BLqKzJ/KxemJW/Xufw604Ad5tOyT1WjrJ5fxaSzNXfcXHqsL6ifi08O6JSkf62IaTLNWYVJZk7d8Ad7UpYusDBdYHnV0QATZ+nJud8Wj3tNEdyDJh10zBuwHNsV6B8p0mchsCeBi0UQf9HuuvKeV8EHjhXtNAGuRhGfcUmJr+QP5A7NjZ5NzdPKgOxSun/DuEDcuCm/+2VyaVvS8h8PuJwBaK96Tnn33WomG3DlWPMf45xGovokaJXt18nQS+EPtH/35c+i5udB2pRasC701xxEsfnikGMZcfdQteHL/TSMaQhSOVYaVBQJgdyN+a7pKF0BHRIST8tA8QJcQE6j7LzSgr8vwF/TD7atdB46JXq6YQPWPYGecKyEWGyQ51CahBh6jdSLYj1JBGyEiiibGvbaZBi2aCNupaLwswFymLl/0Hn3pg21JNcsKW5zi3pf0fFN6Ptu/9qRmS1glpk2FDGUA4laBw6+f/9lbPvtNhYTeM9tDNxxWyYmCxe2ol5LkODCCajCrD01JWqYRfwkIwsUWS6zZdp+mVCJn+CdZ+W3HiwZSgHG2cTqjLHGIjSpN8EIHAqWHQcWkKz//nmOSF9M1xmfID74C7xE5SaPcja+yM9fnJaOq8OThCeVKLqzfmk6/QRy6l55axuyJ0U2RBWdSsJeOx/6V80aMIABUY3aU0cvdD4ayZN6M/CYtUnJ/oz55iZJP/ngEu89JTOCWUpiPLetWqyQuW8TSVCEEN6AqyYk5i8foq1I3dIFsu00E/7dyBJjOAbWVohVyBg6gAAAA==",
+      "thumbnailSource": "https://sanycces.es/CONFIGURADOR/calma/assets/images/calma-tray.png"
+    },
+    {
+      "group": "accessoire",
+      "reference": "BABN001MA",
+      "label": "Plateau Mistral iroko",
+      "priceHT": 385,
+      "thumbnail": "data:image/webp;base64,UklGRsQDAABXRUJQVlA4ILgDAACwFwCdASpzAHMAPlUokUcjoiGhI5bYsHAKiWlu3QprdoD+K5V5+h5gfTiMEep/wfkCeZ9gVMd5K30j/R4yP9j8Ab5n/c/1A9yD+gf8f+k+5V+w/7D+b/jd7FPyP+uf7T+6/uJ9AP8Z/mX+0/tf5I/LN6q/1m9hb9NRP+1ZEtQUHrGG3/Py6qhzUjhQ3q3nOpMc2TIM8OnHD1IKSDy2IjFe/J6vDr7c+jBCHOf+E82DYZnJD9q6luS+olpagovAope4s75I5gAA/v0kht2UacgRyUZOHrS4FJvbHAK1vH6lwxbakhBROg75GKZPkny687Inuqox9AFWerD3phDysUYuHasVAXNa4fRWayXs5Hr85hVACzbfx5m7oLfmxcscEDWyFDCImFEDAudTJWvToK/AEearc433oDjPof4I3Vx207Bf3y1a+MkYRmwyUiSAZnTBSXoP3vXBBKku+eKk0e3gaOCvx40uvpfQ/xhGZDPt7NsbmVFNjDJUjRgzdpFvPLX3v6ZX+BUXI7pWE55p2yrS+qjB6rVMQffN44HvuNx8jGrM6KP4JNr+R4FP7UT0YiLPMQshLLRRpDRCXEg0TL4XMDUMnz8hXuJ1rc61lwIfwNILTzma/IqM2jfcgQT7Xrosi7vYVpiyyGdEK1bK2Iy0mzc366xn0cnvEulNvO21yBJ6aWRhxOfYB66234TRKdA+LuXENttmKGKFqGeC/g3pCvPhv5xZBPJPNmrtv4z8waKcQ2KbLCEVLj2N9oVC+IfFZCTbnh7ANYR9O5F3nOppUt/qm10JaefNyG9efV5//iJIloa+Y2zOgHpjH9cBgVr73AjqnWDS8A3qUcJpVzABTXqfPWLHb6VrZ042j2JIYaigQQDU3Sck8k1uSewHglDpcd6bo9PphRpNPVqlhFzt/O8NMsvDKqj9SUpfLTZmoVFCUUWcUxI6e179E4Cb70ehqLGQxr32QZHuoo5mRn5j63/HDYJUoAqX8A/ZOpP+SgmcPl/x3uDenomV1ODpzRfV0L6Kzvwd2ONHYvrPfqY57sLc3SrFCwtJ3SBckq6krDjLAOvQHJ8qF+aGuwgn/9vYJoYh7KPpWjTVsKlnt+5fBsvGQLKd9NJ/c2piloFQuOb8+Dl1L+kgiMFPakt2bdJagGvaipl0y6JC/A2AYxidCA1zyomxDCvLsquhmRjmZ+Uf9eIjvKZtyvNrZ5gJOVImsoKwLz9sy/1yWGUuc6Gt4Yk/rtEWurQxETNm6AR7uRWLV97SUfAA",
+      "thumbnailSource": "https://sanycces.es/CONFIGURADOR/calma/assets/images/mistral.png"
+    },
+    {
+      "group": "accessoire",
+      "reference": "BA002BN154MA",
+      "label": "Plateau Gregal Calma iroko",
+      "priceHT": 347,
+      "thumbnail": "data:image/webp;base64,UklGRlwEAABXRUJQVlA4IFAEAACQGACdASpzAHMAPlUqkkajoqGhIpmZWHAKiWkAFeAf1Xs1/qvP294/VXOL/UH8F4OW+F/xf+vbwRxT+l/5H8xv6Xzgdttxg3avnY/4X5AfKL+5/7v7gPZH+X/1//cf4X4A/45/Of83/dv3i/v3gY/aP2MP1jFlQU9A8ZpRV8WPouUOP0aH4e0agNGzuzEw/WCoTSQWXY5RCsBETp/o1+07312x+jaw5oVd7FTC/AEpJMCbH+inF0mTP55L9v61taKnoHjNKCnoHjNKAMIAAP782T7gkt1SYa766xnBpczt7/EHcT+wEtPx1X8MipgA5um55GaPfim+sJZ3ytH56Z1AZZquMBCoIeuFMDUHhdyqA5//oDteBIseMhnMeJ//3Fl4Z8Nw6cBOZSyQQ0ORU0Xb7UZrZ+cLnQ6USsfBeALu2u5U65nb+5s36NOTl6P1ygL3FlzayuZ2FuwmzrWCrU6UC3fuhmDyW7ndU8x5izb6jsbCREQ2/XPKLsXDjagghs4PvufBUzJmdDh6zN5YKFTFuARreMzBPo9CSmcaARujntf0w0IRSTFV4j2ZtpFxI1kxjmejrPkVXDYzNs+s/dIUoPuZ+Esz208nz9n1+5MGLykX8dgulopOrUQ0eXYRjwZlevZDqeJ9FKbiYBWf8XaofeY1VgznnXwC0sIsuViVS5Rz2Anel0JYPuigs7tHhzne7SiifUyG3LOg8lS3nUuirqWkT5WIlLlSfHVU+ConnxKHofgzj2hbyLm1AuXGVW85xPzjYm6uba6l18lgeI+w2sXe1t11tAF6Vbxxt85q1vYP2HYkJ+Gg8kxpf/fN/7Di7unxeoDynvMonp4mJp7hbnux5e6ChOoJxNJuGPwC/lvqEBL8HRvm4vs4/AM2dkpmTbSjEsxCev+30W0QKONurfrFgnmkZbeOqexyM//i6HP/jivmPi0qSY4zvNbKWUX+Vts1FiDJy9nV80BmY2fh53VOHHEFWfNLOdlbuKEn8SOAOBSAP/vjQc8rpC/8p1oIGK3tMMH4PgHnld1GN88Rifhg8tEYP1az5NhTV1joVEmZN1HdCfSRuL3WXzfnFoWVUNTcWkuGS8eWx6zQo5snAeBaQKZN2cQ/kWgGZAmuf7kfyViDN/Iu11bprP+/hnkma/tnPMuOvCkJ4esJR1UbWWbDeP+6SU3dONX/NtZMufaVNsfWus2FfinoWrnrQi9JLGr6vyCdGcoIwliVqE4FSAoQSYFirTbzdIa/tJe93d36Nj4+zrEA50qv4NxMDTOOXWVbAOpk1dy/Cv9yUR++KFAdz/SnhkoxRherlVZcMf7xXjvFBkGX/2xYNGjTYr5Bq2uHp5y3OZOOZ+BBaAbQ/4e/gEyWCMKyVK+C+cUtnsxuMC0t/c6+Srp3OkjzDzNpo0Ev5/22YhfgHDyvN6A8K5N56ZMGq8Iyzp0LkDrsSzhwsc9tP1aeR5aviAoWYAA=",
+      "thumbnailSource": "https://sanycces.es/CONFIGURADOR/calma/assets/images/gregal.png"
+    },
+    {
+      "group": "accessoire",
+      "reference": "BNACC208",
+      "label": "Appui-tête textile Poniente",
+      "priceHT": 308,
+      "thumbnail": "data:image/webp;base64,UklGRkAEAABXRUJQVlA4IDQEAADQGQCdASpzAHMAPlUmkUajoaGhIpZpwHAKiWkIdGAqhD+q9hX9m58rwD7E5w76s/gP6Boh/8s/qv5R8AVKr5DXxT/H/1X9u9Y9/L/9559/zPwBqAH8O/qX+O9CL+3+yX2Nfi/9O/z/+C/dr+3fYD/Ff5t/i/7R+4v99///0n+rD9ivYU/SwZ2XwCz+PNneFkY5uqOV3t3t3BtD5BpfgpmCu0ReAcafvUGKGPMOMT18EPkCVGTLBsuyjOCQNxDiiM1mTSoQ8yYqeGH8HFOyB/LqBImH5dHVgAD+4eDEXcJjrHj8TYFvrBVdfRNmYeB3LTsN6MSQA6I24RzOJeCiDhj9//BcQdPQJLQwnsZc957/9RMg5P5kSwnN6KdkcaSBeyCyNp7oy9PLLf37rAgVOr7icpuMOe9gR/UTmwotkhz6yJnXq2FyCuNIWVw1tsQcfz/JxdY5r5pyiKPrrHveACjABSVSCNnTSUIvWZjORfaU4fOnsEyId1r3aa4ko5WAQN/wsvpy3R/U8KScrmawwz5jODMK7xGVxwiwICWuMjAjukv43zllbkMi1Qhj4Ek+m9wQYC0kPWlD8a8LXBwnG6jAgreeezuh9hXKv6VJVAgfRkiIUbUs+rU3CzNE5cvlSwGKUyrgBeAJOUmo1fFoCKLsSu/ZmixxcR/oywdkwmUflZNm/8GCLPSy8xWb6ZTIg/iSxMsiQUiiUcgh9HN/0tJ7sF2JyzNQp5+MZeT9VVnZGnWIuont/RcnVGEjpQg0tPslmvEa4ZEwm54HCb/+aL5p1R25SdkFF3Va9H4afDsCnwZ8fDWOLmtaMI6ijo29jUa8OaPS5EWElsceDJIqKPsFzMNC0KzjWSMHAAABDHn4Mli52h0aEPURduH/9AMnvG4WIn4K2iVFpuvE3FouMX6KSztDzsYvyEq71klWOcj4CfQN0Uz4Hq9eHj05AqAPVpy2pWV2LNV8M55ZckZMllyxOxC8nq1XesCE8sXEGLbpx49xfyAf+ze9KzS+n7lAnWXTw6/wkkMM3R2tQTBPvLcLP/fwUGfQgF3UsUtLQC+BBTy+388a9KJsy6uggVB+DXgS/84EiDD3OX18BRm4wvgq2dD8AsMjRNktiZgV40oaGCuFTM3VsSOnhwwJR7UfYO/ls86bxcTidNJUhtGcB+elMGZxpMN1GbXYRm6F37zMXTbLU4GRo3YklIqfZbU8bw6/tYqOLmmXJvONDTNWCkmZEStJNB/Zu3IbmZt02EXj91ZuQromSdeqR+m4S2tJJ06P7dKMARsKZSiHLugx8CFpdNEK67Qao1/4N06LMnzQBjiyVQ+smkzA4BRFZnVf2EX0oRU1gzxSZoybFiP6sL4WQFN+pVN43mJGju11pNeXpgeXrDeaH9yTeXv+trhAzJwTUW+QsyOeLslxqtZaRSgT6AAAAA==",
+      "thumbnailSource": "https://sanycces.es/CONFIGURADOR/calma/assets/images/headrest.png"
+    },
+    {
+      "group": "accessoire",
+      "reference": "BNACC154",
+      "label": "Siphon apparent noir pour pieds métal",
+      "priceHT": 165,
+      "thumbnail": "data:image/webp;base64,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",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2024/05/1GWi3BBZZFVOIA2Y6dbR2goOzaPQI2A3b.jpg",
+      "requiresPedestalAnyOf": [
+        "PIBN154170080BM"
+      ]
+    }
+  ]
+}
