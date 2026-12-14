@@ -1290,6 +1290,8 @@ const check=(name,value)=>{assert(value,name);report.checks.push(name);};
     await page.evaluate(()=>{applyProjectState(JSON.parse(JSON.stringify(compactStateForCloud())));showView('preview');buildDocument();});
     check('Concepteur : coordonnées sauvegardées dans le dossier',await page.locator('.contact-name').innerText()==='Concepteur du projet'&&(await page.locator('.contact-person').innerText()).includes('concepteur@example.test')&&(await page.locator('.contact-address').innerText()).includes('84000 Avignon'));
     check('Concepteur : profil du commercial inchangé',await page.evaluate(()=>JSON.stringify(salespersonProfile()))===originalSalesProfile);
+    // Reopening a saved presentation returns to read-only preview.
+    if(!(await page.locator('#dossierDesignerEditBtn').isVisible()))await page.locator('#layoutEditBtn').click();
     await page.locator('#dossierDesignerEditBtn').click();
     await page.locator('#dossierDesignerReset').click();
     check('Concepteur : retour au profil possible',await page.evaluate(()=>!state.project.dossierDesigner));
