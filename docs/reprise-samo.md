@@ -5,3 +5,7 @@
 - Photos et notices issues de B03_MEDIA, rattachées à la référence source. La photo est illustratrice pour la finition car le même média peut servir à plusieurs codes. Ne pas substituer de faux visuels : Polaris Pop et Playa BH n'ont pas de photos B03. Rien ne permet de traiter une notice comme une fiche produit ou un dessin coté. Les liens bénéficient d'un recontrôle fabricant avant livraison.
 - Site fabricant : https://www.samo.it/fr/brand/Samo et https://www.samo.it/fr/voir-le-catalogue ; architecture niche, angle, péninsule, sur-baignoire et walk-in. L'angle courbe est distingué dans Studio.
 - Régénérer : python scripts/build-samo-catalog.py fichier.xlsx ; test : node --test tests/samo-configurator.test.cjs. Ne pas versionner le classeur complet.
+
+## Conditions d'achat (réservées à l'administration)
+
+Le calcul privé suit l'architecture Clou : POST /api/samo/purchase-estimate avec authentification et rôle administrateur, réponses non mises en cache. Pas de prix net, de remise ni de conditions dans les clients et exports. Variable serveur HYDRO_SAMO_PURCHASE_POLICY (aucune valeur réelle dans Git), objet JSON contenant standard et exposition (deux pourcentages successifs chacun), franco, port, et francoBasis (undetermined, net ou public). Laisser undetermined tant que l'assiette du seuil n'est pas confirmée ; résultat transport null sans ligne ajoutée au devis. Les conditions Lineabeta ne s'appliquent pas à Samo. La variable n'est pas configurée par ce changement.

@@ -1,6 +1,31 @@
 {
-  "total": 138436,
+  "total": 139541,
   "chunks": [
+    {
+      "file": "clou/catalog-5.json",
+      "label": "Clou · Tarif public 2027 (5/5)",
+      "count": 205
+    },
+    {
+      "file": "clou/catalog-4.json",
+      "label": "Clou · Tarif public 2027 (4/5)",
+      "count": 225
+    },
+    {
+      "file": "clou/catalog-3.json",
+      "label": "Clou · Tarif public 2027 (3/5)",
+      "count": 225
+    },
+    {
+      "file": "clou/catalog-2.json",
+      "label": "Clou · Tarif public 2027 (2/5)",
+      "count": 225
+    },
+    {
+      "file": "clou/catalog-1.json",
+      "label": "Clou · Tarif public 2027 (1/5)",
+      "count": 225
+    },
     {
       "file": "catalog_41zero42.json",
       "label": "41zero42 · Janvier 2027",
