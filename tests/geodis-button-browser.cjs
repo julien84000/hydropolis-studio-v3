@@ -1,0 +1,26 @@
+const {readFileSync}=require('node:fs');const assert=require('node:assert/strict');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+(async()=>{const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});try{
+const p=await browser.newPage();p.setDefaultTimeout(5000);
+await p.setContent('<label>Livraison client <input id="shippingFee" type="number" value="17"></label>');
+const code=readFileSync('public/app.js','utf8').split('function bindGeodisClientFreight(){')[1].split('function bindCommercial(){')[0];
+await p.addScriptTag({content:`const cloud={user:{id:"test"},currentProjectId:"test"}; const state={project:{name:"Démo"}}; const euro=x=>x.toFixed(2)+" €"; let sent; const apiFetch=async(_path,request)=>{sent=JSON.parse(request.body);return {amountCents:10000,billableKg:810,caveat:"Grille de test"};};function bindGeodisClientFreight(){${code};bindGeodisClientFreight();`});
+const b=p.getByRole('button',{name:'Calculer les frais de livraison via Geodis'});
+const apply=p.locator('[data-k=apply]'); const input=p.locator('#shippingFee');
+assert.equal(await b.getAttribute('aria-expanded'),'false');await b.click();
+assert.equal(await b.getAttribute('aria-expanded'),'true');
+await p.locator('[data-k=type]').selectOption('pro');
+await p.locator('[data-k=department]').fill('84');
+await p.locator('[data-f=kind]').selectOption('palette');await p.locator('[data-f=qty]').fill('2');
+for(const [k,v] of Object.entries({weightKg:'402.266',lengthCm:'120',widthCm:'80',heightCm:'80'}))await p.locator('[data-f='+k+']').fill(v);
+await p.locator('[data-k=packed]').check();await p.locator('[data-k=palletSafe]').check();
+await p.locator('[data-k=estimate]').click();
+await p.getByText('810 kg taxables',{exact:false}).waitFor();
+assert.equal(await input.inputValue(),'17');assert.equal(await apply.isDisabled(),true);
+assert.equal(await p.evaluate(()=>sent.packages[0].weightKg),402.266);
+await p.locator('[data-k=extras]').fill('12.50');await p.locator('[data-k=verified]').check();await apply.click();
+assert.equal(await input.inputValue(),'112.5');
+await b.click();assert.equal(await b.getAttribute('aria-expanded'),'false');
+assert.equal(await p.locator('#geodisFreight').isVisible(),false);
+console.log('Chromium: bouton visible, formulaire masqué, estimation sans mutation, report explicite seulement.');
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

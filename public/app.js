@@ -4130,7 +4130,113 @@ function renderMarginDashboard(){
 
   renderQuoteEditor();
 }
+function bindGeodisClientFreight(){
+  const shipping=document.getElementById('shippingFee');
+  if(!shipping||document.getElementById('geodisFreight'))return;
+  const trigger=document.createElement('button');
+  trigger.type='button';
+  trigger.className='btn';
+  trigger.textContent='Calculer les frais de livraison via Geodis';
+  trigger.setAttribute('aria-controls','geodisFreight');
+  trigger.setAttribute('aria-expanded','false');
+  const panel=document.createElement('section');
+  panel.id='geodisFreight';
+  panel.hidden=true;
+  panel.innerHTML=`
+    <p>Entrepôt → client. Ne modifie pas le port fournisseur.</p>
+    <div class="fields two">
+      <label>Destinataire <select data-k="type"><option value="">Choisir</option><option value="particulier">Particulier / résidentiel</option><option value="pro">Professionnel</option></select></label>
+      <label>Département de livraison <input data-k="department" placeholder="84, 13, 2A…" maxlength="2"></label>
+    </div>
+    <p>Dimensions hors tout et poids brut par colis ou palette.</p>
+    <div data-k="rows"></div>
+    <button type="button" class="btn" data-k="add">Ajouter un emballage</button>
+    <label><input type="checkbox" data-k="packed"> Emballage adapté et suffisamment protecteur</label>
+    <label data-k="eligibility" hidden><input type="checkbox" data-k="eligible"> Contenu éligible en résidentiel (sans vitrerie ni autres exclusions)</label>
+    <label data-k="palletSafety" hidden><input type="checkbox" data-k="palletSafe"> Palettes préhensibles au transpalette, sans débord</label>
+    <button type="button" class="btn" data-k="estimate">Estimer</button>
+    <p data-k="status" role="status"></p>
+    <div data-k="confirm" hidden>
+      <label>Carburant et autres frais confirmés par Geodis, en € HT
+        <input data-k="extras" type="number" min="0" max="1000000" step="0.01" placeholder="Saisir le total confirmé">
+      </label>
+      <label><input type="checkbox" data-k="verified"> J’ai vérifié tous les suppléments applicables</label>
+      <button type="button" class="btn" data-k="apply" disabled>Reporter sur le devis</button>
+    </div>`;
+  shipping.closest('label').after(trigger,panel);
+  const el=k=>panel.querySelector('[data-k="'+k+'"]');
+  const currentContext=()=>String(cloud.user?.id||'')+':'+String(cloud.currentProjectId||'')+':'+String(state.project?.name||'');
+  let estimate=null,serial=0;
+  function refreshFields(){
+    el('eligibility').hidden=el('type').value!=='particulier';
+    el('palletSafety').hidden=![...el('rows').querySelectorAll('select')].some(s=>s.value==='palette');
+  }
+  function invalidate(){
+    serial+=1;estimate=null;el('confirm').hidden=true;el('extras').value='';el('verified').checked=false;
+    el('apply').disabled=true;el('status').textContent='';el('estimate').disabled=false;
+    refreshFields();
+  }
+  function add(){
+    const row=document.createElement('div');
+    if(el('rows').children.length>=50)return;
+    row.className='fields two';
+    row.innerHTML=`<label>Type <select data-f="kind"><option value="colis">Colis</option><option value="palette">Palette</option></select></label>
+      <label>Quantité <input data-f="qty" type="number" min="1" step="1" value="1"></label>
+      <label>Poids brut (kg) <input data-f="weightKg" type="number" min="0.01" step="0.01"></label>
+      <label>Longueur (cm) <input data-f="lengthCm" type="number" min="0.1" step="0.1"></label>
+      <label>Largeur (cm) <input data-f="widthCm" type="number" min="0.1" step="0.1"></label>
+      <label>Hauteur (cm) <input data-f="heightCm" type="number" min="0.1" step="0.1"></label>
+      <button type="button" class="btn">Retirer cet emballage</button>`;
+    row.querySelector('button').onclick=()=>{row.remove();invalidate();};
+    el('rows').append(row);invalidate();
+  }
+  function confirmed(){
+    const x=el('extras');
+    return estimate&&estimate.context===currentContext()&&el('verified').checked&&x.value!==''&&x.checkValidity()&&Number.isFinite(x.valueAsNumber);
+  }
+  function refreshButton(){
+    const good=confirmed();el('apply').disabled=!good;
+    el('apply').textContent=good?'Reporter '+euro((estimate.amountCents+Math.round(el('extras').valueAsNumber*100))/100)+' HT sur le devis':'Reporter sur le devis';
+  }
+  panel.addEventListener('input',e=>el('confirm').contains(e.target)?refreshButton():invalidate());
+  trigger.onclick=()=>{
+    panel.hidden=!panel.hidden;
+    trigger.setAttribute('aria-expanded',String(!panel.hidden));
+    if(panel.hidden)invalidate();else el('type').focus();
+  };
+  el('add').onclick=add;
+  el('estimate').onclick=async()=>{
+    invalidate();
+    const id=serial,context=currentContext(),project=state.project;
+    const packages=[...el('rows').children].map(row=>Object.fromEntries([...row.querySelectorAll('[data-f]')].map(f=>[f.dataset.f,f.tagName==='SELECT'?f.value:f.valueAsNumber])));
+    const body={type:el('type').value,department:el('department').value,packedSafely:el('packed').checked,residentialEligible:el('eligible').checked,palletSafe:el('palletSafe').checked,packages};
+    el('status').textContent='Calcul en cours…';
+    el('estimate').disabled=true;
+    try{
+      const data=await apiFetch('/api/geodis/customer-freight',{method:'POST',body:JSON.stringify(body)});
+      if(id!==serial||context!==currentContext()||state.project!==project)return;
+      estimate={...data,context,project};
+      el('status').textContent=euro(data.amountCents/100)+' HT de base · '+data.billableKg+' kg taxables. '+data.caveat;
+      el('confirm').hidden=false;
+    }catch(error){
+      if(id===serial&&context===currentContext())el('status').textContent=error.message||'Estimation Geodis indisponible.';
+    }finally{
+      if(id===serial)el('estimate').disabled=false;
+    }
+  };
+  el('apply').onclick=()=>{
+    if(!confirmed()||state.project!==estimate.project){invalidate();return;}
+    const amount=(estimate.amountCents+Math.round(el('extras').valueAsNumber*100))/100;
+    shipping.value=amount;
+    shipping.dispatchEvent(new Event('input',{bubbles:true}));
+    invalidate();
+    el('status').textContent=euro(amount)+' HT reportés dans le port client du devis.';
+  };
+  add();
+}
+
 function bindCommercial(){
+  bindGeodisClientFreight();
   const cd=$("#clientDiscount"), vat=$("#quoteVatRate"), ship=$("#shippingFee"), supplierShip=$("#supplierShippingFee");
   if(cd) cd.oninput=()=>{state.commercial.clientDiscount=clampPercent(cd.value);saveState();renderMarginDashboard();};
   if(vat) vat.oninput=()=>{state.commercial.vatRate=clampPercent(vat.value);saveState();renderMarginDashboard();};
