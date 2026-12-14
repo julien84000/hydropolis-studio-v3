@@ -1,0 +1,107 @@
+{
+  "scope": "Cas de recette déclaratifs, pas un test de production",
+  "sources": {
+    "tenTen": "https://uk.lefroybrooks.com/ten-ten-bath-shower-mixers/th-1044",
+    "hotbath": "https://www.hotbath.it/documents/ProdCateg/3359/GY003-93-IT_30-04-25.pdf#page=4",
+    "policroma": "https://www.florim.com/it/prodotti/tutte-le-collezioni/policroma/alpi-verde",
+    "onice": "https://www.delconca.com/file/Home/del-conca/download/cataloghi-prodotto/catalogo-collections/del_conca_faetano_collections_book_interactive_2025.pdf#page=27"
+  },
+  "cases": [
+    {
+      "query": "robinetterie de bain industrielle",
+      "must": {
+        "type": "bain"
+      },
+      "preferences": {
+        "style": "industriel"
+      },
+      "include": "TH1044 : bain-douche sur colonnettes, volants et tuyaux apparents ; style industriel interprété à partir du dessin, pas un style déclaré",
+      "reject": "TH1044 si la demande devient mitigeur mural lavabo trois trous. Aucun transfert de sa forme à toutes les variantes Ten Ten."
+    },
+    {
+      "query": "robinetterie bain en laiton brossé",
+      "must": {
+        "finish": "laiton brossé"
+      },
+      "include": "Hotbath Guy GY176.BBP si confirmé par la nomenclature du modèle ; préserver le code BBP.",
+      "reject": "GY176.TB, Tuscan Bronze ; aucun alias or/laiton brossé, ni déduction du matériau. Ne pas remplacer le rendu TB par BBP."
+    },
+    {
+      "query": "carrelage effet marbre vert très veiné 120×120 R10",
+      "must": {
+        "format_cm": [
+          120,
+          120
+        ],
+        "slip": "R10",
+        "effect": "marbre ou onyx seulement si onyx accepté"
+      },
+      "preferences": {
+        "color": "vert",
+        "veining": "très veiné"
+      },
+      "reject": [
+        "764054 (120×120 mais R9)",
+        "764081 (120×120 mais finition brillante sans R10 attesté)",
+        "764066 (pièce triangulaire, pas dalle carrée)",
+        "GRME03R comme résultat Studio garanti : témoin externe, présence Studio non établie ; tableau consulté prouve code, format et épaisseur, pas un R10 joint au SKU dans cette reprise"
+      ],
+      "fallback": "Si aucun match exact, conserver 120×120 et R10 ; proposer d’abord des verts moins veinés en le disant explicitement. Ne pas remonter du R9 ni mélanger performances de références sœurs."
+    }
+  ],
+  "lot_policroma": {
+    "source": "Tableau fabricant Alpi Verde, déclinaisons unies seulement",
+    "rows": [
+      {
+        "sku": "764072",
+        "format": "120×240",
+        "finish": "brillant",
+        "slip": null
+      },
+      {
+        "sku": "764081",
+        "format": "120×120",
+        "finish": "brillant",
+        "slip": null
+      },
+      {
+        "sku": "764085",
+        "format": "60×120",
+        "finish": "brillant",
+        "slip": null
+      },
+      {
+        "sku": "764088",
+        "format": "triangle 120×120",
+        "finish": "brillant",
+        "slip": null
+      },
+      {
+        "sku": "764066",
+        "format": "triangle 120×120",
+        "finish": "mat",
+        "slip": null
+      },
+      {
+        "sku": "764042",
+        "format": "120×240",
+        "finish": "mat",
+        "slip": "R9"
+      },
+      {
+        "sku": "764054",
+        "format": "120×120",
+        "finish": "mat",
+        "slip": "R9"
+      },
+      {
+        "sku": "764060",
+        "format": "60×120",
+        "finish": "mat",
+        "slip": "R9"
+      }
+    ],
+    "validation": "8 codes distincts confirmés dans la source, jointure exacte au catalogue Studio non exécutée. Ne pas ajouter aux métriques des SKU rapprochés. Décors Arc/Volta/Cornice et leurs médias ne couvrent pas les dalles unies."
+  },
+  "groq_contract": "Groq extrait critères et reformulations uniquement. Exécuter filtres sur le même SKU vérifié avec un moteur local ; retourner identifiants candidats et preuves, pas de SKU supposé. Ne jamais transmettre achat/marge/projet client."
+}
