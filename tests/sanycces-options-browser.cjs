@@ -13,6 +13,7 @@ const options=require('../public/sanycces-options/oasis-semitotem-options.json')
   if(u.pathname==='/sanycces-catalogue.json')return route.fulfill({json:catalog});
   if(u.pathname==='/sanycces-options/oasis-semitotem-options.json')return route.fulfill({json:options});
   if(u.pathname==='/sanycces-options/calma-options.json')return route.fulfill({json:require('../public/sanycces-options/calma-options.json')});
+  if(u.pathname==='/sanycces-options/oasis-totem-options.json')return route.fulfill({json:require('../public/sanycces-options/oasis-totem-options.json')});
   if(u.origin==='https://studio.test')return route.fulfill({contentType:'text/html',body:'<button id="sany">Configurer Sanycces</button>'});
   return route.abort();
  });
@@ -59,9 +60,26 @@ const options=require('../public/sanycces-options/oasis-semitotem-options.json')
  await form.getByRole('button',{name:'Ajouter la configuration au devis'}).click();
  const saved2=await page.evaluate(()=>window.saved);
  assert.deepEqual(saved2.map(x=>[x.reference,x.price]),[['BN154170080WG',2888],['PIBN154170080BM',715],['BNACC154',165]]);
+ await page.locator('#sany').click();
+ await page.getByRole('searchbox').fill('oasis free-standing pedestal for basin');
+ await page.locator('.sanycces-product').filter({hasText:'Oasis free-standing pedestal for basin'}).click();
+ assert.equal(await form.locator('input[value=SPILVWM]').count(),0);
+ assert.equal(await form.locator('input[value=SOLIDMEC]').count(),0);
+ for(const ref of ['LV302434313WM','PILV4000','LV302ACC01']){
+  const input=form.locator('input[value='+ref+']');
+  await input.check();
+  const tile=input.locator('..');
+  assert.equal(await tile.getAttribute('data-chosen'),'true');
+  await tile.locator('img').scrollIntoViewIfNeeded();
+  await tile.locator('img').evaluate(el=>el.decode());
+ }
+ assert.match(await form.locator('.sanycces-option-total').innerText(),/2\s167,00/);
+ await form.getByRole('button',{name:'Ajouter la configuration au devis'}).click();
+ const saved3=await page.evaluate(()=>window.saved);
+ assert.deepEqual(saved3.map(x=>[x.reference,x.price]),[['LV302434313WM',462],['PILV4000',1650],['LV302ACC01',55]]);
  assert.deepEqual(errors,[]);
  await page.close();
  }
- console.log('Oasis et Calma : miniatures et totaux vérifiés sur ordinateur et mobile.');
+ console.log('Oasis Totem, Semitotem et Calma vérifiés sur ordinateur et mobile.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

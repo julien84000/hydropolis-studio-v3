@@ -1,7 +1,7 @@
 (function(root){
 "use strict";
-const rules={vasque:"Vasque",semiPiédestal:"Semi-piédestal",baignoire:"Baignoire",support:"Support",accessoire:"Accessoire"};
-const config=table=>table?.primaryGroup==="baignoire"?{primary:"baignoire",support:"support",category:"Bain"}:{primary:"vasque",support:"semiPiédestal",category:"Lavabo"};
+const rules={vasque:"Vasque",semiPiédestal:"Semi-piédestal",piedestal:"Piédestal",baignoire:"Baignoire",support:"Support",accessoire:"Accessoire"};
+const config=table=>table?.primaryGroup==="baignoire"?{primary:"baignoire",support:"support",category:"Bain"}:{primary:"vasque",support:table?.supportGroup==="piedestal"?"piedestal":"semiPiédestal",category:"Lavabo"};
 const formatHT=n=>n.toLocaleString("fr-FR",{style:"currency",currency:"EUR"})+" HT";
 function thumbnail(x){
   const value=typeof x==="string"?x:"";

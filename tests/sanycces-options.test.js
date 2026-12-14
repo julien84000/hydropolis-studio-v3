@@ -78,3 +78,17 @@ test("Calma needs exactly one verified support; exposed waste needs black feet",
  assert.equal(rec[0].category,"Bain");
  for(const r of rec){assert.ok(options.thumbnail(r.image));assert.ok(r.sanyccesComposition.thumbnailSource.startsWith("https://sanycces.es/"));}
 });
+
+test("Oasis Totem : vasque de 13 cm et piédestal ne sont pas ceux du Semitotem",()=>{
+ const totem=require("../public/sanycces-options/oasis-totem-options.json");
+ const m=require("../public/sanycces-catalogue.json").models.find(x=>x.id===totem.modelId);
+ assert.equal(totem.rows.length,30);
+ assert.ok(options.validateTable(m,totem));
+ const p={basin:"LV302434313WM",pedestal:"PILV4000",accessories:["LV302ACC01"]};
+ const rows=options.composition(m,totem,p);
+ assert.deepEqual(rows.map(x=>[x.reference,x.price]),[["LV302434313WM",462],["PILV4000",1650],["LV302ACC01",55]]);
+ assert.match(rows[1].designation,/Piédestal · Noyer américain/);
+ assert.equal(rows.reduce((a,x)=>a+x.price,0),2167);
+ assert.throws(()=>options.composition(m,totem,{...p,pedestal:"SPILVWM"}),/incompatible/);
+ assert.throws(()=>options.composition(m,totem,{...p,accessories:["SOLIDMEC"]}),/compatible/);
+});
