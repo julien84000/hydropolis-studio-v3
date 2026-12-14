@@ -27,13 +27,15 @@ function composition(model,table,{basin="",pedestal="",accessories=[],colors={}}
  const spec=config(table), main=get(basin,spec.primary);
  if(!main)throw Error("Choisissez le modèle et sa finition.");
  const foot=pedestal?get(pedestal,spec.support):null;
- if(pedestal&&!foot)throw Error("Semi-piédestal incompatible.");
+ if(pedestal&&!foot)throw Error("Support incompatible.");
+ if(table.supportRequired&&!foot)throw Error("Choisissez le socle ou les pieds obligatoires.");
  const parts=[main,...(foot?[foot]:[]),...accessories.map(x=>{
   const r=get(x,"accessoire");
   if(!r||(r.requiresPedestalAnyOf&&!r.requiresPedestalAnyOf.includes(pedestal)))throw Error("Un accessoire n’est pas compatible avec le semi-piédestal choisi.");
   return r;
  })];
  if(accessories.includes("ACCLV018")&&accessories.includes("ACCLV003"))throw Error("Choisissez un seul siphon.");
+ const slots=new Set();for(const r of parts){if(!r.exclusiveGroup)continue;if(slots.has(r.exclusiveGroup))throw Error("Choisissez une seule option pour "+r.exclusiveGroup+".");slots.add(r.exclusiveGroup);}
  return parts.map((r,i)=>{
   const custom=r.requiredInput?color(colors?.[r.reference]):"";
   if(r.requiredInput&&!custom)throw Error("Précisez le RAL ou NCS pour "+r.label+" ("+r.reference+").");
@@ -45,10 +47,10 @@ function composition(model,table,{basin="",pedestal="",accessories=[],colors={}}
   return {...existing,...mainDocs,manufacturer:"Sanycces",reference:r.reference,collection:model.collection,category:i===0?spec.category:"Accessoires",productType:rules[r.group],
    designation:[model.title,i===0?"":rules[r.group],r.label,custom].filter(Boolean).join(" · "),
    finish:[r.label,custom].filter(Boolean).join(" · "),quantity:1,pricingUnit:"piece",price:r.priceHT,totalPrice:r.priceHT,pricingStatus:"verified",
-   configuratorType:"sanycces-2026",image,images:[image],imageFinishMatch:custom?"model-only":"exact",
-   imageSource:custom?"Miniature du tarif fabricant · couleur personnalisée non simulée":"Miniature du tarif fabricant",
+   configuratorType:"sanycces-2026",image,images:[image],imageFinishMatch:custom||r.thumbnailSource?"model-only":"exact",
+   imageSource:r.thumbnailSource?(custom?"Miniature fabricant · couleur personnalisée non simulée":"Miniature fabricant · support/finition selon le libellé"):(custom?"Miniature du tarif fabricant · couleur personnalisée non simulée":"Miniature du tarif fabricant"),
    sanyccesVariant:{model:model.id,group:r.group,options:[r.label,...(custom?[custom]:[])],priceSource:source},
-   sanyccesComposition:{model:model.id,role:i===0?"main":"option",thumbnail:image}
+   sanyccesComposition:{model:model.id,role:i===0?"main":"option",thumbnail:image,thumbnailSource:r.thumbnailSource||source}
   };
  });
 }
@@ -60,11 +62,12 @@ function mount(host,model,table,{canAdd,onAdd,baseFor,onError}){
  const pick={basin:"",pedestal:"",accessories:[],colors:{}};
  const controlRows=[];
  box.append(make("h4","Configurer avec les options illustrées"),make("p","Chaque option sélectionnée reste une ligne tarifée distincte au devis."));
+ if(table.supportRequired)box.append(make("p","Le fabricant exige un socle ou des pieds pour cette baignoire ; le support doit être sélectionné."));
  const spec=config(table);
- const groups=[[spec.primary,"basin","1. "+rules[spec.primary]+" et finition"],[spec.support,"pedestal","2. "+rules[spec.support]+" (facultatif)"],["accessoire","accessories","3. Accessoires (facultatifs)"]];
+ const groups=[[spec.primary,"basin","1. "+rules[spec.primary]+" et finition"],[spec.support,"pedestal","2. "+rules[spec.support]+(table.supportRequired?" (socle ou pieds obligatoires)":" (facultatif)")],["accessoire","accessories","3. Accessoires (facultatifs)"]];
  for(const [kind,key,title] of groups){
   const grid=make("div","","sanycces-option-grid");group(title).append(grid);
-  if(key==="pedestal"){
+  if(key==="pedestal"&&!table.supportRequired){
    const label=make("label","","sanycces-option-tile");
    const none=make("input");none.type="radio";none.name="sanycces-option-pedestal";none.checked=true;
    none.onchange=()=>{pick.pedestal="";refresh();};
@@ -99,6 +102,7 @@ function mount(host,model,table,{canAdd,onAdd,baseFor,onError}){
  function refresh(){
   for(const [r,select,tile] of controlRows){
    const compatible=(!r.requiresPedestalAnyOf||r.requiresPedestalAnyOf.includes(pick.pedestal))&&
+    !(r.exclusiveGroup&&table.rows.some(other=>other.reference!==r.reference&&other.exclusiveGroup===r.exclusiveGroup&&pick.accessories.includes(other.reference)))&&
     !(r.reference==="ACCLV018"&&pick.accessories.includes("ACCLV003"))&&!(r.reference==="ACCLV003"&&pick.accessories.includes("ACCLV018"));
    if(!compatible){select.checked=false;pick.accessories=pick.accessories.filter(x=>x!==r.reference);}
    select.disabled=!compatible;tile.dataset.disabled=String(!compatible);tile.dataset.chosen=String(select.checked);
