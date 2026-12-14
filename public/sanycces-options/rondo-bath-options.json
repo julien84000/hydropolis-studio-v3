@@ -1,0 +1,139 @@
+{
+  "modelId": "bathtub_rondo",
+  "primaryGroup": "baignoire",
+  "source": {
+    "document": "BATHTUBS_E_2026.pdf",
+    "page": 41,
+    "printedPages": [
+      80,
+      81
+    ],
+    "publicLanding": "https://sanycces.es/en/product/bathtub_rondo/"
+  },
+  "rows": [
+    {
+      "group": "baignoire",
+      "reference": "BN312150075WM",
+      "priceHT": 2695,
+      "primaryFamily": "150 × 75 cm",
+      "label": "150 × 75 cm · Blanc mat",
+      "thumbnail": "data:image/webp;base64,UklGRvgEAABXRUJQVlA4IOwEAACQHACdASqAAGAAPnkylUYkoyIsMBgLAYAPCU2RSwbl0iLv9qwX0eirb187d6MN5m9ADpm/9Gd7BNQWEeDVaEOX7A5XiX/PDh+c+b5xqXXa7bgV3eNVyfas9U7b/PFfYr9M/X8MLAp92bxlfCiSqljPObVgVcg887u9/LMtwgUEgXbi43Qtb9O2rNo4evrGZmZGHjDaNGLjSxXsC+WuphgnGM2Mq6Dvm6d9mZX9iPRyI1/5hWPb5gZK/HmuG24oVef4V861h/01Z6BNeOSlX0OY2xXSQuMMsbPAelMpH7+GpqzzakDFd7i6py3a6AAA/vwJqw5xjHdSCb+YLx5thssH7ZpqJtQcvn0u4zOjYpGOWS8II+O279VV9WQwVjXrdkvII464D0DNHF9sUHBGBPRYNmdpZiGqdMm4+pJ7XMWybH7t4ZKlsl9cC07rUlwq5HpfiaihKWJFFazpCX3evOE3BCPOJg/AYZHSAbMMYI1vnt4VBtWfFOOAD4KquKZI3KxDhk4nQWOnhNqkrpIO8+dRBFx5jvcGU4wLwpIt8S1yoeDKt8mC9G4Xs9heTGbCQYMOBABYH8De5uSQZh59vvHG7k/SLxQl2l7KAsS1hUPg3D6Z4FkhhHZR+QdCWlLWd4Vu5sYA6Crr/W099KG6JDB8xI90aDMAY2M+YAQM7LvElROEkPR4sYKIcxtYDiPXNExFKY+fNUNZgUpmmHyyowN5mf/zHG/WWvsWSdanFPA8mFfX0kt5hHdHjXz3vued7Oi8Yx2r1zcju0AP3qzN45MxR/O2ioCFwMuDsbiNWPFbhzebT3r503sSA/A7PijsMM1gk6qk/WgsXw6D4+YYx4l+BoBlNljLZHt1UuKFUkoAF3g83gpY2FIlVGPo+4GAlBil2bigU1fA6+TRYGUDyWtzq7njKUuAdN4vhqk5+4v+sTYwjKT7y3FFkpK6sf/payBoEAd+tn/f42Jz+8eReV1y0r40UnL5E/lk+zPQ0+lfN7Mg863V7VIl02jg23nlbMnALBwleUeCmirjbrWgIOwKTE3JqHqkaffkwexG53r+N0GbK8PhoI7WZGgnZ/b6I/A1Gozt5/FEfzKEvdgD6w9FWdHWlfUf0ceHNFZb/QWdYU1BL60KIYwYaIjbk1X1cfdmf1jwKdknk1P27I4Vi0T2+bgO5bIkM4kLaxiS6RNR42PCArFtZbEEphfD+HTVq69U5Qo5BG40NNiOHE6kr1lbnIrSnphY/NE9VK3yRT+E6S9Kg0ExgG7lDH0q54glIhN+T/13Qj7bPp8Ye8OLNegVZm0k0/CoeJjQAx4n9FoG7OT7iwhkrwQdNpMsurBD4PDPah7Agjv+GT87ZoYED6qrMOZBlytZ0u3DULvMtzEj0RhbacikVMx+81GB4GvxWAVKz2niwwgAq3pV6ZFEhjq2luW2l8Q2Ul3gfn33TFHZvN5+tZzHW8GM+UR39fs+AiFXkwIfzK44KcLGZxp+jHGqqHvXH55kTtFVeHJuVTLctRljOOr00Pw5l7KYb82mCb5VkbI/g3sejbZLVkkY9Y2KSeZODm+gJxw5Ae5qRLA9lmT3l/wEOEjX7xMNlSpRXvStVF3xt2NcV6n0OwAJ4rSZBN9wwguEGn3I0AUNKjSAD5CgekYUuQuvOGigA9eGnvMhNkD3W+A1pQYqAAA=",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2024/11/BN_RONDO-mate-CMA.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN312150075WG",
+      "priceHT": 2750,
+      "primaryFamily": "150 × 75 cm",
+      "label": "150 × 75 cm · Blanc brillant",
+      "thumbnail": "data:image/webp;base64,UklGRvgEAABXRUJQVlA4IOwEAACQHACdASqAAGAAPnkylUYkoyIsMBgLAYAPCU2RSwbl0iLv9qwX0eirb187d6MN5m9ADpm/9Gd7BNQWEeDVaEOX7A5XiX/PDh+c+b5xqXXa7bgV3eNVyfas9U7b/PFfYr9M/X8MLAp92bxlfCiSqljPObVgVcg887u9/LMtwgUEgXbi43Qtb9O2rNo4evrGZmZGHjDaNGLjSxXsC+WuphgnGM2Mq6Dvm6d9mZX9iPRyI1/5hWPb5gZK/HmuG24oVef4V861h/01Z6BNeOSlX0OY2xXSQuMMsbPAelMpH7+GpqzzakDFd7i6py3a6AAA/vwJqw5xjHdSCb+YLx5thssH7ZpqJtQcvn0u4zOjYpGOWS8II+O279VV9WQwVjXrdkvII464D0DNHF9sUHBGBPRYNmdpZiGqdMm4+pJ7XMWybH7t4ZKlsl9cC07rUlwq5HpfiaihKWJFFazpCX3evOE3BCPOJg/AYZHSAbMMYI1vnt4VBtWfFOOAD4KquKZI3KxDhk4nQWOnhNqkrpIO8+dRBFx5jvcGU4wLwpIt8S1yoeDKt8mC9G4Xs9heTGbCQYMOBABYH8De5uSQZh59vvHG7k/SLxQl2l7KAsS1hUPg3D6Z4FkhhHZR+QdCWlLWd4Vu5sYA6Crr/W099KG6JDB8xI90aDMAY2M+YAQM7LvElROEkPR4sYKIcxtYDiPXNExFKY+fNUNZgUpmmHyyowN5mf/zHG/WWvsWSdanFPA8mFfX0kt5hHdHjXz3vued7Oi8Yx2r1zcju0AP3qzN45MxR/O2ioCFwMuDsbiNWPFbhzebT3r503sSA/A7PijsMM1gk6qk/WgsXw6D4+YYx4l+BoBlNljLZHt1UuKFUkoAF3g83gpY2FIlVGPo+4GAlBil2bigU1fA6+TRYGUDyWtzq7njKUuAdN4vhqk5+4v+sTYwjKT7y3FFkpK6sf/payBoEAd+tn/f42Jz+8eReV1y0r40UnL5E/lk+zPQ0+lfN7Mg863V7VIl02jg23nlbMnALBwleUeCmirjbrWgIOwKTE3JqHqkaffkwexG53r+N0GbK8PhoI7WZGgnZ/b6I/A1Gozt5/FEfzKEvdgD6w9FWdHWlfUf0ceHNFZb/QWdYU1BL60KIYwYaIjbk1X1cfdmf1jwKdknk1P27I4Vi0T2+bgO5bIkM4kLaxiS6RNR42PCArFtZbEEphfD+HTVq69U5Qo5BG40NNiOHE6kr1lbnIrSnphY/NE9VK3yRT+E6S9Kg0ExgG7lDH0q54glIhN+T/13Qj7bPp8Ye8OLNegVZm0k0/CoeJjQAx4n9FoG7OT7iwhkrwQdNpMsurBD4PDPah7Agjv+GT87ZoYED6qrMOZBlytZ0u3DULvMtzEj0RhbacikVMx+81GB4GvxWAVKz2niwwgAq3pV6ZFEhjq2luW2l8Q2Ul3gfn33TFHZvN5+tZzHW8GM+UR39fs+AiFXkwIfzK44KcLGZxp+jHGqqHvXH55kTtFVeHJuVTLctRljOOr00Pw5l7KYb82mCb5VkbI/g3sejbZLVkkY9Y2KSeZODm+gJxw5Ae5qRLA9lmT3l/wEOEjX7xMNlSpRXvStVF3xt2NcV6n0OwAJ4rSZBN9wwguEGn3I0AUNKjSAD5CgekYUuQuvOGigA9eGnvMhNkD3W+A1pQYqAAA=",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2024/11/BN_RONDO-mate-CMA.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN312150075WMRAL",
+      "priceHT": 3407,
+      "primaryFamily": "150 × 75 cm",
+      "label": "150 × 75 cm · ColorMateria ext. sur blanc mat",
+      "thumbnail": "data:image/webp;base64,UklGRvgEAABXRUJQVlA4IOwEAACQHACdASqAAGAAPnkylUYkoyIsMBgLAYAPCU2RSwbl0iLv9qwX0eirb187d6MN5m9ADpm/9Gd7BNQWEeDVaEOX7A5XiX/PDh+c+b5xqXXa7bgV3eNVyfas9U7b/PFfYr9M/X8MLAp92bxlfCiSqljPObVgVcg887u9/LMtwgUEgXbi43Qtb9O2rNo4evrGZmZGHjDaNGLjSxXsC+WuphgnGM2Mq6Dvm6d9mZX9iPRyI1/5hWPb5gZK/HmuG24oVef4V861h/01Z6BNeOSlX0OY2xXSQuMMsbPAelMpH7+GpqzzakDFd7i6py3a6AAA/vwJqw5xjHdSCb+YLx5thssH7ZpqJtQcvn0u4zOjYpGOWS8II+O279VV9WQwVjXrdkvII464D0DNHF9sUHBGBPRYNmdpZiGqdMm4+pJ7XMWybH7t4ZKlsl9cC07rUlwq5HpfiaihKWJFFazpCX3evOE3BCPOJg/AYZHSAbMMYI1vnt4VBtWfFOOAD4KquKZI3KxDhk4nQWOnhNqkrpIO8+dRBFx5jvcGU4wLwpIt8S1yoeDKt8mC9G4Xs9heTGbCQYMOBABYH8De5uSQZh59vvHG7k/SLxQl2l7KAsS1hUPg3D6Z4FkhhHZR+QdCWlLWd4Vu5sYA6Crr/W099KG6JDB8xI90aDMAY2M+YAQM7LvElROEkPR4sYKIcxtYDiPXNExFKY+fNUNZgUpmmHyyowN5mf/zHG/WWvsWSdanFPA8mFfX0kt5hHdHjXz3vued7Oi8Yx2r1zcju0AP3qzN45MxR/O2ioCFwMuDsbiNWPFbhzebT3r503sSA/A7PijsMM1gk6qk/WgsXw6D4+YYx4l+BoBlNljLZHt1UuKFUkoAF3g83gpY2FIlVGPo+4GAlBil2bigU1fA6+TRYGUDyWtzq7njKUuAdN4vhqk5+4v+sTYwjKT7y3FFkpK6sf/payBoEAd+tn/f42Jz+8eReV1y0r40UnL5E/lk+zPQ0+lfN7Mg863V7VIl02jg23nlbMnALBwleUeCmirjbrWgIOwKTE3JqHqkaffkwexG53r+N0GbK8PhoI7WZGgnZ/b6I/A1Gozt5/FEfzKEvdgD6w9FWdHWlfUf0ceHNFZb/QWdYU1BL60KIYwYaIjbk1X1cfdmf1jwKdknk1P27I4Vi0T2+bgO5bIkM4kLaxiS6RNR42PCArFtZbEEphfD+HTVq69U5Qo5BG40NNiOHE6kr1lbnIrSnphY/NE9VK3yRT+E6S9Kg0ExgG7lDH0q54glIhN+T/13Qj7bPp8Ye8OLNegVZm0k0/CoeJjQAx4n9FoG7OT7iwhkrwQdNpMsurBD4PDPah7Agjv+GT87ZoYED6qrMOZBlytZ0u3DULvMtzEj0RhbacikVMx+81GB4GvxWAVKz2niwwgAq3pV6ZFEhjq2luW2l8Q2Ul3gfn33TFHZvN5+tZzHW8GM+UR39fs+AiFXkwIfzK44KcLGZxp+jHGqqHvXH55kTtFVeHJuVTLctRljOOr00Pw5l7KYb82mCb5VkbI/g3sejbZLVkkY9Y2KSeZODm+gJxw5Ae5qRLA9lmT3l/wEOEjX7xMNlSpRXvStVF3xt2NcV6n0OwAJ4rSZBN9wwguEGn3I0AUNKjSAD5CgekYUuQuvOGigA9eGnvMhNkD3W+A1pQYqAAA=",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2024/11/BN_RONDO-mate-CMA.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives.",
+      "requiredInput": "RAL / NCS"
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN312150075WGRAL",
+      "priceHT": 3465,
+      "primaryFamily": "150 × 75 cm",
+      "label": "150 × 75 cm · ColorMateria ext. sur blanc brillant",
+      "thumbnail": "data:image/webp;base64,UklGRvgEAABXRUJQVlA4IOwEAACQHACdASqAAGAAPnkylUYkoyIsMBgLAYAPCU2RSwbl0iLv9qwX0eirb187d6MN5m9ADpm/9Gd7BNQWEeDVaEOX7A5XiX/PDh+c+b5xqXXa7bgV3eNVyfas9U7b/PFfYr9M/X8MLAp92bxlfCiSqljPObVgVcg887u9/LMtwgUEgXbi43Qtb9O2rNo4evrGZmZGHjDaNGLjSxXsC+WuphgnGM2Mq6Dvm6d9mZX9iPRyI1/5hWPb5gZK/HmuG24oVef4V861h/01Z6BNeOSlX0OY2xXSQuMMsbPAelMpH7+GpqzzakDFd7i6py3a6AAA/vwJqw5xjHdSCb+YLx5thssH7ZpqJtQcvn0u4zOjYpGOWS8II+O279VV9WQwVjXrdkvII464D0DNHF9sUHBGBPRYNmdpZiGqdMm4+pJ7XMWybH7t4ZKlsl9cC07rUlwq5HpfiaihKWJFFazpCX3evOE3BCPOJg/AYZHSAbMMYI1vnt4VBtWfFOOAD4KquKZI3KxDhk4nQWOnhNqkrpIO8+dRBFx5jvcGU4wLwpIt8S1yoeDKt8mC9G4Xs9heTGbCQYMOBABYH8De5uSQZh59vvHG7k/SLxQl2l7KAsS1hUPg3D6Z4FkhhHZR+QdCWlLWd4Vu5sYA6Crr/W099KG6JDB8xI90aDMAY2M+YAQM7LvElROEkPR4sYKIcxtYDiPXNExFKY+fNUNZgUpmmHyyowN5mf/zHG/WWvsWSdanFPA8mFfX0kt5hHdHjXz3vued7Oi8Yx2r1zcju0AP3qzN45MxR/O2ioCFwMuDsbiNWPFbhzebT3r503sSA/A7PijsMM1gk6qk/WgsXw6D4+YYx4l+BoBlNljLZHt1UuKFUkoAF3g83gpY2FIlVGPo+4GAlBil2bigU1fA6+TRYGUDyWtzq7njKUuAdN4vhqk5+4v+sTYwjKT7y3FFkpK6sf/payBoEAd+tn/f42Jz+8eReV1y0r40UnL5E/lk+zPQ0+lfN7Mg863V7VIl02jg23nlbMnALBwleUeCmirjbrWgIOwKTE3JqHqkaffkwexG53r+N0GbK8PhoI7WZGgnZ/b6I/A1Gozt5/FEfzKEvdgD6w9FWdHWlfUf0ceHNFZb/QWdYU1BL60KIYwYaIjbk1X1cfdmf1jwKdknk1P27I4Vi0T2+bgO5bIkM4kLaxiS6RNR42PCArFtZbEEphfD+HTVq69U5Qo5BG40NNiOHE6kr1lbnIrSnphY/NE9VK3yRT+E6S9Kg0ExgG7lDH0q54glIhN+T/13Qj7bPp8Ye8OLNegVZm0k0/CoeJjQAx4n9FoG7OT7iwhkrwQdNpMsurBD4PDPah7Agjv+GT87ZoYED6qrMOZBlytZ0u3DULvMtzEj0RhbacikVMx+81GB4GvxWAVKz2niwwgAq3pV6ZFEhjq2luW2l8Q2Ul3gfn33TFHZvN5+tZzHW8GM+UR39fs+AiFXkwIfzK44KcLGZxp+jHGqqHvXH55kTtFVeHJuVTLctRljOOr00Pw5l7KYb82mCb5VkbI/g3sejbZLVkkY9Y2KSeZODm+gJxw5Ae5qRLA9lmT3l/wEOEjX7xMNlSpRXvStVF3xt2NcV6n0OwAJ4rSZBN9wwguEGn3I0AUNKjSAD5CgekYUuQuvOGigA9eGnvMhNkD3W+A1pQYqAAA=",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2024/11/BN_RONDO-mate-CMA.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives.",
+      "requiredInput": "RAL / NCS"
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN312150075CMA",
+      "priceHT": 4158,
+      "primaryFamily": "150 × 75 cm",
+      "label": "150 × 75 cm · ColorMateria intégral",
+      "thumbnail": "data:image/webp;base64,UklGRvgEAABXRUJQVlA4IOwEAACQHACdASqAAGAAPnkylUYkoyIsMBgLAYAPCU2RSwbl0iLv9qwX0eirb187d6MN5m9ADpm/9Gd7BNQWEeDVaEOX7A5XiX/PDh+c+b5xqXXa7bgV3eNVyfas9U7b/PFfYr9M/X8MLAp92bxlfCiSqljPObVgVcg887u9/LMtwgUEgXbi43Qtb9O2rNo4evrGZmZGHjDaNGLjSxXsC+WuphgnGM2Mq6Dvm6d9mZX9iPRyI1/5hWPb5gZK/HmuG24oVef4V861h/01Z6BNeOSlX0OY2xXSQuMMsbPAelMpH7+GpqzzakDFd7i6py3a6AAA/vwJqw5xjHdSCb+YLx5thssH7ZpqJtQcvn0u4zOjYpGOWS8II+O279VV9WQwVjXrdkvII464D0DNHF9sUHBGBPRYNmdpZiGqdMm4+pJ7XMWybH7t4ZKlsl9cC07rUlwq5HpfiaihKWJFFazpCX3evOE3BCPOJg/AYZHSAbMMYI1vnt4VBtWfFOOAD4KquKZI3KxDhk4nQWOnhNqkrpIO8+dRBFx5jvcGU4wLwpIt8S1yoeDKt8mC9G4Xs9heTGbCQYMOBABYH8De5uSQZh59vvHG7k/SLxQl2l7KAsS1hUPg3D6Z4FkhhHZR+QdCWlLWd4Vu5sYA6Crr/W099KG6JDB8xI90aDMAY2M+YAQM7LvElROEkPR4sYKIcxtYDiPXNExFKY+fNUNZgUpmmHyyowN5mf/zHG/WWvsWSdanFPA8mFfX0kt5hHdHjXz3vued7Oi8Yx2r1zcju0AP3qzN45MxR/O2ioCFwMuDsbiNWPFbhzebT3r503sSA/A7PijsMM1gk6qk/WgsXw6D4+YYx4l+BoBlNljLZHt1UuKFUkoAF3g83gpY2FIlVGPo+4GAlBil2bigU1fA6+TRYGUDyWtzq7njKUuAdN4vhqk5+4v+sTYwjKT7y3FFkpK6sf/payBoEAd+tn/f42Jz+8eReV1y0r40UnL5E/lk+zPQ0+lfN7Mg863V7VIl02jg23nlbMnALBwleUeCmirjbrWgIOwKTE3JqHqkaffkwexG53r+N0GbK8PhoI7WZGgnZ/b6I/A1Gozt5/FEfzKEvdgD6w9FWdHWlfUf0ceHNFZb/QWdYU1BL60KIYwYaIjbk1X1cfdmf1jwKdknk1P27I4Vi0T2+bgO5bIkM4kLaxiS6RNR42PCArFtZbEEphfD+HTVq69U5Qo5BG40NNiOHE6kr1lbnIrSnphY/NE9VK3yRT+E6S9Kg0ExgG7lDH0q54glIhN+T/13Qj7bPp8Ye8OLNegVZm0k0/CoeJjQAx4n9FoG7OT7iwhkrwQdNpMsurBD4PDPah7Agjv+GT87ZoYED6qrMOZBlytZ0u3DULvMtzEj0RhbacikVMx+81GB4GvxWAVKz2niwwgAq3pV6ZFEhjq2luW2l8Q2Ul3gfn33TFHZvN5+tZzHW8GM+UR39fs+AiFXkwIfzK44KcLGZxp+jHGqqHvXH55kTtFVeHJuVTLctRljOOr00Pw5l7KYb82mCb5VkbI/g3sejbZLVkkY9Y2KSeZODm+gJxw5Ae5qRLA9lmT3l/wEOEjX7xMNlSpRXvStVF3xt2NcV6n0OwAJ4rSZBN9wwguEGn3I0AUNKjSAD5CgekYUuQuvOGigA9eGnvMhNkD3W+A1pQYqAAA=",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2024/11/BN_RONDO-mate-CMA.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives.",
+      "requiredInput": "RAL / NCS"
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN312170080WM",
+      "priceHT": 2750,
+      "primaryFamily": "170 × 80 cm",
+      "label": "170 × 80 cm · Blanc mat",
+      "thumbnail": "data:image/webp;base64,UklGRvgEAABXRUJQVlA4IOwEAACQHACdASqAAGAAPnkylUYkoyIsMBgLAYAPCU2RSwbl0iLv9qwX0eirb187d6MN5m9ADpm/9Gd7BNQWEeDVaEOX7A5XiX/PDh+c+b5xqXXa7bgV3eNVyfas9U7b/PFfYr9M/X8MLAp92bxlfCiSqljPObVgVcg887u9/LMtwgUEgXbi43Qtb9O2rNo4evrGZmZGHjDaNGLjSxXsC+WuphgnGM2Mq6Dvm6d9mZX9iPRyI1/5hWPb5gZK/HmuG24oVef4V861h/01Z6BNeOSlX0OY2xXSQuMMsbPAelMpH7+GpqzzakDFd7i6py3a6AAA/vwJqw5xjHdSCb+YLx5thssH7ZpqJtQcvn0u4zOjYpGOWS8II+O279VV9WQwVjXrdkvII464D0DNHF9sUHBGBPRYNmdpZiGqdMm4+pJ7XMWybH7t4ZKlsl9cC07rUlwq5HpfiaihKWJFFazpCX3evOE3BCPOJg/AYZHSAbMMYI1vnt4VBtWfFOOAD4KquKZI3KxDhk4nQWOnhNqkrpIO8+dRBFx5jvcGU4wLwpIt8S1yoeDKt8mC9G4Xs9heTGbCQYMOBABYH8De5uSQZh59vvHG7k/SLxQl2l7KAsS1hUPg3D6Z4FkhhHZR+QdCWlLWd4Vu5sYA6Crr/W099KG6JDB8xI90aDMAY2M+YAQM7LvElROEkPR4sYKIcxtYDiPXNExFKY+fNUNZgUpmmHyyowN5mf/zHG/WWvsWSdanFPA8mFfX0kt5hHdHjXz3vued7Oi8Yx2r1zcju0AP3qzN45MxR/O2ioCFwMuDsbiNWPFbhzebT3r503sSA/A7PijsMM1gk6qk/WgsXw6D4+YYx4l+BoBlNljLZHt1UuKFUkoAF3g83gpY2FIlVGPo+4GAlBil2bigU1fA6+TRYGUDyWtzq7njKUuAdN4vhqk5+4v+sTYwjKT7y3FFkpK6sf/payBoEAd+tn/f42Jz+8eReV1y0r40UnL5E/lk+zPQ0+lfN7Mg863V7VIl02jg23nlbMnALBwleUeCmirjbrWgIOwKTE3JqHqkaffkwexG53r+N0GbK8PhoI7WZGgnZ/b6I/A1Gozt5/FEfzKEvdgD6w9FWdHWlfUf0ceHNFZb/QWdYU1BL60KIYwYaIjbk1X1cfdmf1jwKdknk1P27I4Vi0T2+bgO5bIkM4kLaxiS6RNR42PCArFtZbEEphfD+HTVq69U5Qo5BG40NNiOHE6kr1lbnIrSnphY/NE9VK3yRT+E6S9Kg0ExgG7lDH0q54glIhN+T/13Qj7bPp8Ye8OLNegVZm0k0/CoeJjQAx4n9FoG7OT7iwhkrwQdNpMsurBD4PDPah7Agjv+GT87ZoYED6qrMOZBlytZ0u3DULvMtzEj0RhbacikVMx+81GB4GvxWAVKz2niwwgAq3pV6ZFEhjq2luW2l8Q2Ul3gfn33TFHZvN5+tZzHW8GM+UR39fs+AiFXkwIfzK44KcLGZxp+jHGqqHvXH55kTtFVeHJuVTLctRljOOr00Pw5l7KYb82mCb5VkbI/g3sejbZLVkkY9Y2KSeZODm+gJxw5Ae5qRLA9lmT3l/wEOEjX7xMNlSpRXvStVF3xt2NcV6n0OwAJ4rSZBN9wwguEGn3I0AUNKjSAD5CgekYUuQuvOGigA9eGnvMhNkD3W+A1pQYqAAA=",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2024/11/BN_RONDO-mate-CMA.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN312170080WG",
+      "priceHT": 3025,
+      "primaryFamily": "170 × 80 cm",
+      "label": "170 × 80 cm · Blanc brillant",
+      "thumbnail": "data:image/webp;base64,UklGRvgEAABXRUJQVlA4IOwEAACQHACdASqAAGAAPnkylUYkoyIsMBgLAYAPCU2RSwbl0iLv9qwX0eirb187d6MN5m9ADpm/9Gd7BNQWEeDVaEOX7A5XiX/PDh+c+b5xqXXa7bgV3eNVyfas9U7b/PFfYr9M/X8MLAp92bxlfCiSqljPObVgVcg887u9/LMtwgUEgXbi43Qtb9O2rNo4evrGZmZGHjDaNGLjSxXsC+WuphgnGM2Mq6Dvm6d9mZX9iPRyI1/5hWPb5gZK/HmuG24oVef4V861h/01Z6BNeOSlX0OY2xXSQuMMsbPAelMpH7+GpqzzakDFd7i6py3a6AAA/vwJqw5xjHdSCb+YLx5thssH7ZpqJtQcvn0u4zOjYpGOWS8II+O279VV9WQwVjXrdkvII464D0DNHF9sUHBGBPRYNmdpZiGqdMm4+pJ7XMWybH7t4ZKlsl9cC07rUlwq5HpfiaihKWJFFazpCX3evOE3BCPOJg/AYZHSAbMMYI1vnt4VBtWfFOOAD4KquKZI3KxDhk4nQWOnhNqkrpIO8+dRBFx5jvcGU4wLwpIt8S1yoeDKt8mC9G4Xs9heTGbCQYMOBABYH8De5uSQZh59vvHG7k/SLxQl2l7KAsS1hUPg3D6Z4FkhhHZR+QdCWlLWd4Vu5sYA6Crr/W099KG6JDB8xI90aDMAY2M+YAQM7LvElROEkPR4sYKIcxtYDiPXNExFKY+fNUNZgUpmmHyyowN5mf/zHG/WWvsWSdanFPA8mFfX0kt5hHdHjXz3vued7Oi8Yx2r1zcju0AP3qzN45MxR/O2ioCFwMuDsbiNWPFbhzebT3r503sSA/A7PijsMM1gk6qk/WgsXw6D4+YYx4l+BoBlNljLZHt1UuKFUkoAF3g83gpY2FIlVGPo+4GAlBil2bigU1fA6+TRYGUDyWtzq7njKUuAdN4vhqk5+4v+sTYwjKT7y3FFkpK6sf/payBoEAd+tn/f42Jz+8eReV1y0r40UnL5E/lk+zPQ0+lfN7Mg863V7VIl02jg23nlbMnALBwleUeCmirjbrWgIOwKTE3JqHqkaffkwexG53r+N0GbK8PhoI7WZGgnZ/b6I/A1Gozt5/FEfzKEvdgD6w9FWdHWlfUf0ceHNFZb/QWdYU1BL60KIYwYaIjbk1X1cfdmf1jwKdknk1P27I4Vi0T2+bgO5bIkM4kLaxiS6RNR42PCArFtZbEEphfD+HTVq69U5Qo5BG40NNiOHE6kr1lbnIrSnphY/NE9VK3yRT+E6S9Kg0ExgG7lDH0q54glIhN+T/13Qj7bPp8Ye8OLNegVZm0k0/CoeJjQAx4n9FoG7OT7iwhkrwQdNpMsurBD4PDPah7Agjv+GT87ZoYED6qrMOZBlytZ0u3DULvMtzEj0RhbacikVMx+81GB4GvxWAVKz2niwwgAq3pV6ZFEhjq2luW2l8Q2Ul3gfn33TFHZvN5+tZzHW8GM+UR39fs+AiFXkwIfzK44KcLGZxp+jHGqqHvXH55kTtFVeHJuVTLctRljOOr00Pw5l7KYb82mCb5VkbI/g3sejbZLVkkY9Y2KSeZODm+gJxw5Ae5qRLA9lmT3l/wEOEjX7xMNlSpRXvStVF3xt2NcV6n0OwAJ4rSZBN9wwguEGn3I0AUNKjSAD5CgekYUuQuvOGigA9eGnvMhNkD3W+A1pQYqAAA=",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2024/11/BN_RONDO-mate-CMA.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN312170080WMRAL",
+      "priceHT": 3581,
+      "primaryFamily": "170 × 80 cm",
+      "label": "170 × 80 cm · ColorMateria ext. sur blanc mat",
+      "thumbnail": "data:image/webp;base64,UklGRvgEAABXRUJQVlA4IOwEAACQHACdASqAAGAAPnkylUYkoyIsMBgLAYAPCU2RSwbl0iLv9qwX0eirb187d6MN5m9ADpm/9Gd7BNQWEeDVaEOX7A5XiX/PDh+c+b5xqXXa7bgV3eNVyfas9U7b/PFfYr9M/X8MLAp92bxlfCiSqljPObVgVcg887u9/LMtwgUEgXbi43Qtb9O2rNo4evrGZmZGHjDaNGLjSxXsC+WuphgnGM2Mq6Dvm6d9mZX9iPRyI1/5hWPb5gZK/HmuG24oVef4V861h/01Z6BNeOSlX0OY2xXSQuMMsbPAelMpH7+GpqzzakDFd7i6py3a6AAA/vwJqw5xjHdSCb+YLx5thssH7ZpqJtQcvn0u4zOjYpGOWS8II+O279VV9WQwVjXrdkvII464D0DNHF9sUHBGBPRYNmdpZiGqdMm4+pJ7XMWybH7t4ZKlsl9cC07rUlwq5HpfiaihKWJFFazpCX3evOE3BCPOJg/AYZHSAbMMYI1vnt4VBtWfFOOAD4KquKZI3KxDhk4nQWOnhNqkrpIO8+dRBFx5jvcGU4wLwpIt8S1yoeDKt8mC9G4Xs9heTGbCQYMOBABYH8De5uSQZh59vvHG7k/SLxQl2l7KAsS1hUPg3D6Z4FkhhHZR+QdCWlLWd4Vu5sYA6Crr/W099KG6JDB8xI90aDMAY2M+YAQM7LvElROEkPR4sYKIcxtYDiPXNExFKY+fNUNZgUpmmHyyowN5mf/zHG/WWvsWSdanFPA8mFfX0kt5hHdHjXz3vued7Oi8Yx2r1zcju0AP3qzN45MxR/O2ioCFwMuDsbiNWPFbhzebT3r503sSA/A7PijsMM1gk6qk/WgsXw6D4+YYx4l+BoBlNljLZHt1UuKFUkoAF3g83gpY2FIlVGPo+4GAlBil2bigU1fA6+TRYGUDyWtzq7njKUuAdN4vhqk5+4v+sTYwjKT7y3FFkpK6sf/payBoEAd+tn/f42Jz+8eReV1y0r40UnL5E/lk+zPQ0+lfN7Mg863V7VIl02jg23nlbMnALBwleUeCmirjbrWgIOwKTE3JqHqkaffkwexG53r+N0GbK8PhoI7WZGgnZ/b6I/A1Gozt5/FEfzKEvdgD6w9FWdHWlfUf0ceHNFZb/QWdYU1BL60KIYwYaIjbk1X1cfdmf1jwKdknk1P27I4Vi0T2+bgO5bIkM4kLaxiS6RNR42PCArFtZbEEphfD+HTVq69U5Qo5BG40NNiOHE6kr1lbnIrSnphY/NE9VK3yRT+E6S9Kg0ExgG7lDH0q54glIhN+T/13Qj7bPp8Ye8OLNegVZm0k0/CoeJjQAx4n9FoG7OT7iwhkrwQdNpMsurBD4PDPah7Agjv+GT87ZoYED6qrMOZBlytZ0u3DULvMtzEj0RhbacikVMx+81GB4GvxWAVKz2niwwgAq3pV6ZFEhjq2luW2l8Q2Ul3gfn33TFHZvN5+tZzHW8GM+UR39fs+AiFXkwIfzK44KcLGZxp+jHGqqHvXH55kTtFVeHJuVTLctRljOOr00Pw5l7KYb82mCb5VkbI/g3sejbZLVkkY9Y2KSeZODm+gJxw5Ae5qRLA9lmT3l/wEOEjX7xMNlSpRXvStVF3xt2NcV6n0OwAJ4rSZBN9wwguEGn3I0AUNKjSAD5CgekYUuQuvOGigA9eGnvMhNkD3W+A1pQYqAAA=",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2024/11/BN_RONDO-mate-CMA.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives.",
+      "requiredInput": "RAL / NCS"
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN312170080WGRAL",
+      "priceHT": 3754,
+      "primaryFamily": "170 × 80 cm",
+      "label": "170 × 80 cm · ColorMateria ext. sur blanc brillant",
+      "thumbnail": "data:image/webp;base64,UklGRvgEAABXRUJQVlA4IOwEAACQHACdASqAAGAAPnkylUYkoyIsMBgLAYAPCU2RSwbl0iLv9qwX0eirb187d6MN5m9ADpm/9Gd7BNQWEeDVaEOX7A5XiX/PDh+c+b5xqXXa7bgV3eNVyfas9U7b/PFfYr9M/X8MLAp92bxlfCiSqljPObVgVcg887u9/LMtwgUEgXbi43Qtb9O2rNo4evrGZmZGHjDaNGLjSxXsC+WuphgnGM2Mq6Dvm6d9mZX9iPRyI1/5hWPb5gZK/HmuG24oVef4V861h/01Z6BNeOSlX0OY2xXSQuMMsbPAelMpH7+GpqzzakDFd7i6py3a6AAA/vwJqw5xjHdSCb+YLx5thssH7ZpqJtQcvn0u4zOjYpGOWS8II+O279VV9WQwVjXrdkvII464D0DNHF9sUHBGBPRYNmdpZiGqdMm4+pJ7XMWybH7t4ZKlsl9cC07rUlwq5HpfiaihKWJFFazpCX3evOE3BCPOJg/AYZHSAbMMYI1vnt4VBtWfFOOAD4KquKZI3KxDhk4nQWOnhNqkrpIO8+dRBFx5jvcGU4wLwpIt8S1yoeDKt8mC9G4Xs9heTGbCQYMOBABYH8De5uSQZh59vvHG7k/SLxQl2l7KAsS1hUPg3D6Z4FkhhHZR+QdCWlLWd4Vu5sYA6Crr/W099KG6JDB8xI90aDMAY2M+YAQM7LvElROEkPR4sYKIcxtYDiPXNExFKY+fNUNZgUpmmHyyowN5mf/zHG/WWvsWSdanFPA8mFfX0kt5hHdHjXz3vued7Oi8Yx2r1zcju0AP3qzN45MxR/O2ioCFwMuDsbiNWPFbhzebT3r503sSA/A7PijsMM1gk6qk/WgsXw6D4+YYx4l+BoBlNljLZHt1UuKFUkoAF3g83gpY2FIlVGPo+4GAlBil2bigU1fA6+TRYGUDyWtzq7njKUuAdN4vhqk5+4v+sTYwjKT7y3FFkpK6sf/payBoEAd+tn/f42Jz+8eReV1y0r40UnL5E/lk+zPQ0+lfN7Mg863V7VIl02jg23nlbMnALBwleUeCmirjbrWgIOwKTE3JqHqkaffkwexG53r+N0GbK8PhoI7WZGgnZ/b6I/A1Gozt5/FEfzKEvdgD6w9FWdHWlfUf0ceHNFZb/QWdYU1BL60KIYwYaIjbk1X1cfdmf1jwKdknk1P27I4Vi0T2+bgO5bIkM4kLaxiS6RNR42PCArFtZbEEphfD+HTVq69U5Qo5BG40NNiOHE6kr1lbnIrSnphY/NE9VK3yRT+E6S9Kg0ExgG7lDH0q54glIhN+T/13Qj7bPp8Ye8OLNegVZm0k0/CoeJjQAx4n9FoG7OT7iwhkrwQdNpMsurBD4PDPah7Agjv+GT87ZoYED6qrMOZBlytZ0u3DULvMtzEj0RhbacikVMx+81GB4GvxWAVKz2niwwgAq3pV6ZFEhjq2luW2l8Q2Ul3gfn33TFHZvN5+tZzHW8GM+UR39fs+AiFXkwIfzK44KcLGZxp+jHGqqHvXH55kTtFVeHJuVTLctRljOOr00Pw5l7KYb82mCb5VkbI/g3sejbZLVkkY9Y2KSeZODm+gJxw5Ae5qRLA9lmT3l/wEOEjX7xMNlSpRXvStVF3xt2NcV6n0OwAJ4rSZBN9wwguEGn3I0AUNKjSAD5CgekYUuQuvOGigA9eGnvMhNkD3W+A1pQYqAAA=",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2024/11/BN_RONDO-mate-CMA.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives.",
+      "requiredInput": "RAL / NCS"
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN312170080CMA",
+      "priceHT": 4447,
+      "primaryFamily": "170 × 80 cm",
+      "label": "170 × 80 cm · ColorMateria intégral",
+      "thumbnail": "data:image/webp;base64,UklGRvgEAABXRUJQVlA4IOwEAACQHACdASqAAGAAPnkylUYkoyIsMBgLAYAPCU2RSwbl0iLv9qwX0eirb187d6MN5m9ADpm/9Gd7BNQWEeDVaEOX7A5XiX/PDh+c+b5xqXXa7bgV3eNVyfas9U7b/PFfYr9M/X8MLAp92bxlfCiSqljPObVgVcg887u9/LMtwgUEgXbi43Qtb9O2rNo4evrGZmZGHjDaNGLjSxXsC+WuphgnGM2Mq6Dvm6d9mZX9iPRyI1/5hWPb5gZK/HmuG24oVef4V861h/01Z6BNeOSlX0OY2xXSQuMMsbPAelMpH7+GpqzzakDFd7i6py3a6AAA/vwJqw5xjHdSCb+YLx5thssH7ZpqJtQcvn0u4zOjYpGOWS8II+O279VV9WQwVjXrdkvII464D0DNHF9sUHBGBPRYNmdpZiGqdMm4+pJ7XMWybH7t4ZKlsl9cC07rUlwq5HpfiaihKWJFFazpCX3evOE3BCPOJg/AYZHSAbMMYI1vnt4VBtWfFOOAD4KquKZI3KxDhk4nQWOnhNqkrpIO8+dRBFx5jvcGU4wLwpIt8S1yoeDKt8mC9G4Xs9heTGbCQYMOBABYH8De5uSQZh59vvHG7k/SLxQl2l7KAsS1hUPg3D6Z4FkhhHZR+QdCWlLWd4Vu5sYA6Crr/W099KG6JDB8xI90aDMAY2M+YAQM7LvElROEkPR4sYKIcxtYDiPXNExFKY+fNUNZgUpmmHyyowN5mf/zHG/WWvsWSdanFPA8mFfX0kt5hHdHjXz3vued7Oi8Yx2r1zcju0AP3qzN45MxR/O2ioCFwMuDsbiNWPFbhzebT3r503sSA/A7PijsMM1gk6qk/WgsXw6D4+YYx4l+BoBlNljLZHt1UuKFUkoAF3g83gpY2FIlVGPo+4GAlBil2bigU1fA6+TRYGUDyWtzq7njKUuAdN4vhqk5+4v+sTYwjKT7y3FFkpK6sf/payBoEAd+tn/f42Jz+8eReV1y0r40UnL5E/lk+zPQ0+lfN7Mg863V7VIl02jg23nlbMnALBwleUeCmirjbrWgIOwKTE3JqHqkaffkwexG53r+N0GbK8PhoI7WZGgnZ/b6I/A1Gozt5/FEfzKEvdgD6w9FWdHWlfUf0ceHNFZb/QWdYU1BL60KIYwYaIjbk1X1cfdmf1jwKdknk1P27I4Vi0T2+bgO5bIkM4kLaxiS6RNR42PCArFtZbEEphfD+HTVq69U5Qo5BG40NNiOHE6kr1lbnIrSnphY/NE9VK3yRT+E6S9Kg0ExgG7lDH0q54glIhN+T/13Qj7bPp8Ye8OLNegVZm0k0/CoeJjQAx4n9FoG7OT7iwhkrwQdNpMsurBD4PDPah7Agjv+GT87ZoYED6qrMOZBlytZ0u3DULvMtzEj0RhbacikVMx+81GB4GvxWAVKz2niwwgAq3pV6ZFEhjq2luW2l8Q2Ul3gfn33TFHZvN5+tZzHW8GM+UR39fs+AiFXkwIfzK44KcLGZxp+jHGqqHvXH55kTtFVeHJuVTLctRljOOr00Pw5l7KYb82mCb5VkbI/g3sejbZLVkkY9Y2KSeZODm+gJxw5Ae5qRLA9lmT3l/wEOEjX7xMNlSpRXvStVF3xt2NcV6n0OwAJ4rSZBN9wwguEGn3I0AUNKjSAD5CgekYUuQuvOGigA9eGnvMhNkD3W+A1pQYqAAA=",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2024/11/BN_RONDO-mate-CMA.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives.",
+      "requiredInput": "RAL / NCS"
+    },
+    {
+      "reference": "BABN001MA",
+      "label": "Plateau Mistral 86 × 20 cm",
+      "priceHT": 385,
+      "pricePage": 41,
+      "thumbnail": "data:image/webp;base64,UklGRpwCAABXRUJQVlA4IJACAACQEgCdASp7AGAAPnk8lkgko6IhKhd5cJAPCWUA0uYjwM5NfdDcA/Ne8t8xvnq2Tods3LXXItuEwvA11pc8AW+jN+XA5yvCcPt/4yyl88jWpII23RNvT8ij/YDz7j7+OR2/7+1eDTfa//Fva2weeelvCCw3mAjKXYv5Cez2xh/Qw7m9XvL2H/9g43lGgwSIQCU0ouydMgdd74PvvMQAAP72VclBfeEXAOcUXBcoww989bK9CQ0Ee4dfY7AcRpi0nDuUtVwYRUdRbm+creou9Jn3luhxhfjdsW1aZsRUETNyeHv1rHw669fdym+6ANocfCHZNJDCmQZ386SJGTrMYeFyciOtL6JVHoIv8AG25yX1JY05Sa7yDblcqSBi0LZXPxozIQ5eQzTWdbTEbnjzWQOmFESZ/9nW8gIGHnNz15XmY9kyWpQ0uQht3e5G3HNUXtI4vm8aufSIpyfPymMImkjTXqVNJvtwiXvCkyDDT9KEI9EKbDTDYrcWsypN+6gl7coM3p280Dv17gG0S3wW/0+5rP0A2urfB7F192qz3NckJ+XrFX7IF6ydputc8Rg0SsyGr0ERPETl6q3++Q8SCtgf3xbGm4JC8+In6k9r/xELSE/oIqQ9uUmzYvp3RPfxTyMOoaxY8+dV1hvYcr+Mq3GfDeYOwnNJr/XUf+gmcv0MwQJsaztS2wuN50B7sDu2SQpcqrGi+jLEyeZj1ou+K79BKgs33ipf+yKfp6F6Nskn7sjIWSHIZzloUSVWubaBRVQ85adu8rPRBQb5x/BRNHA1j4igvJAHeJTFfoSW4hLvrT4caCBM4ywxfWqYjsjMLSruLwPTavXFLERFzhsC5zasZWoWrGhTY1cDRmtMnKgAAA==",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2024/04/16KNPgha95UHkPPGxqtUOh-rvysZr7tRw.jpg",
+      "group": "accessoire"
+    },
+    {
+      "reference": "BNACC208",
+      "label": "Appui-tête textile Poniente",
+      "priceHT": 308,
+      "pricePage": 41,
+      "thumbnail": "data:image/webp;base64,UklGRuABAABXRUJQVlA4INQBAAAQDgCdASqEAFcAPnk6lkiko6IhKFgJmJAPCWcIkCenHFcwPbXegvnlYtx1Yb5ptDWcDwi/wdtGKnfs26iINdt23r6gtrFKZVUjpxSI3Mpqrt1lh5u6/1dGLYpoLksQ40aNgZnGOothrWTeIUhyqNmpX4N2FeDEpOlwAP7VfHiMNbrOx7XB5651/wkEoLgcxVLkLw/H/ufGfmfbTddyEqfWAlIhd44/2plxpqjjGOPZlQgtnAIAgljix/nBMWPA9aFZKvt9eSJtuChgjF+LWrJu/jySYnj0GvCQ+kg9wAxckVsfsllvnjwbAqlcdIHrWutd2cqxeGKf1pD4aqetVEejyNmPp2T4lCkSqA+vTvisfFztLJCo+pq1Q8UbezWHSoSydsxcAhq8ulKaWNLAOtzFD52LfBM1v0QgKNzV9s6q7EVA0kFM3geKtQUOYNjRKtZz/ofIls/v5tZhqpPBqMO1MyN9r4P3fkXf56AngxxZaBa96eDzeo6GtA2P4TIkHNIwZI3NeQQqRIXCIeimm+kZGnhvsfUjSnmpCGXaCxPk1apvxs547MYqXCdVe8l72AqWJmBcP8LkO3W5+kBdMILaRnbwDGBkapnv3o/oC0qIuLcgAAA=",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2026/11/cbdb5.jpg",
+      "group": "accessoire"
+    }
+  ]
+}
