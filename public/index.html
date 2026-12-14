@@ -325,7 +325,8 @@
           <input id="quoteVatRate" type="number" min="0" max="100" step="0.1" value="20">
         </label>
         <label>Frais de port HT
-          <input id="shippingFee" type="number" min="0" step="1" value="0">
+          <input id="shippingFee" type="number" min="0" step="0.01" value="0">
+          <button type="button" class="btn ghost" id="freightmasterClientBtn" data-freightmaster-open>Calculer la livraison client</button>
         </label>
         <label>Port fournisseur HT
           <input id="supplierShippingFee" type="number" min="0" step="1" value="0">
@@ -357,6 +358,7 @@
       </div>
       <div>
         <button type="button" class="btn ghost" id="hydropolisDevisDetailsBtn">Renseignements du devis</button>
+        <button type="button" class="btn ghost" data-freightmaster-open>Calculer la livraison client</button>
         <button type="button" class="btn primary" id="hydropolisDevisExportBtn">Exporter le devis Hydropolis</button>
       </div>
     </div>
@@ -552,6 +554,34 @@
 <script src="app.js?v=__APP_VERSION__"></script>
 <script src="devis-hydropolis.js?v=__APP_VERSION__"></script>
 <script src="devis-hydropolis-ui.js?v=__APP_VERSION__"></script>
+<dialog id="freightmasterDialog" class="card" style="width:min(48rem,94vw);max-height:85vh;overflow:auto;margin:auto" aria-labelledby="freightmasterTitle">
+  <form>
+    <div class="eyebrow">Livraison client — France</div>
+    <h2 id="freightmasterTitle">Comparer les transporteurs · FreightMaster</h2>
+    <p>Indiquez les dimensions et poids bruts des palettes réellement préparées. Livraison en limite de propriété, selon conditions du transporteur. Aucune réservation automatique.</p>
+    <div class="fields two">
+      <label>Code postal entrepôt<input name="origin" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required></label>
+      <label>Code postal livraison client<input name="destination" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required></label>
+    </div>
+    <h3>Palettes</h3>
+    <div data-pallets></div>
+    <button class="btn ghost" type="button" data-add>＋ Ajouter un format de palette</button>
+    <h3>Options de livraison</h3>
+    <div class="fields two">
+      <label><input name="private_address" type="checkbox" checked> Livraison chez un particulier</label>
+      <label><input name="delivery_appointment" type="checkbox" checked> Rendez-vous client</label>
+      <label><input name="tail_lift" type="checkbox" checked> Hayon</label>
+      <label><input name="small_vehicle" type="checkbox"> Petit véhicule / accès difficile</label>
+      <label>Valeur à assurer (€), facultatif<input name="insurance" type="number" min="0.01" max="1000000" step="0.01"></label>
+      <label>Votre tarif contractuel GEODIS HT, facultatif<input name="geodis" type="number" min="0" step="0.01"></label>
+    </div>
+    <p>Les tarifs ne garantissent pas la prise en charge du verre, de la pierre, ni la livraison à l'étage. Confirmer les conditions et suppléments auprès du transporteur.</p>
+    <div><button type="submit" class="btn primary">Obtenir les cotations</button> <button type="button" class="btn ghost" data-close>Fermer</button></div>
+    <p data-status role="status" aria-live="polite"></p>
+    <div data-results></div>
+  </form>
+</dialog>
+<script src="freightmaster-ui.js?v=__APP_VERSION__-fm1"></script>
 <script src="dossier-technique.js?v=__APP_VERSION__"></script>
 <script src="dossier-technique-ui.js?v=__APP_VERSION__"></script>
 <script src="lefroy-guided-model.js?v=__APP_VERSION__"></script>
