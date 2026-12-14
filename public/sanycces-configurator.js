@@ -157,6 +157,9 @@
     block.append(el("small",model.finishMedia?"Pastilles fabricant.":"Teintes indicatives ; les pastilles ne sont pas des photos du produit.","sanycces-photo-note"));
     return {element:block,select(label){for(const [name,btn] of controls)btn.setAttribute("aria-pressed",String(name===label));}};
   }
+  const verifiedTechnicalCopies=Object.freeze({
+    "vortex-wall-mounted-toilet":"/sanycces-technical/franc-wcm50454.pdf"
+  });
   function quoteRecord(models, modelId, ref) {
     const model=models.find(r=>r.id===modelId);
     const matches=model?.variants?.filter(v=>v.ref===ref&&v.taxBasis==="HT"&&v.currency==="EUR"&&v.priceSource?.page>0&&Number.isFinite(v.price)&&v.price>0)||[];
@@ -169,7 +172,7 @@
     if(!category)return null;
     const options=(v.options||[]).filter(x=>x!==v.finish);
     const title=[model.title,...options,v.finish].filter(Boolean).join(" · ");
-    const drawing=doc("Plan coté"), technical=doc("Fiche technique");
+    const drawing=doc("Plan coté"), technical=Object.hasOwn(verifiedTechnicalCopies,modelId)?verifiedTechnicalCopies[modelId]:doc("Fiche technique");
     return {manufacturer:"Sanycces",reference:v.ref,collection:model.collection,category,productType:model.family,
       designation:title, finish:v.finish,quantity:1,pricingUnit:"piece",price:v.price,totalPrice:v.price,
       pricingStatus:"verified",configuratorType:"sanycces-2026",manufacturerUrl:safeLink(model.source),
@@ -237,11 +240,27 @@
     }).catch(()=>{groupSource=null;return [];});
     return groupSource;
   }
+  let finishSource;
+  function loadFinishMedia(){
+    if(!finishSource)finishSource=fetch("/sanycces-finish-media.json").then(r=>r.ok?r.json():[]).then(rows=>Array.isArray(rows)?rows:[]).catch(()=>{finishSource=null;return [];});
+    return finishSource;
+  }
+  function applyFinishMedia(models,records){
+    const byId=new Map(records.filter(r=>safeLink(r.source)&&r.photos&&typeof r.photos==="object").map(r=>[r.modelId,r.photos]));
+    for(const model of models){
+      const record=byId.get(model.id);if(!record)continue;
+      const verified=Object.fromEntries((model.finishes||[]).flatMap(label=>{
+        const item=record[label],image=safeLink(item?.image,"drawings"),swatch=safeLink(item?.swatch,"drawings");
+        return image?[[label,{image,...(swatch?{swatch}:{})}]]:[];
+      }));
+      model.finishMedia={...model.finishMedia,...verified};
+    }
+  }
   function load() {
     if (!source) source=fetch("/sanycces-catalogue.json").then(r=>{if(!r.ok)throw Error("catalogue");return r.json();}).catch(error=>{source=null;throw error;});
     return source;
   }
-  const illustratedOptions={"oasis-free-standing-semi-pedestal":"/sanycces-options/oasis-semitotem-options.json","oasis-free-standing-pedestal-for-basin":"/sanycces-options/oasis-totem-options.json",calma:"/sanycces-options/calma-options.json","duna-bathtub-freestanding-170":"/sanycces-options/duna-bath-options.json","duna-ofuro":"/sanycces-options/duna-ofuro-options.json","tempo-2":"/sanycces-options/tempo-basin-options.json"};
+  const illustratedOptions={oasis:"/sanycces-options/oasis-bath-170-options.json","oasis-free-standing-semi-pedestal":"/sanycces-options/oasis-semitotem-options.json","oasis-free-standing-pedestal-for-basin":"/sanycces-options/oasis-totem-options.json",calma:"/sanycces-options/calma-options.json","duna-bathtub-freestanding-170":"/sanycces-options/duna-bath-options.json","duna-ofuro":"/sanycces-options/duna-ofuro-options.json","tempo-2":"/sanycces-options/tempo-basin-options.json"};
   const optionLoads=new Map();
   function loadIllustratedOptions(modelId){
     const path=illustratedOptions[modelId];
@@ -260,7 +279,8 @@
     const status=el("p","Chargement des modèles…");status.setAttribute("aria-live","polite");d.append(top,status);if(roomName)d.append(el("p","Pièce de destination : "+roomName));
     d.addEventListener("close",()=>d.remove(),{once:true});document.body.append(d);d.showModal();
     try {
-      const [{models},tapGroups]=await Promise.all([load(),loadTapGroups()]); if(!d.isConnected)return;
+      const [{models},tapGroups,finishMedia]=await Promise.all([load(),loadTapGroups(),loadFinishMedia()]); if(!d.isConnected)return;
+      applyFinishMedia(models,finishMedia);
       const canQuote=(id,ref)=>typeof onAdd==="function"&&!!quoteRecord(models,id,ref);
       async function requestQuote(id,ref,btn){
         const record=quoteRecord(models,id,ref);
@@ -359,6 +379,7 @@
         const thumbs=el("div","","sanycces-thumbs");
         gallery.append(focusPhoto);
         const thumbButtons=[];
+        const defaultPhotoNote="Photos du modèle. La finition affichée n’est pas nécessairement celle de la référence choisie.";
         function selectPhoto(i){
           visual(focusPhoto,pictures[i],r.title+(pictures.length>1?" · vue "+(i+1):""),true);
           thumbButtons.forEach((b,n)=>b.setAttribute("aria-pressed",String(i===n)));
@@ -366,12 +387,12 @@
         if(pictures.length>1){
           pictures.forEach((url,i)=>{
             const b=el("button","","sanycces-thumb");b.type="button";b.setAttribute("aria-label","Afficher la vue "+(i+1));
-            visual(b,url);b.onclick=()=>selectPhoto(i);thumbs.append(b);thumbButtons.push(b);
+            visual(b,url);b.onclick=()=>{selectPhoto(i);photoNote.textContent=defaultPhotoNote;};thumbs.append(b);thumbButtons.push(b);
           });
           gallery.append(thumbs);
         }
         selectPhoto(0);
-        const photoNote=el("small","Photos du modèle. La finition affichée n’est pas nécessairement celle de la référence choisie.","sanycces-photo-note");
+        const photoNote=el("small",defaultPhotoNote,"sanycces-photo-note");
         gallery.append(photoNote);
         function showFinishPhoto(finish){
           const exact=exactFinishPhoto(r,finish);
@@ -379,6 +400,9 @@
             visual(focusPhoto,exact,r.title+" · "+finish,true);
             thumbButtons.forEach(b=>b.setAttribute("aria-pressed","false"));
             photoNote.textContent="Photo fabricant · "+finish;
+          }else if(finish){
+            selectPhoto(0);
+            photoNote.textContent="Photo de cette finition non vérifiée · visuel du modèle à titre indicatif.";
           }
         }
         const info=el("div","","sanycces-info");
@@ -407,7 +431,10 @@
           });
         } else if(r.variants?.length){ renderChoices(info,r,requestQuote,canQuote,showFinishPhoto);info.querySelector("details").open=true; }
         else{
-          const palette=finishSwatches(r,null,false);if(palette)info.append(palette.element);
+          const hasPhotos=(r.finishes||[]).some(finish=>exactFinishPhoto(r,finish));
+          let palette;
+          palette=finishSwatches(r,finish=>{palette.select(finish);showFinishPhoto(finish);},hasPhotos);
+          if(palette)info.append(palette.element);
           info.append(el("p","Tarif non vérifié · consultation uniquement"));
         }
         for(const note of r.observations||[])info.append(el("p",note));
@@ -429,7 +456,7 @@
           visual(figure,r.image);
           const title=el("strong",r.title), type=el("small",r.family);
           const tax=r.variants?.some(v=>v.taxBasis==="HT"&&v.priceSource?.page>0)?"Tarifs HT disponibles":"Consultation uniquement";
-          tile.append(figure,title,type,el("small",tax,"sanycces-price-hint"));
+          tile.append(figure,title,type);if(r.dimensions)tile.append(el("small",r.dimensions));tile.append(el("small",tax,"sanycces-price-hint"));
           tile.onclick=()=>showProduct(r,tile);grid.append(tile);
         });
         more.hidden=limit>=list.length;
