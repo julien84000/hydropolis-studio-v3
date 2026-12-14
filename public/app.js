@@ -1957,7 +1957,7 @@ async function addIrsapToProject(p,roomId,projectId,auth){
     imageFinishMatch:quote.photoMatch==="exact-reference-and-finish"?"exact":"model-only",
     imageSource:quote.photoMatch==="exact-reference-and-finish"?"Photo fabricant, finition exacte":"Photo fabricant, finition illustrative",
     technicalSheetUrl:docs.find(x=>x.label==="Fiche technique")?.url||"",technicalSheetType:"pdf",
-    technicalSheetLabel:quote.technicalSheetScope==="family-orientation"?"Fiche fabricant : gamme et orientation":quote.technicalSheetScope==="variant-table"?"Fiche fabricant : tableau des variantes":"Fiche technique",
+    technicalSheetLabel:quote.technicalSheetScope==="family-orientation"?"Fiche fabricant : gamme et orientation":quote.technicalSheetScope==="variant-table"?"Fiche fabricant : tableau des variantes":quote.technicalSheetScope==="family-table"?"Fiche fabricant : tableau de gamme":"Fiche technique",
     installationGuideUrl:docs.find(x=>x.label==="Notice de pose")?.url||"",
     configuratorType:"irsap-fabdis"
   },roomId);

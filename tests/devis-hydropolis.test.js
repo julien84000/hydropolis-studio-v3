@@ -48,7 +48,7 @@ test('both portrait export buttons coexist with the unchanged dossier entry poin
 test('le port d’achat reste en marge et la livraison client seule augmente le devis',()=>{
  const vm=require('node:vm');
  const src=fs.readFileSync(require.resolve('../public/app.js'),'utf8');
- const start=src.indexOf('function projectFinancials(){');
+ const start=src.indexOf('function irsapEcoUnit(p){');
  const end=src.indexOf('function commercialPriceHtml(',start);
  assert.ok(start>0&&end>start);
  const context={state:{selected:[{price:1000,quantity:1}],rooms:[],commercial:{shippingFee:90,vatRate:20}},

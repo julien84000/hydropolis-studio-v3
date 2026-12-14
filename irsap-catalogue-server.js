@@ -34,7 +34,16 @@ function validate(bytes){
   return v;
  });
  if(bundle.schema!=='hydropolis-irsap-v1'||!date(bundle.manufacturerEffective)||!date(bundle.studioEffective)||!Array.isArray(bundle.rows)||!bundle.rows.length||bundle.rows.length>60000||
-  Object.keys(bundle).some(k=>!['schema','manufacturerEffective','studioEffective','rows'].includes(k)))throw Error('Structure du tarif invalide.');
+  Object.keys(bundle).some(k=>!['schema','manufacturerEffective','studioEffective','documents','rows'].includes(k)))throw Error('Structure du tarif invalide.');
+ const documents=bundle.documents??[];
+ if(!Array.isArray(documents)||documents.length>500||documents.some(url=>!small(url,1024)))throw Error('Index documentaire invalide.');
+ const documentUrl=(value,type)=>{
+  if(typeof value==='number'){
+   if(!Number.isSafeInteger(value)||value<1||value>documents.length)throw Error('Indice du document invalide.');
+   return media(documents[value-1],type);
+  }
+  return media(value,type);
+ };
  const byRef=new Map(),byGroup=new Map();
  for(const r of bundle.rows){
   if(!sku(r.reference)||byRef.has(r.reference)||!kinds.has(r.kind)||!energies.has(r.energy)||!small(r.range,94)||!small(r.designation)||!date(r.tariffDate)||
@@ -45,7 +54,7 @@ function validate(bytes){
   const item={reference:r.reference,kind:r.kind,energy:r.energy,range:r.range,designation:r.designation,tariffDate:r.tariffDate,
    finish:{code:r.finishCode,label:r.finishLabel},powerW:r.powerW,powerBasis:r.powerBasis,price4:r.price4,eco4:r.eco4,status:r.status,
    photo:media(r.photo,'image'),photoMatch:r.photo&&r.photoMatch==='exact-reference-and-finish'?'exact-reference-and-finish':r.photo?'model-only':'missing',
-   technicalSheet:media(r.technicalSheet,'pdf'),technicalSheetScope:['family-orientation','variant-table'].includes(r.technicalSheetScope)?r.technicalSheetScope:'',installation:media(r.installation,'notice')};
+   technicalSheet:documentUrl(r.technicalSheet,'pdf'),technicalSheetScope:['family-orientation','family-table','variant-table'].includes(r.technicalSheetScope)?r.technicalSheetScope:'',installation:documentUrl(r.installation,'notice')};
   byRef.set(item.reference,item);const groupKey=item.kind+'|'+item.range;
   if(!byGroup.has(groupKey))byGroup.set(groupKey,[]);byGroup.get(groupKey).push(item);
  }
