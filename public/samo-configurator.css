@@ -10,3 +10,20 @@
 @media (max-width: 600px) {
   .samo-dialog .tda-body {padding: 14px; gap: 11px;}
 }
+.samo-dialog .samo-guide {color:#465a51;}
+.samo-dialog .samo-choice {border:0; padding:0; margin:0; min-width:0;}
+.samo-dialog .samo-choice legend {font-size:15px; font-weight:700; margin-bottom:8px;}
+.samo-dialog .samo-cards {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr)); gap:8px;}
+.samo-dialog .samo-card {background:#fff; border:1px solid #d5e0dc; border-radius:12px; color:#203a34; cursor:pointer; padding:8px; min-height:90px; display:flex; flex-direction:column; gap:4px; align-items:center; justify-content:center; text-align:center; font:inherit;}
+.samo-dialog .samo-card:hover, .samo-dialog .samo-card[aria-pressed=true] {border-color:#3e7666; background:#e9f4ed;}
+.samo-dialog .samo-card:focus-visible {outline:2px solid #3e7666; outline-offset:2px;}
+.samo-dialog .samo-card strong {font-size:13px;}
+.samo-dialog .samo-card small {font-size:11px; color:#52675e;}
+.samo-dialog .samo-card svg {height:48px; width:78px; fill:none; stroke-linecap:round; stroke-linejoin:round;}
+.samo-dialog .samo-wall {stroke:#485952; stroke-width:4;}
+.samo-dialog .samo-glass {stroke:#3e8b78; stroke-width:4;}
+.samo-dialog .samo-motion {stroke:#49695e; stroke-width:2; stroke-dasharray:3 2;}
+.samo-dialog .samo-card img {width:100%; height:84px; object-fit:contain; border-radius:5px;}
+@media (max-width: 600px) {
+  .samo-dialog .samo-cards {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
