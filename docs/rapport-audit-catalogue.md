@@ -1,0 +1,59 @@
+# Hydropolis Studio — rapport consolidé de l’audit catalogue
+
+14 décembre 2026. **Périmètre inventorié : 29 marques, 1 227 regroupements et 142 245 lignes.** Les lignes mélangent articles, variantes tarifaires et objets d’entrée de configurateur ; le nombre ne représente pas autant de modèles distincts. Les 29 producteurs ont un relevé de sources par lots. **La validation modèle–finition–média est partielle.** Clou et Sanycces, lancés séparément, ne font pas partie de cette base figée.
+
+## Synthèse
+- L’[inventaire contrôlé](audit-catalogue-inventaire.json) et le [contrôle de structure](audit-structure-articles-2026-12-14.md) couvrent toutes les lignes. Les références, catégories et désignations sont présentes en base. Les **15 lignes sans regroupement** sont chez Alpi ; ne pas inférer leur collection.
+- Les libellés « collection » mélangent parfois vrai nom de gamme, produit, pièce, usage, composition, fragment de PDF ou simple famille. Garder la référence d’origine et la valeur normalisée, et enregistrer séparément leurs preuves.
+- La preuve doit distinguer **collection fabricant**, **code exact**, **variante de finition**, **photo vérifiée**, **plan/notice**, **compatibilité**, et **style observé**. Un lien de fiche générique ou un champ image rempli ne compte pas comme un visuel de variante exact. Un champ vide dans les données de base ne signifie pas que le configurateur ne fournit rien.
+- [Lecture des styles et des époques](audit-style-traceurs.md) : enregistrer le style de la marque séparément de la lecture Studio, les traces observées et un niveau de confiance. Retenir « non classé » quand le visuel ne permet pas de trancher. Ne pas indexer l’objet mis en scène à la place du produit ni banaliser « Art déco » ou « industriel ».
+
+## Détail par marque
+
+| Marque | Lignes | Libellés | Relevé et niveau de preuve |
+|---|---:|---:|---|
+| 41zero42 | 461 | 31 | [Relevé](audit-collections-41zero42-tda-vismaravetro.md). 31/31 pages de collection ; finition exacte à la référence. |
+| Alpi | 4646 | 44 | [Relevé](audit-collections-alpi-gessi-treemme.md). Nomenclature et témoins ; croiser PR146/registre des corps et codes finition. |
+| Amphora | 171 | 1 | [Relevé](audit-collections-coalbrook-amphora.md). REEL et témoins par code ; ne pas étendre le plan ni le type de pose. |
+| Bette | 1377 | 176 | [Relevé](audit-collections-zucchetti-bette-radaway.md). Rattachements famille/modèle ; chaque vidage et coloris à joindre à la configuration. |
+| Carrodrain | 13 | 13 | [Relevé](audit-collections-carrodrain-resigres-sira.md). 13/13 entrées liées, distinctions LOW/PRO et portée des fiches ; 637 kits documentés par import antérieur. |
+| Catalano | 1430 | 14 | [Relevé](audit-collections-catalano-galassia.md). Tonalità transversal ; installation et finition par code. |
+| CEDIT | 521 | 15 | [Relevé](audit-collections-florim-cedit.md). Rapprochement Florim–CEDIT ; séparé du stock. |
+| Coalbrook | 1513 | 65 | [Relevé](audit-collections-coalbrook-amphora.md). Quatre gammes de robinetterie ; autres groupes et fragments de tarif distingués. |
+| Dornbracht | 8996 | 22 | [Relevé](audit-collections-dornbracht-ritmonio.md). Rapprochement bain/cuisine/génériques ; séries historiques à confirmer. |
+| Fioranese | 1156 | 57 | [Relevé](audit-collections-fioranese.md). 57/57 rapprochés, dont anciennes gammes ; ne prouve pas le stock. |
+| Florim | 5889 | 56 | [Relevé](audit-collections-florim-cedit.md). 66 pages de collections en commun avec CEDIT, sur 71 libellés ; couleurs et R exacts à joindre au SKU. |
+| Galassia | 1147 | 18 | [Relevé](audit-collections-catalano-galassia.md). 17 gammes repérées, plus groupe hors collections. |
+| Gessi | 16211 | 76 | [Relevé](audit-collections-alpi-gessi-treemme.md). Gammes mères/variantes et fragments de tarif ; codes et marché à contrôler. |
+| Hidrobox | 27 | 27 | [Relevé](audit-collections-hidrobox-recor.md). 27 entrées corroborées ; déclinaisons dynamiques à recenser. |
+| Hotbath | 2554 | 71 | [Relevé](audit-collections-hotbath.md). 12 libellés simples, 59 composites ; Sparky non corroboré ici. |
+| Lefroy Brooks | 3397 | 16 | [Relevé](audit-collections-lefroy-brooks.md). 8 séries stylistiques documentées ; 208 lignes Ten Ten Studio, pas 208 fiches validées. |
+| Marazzi | 6159 | 162 | [Relevé](audit-collections-marazzi.md). 161 pages et une archive ; 3 205 lignes avec code trouvé dans le registre officiel recoupé, distinct du compte visuel brut. |
+| Naxani | 2191 | 58 | [Relevé](audit-collections-naxani.md). Inventaire, pages et témoins ; valider compatibilité meuble–plan indépendamment. |
+| Nicolazzi | 36303 | 50 | [Relevé](audit-collections-nicolazzi.md). 50 libellés, dont 18 séries illustrées par les captures et d’autres sources ; hybrides non déduits. |
+| Radaway | 149 | 22 | [Relevé](audit-collections-zucchetti-bette-radaway.md). 22 libellés, déclarations, catalogues et configurateur ; variantes à vérifier. |
+| Recor | 196 | 6 | [Relevé](audit-collections-hidrobox-recor.md). 6 familles ; rapprochement des pièces à compléter au code. |
+| Resigres | 38 | 8 | [Relevé](audit-collections-carrodrain-resigres-sira.md). 8 familles Studio et 8 gammes fabricant non équivalentes ; configurations dynamiques à vérifier. |
+| Ritmonio | 16082 | 41 | [Relevé](audit-collections-dornbracht-ritmonio.md). Gammes, composants et variantes, témoins ; pièces ne portent pas un style. |
+| Sbordoni | 5216 | 43 | [Relevé](audit-collections-sbordoni.md). 43 libellés, cinq captures corroborées, familles/collections séparées. |
+| Sira Concrete | 5 | 5 | [Relevé](audit-collections-carrodrain-resigres-sira.md). 5/5 groupes Studio ; index fabricant de 27 produits sans présumer leur présence dans l’app. |
+| TDA | 20 | 20 | [Relevé](audit-collections-41zero42-tda-vismaravetro.md). 20/20 séries identifiées ; modèles et dimensions toujours vérifiés par configuration. |
+| Treemme | 14306 | 49 | [Relevé](audit-collections-alpi-gessi-treemme.md). Preuves de gammes et témoins ; variant référencé par configurateur, pas la seule photo de gamme. |
+| Vismaravetro | 18 | 18 | [Relevé](audit-collections-41zero42-tda-vismaravetro.md). 18 libellés, 17 rapprochés dont groupes non stylistiques ; F.line à clarifier. |
+| Zucchetti | 12053 | 43 | [Relevé](audit-collections-zucchetti-bette-radaway.md). Gammes Zucchetti et univers KOS distingués, quelques libellés historiques encore à joindre. |
+
+## Cas tests à conserver lors de l’intégration
+
+| Recherche | Résultat et contraintes attendus |
+|---|---|
+| Mitigeur industriel en laiton brossé | Ten Ten peut être un bon candidat selon l’usage ; le [TH 1044](https://uk.lefroybrooks.com/ten-ten-bath-shower-mixers/th-1044) est pour le bain, donc à exclure si le besoin est « lavabo ». Seul un SKU du bon usage ET de finition brossée est exact. Le noir ou le moleté ne suffisent pas. |
+| Mitigeur lavabo mural 3 trous rétro | Type, pose, percement et style séparés. Exemple de style [Mackintosh](https://uk.lefroybrooks.com/mackintosh-basin-taps/mh-1210) ; vérifier les caractéristiques et ne pas copier un filtre contradictoire affiché dans les accessoires d’une fiche. Un mitigeur 2 trous Domo n’est pas un remplacement silencieux. |
+| Effet marbre très veiné, vert, 120 × 120 cm R10 | Exiger format et R10 sur la même référence. Poli/mat n’est pas une classe d’adhérence ; une photo de collection n’établit pas le R10. Le terrazzo vert [Marazzi Frammento](https://www.marazzi.it/collezioni/frammento/) ne répond pas à l’effet marbre ; [Alpi Verde de Policroma](https://www.florim.com/it/prodotti/tutte-le-collezioni/policroma/alpi-verde) ne doit pas passer sans preuve du R10 à la variante. Si un critère esthétique est relâché, l’afficher. |
+| Vasque Art déco étroite | Neoclassica candidate ; Palladio reste Art nouveau. Retenir la largeur et la pose de la vasque exacte, pas celle du meuble voisin. Si l’effet du modèle est discuté, afficher la confiance. |
+| Vasque ronde vert eau chez Catalano | Tonalità est un accès par finition ; n’afficher que les codes Acqua réellement publiés avec la pose et le diamètre demandés. Ne pas confondre hauteur et diamètre. |
+| Receveur à fleur de sol, noir, avec bonde compatible | Surface, couleur et pose par référence ; BetteAir/BetteFloor distincts, compatibilité à la configuration. Respecter l’assorti et le chrome si le fabricant les propose, sans proposer toutes les couleurs. |
+
+## Suite de validation par référence
+1. Joindre les identifiants canonisés aux sources/registre du configurateur sans écraser suffixes ou dimensions. Distinguer une source exact SKU d’une source modèle générique ; sur une entrée dynamique, lister les déclinaisons à partir du configurateur plutôt que du seul objet de base.
+2. Marquer chaque code : confirmé, partiel (ex. modèle sans finition), source contradictoire, non rapproché. Conserver liens, date, catégorie et règle de rapprochement. Refaire une passe sur les médias et options, notamment les vrais corps d’encastrement, accessoires et filtres de pose.
+3. Vérifier les cas tests avec les données enrichies avant déploiement. Aucun changement de production n’est inclus dans cet audit.
