@@ -1,0 +1,2765 @@
+{
+  "manufacturer": "Sanycces",
+  "source": "https://sanycces.es/en/products/",
+  "models": [
+    {
+      "id": "pool-3",
+      "title": "Pool · mitigeur de lavabo sur pied",
+      "collection": "Pool",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Pool · Freestanding basin mixer",
+      "source": "https://sanycces.es/en/product/pool-3/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-LAVABO-EXENTO.png",
+      "documents": []
+    },
+    {
+      "id": "duna-bathtub-freestanding-170",
+      "title": "Duna · baignoire",
+      "collection": "Duna",
+      "family": "Baignoires",
+      "manufacturerTitle": "Duna · Bathtub",
+      "source": "https://sanycces.es/en/product/duna-bathtub-freestanding-170/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/04/10BFJzeO0QYviUlgO2ZChdTZUAKVF7pwz.jpg",
+      "documents": []
+    },
+    {
+      "id": "duna-step",
+      "title": "Duna · Acces step black cork",
+      "collection": "Duna",
+      "family": "Mobilier et assises",
+      "manufacturerTitle": "Duna · Acces step black cork",
+      "source": "https://sanycces.es/en/product/duna-step/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/04/145WrGNFya-WeAvO_gl1C_9NTd4rmiQCH.jpg",
+      "documents": []
+    },
+    {
+      "id": "duna-basin",
+      "title": "Duna · vasque",
+      "collection": "Duna",
+      "family": "Vasques",
+      "manufacturerTitle": "Duna · Basin",
+      "source": "https://sanycces.es/en/product/duna-basin/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/04/12gQ_XoNXGRfq_0j4eMNnsJb-wco5SOBh.jpg",
+      "documents": []
+    },
+    {
+      "id": "duna-ofuro",
+      "title": "Duna Ofuro · baignoire",
+      "collection": "Duna Ofuro",
+      "family": "Baignoires",
+      "manufacturerTitle": "Duna Ofuro · Bathtub",
+      "source": "https://sanycces.es/en/product/duna-ofuro/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/04/10DObYi-n4hQhd5uG6VeQh8dy6cWF7tu_.jpg",
+      "documents": []
+    },
+    {
+      "id": "calma",
+      "title": "Calma · baignoire",
+      "collection": "Calma",
+      "family": "Baignoires",
+      "manufacturerTitle": "Calma · Bathtub",
+      "source": "https://sanycces.es/en/product/calma/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-Calma-15.jpg",
+      "documents": []
+    },
+    {
+      "id": "calma-wooden-bath-tray",
+      "title": "Calma · Tray for Calma bathtub",
+      "collection": "Calma",
+      "family": "Baignoires",
+      "manufacturerTitle": "Calma · Tray for Calma bathtub",
+      "source": "https://sanycces.es/en/product/calma-wooden-bath-tray/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/04/15_AUnXJMFo1BMzMfujx23eL8ws5NV8jx.jpg",
+      "documents": []
+    },
+    {
+      "id": "poniente",
+      "title": "Poniente · Fabric headrest",
+      "collection": "Poniente",
+      "family": "Baignoires",
+      "manufacturerTitle": "Poniente · Fabric headrest",
+      "source": "https://sanycces.es/en/product/poniente/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/11/cbdb5.jpg",
+      "documents": []
+    },
+    {
+      "id": "duna-pedestal-a-pared",
+      "title": "Duna pedestal a pared · vasque",
+      "collection": "Duna pedestal a pared",
+      "family": "Vasques",
+      "manufacturerTitle": "Duna pedestal a pared · Basin",
+      "source": "https://sanycces.es/en/product/duna-pedestal-a-pared/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/04/12uAxJuwhVvRGwFSWXqIOqhvc76oPo34o.jpg",
+      "documents": []
+    },
+    {
+      "id": "loop-mixer-shower-column",
+      "title": "Loop · colonne de douche avec mitigeur",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Mixer shower column",
+      "source": "https://sanycces.es/en/product/loop-mixer-shower-column/",
+      "image": "https://sanycces.es/wp-content/uploads/2025/01/COMO001CR-1.png",
+      "documents": []
+    },
+    {
+      "id": "duna-free-standing-pedestal",
+      "title": "Duna free-standing pedestal · vasque",
+      "collection": "Duna free-standing pedestal",
+      "family": "Vasques",
+      "manufacturerTitle": "Duna free-standing pedestal · Basin",
+      "source": "https://sanycces.es/en/product/duna-free-standing-pedestal/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/04/12mjXWjrZPrmRYETNsW0BjOH1mAKLqyjD.jpg",
+      "documents": []
+    },
+    {
+      "id": "loop-thermostatic-shower-column",
+      "title": "Loop · colonne de douche thermostatique",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Thermostatic shower column",
+      "source": "https://sanycces.es/en/product/loop-thermostatic-shower-column/",
+      "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_LOOP_COTE-1.png",
+      "documents": []
+    },
+    {
+      "id": "tempo-2",
+      "title": "Tempo · vasque",
+      "collection": "Tempo",
+      "family": "Vasques",
+      "manufacturerTitle": "Tempo · Basin",
+      "source": "https://sanycces.es/en/product/tempo-2/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/04/13BfWisBlUa9mGCjrt1KHIztuLkjVUgg4.jpg",
+      "documents": []
+    },
+    {
+      "id": "tempo",
+      "title": "Tempo · baignoire",
+      "collection": "Tempo",
+      "family": "Baignoires",
+      "manufacturerTitle": "Tempo · Bathtub",
+      "source": "https://sanycces.es/en/product/tempo/",
+      "image": "https://sanycces.es/wp-content/uploads/2022/01/TEMPO_1.jpg",
+      "documents": []
+    },
+    {
+      "id": "oasis-countertop-basin",
+      "title": "Oasis · vasque",
+      "collection": "Oasis",
+      "family": "Vasques",
+      "manufacturerTitle": "Oasis · Basin",
+      "source": "https://sanycces.es/en/product/oasis-countertop-basin/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/10/1L7LP2d1R6dQ7ifSei05gTFAcbEH5R9nO.jpg",
+      "documents": []
+    },
+    {
+      "id": "oasis-semipedestal",
+      "title": "Oasis semipedestal · vasque",
+      "collection": "Oasis semipedestal",
+      "family": "Vasques",
+      "manufacturerTitle": "Oasis semipedestal · Basin",
+      "source": "https://sanycces.es/en/product/oasis-semipedestal/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/10/1Ko_FmnQCiL607S1AcN0tWbfvOORcKXs1.jpg",
+      "documents": []
+    },
+    {
+      "id": "oasis-free-standing-pedestal-for-basin",
+      "title": "Oasis free-standing pedestal for basin · vasque",
+      "collection": "Oasis free-standing pedestal for basin",
+      "family": "Vasques",
+      "manufacturerTitle": "Oasis free-standing pedestal for basin · Basin",
+      "source": "https://sanycces.es/en/product/oasis-free-standing-pedestal-for-basin/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/10/1KsTVfIn2ZxkWbu2nl68NXnxS0PhJ7RzA.jpg",
+      "documents": []
+    },
+    {
+      "id": "oasis-bathutb-freestanding-d130",
+      "title": "Oasis · baignoire",
+      "collection": "Oasis",
+      "family": "Baignoires",
+      "manufacturerTitle": "Oasis · Bathtub",
+      "source": "https://sanycces.es/en/product/oasis-bathutb-freestanding-d130/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/10/1KuR7vJKBIrdjG5QCBwAeOUHt7FJUsU2C.jpg",
+      "documents": []
+    },
+    {
+      "id": "oasis",
+      "title": "Oasis · baignoire",
+      "collection": "Oasis",
+      "family": "Baignoires",
+      "manufacturerTitle": "Oasis · Bathtub",
+      "source": "https://sanycces.es/en/product/oasis/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/10/1Kt_AVOSIz5MbMnmRHgTajusyiY47I3KY.jpg",
+      "documents": [],
+      "dimensions": "170 × 80 × 55 cm",
+      "variants": [
+        {
+          "ref": "BN302170080WM",
+          "finish": "Blanc mat",
+          "price": 3795,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 19
+          }
+        },
+        {
+          "ref": "BN302170080WMRAL",
+          "finish": "ColorMateria ext.",
+          "price": 4851,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 19
+          }
+        },
+        {
+          "ref": "BN302170080WMRAB",
+          "finish": "ColorMateria ext. bicolore",
+          "price": 5313,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 19
+          }
+        },
+        {
+          "ref": "BN302170080CMA",
+          "finish": "ColorMateria intégral",
+          "price": 5717,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 19
+          }
+        },
+        {
+          "ref": "BN302170080CMB",
+          "finish": "ColorMateria intégral bicolore",
+          "price": 6295,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 19
+          }
+        }
+      ]
+    },
+    {
+      "id": "arc_bathtub_freestanding",
+      "title": "Arc · baignoire",
+      "collection": "Arc",
+      "family": "Baignoires",
+      "manufacturerTitle": "Arc · Bathtub",
+      "source": "https://sanycces.es/en/product/arc_bathtub_freestanding/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_ARC_BATHTUB_5.jpg",
+      "documents": []
+    },
+    {
+      "id": "arc-8",
+      "title": "Arc · baignoire",
+      "collection": "Arc",
+      "family": "Baignoires",
+      "manufacturerTitle": "Arc · Bathtub",
+      "source": "https://sanycces.es/en/product/arc-8/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/04/130_pers_2_CMA.jpg",
+      "documents": []
+    },
+    {
+      "id": "arc-angolo_bathtub",
+      "title": "Arc angolo · baignoire",
+      "collection": "Arc angolo",
+      "family": "Baignoires",
+      "manufacturerTitle": "Arc angolo · Bathtub",
+      "source": "https://sanycces.es/en/product/arc-angolo_bathtub/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_ARC_BATHTUB_8.jpg",
+      "documents": []
+    },
+    {
+      "id": "arc_back_to_wall_bathtub",
+      "title": "Arc · baignoire",
+      "collection": "Arc",
+      "family": "Baignoires",
+      "manufacturerTitle": "Arc · Bathtub",
+      "source": "https://sanycces.es/en/product/arc_back_to_wall_bathtub/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_ARC_BATHTUB_6.jpg",
+      "documents": []
+    },
+    {
+      "id": "fold-simple-hook-bathroom",
+      "title": "Fold · patère simple",
+      "collection": "Fold",
+      "family": "Accessoires",
+      "manufacturerTitle": "Fold · Simple hook",
+      "source": "https://sanycces.es/en/product/fold-simple-hook-bathroom/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/1FoX58-AihTg-qeqNvsmyL06Vs5WWbNJc.jpg",
+      "documents": []
+    },
+    {
+      "id": "oasis-free-standing-semi-pedestal",
+      "title": "Oasis free-standing semi-pedestal · vasque",
+      "collection": "Oasis free-standing semi-pedestal",
+      "family": "Vasques",
+      "manufacturerTitle": "Oasis free-standing semi-pedestal · Basin",
+      "source": "https://sanycces.es/en/product/oasis-free-standing-semi-pedestal/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/10/1LH247kiWSE41RSQJEhDyIjQ8J4yHpgp_.jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-mixer-shower-column",
+      "title": "Cubo · colonne de douche avec mitigeur",
+      "collection": "Cubo",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Cubo · Mixer shower column",
+      "source": "https://sanycces.es/en/product/cubo-mixer-shower-column/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17Xrxb-hdUrbo2YRxv9h5lEfzyKIUh98S.jpg",
+      "documents": []
+    },
+    {
+      "id": "modern-bathtub",
+      "title": "Modern · baignoire",
+      "collection": "Modern",
+      "family": "Baignoires",
+      "manufacturerTitle": "Modern · Bathtub",
+      "source": "https://sanycces.es/en/product/modern-bathtub/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/D_BN_MODERN_CMA.jpg",
+      "documents": []
+    },
+    {
+      "id": "loop-exposed-bath-shower-thermostatic-mixer",
+      "title": "Loop · Thermostatic mixer",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Thermostatic mixer",
+      "source": "https://sanycces.es/en/product/loop-exposed-bath-shower-thermostatic-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/16tAxpetdcp85VCuteHAOPpWlhXuTKwKh.jpg",
+      "documents": []
+    },
+    {
+      "id": "loop-exposed-shower-thermostatic-mixer",
+      "title": "Loop · Thermostatic mixer",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Thermostatic mixer",
+      "source": "https://sanycces.es/en/product/loop-exposed-shower-thermostatic-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/16tJ9MOu05Q1MfY3g9pf5jQznJboqqDae.jpg",
+      "documents": []
+    },
+    {
+      "id": "gregal-bathtub-tray",
+      "title": "Gregal · Side tray Ø30 cm",
+      "collection": "Gregal",
+      "family": "Baignoires",
+      "manufacturerTitle": "Gregal · Side tray Ø30 cm",
+      "source": "https://sanycces.es/en/product/gregal-bathtub-tray/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/04/16KvSKta9y6My4drYQa3S_qJUZoQz-Ilv.jpg",
+      "documents": []
+    },
+    {
+      "id": "loop-wall-mounted-bidet-wc-mixer",
+      "title": "Loop · wall-mounted bidet-WC mixer",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · wall-mounted bidet-WC mixer",
+      "source": "https://sanycces.es/en/product/loop-wall-mounted-bidet-wc-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/16bcnogrLkilo_llLGB6Bz9ZKMACfL75Z.jpg",
+      "documents": []
+    },
+    {
+      "id": "mistral-bathtub-tray",
+      "title": "Mistral · Tray for freestanding bathtubs 86x20 cm",
+      "collection": "Mistral",
+      "family": "Baignoires",
+      "manufacturerTitle": "Mistral · Tray for freestanding bathtubs 86x20 cm",
+      "source": "https://sanycces.es/en/product/mistral-bathtub-tray/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/04/16KNPgha95UHkPPGxqtUOh-rvysZr7tRw.jpg",
+      "documents": []
+    },
+    {
+      "id": "loop-wall-mounted-shower-mixer-2-ways",
+      "title": "Loop · Wall-mounted shower mixer 2 ways",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Wall-mounted shower mixer 2 ways",
+      "source": "https://sanycces.es/en/product/loop-wall-mounted-shower-mixer-2-ways/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/16zSV2Nlu6D7G6EMVEcIojosP472O2iB5.jpg",
+      "documents": []
+    },
+    {
+      "id": "single-fixed-panel",
+      "title": "Single · paroi fixe",
+      "collection": "Single",
+      "family": "Parois de douche",
+      "manufacturerTitle": "Single · Fixed panel",
+      "source": "https://sanycces.es/en/product/single-fixed-panel/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/SINGLE-RG-FUME.jpg",
+      "documents": []
+    },
+    {
+      "id": "style-pivot-door",
+      "title": "Style · porte pivotante",
+      "collection": "Style",
+      "family": "Parois de douche",
+      "manufacturerTitle": "Style · Pivot door",
+      "source": "https://sanycces.es/en/product/style-pivot-door/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/MP102_MP100L-NUEVO.jpg",
+      "documents": []
+    },
+    {
+      "id": "grey-silicone-flexible-hose",
+      "title": "Loop · Flexible hose",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Flexible hose",
+      "source": "https://sanycces.es/en/product/grey-silicone-flexible-hose/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/16vk-A-k8mrFztUxJ5dxsQ5e5oJPTGj1J.jpg",
+      "documents": []
+    },
+    {
+      "id": "slim-sliding-door",
+      "title": "Slim · porte coulissante",
+      "collection": "Slim",
+      "family": "Parois de douche",
+      "manufacturerTitle": "Slim · Sliding door",
+      "source": "https://sanycces.es/en/product/slim-sliding-door/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/SLIM-DESLIZANTE-ENTREPAREDES-BG.jpg",
+      "documents": []
+    },
+    {
+      "id": "loop-loop-hand",
+      "title": "Loop · douchette",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Hand shower",
+      "source": "https://sanycces.es/en/product/loop-loop-hand/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/1720bmzZ7dVd9HFWyowj17RAu3YHV_Aun.jpg",
+      "documents": []
+    },
+    {
+      "id": "loop-hand-shower-fixed-wall-support-with-water-outle",
+      "title": "Loop · hand shower fixed wall support with water outlet",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · hand shower fixed wall support with water outlet",
+      "source": "https://sanycces.es/en/product/loop-hand-shower-fixed-wall-support-with-water-outle/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17-UVnvR8vq8xNDu1-rrh1IqeYYCyu99y.jpg",
+      "documents": []
+    },
+    {
+      "id": "deck-mounted-mixer-for-bathtub-dedal",
+      "title": "Dedal · Deck mounted mixer",
+      "collection": "Dedal",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Dedal · Deck mounted mixer",
+      "source": "https://sanycces.es/en/product/deck-mounted-mixer-for-bathtub-dedal/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17zDX5Rc-3rhpqCFIPS6mB6wxgTY5BvmQ.jpg",
+      "documents": []
+    },
+    {
+      "id": "loop-pvc-flexible-hose",
+      "title": "Loop · Flexible hose",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Flexible hose",
+      "source": "https://sanycces.es/en/product/loop-pvc-flexible-hose/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/171sEstCfcrq_ufPs3g4Qa6Uq3DxMiKUn.jpg",
+      "documents": []
+    },
+    {
+      "id": "calma-3",
+      "title": "Calma · Freestandig bathtub siphon",
+      "collection": "Calma",
+      "family": "Baignoires",
+      "manufacturerTitle": "Calma · Freestandig bathtub siphon",
+      "source": "https://sanycces.es/en/product/calma-3/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/1GWi3BBZZFVOIA2Y6dbR2goOzaPQI2A3b.jpg",
+      "documents": []
+    },
+    {
+      "id": "pool-thermostatic-shower-column",
+      "title": "Pool · colonne de douche thermostatique",
+      "collection": "Pool",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Pool · Thermostatic shower column",
+      "source": "https://sanycces.es/en/product/pool-thermostatic-shower-column/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_COLUMNA-DE-DUCHA-TERMOSTATICA.png",
+      "documents": []
+    },
+    {
+      "id": "pool_mixer-shower-column",
+      "title": "Pool · colonne de douche avec mitigeur",
+      "collection": "Pool",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Pool · Mixer shower column",
+      "source": "https://sanycces.es/en/product/pool_mixer-shower-column/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_COLUMNA-DE-DUCHA-MONOMANDO.png",
+      "documents": []
+    },
+    {
+      "id": "horizontal_wall-mounted_mixer_2-3_ways_sanybox-inox",
+      "title": "Sanybox Inox · Horizontal wall-mounted mixer 2 ways",
+      "collection": "Sanybox Inox",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Sanybox Inox · Horizontal wall-mounted mixer 2 ways",
+      "source": "https://sanycces.es/en/product/horizontal_wall-mounted_mixer_2-3_ways_sanybox-inox/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_SANYBOX_INOX_MONOMNOD-HORIZONTAL-3-VIAS-MURAL.png",
+      "documents": []
+    },
+    {
+      "id": "metallic-botle-trap-tube",
+      "title": "Metallic botle trap tube",
+      "collection": "",
+      "family": "Robinetterie",
+      "manufacturerTitle": "· Metallic botle trap tube",
+      "source": "https://sanycces.es/en/product/metallic-botle-trap-tube/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/1GH_G8xc83oxXaC0Sr9IQqeMU5jPcHlPr.jpg",
+      "documents": []
+    },
+    {
+      "id": "metallic-botle-trap-square",
+      "title": "Metallic botle trap square",
+      "collection": "",
+      "family": "Robinetterie",
+      "manufacturerTitle": "· Metallic botle trap square",
+      "source": "https://sanycces.es/en/product/metallic-botle-trap-square/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/ACCLV006CR.png",
+      "documents": []
+    },
+    {
+      "id": "loop-sliding-shower-bar",
+      "title": "Loop · Sliding shower bar",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Sliding shower bar",
+      "source": "https://sanycces.es/en/product/loop-sliding-shower-bar/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/10/SANYCCES_LOOP_BAR00170-1.png",
+      "documents": []
+    },
+    {
+      "id": "pool-outdoor-shower-mixer",
+      "title": "Pool · Outdoor shower mixer",
+      "collection": "Pool",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Pool · Outdoor shower mixer",
+      "source": "https://sanycces.es/en/product/pool-outdoor-shower-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_DUCHA-DE-EXTERIOR.png",
+      "documents": []
+    },
+    {
+      "id": "pool-ceiling-shower-head",
+      "title": "Pool · Ceiling shower head",
+      "collection": "Pool",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Pool · Ceiling shower head",
+      "source": "https://sanycces.es/en/product/pool-ceiling-shower-head/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_ROCIADOR-A-TECHO.png",
+      "documents": []
+    },
+    {
+      "id": "pool_wall-mounted-shower-head",
+      "title": "Pool · Wall mounted shower head",
+      "collection": "Pool",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Pool · Wall mounted shower head",
+      "source": "https://sanycces.es/en/product/pool_wall-mounted-shower-head/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_ROCIADOR-A-PARED.png",
+      "documents": []
+    },
+    {
+      "id": "loop-wall-shower-outlet",
+      "title": "Loop · Wall shower outlet",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Wall shower outlet",
+      "source": "https://sanycces.es/en/product/loop-wall-shower-outlet/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17-UODDL06k5ExePhKo8CwPcRUkhynLz2.jpg",
+      "documents": []
+    },
+    {
+      "id": "loop-hand-shower-fixed-wall-support",
+      "title": "Loop · Hand shower fixed wall support",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Hand shower fixed wall support",
+      "source": "https://sanycces.es/en/product/loop-hand-shower-fixed-wall-support/",
+      "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_LOOP_SOO001CR.png",
+      "documents": []
+    },
+    {
+      "id": "loop-wall-mounted-shower-mixer-1-way",
+      "title": "Loop · Wall-mounted shower mixer 1 way",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Wall-mounted shower mixer 1 way",
+      "source": "https://sanycces.es/en/product/loop-wall-mounted-shower-mixer-1-way/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17-DIJ-MRqe9ELuFPVFiFssbHBx96DFLq.jpg",
+      "documents": []
+    },
+    {
+      "id": "loop-multi-position-wall-mounted-thermostatic-shower-mixer",
+      "title": "Loop · Multi-position wall-mounted thermostatic shower mixer",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Multi-position wall-mounted thermostatic shower mixer",
+      "source": "https://sanycces.es/en/product/loop-multi-position-wall-mounted-thermostatic-shower-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/07/SANYCCES_TEHV001CR_HV.png",
+      "documents": []
+    },
+    {
+      "id": "loop-horizontal-wall-mounted-shower-thermostatic-mixer",
+      "title": "Loop · Horizontal wall-mounted shower thermostatic mixer 2-3 ways",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Horizontal wall-mounted shower thermostatic mixer 2-3 ways",
+      "source": "https://sanycces.es/en/product/loop-horizontal-wall-mounted-shower-thermostatic-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/06/16xRXEqnFUzgb5sRWACywleM0fgEuRQZD.jpg",
+      "documents": []
+    },
+    {
+      "id": "loop-wall-mounted-shower-thermostatic-mixer-1-2-3-ways",
+      "title": "Loop · Wall-mounted shower thermostatic mixer 1-2-3 ways",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Wall-mounted shower thermostatic mixer 1-2-3 ways",
+      "source": "https://sanycces.es/en/product/loop-wall-mounted-shower-thermostatic-mixer-1-2-3-ways/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/16zOCkkmMuNg4LRGWnzFtiqIAyDpT5q2-.jpg",
+      "documents": []
+    },
+    {
+      "id": "loop-exposed-bath-shower-mixer",
+      "title": "Loop · Exposed bath-shower mixer",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Exposed bath-shower mixer",
+      "source": "https://sanycces.es/en/product/loop-exposed-bath-shower-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/16uN_Pve-BNsyI92FPa89sETRxxAMlnBb.jpg",
+      "documents": []
+    },
+    {
+      "id": "loop-ceiling-shower-arm",
+      "title": "Loop · Ceiling shower arm",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Ceiling shower arm",
+      "source": "https://sanycces.es/en/product/loop-ceiling-shower-arm/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/1726QZif3vqKIsD5eyCuImD1U5qpbfOe1.jpg",
+      "documents": []
+    },
+    {
+      "id": "loop-hand-shower-fixed-wall-support-2",
+      "title": "Loop · Hand shower fixed wall support",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Hand shower fixed wall support",
+      "source": "https://sanycces.es/en/product/loop-hand-shower-fixed-wall-support-2/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/170achBXDvyjA88raDu83sV1oj4IYObJ3.jpg",
+      "documents": []
+    },
+    {
+      "id": "pool-horizontal-wall-mounted-thermostatic-shower-mixer",
+      "title": "Pool · Horizontal wall-mounted thermostatic shower mixer",
+      "collection": "Pool",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Pool · Horizontal wall-mounted thermostatic shower mixer",
+      "source": "https://sanycces.es/en/product/pool-horizontal-wall-mounted-thermostatic-shower-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_TERMOSTATICO-DE-DUCHA-MURAL-2.png",
+      "documents": []
+    },
+    {
+      "id": "pool-horizontal_wall-mounted-_thermostatic_shower_mixer_2-3_ways",
+      "title": "Pool · Horizontal wall-mounted thermostatic shower mixer",
+      "collection": "Pool",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Pool · Horizontal wall-mounted thermostatic shower mixer",
+      "source": "https://sanycces.es/en/product/pool-horizontal_wall-mounted-_thermostatic_shower_mixer_2-3_ways/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_TERMOSTATICO-DE-DUCHA-MURAL.png",
+      "documents": []
+    },
+    {
+      "id": "pool_horizontal_wall-mounted_2_ways-2",
+      "title": "Pool · Wall-mounted horizontal shower mixer",
+      "collection": "Pool",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Pool · Wall-mounted horizontal shower mixer",
+      "source": "https://sanycces.es/en/product/pool_horizontal_wall-mounted_2_ways-2/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-DE-DUCHA-MURAL-2.png",
+      "documents": []
+    },
+    {
+      "id": "pool_horizontal_wall-mounted_2_ways",
+      "title": "Pool · Wall-mounted horizontal shower mixer",
+      "collection": "Pool",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Pool · Wall-mounted horizontal shower mixer",
+      "source": "https://sanycces.es/en/product/pool_horizontal_wall-mounted_2_ways/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-DE-DUCHA-MURAL.png",
+      "documents": []
+    },
+    {
+      "id": "loop-wall-mounted-shower-mixer",
+      "title": "Loop · Wall-mounted shower mixer",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Wall-mounted shower mixer",
+      "source": "https://sanycces.es/en/product/loop-wall-mounted-shower-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/16_uKbGUCLle59wE6OU-N0-sXMT7X-QVn.jpg",
+      "documents": []
+    },
+    {
+      "id": "pool_wallmounted_bathtub_spout",
+      "title": "Pool · Mounted bathtub spout",
+      "collection": "Pool",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Pool · Mounted bathtub spout",
+      "source": "https://sanycces.es/en/product/pool_wallmounted_bathtub_spout/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_CANO-BANERA.png",
+      "documents": []
+    },
+    {
+      "id": "loop-wall-mounted-bathtub-spout",
+      "title": "Loop · Wall-mounted bathtub spout",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Wall-mounted bathtub spout",
+      "source": "https://sanycces.es/en/product/loop-wall-mounted-bathtub-spout/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/16uwo1R8YMZwUPQQhsD_mE5L-9V8olycR.jpg",
+      "documents": []
+    },
+    {
+      "id": "pool-2",
+      "title": "Pool · mitigeur mural de lavabo",
+      "collection": "Pool",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Pool · Wall-mounted basin mixer",
+      "source": "https://sanycces.es/en/product/pool-2/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-MURAL.png",
+      "documents": []
+    },
+    {
+      "id": "loop-9",
+      "title": "Pool · mitigeur mural de lavabo",
+      "collection": "Pool",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Pool · Wall-mounted basin mixer",
+      "source": "https://sanycces.es/en/product/loop-9/",
+      "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_POOL_MONOMANDO-MURAL-CON-PLACA.png",
+      "documents": []
+    },
+    {
+      "id": "loop-exposed-shower-mixer",
+      "title": "Loop · Exposed shower mixer",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Exposed shower mixer",
+      "source": "https://sanycces.es/en/product/loop-exposed-shower-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/16uVZnaNx7h7mSpVXiSia9WGRzhyYnT6Q.jpg",
+      "documents": []
+    },
+    {
+      "id": "loop-wall-mounted-basin-mixer",
+      "title": "Loop · mitigeur mural de lavabo",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Wall-mounted basin mixer",
+      "source": "https://sanycces.es/en/product/loop-wall-mounted-basin-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/16clxJLu5u39cK_9MDpL4OCbdvdq6XMOk.jpg",
+      "documents": []
+    },
+    {
+      "id": "loop",
+      "title": "Loop · Glass wiper with hook",
+      "collection": "Loop",
+      "family": "Accessoires",
+      "manufacturerTitle": "Loop · Glass wiper with hook",
+      "source": "https://sanycces.es/en/product/loop/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/04/151N9k3cZiA7OQLgqWnojAevp9o3Ws-PN.jpg",
+      "documents": []
+    },
+    {
+      "id": "loop-freestanding-basin-mixer",
+      "title": "Loop · mitigeur de lavabo sur pied",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Freestanding basin mixer",
+      "source": "https://sanycces.es/en/product/loop-freestanding-basin-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/16brep9Do-_bS9jYDGGpxJXG0f_8dWmEs.jpg",
+      "documents": []
+    },
+    {
+      "id": "pool_deckmounted_mixer_bathtub",
+      "title": "Pool · Deck mounted mixer for bathtub",
+      "collection": "Pool",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Pool · Deck mounted mixer for bathtub",
+      "source": "https://sanycces.es/en/product/pool_deckmounted_mixer_bathtub/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_GRIFERIA-BORDE-BANERA.png",
+      "documents": []
+    },
+    {
+      "id": "loop_deckmounted_mixer_bathtub",
+      "title": "Loop · Deck mounted mixer",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Deck mounted mixer",
+      "source": "https://sanycces.es/en/product/loop_deckmounted_mixer_bathtub/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/16a7jzyPkNVh_U8N3CNQQThcXiBNa4K7p.jpg",
+      "documents": []
+    },
+    {
+      "id": "pool_monomando_lavabo",
+      "title": "Pool · For basins",
+      "collection": "Pool",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Pool · For basins",
+      "source": "https://sanycces.es/en/product/pool_monomando_lavabo/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-LAVABO.png",
+      "documents": []
+    },
+    {
+      "id": "pool_monomando_alto_lavabo",
+      "title": "Pool · Faucets",
+      "collection": "Pool",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Pool · Faucets",
+      "source": "https://sanycces.es/en/product/pool_monomando_alto_lavabo/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-LAVABO-ALTO.png",
+      "documents": []
+    },
+    {
+      "id": "loop-high-basin-mixer",
+      "title": "Loop · mitigeur haut de lavabo",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · High basin mixer",
+      "source": "https://sanycces.es/en/product/loop-high-basin-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/16dJR7CoHPLMbHs4-byjhMUchU2LHl5DJ.jpg",
+      "documents": []
+    },
+    {
+      "id": "pool_freestanding_bathtub_faucet",
+      "title": "Pool · Freestanding faucet for bathtub",
+      "collection": "Pool",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Pool · Freestanding faucet for bathtub",
+      "source": "https://sanycces.es/en/product/pool_freestanding_bathtub_faucet/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-BANARA-EXENTO.png",
+      "documents": []
+    },
+    {
+      "id": "loop-freestanding-faucet-for-bathtub",
+      "title": "Loop · freestanding faucet",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · freestanding faucet",
+      "source": "https://sanycces.es/en/product/loop-freestanding-faucet-for-bathtub/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/16ayzgLgaiEfGH0PX2VR09dJBaceQiVaV.jpg",
+      "documents": []
+    },
+    {
+      "id": "pool_bidet_mixer",
+      "title": "Pool · For bidet",
+      "collection": "Pool",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Pool · For bidet",
+      "source": "https://sanycces.es/en/product/pool_bidet_mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-BIDET.png",
+      "documents": []
+    },
+    {
+      "id": "loop-bidet-mixer",
+      "title": "Loop · mitigeur de bidet",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Bidet mixer",
+      "source": "https://sanycces.es/en/product/loop-bidet-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/16d2z17owD2gnjuVxj0hzG-FoPmS8u7au.jpg",
+      "documents": []
+    },
+    {
+      "id": "pool-towell-rail-20",
+      "title": "Pool · Towell rail 20 cm",
+      "collection": "Pool",
+      "family": "Accessoires",
+      "manufacturerTitle": "Pool · Towell rail 20 cm",
+      "source": "https://sanycces.es/en/product/pool-towell-rail-20/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES-accesorios-Pool_toallero_4.jpg",
+      "documents": []
+    },
+    {
+      "id": "loop-furniture-towel",
+      "title": "Loop · Furniture towel rail",
+      "collection": "Loop",
+      "family": "Accessoires",
+      "manufacturerTitle": "Loop · Furniture towel rail",
+      "source": "https://sanycces.es/en/product/loop-furniture-towel/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/TAM001_DESTACADA.jpg",
+      "documents": []
+    },
+    {
+      "id": "loop-loop-1-2-stopcock",
+      "title": "Loop · 1/2\" Stopcock",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · 1/2\" Stopcock",
+      "source": "https://sanycces.es/en/product/loop-loop-1-2-stopcock/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_LLA001CR.png",
+      "documents": []
+    },
+    {
+      "id": "loop-basin-angle-valve",
+      "title": "Loop · Basin angle valve 3/8\"",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Basin angle valve 3/8\"",
+      "source": "https://sanycces.es/en/product/loop-basin-angle-valve/",
+      "image": "https://sanycces.es/wp-content/uploads/2025/07/SANYCCES_TOL001CR.png",
+      "documents": []
+    },
+    {
+      "id": "pool-single-hook",
+      "title": "Pool · patère simple",
+      "collection": "Pool",
+      "family": "Accessoires",
+      "manufacturerTitle": "Pool · Single hook",
+      "source": "https://sanycces.es/en/product/pool-single-hook/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES-accesorios-Pool_colgador_1.jpg",
+      "documents": []
+    },
+    {
+      "id": "gemini",
+      "title": "Gemini · Shelf",
+      "collection": "Gemini",
+      "family": "Accessoires",
+      "manufacturerTitle": "Gemini · Shelf",
+      "source": "https://sanycces.es/en/product/gemini/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/04/14uZFe1YuHgm7z_So7ivtTnxrc3FyFL2Y.jpg",
+      "documents": []
+    },
+    {
+      "id": "loop-40",
+      "title": "Loop · patère simple",
+      "collection": "Loop",
+      "family": "Accessoires",
+      "manufacturerTitle": "Loop · Single hook",
+      "source": "https://sanycces.es/en/product/loop-40/",
+      "image": "https://sanycces.es/wp-content/uploads/2023/05/Loop-gancho-simple1.jpg",
+      "documents": []
+    },
+    {
+      "id": "modena",
+      "title": "Modena · vasque",
+      "collection": "Modena",
+      "family": "Vasques",
+      "manufacturerTitle": "Modena · Basin",
+      "source": "https://sanycces.es/en/product/modena/",
+      "image": "https://sanycces.es/wp-content/uploads/2021/06/LV_MODENA-perspectiva.jpg",
+      "documents": []
+    },
+    {
+      "id": "wc-concealed-cistern",
+      "title": "WC concealed cistern · sanitaire",
+      "collection": "",
+      "family": "Bâtis-supports et accessoires WC",
+      "manufacturerTitle": "WC concealed cistern · Sanitary ware",
+      "source": "https://sanycces.es/en/product/wc-concealed-cistern/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/06/WCACC001.png",
+      "documents": []
+    },
+    {
+      "id": "soundproofing-for-wc",
+      "title": "Soundproofing for WC · sanitaire",
+      "collection": "",
+      "family": "Bâtis-supports et accessoires WC",
+      "manufacturerTitle": "Soundproofing for WC · Sanitary ware",
+      "source": "https://sanycces.es/en/product/soundproofing-for-wc/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/06/WCACC008.png",
+      "documents": []
+    },
+    {
+      "id": "duna-marble-brush-tumbler",
+      "title": "Duna · gobelet",
+      "collection": "Duna",
+      "family": "Accessoires",
+      "manufacturerTitle": "Duna · Brush tumbler",
+      "source": "https://sanycces.es/en/product/duna-marble-brush-tumbler/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-5-2025-10-0529.jpg",
+      "documents": []
+    },
+    {
+      "id": "drain-elbow-s-shape-for-wc",
+      "title": "Drain elbow S shape for WC · sanitaire",
+      "collection": "",
+      "family": "Bâtis-supports et accessoires WC",
+      "manufacturerTitle": "Drain elbow S shape for WC · Sanitary ware",
+      "source": "https://sanycces.es/en/product/drain-elbow-s-shape-for-wc/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/06/WCACC006.png",
+      "documents": []
+    },
+    {
+      "id": "cosenza",
+      "title": "Cosenza · vasque",
+      "collection": "Cosenza",
+      "family": "Vasques",
+      "manufacturerTitle": "Cosenza · Basin",
+      "source": "https://sanycces.es/en/product/cosenza/",
+      "image": "https://sanycces.es/wp-content/uploads/2021/06/LV_COSENZA-perspectiva_BB.jpg",
+      "documents": []
+    },
+    {
+      "id": "frame-for-bidet",
+      "title": "Frame for bidet · sanitaire",
+      "collection": "",
+      "family": "Bâtis-supports et accessoires WC",
+      "manufacturerTitle": "Frame for bidet · Sanitary ware",
+      "source": "https://sanycces.es/en/product/frame-for-bidet/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/06/WCACC002.png",
+      "documents": []
+    },
+    {
+      "id": "90o-drain-elbow",
+      "title": "90º Drain elbow · sanitaire",
+      "collection": "",
+      "family": "Bâtis-supports et accessoires WC",
+      "manufacturerTitle": "90º Drain elbow · Sanitary ware",
+      "source": "https://sanycces.es/en/product/90o-drain-elbow/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/06/WCACC006.png",
+      "documents": []
+    },
+    {
+      "id": "actuator-plate-wc-inox",
+      "title": "Actuator plate WC inox · sanitaire",
+      "collection": "",
+      "family": "Bâtis-supports et accessoires WC",
+      "manufacturerTitle": "Actuator plate WC inox · Sanitary ware",
+      "source": "https://sanycces.es/en/product/actuator-plate-wc-inox/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/06/WCACC005RG.png",
+      "documents": []
+    },
+    {
+      "id": "actuator-plate-wc-abs",
+      "title": "Actuator plate WC ABS · sanitaire",
+      "collection": "",
+      "family": "Bâtis-supports et accessoires WC",
+      "manufacturerTitle": "Actuator plate WC ABS · Sanitary ware",
+      "source": "https://sanycces.es/en/product/actuator-plate-wc-abs/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/06/WCACC004WG.png",
+      "documents": []
+    },
+    {
+      "id": "concealed-cistern-for-floor-mounted-toilet",
+      "title": "Concealed cistern for floor-mounted toilet · sanitaire",
+      "collection": "",
+      "family": "Bâtis-supports et accessoires WC",
+      "manufacturerTitle": "Concealed cistern for floor-mounted toilet · Sanitary ware",
+      "source": "https://sanycces.es/en/product/concealed-cistern-for-floor-mounted-toilet/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/06/WCACC003.png",
+      "documents": []
+    },
+    {
+      "id": "loop-37",
+      "title": "Loop · porte-serviettes",
+      "collection": "Loop",
+      "family": "Accessoires",
+      "manufacturerTitle": "Loop · Towel rail",
+      "source": "https://sanycces.es/en/product/loop-37/",
+      "image": "https://sanycces.es/wp-content/uploads/2023/05/TAL00145_CAT..jpg",
+      "documents": []
+    },
+    {
+      "id": "duna-marble-long-tray",
+      "title": "Duna · plateau allongé",
+      "collection": "Duna",
+      "family": "Accessoires",
+      "manufacturerTitle": "Duna · Long tray",
+      "source": "https://sanycces.es/en/product/duna-marble-long-tray/",
+      "image": "",
+      "documents": []
+    },
+    {
+      "id": "duna-marble-round-tray-duna-collection",
+      "title": "Duna · plateau rond",
+      "collection": "Duna",
+      "family": "Accessoires",
+      "manufacturerTitle": "Duna · Round tray",
+      "source": "https://sanycces.es/en/product/duna-marble-round-tray-duna-collection/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/10/1-Pj9bDQFZYWhdZtsaKuzwPxurfDoGsc_.jpg",
+      "documents": []
+    },
+    {
+      "id": "duna-marble-bowl",
+      "title": "Duna · bol",
+      "collection": "Duna",
+      "family": "Accessoires",
+      "manufacturerTitle": "Duna · Bowl",
+      "source": "https://sanycces.es/en/product/duna-marble-bowl/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-5-2025-10-0395.jpg",
+      "documents": []
+    },
+    {
+      "id": "duna-marble-vase",
+      "title": "Duna · vase",
+      "collection": "Duna",
+      "family": "Accessoires",
+      "manufacturerTitle": "Duna · Vase",
+      "source": "https://sanycces.es/en/product/duna-marble-vase/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-ACCESORIOS-DUNA_JARRON.jpg",
+      "documents": []
+    },
+    {
+      "id": "duna-marble-soap-tray",
+      "title": "Duna · porte-savon",
+      "collection": "Duna",
+      "family": "Accessoires",
+      "manufacturerTitle": "Duna · Soap tray",
+      "source": "https://sanycces.es/en/product/duna-marble-soap-tray/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_DUNA_ACCESSORIES_JABONERA.jpg",
+      "documents": [],
+      "dimensions": "Ø 12 cm",
+      "variants": [
+        {
+          "ref": "ACCLV4011CA",
+          "finish": "Marbre de Carrare",
+          "price": 286,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "priceSource": {
+            "pdf": "BATH ACCESSORIES_E_2026.pdf",
+            "page": 10
+          }
+        },
+        {
+          "ref": "ACCLV4011MA",
+          "finish": "Marbre Marquina",
+          "price": 286,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "priceSource": {
+            "pdf": "BATH ACCESSORIES_E_2026.pdf",
+            "page": 10
+          }
+        },
+        {
+          "ref": "ACCLV4011PG",
+          "finish": "Pierre Pietra Grey",
+          "price": 286,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "priceSource": {
+            "pdf": "BATH ACCESSORIES_E_2026.pdf",
+            "page": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "mini",
+      "title": "Mini · vasque",
+      "collection": "Mini",
+      "family": "Vasques",
+      "manufacturerTitle": "Mini · Basin",
+      "source": "https://sanycces.es/en/product/mini/",
+      "image": "https://sanycces.es/wp-content/uploads/2015/06/MINI-scaled.jpg",
+      "documents": []
+    },
+    {
+      "id": "siena",
+      "title": "Siena · receveur de douche",
+      "collection": "Siena",
+      "family": "Receveurs de douche",
+      "manufacturerTitle": "Siena · Shower tray",
+      "source": "https://sanycces.es/en/product/siena/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/04/13U-DWPGI97Yq7qkuhO1g5lqbiB2pvmNL.jpg",
+      "documents": []
+    },
+    {
+      "id": "bahia",
+      "title": "Bahía · receveur de douche",
+      "collection": "Bahía",
+      "family": "Receveurs de douche",
+      "manufacturerTitle": "Bahía · Shower tray",
+      "source": "https://sanycces.es/en/product/bahia/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/04/13MWn6b2vNwZhD8HVYoan1RFNSazB60NP.jpg",
+      "documents": []
+    },
+    {
+      "id": "loop-hook",
+      "title": "Loop Hook · Hook for shower enclosure",
+      "collection": "Loop Hook",
+      "family": "Accessoires",
+      "manufacturerTitle": "Loop Hook · Hook for shower enclosure",
+      "source": "https://sanycces.es/en/product/loop-hook/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/1JJNMOeHE9u2jVoOziQY7IoH4oAmnSzcI.jpg",
+      "documents": []
+    },
+    {
+      "id": "fold-toilet_brush",
+      "title": "Fold · porte-brosse WC",
+      "collection": "Fold",
+      "family": "Accessoires",
+      "manufacturerTitle": "Fold · Toilet brush holder",
+      "source": "https://sanycces.es/en/product/fold-toilet_brush/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_FOLD_ESCOBILLERO-1.jpg",
+      "documents": []
+    },
+    {
+      "id": "cuadra-joy-2",
+      "title": "Cuadra Joy · Cuadra soap tray",
+      "collection": "Cuadra Joy",
+      "family": "Vasques",
+      "manufacturerTitle": "Cuadra Joy · Cuadra soap tray",
+      "source": "https://sanycces.es/en/product/cuadra-joy-2/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-CUADRA_JOY_jabonera.jpg",
+      "documents": []
+    },
+    {
+      "id": "circo-joy",
+      "title": "Circo Joy · vasque",
+      "collection": "Circo Joy",
+      "family": "Vasques",
+      "manufacturerTitle": "Circo Joy · Basin",
+      "source": "https://sanycces.es/en/product/circo-joy/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-CIRCO_JOY_LAVABO_15.jpg",
+      "documents": []
+    },
+    {
+      "id": "cuadra-joy",
+      "title": "Cuadra Joy · vasque",
+      "collection": "Cuadra Joy",
+      "family": "Vasques",
+      "manufacturerTitle": "Cuadra Joy · Basin",
+      "source": "https://sanycces.es/en/product/cuadra-joy/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-CUADRA_JOY_11.jpg",
+      "documents": []
+    },
+    {
+      "id": "isla-alta-isla-baja",
+      "title": "Isla alta | Isla baja · tables d'appoint",
+      "collection": "Isla alta | Isla baja",
+      "family": "Mobilier et assises",
+      "manufacturerTitle": "Isla alta | Isla baja · Side tables",
+      "source": "https://sanycces.es/en/product/isla-alta-isla-baja/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/04/13zNwvsPyiAgbSppNuaAzcvW2O7ini8nl.jpg",
+      "documents": []
+    },
+    {
+      "id": "murano",
+      "title": "Murano · Shelf and towel rail",
+      "collection": "Murano",
+      "family": "Accessoires",
+      "manufacturerTitle": "Murano · Shelf and towel rail",
+      "source": "https://sanycces.es/en/product/murano/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/04/14xcKWifFfHoNELHrjU3bkIwmZfzURMv_.jpg",
+      "documents": []
+    },
+    {
+      "id": "arc-floor-standing-rimless-flow-toilet",
+      "title": "Arc · WC au sol",
+      "collection": "Arc",
+      "family": "WC et bidets",
+      "manufacturerTitle": "Arc · Floor standing toilet",
+      "source": "https://sanycces.es/en/product/arc-floor-standing-rimless-flow-toilet/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/18IOnFmI3fPSd2_5shPEL0VmrDSrautD1.jpg",
+      "documents": []
+    },
+    {
+      "id": "arc-bidet",
+      "title": "Arc · bidet au sol",
+      "collection": "Arc",
+      "family": "WC et bidets",
+      "manufacturerTitle": "Arc · Floor standing bidet",
+      "source": "https://sanycces.es/en/product/arc-bidet/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/18Hc_jLg6KZW9DhmaiYqCzk3EgsNwsLdM.jpg",
+      "documents": []
+    },
+    {
+      "id": "arc-compact-wall-hung-toilet",
+      "title": "Arc Compact · WC suspendu",
+      "collection": "Arc Compact",
+      "family": "WC et bidets",
+      "manufacturerTitle": "Arc Compact · Wall hung toilet",
+      "source": "https://sanycces.es/en/product/arc-compact-wall-hung-toilet/",
+      "image": "",
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/13CxYZKneoD4VMgixT_XN2vaW6DTv8pUE/view"
+        },
+        {
+          "label": "Plan coté",
+          "href": "https://sanycces.es/wp-content/uploads/2026/06/ARC-COMPACT-PLANO.png"
+        }
+      ],
+      "dimensions": "49 × 36 × 35 cm",
+      "variants": [
+        {
+          "ref": "WCM50149WG",
+          "finish": "Blanc brillant",
+          "price": 374,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "priceSource": {
+            "pdf": "SANITARY WARE _E_2026.pdf",
+            "page": 22
+          }
+        },
+        {
+          "ref": "WCM50149WM",
+          "finish": "Blanc mat",
+          "price": 528,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "priceSource": {
+            "pdf": "SANITARY WARE _E_2026.pdf",
+            "page": 22
+          }
+        },
+        {
+          "ref": "WCM50149BM",
+          "finish": "Noir mat",
+          "price": 528,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "priceSource": {
+            "pdf": "SANITARY WARE _E_2026.pdf",
+            "page": 22
+          }
+        }
+      ]
+    },
+    {
+      "id": "arc-pack-rimless-wall-hung-toilet",
+      "title": "Arc · WC suspendu",
+      "collection": "Arc",
+      "family": "WC et bidets",
+      "manufacturerTitle": "Arc · Wall hung toilet",
+      "source": "https://sanycces.es/en/product/arc-pack-rimless-wall-hung-toilet/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/18HLmoEUONADehRb06tuZBYGsUMDvDghw.jpg",
+      "documents": []
+    },
+    {
+      "id": "cima",
+      "title": "Cima · Puff seat",
+      "collection": "Cima",
+      "family": "Mobilier et assises",
+      "manufacturerTitle": "Cima · Puff seat",
+      "source": "https://sanycces.es/en/product/cima/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/04/13y5F5r-bxWswVqdVUgDb5lgJyGZ7f7Va.jpg",
+      "documents": []
+    },
+    {
+      "id": "arc-wall-hung-bidet",
+      "title": "Arc · bidet suspendu",
+      "collection": "Arc",
+      "family": "WC et bidets",
+      "manufacturerTitle": "Arc · Wall hung bidet",
+      "source": "https://sanycces.es/en/product/arc-wall-hung-bidet/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/18H9T4nDlwMcWiPvtTComsY3SaikOVHeQ.jpg",
+      "documents": []
+    },
+    {
+      "id": "quarc-pack-rimless-wall-hung-toilet",
+      "title": "Quarc · WC suspendu",
+      "collection": "Quarc",
+      "family": "WC et bidets",
+      "manufacturerTitle": "Quarc · Wall hung toilet",
+      "source": "https://sanycces.es/en/product/quarc-pack-rimless-wall-hung-toilet/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/18LRcd4ic14-nxS4QXDVT3qBejcRtWfDS.jpg",
+      "documents": []
+    },
+    {
+      "id": "quarc-close-coupled-toilet",
+      "title": "Quarc · WC à réservoir apparent",
+      "collection": "Quarc",
+      "family": "WC et bidets",
+      "manufacturerTitle": "Quarc · Close coupled toilet",
+      "source": "https://sanycces.es/en/product/quarc-close-coupled-toilet/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/QUARC-INIODORO-CON-CISTERNA.png",
+      "documents": []
+    },
+    {
+      "id": "quarc-floor-standing-toilet",
+      "title": "Quarc · WC au sol",
+      "collection": "Quarc",
+      "family": "WC et bidets",
+      "manufacturerTitle": "Quarc · Floor standing toilet",
+      "source": "https://sanycces.es/en/product/quarc-floor-standing-toilet/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/18KydZignYlfE1nNY5jarjnwu8NL2G9-Y.jpg",
+      "documents": []
+    },
+    {
+      "id": "quarc-wall-hung-bidet",
+      "title": "Quarc · bidet suspendu",
+      "collection": "Quarc",
+      "family": "WC et bidets",
+      "manufacturerTitle": "Quarc · Wall hung bidet",
+      "source": "https://sanycces.es/en/product/quarc-wall-hung-bidet/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/18LPryDWF0qs2u03WFi7S51qI2nV6Glen.jpg",
+      "documents": []
+    },
+    {
+      "id": "quarc-bidet",
+      "title": "Quarc · bidet au sol",
+      "collection": "Quarc",
+      "family": "WC et bidets",
+      "manufacturerTitle": "Quarc · Floor standing bidet",
+      "source": "https://sanycces.es/en/product/quarc-bidet/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/18K5dIqxlwABTwIsIjzxQQO0fjeoQobDq.jpg",
+      "documents": []
+    },
+    {
+      "id": "trento",
+      "title": "Trento · baignoire",
+      "collection": "Trento",
+      "family": "Baignoires",
+      "manufacturerTitle": "Trento · Bathtub",
+      "source": "https://sanycces.es/en/product/trento/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/BN_TRENTO-vertical_sanydur.jpg",
+      "documents": []
+    },
+    {
+      "id": "bathtub_rondo",
+      "title": "Rondo · baignoire",
+      "collection": "Rondo",
+      "family": "Baignoires",
+      "manufacturerTitle": "Rondo · Bathtub",
+      "source": "https://sanycces.es/en/product/bathtub_rondo/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/BN_RONDO-mate-CMA.jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-wall-shower-outlet",
+      "title": "Cubo · Wall shower outlet",
+      "collection": "Cubo",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Cubo · Wall shower outlet",
+      "source": "https://sanycces.es/en/product/cubo-wall-shower-outlet/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17e-4ScYF71MeQLPQ_Gk9Ylt73yuEx2XY.jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-hand-shower-fixed-wall-support-with-water-outlet",
+      "title": "Cubo · hand shower fixed wall support with water outlet",
+      "collection": "Cubo",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Cubo · hand shower fixed wall support with water outlet",
+      "source": "https://sanycces.es/en/product/cubo-hand-shower-fixed-wall-support-with-water-outlet/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17fIPgGLVgFEE0mnNTyZIgklAly7T1iUn.jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-hand-shower-fixed-wall-support-2",
+      "title": "Cubo · Hand shower fixed wall support",
+      "collection": "Cubo",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Cubo · Hand shower fixed wall support",
+      "source": "https://sanycces.es/en/product/cubo-hand-shower-fixed-wall-support-2/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17hAT4UG7YgVPZuSEfwuUMHOQf7DHD5Rc.jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-hand-shower-fixed-wall-support",
+      "title": "Cubo · Hand shower fixed wall support",
+      "collection": "Cubo",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Cubo · Hand shower fixed wall support",
+      "source": "https://sanycces.es/en/product/cubo-hand-shower-fixed-wall-support/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17hyDr4BhCVgs10Qgen-KsnVxQcAciKH1.jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-sliding-shower-bar",
+      "title": "Cubo · Sliding shower bar",
+      "collection": "Cubo",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Cubo · Sliding shower bar",
+      "source": "https://sanycces.es/en/product/cubo-sliding-shower-bar/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17j3aH7ml0NFNshubt9ixZtq84jjBaFaH.jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-hand-shower",
+      "title": "Cubo · douchette",
+      "collection": "Cubo",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Cubo · Hand shower",
+      "source": "https://sanycces.es/en/product/cubo-hand-shower/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17iMv5fZDM2NSYVxz-ImZYzIw1SHh99da.jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-wall-shower-arm",
+      "title": "Cubo · Wall shower arm",
+      "collection": "Cubo",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Cubo · Wall shower arm",
+      "source": "https://sanycces.es/en/product/cubo-wall-shower-arm/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17YrofD30u9ahswDIg2GOYLoZfIg53VVa.jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-ceiling-shower-arm",
+      "title": "Cubo · Ceiling shower arm",
+      "collection": "Cubo",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Cubo · Ceiling shower arm",
+      "source": "https://sanycces.es/en/product/cubo-ceiling-shower-arm/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17YcAzk1MDwbINkB3FvU61m86jJhU3hRA.jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-shower-head",
+      "title": "Cubo · tête de douche",
+      "collection": "Cubo",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Cubo · Shower head",
+      "source": "https://sanycces.es/en/product/cubo-shower-head/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17Zmb0ORKdUOJcTWd9iUWcSGvXWe-5nox.jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-wall-mounted-shower-thermostatic-mixer-1-2-3-ways",
+      "title": "Cubo · Wall-mounted shower thermostatic mixer 1-2-3 ways",
+      "collection": "Cubo",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Cubo · Wall-mounted shower thermostatic mixer 1-2-3 ways",
+      "source": "https://sanycces.es/en/product/cubo-wall-mounted-shower-thermostatic-mixer-1-2-3-ways/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17_pWUFyj6LmFAkxahjQrXAEf55RmCHjN.jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-wall-mounted-shower-mixer-2-ways",
+      "title": "Cubo · Wall-mounted shower mixer 2 ways",
+      "collection": "Cubo",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Cubo · Wall-mounted shower mixer 2 ways",
+      "source": "https://sanycces.es/en/product/cubo-wall-mounted-shower-mixer-2-ways/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17apbXL7Z7emNiA1mHhGxDI6PVYXTXJ77.jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-wall-mounted-shower-mixer-1-way",
+      "title": "Cubo · wall-mounted shower mixer 1 way",
+      "collection": "Cubo",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Cubo · wall-mounted shower mixer 1 way",
+      "source": "https://sanycces.es/en/product/cubo-wall-mounted-shower-mixer-1-way/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17b7KyM3Sk5byTxxO_Q8xpFEVh3EfpTkk.jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-thermostatic-shower-column",
+      "title": "Cubo · colonne de douche thermostatique",
+      "collection": "Cubo",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Cubo · thermostatic shower column",
+      "source": "https://sanycces.es/en/product/cubo-thermostatic-shower-column/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17bLkZv7UOAN9YvtfIO3EAP-AKoEWCq6V.jpg",
+      "documents": []
+    },
+    {
+      "id": "strato",
+      "title": "Strato · receveur de douche",
+      "collection": "Strato",
+      "family": "Receveurs de douche",
+      "manufacturerTitle": "Strato · Shower tray",
+      "source": "https://sanycces.es/en/product/strato/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/04/13hgOeyu0GyvFDnIn19_fbbUq9NkpgjPp.jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-exposed-bath-shower-mixer",
+      "title": "Cubo · Exposed bath-shower mixer",
+      "collection": "Cubo",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Cubo · Exposed bath-shower mixer",
+      "source": "https://sanycces.es/en/product/cubo-exposed-bath-shower-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17X4RgmmhY7xe4uJDmqU-98zIZ3Pz3gU8.jpg",
+      "documents": []
+    },
+    {
+      "id": "pool-toilet-paper-holder",
+      "title": "Pool · porte-papier toilette",
+      "collection": "Pool",
+      "family": "Accessoires",
+      "manufacturerTitle": "Pool · Toilet paper holder",
+      "source": "https://sanycces.es/en/product/pool-toilet-paper-holder/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES-accesorios-Pool_portarrollo_7.jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-deck-mounted-double-handle-mixer-for-bathtub",
+      "title": "Cubo · Deck mounted double handle mixer for bathtub",
+      "collection": "Cubo",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Cubo · Deck mounted double handle mixer for bathtub",
+      "source": "https://sanycces.es/en/product/cubo-deck-mounted-double-handle-mixer-for-bathtub/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17TegzV0iF3P1JoU5MOodAoprmtSq8ee_.jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-freestanding-faucet",
+      "title": "Cubo · freestanding faucet",
+      "collection": "Cubo",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Cubo · freestanding faucet",
+      "source": "https://sanycces.es/en/product/cubo-freestanding-faucet/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17UmsOc6-ljtwjs2a-WFNUkWgOZ4PHxzf.jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-freestanding-basin-mixer",
+      "title": "Cubo · mitigeur de lavabo sur pied",
+      "collection": "Cubo",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Cubo · Freestanding basin mixer",
+      "source": "https://sanycces.es/en/product/cubo-freestanding-basin-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17VP7AwvWKlhGluvQ5MP-qvz-oX9uvMrL.jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-wall-mounted-basin-mixer",
+      "title": "Cubo · mitigeur mural de lavabo",
+      "collection": "Cubo",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Cubo · Wall-mounted basin mixer",
+      "source": "https://sanycces.es/en/product/cubo-wall-mounted-basin-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17Vc8TkIzbcJcFN2GpgdPPCZ2NrHXotCR.jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-bidet-mixer",
+      "title": "Cubo · mitigeur de bidet",
+      "collection": "Cubo",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Cubo · Bidet mixer",
+      "source": "https://sanycces.es/en/product/cubo-bidet-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17NvLSsVojqCzJAbNgEk-GAfwr2pN0qbf.jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-basin-mixer",
+      "title": "Cubo · mitigeur de lavabo",
+      "collection": "Cubo",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Cubo · Basin mixer",
+      "source": "https://sanycces.es/en/product/cubo-basin-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17QX_mC9lk3aX5jNNp1z-BMZaL8fsOFaL.jpg",
+      "documents": []
+    },
+    {
+      "id": "catania",
+      "title": "Catania · vasque",
+      "collection": "Catania",
+      "family": "Vasques",
+      "manufacturerTitle": "Catania · Basin",
+      "source": "https://sanycces.es/en/product/catania/",
+      "image": "https://sanycces.es/wp-content/uploads/2018/03/CATANIA-3.jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-high-basin-mixer",
+      "title": "Cubo · mitigeur haut de lavabo",
+      "collection": "Cubo",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Cubo · High basin mixer",
+      "source": "https://sanycces.es/en/product/cubo-high-basin-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17Pj1Hjk2rKAypg1FfwyjPP1UMmCP-9wZ.jpg",
+      "documents": []
+    },
+    {
+      "id": "dedal-7",
+      "title": "Dedal · freestanding faucet",
+      "collection": "Dedal",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Dedal · freestanding faucet",
+      "source": "https://sanycces.es/en/product/dedal-7/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17zepPx7dpmYE2iBkDevCTXyhTuFqaYL5.jpg",
+      "documents": []
+    },
+    {
+      "id": "rondo-2",
+      "title": "Rondo · vasque",
+      "collection": "Rondo",
+      "family": "Vasques",
+      "manufacturerTitle": "Rondo · Basin",
+      "source": "https://sanycces.es/en/product/rondo-2/",
+      "image": "https://sanycces.es/wp-content/uploads/2018/03/RONDO-2.jpg",
+      "documents": []
+    },
+    {
+      "id": "bol",
+      "title": "Bol · vasque",
+      "collection": "Bol",
+      "family": "Vasques",
+      "manufacturerTitle": "Bol · Basin",
+      "source": "https://sanycces.es/en/product/bol/",
+      "image": "https://sanycces.es/wp-content/uploads/2018/03/bol-4.jpg",
+      "documents": []
+    },
+    {
+      "id": "cardiff-muro",
+      "title": "Cardiff Muro · vasque",
+      "collection": "Cardiff Muro",
+      "family": "Vasques",
+      "manufacturerTitle": "Cardiff Muro · Basin",
+      "source": "https://sanycces.es/en/product/cardiff-muro/",
+      "image": "https://sanycces.es/wp-content/uploads/2018/03/LV_CARDIF-3.jpg",
+      "documents": []
+    },
+    {
+      "id": "loop-wall-mounted-mixer",
+      "title": "Loop · mitigeur mural de lavabo",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Wall-mounted basin mixer",
+      "source": "https://sanycces.es/en/product/loop-wall-mounted-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/03/SANYCCES_LOOP_MEN001SCR.png",
+      "documents": []
+    },
+    {
+      "id": "cork",
+      "title": "Cork · vasque",
+      "collection": "Cork",
+      "family": "Vasques",
+      "manufacturerTitle": "Cork · Basin",
+      "source": "https://sanycces.es/en/product/cork/",
+      "image": "https://sanycces.es/wp-content/uploads/2018/03/CORK.jpg",
+      "documents": []
+    },
+    {
+      "id": "loop-basin-mixer",
+      "title": "Loop · mitigeur de lavabo",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Basin mixer",
+      "source": "https://sanycces.es/en/product/loop-basin-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/16dNv8HtzNflwAySEG1oFkGt59VUOifG0.jpg",
+      "documents": []
+    },
+    {
+      "id": "black-matt-silicone-shower-hose",
+      "title": "Loop · Flexible hose",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Flexible hose",
+      "source": "https://sanycces.es/en/product/black-matt-silicone-shower-hose/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/1726wZYqM0iGJAxRiqzLdsJ-9UqqZCCb6.jpg",
+      "documents": []
+    },
+    {
+      "id": "kaliya",
+      "title": "Kaliya · vasque",
+      "collection": "Kaliya",
+      "family": "Vasques",
+      "manufacturerTitle": "Kaliya · Basin",
+      "source": "https://sanycces.es/en/product/kaliya/",
+      "image": "https://sanycces.es/wp-content/uploads/2018/03/KALIYA.jpg",
+      "documents": []
+    },
+    {
+      "id": "cover",
+      "title": "Cover · receveur de douche",
+      "collection": "Cover",
+      "family": "Receveurs de douche",
+      "manufacturerTitle": "Cover · Shower tray",
+      "source": "https://sanycces.es/en/product/cover/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/PLATO-COVER_HOLE.jpg",
+      "documents": []
+    },
+    {
+      "id": "sanybox-wall-mounted-shower-mixer-1-way",
+      "title": "Sanybox · Concealed body for shower mixer 1 way",
+      "collection": "Sanybox",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Sanybox · Concealed body for shower mixer 1 way",
+      "source": "https://sanycces.es/en/product/sanybox-wall-mounted-shower-mixer-1-way/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/ME1000.png",
+      "documents": []
+    },
+    {
+      "id": "serena",
+      "title": "Serena · baignoire",
+      "collection": "Serena",
+      "family": "Baignoires",
+      "manufacturerTitle": "Serena · Bathtub",
+      "source": "https://sanycces.es/en/product/serena/",
+      "image": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "documents": []
+    },
+    {
+      "id": "loop-pop-hand-shower",
+      "title": "Loop Pop · douchette",
+      "collection": "Loop Pop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop Pop · Hand shower",
+      "source": "https://sanycces.es/en/product/loop-pop-hand-shower/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_LOOP-POP_TEL003.png",
+      "documents": []
+    },
+    {
+      "id": "vortex-wall-mounted-toilet",
+      "title": "Franc · WC suspendu",
+      "collection": "Franc",
+      "family": "WC et bidets",
+      "manufacturerTitle": "Franc · Wall-hung toilet",
+      "source": "https://sanycces.es/en/product/vortex-wall-mounted-toilet/",
+      "image": "https://sanycces.es/wp-content/uploads/2025/09/FRANC-WC-WM.png",
+      "documents": []
+    },
+    {
+      "id": "fold-shelf",
+      "title": "Fold · Shelf",
+      "collection": "Fold",
+      "family": "Accessoires",
+      "manufacturerTitle": "Fold · Shelf",
+      "source": "https://sanycces.es/en/product/fold-shelf/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/1GTZTcaOt6d-fuW7r7L_RsnUhMDpH_-_C.jpg",
+      "documents": []
+    },
+    {
+      "id": "fold-corner-shelf",
+      "title": "Fold · Corner shelf",
+      "collection": "Fold",
+      "family": "Accessoires",
+      "manufacturerTitle": "Fold · Corner shelf",
+      "source": "https://sanycces.es/en/product/fold-corner-shelf/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/1FSNGjdEEfaTY7IqrdtazbPnecMcm-pNw.jpg",
+      "documents": []
+    },
+    {
+      "id": "bali",
+      "title": "Bali · baignoire",
+      "collection": "Bali",
+      "family": "Baignoires",
+      "manufacturerTitle": "Bali · Bathtub",
+      "source": "https://sanycces.es/en/product/bali/",
+      "image": "https://sanycces.es/wp-content/uploads/2017/04/BALI_2.jpg",
+      "documents": []
+    },
+    {
+      "id": "sanybox-multi-position-wall-mounted-thermostatic-shower-mixer",
+      "title": "Sanybox · Multi-position wall-mounted thermostatic shower mixer",
+      "collection": "Sanybox",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Sanybox · Multi-position wall-mounted thermostatic shower mixer",
+      "source": "https://sanycces.es/en/product/sanybox-multi-position-wall-mounted-thermostatic-shower-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/07/TEHV000-1.png",
+      "documents": []
+    },
+    {
+      "id": "franc-wall-hung-bidet",
+      "title": "Franc · bidet suspendu",
+      "collection": "Franc",
+      "family": "WC et bidets",
+      "manufacturerTitle": "Franc · Wall hung bidet",
+      "source": "https://sanycces.es/en/product/franc-wall-hung-bidet/",
+      "image": "https://sanycces.es/wp-content/uploads/2025/09/FRANC-BT-WG.png",
+      "documents": []
+    },
+    {
+      "id": "cube",
+      "title": "Cube · baignoire",
+      "collection": "Cube",
+      "family": "Baignoires",
+      "manufacturerTitle": "Cube · Bathtub",
+      "source": "https://sanycces.es/en/product/cube/",
+      "image": "https://sanycces.es/wp-content/uploads/2017/04/CUBE-PORTADA.png",
+      "documents": []
+    },
+    {
+      "id": "arc-7",
+      "title": "Arc · Urinal separator",
+      "collection": "Arc",
+      "family": "WC et bidets",
+      "manufacturerTitle": "Arc · Urinal separator",
+      "source": "https://sanycces.es/en/product/arc-7/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/18GN59IwiBP6UWnyoPCmZm3tHR2Ve3oxR.jpg",
+      "documents": []
+    },
+    {
+      "id": "noa_bathtub",
+      "title": "Noa · baignoire",
+      "collection": "Noa",
+      "family": "Baignoires",
+      "manufacturerTitle": "Noa · Bathtub",
+      "source": "https://sanycces.es/en/product/noa_bathtub/",
+      "image": "https://sanycces.es/wp-content/uploads/2017/04/Banyera_noa_encastrada.jpg",
+      "documents": []
+    },
+    {
+      "id": "fold-towel-rail",
+      "title": "Fold · porte-serviettes",
+      "collection": "Fold",
+      "family": "Accessoires",
+      "manufacturerTitle": "Fold · Towel rail",
+      "source": "https://sanycces.es/en/product/fold-towel-rail/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/1H4EkrH-Qu7CjG4s09rn8VEi7116AzBQ2.jpg",
+      "documents": []
+    },
+    {
+      "id": "arc-6",
+      "title": "Arc · Urinal",
+      "collection": "Arc",
+      "family": "WC et bidets",
+      "manufacturerTitle": "Arc · Urinal",
+      "source": "https://sanycces.es/en/product/arc-6/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/18Gs0i3xvw4OUraAXFvyVr1GPhxGppSA9.jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-basin-angle-valve",
+      "title": "Cubo · Basin angle valve 3/8″",
+      "collection": "Cubo",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Cubo · Basin angle valve 3/8″",
+      "source": "https://sanycces.es/en/product/cubo-basin-angle-valve/",
+      "image": "https://sanycces.es/wp-content/uploads/2025/07/SANYCCES_CUBO_TOL0022CR.png",
+      "documents": []
+    },
+    {
+      "id": "arc-close-coupled-toilet",
+      "title": "Arc · WC à réservoir apparent",
+      "collection": "Arc",
+      "family": "WC et bidets",
+      "manufacturerTitle": "Arc · Close coupled toilet",
+      "source": "https://sanycces.es/en/product/arc-close-coupled-toilet/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/ARC-INIODORO-CON-CISTERNA.png",
+      "documents": []
+    },
+    {
+      "id": "rust",
+      "title": "Rust · baignoire",
+      "collection": "Rust",
+      "family": "Baignoires",
+      "manufacturerTitle": "Rust · Bathtub",
+      "source": "https://sanycces.es/en/product/rust/",
+      "image": "https://sanycces.es/wp-content/uploads/2018/02/RUST-1-1.jpg",
+      "documents": []
+    },
+    {
+      "id": "curve",
+      "title": "Curve · Kitchen mixer",
+      "collection": "Curve",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Curve · Kitchen mixer",
+      "source": "https://sanycces.es/en/product/curve/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/18C4ZB2fMRdJi_XirerYC-JwmfOeM0byF.jpg",
+      "documents": []
+    },
+    {
+      "id": "fold-toilet-paper-holder",
+      "title": "Fold · porte-papier toilette",
+      "collection": "Fold",
+      "family": "Accessoires",
+      "manufacturerTitle": "Fold · Toilet paper holder",
+      "source": "https://sanycces.es/en/product/fold-toilet-paper-holder/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/1HWkL0ESrbWq357TkbVDD3YH__kipMaWd.jpg",
+      "documents": []
+    },
+    {
+      "id": "single-combi-door-shower-enclosure",
+      "title": "Single · Combi-door",
+      "collection": "Single",
+      "family": "Parois de douche",
+      "manufacturerTitle": "Single · Combi-door",
+      "source": "https://sanycces.es/en/product/single-combi-door-shower-enclosure/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/SINGLE-PUERTA-COMBI.jpg",
+      "documents": []
+    },
+    {
+      "id": "single-swing-door-shower-enclosure",
+      "title": "Single · Swing door",
+      "collection": "Single",
+      "family": "Parois de douche",
+      "manufacturerTitle": "Single · Swing door",
+      "source": "https://sanycces.es/en/product/single-swing-door-shower-enclosure/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/MP920_SINGLE-PUERTA-ABATIBLE.jpg",
+      "documents": []
+    },
+    {
+      "id": "single-side-panel-for-a-shower-door",
+      "title": "Single · Side panel",
+      "collection": "Single",
+      "family": "Parois de douche",
+      "manufacturerTitle": "Single · Side panel",
+      "source": "https://sanycces.es/en/product/single-side-panel-for-a-shower-door/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/06/MP920L-V2.jpg",
+      "documents": []
+    },
+    {
+      "id": "style-sliding-door",
+      "title": "Style · porte coulissante",
+      "collection": "Style",
+      "family": "Parois de douche",
+      "manufacturerTitle": "Style · Sliding door",
+      "source": "https://sanycces.es/en/product/style-sliding-door/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/MP100.jpg",
+      "documents": []
+    },
+    {
+      "id": "slim-pivot-door",
+      "title": "Slim · porte pivotante",
+      "collection": "Slim",
+      "family": "Parois de douche",
+      "manufacturerTitle": "Slim · Pivot door",
+      "source": "https://sanycces.es/en/product/slim-pivot-door/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/SLIM-PIVOTANTE-RM.jpg",
+      "documents": []
+    },
+    {
+      "id": "dedal-basin-mixer",
+      "title": "Dedal · mitigeur de lavabo",
+      "collection": "Dedal",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Dedal · Basin mixer",
+      "source": "https://sanycces.es/en/product/dedal-basin-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/180wnmfalWtdpTJEqOmj34lEV1IAx4-PI.jpg",
+      "documents": []
+    },
+    {
+      "id": "single-shower-enclosure-for-bathtubs",
+      "title": "Single · Bathtub panel",
+      "collection": "Single",
+      "family": "Parois de douche",
+      "manufacturerTitle": "Single · Bathtub panel",
+      "source": "https://sanycces.es/en/product/single-shower-enclosure-for-bathtubs/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/04/13opp7zl-g1xCpwPoxVMo6ua0EqAz5HBS.jpg",
+      "documents": []
+    },
+    {
+      "id": "single-central-swing-door",
+      "title": "Single · Central swing door",
+      "collection": "Single",
+      "family": "Parois de douche",
+      "manufacturerTitle": "Single · Central swing door",
+      "source": "https://sanycces.es/en/product/single-central-swing-door/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/07/SINGLE-PUERTA-ABATIBLE-CENTRAL.jpg",
+      "documents": []
+    },
+    {
+      "id": "double-swing-door-with-fixed-panels",
+      "title": "Single · Double central swing",
+      "collection": "Single",
+      "family": "Parois de douche",
+      "manufacturerTitle": "Single · Double central swing",
+      "source": "https://sanycces.es/en/product/double-swing-door-with-fixed-panels/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/07/SINGLE-DOBLE-PUERTA-CENTRAL.jpg",
+      "documents": []
+    },
+    {
+      "id": "single-double-swing-door",
+      "title": "Single · Double swing door",
+      "collection": "Single",
+      "family": "Parois de douche",
+      "manufacturerTitle": "Single · Double swing door",
+      "source": "https://sanycces.es/en/product/single-double-swing-door/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/SINGLE-2-DOOR.jpg",
+      "documents": []
+    },
+    {
+      "id": "dedal-high-basin-mixer",
+      "title": "Dedal · mitigeur haut de lavabo",
+      "collection": "Dedal",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Dedal · High basin mixer",
+      "source": "https://sanycces.es/en/product/dedal-high-basin-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/180hiNH6o2x5_Y4lD4OfPsy8RYc34intp.jpg",
+      "documents": []
+    },
+    {
+      "id": "dedal-wall-mounted-shower-mixer-o",
+      "title": "Dedal · Wall-mounted shower mixer",
+      "collection": "Dedal",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Dedal · Wall-mounted shower mixer",
+      "source": "https://sanycces.es/en/product/dedal-wall-mounted-shower-mixer-o/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_MH2D555OCR.png",
+      "documents": []
+    },
+    {
+      "id": "horizontal-wall-mounted-thermostatic-2-ways-shower-mixer",
+      "title": "Dedal · Wall-mounted shower mixer",
+      "collection": "Dedal",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Dedal · Wall-mounted shower mixer",
+      "source": "https://sanycces.es/en/product/horizontal-wall-mounted-thermostatic-2-ways-shower-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_TH555CR.png",
+      "documents": []
+    },
+    {
+      "id": "wall-mounted-bathtub-spout",
+      "title": "Dedal · Wall-mounted bathtub spout",
+      "collection": "Dedal",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Dedal · Wall-mounted bathtub spout",
+      "source": "https://sanycces.es/en/product/wall-mounted-bathtub-spout/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_BNCA005CR.png",
+      "documents": []
+    },
+    {
+      "id": "wall-mounted-shower-mixer-2-ways",
+      "title": "Dedal · Wall-mounted shower mixer",
+      "collection": "Dedal",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Dedal · Wall-mounted shower mixer",
+      "source": "https://sanycces.es/en/product/wall-mounted-shower-mixer-2-ways/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_MH2D555CR.png",
+      "documents": []
+    },
+    {
+      "id": "dedal-freestanding-basin-mixer",
+      "title": "Dedal · mitigeur de lavabo sur pied",
+      "collection": "Dedal",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Dedal · Freestanding basin mixer",
+      "source": "https://sanycces.es/en/product/dedal-freestanding-basin-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17zmfAo9OKFQDiOiPPDdOtyZRyiagSFeE.jpg",
+      "documents": []
+    },
+    {
+      "id": "dedal-wall-mounted-basin-mixer-o",
+      "title": "Dedal · mitigeur mural de lavabo",
+      "collection": "Dedal",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Dedal · Wall-mounted basin mixer",
+      "source": "https://sanycces.es/en/product/dedal-wall-mounted-basin-mixer-o/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/188oAVZ3XGPcco2j8Mqf2wrNeusqNermI.jpg",
+      "documents": []
+    },
+    {
+      "id": "dedal-bidet-mixer",
+      "title": "Dedal · mitigeur de bidet",
+      "collection": "Dedal",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Dedal · Bidet mixer",
+      "source": "https://sanycces.es/en/product/dedal-bidet-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/18-1kgiNllbXgO_td94VVM-3L58a7gEOA.jpg",
+      "documents": []
+    },
+    {
+      "id": "dedal-hand-shower",
+      "title": "Dedal · douchette",
+      "collection": "Dedal",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Dedal · Hand shower",
+      "source": "https://sanycces.es/en/product/dedal-hand-shower/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_TEL005CR.png",
+      "documents": []
+    },
+    {
+      "id": "loop-loop-shower-head",
+      "title": "Loop · tête de douche",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Shower head",
+      "source": "https://sanycces.es/en/product/loop-loop-shower-head/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/16oxhU7V2BV3-RRwGPTacdGiXkIUnUzXb.jpg",
+      "documents": []
+    },
+    {
+      "id": "loop-wall-shower-arm",
+      "title": "Loop · Wall shower arm",
+      "collection": "Loop",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Loop · Wall shower arm",
+      "source": "https://sanycces.es/en/product/loop-wall-shower-arm/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/16nijHfiFwHvoFbutaChhZF9OlxZP5iTV.jpg",
+      "documents": []
+    },
+    {
+      "id": "dedal-braided-flexible-hose",
+      "title": "Dedal · Braided flexible hose",
+      "collection": "Dedal",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Dedal · Braided flexible hose",
+      "source": "https://sanycces.es/en/product/dedal-braided-flexible-hose/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_FLE005CR.png",
+      "documents": []
+    },
+    {
+      "id": "sanybox-wall-mounted-basin-mixer",
+      "title": "Sanybox · Concealed body for basin mixer",
+      "collection": "Sanybox",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Sanybox · Concealed body for basin mixer",
+      "source": "https://sanycces.es/en/product/sanybox-wall-mounted-basin-mixer/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/MEN000-V2b-1.png",
+      "documents": []
+    },
+    {
+      "id": "sanybox-inox_connection",
+      "title": "Sanybox Inox · Connection 1/2\"",
+      "collection": "Sanybox Inox",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Sanybox Inox · Connection 1/2\"",
+      "source": "https://sanycces.es/en/product/sanybox-inox_connection/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_SANYBOX_INOX_CONEXION-CANOA.png",
+      "documents": []
+    },
+    {
+      "id": "sanybox",
+      "title": "Sanybox · Concealed body for shower mixer 2 ways",
+      "collection": "Sanybox",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Sanybox · Concealed body for shower mixer 2 ways",
+      "source": "https://sanycces.es/en/product/sanybox/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/TH5000-1.png",
+      "documents": []
+    },
+    {
+      "id": "sanybox-8",
+      "title": "Sanybox · Concealed body for horizontal shower thermostatic mixer 2-3 ways",
+      "collection": "Sanybox",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Sanybox · Concealed body for horizontal shower thermostatic mixer 2-3 ways",
+      "source": "https://sanycces.es/en/product/sanybox-8/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/TH2000.png",
+      "documents": []
+    },
+    {
+      "id": "sanybox-horizontal-wall-mounted-mixer-2-way",
+      "title": "Sanybox · Concealed body for wall-mounted 2-way mixer",
+      "collection": "Sanybox",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Sanybox · Concealed body for wall-mounted 2-way mixer",
+      "source": "https://sanycces.es/en/product/sanybox-horizontal-wall-mounted-mixer-2-way/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/MH2000.png",
+      "documents": []
+    },
+    {
+      "id": "sanybox-inox",
+      "title": "Sanybox Inox · mitigeur mural de lavabo",
+      "collection": "Sanybox Inox",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Sanybox Inox · Wall-mounted basin mixer",
+      "source": "https://sanycces.es/en/product/sanybox-inox/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_SANYBOX_INOX_MONOMANDO-DE-LAVABO-MURAL.png",
+      "documents": []
+    },
+    {
+      "id": "horizontal-wall-mounted-thermostatic-shower-mixer-2-3-ways",
+      "title": "Sanybox Inox · Horizontal wall-mounted thermostatic shower mixer 2-3 ways",
+      "collection": "Sanybox Inox",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Sanybox Inox · Horizontal wall-mounted thermostatic shower mixer 2-3 ways",
+      "source": "https://sanycces.es/en/product/horizontal-wall-mounted-thermostatic-shower-mixer-2-3-ways/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_SANYBOX_INOX_MONOMNOD-HORIZONTAL-2-3-VIAS-MURAL.png",
+      "documents": []
+    },
+    {
+      "id": "54231",
+      "title": "Flexible pipe 1” 1/4 32mm",
+      "collection": "",
+      "family": "Robinetterie",
+      "manufacturerTitle": "· Flexible pipe 1” 1/4 32mm",
+      "source": "https://sanycces.es/en/product/54231/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/ACCLV019-TUBO-SIFON-DUNA.png",
+      "documents": []
+    },
+    {
+      "id": "54194",
+      "title": "Pop-up ceramic waste",
+      "collection": "",
+      "family": "Robinetterie",
+      "manufacturerTitle": "· Pop-up ceramic waste",
+      "source": "https://sanycces.es/en/product/54194/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/ACCLV007BB.png",
+      "documents": []
+    },
+    {
+      "id": "54245",
+      "title": "Stainless steel flexible hose",
+      "collection": "",
+      "family": "Robinetterie",
+      "manufacturerTitle": "· Stainless steel flexible hose",
+      "source": "https://sanycces.es/en/product/54245/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/04/15VG6UtIFqqns5MHOzor2N6WMEsa2JnIC.jpg",
+      "documents": []
+    },
+    {
+      "id": "54236",
+      "title": "3 function ABS hand shower",
+      "collection": "",
+      "family": "Robinetterie",
+      "manufacturerTitle": "· 3 function ABS hand shower",
+      "source": "https://sanycces.es/en/product/54236/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/04/15UFpkDVbiI9s8dXjc6HE2QTz4aPpRMy3.jpg",
+      "documents": []
+    },
+    {
+      "id": "sanydur-pop-up-waste",
+      "title": "Sanydur pop-up waste",
+      "collection": "",
+      "family": "Robinetterie",
+      "manufacturerTitle": "· Sanydur pop-up waste",
+      "source": "https://sanycces.es/en/product/sanydur-pop-up-waste/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/ACCLV010-DESAGUE-SANYDUR-ok.png",
+      "documents": []
+    },
+    {
+      "id": "54226",
+      "title": "Vertical syphon 1” 1/4",
+      "collection": "",
+      "family": "Robinetterie",
+      "manufacturerTitle": "· Vertical syphon 1” 1/4",
+      "source": "https://sanycces.es/en/product/54226/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/ACCLV018-SIFON-1.png",
+      "documents": []
+    },
+    {
+      "id": "54221",
+      "title": "PP flexible siphon",
+      "collection": "",
+      "family": "Robinetterie",
+      "manufacturerTitle": "· PP flexible siphon",
+      "source": "https://sanycces.es/en/product/54221/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/10/1LMRYllz_2YrZwfVrZVcS1m8kDMNmF5m5.jpg",
+      "documents": []
+    },
+    {
+      "id": "bandeja-corcho",
+      "title": "Bandeja corcho · Oasis soap tray",
+      "collection": "Bandeja corcho",
+      "family": "Vasques",
+      "manufacturerTitle": "Bandeja corcho · Oasis soap tray",
+      "source": "https://sanycces.es/en/product/bandeja-corcho/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/10/1Kk5MkmfH7_GD9yt0MzZSPDbUefv0UfnJ.jpg",
+      "documents": []
+    },
+    {
+      "id": "circo-joy-2",
+      "title": "Circo Joy · Circo soap tray",
+      "collection": "Circo Joy",
+      "family": "Vasques",
+      "manufacturerTitle": "Circo Joy · Circo soap tray",
+      "source": "https://sanycces.es/en/product/circo-joy-2/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/04/165zpnug3Y5z03Q1-X1R8PIuWxizflXYC.jpg",
+      "documents": []
+    },
+    {
+      "id": "loop-39",
+      "title": "Loop · Tolilet brush holder",
+      "collection": "Loop",
+      "family": "Accessoires",
+      "manufacturerTitle": "Loop · Tolilet brush holder",
+      "source": "https://sanycces.es/en/product/loop-39/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_LOOP_03.jpg",
+      "documents": []
+    },
+    {
+      "id": "loop-38",
+      "title": "Loop · porte-serviettes",
+      "collection": "Loop",
+      "family": "Accessoires",
+      "manufacturerTitle": "Loop · Towel rail",
+      "source": "https://sanycces.es/en/product/loop-38/",
+      "image": "https://sanycces.es/wp-content/uploads/2023/05/TAL00120..jpg",
+      "documents": []
+    },
+    {
+      "id": "loop-36",
+      "title": "Loop · porte-papier toilette",
+      "collection": "Loop",
+      "family": "Accessoires",
+      "manufacturerTitle": "Loop · Toilet paper holder",
+      "source": "https://sanycces.es/en/product/loop-36/",
+      "image": "https://sanycces.es/wp-content/uploads/2023/05/POR001..jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-30",
+      "title": "Cubo · patère simple",
+      "collection": "Cubo",
+      "family": "Accessoires",
+      "manufacturerTitle": "Cubo · Single hook",
+      "source": "https://sanycces.es/en/product/cubo-30/",
+      "image": "https://sanycces.es/wp-content/uploads/2023/06/Cubo-GANCHO-SIMPLE-2.jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-29",
+      "title": "Cubo · porte-serviettes",
+      "collection": "Cubo",
+      "family": "Accessoires",
+      "manufacturerTitle": "Cubo · Towel rail",
+      "source": "https://sanycces.es/en/product/cubo-29/",
+      "image": "https://sanycces.es/wp-content/uploads/2023/06/TAL00220..jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-28",
+      "title": "Cubo · porte-serviettes",
+      "collection": "Cubo",
+      "family": "Accessoires",
+      "manufacturerTitle": "Cubo · Towel rail",
+      "source": "https://sanycces.es/en/product/cubo-28/",
+      "image": "https://sanycces.es/wp-content/uploads/2023/06/TAL00245-00260..jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-27",
+      "title": "Cubo · porte-papier toilette",
+      "collection": "Cubo",
+      "family": "Accessoires",
+      "manufacturerTitle": "Cubo · Toilet paper holder",
+      "source": "https://sanycces.es/en/product/cubo-27/",
+      "image": "https://sanycces.es/wp-content/uploads/2023/06/POR002..jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-26",
+      "title": "Cubo · porte-brosse WC",
+      "collection": "Cubo",
+      "family": "Accessoires",
+      "manufacturerTitle": "Cubo · Toilet brush holder",
+      "source": "https://sanycces.es/en/product/cubo-26/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_CUBO_ESCOBILLERO.jpg",
+      "documents": []
+    },
+    {
+      "id": "circo",
+      "title": "Circo · vasque",
+      "collection": "Circo",
+      "family": "Vasques",
+      "manufacturerTitle": "Circo · Basin",
+      "source": "https://sanycces.es/en/product/circo/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/04/16E2FXrVDnd6BcZBSzEfI_7ambvYEWvog.jpg",
+      "documents": []
+    },
+    {
+      "id": "cuadra",
+      "title": "Cuadra · vasque",
+      "collection": "Cuadra",
+      "family": "Vasques",
+      "manufacturerTitle": "Cuadra · Basin",
+      "source": "https://sanycces.es/en/product/cuadra/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/04/16DHSlKA4iC1dBHLmfdp_VFV32G0jL_Zj.jpg",
+      "documents": []
+    },
+    {
+      "id": "nadir",
+      "title": "Nadir · vasque",
+      "collection": "Nadir",
+      "family": "Vasques",
+      "manufacturerTitle": "Nadir · Basin",
+      "source": "https://sanycces.es/en/product/nadir/",
+      "image": "https://sanycces.es/wp-content/uploads/2020/03/Nadir_01.jpg",
+      "documents": []
+    },
+    {
+      "id": "ture",
+      "title": "Ture · vasque",
+      "collection": "Ture",
+      "family": "Vasques",
+      "manufacturerTitle": "Ture · Basin",
+      "source": "https://sanycces.es/en/product/ture/",
+      "image": "https://sanycces.es/wp-content/uploads/2020/03/Ture_04.jpg",
+      "documents": []
+    },
+    {
+      "id": "vistabella",
+      "title": "Vistabella · vasque",
+      "collection": "Vistabella",
+      "family": "Vasques",
+      "manufacturerTitle": "Vistabella · Basin",
+      "source": "https://sanycces.es/en/product/vistabella/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/04/13F0bq5RfTfPR8bt-CHo504TXGnfAqVVH.jpg",
+      "documents": []
+    },
+    {
+      "id": "artana",
+      "title": "Artana · vasque",
+      "collection": "Artana",
+      "family": "Vasques",
+      "manufacturerTitle": "Artana · Basin",
+      "source": "https://sanycces.es/en/product/artana/",
+      "image": "https://sanycces.es/wp-content/uploads/2018/03/ARTANA-2.jpg",
+      "documents": []
+    },
+    {
+      "id": "lucena",
+      "title": "Lucena · vasque",
+      "collection": "Lucena",
+      "family": "Vasques",
+      "manufacturerTitle": "Lucena · Basin",
+      "source": "https://sanycces.es/en/product/lucena/",
+      "image": "https://sanycces.es/wp-content/uploads/2018/03/LUCENTA-2.jpg",
+      "documents": []
+    },
+    {
+      "id": "eslida",
+      "title": "Eslida · vasque",
+      "collection": "Eslida",
+      "family": "Vasques",
+      "manufacturerTitle": "Eslida · Basin",
+      "source": "https://sanycces.es/en/product/eslida/",
+      "image": "https://sanycces.es/wp-content/uploads/2018/03/ESLIDA-3.jpg",
+      "documents": []
+    },
+    {
+      "id": "rust-2",
+      "title": "Rust · vasque",
+      "collection": "Rust",
+      "family": "Vasques",
+      "manufacturerTitle": "Rust · Basin",
+      "source": "https://sanycces.es/en/product/rust-2/",
+      "image": "https://sanycces.es/wp-content/uploads/2018/03/RUST-1-1.jpg",
+      "documents": []
+    },
+    {
+      "id": "marsala",
+      "title": "Marsala · vasque",
+      "collection": "Marsala",
+      "family": "Vasques",
+      "manufacturerTitle": "Marsala · Basin",
+      "source": "https://sanycces.es/en/product/marsala/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/1KNhPRDnL-LU3oVKTdJxRsnzhP-FIz_gy.jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-12",
+      "title": "Cubo · exposed bath-shower thermostatic mixer",
+      "collection": "Cubo",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Cubo · exposed bath-shower thermostatic mixer",
+      "source": "https://sanycces.es/en/product/cubo-12/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17XMtYRQq151nsBDvp2aXk5SiJnbjXW1e.jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-11",
+      "title": "Cubo · Exposed shower thermostatic mixer",
+      "collection": "Cubo",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Cubo · Exposed shower thermostatic mixer",
+      "source": "https://sanycces.es/en/product/cubo-11/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17XUCdhoZ0AxV7tKN34KiWVc9qeDaCr-B.jpg",
+      "documents": []
+    },
+    {
+      "id": "cubo-8",
+      "title": "Cubo · Exposed shower mixer",
+      "collection": "Cubo",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Cubo · Exposed shower mixer",
+      "source": "https://sanycces.es/en/product/cubo-8/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/05/17TCpZ1STL6Vxs-KPFpDq2OUCUEg3DLnE.jpg",
+      "documents": []
+    },
+    {
+      "id": "61453",
+      "title": "Shower trays",
+      "collection": "",
+      "family": "Receveurs de douche",
+      "manufacturerTitle": "· Shower trays",
+      "source": "https://sanycces.es/en/product/61453/",
+      "image": "https://sanycces.es/wp-content/uploads/2025/06/REJILLCR-1.png",
+      "documents": []
+    },
+    {
+      "id": "54204",
+      "title": "Universalbasin pop-up waste",
+      "collection": "",
+      "family": "Robinetterie",
+      "manufacturerTitle": "· Universalbasin pop-up waste",
+      "source": "https://sanycces.es/en/product/54204/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/ACCLV001.png",
+      "documents": []
+    },
+    {
+      "id": "54199",
+      "title": "Universalbasin pop-up waste, pop-up or always open",
+      "collection": "",
+      "family": "Robinetterie",
+      "manufacturerTitle": "· Universalbasin pop-up waste, pop-up or always open",
+      "source": "https://sanycces.es/en/product/54199/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/ACCLV005CR.png",
+      "documents": []
+    },
+    {
+      "id": "54189",
+      "title": "Waste Project Ø90 h 50 m",
+      "collection": "",
+      "family": "Receveurs de douche",
+      "manufacturerTitle": "· Waste Project Ø90 h 50 m",
+      "source": "https://sanycces.es/en/product/54189/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/07/1HrL3N9-SmG58P66OTUiHeGr3e-5PffhR.jpg",
+      "documents": []
+    },
+    {
+      "id": "54188",
+      "title": "Article à identifier",
+      "collection": "",
+      "family": "Divers",
+      "manufacturerTitle": "·",
+      "source": "https://sanycces.es/en/product/54188/",
+      "image": "",
+      "documents": []
+    },
+    {
+      "id": "54183",
+      "title": "Vertical waste Ø90 h 100 mm",
+      "collection": "",
+      "family": "Receveurs de douche",
+      "manufacturerTitle": "· Vertical waste Ø90 h 100 mm",
+      "source": "https://sanycces.es/en/product/54183/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/07/1HrkkLXOTZiG9tMkzKtF-2vgg32Bb5G3L.jpg",
+      "documents": []
+    },
+    {
+      "id": "54178",
+      "title": "Waste Ø90 h 74 mm",
+      "collection": "",
+      "family": "Receveurs de douche",
+      "manufacturerTitle": "· Waste Ø90 h 74 mm",
+      "source": "https://sanycces.es/en/product/54178/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/07/1Hroiu5faTeiY3cFDqI03EwMzHhnU-2BG.jpg",
+      "documents": []
+    },
+    {
+      "id": "54173",
+      "title": "Siena waste",
+      "collection": "",
+      "family": "Receveurs de douche",
+      "manufacturerTitle": "· Siena waste",
+      "source": "https://sanycces.es/en/product/54173/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/07/1HpAo2VlZ7ed1a5NMITKTJIcDBJ0R5yD1.jpg",
+      "documents": []
+    },
+    {
+      "id": "54168",
+      "title": "Extension kit for shower tray feet elevation kit",
+      "collection": "",
+      "family": "Receveurs de douche",
+      "manufacturerTitle": "· Extension kit for shower tray feet elevation kit",
+      "source": "https://sanycces.es/en/product/54168/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/07/1HpKQ0lVZh2l9XY89lXkmzKRUYUtMZj7k.jpg",
+      "documents": []
+    },
+    {
+      "id": "54163",
+      "title": "Shower tray feet elevation kit",
+      "collection": "",
+      "family": "Receveurs de douche",
+      "manufacturerTitle": "· Shower tray feet elevation kit",
+      "source": "https://sanycces.es/en/product/54163/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/07/1HpXQ8SIQFYGgAvwU2Bm7VeakDidKvU7K.jpg",
+      "documents": []
+    },
+    {
+      "id": "54158",
+      "title": "Bahía waste",
+      "collection": "",
+      "family": "Receveurs de douche",
+      "manufacturerTitle": "· Bahía waste",
+      "source": "https://sanycces.es/en/product/54158/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/08/1Idzl6ktZ3kpf5HmNvNcde3W-xa-nK4LU.jpg",
+      "documents": []
+    },
+    {
+      "id": "delos",
+      "title": "Delos · Spa",
+      "collection": "Delos",
+      "family": "Spas",
+      "manufacturerTitle": "Delos · Spa",
+      "source": "https://sanycces.es/en/product/delos/",
+      "image": "https://sanycces.es/wp-content/uploads/2017/02/DELOS_01.jpg",
+      "documents": []
+    },
+    {
+      "id": "mikonos",
+      "title": "Mikonos · Spa",
+      "collection": "Mikonos",
+      "family": "Spas",
+      "manufacturerTitle": "Mikonos · Spa",
+      "source": "https://sanycces.es/en/product/mikonos/",
+      "image": "https://sanycces.es/wp-content/uploads/2017/02/MIKONOS_01.jpg",
+      "documents": []
+    },
+    {
+      "id": "zero",
+      "title": "Zero · plan de toilette",
+      "collection": "Zero",
+      "family": "Plans de toilette",
+      "manufacturerTitle": "Zero · Countertop",
+      "source": "https://sanycces.es/en/product/zero/",
+      "image": "https://sanycces.es/wp-content/uploads/2018/03/ZERO_01.jpg",
+      "documents": []
+    },
+    {
+      "id": "mantua",
+      "title": "Mantua · vasque",
+      "collection": "Mantua",
+      "family": "Vasques",
+      "manufacturerTitle": "Mantua · Basin",
+      "source": "https://sanycces.es/en/product/mantua/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/04/137N7zofNWorcrhtpkqfBgL9_m8agyTvK.jpg",
+      "documents": []
+    },
+    {
+      "id": "roma",
+      "title": "Roma · vasque",
+      "collection": "Roma",
+      "family": "Vasques",
+      "manufacturerTitle": "Roma · Basin",
+      "source": "https://sanycces.es/en/product/roma/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/1J8J7wBYcjJZramXoYWPsGY8ITS-L47BO.jpg",
+      "documents": []
+    },
+    {
+      "id": "trapani",
+      "title": "Trapani · vasque",
+      "collection": "Trapani",
+      "family": "Vasques",
+      "manufacturerTitle": "Trapani · Basin",
+      "source": "https://sanycces.es/en/product/trapani/",
+      "image": "https://sanycces.es/wp-content/uploads/2018/03/LV_TRAPANI-persp-frontal.jpg",
+      "documents": []
+    },
+    {
+      "id": "padova",
+      "title": "Padova · vasque",
+      "collection": "Padova",
+      "family": "Vasques",
+      "manufacturerTitle": "Padova · Basin",
+      "source": "https://sanycces.es/en/product/padova/",
+      "image": "https://sanycces.es/wp-content/uploads/2018/03/PADOVA.jpg",
+      "documents": []
+    },
+    {
+      "id": "sanybox-7",
+      "title": "Sanybox · Concealed body for shower thermostatic mixer 2-3 ways",
+      "collection": "Sanybox",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Sanybox · Concealed body for shower thermostatic mixer 2-3 ways",
+      "source": "https://sanycces.es/en/product/sanybox-7/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/TE3000.png",
+      "documents": []
+    },
+    {
+      "id": "sanybox-6",
+      "title": "Sanybox · Concealed body for shower thermostatic mixer 1 way",
+      "collection": "Sanybox",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Sanybox · Concealed body for shower thermostatic mixer 1 way",
+      "source": "https://sanycces.es/en/product/sanybox-6/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/TE1000.png",
+      "documents": []
+    },
+    {
+      "id": "sanybox-5",
+      "title": "Sanybox · Concealed body for shower mixer 2 ways",
+      "collection": "Sanybox",
+      "family": "Robinetterie",
+      "manufacturerTitle": "Sanybox · Concealed body for shower mixer 2 ways",
+      "source": "https://sanycces.es/en/product/sanybox-5/",
+      "image": "https://sanycces.es/wp-content/uploads/2024/11/ME2000.png",
+      "documents": []
+    }
+  ]
+}
