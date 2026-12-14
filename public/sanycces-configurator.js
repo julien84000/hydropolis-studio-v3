@@ -282,6 +282,7 @@
     return source;
   }
   const illustratedOptions={"franc-wall-hung-bidet":"/sanycces-options/franc-bidet-options.json",oasis:"/sanycces-options/oasis-bath-170-options.json","oasis-free-standing-semi-pedestal":"/sanycces-options/oasis-semitotem-options.json","oasis-free-standing-pedestal-for-basin":"/sanycces-options/oasis-totem-options.json",calma:"/sanycces-options/calma-options.json","duna-bathtub-freestanding-170":"/sanycces-options/duna-bath-options.json","duna-ofuro":"/sanycces-options/duna-ofuro-options.json","tempo-2":"/sanycces-options/tempo-basin-options.json","oasis-bathutb-freestanding-d130":"/sanycces-options/oasis-bath-130-options.json",tempo:"/sanycces-options/tempo-bath-options.json"};
+  Object.assign(illustratedOptions,{"modern-bathtub":"/sanycces-options/modern-bath-options.json","bathtub_rondo":"/sanycces-options/rondo-bath-options.json","trento":"/sanycces-options/trento-bath-options.json","cube":"/sanycces-options/cube-bath-options.json","serena":"/sanycces-options/serena-bath-options.json"});
   const optionLoads=new Map();
   function loadIllustratedOptions(modelId){
     const path=illustratedOptions[modelId];
@@ -496,7 +497,7 @@
           const figure=el("span","","sanycces-product-photo");
           visual(figure,r.image);
           const title=el("strong",r.title), type=el("small",r.family);
-          const tax=r.variants?.some(v=>v.taxBasis==="HT"&&v.priceSource?.page>0)?"Tarifs HT disponibles":"Consultation uniquement";
+          const tax=(illustratedOptions[r.id]||r.variants?.some(v=>v.taxBasis==="HT"&&v.priceSource?.page>0))?"Tarifs HT disponibles":"Consultation uniquement";
           tile.append(figure,title,type);if(r.dimensions)tile.append(el("small",r.dimensions));tile.append(el("small",tax,"sanycces-price-hint"));
           tile.onclick=()=>showProduct(r,tile);grid.append(tile);
         });

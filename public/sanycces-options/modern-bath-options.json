@@ -1,0 +1,65 @@
+{
+  "modelId": "modern-bathtub",
+  "primaryGroup": "baignoire",
+  "source": {
+    "document": "BATHTUBS_E_2026.pdf",
+    "page": 38,
+    "printedPages": [
+      74,
+      75
+    ],
+    "publicLanding": "https://sanycces.es/producto/banera-modern/"
+  },
+  "rows": [
+    {
+      "group": "baignoire",
+      "reference": "BN303170080WM",
+      "priceHT": 2860,
+      "primaryFamily": "170 × 80 cm",
+      "label": "170 × 80 cm · Blanc mat",
+      "thumbnail": "data:image/webp;base64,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",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2024/11/D_BN_MODERN_CMA.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN303170080WMRAL",
+      "priceHT": 3812,
+      "primaryFamily": "170 × 80 cm",
+      "label": "170 × 80 cm · ColorMateria extérieur",
+      "thumbnail": "data:image/webp;base64,UklGRt4GAABXRUJQVlA4INIGAADwHQCdASqAAGAAPnk2lEckoyIhqVbeGJAPCWcAzFD9Nzfhr5Ug67R+pzv7mJfpPMfSjs+/2/1D0Py/iHAw5kpDIDFo2/B+/niMxCpAyxRXN+EpDcR/QP5gW3b8HRYn23aTUDcfMbjiiVIChdiRbLzT10aovc5QKCP4B1eyeWB8B57qh42B5fG3enNMSOK9/X6t5Cwx8OhGSQT/yY27F5Ts6BQB0hbQbEjl41lrzgCLHlkME/9RJd9HxO4aoIQstFbtJXGi2pMAk6TvdKbDZxzoWlKg6lfl2oVCWLwRoyVu1vW0tJPyLtXXP6l7wudAhrMnro243vs6fgD+7Dy2CbPzhyhxOUPrXaK61kvzkHMUBiT/IYz8uWbD2GLiwhI697nLyleOJZxGPXTbrgCYCB3vTxcNXK+OZxM8yf7q4liCyCaP8Oq5lgO0epX0Y3UEFUIPKO92vMPpb3LOlJ1PM6uRMBCZg4tJSD8IhySIpe5ZIU33uGXv32ZqDCqvcreiww46siqhfQ6ZHA36HH+wUpjIzQmHjkjUFXSZmJh/H8eCHxgkoc4hR2xTBLTogpLyKtJEJ7X8mD1M9cqFq4h3iem3EbCRKG9N4VnxIXKqxLXmn13/BUCtSgRwKlEd7a3QeSR8csRxvxwjq4UlUX9LV7/ba8SlFBUURo8fYiy/3kYFhBnk+kjbgCVONI0e8UkC2NKshUvp7p6xDnxTccSa7+QMxAOGokvp3fYSVnKrgD6b7NyroooBleB4+RLrpi+S4BNfmjg34I+EfNaLTOHihUHCNgegxisLmuEBb5zcpaj+U+rwljNjv5YZAZF4fnLymUgrQHGj0rSyKljl5aIEnwS7QmN9iJqfMjHQuF+fj+RrGGqm4ja/GBNI34SmpXEl0Y04pW0WvNWOcLOY8rDM7mP9yQ0kTSpmbJxDnFJ30U05o5/its8EVuv7XJeE02Oxlo3pXeHZtsHHuTkEsktI5JQRA2LblmyqY+VCiDh2NTkU0P5b4McGVfnXYh9Mk4ezmXxHTZlsWD8zyb4WKthWmlIREAtqBUpPWmbDwRgGA0ZxvF/WTvVC4nKC27OyARDd5bLMGc6BxlM+wwAtNM2tjJ9+Q+a/utCDQfX7oB04Ej6Kjpq7SysJxgv62fBAFrvnys0S9VJjphJoahTNzDhnM4ADtIBt8POanKKSx6gnmyZFu5bkXjvQFWM4InXYiXAMZ60SE/B9un9cb6qj+P8OEbjxaxvsK8ZrIWfVtKYJAwh8k23ulYWA34ZU+y21CvTPNM8VdF7kx3Ehseak7SJDFtnRprKV7z4lyVS1FmfYQdhFLsZm3ZuSN/u3TOQGfsVcgwuJfR7mH/ZyflE/jpIy+FZzH7PGE4rr3Xt/frivr0fQTfjvO3i9Vr4LE7mHI/WsglgCZIJYj/GhjdfTIp6o2/28JYX33P3KGtXWqEh+ZV9pogXq+bQwTk2AyGb5BQLa6ME3byOF7CvDvsVFrF7whhpnL3yOD4ZRXDXC4uDYMn1dYxIDGI4CepT+9tZb6oFeQc16u7lBTC2OLpQ/JHjjRIOI1N5WrXzceLBeadHEBIox2Vc8HJubXC4NcV0bDMDUduXZ7pgFiXOX39sswbhsUSFN3J24QjA92sHX4Z+RsK0GARXRTRgCHTgN9orr4jMqRh4cHLMqNgYrqOhC5/zjcSJw8cnOC5JeZGsu9oO05aHvuB1S1sfjLu2KlYWaWqwXNlmcl+cOIbEJebdLJ+kpks17XasFoPR0A4GioAOzAR1lxrXpyusvRHGaZrAUOeIM4zpSiiVFU4LrOSq7nfOcP4g78aCzgDqIM5wt5tH8O1RKtc6qSrBtXuq43BkP5KgbK7YggTqJ73jNGdklZJ+sanIlr+cjAa/0rNE+Q2B3dOXLo+dAsIMmJlwVFOByWqjc0y2hxFXFgS638VOoKj6jCaBmGrWPr1+QwWpUhKiT+pjX6Au+f2+rlz++988CVem+X1gIGbCFznkGLusJrcjx2aiZUMrO0ldQ9TPNgHDgWaGfZ1PDkEh4eAor7sqnTf76bjsZoLdjFfvtIEIW1GuLkG8RYypwVsVYmrN056izinQwt+uWsjt8cOUkP9F/Q0eEMl6WLcfNOqTkdh6IHndYNXQfu8EF/dmxoWJh+bGXLn77xdbx/HXW2jkvfzOLxRin7xMUlJ1pT9td6GSpSzsjlmy8Okw4twOrJG3aV4/BHjJtlF5sWyiV8ojnnDXqzusZOXruuYKzuj+pOj5wyRYxBUwQrZLi3rKKOHkqK0JN+U5e2dUHZkQAXZZc+nwwJR+le5qv9hzuvYTOCRWEjGPJkqAAAAA=",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2024/11/D_BN_MODERN_CMA.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives.",
+      "requiredInput": "RAL / NCS"
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN303170080CMA",
+      "priceHT": 4505,
+      "primaryFamily": "170 × 80 cm",
+      "label": "170 × 80 cm · ColorMateria intégral",
+      "thumbnail": "data:image/webp;base64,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",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2024/11/D_BN_MODERN_CMA.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives.",
+      "requiredInput": "RAL / NCS"
+    },
+    {
+      "reference": "BABN001MA",
+      "label": "Plateau Mistral 86 × 20 cm",
+      "priceHT": 385,
+      "pricePage": 38,
+      "thumbnail": "data:image/webp;base64,UklGRpwCAABXRUJQVlA4IJACAACQEgCdASp7AGAAPnk8lkgko6IhKhd5cJAPCWUA0uYjwM5NfdDcA/Ne8t8xvnq2Tods3LXXItuEwvA11pc8AW+jN+XA5yvCcPt/4yyl88jWpII23RNvT8ij/YDz7j7+OR2/7+1eDTfa//Fva2weeelvCCw3mAjKXYv5Cez2xh/Qw7m9XvL2H/9g43lGgwSIQCU0ouydMgdd74PvvMQAAP72VclBfeEXAOcUXBcoww989bK9CQ0Ee4dfY7AcRpi0nDuUtVwYRUdRbm+creou9Jn3luhxhfjdsW1aZsRUETNyeHv1rHw669fdym+6ANocfCHZNJDCmQZ386SJGTrMYeFyciOtL6JVHoIv8AG25yX1JY05Sa7yDblcqSBi0LZXPxozIQ5eQzTWdbTEbnjzWQOmFESZ/9nW8gIGHnNz15XmY9kyWpQ0uQht3e5G3HNUXtI4vm8aufSIpyfPymMImkjTXqVNJvtwiXvCkyDDT9KEI9EKbDTDYrcWsypN+6gl7coM3p280Dv17gG0S3wW/0+5rP0A2urfB7F192qz3NckJ+XrFX7IF6ydputc8Rg0SsyGr0ERPETl6q3++Q8SCtgf3xbGm4JC8+In6k9r/xELSE/oIqQ9uUmzYvp3RPfxTyMOoaxY8+dV1hvYcr+Mq3GfDeYOwnNJr/XUf+gmcv0MwQJsaztS2wuN50B7sDu2SQpcqrGi+jLEyeZj1ou+K79BKgs33ipf+yKfp6F6Nskn7sjIWSHIZzloUSVWubaBRVQ85adu8rPRBQb5x/BRNHA1j4igvJAHeJTFfoSW4hLvrT4caCBM4ywxfWqYjsjMLSruLwPTavXFLERFzhsC5zasZWoWrGhTY1cDRmtMnKgAAA==",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2024/04/16KNPgha95UHkPPGxqtUOh-rvysZr7tRw.jpg",
+      "group": "accessoire"
+    },
+    {
+      "reference": "BNACC208",
+      "label": "Appui-tête textile Poniente",
+      "priceHT": 308,
+      "pricePage": 38,
+      "thumbnail": "data:image/webp;base64,UklGRuABAABXRUJQVlA4INQBAAAQDgCdASqEAFcAPnk6lkiko6IhKFgJmJAPCWcIkCenHFcwPbXegvnlYtx1Yb5ptDWcDwi/wdtGKnfs26iINdt23r6gtrFKZVUjpxSI3Mpqrt1lh5u6/1dGLYpoLksQ40aNgZnGOothrWTeIUhyqNmpX4N2FeDEpOlwAP7VfHiMNbrOx7XB5651/wkEoLgcxVLkLw/H/ufGfmfbTddyEqfWAlIhd44/2plxpqjjGOPZlQgtnAIAgljix/nBMWPA9aFZKvt9eSJtuChgjF+LWrJu/jySYnj0GvCQ+kg9wAxckVsfsllvnjwbAqlcdIHrWutd2cqxeGKf1pD4aqetVEejyNmPp2T4lCkSqA+vTvisfFztLJCo+pq1Q8UbezWHSoSydsxcAhq8ulKaWNLAOtzFD52LfBM1v0QgKNzV9s6q7EVA0kFM3geKtQUOYNjRKtZz/ofIls/v5tZhqpPBqMO1MyN9r4P3fkXf56AngxxZaBa96eDzeo6GtA2P4TIkHNIwZI3NeQQqRIXCIeimm+kZGnhvsfUjSnmpCGXaCxPk1apvxs547MYqXCdVe8l72AqWJmBcP8LkO3W5+kBdMILaRnbwDGBkapnv3o/oC0qIuLcgAAA=",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2026/11/cbdb5.jpg",
+      "group": "accessoire"
+    }
+  ]
+}
