@@ -1,0 +1,498 @@
+{
+  "brand": "CEDIT",
+  "collection": "Segnature",
+  "source": "https://florim-cdn.thron.com/api/v1/content-delivery/shares/rf8vac/contents/b0ce455e-8dce-42a9-9643-64497628bdbf/pdf/CED-Segnature-LibroAutore-0925.pdf",
+  "pages": "52–53 imprimées",
+  "studio": "public/catalog_cedit.json.gz",
+  "counts": {
+    "studio": 50,
+    "corroborated": 44,
+    "open": 6,
+    "grip_ptv": 4,
+    "media_code_named": 19,
+    "generic_accessory_diagrams": 8,
+    "without_media": 23,
+    "verified_exact_visual": 0
+  },
+  "rows": [
+    {
+      "sku": "785432",
+      "variant": "Fibra",
+      "color": "Pergamena",
+      "format_cm": "120x120",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "nom_codé_non_vérifié"
+    },
+    {
+      "sku": "785433",
+      "variant": "Fibra",
+      "color": "Sesamo",
+      "format_cm": "120x120",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "nom_codé_non_vérifié"
+    },
+    {
+      "sku": "785434",
+      "variant": "Fibra",
+      "color": "Lago",
+      "format_cm": "120x120",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "nom_codé_non_vérifié"
+    },
+    {
+      "sku": "785435",
+      "variant": "Fibra",
+      "color": "Cedro Rosa",
+      "format_cm": "120x120",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "nom_codé_non_vérifié"
+    },
+    {
+      "sku": "785436",
+      "variant": "Fibra",
+      "color": "Cardo",
+      "format_cm": "120x120",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "nom_codé_non_vérifié"
+    },
+    {
+      "sku": "785437",
+      "variant": "Fibra",
+      "color": "Corteccia",
+      "format_cm": "120x120",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "nom_codé_non_vérifié"
+    },
+    {
+      "sku": "785438",
+      "variant": "Fibra",
+      "color": "Pergamena",
+      "format_cm": "60x120",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "nom_codé_non_vérifié"
+    },
+    {
+      "sku": "785439",
+      "variant": "Fibra",
+      "color": "Sesamo",
+      "format_cm": "60x120",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "nom_codé_non_vérifié"
+    },
+    {
+      "sku": "785440",
+      "variant": "Fibra",
+      "color": "Lago",
+      "format_cm": "60x120",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "nom_codé_non_vérifié"
+    },
+    {
+      "sku": "785441",
+      "variant": "Fibra",
+      "color": "Cedro Rosa",
+      "format_cm": "60x120",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "nom_codé_non_vérifié"
+    },
+    {
+      "sku": "785442",
+      "variant": "Fibra",
+      "color": "Cardo",
+      "format_cm": "60x120",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "nom_codé_non_vérifié"
+    },
+    {
+      "sku": "785443",
+      "variant": "Fibra",
+      "color": "Corteccia",
+      "format_cm": "60x120",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "nom_codé_non_vérifié"
+    },
+    {
+      "sku": "786039",
+      "variant": "Fibra",
+      "color": "Pergamena",
+      "format_cm": "5x10",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "nom_codé_non_vérifié"
+    },
+    {
+      "sku": "786040",
+      "variant": "Fibra",
+      "color": "Sesamo",
+      "format_cm": "5x10",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "sans_url"
+    },
+    {
+      "sku": "786041",
+      "variant": "Fibra",
+      "color": "Lago",
+      "format_cm": "5x10",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "sans_url"
+    },
+    {
+      "sku": "786042",
+      "variant": "Fibra",
+      "color": "Cedro Rosa",
+      "format_cm": "5x10",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "sans_url"
+    },
+    {
+      "sku": "786043",
+      "variant": "Fibra",
+      "color": "Cardo",
+      "format_cm": "5x10",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "nom_codé_non_vérifié"
+    },
+    {
+      "sku": "786044",
+      "variant": "Fibra",
+      "color": "Corteccia",
+      "format_cm": "5x10",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "sans_url"
+    },
+    {
+      "sku": "786045",
+      "variant": "Fibra",
+      "color": "Pergamena",
+      "format_cm": "5x20",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "sans_url"
+    },
+    {
+      "sku": "786046",
+      "variant": "Fibra",
+      "color": "Sesamo",
+      "format_cm": "5x20",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "sans_url"
+    },
+    {
+      "sku": "786047",
+      "variant": "Fibra",
+      "color": "Lago",
+      "format_cm": "5x20",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "sans_url"
+    },
+    {
+      "sku": "786048",
+      "variant": "Fibra",
+      "color": "Cedro Rosa",
+      "format_cm": "5x20",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "sans_url"
+    },
+    {
+      "sku": "786049",
+      "variant": "Fibra",
+      "color": "Cardo",
+      "format_cm": "5x20",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "sans_url"
+    },
+    {
+      "sku": "786050",
+      "variant": "Fibra",
+      "color": "Corteccia",
+      "format_cm": "5x20",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "nom_codé_non_vérifié"
+    },
+    {
+      "sku": "785444",
+      "variant": "Foglio",
+      "color": "Pergamena",
+      "format_cm": "120x120",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "nom_codé_non_vérifié"
+    },
+    {
+      "sku": "785445",
+      "variant": "Foglio",
+      "color": "Sesamo",
+      "format_cm": "120x120",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "nom_codé_non_vérifié"
+    },
+    {
+      "sku": "785446",
+      "variant": "Foglio",
+      "color": "Corteccia",
+      "format_cm": "120x120",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "nom_codé_non_vérifié"
+    },
+    {
+      "sku": "785447",
+      "variant": "Foglio",
+      "color": "Silice",
+      "format_cm": "120x120",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "nom_codé_non_vérifié"
+    },
+    {
+      "sku": "785448",
+      "variant": "Foglio",
+      "color": "Pergamena",
+      "format_cm": "60x120",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "sans_url"
+    },
+    {
+      "sku": "785449",
+      "variant": "Foglio",
+      "color": "Sesamo",
+      "format_cm": "60x120",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "sans_url"
+    },
+    {
+      "sku": "785450",
+      "variant": "Foglio",
+      "color": "Corteccia",
+      "format_cm": "60x120",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "sans_url"
+    },
+    {
+      "sku": "785451",
+      "variant": "Foglio",
+      "color": "Silice",
+      "format_cm": "60x120",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "carreau",
+      "image_class": "sans_url"
+    },
+    {
+      "sku": "785652",
+      "variant": "Foglio",
+      "color": "Pergamena",
+      "format_cm": "60x120",
+      "thickness_mm": 9,
+      "finish": "Grip PTV",
+      "kind": "carreau",
+      "image_class": "sans_url"
+    },
+    {
+      "sku": "785653",
+      "variant": "Foglio",
+      "color": "Sesamo",
+      "format_cm": "60x120",
+      "thickness_mm": 9,
+      "finish": "Grip PTV",
+      "kind": "carreau",
+      "image_class": "sans_url"
+    },
+    {
+      "sku": "785654",
+      "variant": "Foglio",
+      "color": "Corteccia",
+      "format_cm": "60x120",
+      "thickness_mm": 9,
+      "finish": "Grip PTV",
+      "kind": "carreau",
+      "image_class": "sans_url"
+    },
+    {
+      "sku": "785655",
+      "variant": "Foglio",
+      "color": "Silice",
+      "format_cm": "60x120",
+      "thickness_mm": 9,
+      "finish": "Grip PTV",
+      "kind": "carreau",
+      "image_class": "sans_url"
+    },
+    {
+      "sku": "785707",
+      "variant": "Foglio",
+      "color": "Pergamena",
+      "format_cm": "4,6x120",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "plinthe",
+      "image_class": "schéma_générique"
+    },
+    {
+      "sku": "785708",
+      "variant": "Foglio",
+      "color": "Sesamo",
+      "format_cm": "4,6x120",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "plinthe",
+      "image_class": "schéma_générique"
+    },
+    {
+      "sku": "785709",
+      "variant": "Foglio",
+      "color": "Corteccia",
+      "format_cm": "4,6x120",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "plinthe",
+      "image_class": "schéma_générique"
+    },
+    {
+      "sku": "785710",
+      "variant": "Foglio",
+      "color": "Silice",
+      "format_cm": "4,6x120",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "plinthe",
+      "image_class": "schéma_générique"
+    },
+    {
+      "sku": "785711",
+      "variant": "Foglio",
+      "color": "Pergamena",
+      "format_cm": "33x120",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "marche",
+      "image_class": "schéma_générique"
+    },
+    {
+      "sku": "785712",
+      "variant": "Foglio",
+      "color": "Sesamo",
+      "format_cm": "33x120",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "marche",
+      "image_class": "schéma_générique"
+    },
+    {
+      "sku": "785713",
+      "variant": "Foglio",
+      "color": "Corteccia",
+      "format_cm": "33x120",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "marche",
+      "image_class": "schéma_générique"
+    },
+    {
+      "sku": "785714",
+      "variant": "Foglio",
+      "color": "Silice",
+      "format_cm": "33x120",
+      "thickness_mm": 9,
+      "finish": "mat",
+      "kind": "marche",
+      "image_class": "schéma_générique"
+    }
+  ],
+  "open": [
+    {
+      "sku": "787438",
+      "designation": "SEGNATURE FOGLIO PERGAMENA MAT MOS 30X60",
+      "image": false
+    },
+    {
+      "sku": "787439",
+      "designation": "SEGNATURE FOGLIO SESAMO MAT MOS 30X60",
+      "image": false
+    },
+    {
+      "sku": "787440",
+      "designation": "SEGNATURE FOGLIO SILICE MAT MOS 30X60",
+      "image": false
+    },
+    {
+      "sku": "787441",
+      "designation": "SEGNATURE FOGLIO CORTECCIA MAT MOS 30X60",
+      "image": false
+    },
+    {
+      "sku": "787442",
+      "designation": "SEGNATURE MIX FOGLIO COLD MAT MOS 30X60",
+      "image": false
+    },
+    {
+      "sku": "787443",
+      "designation": "SEGNATURE MIX FOGLIO WARM MAT MOS 30X60",
+      "image": false
+    }
+  ],
+  "notes": [
+    "Grip PTV est le libellé explicite de la source, pas un classement R10 ou R11.",
+    "La table identifie les quatre plinthes et quatre marches ; les dessins génériques ne prouvent pas la teinte.",
+    "Les six mosaïques Foglio / Mix Foglio 30×60 sont dans le catalogue Studio mais pas dans la table 52–53 ; obtenir une fiche fabricant plus récente.",
+    "Interprétation Studio : minéral et textile contemporain, texture fibre/papier suggérée par Fibra et Foglio ; aucune époque attribuée. Le livre crédite Cristina Celestino. Plans et notices unitaires non validés."
+  ],
+  "test": "Contrôle de 44 clés uniques avec cohérence format/9 mm/finition/désignation (logique d’abréviation limitée après jointure SKU). 50 références Studio distinctes ; aucun chevauchement avec CEDIT Cromatica (757xxx), et marque distincte de Florim SensiEtna. Aucun prix sauvegardé ni déploiement."
+}
