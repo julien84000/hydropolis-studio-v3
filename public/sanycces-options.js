@@ -1,7 +1,7 @@
 (function(root){
 "use strict";
-const rules={vasque:"Vasque",semiPiédestal:"Semi-piédestal",baignoire:"Baignoire",support:"Support",accessoire:"Accessoire"};
-const config=table=>table?.primaryGroup==="baignoire"?{primary:"baignoire",support:"support",category:"Bain"}:{primary:"vasque",support:"semiPiédestal",category:"Lavabo"};
+const rules={vasque:"Vasque",semiPiédestal:"Semi-piédestal",piedestal:"Piédestal",baignoire:"Baignoire",support:"Support",accessoire:"Accessoire"};
+const config=table=>table?.primaryGroup==="baignoire"?{primary:"baignoire",support:"support",category:"Bain"}:{primary:"vasque",support:table?.supportGroup==="piedestal"?"piedestal":"semiPiédestal",category:"Lavabo"};
 const formatHT=n=>n.toLocaleString("fr-FR",{style:"currency",currency:"EUR"})+" HT";
 function thumbnail(x){
   const value=typeof x==="string"?x:"";
@@ -64,14 +64,16 @@ function mount(host,model,table,{canAdd,onAdd,baseFor,onError}){
  box.append(make("h4","Configurer avec les options illustrées"),make("p","Chaque option sélectionnée reste une ligne tarifée distincte au devis."));
  if(table.supportRequired)box.append(make("p","Le fabricant exige un socle ou des pieds pour cette baignoire ; le support doit être sélectionné."));
  const spec=config(table);
- const groups=[[spec.primary,"basin","1. "+rules[spec.primary]+" et finition"],[spec.support,"pedestal","2. "+rules[spec.support]+(table.supportRequired?" (socle ou pieds obligatoires)":" (facultatif)")],["accessoire","accessories","3. Accessoires (facultatifs)"]];
- for(const [kind,key,title] of groups){
-  const grid=make("div","","sanycces-option-grid");group(title).append(grid);
+ const supportLabel=table.supportLabel==="Pieds"?"Pieds":rules[spec.support];
+ const groups=[[spec.primary,"basin",rules[spec.primary]+" et finition"],[spec.support,"pedestal",supportLabel+(table.supportRequired?" (socle ou pieds obligatoires)":" (facultatif)")],["accessoire","accessories","Accessoires (facultatifs)"]]
+  .filter(([kind])=>table.rows.some(row=>row.group===kind));
+ for(const [index,[kind,key,title]] of groups.entries()){
+  const grid=make("div","","sanycces-option-grid");group((index+1)+". "+title).append(grid);
   if(key==="pedestal"&&!table.supportRequired){
    const label=make("label","","sanycces-option-tile");
    const none=make("input");none.type="radio";none.name="sanycces-option-pedestal";none.checked=true;
    none.onchange=()=>{pick.pedestal="";refresh();};
-   label.append(none,make("span","Sans "+rules[kind].toLowerCase()));grid.append(label);
+   label.append(none,make("span","Sans "+supportLabel.toLowerCase()));grid.append(label);
   }
   for(const row of table.rows.filter(r=>r.group===kind)){
    const tile=make("label","","sanycces-option-tile"), select=make("input");
