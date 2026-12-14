@@ -1,0 +1,125 @@
+(function(root){
+"use strict";
+const rules={vasque:"Vasque",semiPiédestal:"Semi-piédestal",baignoire:"Baignoire",support:"Support",accessoire:"Accessoire"};
+const config=table=>table?.primaryGroup==="baignoire"?{primary:"baignoire",support:"support",category:"Bain"}:{primary:"vasque",support:"semiPiédestal",category:"Lavabo"};
+const formatHT=n=>n.toLocaleString("fr-FR",{style:"currency",currency:"EUR"})+" HT";
+function thumbnail(x){
+  const value=typeof x==="string"?x:"";
+  return /^data:image\/webp;base64,UklGR[A-Za-z0-9+/]+={0,2}$/.test(value)&&value.length<=16000?value:"";
+}
+function color(raw){
+ const value=String(raw||"").toUpperCase().trim().replace(/\s+/g," ");
+ return /^(?:RAL (?:[0-9]{4}|(?:DESIGN )?[0-9]{3} [0-9]{2} [0-9]{2})|NCS (?:S )?[0-9]{4}-(?:N|[YRGB](?:[0-9]{2}[YRGB])?))$/.test(value)?value:"";
+}
+function validateTable(model,table){
+ if(!model||table?.modelId!==model.id||!Array.isArray(table.rows)||!/^(?:BASINS|BATHTUBS)_E_2026\.pdf$/.test(table.source?.document||"")||!Number.isInteger(table.source?.page)||table.source.page<1)return false;
+ const spec=config(table), seen=new Set(), pedestal=new Set(table.rows.filter(r=>r.group===spec.support).map(r=>r.reference));
+ return table.rows.some(r=>r.group===spec.primary)&&table.rows.every(r=>{
+  if(![spec.primary,spec.support,"accessoire"].includes(r.group)||!/^[-A-Z0-9]{3,30}$/.test(r.reference)||seen.has(r.reference)||!Number.isFinite(r.priceHT)||r.priceHT<=0||!thumbnail(r.thumbnail)||typeof r.label!=="string"||!r.label.trim())return false;
+  seen.add(r.reference);
+  return (!r.requiredInput||r.requiredInput==="RAL / NCS")&&(!r.requiresPedestalAnyOf||(r.group==="accessoire"&&Array.isArray(r.requiresPedestalAnyOf)&&r.requiresPedestalAnyOf.length>0&&r.requiresPedestalAnyOf.every(x=>pedestal.has(x))));
+ });
+}
+function composition(model,table,{basin="",pedestal="",accessories=[],colors={}}={},baseFor=()=>null){
+ if(!validateTable(model,table))throw Error("Options Sanycces non vérifiées.");
+ if(!Array.isArray(accessories)||new Set(accessories).size!==accessories.length)throw Error("Un accessoire a été sélectionné deux fois.");
+ const get=(ref,group)=>table.rows.find(x=>x.reference===ref&&x.group===group);
+ const spec=config(table), main=get(basin,spec.primary);
+ if(!main)throw Error("Choisissez le modèle et sa finition.");
+ const foot=pedestal?get(pedestal,spec.support):null;
+ if(pedestal&&!foot)throw Error("Semi-piédestal incompatible.");
+ const parts=[main,...(foot?[foot]:[]),...accessories.map(x=>{
+  const r=get(x,"accessoire");
+  if(!r||(r.requiresPedestalAnyOf&&!r.requiresPedestalAnyOf.includes(pedestal)))throw Error("Un accessoire n’est pas compatible avec le semi-piédestal choisi.");
+  return r;
+ })];
+ if(accessories.includes("ACCLV018")&&accessories.includes("ACCLV003"))throw Error("Choisissez un seul siphon.");
+ return parts.map((r,i)=>{
+  const custom=r.requiredInput?color(colors?.[r.reference]):"";
+  if(r.requiredInput&&!custom)throw Error("Précisez le RAL ou NCS pour "+r.label+" ("+r.reference+").");
+  const existing=i===0?(baseFor(model.id,r.reference)||{}):{};
+  const official=model.documents?.find(x=>x.label==="Fiche technique"&&/^https:\/\/drive\.google\.com\/file\/d\/[A-Za-z0-9_-]+\/view$/.test(x.href))?.href;
+  const mainDocs=i===0&&official?{technicalSheetUrl:official,technicalSheetLabel:"Fiche technique fabricant du modèle"}:{};
+  const source={pdf:table.source.document,page:table.source.page,printedPages:table.source.printedPages};
+  const image=thumbnail(r.thumbnail);
+  return {...existing,...mainDocs,manufacturer:"Sanycces",reference:r.reference,collection:model.collection,category:i===0?spec.category:"Accessoires",productType:rules[r.group],
+   designation:[model.title,i===0?"":rules[r.group],r.label,custom].filter(Boolean).join(" · "),
+   finish:[r.label,custom].filter(Boolean).join(" · "),quantity:1,pricingUnit:"piece",price:r.priceHT,totalPrice:r.priceHT,pricingStatus:"verified",
+   configuratorType:"sanycces-2026",image,images:[image],imageFinishMatch:custom?"model-only":"exact",
+   imageSource:custom?"Miniature du tarif fabricant · couleur personnalisée non simulée":"Miniature du tarif fabricant",
+   sanyccesVariant:{model:model.id,group:r.group,options:[r.label,...(custom?[custom]:[])],priceSource:source},
+   sanyccesComposition:{model:model.id,role:i===0?"main":"option",thumbnail:image}
+  };
+ });
+}
+function make(tag, label, cls){const e=document.createElement(tag);if(label)e.textContent=label;if(cls)e.className=cls;return e;}
+function mount(host,model,table,{canAdd,onAdd,baseFor,onError}){
+ if(!validateTable(model,table))return false;
+ const box=make("section","","sanycces-option-box");
+ const group=(title)=>{const g=make("fieldset","","sanycces-option-group");g.append(make("legend",title));box.append(g);return g;};
+ const pick={basin:"",pedestal:"",accessories:[],colors:{}};
+ const controlRows=[];
+ box.append(make("h4","Configurer avec les options illustrées"),make("p","Chaque option sélectionnée reste une ligne tarifée distincte au devis."));
+ const spec=config(table);
+ const groups=[[spec.primary,"basin","1. "+rules[spec.primary]+" et finition"],[spec.support,"pedestal","2. "+rules[spec.support]+" (facultatif)"],["accessoire","accessories","3. Accessoires (facultatifs)"]];
+ for(const [kind,key,title] of groups){
+  const grid=make("div","","sanycces-option-grid");group(title).append(grid);
+  if(key==="pedestal"){
+   const label=make("label","","sanycces-option-tile");
+   const none=make("input");none.type="radio";none.name="sanycces-option-pedestal";none.checked=true;
+   none.onchange=()=>{pick.pedestal="";refresh();};
+   label.append(none,make("span","Sans "+rules[kind].toLowerCase()));grid.append(label);
+  }
+  for(const row of table.rows.filter(r=>r.group===kind)){
+   const tile=make("label","","sanycces-option-tile"), select=make("input");
+   select.type=kind==="accessoire"?"checkbox":"radio";select.name="sanycces-option-"+key;select.value=row.reference;
+   select.setAttribute("aria-label",row.label+" "+row.reference);
+   const img=make("img");img.src=thumbnail(row.thumbnail);img.alt="";img.width=85;img.height=68;img.loading="lazy";
+   select.onchange=()=>{
+    if(kind==="accessoire")pick.accessories=select.checked?[...pick.accessories,row.reference]:pick.accessories.filter(x=>x!==row.reference);
+    else pick[key]=row.reference;
+    refresh();
+   };
+   tile.append(select,img,make("strong",row.label),make("small",row.reference),make("small",formatHT(row.priceHT)));
+   grid.append(tile);controlRows.push([row,select,tile]);
+  }
+ }
+ const colorsBox=make("div","","sanycces-custom-colors");
+ const fields=new Map();
+ for(const r of table.rows.filter(x=>x.requiredInput)){
+  const label=make("label","RAL / NCS · "+r.label+" ("+r.reference+")");
+  const input=make("input");input.type="text";input.maxLength=35;input.placeholder="Ex. RAL 9016 ou NCS S 0500-N";
+  input.oninput=()=>{pick.colors[r.reference]=input.value;refresh();};
+  label.append(input);colorsBox.append(label);fields.set(r.reference,label);
+ }
+ box.append(colorsBox);
+ const total=make("p","","sanycces-option-total"), add=make("button","Ajouter la configuration au devis");
+ add.type="button";add.hidden=!canAdd;total.setAttribute("aria-live","polite");box.append(total,add);
+ let ready=[],busy=false;
+ function refresh(){
+  for(const [r,select,tile] of controlRows){
+   const compatible=(!r.requiresPedestalAnyOf||r.requiresPedestalAnyOf.includes(pick.pedestal))&&
+    !(r.reference==="ACCLV018"&&pick.accessories.includes("ACCLV003"))&&!(r.reference==="ACCLV003"&&pick.accessories.includes("ACCLV018"));
+   if(!compatible){select.checked=false;pick.accessories=pick.accessories.filter(x=>x!==r.reference);}
+   select.disabled=!compatible;tile.dataset.disabled=String(!compatible);tile.dataset.chosen=String(select.checked);
+  }
+  for(const [ref,label] of fields)label.hidden=![pick.basin,pick.pedestal,...pick.accessories].includes(ref);
+  try{
+   ready=composition(model,table,pick,baseFor);
+   const value=ready.reduce((sum,r)=>sum+Math.round(r.price*100),0)/100;
+   total.textContent="Total de la configuration : "+formatHT(value)+" · "+ready.length+" article"+(ready.length>1?"s":"");
+  }catch(error){ready=[];total.textContent=error.message;}
+  add.disabled=busy||!ready.length;
+ }
+ add.onclick=async()=>{
+  if(busy||!ready.length)return;
+  busy=true;add.disabled=true;
+  try{if(!await onAdd(ready))throw Error("La configuration n’a pas été ajoutée.");}
+  catch(error){onError(error);busy=false;refresh();}
+ };
+ host.append(box);refresh();return true;
+}
+const api={composition,mount,thumbnail,validateTable,color};
+if(typeof module!=="undefined"&&module.exports)module.exports=api;
+if(root)root.SanyccesOptions=api;
+})(typeof window==="undefined"?null:window);
