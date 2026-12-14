@@ -6,7 +6,7 @@ function filter(rows,group,series,q,finish){
   const words=normalized(q).split(/\s+/).filter(Boolean);
   return rows.filter(p=>(group===groups[0].label?p.clouNew:!group||p.category===group)&&(!series||p.collection===series)&&(!finish||p.finish===finish)&&words.every(w=>normalized([p.reference,p.designation,p.collection,p.finish].join(" ")).includes(w)));
 }
-function open(rows,add) {
+function open(rows,add,verify) {
  const dialog=document.createElement("dialog");dialog.className="clou-dialog";
  const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;return n;};
  const h=el("header");const title=el("h2","Clou · Configurateur");const close=el("button","Fermer","btn ghost");close.type="button";close.onclick=()=>dialog.close();h.append(title,close);dialog.append(h);
@@ -21,6 +21,14 @@ function open(rows,add) {
  if(p.clouStatus)article.append(el("small","Statut du tarif : "+p.clouStatus+" · disponibilité à confirmer"));
  if(p.clouCheck)article.append(el("small",p.clouCheck,"text-warning"));
  if(p.technicalSheetUrl)article.append(link("Dessin technique",p.technicalSheetUrl));if(p.installationGuideUrl)article.append(link("Notice de montage",p.installationGuideUrl));if(p.manufacturerUrl)article.append(link("Page Clou",p.manufacturerUrl));
+ if(verify&&(!p.image||!p.technicalSheetUrl)){const b=el("button","Vérifier sur Clou","btn ghost");b.type="button";b.onclick=async()=>{b.disabled=true;b.textContent="Vérification…";
+  try{const x=await verify(p.reference);if(x.reference!==p.reference)throw Error();
+   let updated=false;
+   for(const k of ["manufacturerUrl","image","technicalSheetUrl","installationGuideUrl"]){if(!p[k]&&x[k]&&/^https:\/\/clou\.nl\//.test(x[k])){p[k]=x[k];updated=true;}}
+   if(x.image&&p.image===x.image){p.imageSource="Photo fabricant, code exact vérifié";p.imageFinishMatch="exact";}
+   if(x.technicalSheetUrl&&p.technicalSheetUrl===x.technicalSheetUrl){p.technicalSheetLabel="Dessin technique fabricant";p.technicalSheetType=x.technicalSheetUrl.endsWith(".pdf")?"pdf":"image";}
+   if(updated){showRows();return;}b.textContent="Aucun nouveau média confirmé";
+  }catch{b.textContent="Vérification indisponible";}finally{b.disabled=false;}};article.append(b);}
  article.append(el("span",new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(p.price)+" HT"));const btn=el("button","Ajouter au devis","btn");btn.type="button";btn.onclick=()=>add(p);article.append(btn);visible.append(article);}
  if(matching.length>page*36){const b=el("button","Afficher plus","btn ghost");b.type="button";b.onclick=()=>{page++;showRows();};visible.append(b);}};
  dialog.addEventListener("close",()=>dialog.remove(),{once:true});document.body.append(dialog);showGroups();dialog.showModal();
