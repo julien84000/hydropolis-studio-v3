@@ -49,6 +49,24 @@ function createPreview({hydro,password,cookieSecret,now=Date.now}){
  app.use(hydro);
  return app;
 }
+// Preview-only startup check: exercise the same interpreter handler as the app.
+// Only fixed, synthetic product requests are sent; no secrets or payloads are logged.
+async function checkProvider(){
+ const {install}=require('../catalog-interpret-server');
+ let run;
+ install({post(_path,_auth,handler){run=handler;}},{requireAuth:()=>{}});
+ for(const [label,query,expected] of [
+  ['style','je veux un mitigeur style industriel en laiton',{type:'Mitigeur',style:'Industriel',tone:'Doré'}],
+  ['technique','mitigeur mural 3 trous en laiton brossé',{type:'Mitigeur',holes:'3 trous',tone:'Doré',surface:'Brossé',installation:'Mural'}]
+ ]){
+  let answer;
+  const req={is:()=>true,user:{id:'preview-smoke'},body:{query}};
+  const res={set(){},json(value){answer=value;},status(){return this;}};
+  await run(req,res);
+  const fields=Object.entries(expected).map(([field,value])=>field+':'+(answer?.filters?.[field]?.includes?.(value)?'ok':'absent'));
+  console.info('[groq-preview-smoke]',label,answer?.source==='groq'?'groq':'local',answer?.status??'fallback',fields.join(' '));
+ }
+}
 async function start(){
  if(process.env.DATABASE_URL)throw Error('Le pilote refuse toute base de données externe.');
  process.env.HYDRO_DATA_DIR=fs.mkdtempSync(path.join(os.tmpdir(),'hydro-groq-preview-'));
@@ -56,7 +74,7 @@ async function start(){
  const hydro=require('../server').createApp();
  await hydro.locals.initPersistentStore();
  const server=createPreview({hydro,password:process.env.GROQ_PREVIEW_PASSWORD,cookieSecret:crypto.randomBytes(48)});
- server.listen(process.env.PORT||10000,'0.0.0.0',()=>console.log('Hydropolis Studio : service de test isolé démarré.'));
+ server.listen(process.env.PORT||10000,'0.0.0.0',()=>{console.log('Hydropolis Studio : service de test isolé démarré.');void checkProvider().catch(()=>console.info('[groq-preview-smoke] internal_error'));});
 }
 if(require.main===module)start().catch(e=>{console.error('Démarrage du pilote impossible :',e.message);process.exitCode=1;});
 module.exports={createPreview};
