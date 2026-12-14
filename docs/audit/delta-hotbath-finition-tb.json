@@ -1,0 +1,189 @@
+{
+  "conclusion": "Correction du libellé de la fiche média Guy uniquement. Dans l’index Hotbath, conserver Tuscan Bronze pour les références explicitement codées TB et déjà libellées ainsi, sans ajouter TB aux variantes d’une collection ou à d’autres marques.",
+  "source_official": "https://hotbath.com/en-gb/news-blog/the-trend-colour-for-bathroom-taps-and-accessories/",
+  "source_notice": "https://www.hotbath.it/documents/ProdCateg/3359/GY003-93-IT_30-04-25.pdf#page=4",
+  "studio_catalogue": "public/catalog_hotbath.json",
+  "counts": {
+    "Guy": 66,
+    "Guy / Mate": 18,
+    "Mate": 3,
+    "Sparky": 7,
+    "total": 94
+  },
+  "variants_hors_guy": [
+    {
+      "collection": "Guy / Mate",
+      "sku": "CB450.TB",
+      "label": "Tuscan Bronze",
+      "proof": "libellé tarif, pas de confirmation indépendante modèle–finition"
+    },
+    {
+      "collection": "Guy / Mate",
+      "sku": "CB452.TB",
+      "label": "Tuscan Bronze",
+      "proof": "libellé tarif, pas de confirmation indépendante modèle–finition"
+    },
+    {
+      "collection": "Guy / Mate",
+      "sku": "CB453.TB",
+      "label": "Tuscan Bronze",
+      "proof": "libellé tarif, pas de confirmation indépendante modèle–finition"
+    },
+    {
+      "collection": "Guy / Mate",
+      "sku": "KHDS3EXT.TB",
+      "label": "Tuscan Bronze",
+      "proof": "libellé tarif, pas de confirmation indépendante modèle–finition"
+    },
+    {
+      "collection": "Guy / Mate",
+      "sku": "M017.TB",
+      "label": "Tuscan Bronze",
+      "proof": "libellé tarif, pas de confirmation indépendante modèle–finition"
+    },
+    {
+      "collection": "Guy / Mate",
+      "sku": "M100.TB",
+      "label": "Tuscan Bronze",
+      "proof": "libellé tarif, pas de confirmation indépendante modèle–finition"
+    },
+    {
+      "collection": "Mate",
+      "sku": "M100FF.TB",
+      "label": "Tuscan Bronze",
+      "proof": "libellé tarif, pas de confirmation indépendante modèle–finition"
+    },
+    {
+      "collection": "Guy / Mate",
+      "sku": "M105.TB",
+      "label": "Tuscan Bronze",
+      "proof": "libellé tarif, pas de confirmation indépendante modèle–finition"
+    },
+    {
+      "collection": "Mate",
+      "sku": "M105FF.TB",
+      "label": "Tuscan Bronze",
+      "proof": "libellé tarif, pas de confirmation indépendante modèle–finition"
+    },
+    {
+      "collection": "Guy / Mate",
+      "sku": "M106.TB",
+      "label": "Tuscan Bronze",
+      "proof": "libellé tarif, pas de confirmation indépendante modèle–finition"
+    },
+    {
+      "collection": "Mate",
+      "sku": "M106FF.TB",
+      "label": "Tuscan Bronze",
+      "proof": "libellé tarif, pas de confirmation indépendante modèle–finition"
+    },
+    {
+      "collection": "Guy / Mate",
+      "sku": "M317.TB",
+      "label": "Tuscan Bronze",
+      "proof": "libellé tarif, pas de confirmation indépendante modèle–finition"
+    },
+    {
+      "collection": "Guy / Mate",
+      "sku": "M318.TB",
+      "label": "Tuscan Bronze",
+      "proof": "libellé tarif, pas de confirmation indépendante modèle–finition"
+    },
+    {
+      "collection": "Guy / Mate",
+      "sku": "M354.TB",
+      "label": "Tuscan Bronze",
+      "proof": "libellé tarif, pas de confirmation indépendante modèle–finition"
+    },
+    {
+      "collection": "Guy / Mate",
+      "sku": "M355.TB",
+      "label": "Tuscan Bronze",
+      "proof": "libellé tarif, pas de confirmation indépendante modèle–finition"
+    },
+    {
+      "collection": "Guy / Mate",
+      "sku": "M470.TB",
+      "label": "Tuscan Bronze",
+      "proof": "libellé tarif, pas de confirmation indépendante modèle–finition"
+    },
+    {
+      "collection": "Guy / Mate",
+      "sku": "M471.TB",
+      "label": "Tuscan Bronze",
+      "proof": "libellé tarif, pas de confirmation indépendante modèle–finition"
+    },
+    {
+      "collection": "Guy / Mate",
+      "sku": "M472.TB",
+      "label": "Tuscan Bronze",
+      "proof": "libellé tarif, pas de confirmation indépendante modèle–finition"
+    },
+    {
+      "collection": "Guy / Mate",
+      "sku": "M514.TB",
+      "label": "Tuscan Bronze",
+      "proof": "libellé tarif, pas de confirmation indépendante modèle–finition"
+    },
+    {
+      "collection": "Guy / Mate",
+      "sku": "M515.TB",
+      "label": "Tuscan Bronze",
+      "proof": "libellé tarif, pas de confirmation indépendante modèle–finition"
+    },
+    {
+      "collection": "Guy / Mate",
+      "sku": "M517.TB",
+      "label": "Tuscan Bronze",
+      "proof": "libellé tarif, pas de confirmation indépendante modèle–finition"
+    },
+    {
+      "collection": "Sparky",
+      "sku": "RAAR.TB",
+      "label": "Tuscan Bronze",
+      "proof": "libellé tarif, pas de confirmation indépendante modèle–finition"
+    },
+    {
+      "collection": "Sparky",
+      "sku": "RARH50-1EXT.TB",
+      "label": "Tuscan Bronze",
+      "proof": "libellé tarif, pas de confirmation indépendante modèle–finition"
+    },
+    {
+      "collection": "Sparky",
+      "sku": "RARH50-2EXT.TB",
+      "label": "Tuscan Bronze",
+      "proof": "libellé tarif, pas de confirmation indépendante modèle–finition"
+    },
+    {
+      "collection": "Sparky",
+      "sku": "RARH50-3EXT.TB",
+      "label": "Tuscan Bronze",
+      "proof": "libellé tarif, pas de confirmation indépendante modèle–finition"
+    },
+    {
+      "collection": "Sparky",
+      "sku": "RARV135-1EXT.TB",
+      "label": "Tuscan Bronze",
+      "proof": "libellé tarif, pas de confirmation indépendante modèle–finition"
+    },
+    {
+      "collection": "Sparky",
+      "sku": "RARV135-2EXT.TB",
+      "label": "Tuscan Bronze",
+      "proof": "libellé tarif, pas de confirmation indépendante modèle–finition"
+    },
+    {
+      "collection": "Sparky",
+      "sku": "RARV135-3EXT.TB",
+      "label": "Tuscan Bronze",
+      "proof": "libellé tarif, pas de confirmation indépendante modèle–finition"
+    }
+  ],
+  "exceptions": [
+    "Le fabricant cite Guy dans son annonce, pas une exclusivité ni la preuve d’une variante hors Guy. Les fichiers média Guy incluent des accessoires partagés (M100, M106, etc.) : le nom CDN ne vérifie pas à lui seul un visuel de variante et ne s’étend pas aux FF.",
+    "Six éléments Ray sont présents sous Sparky dans le tarif (RARH/RARV) et Ray autorise TB en configuration ; ne pas créer un doublon de gamme, ni prendre les rendus CR/BCP pour du TB. RAAR.TB est une septième ligne distincte.",
+    "18 libellés Guy / Mate, 3 Mate seuls, 7 Sparky confirmés dans Studio avec Tuscan Bronze, aucun SKU hors Guy indépendant nouvellement validé chez le fabricant. Archivés séparément des 21 codes du lot bain."
+  ],
+  "tests": "94 lignes exactes finishCode TB, toutes portent le même nom. Aucune promotion de disponibilité, média, matériaux ou prix."
+}
