@@ -1907,6 +1907,7 @@ function renderBrandRail(){
   host.innerHTML=["",...makers].map(m=>`<button type="button" class="brand-chip ${m===current?"active":""}" data-maker="${esc(m)}">${esc(m||"Toutes les marques")}<small>${m==="Sanycces"?"Configurateur":(m?CATALOG.filter(p=>p.manufacturer===m).length:CATALOG.length).toLocaleString("fr-FR")}</small></button>`).join("");
   $$(".brand-chip",host).forEach(btn=>btn.onclick=()=>{
     const maker=btn.dataset.maker||"";
+    leaveCatalogGuided();
     $("#searchInput").value="";
     $("#manufacturerFilter").value=maker;
     $("#collectionFilter").value="";$("#categoryFilter").value="";$("#finishFilter").value="";
@@ -2119,7 +2120,7 @@ function currentSearchSignature(){
 }
 
 function scheduleServerSearch(){
-  if(navigator.onLine===false||catalogReady)return;
+  if(catalogGuidedFilters||navigator.onLine===false||catalogReady)return;
   const sig=currentSearchSignature();if(sig===serverSearchSignature)return;
   clearTimeout(serverSearchTimer);
   serverSearchTimer=setTimeout(()=>requestServerSearch(sig),180);
@@ -2262,17 +2263,61 @@ function launchAlpiConfigurator(initial,roomId){
     }).catch(error=>{console.error("[Alpi configurator]",error);alert("Alpi : "+(error.message||error));});
 }
 
+let catalogGuidedFilters=null, guidedRequest=null, guidedSource="local";
+function cancelGuidedRequest(){guidedRequest?.abort();guidedRequest=null;}
+let guidedLastRows=null, guidedLastLength=-1, guidedLastSignature="";
+function paintCatalogGuided(rows){
+ const host=$("#catalogGuidedFilters"), api=window.HydroCatalogGuided;
+ if(!host||!api)return;
+ host.hidden=!catalogGuidedFilters;
+ if(!catalogGuidedFilters)return;
+ const status=$("#catalogGuidedStatus");
+ status.textContent=!catalogReady?"Chargement des catalogues…":rows.length
+   ? (guidedSource==="groq"?"Critères interprétés avec Groq":"Recherche locale")+" · résultats issus du catalogue."
+   : "Aucune référence ne correspond à tous les critères. Retire un filtre pour élargir.";
+ for(const [k,id] of [["style","Style"],["tone","Tone"],["surface","Surface"]]){
+   const select=$("#catalogGuided"+id), values=catalogGuidedFilters[k]||[];
+   if(values.length>1){
+     let multi=select.querySelector('option[data-combined]');
+     if(!multi){multi=new Option("","__combined__");multi.dataset.combined="true";select.append(multi);}
+     multi.textContent=values.join(" ou ");
+     select.value="__combined__";
+   }else{
+     select.querySelector('option[data-combined]')?.remove();
+     select.value=values[0]||"";
+   }
+ }
+ const chips=$("#catalogGuidedCriteria");
+ const markup=Object.entries(catalogGuidedFilters).filter(([k])=>!["style","tone","surface"].includes(k)).map(([k,v])=>`<button type="button" data-guided-clear="${esc(k)}" aria-label="Retirer le filtre ${esc(api.labels[k])}">${esc(api.labels[k])} : ${esc(Array.isArray(v)?v.join(" ou "):euro(v))} ×</button>`).join("");
+ if(chips._guidedMarkup!==markup){chips.innerHTML=markup;chips._guidedMarkup=markup;}
+}
+function leaveCatalogGuided(){
+ cancelGuidedRequest();
+ if(!catalogGuidedFilters)return;
+ catalogGuidedFilters=null;
+ $("#catalogGuidedFilters").hidden=true;
+ $("#catalogGuidedStatus").textContent="Exemples : « robinet lavabo noir mat », « mélangeur rétro laiton brossé ».";
+}
 function renderCatalog(){
  syncBrandRail();scheduleServerSearch();renderV11Overview();
  const results=$("#results"),count=$("#resultCount");if(!results)return;
  try{
-   const q=$("#searchInput")?.value||"";
-   const fs={manufacturer:$("#manufacturerFilter")?.value||"",collection:$("#collectionFilter")?.value||"",category:$("#categoryFilter")?.value||"",productType:$("#typeFilter")?.value||"",finish:$("#finishFilter")?.value||""};
+   const q=catalogGuidedFilters?"":($("#searchInput")?.value||"");
+   const fs=catalogGuidedFilters?{manufacturer:"",collection:"",category:"",productType:"",finish:""}:{manufacturer:$("#manufacturerFilter")?.value||"",collection:$("#collectionFilter")?.value||"",category:$("#categoryFilter")?.value||"",productType:$("#typeFilter")?.value||"",finish:$("#finishFilter")?.value||""};
    const filterEntries=Object.entries(fs);
-   const local=catalogIndex.maker(fs.manufacturer).filter(p=>filterEntries.every(([k,v])=>catalogueFieldMatches(p,k,v))&&matches(p,q));
+   const local=catalogGuidedFilters?[]:catalogIndex.maker(fs.manufacturer).filter(p=>filterEntries.every(([k,v])=>catalogueFieldMatches(p,k,v))&&matches(p,q));
    const merged=new Map(local.map(p=>[productKey(p),p]));
-   for(const p of serverSearchRows){if(matches(p,q)&&Object.entries(fs).every(([k,v])=>catalogueFieldMatches(p,k,v))){const key=productKey(p);if(!merged.has(key))merged.set(key,p)}}
-   const rows=[...merged.values()];
+   for(const p of (catalogGuidedFilters?[]:serverSearchRows)){if(matches(p,q)&&Object.entries(fs).every(([k,v])=>catalogueFieldMatches(p,k,v))){const key=productKey(p);if(!merged.has(key))merged.set(key,p)}}
+   const guidedSignature=JSON.stringify(catalogGuidedFilters);
+   let rows;
+   if(catalogGuidedFilters){
+     if(guidedLastLength!==CATALOG.length||guidedLastSignature!==guidedSignature||!guidedLastRows){
+       guidedLastRows=CATALOG.filter(p=>window.HydroCatalogGuided.matches(p,catalogGuidedFilters,p=>p.manufacturer==="Treemme"&&p.internalReference?Number(p.price)+Number(p.internalPrice):catalogDisplayPrice(p)));
+       guidedLastLength=CATALOG.length;guidedLastSignature=guidedSignature;
+     }
+     rows=guidedLastRows;
+   }else rows=[...merged.values()];
+   paintCatalogGuided(rows);
    if(count)count.textContent=`${rows.length} résultat${rows.length>1?"s":""}${serverSearchRows.length?" · multi-sources":""}`;
    const room=roomById($("#targetRoom")?.value)||state.rooms[0];
    const sbordoniActive=/^Sbordoni$/i.test(fs.manufacturer) || (!fs.manufacturer && /^sbordoni\b/i.test(String(q).trim()));
@@ -2328,7 +2373,7 @@ function renderCatalog(){
      <div><span class="eyebrow">SBORDONI · CONFIGURATION GUIDÉE</span><h3>Composer directement le produit final</h3><p>Choisissez d’abord la collection et la dimension, puis uniquement les piètements compatibles montrés dans le catalogue.</p></div>
      <div class="sbordoni-launch-actions"><button type="button" class="btn primary sbordoni-launch-basin">Configurer un lavabo</button><button type="button" class="btn ghost sbordoni-launch-wc">Configurer un WC</button></div>
    </section>`:"";
-   const signature=currentSearchSignature();if(signature!==catalogPageSignature){catalogPage=0;catalogPageSignature=signature;}
+   const signature=catalogGuidedFilters?"guided:"+guidedSignature:currentSearchSignature();if(signature!==catalogPageSignature){catalogPage=0;catalogPageSignature=signature;}
    catalogPage=Math.max(0,Math.min(catalogPage,Math.ceil(rows.length/CATALOG_PAGE_SIZE)-1));
    const visibleRows=rows.slice(catalogPage*CATALOG_PAGE_SIZE,(catalogPage+1)*CATALOG_PAGE_SIZE);
    const productCards=visibleRows.map(p=>{
@@ -2353,7 +2398,7 @@ function renderCatalog(){
      '<div><span class="eyebrow">RECOR · CATALOGUE 2026</span><h3>Configurer les baignoires Recor</h3>'+
      '<p>Famille → modèle → dimensions → pieds → couleur RAL ou matière → vidage. Photos et plans techniques officiels.</p></div>'+
      '<button class="btn primary recor-explorer-open" type="button">Explorer les collections Recor</button></section>':'';
-   results.innerHTML=sanyccesLauncher+clouLauncher+samoLauncher+carrodrainLauncher+fioraneseLauncher+wowLauncher+marazziLauncher+florimLauncher+zero42Launcher+treemmeLauncher+recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+alpiLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||(sanyccesActive?"":`<div class="empty">Aucun résultat.</div>`));
+   results.innerHTML=sanyccesLauncher+clouLauncher+samoLauncher+carrodrainLauncher+fioraneseLauncher+wowLauncher+marazziLauncher+florimLauncher+zero42Launcher+treemmeLauncher+recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+alpiLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||(sanyccesActive?"":`<div class="empty">${catalogGuidedFilters&&!catalogReady?"Recherche disponible après chargement du catalogue.":"Aucun résultat."}</div>`));
    results.querySelector(".sanycces-open")?.addEventListener("click",()=>{
      const room=roomById($("#targetRoom")?.value)||state.rooms[0];
      const projectId=cloud.currentProjectId;
@@ -6813,6 +6858,67 @@ async function bootstrap(){
   if(ok){loadFavorites();await startHydropolisWorkspace()}
 }
 /* V11.45_BOOTSTRAP_DEFERRED: bootstrap is called by v1145.js after overrides */
+const guidedAPI=window.HydroCatalogGuided;
+if(guidedAPI){
+ for(const [key,id] of [["style","Style"],["tone","Tone"],["surface","Surface"]]){
+   const el=$("#catalogGuided"+id);
+   guidedAPI.choices[key].forEach(value=>el.add(new Option(value,value)));
+   el.addEventListener("change",()=>{
+     cancelGuidedRequest();
+     if(!catalogGuidedFilters||el.value==="__combined__")return;
+     if(el.value)catalogGuidedFilters[key]=[el.value];else delete catalogGuidedFilters[key];
+     renderCatalog();
+   });
+ }
+ $("#catalogGuidedInput").addEventListener("input",cancelGuidedRequest);
+ $("#catalogGuidedAi").addEventListener("change",cancelGuidedRequest);
+ $("#catalogGuidedForm").addEventListener("submit",async event=>{
+   event.preventDefault();
+   cancelGuidedRequest();
+   const query=$("#catalogGuidedInput").value.trim();
+   let parsed=guidedAPI.parse(query), source="local";
+   if(query&&$("#catalogGuidedAi").checked&&navigator.onLine!==false&&!parsed.unsupported){
+     const request=new AbortController();
+     guidedRequest=request;
+     const timeout=setTimeout(()=>request.abort(),2600);
+     $("#catalogGuidedStatus").textContent="Analyse de la demande…";
+     try{
+       const reply=await apiFetch("/api/catalog/interpret",{method:"POST",body:JSON.stringify({query}),signal:request.signal,cache:"no-store"});
+       if(guidedRequest!==request)return;
+       if(reply.source==="groq"&&reply.status==="unsupported")parsed={valid:false,unsupported:true};
+       if(reply.source==="groq"&&reply.status==="ok"){
+         // Preserve independently recognized constraints, including exclusions.
+         parsed={valid:true,filters:{...reply.filters,...parsed.filters}};
+         source="groq";
+       }
+     }catch{
+       if(guidedRequest!==request)return;
+     }finally{
+       clearTimeout(timeout);
+       if(guidedRequest===request)guidedRequest=null;
+     }
+   }
+   if(!parsed.valid){
+     leaveCatalogGuided();renderCatalog();
+     $("#catalogGuidedStatus").textContent=parsed.unsupported?"Un critère ne peut pas être vérifié ici. Vérifie les dimensions, les sorties et les options dans le configurateur.":"Pour l’instant, décris une robinetterie : par exemple « robinet lavabo noir mat ».";
+     return;
+   }
+   $("#searchInput").value="";
+   ["manufacturerFilter","collectionFilter","categoryFilter","typeFilter","finishFilter"].forEach(id=>$("#"+id).value="");
+   updateDependentFilters(true,true,true);
+   clearTimeout(serverSearchTimer);
+   guidedSource=source;
+   catalogGuidedFilters=parsed.filters;
+   renderCatalog();
+ });
+ $("#catalogGuidedCriteria").addEventListener("click",event=>{
+   const button=event.target.closest("[data-guided-clear]");
+   if(button&&catalogGuidedFilters){cancelGuidedRequest();delete catalogGuidedFilters[button.dataset.guidedClear];renderCatalog();}
+ });
+ $("#catalogGuidedReset").addEventListener("click",()=>{leaveCatalogGuided();renderCatalog();$("#catalogGuidedInput").focus();});
+ $("#searchInput").addEventListener("input",leaveCatalogGuided);
+ ["manufacturerFilter","collectionFilter","categoryFilter","typeFilter","finishFilter"].forEach(id=>$("#"+id).addEventListener("change",leaveCatalogGuided));
+}
 ["searchInput","finishFilter","targetRoom"].forEach(id=>{
   const el=$("#"+id);if(!el)return;
   if(el.tagName!=="SELECT")el.addEventListener("input",scheduleCatalogRender);
@@ -6853,6 +6959,7 @@ $("#typeFilter").addEventListener("change",()=>{
   renderCatalog();
 });
 $("#clearSearch").onclick=()=>{
+  leaveCatalogGuided();
   $("#searchInput").value="";
   ["manufacturerFilter","collectionFilter","categoryFilter","typeFilter","finishFilter"].forEach(id=>$("#"+id).value="");
   updateDependentFilters(true,true,true);
