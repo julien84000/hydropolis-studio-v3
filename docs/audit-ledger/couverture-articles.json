@@ -4,7 +4,7 @@
     "attendues": 142245,
     "lignes": 142245,
     "codesDistincts": 142244,
-    "auMoinsUnePreuveIndexee": 61485
+    "auMoinsUnePreuveIndexee": 70131
   },
   "diffs": [],
   "brands": {
@@ -215,10 +215,11 @@
       "withoutRef": 0,
       "photoFieldEmpty": 16082,
       "documentFieldEmpty": 16082,
-      "atLeastOneEvidence": 11,
+      "atLeastOneEvidence": 590,
       "knownR": 0,
       "evidenceKinds": {
         "variante-code-catalogue-fabricant": 3,
+        "page-fabricant-modele": 582,
         "plan-fabricant-modele": 8
       }
     },
@@ -363,9 +364,13 @@
       "withoutRef": 0,
       "photoFieldEmpty": 12053,
       "documentFieldEmpty": 12053,
-      "atLeastOneEvidence": 0,
+      "atLeastOneEvidence": 8067,
       "knownR": 0,
-      "evidenceKinds": {}
+      "evidenceKinds": {
+        "sitemap-fabricant-code": 668,
+        "fiche-fabricant-pdf-ouvert-code": 2,
+        "sitemap-fabricant-modele": 7399
+      }
     },
     "Bette": {
       "expected": 1377,

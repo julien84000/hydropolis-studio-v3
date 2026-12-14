@@ -65,4 +65,4 @@
 - [Plans, notices et cotes](audit-plans-notices-cotes.md) : contrôles Alpi, Amphora, Naxani, Sbordoni, TDA, Vismaravetro et Radaway ; plan de validation des trous par risque métier.
 - [Cas tests fabricant : même référence, usage et conditionnement](audit-cas-tests-carrelage.md) : 41zero42 One, Florim Cast 01 et Fioranese Fio.Glossy Brick.
 - [Cas tests fabricant : assemblages et robinetterie](audit-cas-tests-robinetterie-parois.md) : corps Coalbrook distincts, variantes Ten Ten et composition TDA en angle ou trois côtés.
-- [Matrice par article : couverture et lacunes](audit-ledger/README.md) : les 142 245 entrées réconciliées, dont 61 485 avec au moins une association dans les index ciblés (parfois au modèle seulement) ; un doublon de clé Resigres entre familles. Les preuves individuelles restent partielles.
+- [Matrice par article : couverture et lacunes](audit-ledger/README.md) : les 142 245 entrées réconciliées, dont 70 131 avec au moins une association dans les index ciblés (parfois au modèle seulement) ; un doublon de clé Resigres entre familles. Les preuves individuelles restent partielles.

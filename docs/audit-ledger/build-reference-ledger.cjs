@@ -38,6 +38,13 @@ const dbPhoto=require(path.join(pub,'dornbracht-prepared-photos.js'));
 const dbDocs=require(path.join(pub,'dornbracht-technical-documents.js'));
 const ritCatalogueFinish=new Set(['PR50AA201ICX','PR50AA201INOX','PR50AA201IBX']);
 const ritPlanBase=new Set(['PR50AA211','PR50AA212']);
+const sourceDir=path.join(path.dirname(path.resolve(inventory)),'fabricant-pages');
+const take=(f)=>JSON.parse(fs.readFileSync(path.join(sourceDir,f),'utf8'));
+const zMap=take('zucchetti-product-codes.json').items;
+const zukDocs=new Set(['R96701','R96301']);
+const ritPages=take('ritmonio-product-codes.json');
+const ritCandidates=Object.fromEntries(Object.entries(ritPages).map(([k,v])=>[k,new Set(Object.keys(v.items).filter(x=>x.includes('+')).map(x=>x.split('+')[0]))]));
+
 
 const cd=buildSet(Object.keys(read('catalano-drawings-index.json').references));
 const cs=read('catalano-sheets-index.json').references;
@@ -74,7 +81,20 @@ for(const {r,source} of all){
    push(photo,'photo-index-fr-code');
    push(photo?.image?.startsWith('/dornbracht-verified/')&&fs.existsSync(path.join(pub,photo.image.slice(1))),'photo-locale-reference');
    push(d?.technicalSheet,'fiche-index-fr-code');push(d?.installationGuide,'notice-index-fr-code');push(d?.drawing,'plan-index-fr-code');break;}
-  case 'Ritmonio':push(ritCatalogueFinish.has(ref),'variante-code-catalogue-fabricant');push(ritPlanBase.has(r.base),'plan-fabricant-modele');break;
+  case 'Ritmonio':{
+   push(ritCatalogueFinish.has(ref),'variante-code-catalogue-fabricant');push(ritPlanBase.has(r.base),'plan-fabricant-modele');
+   const c=String(r.collection||'').trim().toUpperCase(),d=ritPages[c]?.items;const asset=String(r.base||'').trim().toUpperCase();
+   if(d?.[ref])push(true,'page-fabricant-code');
+   else if(d?.[asset])push(true,'page-fabricant-modele');
+   else if(ritCandidates[c]?.has(asset))r.auditCompositionAConfirmer=true;
+   break;
+  }
+  case 'Zucchetti':{
+   const code=ref.toUpperCase(),base=String(r.base||'').trim().toUpperCase();
+   if(Object.hasOwn(zMap,code))push(true,'sitemap-fabricant-code');
+   else push(Object.hasOwn(zMap,base),'sitemap-fabricant-modele');
+   push(zukDocs.has(code),'fiche-fabricant-pdf-ouvert-code');break;
+  }
   case 'Catalano':push(cd.has(k),'dessin-catalogue-code');push(cse.has(k),'fiche-index-code');push(!cse.has(k)&&csa.has(k),'fiche-index-alias');break;
   case 'Coalbrook':push(cpi.has(k),'visuel-index-code');push(cpd.has(k),'document-index-code');break;
   case 'Lefroy Brooks':push(lfv.has(k),'variante-fabricant-code');push(lfm.has(k),'page-modele-code');break;
@@ -88,7 +108,7 @@ for(const {r,source} of all){
  }
  if(grade)b.knownR++;if(e.length)b.atLeastOneEvidence++;for(const x of e)b.evidenceKinds[x]=(b.evidenceKinds[x]||0)+1;
  // Aucun prix, condition commerciale, contact, ou lien de projet n’est exporté.
- exportRows.push({marque:r.manufacturer,reference:ref,collection:String(r.collection||''),categorie:String(r.category||''),origine:source,champPhoto:photo,champTechnique:doc,photoPortee:String(r.imageFinishMatch||''),classeR:grade,usageConfirme:application,preuves:e,typeIdentifiant:r.internalSelectionOnly?'selection-interne':'code-catalogue'});
+ exportRows.push({marque:r.manufacturer,reference:ref,collection:String(r.collection||''),categorie:String(r.category||''),origine:source,champPhoto:photo,champTechnique:doc,photoPortee:String(r.imageFinishMatch||''),classeR:grade,usageConfirme:application,preuves:e,compositionAConfirmer:r.auditCompositionAConfirmer===true,typeIdentifiant:r.internalSelectionOnly?'selection-interne':'code-catalogue'});
 }
 const sum=(k)=>Object.values(brands).reduce((a,v)=>a+v[k],0);
 const global={marques:Object.keys(brands).length,attendues:sum('expected'),lignes:sum('observed'),codesDistincts:sum('distinct'),auMoinsUnePreuveIndexee:sum('atLeastOneEvidence')};
