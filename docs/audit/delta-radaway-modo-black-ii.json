@@ -1,0 +1,1176 @@
+{
+  "brand": "Radaway",
+  "lot": "Modo X / Modo New Black II Factory / Frame",
+  "cutoff": "2026-12-14",
+  "sources": {
+    "manufacturer": "https://www.radaway.pl/wp-content/uploads/2024/07/Radaway-%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3-%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%86%D0%B8%D0%B8-2024-2025.pdf#page=44",
+    "manufacturer_technical_pages": "42–43 imprimées (PDF 44–45)",
+    "tariff": "Tarif showroom JSON 02/02/2026, présence et désignation par SKU; aucun prix conservé.",
+    "older_comparison": "https://www.radaway.pl/wp-content/uploads/2019/12/Radaway-New-product-catalogue-2020-EN-RU-ebook.pdf#page=29"
+  },
+  "metrics": {
+    "manufacturer_skus": 80,
+    "matched_exact_codes_and_designation": 80,
+    "no_match": 0,
+    "widths": 20,
+    "exact_sku_photos": 0
+  },
+  "rows": [
+    {
+      "sku": "389254-54-55",
+      "designation": "Modo X Black II 50 Factory",
+      "model": "Modo X Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 500,
+      "X1_mm": [
+        485,
+        495
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389254-54-56",
+      "designation": "Modo X Black II 50 Frame",
+      "model": "Modo X Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 500,
+      "X1_mm": [
+        485,
+        495
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389054-54-55",
+      "designation": "Modo New Black II 50 Factory",
+      "model": "Modo New Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 500,
+      "X1_mm": [
+        485,
+        495
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389054-54-56",
+      "designation": "Modo New Black II 50 Frame",
+      "model": "Modo New Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 500,
+      "X1_mm": [
+        485,
+        495
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389255-54-55",
+      "designation": "Modo X Black II 55 Factory",
+      "model": "Modo X Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 550,
+      "X1_mm": [
+        535,
+        545
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389255-54-56",
+      "designation": "Modo X Black II 55 Frame",
+      "model": "Modo X Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 550,
+      "X1_mm": [
+        535,
+        545
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389055-54-55",
+      "designation": "Modo New Black II 55 Factory",
+      "model": "Modo New Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 550,
+      "X1_mm": [
+        535,
+        545
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389055-54-56",
+      "designation": "Modo New Black II 55 Frame",
+      "model": "Modo New Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 550,
+      "X1_mm": [
+        535,
+        545
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389264-54-55",
+      "designation": "Modo X Black II 60 Factory",
+      "model": "Modo X Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 600,
+      "X1_mm": [
+        585,
+        595
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389264-54-56",
+      "designation": "Modo X Black II 60 Frame",
+      "model": "Modo X Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 600,
+      "X1_mm": [
+        585,
+        595
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389064-54-55",
+      "designation": "Modo New Black II 60 Factory",
+      "model": "Modo New Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 600,
+      "X1_mm": [
+        585,
+        595
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389064-54-56",
+      "designation": "Modo New Black II 60 Frame",
+      "model": "Modo New Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 600,
+      "X1_mm": [
+        585,
+        595
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389265-54-55",
+      "designation": "Modo X Black II 65 Factory",
+      "model": "Modo X Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 650,
+      "X1_mm": [
+        635,
+        645
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389265-54-56",
+      "designation": "Modo X Black II 65 Frame",
+      "model": "Modo X Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 650,
+      "X1_mm": [
+        635,
+        645
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389065-54-55",
+      "designation": "Modo New Black II 65 Factory",
+      "model": "Modo New Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 650,
+      "X1_mm": [
+        635,
+        645
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389065-54-56",
+      "designation": "Modo New Black II 65 Frame",
+      "model": "Modo New Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 650,
+      "X1_mm": [
+        635,
+        645
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389274-54-55",
+      "designation": "Modo X Black II 70 Factory",
+      "model": "Modo X Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 700,
+      "X1_mm": [
+        685,
+        695
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389274-54-56",
+      "designation": "Modo X Black II 70 Frame",
+      "model": "Modo X Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 700,
+      "X1_mm": [
+        685,
+        695
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389074-54-55",
+      "designation": "Modo New Black II 70 Factory",
+      "model": "Modo New Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 700,
+      "X1_mm": [
+        685,
+        695
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389074-54-56",
+      "designation": "Modo New Black II 70 Frame",
+      "model": "Modo New Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 700,
+      "X1_mm": [
+        685,
+        695
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389275-54-55",
+      "designation": "Modo X Black II 75 Factory",
+      "model": "Modo X Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 750,
+      "X1_mm": [
+        735,
+        745
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389275-54-56",
+      "designation": "Modo X Black II 75 Frame",
+      "model": "Modo X Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 750,
+      "X1_mm": [
+        735,
+        745
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389075-54-55",
+      "designation": "Modo New Black II 75 Factory",
+      "model": "Modo New Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 750,
+      "X1_mm": [
+        735,
+        745
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389075-54-56",
+      "designation": "Modo New Black II 75 Frame",
+      "model": "Modo New Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 750,
+      "X1_mm": [
+        735,
+        745
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389284-54-55",
+      "designation": "Modo X Black II 80 Factory",
+      "model": "Modo X Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 800,
+      "X1_mm": [
+        785,
+        795
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389284-54-56",
+      "designation": "Modo X Black II 80 Frame",
+      "model": "Modo X Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 800,
+      "X1_mm": [
+        785,
+        795
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389084-54-55",
+      "designation": "Modo New Black II 80 Factory",
+      "model": "Modo New Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 800,
+      "X1_mm": [
+        785,
+        795
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389084-54-56",
+      "designation": "Modo New Black II 80 Frame",
+      "model": "Modo New Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 800,
+      "X1_mm": [
+        785,
+        795
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389285-54-55",
+      "designation": "Modo X Black II 85 Factory",
+      "model": "Modo X Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 850,
+      "X1_mm": [
+        835,
+        845
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389285-54-56",
+      "designation": "Modo X Black II 85 Frame",
+      "model": "Modo X Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 850,
+      "X1_mm": [
+        835,
+        845
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389085-54-55",
+      "designation": "Modo New Black II 85 Factory",
+      "model": "Modo New Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 850,
+      "X1_mm": [
+        835,
+        845
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389085-54-56",
+      "designation": "Modo New Black II 85 Frame",
+      "model": "Modo New Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 850,
+      "X1_mm": [
+        835,
+        845
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389294-54-55",
+      "designation": "Modo X Black II 90 Factory",
+      "model": "Modo X Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 900,
+      "X1_mm": [
+        885,
+        895
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389294-54-56",
+      "designation": "Modo X Black II 90 Frame",
+      "model": "Modo X Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 900,
+      "X1_mm": [
+        885,
+        895
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389094-54-55",
+      "designation": "Modo New Black II 90 Factory",
+      "model": "Modo New Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 900,
+      "X1_mm": [
+        885,
+        895
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389094-54-56",
+      "designation": "Modo New Black II 90 Frame",
+      "model": "Modo New Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 900,
+      "X1_mm": [
+        885,
+        895
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389295-54-55",
+      "designation": "Modo X Black II 95 Factory",
+      "model": "Modo X Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 950,
+      "X1_mm": [
+        935,
+        945
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389295-54-56",
+      "designation": "Modo X Black II 95 Frame",
+      "model": "Modo X Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 950,
+      "X1_mm": [
+        935,
+        945
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389095-54-55",
+      "designation": "Modo New Black II 95 Factory",
+      "model": "Modo New Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 950,
+      "X1_mm": [
+        935,
+        945
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389095-54-56",
+      "designation": "Modo New Black II 95 Frame",
+      "model": "Modo New Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 950,
+      "X1_mm": [
+        935,
+        945
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389304-54-55",
+      "designation": "Modo X Black II 100 Factory",
+      "model": "Modo X Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 1000,
+      "X1_mm": [
+        985,
+        995
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389304-54-56",
+      "designation": "Modo X Black II 100 Frame",
+      "model": "Modo X Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 1000,
+      "X1_mm": [
+        985,
+        995
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389104-54-55",
+      "designation": "Modo New Black II 100 Factory",
+      "model": "Modo New Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 1000,
+      "X1_mm": [
+        985,
+        995
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389104-54-56",
+      "designation": "Modo New Black II 100 Frame",
+      "model": "Modo New Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 1000,
+      "X1_mm": [
+        985,
+        995
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389305-54-55",
+      "designation": "Modo X Black II 105 Factory",
+      "model": "Modo X Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 1050,
+      "X1_mm": [
+        1035,
+        1045
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389305-54-56",
+      "designation": "Modo X Black II 105 Frame",
+      "model": "Modo X Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 1050,
+      "X1_mm": [
+        1035,
+        1045
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389105-54-55",
+      "designation": "Modo New Black II 105 Factory",
+      "model": "Modo New Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 1050,
+      "X1_mm": [
+        1035,
+        1045
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389105-54-56",
+      "designation": "Modo New Black II 105 Frame",
+      "model": "Modo New Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 1050,
+      "X1_mm": [
+        1035,
+        1045
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389314-54-55",
+      "designation": "Modo X Black II 110 Factory",
+      "model": "Modo X Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 1100,
+      "X1_mm": [
+        1085,
+        1095
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389314-54-56",
+      "designation": "Modo X Black II 110 Frame",
+      "model": "Modo X Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 1100,
+      "X1_mm": [
+        1085,
+        1095
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389114-54-55",
+      "designation": "Modo New Black II 110 Factory",
+      "model": "Modo New Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 1100,
+      "X1_mm": [
+        1085,
+        1095
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389114-54-56",
+      "designation": "Modo New Black II 110 Frame",
+      "model": "Modo New Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 1100,
+      "X1_mm": [
+        1085,
+        1095
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389315-54-55",
+      "designation": "Modo X Black II 115 Factory",
+      "model": "Modo X Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 1150,
+      "X1_mm": [
+        1135,
+        1145
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389315-54-56",
+      "designation": "Modo X Black II 115 Frame",
+      "model": "Modo X Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 1150,
+      "X1_mm": [
+        1135,
+        1145
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389115-54-55",
+      "designation": "Modo New Black II 115 Factory",
+      "model": "Modo New Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 1150,
+      "X1_mm": [
+        1135,
+        1145
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389115-54-56",
+      "designation": "Modo New Black II 115 Frame",
+      "model": "Modo New Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 1150,
+      "X1_mm": [
+        1135,
+        1145
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389324-54-55",
+      "designation": "Modo X Black II 120 Factory",
+      "model": "Modo X Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 1200,
+      "X1_mm": [
+        1185,
+        1195
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389324-54-56",
+      "designation": "Modo X Black II 120 Frame",
+      "model": "Modo X Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 1200,
+      "X1_mm": [
+        1185,
+        1195
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389124-54-55",
+      "designation": "Modo New Black II 120 Factory",
+      "model": "Modo New Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 1200,
+      "X1_mm": [
+        1185,
+        1195
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389124-54-56",
+      "designation": "Modo New Black II 120 Frame",
+      "model": "Modo New Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 1200,
+      "X1_mm": [
+        1185,
+        1195
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389325-54-55",
+      "designation": "Modo X Black II 125 Factory",
+      "model": "Modo X Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 1250,
+      "X1_mm": [
+        1235,
+        1245
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389325-54-56",
+      "designation": "Modo X Black II 125 Frame",
+      "model": "Modo X Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 1250,
+      "X1_mm": [
+        1235,
+        1245
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389125-54-55",
+      "designation": "Modo New Black II 125 Factory",
+      "model": "Modo New Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 1250,
+      "X1_mm": [
+        1235,
+        1245
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389125-54-56",
+      "designation": "Modo New Black II 125 Frame",
+      "model": "Modo New Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 1250,
+      "X1_mm": [
+        1235,
+        1245
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389334-54-55",
+      "designation": "Modo X Black II 130 Factory",
+      "model": "Modo X Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 1300,
+      "X1_mm": [
+        1285,
+        1295
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389334-54-56",
+      "designation": "Modo X Black II 130 Frame",
+      "model": "Modo X Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 1300,
+      "X1_mm": [
+        1285,
+        1295
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389134-54-55",
+      "designation": "Modo New Black II 130 Factory",
+      "model": "Modo New Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 1300,
+      "X1_mm": [
+        1285,
+        1295
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389134-54-56",
+      "designation": "Modo New Black II 130 Frame",
+      "model": "Modo New Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 1300,
+      "X1_mm": [
+        1285,
+        1295
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389344-54-55",
+      "designation": "Modo X Black II 140 Factory",
+      "model": "Modo X Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 1400,
+      "X1_mm": [
+        1385,
+        1395
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389344-54-56",
+      "designation": "Modo X Black II 140 Frame",
+      "model": "Modo X Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 1400,
+      "X1_mm": [
+        1385,
+        1395
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389144-54-55",
+      "designation": "Modo New Black II 140 Factory",
+      "model": "Modo New Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 1400,
+      "X1_mm": [
+        1385,
+        1395
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389144-54-56",
+      "designation": "Modo New Black II 140 Frame",
+      "model": "Modo New Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 1400,
+      "X1_mm": [
+        1385,
+        1395
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389354-54-55",
+      "designation": "Modo X Black II 150 Factory",
+      "model": "Modo X Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 1500,
+      "X1_mm": [
+        1485,
+        1495
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389354-54-56",
+      "designation": "Modo X Black II 150 Frame",
+      "model": "Modo X Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 1500,
+      "X1_mm": [
+        1485,
+        1495
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389154-54-55",
+      "designation": "Modo New Black II 150 Factory",
+      "model": "Modo New Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 1500,
+      "X1_mm": [
+        1485,
+        1495
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389154-54-56",
+      "designation": "Modo New Black II 150 Frame",
+      "model": "Modo New Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 1500,
+      "X1_mm": [
+        1485,
+        1495
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389364-54-55",
+      "designation": "Modo X Black II 160 Factory",
+      "model": "Modo X Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 1600,
+      "X1_mm": [
+        1585,
+        1595
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389364-54-56",
+      "designation": "Modo X Black II 160 Frame",
+      "model": "Modo X Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 10,
+      "largeur_nominale_mm": 1600,
+      "X1_mm": [
+        1585,
+        1595
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389164-54-55",
+      "designation": "Modo New Black II 160 Factory",
+      "model": "Modo New Black II",
+      "decor": "Factory",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 1600,
+      "X1_mm": [
+        1585,
+        1595
+      ],
+      "H_mm": 2000
+    },
+    {
+      "sku": "389164-54-56",
+      "designation": "Modo New Black II 160 Frame",
+      "model": "Modo New Black II",
+      "decor": "Frame",
+      "profil": "noir 54",
+      "verre_mm": 8,
+      "largeur_nominale_mm": 1600,
+      "X1_mm": [
+        1585,
+        1595
+      ],
+      "H_mm": 2000
+    }
+  ],
+  "technical": {
+    "type": "Paroi fixe walk-in, pose réversible gauche/droite sur le lot standard.",
+    "X2": "Catalogue 2024–2025 : 1200 mm maximum dans cette fiche; catalogue 2020 pour Factory X : 1500 mm. Conserver divergence, vérifier selon génération et stabilisateur; ne pas transformer 1500 en filtre garanti.",
+    "notice_installation": "Non vérifiée distinctement."
+  },
+  "media": {
+    "exact_by_sku": 0,
+    "studio_seed_observations": [
+      {
+        "scope": "Famille Factory illustration — fichier intitulé Modo New ; ne prouve pas une photo exacte Modo X ni la largeur",
+        "url": "https://www.radaway.pl/wp-content/uploads/2018/09/Modo-New-II-Black-Factory-kadr-760x1140.jpg"
+      },
+      {
+        "scope": "Famille Frame illustration — fichier intitulé Modo New ; ne prouve pas une photo exacte Modo X ni la largeur",
+        "url": "https://www.radaway.pl/wp-content/uploads/2018/12/Modo_New_Black_II_Frame_kadr.jpg"
+      }
+    ]
+  },
+  "style": {
+    "manufacturer": "Factory / Frame sont des noms de décor, pas des étiquettes d’époque.",
+    "studio": [
+      {
+        "decor": "Factory",
+        "label": "inspiration industrielle / verrière d’atelier",
+        "confidence": "élevée à l’échelle décor",
+        "tracers": "Quadrillage contrasté visible dans le plan/visuel, motif noir rappelant les divisions d'une verrière ; le fabricant indique un décor appliqué, pas une ossature métallique multipanneaux."
+      },
+      {
+        "decor": "Frame",
+        "label": "contemporain graphique",
+        "confidence": "moyenne",
+        "tracers": "Contour noir soulignant un grand panneau transparent ; sans quadrillage vérifié, ne pas promouvoir en industriel strict."
+      }
+    ]
+  },
+  "checks": "Contrôle de 80 chaînes uniques et validation des désignations (largeur, modèle X/New, décor Factory/Frame) après jointure, 5 tests Radaway galerie/provenance passés. App authentifiée et média par SKU non testés, aucun déploiement."
+}
