@@ -6,10 +6,10 @@
     catch { return ""; }
   }
   const normalized = value => String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
-  function filter(rows, query = "", family = "", collection = "") {
+  function filter(rows, query = "", family = "", collection = "", material = "", finish = "") {
     const words = normalized(query).split(/\s+/).filter(Boolean);
-    return rows.filter(r => (!family || r.family === family) && (!collection || r.collection === collection) &&
-      words.every(w => normalized([r.title,r.family,r.collection,r.dimensions,...(r.variants || []).map(x=>x.ref+" "+x.finish)].join(" ")).includes(w)));
+    return rows.filter(r => (!family || r.family === family) && (!collection || r.collection === collection) && (!material || r.materials?.includes(material)) && (!finish || r.finishes?.includes(finish)) &&
+      words.every(w => normalized([r.title,r.family,r.collection,r.dimensions,...(r.materials||[]),...(r.finishes||[]),...(r.variants || []).map(x=>x.ref+" "+x.finish)].join(" ")).includes(w)));
   }
   function el(tag, label, cls) { const e=document.createElement(tag); if (label) e.textContent=label; if (cls) e.className=cls; return e; }
   function addLink(parent, url, label, kind) { const href=safeLink(url,kind); if (!href) return; const a=el("a",label); a.href=href; a.target="_blank"; a.rel="noopener noreferrer"; parent.append(a); }
@@ -27,19 +27,26 @@
     d.addEventListener("close",()=>d.remove(),{once:true});document.body.append(d);d.showModal();
     try {
       const {models}=await load(); if(!d.isConnected)return;
-      const controls=el("div","","sanycces-row"), search=el("input"), families=el("select"), collections=el("select");
+      const controls=el("div","","sanycces-row"), search=el("input"), families=el("select"), collections=el("select"), materials=el("select"), finishes=el("select");
       search.value=String(query).replace(/^sanycces\s*/i,"");search.type="search";search.placeholder="Modèle, référence ou finition";
       search.setAttribute("aria-label","Rechercher un modèle Sanycces");families.setAttribute("aria-label","Famille");collections.setAttribute("aria-label","Collection");
-      controls.append(search,families,collections);const grid=el("div","","sanycces-grid");d.append(controls,grid);
+      materials.setAttribute("aria-label","Matière");finishes.setAttribute("aria-label","Finition");
+      controls.append(search,families,collections,materials,finishes);const grid=el("div","","sanycces-grid");d.append(controls,grid);
       function options(select, label, rows, key) {
         const previous=select.value;select.replaceChildren(new Option(label,""));
-        [...new Set(rows.map(r=>r[key]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fr")).forEach(x=>select.add(new Option(x,x)));
+        [...new Set(rows.flatMap(r=>r[key]||[]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fr")).forEach(x=>select.add(new Option(x,x)));
         if ([...select.options].some(o=>o.value===previous))select.value=previous;
       }
       options(families,"Toutes les familles",models,"family");
-      function updateCollections(){options(collections,"Toutes les collections",filter(models,"",families.value),"collection");}
+      function updateFilters() {
+        const scope=filter(models,"",families.value);
+        options(collections,"Toutes les collections",scope,"collection");
+        const selected=filter(scope,"","",collections.value);
+        options(materials,"Toutes les matières",selected,"materials");
+        options(finishes,"Toutes les finitions",filter(selected,"","","",materials.value),"finishes");
+      }
       function render() {
-        const list=filter(models,search.value,families.value,collections.value);grid.replaceChildren();
+        const list=filter(models,search.value,families.value,collections.value,materials.value,finishes.value);grid.replaceChildren();
         status.textContent=list.length+" modèle"+(list.length!==1?"s":"");
         for (const r of list) {
           const card=el("article","","sanycces-card");
@@ -48,6 +55,7 @@
           else card.append(el("p","Visuel à confirmer"));
           card.append(el("h3",r.title),el("small",r.family));
           if(r.dimensions)card.append(el("p",r.dimensions));
+          if(r.finishes?.length)card.append(el("small","Finitions au catalogue : "+r.finishes.join(", ")+" (photo du modèle)"));
           if(r.variants?.length) {
             const details=el("details"), summary=el("summary","Références et finitions du tarif");details.append(summary);
             for(const x of r.variants) details.append(el("p",[x.ref,x.finish,Number.isFinite(x.price)?x.price.toLocaleString("fr-FR",{style:"currency",currency:"EUR"})+" · tarif imprimé (HT/TTC à confirmer)":"Tarif non vérifié"].filter(Boolean).join(" · ")));
@@ -60,7 +68,7 @@
           card.append(links);grid.append(card);
         }
       }
-      families.onchange=()=>{updateCollections();render();};collections.onchange=render;search.oninput=render;updateCollections();render();search.focus();
+      families.onchange=collections.onchange=materials.onchange=()=>{updateFilters();render();};finishes.onchange=search.oninput=render;updateFilters();render();search.focus();
     } catch { status.textContent="Le catalogue Sanycces n’a pas pu être chargé. Fermez puis rouvrez le configurateur."; }
   }
   const api={open,filter,safeLink};
