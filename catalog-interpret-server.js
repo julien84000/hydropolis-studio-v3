@@ -31,7 +31,10 @@ function coversBasicTapQuery(query,localResult){
   if(!localResult.valid||!localResult.filters.type)return false;
   const normalized=query.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const grammar=/\b(je|veux|voudrais|cherche|recherche|souhaite|un|une|du|de|d|le|la|en|sur|pour|avec|et|style|finition|aspect|teinte|couleur|mitigeurs?|melangeurs?|thermostatique|lavabo|vasque|bain|douche|cuisine|mural|murale|mur|encastre|encastree|apparent|apparente|plage|laiton|dore|doree|chrome|nickel|inox|bronze|cuivre|noir|noire|blanc|blanche|brosse|brossee|mat|mate|poli|polie|patine|patinee|industriel|industrielle|classique|retro|vintage|minimaliste)\b/g;
-  return !normalized.replace(grammar,'').replace(/[\s.,;:!?ʼ'’«»()-]/g,'');
+  const technical=[];
+  if(localResult.filters.holes?.length===1)technical.push(/\b(?:[1-5]|un|une|deux|trois|quatre|cinq)\s*(?:trous?|percements?)\b/g,/\bmonotrou\b/g);
+  if(localResult.filters.outlets?.length===1)technical.push(/\b(?:[1-5]|un|une|deux|trois|quatre|cinq)\s*(?:sorties?|voies?)\b/g);
+  return !technical.reduce((q,re)=>q.replace(re,''),normalized).replace(grammar,'').replace(/[\s.,;:!?ʼ'’«»()-]/g,'');
 }
 
 function install(app,{requireAuth,env=process.env,fetchImpl=globalThis.fetch,now=Date.now,timeoutMs=2200}={}){

@@ -71,6 +71,8 @@ test('false rejection of basic brass request does not block; unknown constraints
  await withRoute(active,async()=>goodResponse(output({status:'unsupported'})),async post=>{
   const simple=await post({query:'je veux un mitigeur style industriel en laiton'});
   assert.deepEqual(await simple.json(),{source:'local'});
+  const withHoles=await post({query:'je veux un mitigeur style industriel 3 trous en laiton'});
+  assert.deepEqual(await withHoles.json(),{source:'local'});
   const specific=await post({query:'je veux un mitigeur style industriel en laiton avec éclairage intégré'});
   assert.deepEqual(await specific.json(),{source:'groq',status:'unsupported',filters:{}});
  });
