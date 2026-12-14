@@ -6973,7 +6973,13 @@
       "manufacturerTitle": "Bandeja corcho · Oasis soap tray",
       "source": "https://sanycces.es/en/product/bandeja-corcho/",
       "image": "https://sanycces.es/wp-content/uploads/2024/10/1Kk5MkmfH7_GD9yt0MzZSPDbUefv0UfnJ.jpg",
-      "documents": [],
+      "documents": [
+        {
+          "label": "Plan coté",
+          "href": "https://sanycces.es/wp-content/uploads/2024/11/LV302ACC01-OASIS-JABONERA-LAVABO_CAT.png",
+          "servedFromProductPage": true
+        }
+      ],
       "materials": [
         "Liège"
       ],
