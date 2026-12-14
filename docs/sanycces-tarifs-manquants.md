@@ -36,3 +36,17 @@ Les identifiants de familles imprimés dans les titres de PDF ne sont pas des r�
 
 - « Lien technique » signifie que le lien a été relevé sur la fiche du modèle ; cela ne signifie pas que le PDF complet a été vérifié ou que chacune des variantes figure dedans. Les 33 cartes de la catégorie Vasques ont désormais un lien direct.
 - Un tarif « reçu » n'implique pas que toutes les combinaisons d'options soient commercialisables. Vérifier chaque code, unité, prix et axes d’option sur une même source.
+
+## Derniers documents à vérifier
+
+**253 modèles sur 262** ont au moins un document fabricant référencé après récupération de 121 associations supplémentaires, dont un plan coté Oasis. Le marquage incomplet ne bloque pas la consultation du fabricant. Modèles restants sans lien technique distinct :
+
+- Robinetterie : [Loop · Flexible hose](https://sanycces.es/en/product/grey-silicone-flexible-hose/) (`grey-silicone-flexible-hose`)
+- Bâtis-supports et accessoires WC : [Soundproofing for WC · sanitaire](https://sanycces.es/en/product/soundproofing-for-wc/) (`soundproofing-for-wc`)
+- Bâtis-supports et accessoires WC : [Drain elbow S shape for WC · sanitaire](https://sanycces.es/en/product/drain-elbow-s-shape-for-wc/) (`drain-elbow-s-shape-for-wc`)
+- Bâtis-supports et accessoires WC : [90º Drain elbow · sanitaire](https://sanycces.es/en/product/90o-drain-elbow/) (`90o-drain-elbow`)
+- Accessoires : [Cuadra Joy · Cuadra soap tray](https://sanycces.es/en/product/cuadra-joy-2/) (`cuadra-joy-2`)
+- Robinetterie : [Loop · Flexible hose](https://sanycces.es/en/product/black-matt-silicone-shower-hose/) (`black-matt-silicone-shower-hose`)
+- Accessoires : [Circo Joy · Circo soap tray](https://sanycces.es/en/product/circo-joy-2/) (`circo-joy-2`)
+- Receveurs de douche : [Shower trays](https://sanycces.es/en/product/61453/) (`61453`)
+- Divers : [Article à identifier](https://sanycces.es/en/product/54188/) (`54188`)
