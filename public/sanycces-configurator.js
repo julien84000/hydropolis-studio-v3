@@ -199,7 +199,7 @@
     if (!source) source=fetch("/sanycces-catalogue.json").then(r=>{if(!r.ok)throw Error("catalogue");return r.json();}).catch(error=>{source=null;throw error;});
     return source;
   }
-  const illustratedOptions={"oasis-free-standing-semi-pedestal":"/sanycces-options/oasis-semitotem-options.json"};
+  const illustratedOptions={"oasis-free-standing-semi-pedestal":"/sanycces-options/oasis-semitotem-options.json",calma:"/sanycces-options/calma-options.json"};
   const optionLoads=new Map();
   function loadIllustratedOptions(modelId){
     const path=illustratedOptions[modelId];
