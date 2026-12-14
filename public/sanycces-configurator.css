@@ -99,3 +99,20 @@
 .sanycces-option-tile>span{padding-left:22px}
 .sanycces-custom-colors label:not([hidden]){display:grid;gap:4px;margin:6px 0}.sanycces-custom-colors input{min-height:36px;width:100%}
 .sanycces-option-total{font-weight:650;margin-block:12px}.sanycces-option-box>button{padding:9px 13px}
+.sanycces-config .sanycces-option-grid {max-height:none;overflow:visible}
+.sanycces-config .sanycces-option-group {margin-inline:0}
+.sanycces-config .sanycces-option-tile[data-disabled=true] {opacity:1;background:#eaece6;border-color:#cdd3c8;color:#404b42}
+.sanycces-config .sanycces-option-tile .sanycces-option-hint {margin-top:3px;color:#364439;font-weight:650}
+.sanycces-config .sanycces-option-box .sanycces-option-compat-action {display:block;margin:.65rem 0 0;background:#fff;border-color:#405e4e;color:#253b2d;font-weight:650}
+.sanycces-config .sanycces-option-footer {
+ position:sticky;bottom:0;z-index:1;display:grid;grid-template-columns:1fr;gap:.45rem;
+ padding:12px;margin-top:12px;background:#f6f7f0;border:1px solid #bec7b7;
+ border-radius:10px;box-shadow:0 -4px 14px #2b3c2416;
+}
+.sanycces-config .sanycces-info .sanycces-option-footer .sanycces-option-total {margin:0;color:#26382d;font-weight:700}
+.sanycces-config .sanycces-info .sanycces-option-footer button.sanycces-option-cta {
+ background:#294c39;color:#fff;border:1px solid #294c39;min-height:44px;width:100%;font-weight:750;border-radius:7px;
+}
+.sanycces-config .sanycces-info .sanycces-option-footer button.sanycces-option-cta:disabled {
+ background:#dce4d9;color:#344c3c;border-color:#90a68e;opacity:1;cursor:not-allowed;
+}
