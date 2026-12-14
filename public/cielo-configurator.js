@@ -21,10 +21,10 @@
  };
  function pid(s){const u=official(s);return u?new URL(u).pathname.match(/\/(\d+)\/?$/)?.[1]||'':'';}
  function exactDoc(u,ref){const s=official(u,'pdf');return s&&decodeURIComponent(new URL(s).pathname.split('/').pop()).toUpperCase()===ref.toUpperCase()+'.PDF'?s:'';}
- function visualSeed(data, cardsByType={}){
+ function visualSeed(data, cardsByType={}, supplemental=[]){
   const types=new Map((data.types||[]).filter(t=>Number.isInteger(t.id)&&official(t.url)).map(t=>[t.id,{...t,image:official(t.image,'image')}]));
   const collections=(data.collections||[]).filter(c=>official(c.url)&&clean(c.label)).map(c=>({...c,image:official(c.image,'image'),id:pid(c.url)}));
-  const evidence=new Map((data.shuiComfort?.codeEvidence||[]).filter(e=>pid(e.url)&&Array.isArray(e.refs)).map(e=>[pid(e.url),e]));
+  const evidence=new Map([...(data.shuiComfort?.codeEvidence||[]), ...supplemental].filter(e=>pid(e.url)&&Array.isArray(e.refs)).map(e=>[pid(e.url),e]));
   const srcCollection=pid(data.shuiComfort?.source),rows=new Map();
   function add(p,type,collectionId){
    const id=pid(p.url);if(!id)return;
@@ -91,9 +91,9 @@
   return api;
  }
  const eur=cents=>Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(cents/100);
- function open(data,cardsByType,book){
+ function open(data,cardsByType,book,supplemental){
   document.querySelector('#cielo-configurator')?.close();
-  const api=joinPrices(visualSeed(data,cardsByType),book),d=el('dialog','','cielo-catalogue');d.id='cielo-configurator';d.setAttribute('aria-labelledby','cielo-title');
+  const api=joinPrices(visualSeed(data,cardsByType,supplemental),book),d=el('dialog','','cielo-catalogue');d.id='cielo-configurator';d.setAttribute('aria-labelledby','cielo-title');
   const top=el('header','','cielo-header'),title=el('h2','Catalogue Ceramica Cielo'),close=el('button','Fermer');title.id='cielo-title';
   close.type='button';close.onclick=()=>d.close();top.append(title,close);d.append(top);
   const modes=el('div','','cielo-modes'),byCollection=el('button','Par collection'),byType=el('button','Par type de produit');

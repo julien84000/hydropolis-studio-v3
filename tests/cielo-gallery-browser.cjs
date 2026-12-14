@@ -3,10 +3,17 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const cards=require('../public/cielo-cards-by-type.json'), seed=require('../public/cielo-evidence-seed.json');
 const api=require('../public/cielo-configurator');
 const d=api.visualSeed(seed,cards);
+const supplemental=require('../public/cielo-model-codes-extra.json');
+const extra=api.visualSeed(seed,cards,supplemental);
+assert.equal(extra.rows.filter(p=>p.refs.length).length,40);
+const itaca=extra.rows.find(p=>p.id==='343');
+assert.deepEqual(itaca.refs,['ITLAO','ITLAOTR']);
+assert.ok(itaca.docs.includes('https://img.ceramicacielo.it/prodotti-pdf/ITLAO.pdf'));
+
 const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib');
 const source=JSON.parse(zlib.gunzipSync(fs.readFileSync(path.resolve(__dirname,'../public/cielo-public-prices.json.gz'))));
 assert.equal(source.rows.length,10416);
-const merged=api.joinPrices(api.visualSeed(seed,cards),source);
+const merged=api.joinPrices(api.visualSeed(seed,cards,supplemental),source);
 assert.equal(merged.rows.reduce((n,r)=>n+r.tariffs.length,0),10416);
 assert.equal(merged.rows.flatMap(x=>x.tariffs).filter(x=>x.pricingStatus==='needs-review').length,13);
 const book={...source,rows:source.rows.filter(r=>r.reference==='SHCOLAT40')};
