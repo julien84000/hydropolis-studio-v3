@@ -4003,19 +4003,20 @@ function renderMarginDashboard(){
   }
   const f=projectFinancials();
   const k=$("#marginKpis");
+  const clouSeparate=makers.includes("Clou");
   if(k) k.innerHTML=`
     <div class="margin-kpi"><span>Tarif public projet</span><strong>${euro(f.list)} HT</strong></div>
     <div class="margin-kpi"><span>Vente produits après remises</span><strong>${euro(f.productsNet)} HT</strong><small>Remise globale + éventuelles remises article</small></div>
     <div class="margin-kpi"><span>Frais de port facturés</span><strong>${euro(f.shipping)} HT</strong><small>Ajoutés au devis</small></div>
     <div class="margin-kpi"><span>Port fournisseur</span><strong>${euro(f.supplierShipping)} HT</strong><small>${f.negotiatedSupplierShipping?`${euro(f.negotiatedSupplierShipping)} HT de port négocié déduit de la marge · `:""}${f.recorSupplierShipping?`${euro(f.recorSupplierShipping)} HT Recor · `:""}port manuel séparé</small></div>
-    <div class="margin-kpi"><span>Coût d'achat produits</span><strong>${f.marazziMissingCosts?"Non calculé":euro(f.purchaseProducts)+" HT"}</strong></div>
-    <div class="margin-kpi highlight"><span>Marge brute après port fournisseur automatique</span><strong>${f.marazziMissingCosts?"Non calculée":euro(f.margin)+" HT"}</strong>${f.marazziMissingCosts?"":`<small>Taux de marque ${f.marginOnSales.toLocaleString("fr-FR",{maximumFractionDigits:1})}% · taux de marge ${f.marginOnCost.toLocaleString("fr-FR",{maximumFractionDigits:1})}%</small>`}</div>`;
+    <div class="margin-kpi"><span>Coût d'achat produits</span><strong>${(f.marazziMissingCosts||clouSeparate)?"Non calculé ici":euro(f.purchaseProducts)+" HT"}</strong></div>
+    <div class="margin-kpi highlight"><span>Marge brute après port fournisseur automatique</span><strong>${(f.marazziMissingCosts||clouSeparate)?"Non calculée ici":euro(f.margin)+" HT"}</strong>${(f.marazziMissingCosts||clouSeparate)?"":`<small>Taux de marque ${f.marginOnSales.toLocaleString("fr-FR",{maximumFractionDigits:1})}% · taux de marge ${f.marginOnCost.toLocaleString("fr-FR",{maximumFractionDigits:1})}%</small>`}</div>`;
 
   renderTileFreight(f.tileTransport);
   renderClouPurchaseEstimate();
   const warn=$("#marginWarning");
   if(warn){
-    const missing=makers.filter(m=>m!=="Marazzi"&&supplierDiscountRate(m)===0);
+    const missing=makers.filter(m=>m!=="Clou"&&m!=="Marazzi"&&supplierDiscountRate(m)===0);
     const radawayPending=(state.selected||[]).filter(p=>p?.manufacturer==='Radaway'&&p.radawayPendingQuote).length;
     warn.innerHTML=(missing.length?`<b>À compléter :</b> remise fournisseur non renseignée pour ${missing.join(", ")}. `:"")+
       (f.negotiatedFreight.naxaniFreightPending?`<b>Port Naxani à confirmer :</b> le mémo indique simultanément « franco 1 000 € » et « si &gt; 1 000 € : 55 €/65 € ». Le miroir seul est indiqué à 75 €. Aucun port Naxani automatique calculé. `:""); 
@@ -4039,8 +4040,8 @@ function renderMarginDashboard(){
       const carrier=f.negotiatedFreight.byManufacturer?.[m]?.freightHT||0;
       const mg=sale-cost-carrier;
       const tm=sale?mg/sale*100:0;
-      const pending=m==="Marazzi"&&ps.some(p=>marazziNet(p)===null);
-      const purchaseLabel=m==="Marazzi"?"Net par référence":isFlorimManufacturer(m)&&new Set(ps.map(purchaseDiscountFor)).size>1?[...new Set(ps.map(purchaseDiscountFor))].sort((a,b)=>a-b).map(r=>r+" %").join(" / "):isFlorimManufacturer(m)?(ps[0]?purchaseDiscountFor(ps[0]):supplierDiscountRate(m))+" %":m==="Hotbath"?`${supplierDiscountRate(m).toLocaleString("fr-FR",{maximumFractionDigits:1})}% · Archie 55%`:m==="Recor"?"Net fourni · coeff. public 2,6":`${supplierDiscountRate(m).toLocaleString("fr-FR",{maximumFractionDigits:1})}%`;
+      const pending=m==="Clou"||(m==="Marazzi"&&ps.some(p=>marazziNet(p)===null));
+      const purchaseLabel=m==="Clou"?"Estimation privée séparée":m==="Marazzi"?"Net par référence":isFlorimManufacturer(m)&&new Set(ps.map(purchaseDiscountFor)).size>1?[...new Set(ps.map(purchaseDiscountFor))].sort((a,b)=>a-b).map(r=>r+" %").join(" / "):isFlorimManufacturer(m)?(ps[0]?purchaseDiscountFor(ps[0]):supplierDiscountRate(m))+" %":m==="Hotbath"?`${supplierDiscountRate(m).toLocaleString("fr-FR",{maximumFractionDigits:1})}% · Archie 55%`:m==="Recor"?"Net fourni · coeff. public 2,6":`${supplierDiscountRate(m).toLocaleString("fr-FR",{maximumFractionDigits:1})}%`;
       return `<tr><td>${m}</td><td>${qty}</td><td>${euro(list)}</td><td>${purchaseLabel}</td><td>${pending?"—":euro(cost+carrier)}</td><td>${euro(sale)}</td><td class="${mg<0?"negative":""}">${pending?"—":`${euro(mg)} <small>${tm.toLocaleString("fr-FR",{maximumFractionDigits:1})}%</small>`}</td></tr>`;
     }).join("");
     detail.innerHTML=makers.length?`<div class="margin-table-wrap"><table class="margin-table"><thead><tr><th>Fabricant</th><th>Qté</th><th>Tarif HT</th><th>Remise achat</th><th>Coût HT</th><th>Vente nette HT</th><th>Marge brute</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="margin-empty">Aucun produit sélectionné.</div>`;
