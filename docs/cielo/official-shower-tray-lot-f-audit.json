@@ -1,0 +1,43 @@
+{
+  "scope": "Receveurs de douche du tarif fabricant 2025, modèle illustratif, jamais finition exacte.",
+  "method": "A unique printed code and one matching raster manufacturer render in the same tariff row. For technical sheets the same exact code is printed in the official downloadable PDF. No page-level or family-image sharing accepted. All new local WEBP assets visually checked.",
+  "sheets": {
+    "Infinito New": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf",
+    "Sessanta": "https://img.ceramicacielo.it/prodotti-pdf/PD6.pdf"
+  },
+  "byCollection": {
+    "Infinito New": {
+      "tariffKeys": 16,
+      "tariffLines": 351,
+      "modelIllustrated": 15,
+      "illustratedRows": 330
+    },
+    "Sessanta": {
+      "tariffKeys": 10,
+      "tariffLines": 180,
+      "modelIllustrated": 10,
+      "illustratedRows": 180,
+      "priorModelIllustrated": "PDCI690"
+    },
+    "Venticinque": {
+      "tariffKeys": 70,
+      "tariffLines": 210,
+      "modelIllustrated": 0,
+      "reason": "The same manufacturer raster is used for 19 models or 14 models on PDF pages 643/644. This is not exact dimensional evidence. The body of its technical sheet prints PDR70100 in place of tariff PDR10070, so no automatic alias."
+    }
+  },
+  "checks": {
+    "globalKeysBefore": 208,
+    "globalKeysAfter": 232,
+    "showerKeys": 25,
+    "showerLines": 510,
+    "newKeys": 24,
+    "newLines": 492,
+    "globalLinesBefore": 3339,
+    "globalLinesAfter": 3831,
+    "rawTotal": 10416,
+    "eligibleRows": 10403
+  },
+  "manifestType": "17 – Receveurs de douche",
+  "limitations": "Work done without Firecrawl. Technical files are grouped but all these associated references are explicitly printed inside. Prices and finish colors not altered. No publication."
+}

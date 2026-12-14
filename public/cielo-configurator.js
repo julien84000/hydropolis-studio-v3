@@ -92,8 +92,17 @@
     c={id:'xls-'+norm(rec.collection),label:rec.collection,tariffOnly:true};
     api.collections.push(c);
    }
+   const modelPhoto=photos.get(k);
+   // Manufacturer price-list render + exact article printed in the official series sheet.
+   // Keep the PDF-backed gallery reachable by type as well as by its exact tariff collection.
+   const isVerifiedTray=modelPhoto?.typeId===17&&(
+    (norm(rec.collection)==='infinito new'&&/^PD3N\d{4,5}$/.test(rec.reference))||
+    (norm(rec.collection)==='sessanta'&&/^PD(?:6\d{4,5}|CI690)$/.test(rec.reference)));
+   const expectedTraySheet=norm(rec.collection)==='sessanta'?'https://img.ceramicacielo.it/prodotti-pdf/PD6.pdf':'https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf';
+   const traySheet=isVerifiedTray&&official(modelPhoto.technicalSheet,'pdf')===expectedTraySheet?expectedTraySheet:'';
    api.rows.push({id:'tarif-'+k,refs:[rec.reference],label:rec.designation||rec.reference,
-    collectionIds:[c.id],typeIds:[],url:'',image:photos.get(k)?.image||'',docs:[],tariffs,gallery:[],modelPhoto:photos.get(k)});
+    collectionIds:[c.id],typeIds:isVerifiedTray?[17]:[],url:'',image:modelPhoto?.image||'',
+    docs:traySheet?[traySheet]:[],tariffs,gallery:[],modelPhoto});
   }
   return api;
  }

@@ -1312,7 +1312,9 @@
       144.49,
       87.13,
       180.57
-    ]
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD6.pdf"
   },
   {
     "reference": "ORBLM",
@@ -1343,5 +1345,413 @@
       69.42,
       175.59
     ]
+  },
+  {
+    "reference": "PD3N7090",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n7090.webp",
+    "pdfPage": 625,
+    "printedPage": 624,
+    "match": "model-only",
+    "pdfXref": 2818,
+    "pdfBbox": [
+      32.45,
+      152.83,
+      107.83,
+      186.75
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD3N70100",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n70100.webp",
+    "pdfPage": 625,
+    "printedPage": 624,
+    "match": "model-only",
+    "pdfXref": 2819,
+    "pdfBbox": [
+      33.11,
+      273.79,
+      108.55,
+      309.45
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD3N70120",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n70120.webp",
+    "pdfPage": 625,
+    "printedPage": 624,
+    "match": "model-only",
+    "pdfXref": 2820,
+    "pdfBbox": [
+      32.75,
+      393.79,
+      122.71,
+      433.65
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD3N70140",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n70140.webp",
+    "pdfPage": 626,
+    "printedPage": 625,
+    "match": "model-only",
+    "pdfXref": 2824,
+    "pdfBbox": [
+      32.45,
+      134.41,
+      125.95,
+      180.45
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD3N70170",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n70170.webp",
+    "pdfPage": 626,
+    "printedPage": 625,
+    "match": "model-only",
+    "pdfXref": 2825,
+    "pdfBbox": [
+      30.65,
+      256.81,
+      134.53,
+      305.49
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD3N80100",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n80100.webp",
+    "pdfPage": 627,
+    "printedPage": 626,
+    "match": "model-only",
+    "pdfXref": 2829,
+    "pdfBbox": [
+      33.11,
+      176.23,
+      108.55,
+      217.23
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD3N80120",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n80120.webp",
+    "pdfPage": 627,
+    "printedPage": 626,
+    "match": "model-only",
+    "pdfXref": 2830,
+    "pdfBbox": [
+      33.83,
+      326.23,
+      125.59,
+      367.29
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD3N80140",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n80140.webp",
+    "pdfPage": 627,
+    "printedPage": 626,
+    "match": "model-only",
+    "pdfXref": 2831,
+    "pdfBbox": [
+      32.81,
+      452.05,
+      128.41,
+      504.93
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD3N80160",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n80160.webp",
+    "pdfPage": 628,
+    "printedPage": 627,
+    "match": "model-only",
+    "pdfXref": 2835,
+    "pdfBbox": [
+      34.07,
+      167.95,
+      137.95,
+      220.83
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD3N80180",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n80180.webp",
+    "pdfPage": 628,
+    "printedPage": 627,
+    "match": "model-only",
+    "pdfXref": 2836,
+    "pdfBbox": [
+      30.89,
+      297.07,
+      135.85,
+      349.59
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD3N90100",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n90100.webp",
+    "pdfPage": 629,
+    "printedPage": 628,
+    "match": "model-only",
+    "pdfXref": 2841,
+    "pdfBbox": [
+      33.23,
+      140.89,
+      108.85,
+      182.01
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD3N90120",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n90120.webp",
+    "pdfPage": 629,
+    "printedPage": 628,
+    "match": "model-only",
+    "pdfXref": 2840,
+    "pdfBbox": [
+      32.69,
+      254.41,
+      126.49,
+      295.41
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD3N90140",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n90140.webp",
+    "pdfPage": 629,
+    "printedPage": 628,
+    "match": "model-only",
+    "pdfXref": 2842,
+    "pdfBbox": [
+      33.77,
+      363.67,
+      129.37,
+      410.31
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD3N90160",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n90160.webp",
+    "pdfPage": 629,
+    "printedPage": 628,
+    "match": "model-only",
+    "pdfXref": 2843,
+    "pdfBbox": [
+      33.65,
+      473.35,
+      134.59,
+      525.93
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD3N90180",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n90180.webp",
+    "pdfPage": 630,
+    "printedPage": 629,
+    "match": "model-only",
+    "pdfXref": 2847,
+    "pdfBbox": [
+      33.23,
+      130.93,
+      139.15,
+      183.63
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD68080",
+    "collection": "Sessanta",
+    "image": "/cielo-pdf-models/pd68080.webp",
+    "pdfPage": 635,
+    "printedPage": 634,
+    "match": "model-only",
+    "pdfXref": 2868,
+    "pdfBbox": [
+      22.01,
+      228.01,
+      87.37,
+      264.21
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD6.pdf"
+  },
+  {
+    "reference": "PD69090",
+    "collection": "Sessanta",
+    "image": "/cielo-pdf-models/pd69090.webp",
+    "pdfPage": 635,
+    "printedPage": 634,
+    "match": "model-only",
+    "pdfXref": 2869,
+    "pdfBbox": [
+      18.05,
+      306.61,
+      90.55,
+      345.87
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD6.pdf"
+  },
+  {
+    "reference": "PD67290",
+    "collection": "Sessanta",
+    "image": "/cielo-pdf-models/pd67290.webp",
+    "pdfPage": 635,
+    "printedPage": 634,
+    "match": "model-only",
+    "pdfXref": 2870,
+    "pdfBbox": [
+      18.05,
+      387.61,
+      90.55,
+      426.87
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD6.pdf"
+  },
+  {
+    "reference": "PD670100",
+    "collection": "Sessanta",
+    "image": "/cielo-pdf-models/pd670100.webp",
+    "pdfPage": 635,
+    "printedPage": 634,
+    "match": "model-only",
+    "pdfXref": 2871,
+    "pdfBbox": [
+      18.05,
+      463.69,
+      90.55,
+      503.01
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD6.pdf"
+  },
+  {
+    "reference": "PD680100",
+    "collection": "Sessanta",
+    "image": "/cielo-pdf-models/pd680100.webp",
+    "pdfPage": 635,
+    "printedPage": 634,
+    "match": "model-only",
+    "pdfXref": 2872,
+    "pdfBbox": [
+      18.05,
+      539.47,
+      90.55,
+      578.73
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD6.pdf"
+  },
+  {
+    "reference": "PD670120",
+    "collection": "Sessanta",
+    "image": "/cielo-pdf-models/pd670120.webp",
+    "pdfPage": 636,
+    "printedPage": 635,
+    "match": "model-only",
+    "pdfXref": 2879,
+    "pdfBbox": [
+      25.85,
+      147.61,
+      98.35,
+      183.69
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD6.pdf"
+  },
+  {
+    "reference": "PD680120",
+    "collection": "Sessanta",
+    "image": "/cielo-pdf-models/pd680120.webp",
+    "pdfPage": 636,
+    "printedPage": 635,
+    "match": "model-only",
+    "pdfXref": 2880,
+    "pdfBbox": [
+      25.79,
+      225.79,
+      98.41,
+      262.05
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD6.pdf"
+  },
+  {
+    "reference": "PD670140",
+    "collection": "Sessanta",
+    "image": "/cielo-pdf-models/pd670140.webp",
+    "pdfPage": 636,
+    "printedPage": 635,
+    "match": "model-only",
+    "pdfXref": 2881,
+    "pdfBbox": [
+      25.79,
+      304.45,
+      98.41,
+      340.71
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD6.pdf"
+  },
+  {
+    "reference": "PD680140",
+    "collection": "Sessanta",
+    "image": "/cielo-pdf-models/pd680140.webp",
+    "pdfPage": 636,
+    "printedPage": 635,
+    "match": "model-only",
+    "pdfXref": 2882,
+    "pdfBbox": [
+      25.79,
+      385.57,
+      98.41,
+      421.83
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD6.pdf"
   }
 ]
