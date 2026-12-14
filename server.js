@@ -603,6 +603,7 @@ require("./41zero42-price-server").installPurchaseConditions(app,{requireAuth});
 require("./florim-price-server").install(app,{requireAuth});
 require("./marazzi-price-server").install(app,{requireAuth});
 require("./clou-purchase-server").install(app,{requireAuth,requireAdmin});
+require("./whitebirk-purchase-server").install(app,{requireAuth,requireAdmin});
 require("./clou-media-server").install(app,{requireAuth,axios,limit:requestLimit(24,60*1000,"clou-media")});
 require("./tile-freight-server").install(app,{requireAuth});
 require("./alpi-private-server").install(app,{requireAuth,requireAdmin,pgPool,dataDir:HYDRO_DATA_DIR,production:process.env.NODE_ENV==="production" || !!process.env.RENDER});

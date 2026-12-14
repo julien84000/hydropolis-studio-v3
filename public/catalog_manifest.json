@@ -1,6 +1,11 @@
 {
-  "total": 139536,
+  "total": 139561,
   "chunks": [
+    {
+      "file": "catalog_whitebirk.json",
+      "label": "Whitebirk · Tarif public Hydropolis 2026",
+      "count": 25
+    },
     {
       "file": "clou/catalog-5.json",
       "label": "Clou · Tarif public 2027 (5/5)",
