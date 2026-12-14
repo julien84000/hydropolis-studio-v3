@@ -1,0 +1,3 @@
+# Vasque Tempo Ø40 × 90 cm
+
+BASINS_E_2026.pdf page physique 57, folios 112–113, 35 lignes illustrées et tarifées : 7 variantes de vasque, 21 ensembles cordon/fermoir à 165 € HT, 3 bondes et 4 options de plomberie. Les miniatures de cordons rapprochent deux échantillons exacts du catalogue ; ce n’est pas une simulation de la vasque. Un seul cordon et une seule bonde. Le bac douille bicolore LV352D4090CMB, bien que présent au tarif, ne peut pas être chiffré ici avant gestion de deux codes RAL/NCS distincts. Aucune option appliquée à la baignoire Tempo par analogie. Exemple test : 1 540 + 165 + 66 = 1 771 € HT. Chromium ordinateur/mobile et tests de régression réussis, non déployé.

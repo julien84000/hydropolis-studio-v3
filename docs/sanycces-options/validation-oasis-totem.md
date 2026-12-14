@@ -1,0 +1,3 @@
+# Oasis Totem
+
+Tarif BASINS_E_2026.pdf page PDF 54, folios imprimés 106–107. 30 références chiffrées : six vasques de 43 × 43 × 13 cm, 21 piédestaux PILV, trois accessoires de ces folios. Bonde incluse. Pas de SOLIDMEC ou ACCLV003 ni de semi-piédestal SPILV repris de la page voisine. Prix publics HT uniquement. Miniatures du fabricant découpées de la page exacte. Les finitions ColorMateria demandent un code RAL/NCS et ne sont pas simulées. L’ensemble témoin blanc mat 462 € HT, piédestal noyer américain 1 650 € HT et plateau liège 55 € HT : 2 167 € HT. Ce lot est indépendant de la première publication Calma/Semitotem et ne doit pas être fusionné avant ses tests et l’autorisation de mise en ligne.
