@@ -1753,5 +1753,515 @@
     ],
     "typeId": 17,
     "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD6.pdf"
+  },
+  {
+    "reference": "PAA",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/paa.webp",
+    "pdfPage": 57,
+    "printedPage": 56,
+    "match": "model-only",
+    "pdfXref": 3766,
+    "pdfBbox": [
+      33.59,
+      514.27,
+      69.49,
+      554.79
+    ]
+  },
+  {
+    "reference": "508",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/508.webp",
+    "pdfPage": 57,
+    "printedPage": 56,
+    "match": "model-only",
+    "pdfXref": 3765,
+    "pdfBbox": [
+      27.59,
+      603.25,
+      63.91,
+      647.07
+    ]
+  },
+  {
+    "reference": "RSE2",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/rse2.webp",
+    "pdfPage": 61,
+    "printedPage": 60,
+    "match": "model-only",
+    "pdfXref": 3774,
+    "pdfBbox": [
+      47.45,
+      367.57,
+      87.49,
+      413.79
+    ]
+  },
+  {
+    "reference": "CRR",
+    "collection": "Otis",
+    "image": "/cielo-pdf-models/crr.webp",
+    "pdfPage": 61,
+    "printedPage": 60,
+    "match": "model-only",
+    "pdfXref": 3772,
+    "pdfBbox": [
+      21.17,
+      694.15,
+      114.73,
+      741.45
+    ]
+  },
+  {
+    "reference": "PROTIB",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/protib.webp",
+    "pdfPage": 79,
+    "printedPage": 78,
+    "match": "model-only",
+    "pdfXref": 3776,
+    "pdfBbox": [
+      28.97,
+      681.97,
+      68.41,
+      708.21
+    ]
+  },
+  {
+    "reference": "ITPILFREENM",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/itpilfreenm.webp",
+    "pdfPage": 84,
+    "printedPage": 83,
+    "match": "model-only",
+    "pdfXref": 3781,
+    "pdfBbox": [
+      41.21,
+      194.29,
+      84.73,
+      230.85
+    ]
+  },
+  {
+    "reference": "RSEN",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/rsen.webp",
+    "pdfPage": 105,
+    "printedPage": 104,
+    "match": "model-only",
+    "pdfXref": 3787,
+    "pdfBbox": [
+      45.65,
+      168.07,
+      85.81,
+      184.17
+    ]
+  },
+  {
+    "reference": "SISP",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/sisp.webp",
+    "pdfPage": 200,
+    "printedPage": 199,
+    "match": "model-only",
+    "pdfXref": 3820,
+    "pdfBbox": [
+      33.83,
+      545.59,
+      80.83,
+      565.77
+    ]
+  },
+  {
+    "reference": "SIFN",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/sifn.webp",
+    "pdfPage": 200,
+    "printedPage": 199,
+    "match": "model-only",
+    "pdfXref": 3819,
+    "pdfBbox": [
+      33.71,
+      572.53,
+      80.77,
+      592.71
+    ]
+  },
+  {
+    "reference": "SIFCM",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/sifcm.webp",
+    "pdfPage": 200,
+    "printedPage": 199,
+    "match": "model-only",
+    "pdfXref": 3816,
+    "pdfBbox": [
+      33.83,
+      600.61,
+      80.83,
+      620.85
+    ]
+  },
+  {
+    "reference": "SIFBR",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/sifbr.webp",
+    "pdfPage": 200,
+    "printedPage": 199,
+    "match": "model-only",
+    "pdfXref": 3818,
+    "pdfBbox": [
+      34.49,
+      630.37,
+      81.55,
+      650.55
+    ]
+  },
+  {
+    "reference": "COPCE",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/copce.webp",
+    "pdfPage": 291,
+    "printedPage": 290,
+    "match": "model-only",
+    "pdfXref": 3852,
+    "pdfBbox": [
+      33.65,
+      504.43,
+      64.27,
+      521.73
+    ]
+  },
+  {
+    "reference": "SIFTIB",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/siftib.webp",
+    "pdfPage": 442,
+    "printedPage": 441,
+    "match": "model-only",
+    "pdfXref": 1985,
+    "pdfBbox": [
+      35.81,
+      454.99,
+      76.81,
+      480.99
+    ]
+  },
+  {
+    "reference": "SHBA",
+    "collection": "Shui",
+    "image": "/cielo-pdf-models/shba.webp",
+    "pdfPage": 469,
+    "printedPage": 468,
+    "match": "model-only",
+    "pdfXref": 2154,
+    "pdfBbox": [
+      23.03,
+      110.17,
+      96.91,
+      155.91
+    ]
+  },
+  {
+    "reference": "SHBA40",
+    "collection": "Shui",
+    "image": "/cielo-pdf-models/shba40.webp",
+    "pdfPage": 469,
+    "printedPage": 468,
+    "match": "model-only",
+    "pdfXref": 2155,
+    "pdfBbox": [
+      20.27,
+      232.87,
+      94.15,
+      278.91
+    ]
+  },
+  {
+    "reference": "SHBA45",
+    "collection": "Shui",
+    "image": "/cielo-pdf-models/shba45.webp",
+    "pdfPage": 469,
+    "printedPage": 468,
+    "match": "model-only",
+    "pdfXref": 2156,
+    "pdfBbox": [
+      28.07,
+      347.95,
+      101.95,
+      393.75
+    ]
+  },
+  {
+    "reference": "ACPSSAZ",
+    "collection": "Accessori",
+    "image": "/cielo-pdf-models/acpssaz.webp",
+    "pdfPage": 487,
+    "printedPage": 486,
+    "match": "model-only",
+    "pdfXref": 2234,
+    "pdfBbox": [
+      26.63,
+      259.69,
+      72.19,
+      387.75
+    ]
+  },
+  {
+    "reference": "CSB",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/csb.webp",
+    "pdfPage": 505,
+    "printedPage": 504,
+    "match": "model-only",
+    "pdfXref": 2350,
+    "pdfBbox": [
+      38.21,
+      570.31,
+      61.63,
+      607.95
+    ]
+  },
+  {
+    "reference": "CPVSHCOT",
+    "collection": "Shui Comfort",
+    "image": "/cielo-pdf-models/cpvshcot.webp",
+    "pdfPage": 541,
+    "printedPage": 540,
+    "match": "model-only",
+    "pdfXref": 2507,
+    "pdfBbox": [
+      29.87,
+      255.01,
+      91.81,
+      290.97
+    ]
+  },
+  {
+    "reference": "RPB",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/rpb.webp",
+    "pdfPage": 543,
+    "printedPage": 542,
+    "match": "model-only",
+    "pdfXref": 3880,
+    "pdfBbox": [
+      30.41,
+      488.29,
+      90.13,
+      524.49
+    ]
+  },
+  {
+    "reference": "RSE",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/rse.webp",
+    "pdfPage": 543,
+    "printedPage": 542,
+    "match": "model-only",
+    "pdfXref": 3879,
+    "pdfBbox": [
+      32.15,
+      591.91,
+      84.79,
+      614.19
+    ]
+  },
+  {
+    "reference": "CPVSM",
+    "collection": "Smile",
+    "image": "/cielo-pdf-models/cpvsm.webp",
+    "pdfPage": 569,
+    "printedPage": 568,
+    "match": "model-only",
+    "pdfXref": 3899,
+    "pdfBbox": [
+      29.93,
+      378.25,
+      95.65,
+      405.39
+    ]
+  },
+  {
+    "reference": "SHMECX",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/shmecx.webp",
+    "pdfPage": 570,
+    "printedPage": 569,
+    "match": "model-only",
+    "pdfXref": 2611,
+    "pdfBbox": [
+      29.27,
+      122.23,
+      60.61,
+      170.01
+    ]
+  },
+  {
+    "reference": "CPVEJTF",
+    "collection": "Enjoy",
+    "image": "/cielo-pdf-models/cpvejtf.webp",
+    "pdfPage": 595,
+    "printedPage": 594,
+    "match": "model-only",
+    "pdfXref": 3909,
+    "pdfBbox": [
+      35.81,
+      282.13,
+      83.71,
+      319.41
+    ]
+  },
+  {
+    "reference": "CPVEJT",
+    "collection": "Enjoy",
+    "image": "/cielo-pdf-models/cpvejt.webp",
+    "pdfPage": 599,
+    "printedPage": 598,
+    "match": "model-only",
+    "pdfXref": 2717,
+    "pdfBbox": [
+      35.57,
+      254.11,
+      94.75,
+      275.49
+    ]
+  },
+  {
+    "reference": "CPVEJNEWF",
+    "collection": "Enjoy",
+    "image": "/cielo-pdf-models/cpvejnewf.webp",
+    "pdfPage": 599,
+    "printedPage": 598,
+    "match": "model-only",
+    "pdfXref": 2718,
+    "pdfBbox": [
+      34.61,
+      418.03,
+      83.23,
+      464.55
+    ]
+  },
+  {
+    "reference": "SIFR",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/sifr.webp",
+    "pdfPage": 607,
+    "printedPage": 606,
+    "match": "model-only",
+    "pdfXref": 2747,
+    "pdfBbox": [
+      34.19,
+      260.11,
+      78.01,
+      293.01
+    ]
+  },
+  {
+    "reference": "CPVLGT",
+    "collection": "Le Giare",
+    "image": "/cielo-pdf-models/cpvlgt.webp",
+    "pdfPage": 613,
+    "printedPage": 612,
+    "match": "model-only",
+    "pdfXref": 3911,
+    "pdfBbox": [
+      33.59,
+      262.21,
+      87.61,
+      293.61
+    ]
+  },
+  {
+    "reference": "CSBST",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/csbst.webp",
+    "pdfPage": 662,
+    "printedPage": 661,
+    "match": "model-only",
+    "pdfXref": 2995,
+    "pdfBbox": [
+      36,
+      408.01,
+      79.41,
+      450.21
+    ]
+  },
+  {
+    "reference": "REAN",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/rean.webp",
+    "pdfPage": 662,
+    "printedPage": 661,
+    "match": "model-only",
+    "pdfXref": 2997,
+    "pdfBbox": [
+      40.01,
+      668.77,
+      76.09,
+      686.85
+    ]
+  },
+  {
+    "reference": "FISP",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/fisp.webp",
+    "pdfPage": 664,
+    "printedPage": 663,
+    "match": "model-only",
+    "pdfXref": 3009,
+    "pdfBbox": [
+      34.01,
+      197.29,
+      90.07,
+      232.53
+    ]
+  },
+  {
+    "reference": "52L",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/52l.webp",
+    "pdfPage": 664,
+    "printedPage": 663,
+    "match": "model-only",
+    "pdfXref": 3010,
+    "pdfBbox": [
+      33.72,
+      310.81,
+      92.29,
+      363.09
+    ]
+  },
+  {
+    "reference": "CIBELEL",
+    "collection": "Arcadia",
+    "image": "/cielo-pdf-models/cibelel.webp",
+    "pdfPage": 673,
+    "printedPage": 672,
+    "match": "model-only",
+    "pdfXref": 3042,
+    "pdfBbox": [
+      32.69,
+      331.99,
+      159.85,
+      416.43
+    ]
+  },
+  {
+    "reference": "SMMEC",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/smmec.webp",
+    "pdfPage": 687,
+    "printedPage": 686,
+    "match": "model-only",
+    "pdfXref": 3115,
+    "pdfBbox": [
+      28.01,
+      449.59,
+      66.49,
+      498.03
+    ]
   }
 ]
