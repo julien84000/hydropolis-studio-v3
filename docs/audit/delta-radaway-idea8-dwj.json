@@ -1,0 +1,363 @@
+{
+  "brand": "Radaway",
+  "model": "Idea 8 DWJ",
+  "source_catalogue": "https://www.radaway.pl/wp-content/uploads/catalog-sheets/cz/radaway-catalogue-sheet-idea-8-dwj.pdf",
+  "pages": "146–147 EN 2024–2025",
+  "tariff": "Tarif showroom JSON 02/02/2026, seules références et désignations vérifiées",
+  "metrics": {
+    "portes": 42,
+    "fixes": 7,
+    "extensions_confirmees": 2,
+    "extension_a_confirmer": 1,
+    "sur_mesure_hors_serie": 7,
+    "total_corrobore": 51
+  },
+  "rows": [
+    {
+      "maker": "10330520-01-01L",
+      "studio": "S-10330520-01-01L",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330520-54-01L",
+      "studio": "S-10330520-54-01L",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330520-99-01L",
+      "studio": "S-10330520-99-01L",
+      "kind": "porte"
+    },
+    {
+      "maker": "10350453-01-01",
+      "studio": "S-10350453-01-01",
+      "kind": "panneau_fixe"
+    },
+    {
+      "maker": "10330520-01-01R",
+      "studio": "S-10330520-01-01R",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330520-54-01R",
+      "studio": "S-10330520-54-01R",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330520-99-01R",
+      "studio": "S-10330520-99-01R",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330570-01-01L",
+      "studio": "S-10330570-01-01L",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330570-54-01L",
+      "studio": "S-10330570-54-01L",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330570-99-01L",
+      "studio": "S-10330570-99-01L",
+      "kind": "porte"
+    },
+    {
+      "maker": "10350503-01-01",
+      "studio": "S-10350503-01-01",
+      "kind": "panneau_fixe"
+    },
+    {
+      "maker": "10330570-01-01R",
+      "studio": "S-10330570-01-01R",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330570-54-01R",
+      "studio": "S-10330570-54-01R",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330570-99-01R",
+      "studio": "S-10330570-99-01R",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330620-01-01L",
+      "studio": "S-10330620-01-01L",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330620-54-01L",
+      "studio": "S-10330620-54-01L",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330620-99-01L",
+      "studio": "S-10330620-99-01L",
+      "kind": "porte"
+    },
+    {
+      "maker": "10350553-01-01",
+      "studio": "S-10350553-01-01",
+      "kind": "panneau_fixe"
+    },
+    {
+      "maker": "10330620-01-01R",
+      "studio": "S-10330620-01-01R",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330620-54-01R",
+      "studio": "S-10330620-54-01R",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330620-99-01R",
+      "studio": "S-10330620-99-01R",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330670-01-01L",
+      "studio": "S-10330670-01-01L",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330670-54-01L",
+      "studio": "S-10330670-54-01L",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330670-99-01L",
+      "studio": "S-10330670-99-01L",
+      "kind": "porte"
+    },
+    {
+      "maker": "10350603-01-01",
+      "studio": "S-10350603-01-01",
+      "kind": "panneau_fixe"
+    },
+    {
+      "maker": "10330670-01-01R",
+      "studio": "S-10330670-01-01R",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330670-54-01R",
+      "studio": "S-10330670-54-01R",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330670-99-01R",
+      "studio": "S-10330670-99-01R",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330720-01-01L",
+      "studio": "S-10330720-01-01L",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330720-54-01L",
+      "studio": "S-10330720-54-01L",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330720-99-01L",
+      "studio": "S-10330720-99-01L",
+      "kind": "porte"
+    },
+    {
+      "maker": "10350653-01-01",
+      "studio": "S-10350653-01-01",
+      "kind": "panneau_fixe"
+    },
+    {
+      "maker": "10330720-01-01R",
+      "studio": "S-10330720-01-01R",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330720-54-01R",
+      "studio": "S-10330720-54-01R",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330720-99-01R",
+      "studio": "S-10330720-99-01R",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330770-01-01L",
+      "studio": "S-10330770-01-01L",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330770-54-01L",
+      "studio": "S-10330770-54-01L",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330770-99-01L",
+      "studio": "S-10330770-99-01L",
+      "kind": "porte"
+    },
+    {
+      "maker": "10350703-01-01",
+      "studio": "S-10350703-01-01",
+      "kind": "panneau_fixe"
+    },
+    {
+      "maker": "10330770-01-01R",
+      "studio": "S-10330770-01-01R",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330770-54-01R",
+      "studio": "S-10330770-54-01R",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330770-99-01R",
+      "studio": "S-10330770-99-01R",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330820-01-01L",
+      "studio": "S-10330820-01-01L",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330820-54-01L",
+      "studio": "S-10330820-54-01L",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330820-99-01L",
+      "studio": "S-10330820-99-01L",
+      "kind": "porte"
+    },
+    {
+      "maker": "10350753-01-01",
+      "studio": "S-10350753-01-01",
+      "kind": "panneau_fixe"
+    },
+    {
+      "maker": "10330820-01-01R",
+      "studio": "S-10330820-01-01R",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330820-54-01R",
+      "studio": "S-10330820-54-01R",
+      "kind": "porte"
+    },
+    {
+      "maker": "10330820-99-01R",
+      "studio": "S-10330820-99-01R",
+      "kind": "porte"
+    }
+  ],
+  "assembly": [
+    {
+      "largeur_nominale_mm": 1000,
+      "niche_mm": [
+        987,
+        1012
+      ],
+      "hauteur_mm": 2005,
+      "porte_base": "10330520",
+      "panneau_studio": "S-10350453-01-01"
+    },
+    {
+      "largeur_nominale_mm": 1100,
+      "niche_mm": [
+        1087,
+        1112
+      ],
+      "hauteur_mm": 2005,
+      "porte_base": "10330570",
+      "panneau_studio": "S-10350503-01-01"
+    },
+    {
+      "largeur_nominale_mm": 1200,
+      "niche_mm": [
+        1187,
+        1212
+      ],
+      "hauteur_mm": 2005,
+      "porte_base": "10330620",
+      "panneau_studio": "S-10350553-01-01"
+    },
+    {
+      "largeur_nominale_mm": 1300,
+      "niche_mm": [
+        1287,
+        1312
+      ],
+      "hauteur_mm": 2005,
+      "porte_base": "10330670",
+      "panneau_studio": "S-10350603-01-01"
+    },
+    {
+      "largeur_nominale_mm": 1400,
+      "niche_mm": [
+        1387,
+        1412
+      ],
+      "hauteur_mm": 2005,
+      "porte_base": "10330720",
+      "panneau_studio": "S-10350653-01-01"
+    },
+    {
+      "largeur_nominale_mm": 1500,
+      "niche_mm": [
+        1487,
+        1512
+      ],
+      "hauteur_mm": 2005,
+      "porte_base": "10330770",
+      "panneau_studio": "S-10350703-01-01"
+    },
+    {
+      "largeur_nominale_mm": 1600,
+      "niche_mm": [
+        1587,
+        1612
+      ],
+      "hauteur_mm": 2005,
+      "porte_base": "10330820",
+      "panneau_studio": "S-10350753-01-01"
+    }
+  ],
+  "finishes": {
+    "54": "noir mat",
+    "99": "or brossé",
+    "01": "chrome"
+  },
+  "options": {
+    "extension_confirmees": [
+      "P01-ID8-001-01",
+      "P01-ID8-001-54"
+    ],
+    "montage": "Côté panneau frontal fixe seulement, +20 mm.",
+    "extension_conflict": "P01-ID8-001-99 est or brossé dans le tarif. La fiche DWJ anglaise répète 54 dans la colonne or brossé. Un autre document Radaway donne 99, mais pour Idea 8 KDJ+S1 : ne pas extrapoler à DWJ.",
+    "other": "Le fabricant prévoit les joints noirs à préciser sur commande, sans référence vérifiée ici.",
+    "custom_refs_unverified": [
+      "NT-10330820-01-01L",
+      "NT-10330820-01-01R",
+      "NT-10330820-54-01L",
+      "NT-10330820-54-01R",
+      "NT-10330820-99-01L",
+      "NT-10330820-99-01R",
+      "NT-10350753-01-01"
+    ]
+  },
+  "media": {
+    "exact_by_sku": 0,
+    "secondary": "Photo d’ambiance du modèle Idea 8 Black DWJ dans la fiche; ne prouve ni main ni largeur."
+  },
+  "document": "Plan technique du modèle et plages attestés, notice de montage et PDF affiché dans l’app non vérifiés.",
+  "limits": "Le préfixe S- vient du tarif; correspondance seulement après contrôle de la chaîne intégrale et du libellé Idea 8 dans le catalogue. Séparer Idea 6 DWJ, Idea Factory, et références préfixées NT-. Ne pas inférer un prix, une finition du panneau fixe ni un SKU pour l'ensemble."
+}
