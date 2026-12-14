@@ -1,0 +1,546 @@
+{
+  "brand": "Florim",
+  "collection": "SensiEtna",
+  "sources": {
+    "manufacturer": "https://www.florim.com/fr/produits/toutes-les-collections/sensietna",
+    "technical": "https://florim-cdn.thron.com/api/v1/content-delivery/shares/rf8vac/contents/fe2d39ea-1f8d-4532-a4e9-ecaaf1f28cae/pdf/CRE-SensiEtna-Catalogo-0925.pdf",
+    "technical_pages": "p.26–31 tableaux techniques, corroborés par le récapitulatif",
+    "studio_file": "public/catalog_florim.json.gz",
+    "studio_blob": "845d3b7cf50d192e3a22b465fde9cc6bde4a4470"
+  },
+  "counts": {
+    "manufacturer_skus": 48,
+    "studio_skus": 48,
+    "exact_match": 48,
+    "no_match": 0,
+    "image_with_same_code_filename": 16,
+    "image_with_conflicting_code_filename": 2,
+    "no_image_in_snapshot": 30,
+    "verified_exact_image_content": 0
+  },
+  "rows": [
+    {
+      "reference": "786055",
+      "variant": "BUGNATO",
+      "format_cm": "10X40",
+      "color": "AVORIO",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786056",
+      "variant": "BUGNATO",
+      "format_cm": "10X40",
+      "color": "OCRA",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786057",
+      "variant": "BUGNATO",
+      "format_cm": "10X40",
+      "color": "MATTONE",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786058",
+      "variant": "BUGNATO",
+      "format_cm": "10X40",
+      "color": "VERDE",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786059",
+      "variant": "BUGNATO",
+      "format_cm": "10X40",
+      "color": "BLU",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786060",
+      "variant": "BUGNATO",
+      "format_cm": "10X40",
+      "color": "CARBONE",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786061",
+      "variant": "BUGNATO",
+      "format_cm": "10X10",
+      "color": "AVORIO",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": true
+    },
+    {
+      "reference": "786062",
+      "variant": "BUGNATO",
+      "format_cm": "10X10",
+      "color": "OCRA",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": true
+    },
+    {
+      "reference": "786063",
+      "variant": "BUGNATO",
+      "format_cm": "10X10",
+      "color": "MATTONE",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": true
+    },
+    {
+      "reference": "786064",
+      "variant": "BUGNATO",
+      "format_cm": "10X10",
+      "color": "VERDE",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": true
+    },
+    {
+      "reference": "786065",
+      "variant": "BUGNATO",
+      "format_cm": "10X10",
+      "color": "BLU",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": true
+    },
+    {
+      "reference": "786066",
+      "variant": "BUGNATO",
+      "format_cm": "10X10",
+      "color": "CARBONE",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": true
+    },
+    {
+      "reference": "786067",
+      "variant": "BUGNATO",
+      "format_cm": "20X20",
+      "color": "AVORIO",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786068",
+      "variant": "BUGNATO",
+      "format_cm": "20X20",
+      "color": "OCRA",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786069",
+      "variant": "BUGNATO",
+      "format_cm": "20X20",
+      "color": "MATTONE",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786070",
+      "variant": "BUGNATO",
+      "format_cm": "20X20",
+      "color": "VERDE",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786071",
+      "variant": "BUGNATO",
+      "format_cm": "20X20",
+      "color": "BLU",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786072",
+      "variant": "BUGNATO",
+      "format_cm": "20X20",
+      "color": "CARBONE",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786073",
+      "variant": "RIGATINO",
+      "format_cm": "20X20",
+      "color": "AVORIO",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786074",
+      "variant": "RIGATINO",
+      "format_cm": "20X20",
+      "color": "OCRA",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786075",
+      "variant": "RIGATINO",
+      "format_cm": "20X20",
+      "color": "MATTONE",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786076",
+      "variant": "RIGATINO",
+      "format_cm": "20X20",
+      "color": "VERDE",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786077",
+      "variant": "RIGATINO",
+      "format_cm": "20X20",
+      "color": "BLU",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786078",
+      "variant": "RIGATINO",
+      "format_cm": "20X20",
+      "color": "CARBONE",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786079",
+      "variant": "RIGATINO",
+      "format_cm": "10X40",
+      "color": "AVORIO",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786080",
+      "variant": "RIGATINO",
+      "format_cm": "10X40",
+      "color": "OCRA",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786081",
+      "variant": "RIGATINO",
+      "format_cm": "10X40",
+      "color": "MATTONE",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786082",
+      "variant": "RIGATINO",
+      "format_cm": "10X40",
+      "color": "VERDE",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786083",
+      "variant": "RIGATINO",
+      "format_cm": "10X40",
+      "color": "BLU",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786084",
+      "variant": "RIGATINO",
+      "format_cm": "10X40",
+      "color": "CARBONE",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786085",
+      "variant": "RIGATINO",
+      "format_cm": "10X10",
+      "color": "AVORIO",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": true
+    },
+    {
+      "reference": "786086",
+      "variant": "RIGATINO",
+      "format_cm": "10X10",
+      "color": "OCRA",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": true
+    },
+    {
+      "reference": "786087",
+      "variant": "RIGATINO",
+      "format_cm": "10X10",
+      "color": "MATTONE",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": true
+    },
+    {
+      "reference": "786088",
+      "variant": "RIGATINO",
+      "format_cm": "10X10",
+      "color": "VERDE",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": true
+    },
+    {
+      "reference": "786089",
+      "variant": "RIGATINO",
+      "format_cm": "10X10",
+      "color": "BLU",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": true
+    },
+    {
+      "reference": "786090",
+      "variant": "RIGATINO",
+      "format_cm": "10X10",
+      "color": "CARBONE",
+      "thickness_mm": 10,
+      "finish": "brillant",
+      "match": true,
+      "media_named_with_code": true
+    },
+    {
+      "reference": "786091",
+      "variant": "CROSTA",
+      "format_cm": "10X40",
+      "color": "AVORIO",
+      "thickness_mm": 20,
+      "finish": "mat",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786092",
+      "variant": "CROSTA",
+      "format_cm": "10X40",
+      "color": "OCRA",
+      "thickness_mm": 20,
+      "finish": "mat",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786093",
+      "variant": "CROSTA",
+      "format_cm": "10X40",
+      "color": "MATTONE",
+      "thickness_mm": 20,
+      "finish": "mat",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786094",
+      "variant": "CROSTA",
+      "format_cm": "10X40",
+      "color": "VERDE",
+      "thickness_mm": 20,
+      "finish": "mat",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786095",
+      "variant": "CROSTA",
+      "format_cm": "10X40",
+      "color": "BLU",
+      "thickness_mm": 20,
+      "finish": "mat",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786096",
+      "variant": "CROSTA",
+      "format_cm": "10X40",
+      "color": "CARBONE",
+      "thickness_mm": 20,
+      "finish": "mat",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786097",
+      "variant": "CROSTA",
+      "format_cm": "10X10",
+      "color": "AVORIO",
+      "thickness_mm": 20,
+      "finish": "mat",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786098",
+      "variant": "CROSTA",
+      "format_cm": "10X10",
+      "color": "OCRA",
+      "thickness_mm": 20,
+      "finish": "mat",
+      "match": true,
+      "media_named_with_code": false
+    },
+    {
+      "reference": "786099",
+      "variant": "CROSTA",
+      "format_cm": "10X10",
+      "color": "MATTONE",
+      "thickness_mm": 20,
+      "finish": "mat",
+      "match": true,
+      "media_named_with_code": true
+    },
+    {
+      "reference": "786100",
+      "variant": "CROSTA",
+      "format_cm": "10X10",
+      "color": "VERDE",
+      "thickness_mm": 20,
+      "finish": "mat",
+      "match": true,
+      "media_named_with_code": true
+    },
+    {
+      "reference": "786101",
+      "variant": "CROSTA",
+      "format_cm": "10X10",
+      "color": "BLU",
+      "thickness_mm": 20,
+      "finish": "mat",
+      "match": true,
+      "media_named_with_code": true
+    },
+    {
+      "reference": "786102",
+      "variant": "CROSTA",
+      "format_cm": "10X10",
+      "color": "CARBONE",
+      "thickness_mm": 20,
+      "finish": "mat",
+      "match": true,
+      "media_named_with_code": true
+    }
+  ],
+  "document": {
+    "usage": "mural pour les trois reliefs",
+    "antislip": "non validé, ne pas ajouter R10/R11 ni emploi en sol",
+    "scope": "catalogue fabricant qui donne les tableaux par code, pas une fiche PDF autonome par code"
+  },
+  "media": {
+    "suspect": [
+      {
+        "sku": "786097",
+        "studio_code_in_filename": "786098"
+      },
+      {
+        "sku": "786098",
+        "studio_code_in_filename": "786097"
+      }
+    ],
+    "note": "Les fichiers semblent inversés Avorio/Ocra. Contrôler leur contenu ou la galerie fabricant avant remplacement. Les 16 noms concordants sont des candidats média, pas une vérification d’image exacte ; ne pas réutiliser une ambiance comme SKU de format donné."
+  },
+  "style": {
+    "manufacturer": "Collaboration Matteo Thun & Partners ; rencontre lave/verre, hommage à l’Etna, famille Creative Design.",
+    "interpretation": [
+      {
+        "models": [
+          "BUGNATO",
+          "CROSTA"
+        ],
+        "label": "organique / artisanal contemporain",
+        "tracers": "Texture et relief qui soulignent la matière plutôt qu’une période historique."
+      },
+      {
+        "models": [
+          "RIGATINO"
+        ],
+        "label": "contemporain graphique",
+        "tracers": "Relief linéaire régulier ; aucune attribution Art déco sans autre indice."
+      }
+    ]
+  },
+  "exclusions": [
+    "844544 = identifiant brochure ; 840111 = partie du téléphone, pas des SKU.",
+    "Aucun prix, stock, emballage ou classification antiglisse déduit."
+  ],
+  "tests": "Jointure 48 références distinctes et concordance teinte/relief/format/épaisseur/finition. 6 tests du configurateur Florim réussis, aucun essai authentifié et aucun déploiement."
+}
