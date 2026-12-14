@@ -47,7 +47,59 @@
         "Blanc mat",
         "Colormateria"
       ],
-      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/duna/configurador.html"
+      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/duna/configurador.html",
+      "dimensions": "160 × 75 × 55 cm",
+      "installation": "Pose libre",
+      "choiceAxes": [
+        "Finition"
+      ],
+      "variants": [
+        {
+          "ref": "BN301160075WM",
+          "finish": "Blanc mat",
+          "price": 3350,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 34
+          }
+        },
+        {
+          "ref": "BN301160075WMRAL",
+          "finish": "ColorMateria extérieur",
+          "price": 4158,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "ColorMateria extérieur"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 34
+          }
+        },
+        {
+          "ref": "BN301160075CMA",
+          "finish": "ColorMateria intégral",
+          "price": 4851,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "ColorMateria intégral"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 34
+          }
+        }
+      ],
+      "observations": [
+        "Le configurateur du fabricant permet la pose avec ou sans pieds ; pieds en blanc mat, ColorMateria ou chêne. Les pieds sont une option séparée, non chiffrée ici."
+      ]
     },
     {
       "id": "duna-step",
@@ -98,7 +150,11 @@
         "Marbre Marquina",
         "Pierre Pietra Grey"
       ],
-      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/duna-basin/configurador.html"
+      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/duna-basin/configurador.html",
+      "installation": "À poser",
+      "observations": [
+        "Le 3D Duna permet de choisir la vasque Sanydur ou pierre (Carrare, Marquina, Pietra Grey), le piédestal mural ou sur pied, la finition et le perçage. Tablette et porte-serviettes sont des options séparées. Tarif vasque à rapprocher."
+      ]
     },
     {
       "id": "duna-ofuro",
@@ -121,6 +177,58 @@
       "finishes": [
         "Blanc mat",
         "Colormateria"
+      ],
+      "dimensions": "130 × 76 × 70 cm",
+      "installation": "Pose libre",
+      "choiceAxes": [
+        "Finition"
+      ],
+      "variants": [
+        {
+          "ref": "BN301130075WM",
+          "finish": "Blanc mat",
+          "price": 3245,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 34
+          }
+        },
+        {
+          "ref": "BN301130075WMRAL",
+          "finish": "ColorMateria extérieur",
+          "price": 4216,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "ColorMateria extérieur"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 34
+          }
+        },
+        {
+          "ref": "BN301130075CMA",
+          "finish": "ColorMateria intégral",
+          "price": 4909,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "ColorMateria intégral"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 34
+          }
+        }
+      ],
+      "observations": [
+        "Le fabricant liste une marche Duna en liège noir en accessoire, pas dans le prix du bain."
       ]
     },
     {
@@ -151,6 +259,81 @@
       "installation": "Pose libre",
       "observations": [
         "La page fabricant répertorie les pieds métal, le traitement antidérapant Sanygrip et le socle. Compatibilité à valider selon la configuration."
+      ],
+      "choiceAxes": [
+        "Finition"
+      ],
+      "variants": [
+        {
+          "ref": "BN154170080WM",
+          "finish": "Blanc mat",
+          "price": 3061,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 58
+          }
+        },
+        {
+          "ref": "BN154170080WG",
+          "finish": "Blanc brillant",
+          "price": 2888,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 58
+          }
+        },
+        {
+          "ref": "BN154170080WMRAL",
+          "finish": "ColorMateria ext. sur blanc mat",
+          "price": 3795,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "ColorMateria ext. sur blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 58
+          }
+        },
+        {
+          "ref": "BN154170080WGRAL",
+          "finish": "ColorMateria ext. sur blanc brillant",
+          "price": 3630,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "ColorMateria ext. sur blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 58
+          }
+        },
+        {
+          "ref": "BN154170080CMA",
+          "finish": "ColorMateria intégral",
+          "price": 4290,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "ColorMateria intégral"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 58
+          }
+        }
       ]
     },
     {
@@ -214,7 +397,10 @@
         "Colormateria",
         "Chêne"
       ],
-      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/duna-basin/configurador.html"
+      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/duna-basin/configurador.html",
+      "observations": [
+        "Le 3D Duna permet de choisir la vasque Sanydur ou pierre (Carrare, Marquina, Pietra Grey), le piédestal mural ou sur pied, la finition et le perçage. Tablette et porte-serviettes sont des options séparées. Tarif vasque à rapprocher."
+      ]
     },
     {
       "id": "loop-mixer-shower-column",
@@ -256,7 +442,11 @@
         "Colormateria",
         "Chêne"
       ],
-      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/duna-basin/configurador.html"
+      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/duna-basin/configurador.html",
+      "observations": [
+        "Le 3D Duna permet de choisir la vasque Sanydur ou pierre (Carrare, Marquina, Pietra Grey), le piédestal mural ou sur pied, la finition et le perçage. Tablette et porte-serviettes sont des options séparées. Tarif vasque à rapprocher."
+      ],
+      "dimensions": "43,5 × 18 × 74 cm"
     },
     {
       "id": "loop-thermostatic-shower-column",
@@ -299,7 +489,11 @@
         "Sable",
         "Blanc brillant"
       ],
-      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/tempo-basin/configurador.html"
+      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/tempo-basin/configurador.html",
+      "dimensions": "Ø 40 × 90 cm",
+      "observations": [
+        "Le 3D fabricant règle la finition (blanc mat/brillant ou ColorMateria, selon le type), les couleurs, la corde (Sand, Marengo, Mix) et sa fixation. Tarif vasque à rapprocher."
+      ]
     },
     {
       "id": "tempo",
@@ -321,7 +515,129 @@
         "Sable",
         "Blanc brillant"
       ],
-      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/tempo/configurador.html"
+      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/tempo/configurador.html",
+      "dimensions": "170 × 75 × 60 cm",
+      "installation": "Pose libre",
+      "choiceAxes": [
+        "Finition"
+      ],
+      "variants": [
+        {
+          "ref": "BN152170075WM",
+          "finish": "Blanc mat",
+          "price": 2805,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 49
+          }
+        },
+        {
+          "ref": "BN152170075WG",
+          "finish": "Blanc brillant",
+          "price": 2640,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 49
+          }
+        },
+        {
+          "ref": "BN152170075WMRAM",
+          "finish": "ColorMateria ext. partiel sur blanc mat",
+          "price": 3465,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "ColorMateria ext. partiel sur blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 49
+          }
+        },
+        {
+          "ref": "BN152170075WGRAM",
+          "finish": "ColorMateria ext. partiel sur blanc brillant",
+          "price": 3300,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "ColorMateria ext. partiel sur blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 49
+          }
+        },
+        {
+          "ref": "BN152170075WMRAL",
+          "finish": "ColorMateria ext. complet sur blanc mat",
+          "price": 3575,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "ColorMateria ext. complet sur blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 49
+          }
+        },
+        {
+          "ref": "BN152170075WGRAL",
+          "finish": "ColorMateria ext. complet sur blanc brillant",
+          "price": 3410,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "ColorMateria ext. complet sur blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 49
+          }
+        },
+        {
+          "ref": "BN152170075CMA",
+          "finish": "ColorMateria intégral",
+          "price": 4070,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "ColorMateria intégral"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 49
+          }
+        },
+        {
+          "ref": "BN152170075CMB",
+          "finish": "ColorMateria intégral bicolore",
+          "price": 4400,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "ColorMateria intégral bicolore"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 49
+          }
+        }
+      ],
+      "observations": [
+        "Le configurateur fabricant permet de choisir le cordage (Sand, Marengo ou Mix), la finition de sa fixation et le plateau ou l’appui-tête."
+      ]
     },
     {
       "id": "oasis-countertop-basin",
@@ -395,7 +711,10 @@
         "Marbre Marquina",
         "Pierre Pietra Grey"
       ],
-      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/oasis-totem/configurador.html"
+      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/oasis-totem/configurador.html",
+      "observations": [
+        "Le 3D Oasis Totem permet de choisir la finition de la vasque, le piédestal et sa finition, puis le plateau en liège. Tarif vasque à rapprocher."
+      ]
     },
     {
       "id": "oasis-bathutb-freestanding-d130",
@@ -424,7 +743,84 @@
         "Natural Textures",
         "Oak wood slats"
       ],
-      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/oasis-130/configurador.html"
+      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/oasis-130/configurador.html",
+      "dimensions": "Ø 130 × 55 cm",
+      "installation": "Pose libre",
+      "choiceAxes": [
+        "Finition"
+      ],
+      "variants": [
+        {
+          "ref": "BN302D130WM",
+          "finish": "Blanc mat",
+          "price": 4389,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 20
+          }
+        },
+        {
+          "ref": "BN302D130WMRAL",
+          "finish": "ColorMateria extérieur",
+          "price": 5082,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "ColorMateria extérieur"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 20
+          }
+        },
+        {
+          "ref": "BN302D130WMRAB",
+          "finish": "ColorMateria extérieur bicolore",
+          "price": 5660,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "ColorMateria extérieur bicolore"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 20
+          }
+        },
+        {
+          "ref": "BN302D130CMA",
+          "finish": "ColorMateria intégral",
+          "price": 5775,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "ColorMateria intégral"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 20
+          }
+        },
+        {
+          "ref": "BN302D130CMB",
+          "finish": "ColorMateria intégral bicolore",
+          "price": 6237,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "ColorMateria intégral bicolore"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 20
+          }
+        }
+      ]
     },
     {
       "id": "oasis",
