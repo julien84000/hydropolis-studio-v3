@@ -1,0 +1,568 @@
+[
+  {
+    "kind": "radiateurs",
+    "name": "Arpa 12",
+    "supportedEnergy": [
+      "eau-chaude"
+    ],
+    "referenceCount": 3313,
+    "covers": [],
+    "cover": null
+  },
+  {
+    "kind": "radiateurs",
+    "name": "Arpa 23",
+    "supportedEnergy": [
+      "eau-chaude"
+    ],
+    "referenceCount": 1594,
+    "covers": [
+      {
+        "slug": "arpa23-vertical",
+        "image": "https://www.irsap.com/cache/images/a9564e3e5294759632469911896c4683/Arpa_23%23V%2326ELE%232020%23878%23%23%2309%23%23%23%2306.1200x1200.thumbnail.jpg",
+        "source": "https://www.irsap.com/fr/heat/radiateur/arpa23-vertical",
+        "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/ARPA_23_V_ARPA_23_2_V.pdf",
+        "scope": "model-only"
+      },
+      {
+        "slug": "arpa23-horizontal",
+        "image": "https://www.irsap.com/cache/images/a2f3d82dab56e6d220dbe2015b993113/Arpa_23%23H%2326ELE%23878%232020%23%23%2309%23%23%23%2303.1200x1200.thumbnail.jpg",
+        "source": "https://www.irsap.com/fr/heat/radiateur/arpa23-horizontal",
+        "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/ARPA_23_H_ARPA_23_2_H.pdf",
+        "scope": "model-only"
+      }
+    ],
+    "cover": {
+      "slug": "arpa23-vertical",
+      "image": "https://www.irsap.com/cache/images/a9564e3e5294759632469911896c4683/Arpa_23%23V%2326ELE%232020%23878%23%23%2309%23%23%23%2306.1200x1200.thumbnail.jpg",
+      "source": "https://www.irsap.com/fr/heat/radiateur/arpa23-vertical",
+      "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/ARPA_23_V_ARPA_23_2_V.pdf",
+      "scope": "model-only"
+    }
+  },
+  {
+    "kind": "radiateurs",
+    "name": "Dedalo",
+    "supportedEnergy": [
+      "eau-chaude",
+      "electrique"
+    ],
+    "referenceCount": 121,
+    "covers": [],
+    "cover": null
+  },
+  {
+    "kind": "radiateurs",
+    "name": "Ellipsis",
+    "supportedEnergy": [
+      "eau-chaude"
+    ],
+    "referenceCount": 5281,
+    "covers": [],
+    "cover": null
+  },
+  {
+    "kind": "radiateurs",
+    "name": "Origin",
+    "supportedEnergy": [
+      "electrique"
+    ],
+    "referenceCount": 24,
+    "covers": [],
+    "cover": null
+  },
+  {
+    "kind": "radiateurs",
+    "name": "Piano",
+    "supportedEnergy": [
+      "eau-chaude",
+      "electrique"
+    ],
+    "referenceCount": 4004,
+    "covers": [
+      {
+        "slug": "piano-vertical",
+        "image": "https://www.irsap.com/cache/images/386ae964ca500e5a7039664b2fc1ccdc/Piano%23V%2312ELE%231820%23680%23%23%2302%23%23%23%2310.1200x1200.thumbnail.jpg",
+        "source": "https://www.irsap.com/fr/heat/radiateur/piano-vertical",
+        "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/PIANO_V_PIANO_2_V.pdf",
+        "scope": "model-only"
+      }
+    ],
+    "cover": {
+      "slug": "piano-vertical",
+      "image": "https://www.irsap.com/cache/images/386ae964ca500e5a7039664b2fc1ccdc/Piano%23V%2312ELE%231820%23680%23%23%2302%23%23%23%2310.1200x1200.thumbnail.jpg",
+      "source": "https://www.irsap.com/fr/heat/radiateur/piano-vertical",
+      "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/PIANO_V_PIANO_2_V.pdf",
+      "scope": "model-only"
+    }
+  },
+  {
+    "kind": "radiateurs",
+    "name": "Polygon",
+    "supportedEnergy": [
+      "electrique"
+    ],
+    "referenceCount": 11,
+    "covers": [],
+    "cover": null
+  },
+  {
+    "kind": "radiateurs",
+    "name": "Quadraqua",
+    "supportedEnergy": [
+      "eau-chaude",
+      "electrique"
+    ],
+    "referenceCount": 65,
+    "covers": [],
+    "cover": null
+  },
+  {
+    "kind": "radiateurs",
+    "name": "Relax",
+    "supportedEnergy": [
+      "eau-chaude",
+      "electrique",
+      "ventile"
+    ],
+    "referenceCount": 2015,
+    "covers": [
+      {
+        "slug": "relax-power",
+        "image": "https://www.irsap.com/cache/images/2df2eeb998c33eac094dc1948be540de/Relax_Power%23%23%231963%23653%23%23%239N%23%23%23%2313.1200x1200.thumbnail.jpg",
+        "source": "https://www.irsap.com/fr/heat/radiateur/relax-power",
+        "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/RELAX_POWER_RELAX_OVER_POWER.pdf",
+        "scope": "model-only"
+      }
+    ],
+    "cover": {
+      "slug": "relax-power",
+      "image": "https://www.irsap.com/cache/images/2df2eeb998c33eac094dc1948be540de/Relax_Power%23%23%231963%23653%23%23%239N%23%23%23%2313.1200x1200.thumbnail.jpg",
+      "source": "https://www.irsap.com/fr/heat/radiateur/relax-power",
+      "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/RELAX_POWER_RELAX_OVER_POWER.pdf",
+      "scope": "model-only"
+    }
+  },
+  {
+    "kind": "radiateurs",
+    "name": "Sax",
+    "supportedEnergy": [
+      "eau-chaude",
+      "electrique"
+    ],
+    "referenceCount": 4126,
+    "covers": [
+      {
+        "slug": "sax-vertical",
+        "image": "https://www.irsap.com/cache/images/fcbf0f465723e6e24b0155c9d9cc7ab9/Sax%23V%2318ELE%231800%23720%23%23%23K1%23%23%23%2310.1200x1200.thumbnail.jpg",
+        "source": "https://www.irsap.com/fr/heat/radiateur/sax-vertical",
+        "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/SAX_V_SAX_2_V.pdf",
+        "scope": "model-only"
+      }
+    ],
+    "cover": {
+      "slug": "sax-vertical",
+      "image": "https://www.irsap.com/cache/images/fcbf0f465723e6e24b0155c9d9cc7ab9/Sax%23V%2318ELE%231800%23720%23%23%23K1%23%23%23%2310.1200x1200.thumbnail.jpg",
+      "source": "https://www.irsap.com/fr/heat/radiateur/sax-vertical",
+      "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/SAX_V_SAX_2_V.pdf",
+      "scope": "model-only"
+    }
+  },
+  {
+    "kind": "radiateurs",
+    "name": "Sequenze",
+    "supportedEnergy": [
+      "eau-chaude",
+      "electrique"
+    ],
+    "referenceCount": 69,
+    "covers": [],
+    "cover": null
+  },
+  {
+    "kind": "radiateurs",
+    "name": "Step",
+    "supportedEnergy": [
+      "eau-chaude"
+    ],
+    "referenceCount": 131,
+    "covers": [],
+    "cover": null
+  },
+  {
+    "kind": "radiateurs",
+    "name": "Tesi",
+    "supportedEnergy": [
+      "eau-chaude",
+      "electrique"
+    ],
+    "referenceCount": 20018,
+    "covers": [
+      {
+        "slug": "tesi-2",
+        "image": "https://www.irsap.com/cache/images/9742516a074a9651e6ae7b611b47d672/Tesi_2%23%2312ELE%231800%23540%23%23%2318%23%23%23%2306.1200x1200.thumbnail.jpg",
+        "source": "https://www.irsap.com/fr/heat/radiateur/tesi-2",
+        "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/TESI_TESI_PLINTHE.pdf",
+        "scope": "model-only"
+      }
+    ],
+    "cover": {
+      "slug": "tesi-2",
+      "image": "https://www.irsap.com/cache/images/9742516a074a9651e6ae7b611b47d672/Tesi_2%23%2312ELE%231800%23540%23%23%2318%23%23%23%2306.1200x1200.thumbnail.jpg",
+      "source": "https://www.irsap.com/fr/heat/radiateur/tesi-2",
+      "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/TESI_TESI_PLINTHE.pdf",
+      "scope": "model-only"
+    }
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Arche",
+    "supportedEnergy": [
+      "electrique"
+    ],
+    "referenceCount": 43,
+    "covers": [],
+    "cover": null
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Ares",
+    "supportedEnergy": [
+      "eau-chaude",
+      "mixte"
+    ],
+    "referenceCount": 366,
+    "covers": [
+      {
+        "slug": "ares",
+        "image": "https://www.irsap.com/cache/images/01895a94cad1ff6a19bcebde3485a398/Ares%23%23%231462%23530%23%23%2301%23%23%23%2302.1200x1200.thumbnail.jpg",
+        "source": "https://www.irsap.com/fr/heat/radiateur/ares",
+        "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/ARES_ARES_CROMATO_ARES_MIXTE.pdf",
+        "scope": "model-only"
+      },
+      {
+        "slug": "ares-chrome",
+        "image": "https://www.irsap.com/cache/images/3b5afdc60bf5f607f01d0568851aaa01/Ares_Cromato%23%23%231462%23530%23%23%2350%23%23%23%2302.1200x1200.thumbnail.jpg",
+        "source": "https://www.irsap.com/fr/heat/radiateur/ares-chrome",
+        "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/ARES_ARES_CROMATO_ARES_MIXTE.pdf",
+        "scope": "model-only"
+      },
+      {
+        "slug": "ares-mixte",
+        "image": "https://www.irsap.com/cache/images/fc30dad7243299bb3f77bb04d31caf67/Ares_Misto%23%23%231720%23530%23MP%23%2301%23%23002%23%2305.1200x1200.thumbnail.jpg",
+        "source": "https://www.irsap.com/fr/heat/radiateur/ares-mixte",
+        "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/ARES_ARES_CROMATO_ARES_MIXTE.pdf",
+        "scope": "model-only"
+      }
+    ],
+    "cover": {
+      "slug": "ares",
+      "image": "https://www.irsap.com/cache/images/01895a94cad1ff6a19bcebde3485a398/Ares%23%23%231462%23530%23%23%2301%23%23%23%2302.1200x1200.thumbnail.jpg",
+      "source": "https://www.irsap.com/fr/heat/radiateur/ares",
+      "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/ARES_ARES_CROMATO_ARES_MIXTE.pdf",
+      "scope": "model-only"
+    }
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Arpa 12",
+    "supportedEnergy": [
+      "eau-chaude",
+      "electrique"
+    ],
+    "referenceCount": 146,
+    "covers": [],
+    "cover": null
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Blues",
+    "supportedEnergy": [
+      "eau-chaude"
+    ],
+    "referenceCount": 8,
+    "covers": [],
+    "cover": null
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Ellipsis",
+    "supportedEnergy": [
+      "eau-chaude",
+      "electrique"
+    ],
+    "referenceCount": 605,
+    "covers": [],
+    "cover": null
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Fleche",
+    "supportedEnergy": [
+      "electrique"
+    ],
+    "referenceCount": 197,
+    "covers": [],
+    "cover": null
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Funky_S",
+    "supportedEnergy": [
+      "eau-chaude",
+      "electrique"
+    ],
+    "referenceCount": 442,
+    "covers": [],
+    "cover": null
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Get Up",
+    "supportedEnergy": [
+      "eau-chaude",
+      "electrique"
+    ],
+    "referenceCount": 181,
+    "covers": [],
+    "cover": null
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "It Is",
+    "supportedEnergy": [
+      "eau-chaude"
+    ],
+    "referenceCount": 6,
+    "covers": [],
+    "cover": null
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Jazz_S",
+    "supportedEnergy": [
+      "eau-chaude",
+      "electrique"
+    ],
+    "referenceCount": 407,
+    "covers": [],
+    "cover": null
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Kalimba",
+    "supportedEnergy": [
+      "eau-chaude",
+      "electrique"
+    ],
+    "referenceCount": 240,
+    "covers": [
+      {
+        "slug": "kalimba",
+        "image": "https://www.irsap.com/cache/images/bd9ab05f06cba208be323e345efa6c75/Kalimba%23%23%231784%23600%23%23%2310%23%23%23%2303.1200x1200.thumbnail.jpg",
+        "source": "https://www.irsap.com/fr/heat/radiateur/kalimba",
+        "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/KALIMBA_KALIMBA_MIXTE.pdf",
+        "scope": "model-only"
+      }
+    ],
+    "cover": {
+      "slug": "kalimba",
+      "image": "https://www.irsap.com/cache/images/bd9ab05f06cba208be323e345efa6c75/Kalimba%23%23%231784%23600%23%23%2310%23%23%23%2303.1200x1200.thumbnail.jpg",
+      "source": "https://www.irsap.com/fr/heat/radiateur/kalimba",
+      "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/KALIMBA_KALIMBA_MIXTE.pdf",
+      "scope": "model-only"
+    }
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Kart",
+    "supportedEnergy": [
+      "eau-chaude",
+      "electrique"
+    ],
+    "referenceCount": 568,
+    "covers": [],
+    "cover": null
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Net",
+    "supportedEnergy": [
+      "eau-chaude",
+      "electrique"
+    ],
+    "referenceCount": 535,
+    "covers": [
+      {
+        "slug": "net",
+        "image": "https://www.irsap.com/cache/images/cab4599c6aed0684fc406bc52ea03ba8/Net%23%23%231760%23500%23%23%2334%23%23%23%2306.1200x1200.thumbnail.jpg",
+        "source": "https://www.irsap.com/fr/heat/radiateur/net",
+        "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/NET_NET_MIXTE.pdf",
+        "scope": "model-only"
+      }
+    ],
+    "cover": {
+      "slug": "net",
+      "image": "https://www.irsap.com/cache/images/cab4599c6aed0684fc406bc52ea03ba8/Net%23%23%231760%23500%23%23%2334%23%23%23%2306.1200x1200.thumbnail.jpg",
+      "source": "https://www.irsap.com/fr/heat/radiateur/net",
+      "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/NET_NET_MIXTE.pdf",
+      "scope": "model-only"
+    }
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Novo",
+    "supportedEnergy": [
+      "eau-chaude"
+    ],
+    "referenceCount": 959,
+    "covers": [
+      {
+        "slug": "novo",
+        "image": "https://www.irsap.com/cache/images/37cedc9b67dfb7c93fc90cfbc3410aef/Novo%23%23%231808%23600%23%23%231C%23%23%23%2308.1200x1200.thumbnail.jpg",
+        "source": "https://www.irsap.com/fr/heat/radiateur/novo",
+        "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/NOVO_NOVO_MIXTE.pdf",
+        "scope": "model-only"
+      }
+    ],
+    "cover": {
+      "slug": "novo",
+      "image": "https://www.irsap.com/cache/images/37cedc9b67dfb7c93fc90cfbc3410aef/Novo%23%23%231808%23600%23%23%231C%23%23%23%2308.1200x1200.thumbnail.jpg",
+      "source": "https://www.irsap.com/fr/heat/radiateur/novo",
+      "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/NOVO_NOVO_MIXTE.pdf",
+      "scope": "model-only"
+    }
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Page",
+    "supportedEnergy": [
+      "eau-chaude",
+      "electrique"
+    ],
+    "referenceCount": 71,
+    "covers": [
+      {
+        "slug": "page",
+        "image": "https://www.irsap.com/cache/images/beda903a97fbf0655809589fc74a2b9e/Page%23%23%231770%23500%23%23%231C%23%23%23%2303.1200x1200.thumbnail.jpg",
+        "source": "https://www.irsap.com/fr/heat/radiateur/page",
+        "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/PAGE.pdf",
+        "scope": "model-only"
+      }
+    ],
+    "cover": {
+      "slug": "page",
+      "image": "https://www.irsap.com/cache/images/beda903a97fbf0655809589fc74a2b9e/Page%23%23%231770%23500%23%23%231C%23%23%23%2303.1200x1200.thumbnail.jpg",
+      "source": "https://www.irsap.com/fr/heat/radiateur/page",
+      "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/PAGE.pdf",
+      "scope": "model-only"
+    }
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Quadre",
+    "supportedEnergy": [
+      "eau-chaude",
+      "electrique"
+    ],
+    "referenceCount": 450,
+    "covers": [
+      {
+        "slug": "quadre",
+        "image": "https://www.irsap.com/cache/images/16abddcfd916ae4d5c7774500b3a5225/Quadre%23%23%231517%23580%23%23%23J8%23%23%23%2302.1200x1200.thumbnail.jpg",
+        "source": "https://www.irsap.com/fr/heat/radiateur/quadre",
+        "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/QUADRE_QUADRE_MIXTE.pdf",
+        "scope": "model-only"
+      }
+    ],
+    "cover": {
+      "slug": "quadre",
+      "image": "https://www.irsap.com/cache/images/16abddcfd916ae4d5c7774500b3a5225/Quadre%23%23%231517%23580%23%23%23J8%23%23%23%2302.1200x1200.thumbnail.jpg",
+      "source": "https://www.irsap.com/fr/heat/radiateur/quadre",
+      "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/QUADRE_QUADRE_MIXTE.pdf",
+      "scope": "model-only"
+    }
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Rigo",
+    "supportedEnergy": [
+      "eau-chaude"
+    ],
+    "referenceCount": 263,
+    "covers": [],
+    "cover": null
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Soul_S",
+    "supportedEnergy": [
+      "eau-chaude",
+      "electrique"
+    ],
+    "referenceCount": 556,
+    "covers": [],
+    "cover": null
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Step",
+    "supportedEnergy": [
+      "eau-chaude",
+      "electrique"
+    ],
+    "referenceCount": 107,
+    "covers": [],
+    "cover": null
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Venus",
+    "supportedEnergy": [
+      "eau-chaude",
+      "mixte"
+    ],
+    "referenceCount": 209,
+    "covers": [],
+    "cover": null
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Xilo",
+    "supportedEnergy": [
+      "eau-chaude",
+      "electrique"
+    ],
+    "referenceCount": 498,
+    "covers": [
+      {
+        "slug": "xilo-mixte",
+        "image": "https://www.irsap.com/cache/images/d6d61e31ecf3b8e29a2b417a8b0ed2fd/Xilo_Misto%23%23%231520%23606%23MP%23%237D%23%23%23%2303.1200x1200.thumbnail.jpg",
+        "source": "https://www.irsap.com/fr/heat/radiateur/xilo-mixte",
+        "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/XILO_XILO_2_XILO_MIXTE.pdf",
+        "scope": "model-only"
+      },
+      {
+        "slug": "xilo",
+        "image": "https://www.irsap.com/cache/images/87e6511a025246a8c6f150baf080f210/Xilo%23%23%231744%23606%23%23%2310%23%23%23%2305.1200x1200.thumbnail.jpg",
+        "source": "https://www.irsap.com/fr/heat/radiateur/xilo",
+        "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/XILO_XILO_2_XILO_MIXTE.pdf",
+        "scope": "model-only"
+      },
+      {
+        "slug": "xilo-electrique",
+        "image": "https://www.irsap.com/cache/images/52f5370b472c04c2e52a352ef162ad6f/Xilo_Elettrico%23%23%231744%23606%23EP%23%23Y3%23%23%23%2306.1200x1200.thumbnail.jpg",
+        "source": "https://www.irsap.com/fr/heat/radiateur/xilo-electrique",
+        "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/XILO_ELETTRICO_XILO_BOOSTER_ELETTRICO.pdf",
+        "scope": "model-only"
+      }
+    ],
+    "cover": {
+      "slug": "xilo-mixte",
+      "image": "https://www.irsap.com/cache/images/d6d61e31ecf3b8e29a2b417a8b0ed2fd/Xilo_Misto%23%23%231520%23606%23MP%23%237D%23%23%23%2303.1200x1200.thumbnail.jpg",
+      "source": "https://www.irsap.com/fr/heat/radiateur/xilo-mixte",
+      "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/XILO_XILO_2_XILO_MIXTE.pdf",
+      "scope": "model-only"
+    }
+  }
+]
