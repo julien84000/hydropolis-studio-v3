@@ -17,10 +17,10 @@ function validateTable(model,table){
  return table.rows.some(r=>r.group===spec.primary)&&table.rows.every(r=>{
   if(![spec.primary,spec.support,"accessoire"].includes(r.group)||!/^[-A-Z0-9]{3,30}$/.test(r.reference)||seen.has(r.reference)||!Number.isFinite(r.priceHT)||r.priceHT<=0||!thumbnail(r.thumbnail)||typeof r.label!=="string"||!r.label.trim())return false;
   seen.add(r.reference);
-  return (!r.requiredInput||r.requiredInput==="RAL / NCS")&&(!r.requiresPedestalAnyOf||(r.group==="accessoire"&&Array.isArray(r.requiresPedestalAnyOf)&&r.requiresPedestalAnyOf.length>0&&r.requiresPedestalAnyOf.every(x=>pedestal.has(x))));
+  return (!r.requiredInput||r.requiredInput==="RAL / NCS")&&(!r.requiredSecondaryColor||r.group===spec.primary&&r.requiredInput==="RAL / NCS"&&r.includesPlinth===true)&&(!r.requiresPedestalAnyOf||(r.group==="accessoire"&&Array.isArray(r.requiresPedestalAnyOf)&&r.requiresPedestalAnyOf.length>0&&r.requiresPedestalAnyOf.every(x=>pedestal.has(x))));
  });
 }
-function composition(model,table,{basin="",pedestal="",accessories=[],colors={}}={},baseFor=()=>null){
+function composition(model,table,{basin="",pedestal="",accessories=[],colors={},secondaryColors={}}={},baseFor=()=>null){
  if(!validateTable(model,table))throw Error("Options Sanycces non vérifiées.");
  if(!Array.isArray(accessories)||new Set(accessories).size!==accessories.length)throw Error("Un accessoire a été sélectionné deux fois.");
  const get=(ref,group)=>table.rows.find(x=>x.reference===ref&&x.group===group);
@@ -28,6 +28,7 @@ function composition(model,table,{basin="",pedestal="",accessories=[],colors={}}
  if(!main)throw Error("Choisissez le modèle et sa finition.");
  const foot=pedestal?get(pedestal,spec.support):null;
  if(pedestal&&!foot)throw Error("Support incompatible.");
+ if(main.includesPlinth&&foot)throw Error("La finition bicolore inclut déjà un socle.");
  if(table.supportRequired&&!foot)throw Error("Choisissez le socle ou les pieds obligatoires.");
  const parts=[main,...(foot?[foot]:[]),...accessories.map(x=>{
   const r=get(x,"accessoire");
@@ -39,17 +40,20 @@ function composition(model,table,{basin="",pedestal="",accessories=[],colors={}}
  return parts.map((r,i)=>{
   const custom=r.requiredInput?color(colors?.[r.reference]):"";
   if(r.requiredInput&&!custom)throw Error("Précisez le RAL ou NCS pour "+r.label+" ("+r.reference+").");
+  const secondary=r.requiredSecondaryColor?color(secondaryColors?.[r.reference]):"";
+  if(r.requiredSecondaryColor&&!secondary)throw Error("Précisez le RAL ou NCS du socle inclus.");
+  const colorLabel=secondary?"Baignoire "+custom+" · socle "+secondary:custom;
   const existing=i===0?(baseFor(model.id,r.reference)||{}):{};
   const official=model.documents?.find(x=>x.label==="Fiche technique"&&/^https:\/\/drive\.google\.com\/file\/d\/[A-Za-z0-9_-]+\/view$/.test(x.href))?.href;
   const mainDocs=i===0&&official?{technicalSheetUrl:official,technicalSheetLabel:"Fiche technique fabricant du modèle"}:{};
   const source={pdf:table.source.document,page:table.source.page,printedPages:table.source.printedPages};
   const image=thumbnail(r.thumbnail);
   return {...existing,...mainDocs,manufacturer:"Sanycces",reference:r.reference,collection:model.collection,category:i===0?spec.category:"Accessoires",productType:rules[r.group],
-   designation:[model.title,i===0?"":rules[r.group],r.label,custom].filter(Boolean).join(" · "),
-   finish:[r.label,custom].filter(Boolean).join(" · "),quantity:1,pricingUnit:"piece",price:r.priceHT,totalPrice:r.priceHT,pricingStatus:"verified",
+   designation:[model.title,i===0?"":rules[r.group],r.label,colorLabel].filter(Boolean).join(" · "),
+   finish:[r.label,colorLabel].filter(Boolean).join(" · "),quantity:1,pricingUnit:"piece",price:r.priceHT,totalPrice:r.priceHT,pricingStatus:"verified",
    configuratorType:"sanycces-2026",image,images:[image],imageFinishMatch:custom||r.thumbnailSource?"model-only":"exact",
    imageSource:r.thumbnailSource?(custom?"Miniature fabricant · couleur personnalisée non simulée":"Miniature fabricant · support/finition selon le libellé"):(custom?"Miniature du tarif fabricant · couleur personnalisée non simulée":"Miniature du tarif fabricant"),
-   sanyccesVariant:{model:model.id,group:r.group,options:[r.label,...(custom?[custom]:[])],priceSource:source},
+   sanyccesVariant:{model:model.id,group:r.group,options:[r.label,...(colorLabel?[colorLabel]:[])],priceSource:source},
    sanyccesComposition:{model:model.id,role:i===0?"main":"option",thumbnail:image,thumbnailSource:r.thumbnailSource||source}
   };
  });
@@ -59,12 +63,12 @@ function mount(host,model,table,{canAdd,onAdd,baseFor,onError}){
  if(!validateTable(model,table))return false;
  const box=make("section","","sanycces-option-box");
  const group=(title)=>{const g=make("fieldset","","sanycces-option-group");g.append(make("legend",title));box.append(g);return g;};
- const pick={basin:"",pedestal:"",accessories:[],colors:{}};
+ const pick={basin:"",pedestal:"",accessories:[],colors:{},secondaryColors:{}};
  const controlRows=[];
  box.append(make("h4","Configurer avec les options illustrées"),make("p","Chaque option sélectionnée reste une ligne tarifée distincte au devis."));
  if(table.supportRequired)box.append(make("p","Le fabricant exige un socle ou des pieds pour cette baignoire ; le support doit être sélectionné."));
  const spec=config(table);
- const supportLabel=table.supportLabel==="Pieds"?"Pieds":rules[spec.support];
+ const supportLabel=["Pieds","Socle"].includes(table.supportLabel)?table.supportLabel:rules[spec.support];
  const groups=[[spec.primary,"basin",rules[spec.primary]+" et finition"],[spec.support,"pedestal",supportLabel+(table.supportRequired?" (socle ou pieds obligatoires)":" (facultatif)")],["accessoire","accessories","Accessoires (facultatifs)"]]
   .filter(([kind])=>table.rows.some(row=>row.group===kind));
  for(const [index,[kind,key,title]] of groups.entries()){
@@ -116,7 +120,15 @@ function mount(host,model,table,{canAdd,onAdd,baseFor,onError}){
   const label=make("label","RAL / NCS · "+r.label+" ("+r.reference+")");
   const input=make("input");input.type="text";input.maxLength=35;input.placeholder="Ex. RAL 9016 ou NCS S 0500-N";
   input.oninput=()=>{pick.colors[r.reference]=input.value;refresh();};
-  label.append(input);colorsBox.append(label);fields.set(r.reference,label);
+  label.append(input);
+  const fieldsGroup=make("div");fieldsGroup.append(label);
+  if(r.requiredSecondaryColor){
+   const label2=make("label","RAL / NCS du socle inclus · "+r.label);
+   const input2=make("input");input2.type="text";input2.maxLength=35;input2.placeholder=input.placeholder;
+   input2.oninput=()=>{pick.secondaryColors[r.reference]=input2.value;refresh();};
+   label2.append(input2);fieldsGroup.append(label2);
+  }
+  colorsBox.append(fieldsGroup);fields.set(r.reference,fieldsGroup);
  }
  box.append(colorsBox);
  const footer=make("div","","sanycces-option-footer");
@@ -128,12 +140,15 @@ function mount(host,model,table,{canAdd,onAdd,baseFor,onError}){
  function refresh(){
   for(const [r,select,tile,hint,action] of controlRows){
    const supportOk=!r.requiresPedestalAnyOf||r.requiresPedestalAnyOf.includes(pick.pedestal);
-   const compatible=supportOk&&
+   const builtIn=r.group===spec.support&&table.rows.some(main=>main.reference===pick.basin&&main.includesPlinth);
+   if(builtIn&&pick.pedestal===r.reference)pick.pedestal="";
+   const compatible=supportOk&&!builtIn&&
     !(r.exclusiveGroup&&table.rows.some(other=>other.reference!==r.reference&&other.exclusiveGroup===r.exclusiveGroup&&pick.accessories.includes(other.reference)))&&
     !(r.reference==="ACCLV018"&&pick.accessories.includes("ACCLV003"))&&!(r.reference==="ACCLV003"&&pick.accessories.includes("ACCLV018"));
    if(!compatible){select.checked=false;pick.accessories=pick.accessories.filter(x=>x!==r.reference);}
    select.disabled=!compatible;tile.dataset.disabled=String(!compatible);tile.dataset.chosen=String(select.checked);
-   if(!supportOk){
+   if(builtIn)hint.textContent="Socle déjà inclus dans la finition bicolore.";
+   else if(!supportOk){
     const labels=r.requiresPedestalAnyOf.map(ref=>table.rows.find(x=>x.reference===ref)?.label||ref);
     hint.textContent=model.id==="calma"&&r.reference==="BNACC154"?"Disponible uniquement avec les pieds en métal noir mat.":"Compatible seulement avec : "+labels.join(" ou ")+".";
    }else if(!compatible)hint.textContent="Désélectionnez l’autre option de la même famille.";

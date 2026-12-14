@@ -1,0 +1,42 @@
+[
+  {
+    "modelId": "loop-wall-mounted-bidet-wc-mixer",
+    "source": "https://sanycces.es/fr/producto/loop-mitigeur-bidet-wc-mural/",
+    "listedCodes": [
+      "BG",
+      "BM",
+      "CR",
+      "MG",
+      "NB",
+      "RG",
+      "RM"
+    ],
+    "photos": {
+      "BG Doré brossé": {
+        "image": "https://sanycces.es/wp-content/uploads/2024/01/SANYCCES_LOOP_WCSH001BG.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_784.jpg"
+      },
+      "BM Noir mat": {
+        "image": "https://sanycces.es/wp-content/uploads/2024/01/SANYCCES_LOOP_WCSH001BM.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_780.jpg"
+      },
+      "CR Chromé": {
+        "image": "https://sanycces.es/wp-content/uploads/2024/01/SANYCCES_LOOP_WCSH001CR.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_779.jpg"
+      },
+      "MG Metal gun": {
+        "image": "https://sanycces.es/wp-content/uploads/2024/01/SANYCCES_LOOP_WCSH001MG.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_781.jpg"
+      },
+      "NB Nickel brossé": {
+        "image": "https://sanycces.es/wp-content/uploads/2024/01/SANYCCES_LOOP_WCSH001NB.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_783.jpg"
+      },
+      "RG Doré rose brossé": {
+        "image": "https://sanycces.es/wp-content/uploads/2024/01/SANYCCES_LOOP_WCSH001RG.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_785.jpg"
+      }
+    },
+    "galleryCount": 6
+  }
+]
