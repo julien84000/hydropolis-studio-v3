@@ -95,3 +95,7 @@ Même périmètre : 142 245 lignes, 29 marques. Champs présents et preuves docu
 - [Radaway : quatre témoins](audit-radaway-controles-modele.md). Plans cotés, largeur de pose et distinction entre panneau, porte et assemblage. Les 149 sélections ne sont pas 149 codes tarifaires.
 
 - [Galassia : 141 pages par code exact](audit-galassia-references-conditionnement.md). Témoins Eden/Dream ; distinguer pose, fixations incluses, abattants et poids de la céramique, qui ne vaut pas poids d’emballage.
+
+### Cas complémentaires Bette
+
+[Tests de recherche pose, textile, vidage et norme](audit-bette-recherche-cas-limites.md). Contrôles ponctuels, sans nouvelle couverture des variantes dans le registre.
