@@ -4,7 +4,7 @@
     "attendues": 142245,
     "lignes": 142245,
     "codesDistincts": 142244,
-    "auMoinsUnePreuveIndexee": 24499
+    "auMoinsUnePreuveIndexee": 61485
   },
   "diffs": [],
   "brands": {
@@ -200,9 +200,12 @@
       "withoutRef": 0,
       "photoFieldEmpty": 36303,
       "documentFieldEmpty": 36303,
-      "atLeastOneEvidence": 0,
+      "atLeastOneEvidence": 36303,
       "knownR": 0,
-      "evidenceKinds": {}
+      "evidenceKinds": {
+        "visuel-tarif-2024-modele-pas-finition": 36303,
+        "poignee-a-choisir-separement": 210
+      }
     },
     "Ritmonio": {
       "expected": 16082,
@@ -212,9 +215,12 @@
       "withoutRef": 0,
       "photoFieldEmpty": 16082,
       "documentFieldEmpty": 16082,
-      "atLeastOneEvidence": 0,
+      "atLeastOneEvidence": 11,
       "knownR": 0,
-      "evidenceKinds": {}
+      "evidenceKinds": {
+        "variante-code-catalogue-fabricant": 3,
+        "plan-fabricant-modele": 8
+      }
     },
     "Recor": {
       "expected": 196,
@@ -298,9 +304,15 @@
       "withoutRef": 0,
       "photoFieldEmpty": 8996,
       "documentFieldEmpty": 8996,
-      "atLeastOneEvidence": 0,
+      "atLeastOneEvidence": 672,
       "knownR": 0,
-      "evidenceKinds": {}
+      "evidenceKinds": {
+        "photo-index-fr-code": 662,
+        "fiche-index-fr-code": 11,
+        "notice-index-fr-code": 11,
+        "plan-index-fr-code": 11,
+        "photo-locale-reference": 17
+      }
     },
     "Sbordoni": {
       "expected": 5216,

@@ -27,6 +27,18 @@ const norm=s=>String(s??'').replace(/[^a-z0-9]/gi,'').toUpperCase();
 const buildSet=(x)=>new Set(x.map(norm));
 const ai=buildSet(read('alpi_official_products.json').products.map(p=>p.reference));
 const ad=buildSet(Object.keys(read('alpi-2026-drawings.json').references));
+const ni=read('nicolazzi_pdf_index.json').models;
+const assetsN=read('nicolazzi_pdf_assets.json.gz').models;
+function nicolazziCatalogue(r){
+ const x=ni[r.base],y=assetsN[r.base];
+ return x&&y&&Number.isInteger(x.page)&&x.page>=1&&x.page<=434&&x.page===y.page&&
+  x.collection===r.collection&&typeof y.image==='string'&&y.image.startsWith('UklGR')?x:null;
+}
+const dbPhoto=require(path.join(pub,'dornbracht-prepared-photos.js'));
+const dbDocs=require(path.join(pub,'dornbracht-technical-documents.js'));
+const ritCatalogueFinish=new Set(['PR50AA201ICX','PR50AA201INOX','PR50AA201IBX']);
+const ritPlanBase=new Set(['PR50AA211','PR50AA212']);
+
 const cd=buildSet(Object.keys(read('catalano-drawings-index.json').references));
 const cs=read('catalano-sheets-index.json').references;
 const cse=buildSet(Object.keys(cs).filter(k=>norm(k)===norm(cs[k].reference)));
@@ -57,6 +69,12 @@ for(const {r,source} of all){
  let grade=grades[id]||null;let application=null;if(grade){e.push('classe-R-index-exact');}
  switch(r.manufacturer){
   case 'Alpi': push(ai.has(k),'fiche-index-fabricant-code');push(ad.has(k),'dessin-tarif-fr-code');break;
+  case 'Nicolazzi':{const model=nicolazziCatalogue(r);push(model,'visuel-tarif-2024-modele-pas-finition');push(model?.externalHandleSelection,'poignee-a-choisir-separement');break;}
+  case 'Dornbracht':{const photo=dbPhoto.get(ref);const d=dbDocs.get(r);
+   push(photo,'photo-index-fr-code');
+   push(photo?.image?.startsWith('/dornbracht-verified/')&&fs.existsSync(path.join(pub,photo.image.slice(1))),'photo-locale-reference');
+   push(d?.technicalSheet,'fiche-index-fr-code');push(d?.installationGuide,'notice-index-fr-code');push(d?.drawing,'plan-index-fr-code');break;}
+  case 'Ritmonio':push(ritCatalogueFinish.has(ref),'variante-code-catalogue-fabricant');push(ritPlanBase.has(r.base),'plan-fabricant-modele');break;
   case 'Catalano':push(cd.has(k),'dessin-catalogue-code');push(cse.has(k),'fiche-index-code');push(!cse.has(k)&&csa.has(k),'fiche-index-alias');break;
   case 'Coalbrook':push(cpi.has(k),'visuel-index-code');push(cpd.has(k),'document-index-code');break;
   case 'Lefroy Brooks':push(lfv.has(k),'variante-fabricant-code');push(lfm.has(k),'page-modele-code');break;
