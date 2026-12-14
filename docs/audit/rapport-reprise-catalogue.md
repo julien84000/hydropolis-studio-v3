@@ -32,3 +32,7 @@ Ce document réunit les preuves déjà recueillies. Il ne valide pas l’intégr
 4. Chiffrer par marque et à périmètre stable : joindre les nouvelles preuves sur fabricant + référence exacte, dédupliquer, puis publier les nombres séparés « codes corroborés », « média exact », « plan », « notice », « option compatible », « ouvert ». Pour le travail immédiat : résoudre les deux médias Florim contradictoires, vérifier les codes 98 et le profil 99 dans des sources Radaway du marché adéquat, poursuivre Carrodrain à partir des 616 hors lot. Dans Hotbath, corriger uniquement le libellé erroné du référentiel visuel Guy, sans modifier les références ni la disponibilité.
 
 Contrôle de reprise : neuf lots de rapprochement, plus un contrôle de cohérence Hotbath distinct et non cumulable. Les tests de galerie et configurateur consignés dans les deltas vérifient les comportements existants, pas la production connectée. Aucun prix d’achat publié, aucun déploiement.
+
+## Contre-vérifications
+
+- [Florim Crosta Avorio et Ocra](contre-verification-florim-crosta.md) : les visuels Studio concordent avec les pages officielles malgré deux noms de fichier trompeurs ; exactitude au format non démontrée.
