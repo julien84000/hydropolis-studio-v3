@@ -8559,7 +8559,7 @@ window.addEventListener("hydro-hotbath-media-ready",()=>{
   if(!window.HydroSamo?.open){alert('Configurateur Samo non chargé.');return;}
   return window.HydroSamo.open(choice=>{
    const rows=Array.isArray(choice)?choice:[choice];
-   if(!rows.length||rows.length>2||rows.some(x=>x?.manufacturer!=='Samo'||!x.reference||!Number.isFinite(x.price)||x.price<=0))throw new Error('Référence ou prix Samo non vérifié.');
+   if(!rows.length||rows.length>3||rows.some(x=>x?.manufacturer!=='Samo'||!x.reference||!Number.isFinite(x.price)||x.price<=0))throw new Error('Référence ou prix Samo non vérifié.');
    const records=rows.map(x=>{
     const selected=createSelectedProductRecord(x,normalizedRoomId(roomId));
     if(!selected)throw new Error('Impossible de préparer la ligne Samo.');

@@ -50,3 +50,15 @@ test('HEXA carré ou rectangle: chaque côté est mesuré, tarif exact par réf�
  assert.deepEqual(api.anglePairs(rows,700,880,2000),[]);
  assert.deepEqual(api.anglePairs(rows,680,880,1900),[]);
 });
+
+test('HEXA péninsule porte coulissante avec deux retours fixes, mêmes finition et profondeur',()=>{
+ const sets=api.peninsulaAssemblies(rows,980,780,2000);
+ assert.equal(sets.length,3);
+ const chrome=sets.find(p=>p.key==='B2231ULUTR|B2292ULUTR|B2292ULUTR');
+ assert.equal(chrome.cents,89600);
+ assert.deepEqual(api.peninsulaRecords(chrome,980,780,data).map(r=>[r.reference,r.price,r.showerConfiguration.component]),[['B2231ULUTR',394,1],['B2292ULUTR',251,2],['B2292ULUTR',251,3]]);
+ assert.deepEqual(api.peninsulaAssemblies(rows,1580,780,2000),[]); // B2234 exists, not confirmed in this brochure
+ assert.deepEqual(api.peninsulaAssemblies(rows,980,980,2000),[]); // B2294 exists, not confirmed in this brochure
+ assert.deepEqual(api.peninsulaAssemblies(rows,1100,780,2000),[]);
+ assert.deepEqual(api.peninsulaAssemblies(rows,980,780,1900),[]);
+});

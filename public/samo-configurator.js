@@ -34,6 +34,33 @@ function angleRecords(pair,w1,w2,data){
     measuredDimensionsMm:[w1,w2],components:pair.sides.map(y=>y.ref),component:i+1,sourceAssembly:hexaAngleSheet}};
  });
 }
+// Dianflex HEXA technical brochure, pp. 16–17: one sliding front plus two
+// fixed returns for a three-sided enclosure. Prices and SKU are French 2027.
+const hexaPeninsulaSheet='https://www.dianflex.com/attachments/attachment/depliant/depliant%23M%23100-FHPL%231.pdf#page=16';
+const hexaFrontBands={B2231:[970,1010],B2232:[1170,1210],B2233:[1370,1410]};
+const hexaFixedBands={B2291:[670,690],B2292:[770,790],B2293:[870,890]};
+function verifiedHexaPart(rows, ranges, kind, layout){
+ return rows.filter(x=>x.active&&x.role==='product'&&x.layout===layout&&x.collection==='HEXA'&&x.kind===kind&&x.height===2000
+  &&ranges[x.base]?.[0]===x.lo&&ranges[x.base]?.[1]===x.hi
+  &&x.ref.startsWith(x.base)&&['L96TR','ULUTR','ULUST'].includes(x.ref.slice(x.base.length)));
+}
+function peninsulaAssemblies(rows,front,widthReturn,h){
+ if(![front,widthReturn,h].every(Number.isInteger)||h!==2000)return [];
+ const fronts=verifiedHexaPart(rows,hexaFrontBands,'NICCHIA_2A_SCO','niche').filter(x=>x.lo<=front&&front<=x.hi);
+ const fixed=verifiedHexaPart(rows,hexaFixedBands,'PARETE_FISSA','component').filter(x=>x.lo<=widthReturn&&widthReturn<=x.hi);
+ return fronts.flatMap(x=>fixed.filter(y=>x.profile===y.profile&&x.glass===y.glass)
+  .map(y=>({key:[x.ref,y.ref,y.ref].join('|'),sides:[x,y,y],cents:x.cents+2*y.cents})));
+}
+function peninsulaRecords(pair,front,widthReturn,data){
+ return pair.sides.map((x,i)=>{
+  const part=record(x,i?widthReturn:front,data);
+  const position=['porte en façade','retour fixe gauche','retour fixe droit'][i];
+  return {...part,designation:part.designation+' · '+position,technicalSheetUrl:hexaPeninsulaSheet,
+   technicalSheetLabel:'Fiche technique Samo HEXA · porte coulissante et retours',
+   showerConfiguration:{...part.showerConfiguration,installation:'peninsula',opening:'Coulissante avec deux retours fixes',
+    measuredDimensionsMm:[front,widthReturn,widthReturn],components:pair.sides.map(y=>y.ref),component:i+1,sourceAssembly:hexaPeninsulaSheet}};
+ });
+}
 function live(date, now=new Date()){
  return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(now)>=date;
 }
@@ -78,6 +105,22 @@ async function open(save,initialCollection=''){
      +'<p><a href="'+esc(hexaAngleSheet)+'" target="_blank" rel="noopener noreferrer">Schéma d’implantation et fiche technique ↗</a></p>'
      +'<p><strong>Total '+money(selected.cents)+' HT</strong> '+(!valid?'(tarif futur : ajout au devis indisponible avant le 1er février 2027)':'')+'</p><button class="btn primary" type="button" data-save '+(!valid?'disabled':'')+'>Ajouter les deux côtés au devis</button></section>':'');
  }
+ function peninsulaView(valid){
+  const complete=opening&&width&&widthB&&height;
+  const sets=complete?peninsulaAssemblies(data.rows,Number(width),Number(widthB),Number(height)):[];
+  const selected=sets.find(x=>x.key===ref);
+  return opts('opening','2. Ouverture',[['Coulissante','Porte coulissante en façade avec deux retours fixes']],opening)
+   +(opening?'<section><h3>3. Dimensions finies</h3>'+opts('height','Hauteur (mm)',[['2000','2 000 mm']],height)
+    +'<label>Largeur façade (mm)<input type="number" step="1" min="970" max="1410" data-key="width" value="'+esc(width)+'"></label>'
+    +'<label>Profondeur commune aux deux retours (mm)<input type="number" step="1" min="670" max="890" data-key="widthB" value="'+esc(widthB)+'"></label>'
+    +'<p>Façade : 970–1010, 1170–1210 ou 1370–1410 mm. Retours : 670–690, 770–790 ou 870–890 mm. Ce parcours couvre deux retours de même profondeur.</p></section>':'')
+   +(complete?(sets.length?opts('collection','4. Collection compatible',[['HEXA','HEXA — porte coulissante et deux retours']],collection):
+     '<p>Aucun assemblage HEXA ne correspond aux cotes. Autres séries et compositions à confirmer avec Samo.</p>'):'')
+   +(sets.length&&collection==='HEXA'?opts('ref','5. Profilé et verre de l’ensemble',sets.map(x=>[x.key,x.sides[0].profile+' · '+x.sides[0].glass]),ref):'')
+   +(selected&&collection==='HEXA'?'<section><h3>HEXA · trois éléments</h3>'+selected.sides.map((x,i)=>'<p>'+['Façade','Retour gauche','Retour droit'][i]+' : '+esc(x.ref)+' · '+money(x.cents)+' HT · '+x.lo+'–'+x.hi+' mm</p>').join('')
+     +'<p><a href="'+esc(hexaPeninsulaSheet)+'" target="_blank" rel="noopener noreferrer">Schéma d’implantation et fiche technique ↗</a></p>'
+     +'<p><strong>Total '+money(selected.cents)+' HT</strong> '+(!valid?'(tarif futur : ajout au devis indisponible avant le 1er février 2027)':'')+'</p><button class="btn primary" type="button" data-save '+(!valid?'disabled':'')+'>Ajouter l’ensemble au devis</button></section>':'');
+ }
  function render(){
   const raw=data.rows.filter(x=>x.role==='product'&&x.active&&x.layout===layout);
   const scope=raw.filter(x=>x.opening===opening);
@@ -87,6 +130,10 @@ async function open(save,initialCollection=''){
   const valid=live(data.effectiveDate);
   const dims=scope.filter(x=>!height||x.height===Number(height));
   const widths=bands(dims).map(([a,b])=>a===b?a:a+'–'+b).join(' · ');
+  if(layout==='peninsula'){
+   host.innerHTML='<p>Péninsule à trois côtés Samo · assemblage vérifié HEXA</p>'+opts('layout','1. Implantation',Object.entries(layouts),layout)+peninsulaView(valid)+(error?'<p role="alert">'+esc(error)+'</p>':'');
+   return;
+  }
   if(layout==='angle'){
    host.innerHTML='<p>Angle coulissant Samo · assemblage vérifié HEXA</p>'+opts('layout','1. Implantation',Object.entries(layouts),layout)+angleView(valid)+(error?'<p role="alert">'+esc(error)+'</p>':'');
    return;
@@ -123,6 +170,14 @@ async function open(save,initialCollection=''){
  });
  host.addEventListener('click',event=>{
   if(!event.target.matches('[data-save]')||!live(data.effectiveDate))return;
+  if(layout==='peninsula'){
+   const a=Number(width),b=Number(widthB),h=Number(height);
+   const sets=opening==='Coulissante'&&collection==='HEXA'&&peninsulaAssemblies(data.rows,a,b,h);
+   const pair=sets&&sets.find(x=>x.key===ref);
+   if(!pair)return;
+   try{save(peninsulaRecords(pair,a,b,data));d.close()}catch(e){error=e.message;render()}
+   return;
+  }
   if(layout==='angle'){
    const pair=opening==='Coulissante'&&collection==='HEXA'&&anglePairs(data.rows,Number(width),Number(widthB),Number(height)).find(x=>x.key===ref);
    if(!pair)return;
@@ -135,5 +190,5 @@ async function open(save,initialCollection=''){
  });
  render();
 }
-return {bands,compatible,hexaSides,anglePairs,angleRecords,live,record,open};
+return {bands,compatible,hexaSides,anglePairs,angleRecords,peninsulaAssemblies,peninsulaRecords,live,record,open};
 });
