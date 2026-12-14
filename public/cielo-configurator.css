@@ -14,3 +14,5 @@
 .cielo-gallery figure{margin:0}
 .cielo-catalogue a{display:inline-block;margin:.5rem .75rem .5rem 0;color:#45564a}
 @media(max-width:500px){.cielo-catalogue{padding:.8rem}.cielo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cielo-prices{margin:.5rem 0 1rem;padding:0;list-style:none;display:grid;gap:.45rem}
+.cielo-prices li{border:1px solid #e3dfd1;background:#fdfcf8;border-radius:6px;padding:.45rem .65rem}

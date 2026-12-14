@@ -55,9 +55,45 @@
  const el=(tag,label='',cls='')=>{const x=document.createElement(tag);if(label)x.textContent=label;if(cls)x.className=cls;return x;};
  function visual(url,name){const s=official(url,'image');if(!s)return el('span','Visuel à vérifier','cielo-no-image');const im=el('img');im.alt=name;im.loading='lazy';im.src=s;im.addEventListener('error',()=>im.replaceWith(el('span','Visuel à vérifier','cielo-no-image')),{once:true});return im;}
  function link(url,label,kind){const u=official(url,kind);if(!u)return null;const a=el('a',label);a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a;}
- function open(data,cardsByType){
+ function pricingIndex(book){
+  if(book?.currency!=='EUR'||!Array.isArray(book.rows))return new Map();
+  const out=new Map();
+  for(const r of book.rows){
+   if(!clean(r.reference)||!clean(r.collection)||!Number.isSafeInteger(r.publicPriceCents)||r.publicPriceCents<=0)continue;
+   const k=[clean(r.reference),norm(r.collection)].join('|');
+   if(!out.has(k))out.set(k,[]);
+   out.get(k).push(r);
+  }
+  return out;
+ }
+ function joinPrices(api,book){
+  const remaining=pricingIndex(book);
+  for(const p of api.rows){
+   p.tariffs=[];
+   for(const ref of p.refs){
+    for(const c of api.collections.filter(c=>p.collectionIds.includes(c.id))){
+     const k=ref+'|'+norm(c.label);
+     const exact=remaining.get(k);
+     if(exact){p.tariffs.push(...exact);remaining.delete(k);}
+    }
+   }
+  }
+  for(const [k,tariffs] of remaining){
+   const rec=tariffs[0];
+   let c=api.collections.find(x=>norm(x.label)===norm(rec.collection));
+   if(!c){
+    c={id:'xls-'+norm(rec.collection),label:rec.collection,tariffOnly:true};
+    api.collections.push(c);
+   }
+   api.rows.push({id:'tarif-'+k,refs:[rec.reference],label:rec.designation||rec.reference,
+    collectionIds:[c.id],typeIds:[],url:'',image:'',docs:[],tariffs,gallery:[]});
+  }
+  return api;
+ }
+ const eur=cents=>Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(cents/100);
+ function open(data,cardsByType,book){
   document.querySelector('#cielo-configurator')?.close();
-  const api=visualSeed(data,cardsByType),d=el('dialog','','cielo-catalogue');d.id='cielo-configurator';d.setAttribute('aria-labelledby','cielo-title');
+  const api=joinPrices(visualSeed(data,cardsByType),book),d=el('dialog','','cielo-catalogue');d.id='cielo-configurator';d.setAttribute('aria-labelledby','cielo-title');
   const top=el('header','','cielo-header'),title=el('h2','Catalogue Ceramica Cielo'),close=el('button','Fermer');title.id='cielo-title';
   close.type='button';close.onclick=()=>d.close();top.append(title,close);d.append(top);
   const modes=el('div','','cielo-modes'),byCollection=el('button','Par collection'),byType=el('button','Par type de produit');
@@ -78,18 +114,28 @@
      body.append(gallery);
      const own=link(product.url,'Voir la fiche fabricant');if(own)body.append(own);
      for(const u of product.docs){const doc=link(u,'Fiche technique · '+new URL(u).pathname.split('/').pop().replace(/\.pdf$/i,''),'pdf');if(doc)body.append(doc);}
-     status.textContent='Tarif non importé · consultation uniquement.';
+     if(product.tariffs?.length){
+      const label=el('h4','Tarif public Cielo · édition 2025');
+      const list=el('ul','','cielo-prices');
+      for(const row of product.tariffs){
+       const price=el('li',[row.reference,row.finishCode,row.finish,
+         row.pricingStatus==='needs-review'?'Combinaison à vérifier':eur(row.publicPriceCents)].filter(Boolean).join(' · '));
+       list.append(price);
+      }
+      body.append(label,list);
+      status.textContent='Tarif public importé. La validation du devis reste désactivée.';
+     }else status.textContent='Pas de prix rapproché pour ce modèle · consultation uniquement.';
      return;
     }
     const rows=api.rows.filter(p=>mode==='collections'?p.collectionIds.includes(group.id):p.typeIds.includes(group.id)).filter(p=>!q||norm(p.label+' '+p.refs.join(' ')).includes(q));
     body.append(el('h3',group.label));
     const a=link(group.url,'Voir la gamme complète chez Cielo');if(a)body.append(a);
-    status.textContent=rows.length?rows.length+' modèles documentés dans cet aperçu · tarifs en attente.':'Les modèles de cette rubrique restent à importer.';
+    status.textContent=rows.length?rows.length+' modèles dans cet aperçu.':'Les modèles de cette rubrique restent à importer.';
     const grid=el('div','','cielo-grid');body.append(grid);
     for(const p of rows)grid.append(card(p,()=>{product=p;refresh();}));
     return;
    }
-   status.textContent='Galeries fabricant. Les prix et l’ajout au devis ne sont pas activés.';
+   status.textContent=book?'Galeries fabricant et tarif public 2025. Ajout au devis non activé.':'Galeries fabricant. Les prix et l’ajout au devis ne sont pas activés.';
    const select=c=>{group=c;product=null;search.value='';refresh();};
    if(mode==='collections'){
     const grid=el('div','','cielo-grid');body.append(grid);
@@ -107,5 +153,5 @@
   d.addEventListener('close',()=>d.remove(),{once:true});document.body.append(d);d.showModal();refresh();
   return d;
  }
- return {open,visualSeed,official,pid,exactDoc,groups};
+ return {open,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices};
 });
