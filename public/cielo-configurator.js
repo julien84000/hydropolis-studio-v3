@@ -105,9 +105,11 @@
   if(!code||product.tariffs.filter(x=>clean(x.reference)===clean(row.reference)&&clean(x.finishCode)===clean(row.finishCode)).length!==1)return null;
   const img=official(product.image,'image')||cataloguePhotoPath(product.image);
   const pdf=(product.docs||[]).map(u=>exactDoc(u,row.reference)).find(Boolean);
-  return {manufacturer:'Ceramica Cielo',reference:code,collection:clean(row.collection),designation:[clean(row.designation)||product.label,clean(row.finish)].filter(Boolean).join(' · '),
+  const typeGroups=groups.filter(g=>g[1].some(([id])=>product.typeIds?.includes(id))).map(g=>g[0]);
+  const category=typeGroups.includes('Vasques')?'Lavabo':typeGroups.includes('WC et bidets')?'WC':'Accessoires';
+  return {manufacturer:'Ceramica Cielo',reference:code,collection:clean(row.collection),category,productType:typeGroups[0]||'Article',designation:[clean(row.designation)||product.label,clean(row.finish)].filter(Boolean).join(' · '),
     finish:clean(row.finish),quantity:1,pricingUnit:'piece',price:row.publicPriceCents/100,totalPrice:row.publicPriceCents/100,pricingStatus:'verified',configuratorType:'cielo-2025',
-    manufacturerUrl:official(product.url),image:img,images:img?[img]:[],imageFinishMatch:img?'model-only':'missing',
+    manufacturerUrl:official(product.url),imageSource:img?'Photo fabricant du modèle · finition illustrative':'',image:img,images:img?[img]:[],imageFinishMatch:img?'model-only':'missing',
     ...(pdf?{technicalSheetUrl:pdf,technicalSheetLabel:'Fiche technique fabricant du modèle'}:{})};
  }
  function open(data,cardsByType,book,supplemental,options={}){
@@ -144,7 +146,8 @@
          row.pricingStatus==='needs-review'?'Combinaison à vérifier':eur(row.publicPriceCents)].filter(Boolean).join(' · '));
        const picked=quoteSelection(product,row,options);
        if(picked){const add=el('button','Ajouter '+picked.reference+' au devis','cielo-add');add.type='button';
-        add.onclick=()=>{if(options.onAdd(picked)!==false)d.close();};price.append(add);}
+        add.onclick=async()=>{add.disabled=true;try{if(!await options.onAdd(picked))throw Error('Article non ajouté.');d.close();}
+        catch(e){status.textContent=e?.message||'Article non ajouté.';add.disabled=false;}};price.append(add);}
        list.append(price);
       }
       body.append(label,list);
@@ -160,7 +163,7 @@
     for(const p of rows)grid.append(card(p,()=>{product=p;refresh();}));
     return;
    }
-   status.textContent=book?'Galeries fabricant et tarif public 2025. Ajout au devis non activé.':'Galeries fabricant. Les prix et l’ajout au devis ne sont pas activés.';
+   status.textContent=book?(typeof options.onAdd==='function'?'Galeries fabricant et prix publics HT. Ajout disponible pour les références vérifiées.':'Galeries fabricant et tarif public 2025. Ajout au devis non activé.'):'Galeries fabricant. Les prix et l’ajout au devis ne sont pas activés.';
    const select=c=>{group=c;product=null;search.value='';refresh();};
    if(mode==='collections'){
     const grid=el('div','','cielo-grid');body.append(grid);
@@ -178,5 +181,25 @@
   d.addEventListener('close',()=>d.remove(),{once:true});document.body.append(d);d.showModal();refresh();
   return d;
  }
- return {open,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection};
+ let studioData;
+ function loadStudioData(){
+  if(!studioData){
+   const read=async(path,gzip=false)=>{
+    const res=await fetch(path,{credentials:'same-origin'});
+    if(!res.ok)throw Error('Catalogue Cielo temporairement indisponible.');
+    if(!gzip)return res.json();
+    if(typeof DecompressionStream!=='function'||!res.body)throw Error('Ce navigateur ne peut pas lire le tarif Cielo compressé.');
+    return new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).json();
+   };
+   studioData=Promise.all([read('/cielo-evidence-seed.json'),read('/cielo-cards-by-type.json'),read('/cielo-public-prices.json.gz',true),
+    read('/cielo-model-codes-extra.json'),read('/cielo-pdf-model-photos.json')]).catch(e=>{studioData=null;throw e;});
+  }
+  return studioData;
+ }
+ async function openStudio({onAdd}={}){
+  const [data,cards,book,supplemental,modelPhotos]=await loadStudioData();
+  // Only an individually checked model is eligible in this preview.
+  return open(data,cards,book,supplemental,{priceBasis:'HT',verifiedAddRefs:['SHCOLAT40|shui comfort'],modelPhotos,onAdd});
+ }
+ return {open,openStudio,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection};
 });
