@@ -1902,9 +1902,9 @@ function updateDependentFilters(resetCollection=false,resetCategory=false,resetF
 function renderBrandRail(){
   const host=$("#brandRail");if(!host)return;
   const current=$("#manufacturerFilter")?.value||"";
-  const makers=[...new Set(CATALOG.map(p=>p.manufacturer).filter(Boolean))]
+  const makers=valuesFor("manufacturer")
     .sort((a,b)=>String(a).localeCompare(String(b),"fr",{sensitivity:"base"}));
-  host.innerHTML=["",...makers].map(m=>`<button type="button" class="brand-chip ${m===current?"active":""}" data-maker="${esc(m)}">${esc(m||"Toutes les marques")}<small>${(m?CATALOG.filter(p=>p.manufacturer===m).length:CATALOG.length).toLocaleString("fr-FR")}</small></button>`).join("");
+  host.innerHTML=["",...makers].map(m=>`<button type="button" class="brand-chip ${m===current?"active":""}" data-maker="${esc(m)}">${esc(m||"Toutes les marques")}<small>${m==="Sanycces"?"Configurateur":(m?CATALOG.filter(p=>p.manufacturer===m).length:CATALOG.length).toLocaleString("fr-FR")}</small></button>`).join("");
   $$(".brand-chip",host).forEach(btn=>btn.onclick=()=>{
     const maker=btn.dataset.maker||"";
     $("#searchInput").value="";
@@ -2176,7 +2176,7 @@ function registerOfflineSupport(){
 
 
 function updateCatalogSidebar(){
-  const makers=[...new Set(CATALOG.map(x=>x.manufacturer).filter(Boolean))]
+  const makers=valuesFor("manufacturer")
     .sort((a,b)=>String(a).localeCompare(String(b),"fr",{sensitivity:"base"}));
   const manufacturerCount=$("#manufacturerCount");
   const catalogCount=$("#catalogCount");
@@ -4144,12 +4144,14 @@ function bindGeodisClientFreight(){
   panel.hidden=true;
   panel.innerHTML=`
     <p>Entrepôt → client. Ne modifie pas le port fournisseur.</p>
+    <details data-k="projectPacking"><summary>Poids connu d’après les articles du projet</summary><p data-k="projectKnown"></p><ul data-k="projectMissing"></ul></details>
     <div class="fields two">
       <label>Destinataire <select data-k="type"><option value="">Choisir</option><option value="particulier">Particulier / résidentiel</option><option value="pro">Professionnel</option></select></label>
       <label>Département de livraison <input data-k="department" placeholder="84, 13, 2A…" maxlength="2"></label>
     </div>
     <p>Dimensions hors tout et poids brut par colis ou palette.</p>
     <div data-k="rows"></div>
+    <p data-k="packingTotals" role="status"></p>
     <button type="button" class="btn" data-k="add">Ajouter un emballage</button>
     <label><input type="checkbox" data-k="packed"> Emballage adapté et suffisamment protecteur</label>
     <label data-k="eligibility" hidden><input type="checkbox" data-k="eligible"> Contenu éligible en résidentiel (sans vitrerie ni autres exclusions)</label>
@@ -4166,7 +4168,28 @@ function bindGeodisClientFreight(){
   shipping.closest('label').after(trigger,panel);
   const el=k=>panel.querySelector('[data-k="'+k+'"]');
   const currentContext=()=>String(cloud.user?.id||'')+':'+String(cloud.currentProjectId||'')+':'+String(state.project?.name||'');
-  let estimate=null,serial=0;
+  let estimate=null,serial=0,formProject=null;
+  const numFR=n=>Number(n).toLocaleString('fr-FR',{maximumFractionDigits:4});
+  const readPackages=()=>[...el('rows').children].map(row=>Object.fromEntries([...row.querySelectorAll('[data-f]')].map(f=>[f.dataset.f,f.tagName==='SELECT'?f.value:f.valueAsNumber])));
+  function refreshPacking(){
+    const helper=window.HydroGeodisPacking;
+    if(!helper)return;
+    const projectRows=(state.selected||[]).filter(isRealSelectedProduct);
+    const known=helper.fromProject(projectRows,tileFreightIndex,itemQuantity);
+    el('projectKnown').textContent=known.covered
+      ?numFR(known.grossCartons)+' kg de cartons documentés ('+known.cartons+' cartons, hors palettes et protections finales). '+known.missing.length+' ligne(s) sans poids emballé confirmé.'
+      :'Aucun poids de carton documenté dans la sélection. Le poids complet et le volume ne sont pas déduits des dimensions produits.';
+    const list=el('projectMissing');list.replaceChildren();
+    for(const entry of known.missing.slice(0,20)){
+      const item=document.createElement('li');
+      item.textContent=[entry.maker,entry.ref||entry.label].filter(Boolean).join(' · ');
+      list.append(item);
+    }
+    if(known.missing.length>20){const more=document.createElement('li');more.textContent='Et '+(known.missing.length-20)+' autre(s) ligne(s).';list.append(more);}
+    const totals=helper.fromPackages(readPackages());
+    const warning=totals.weightComplete&&known.covered&&totals.weightKg<known.grossCartons?' · poids inférieur aux cartons connus du projet : vérifier s’il s’agit d’un envoi partiel.':'';
+    el('packingTotals').textContent='Emballages saisis : '+(totals.weightComplete?numFR(totals.weightKg)+' kg bruts':'poids incomplet')+' · '+(totals.volumeComplete?numFR(totals.volumeM3)+' m³':'volume incomplet')+warning;
+  }
   function refreshFields(){
     el('eligibility').hidden=el('type').value!=='particulier';
     el('palletSafety').hidden=![...el('rows').querySelectorAll('select')].some(s=>s.value==='palette');
@@ -4175,6 +4198,7 @@ function bindGeodisClientFreight(){
     serial+=1;estimate=null;el('confirm').hidden=true;el('extras').value='';el('verified').checked=false;
     el('apply').disabled=true;el('status').textContent='';el('estimate').disabled=false;
     refreshFields();
+    if(!panel.hidden)refreshPacking();
   }
   function add(){
     const row=document.createElement('div');
@@ -4202,13 +4226,23 @@ function bindGeodisClientFreight(){
   trigger.onclick=()=>{
     panel.hidden=!panel.hidden;
     trigger.setAttribute('aria-expanded',String(!panel.hidden));
-    if(panel.hidden)invalidate();else el('type').focus();
+    if(panel.hidden)invalidate();else{
+      if(formProject!==state.project)resetPackingForm();
+      refreshPacking();el('type').focus();
+    }
   };
+  function resetPackingForm(){
+    formProject=state.project;
+    for(const k of ['type','department'])el(k).value='';
+    for(const k of ['packed','eligible','palletSafe'])el(k).checked=false;
+    el('rows').replaceChildren();add();
+  }
   el('add').onclick=add;
   el('estimate').onclick=async()=>{
+    if(formProject!==state.project){resetPackingForm();el('status').textContent='Le projet a changé. Vérifiez le destinataire et les emballages.';return;}
     invalidate();
     const id=serial,context=currentContext(),project=state.project;
-    const packages=[...el('rows').children].map(row=>Object.fromEntries([...row.querySelectorAll('[data-f]')].map(f=>[f.dataset.f,f.tagName==='SELECT'?f.value:f.valueAsNumber])));
+    const packages=readPackages();
     const body={type:el('type').value,department:el('department').value,packedSafely:el('packed').checked,residentialEligible:el('eligible').checked,palletSafe:el('palletSafe').checked,packages};
     el('status').textContent='Calcul en cours…';
     el('estimate').disabled=true;
