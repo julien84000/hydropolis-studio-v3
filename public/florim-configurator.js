@@ -3,8 +3,8 @@
  const units={sqm:'m²',piece:'pièce',lm:'mètre linéaire',litre:'litre'};
  const n=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- function source(v){try{const u=new URL(v);if(u.origin==='https://srv-lamp.marazzigroup.com'&&u.pathname.startsWith('/catalogo/upload/prodotti/documenticollezioni/')&&u.pathname.endsWith('.pdf'))return u.href;return u.protocol==='https:'&&['www.florim.com','florim-cdn.thron.com','www.marazzi.fr','www.marazzi.it','www.fioranese.it'].includes(u.hostname)&&!u.username&&!u.password?u.href:''}catch{return ''}}
- function image(v,width=480){if(v==='/marazzi-covers/blancos.webp'||/^\/fioranese-models\/[a-z0-9-]+\.webp$/.test(v||''))return v;const u=source(v);if(!u)return '';if(u.startsWith('https://florim-cdn.thron.com/'))return u.split('?')[0]+'?w='+width+'&format=webp&q=82';const a=new URL(u);return ((/^www\.marazzi\.(?:fr|it)$/.test(a.hostname)&&a.pathname.startsWith('/app/uploads/'))||(a.hostname==='www.fioranese.it'&&a.pathname.startsWith('/wp-content/uploads/')))?u:''}
+ function source(v){try{const u=new URL(v);if(u.origin==='https://srv-lamp.marazzigroup.com'&&u.pathname.startsWith('/catalogo/upload/prodotti/documenticollezioni/')&&u.pathname.endsWith('.pdf'))return u.href;return u.protocol==='https:'&&['www.florim.com','florim-cdn.thron.com','www.marazzi.fr','www.marazzi.it','www.fioranese.it','www.wowdesigneu.com'].includes(u.hostname)&&!u.username&&!u.password?u.href:''}catch{return ''}}
+ function image(v,width=480){if(v==='/marazzi-covers/blancos.webp'||/^\/fioranese-models\/[a-z0-9-]+\.webp$/.test(v||''))return v;const u=source(v);if(!u)return '';if(u.startsWith('https://florim-cdn.thron.com/'))return u.split('?')[0]+'?w='+width+'&format=webp&q=82';const a=new URL(u);return ((/^www\.marazzi\.(?:fr|it)$/.test(a.hostname)&&a.pathname.startsWith('/app/uploads/'))||(['www.fioranese.it','www.wowdesigneu.com'].includes(a.hostname)&&a.pathname.startsWith('/wp-content/uploads/')))?u:''}
  const money=v=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(v);
  const number=v=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:4}).format(v);
  const key=p=>p.manufacturer+'|'+p.reference;
@@ -27,10 +27,10 @@
   const q=Number(value);
   if(!p||!Object.hasOwn(units,p.pricingUnit)||!(q>0&&q<=100000)||!Number.isInteger(cents)||cents<=0||q<(Number(p.florimMin)||0))return null;
   let quantity=q,packs=0;
-  if(p.configuratorType==='marazzi-2027'&&p.manufacturer==='Marazzi'){
+  if((p.configuratorType==='marazzi-2027'&&p.manufacturer==='Marazzi')||(p.configuratorType==='wowdesign-2026'&&p.manufacturer==='WOW Design'&&p.pricingUnit==='sqm')){
    if(p.pricingUnit==='piece'&&!Number.isInteger(q))return null;
    if(Math.abs(q*10000-Math.round(q*10000))>1e-6)return null;
-   const step=Number(p.marazziPackStep),scaled=Math.round(step*10000);
+   const step=Number(p.manufacturer==='WOW Design'?p.sqmPerBox:p.marazziPackStep),scaled=Math.round(step*10000);
    if(!Number.isSafeInteger(scaled)||scaled<=0||Math.abs(step*10000-scaled)>1e-6)return null;
    packs=Math.ceil(Math.round(q*10000)/scaled); quantity=packs*scaled/10000;
    return {requested:q,quantity,packs,total:Math.round(cents*quantity+1e-8)/100};
@@ -62,12 +62,13 @@
  function open(rows,{seed,brand='',getPrices,onAdd}={}){
   const ma=brand==='Marazzi'||seed?.manufacturer==='Marazzi';
   const fio=brand==='Fioranese'||seed?.manufacturer==='Fioranese';
-  const profile=ma?'marazzi':fio?'fioranese':'florim';
-  document.querySelector('#florim-configurator, #marazzi-configurator, #fioranese-configurator')?.close();
-  const dialog=document.createElement('dialog');dialog.id=profile+'-configurator';dialog.className='z42-dialog fl-dialog';dialog.setAttribute('aria-label',ma?'Configurateur Marazzi':fio?'Configurateur Fioranese':'Configurateur Florim et CEDIT');
+  const wow=brand==='WOW Design'||seed?.manufacturer==='WOW Design';
+  const profile=ma?'marazzi':fio?'fioranese':wow?'wowdesign':'florim';
+  document.querySelector('#florim-configurator, #marazzi-configurator, #fioranese-configurator, #wowdesign-configurator')?.close();
+  const dialog=document.createElement('dialog');dialog.id=profile+'-configurator';dialog.className='z42-dialog fl-dialog';dialog.setAttribute('aria-label',ma?'Configurateur Marazzi':fio?'Configurateur Fioranese':wow?'Configurateur WOW Design':'Configurateur Florim et CEDIT');
   const collKey=p=>p?.florimCollectionKey||p?.collection||'';
   const byCollection=new Map();for(const p of rows){const k=p.manufacturer+'|'+collKey(p);if(!byCollection.has(k))byCollection.set(k,[]);byCollection.get(k).push(p);}
-  const st={brand:brand||seed?.manufacturer||'',mode:'effect',effect:'',collection:seed?seed.manufacturer+'|'+collKey(seed):'',ref:seed?key(seed):'',filter:'',modelSearch:'',format:'',finish:'',thick:'',slip:'',limit:48,amount:'',safety:false,prices:null,pending:true,meta:null,swatches:{},grades:null,gradesPending:true,error:false};
+  const st={brand:brand||seed?.manufacturer||'',mode:wow?'collection':'effect',effect:'',collection:seed?seed.manufacturer+'|'+collKey(seed):'',ref:seed?key(seed):'',filter:'',modelSearch:'',format:'',finish:'',thick:'',slip:'',limit:48,amount:'',safety:false,prices:null,pending:true,meta:null,swatches:{},grades:null,gradesPending:true,error:false};
   const get=()=>byCollection.get(st.collection)?.find(p=>key(p)===st.ref);
   const pill=(attr,v,label,active)=>`<button type="button" class="fl-pill" data-${attr}="${esc(v)}" aria-pressed="${active}">${esc(label)}</button>`;
   const input=(k,label,val)=>`<label class="z42-field">${esc(label)}<input type="search" data-fl="${k}" value="${esc(val)}"></label>`;
@@ -77,7 +78,7 @@
    const p=get(),out=dialog.querySelector('.z42-quote'),add=dialog.querySelector('[data-fl-add]');
    if(!p||!out||!add)return;
    const cents=st.prices?.prices?.[key(p)],q=quote(p,p?.pricingUnit==='sqm'?surfaceTarget(st.amount,st.safety):st.amount,cents),unit=units[p.pricingUnit];
-   let msg=st.pending?'Chargement du tarif…':(fio?'Référence non chiffrée dans le tarif Fioranese 2025.':'Tarif 2027 non activé ou référence non tarifée.');
+   let msg=st.pending?'Chargement du tarif…':(fio?'Référence non chiffrée dans le tarif Fioranese 2025.':wow?'Tarif WOW Design 06/2026 non activé ou référence non tarifée.':'Tarif 2027 non activé ou référence non tarifée.');
    if(Number.isInteger(cents)){
     msg=`<span>${money(cents/100)} HT / ${esc(unit)}</span>`;
     if(q)msg+=`<strong>${money(q.total)} HT</strong><small>${q.packs?`${q.packs} ${p.florimPackKind==='box'?'boîte(s)':'unité(s) de conditionnement'} · `:''}${number(q.quantity)} ${esc(unit)} commandé(s)</small>${st.safety&&p.pricingUnit==='sqm'?`<small>Objectif avec marge : ${number(q.requested)} m²</small>`:''}`;
@@ -111,17 +112,23 @@
    const renderModels=()=>`<div class="fl-filters">${input('modelSearch','Décor ou référence',st.modelSearch)}${select('format','Format',uniq(list,facetFormat),st.format,'Tous les formats')}${select('thick','Épaisseur',uniq(list,thickness),st.thick,'Toutes les épaisseurs')}${select('finish','Finition',uniq(list,facetFinish),st.finish,'Toutes les finitions')}${st.grades?select('slip','Antidérapance',slipOptions,st.slip,'Toutes les classes'):''}</div>
     ${!st.grades?'<p role="status">'+(st.gradesPending?'Chargement des classes d’antidérapance…':'Classes d’antidérapance indisponibles pour le moment.')+'</p>':''}
     <div class="z42-model-grid">${filtered.slice(0,st.limit).map(p=>`<button class="z42-model" type="button" data-model="${esc(key(p))}" aria-pressed="${st.ref===key(p)}">${photo(p,360)}<b>${esc(p.variantName)}</b><small>${esc(technical(p,st.grades).join(' · '))}</small><small>Réf. ${esc(p.reference)}</small>${(p.marazziImageKind==='manufacturer-swatch'||!p.image&&(p.florimSwatch||p.florimRelatedImage))?`<small class="fl-photo-kind">${esc(visual(p,360).label)}</small>`:""}</button>`).join('')}</div>
-    <p>${filtered.length?filtered.length+' références':'Aucune référence tarifaire ne correspond.'}</p>${filtered.length>st.limit?'<button class="btn ghost" type="button" data-fl-more>Afficher plus de modèles</button>':''}`;
+    <p>${filtered.length?filtered.length+' références':'Aucune référence ne correspond.'}</p>${filtered.length>st.limit?'<button class="btn ghost" type="button" data-fl-more>Afficher plus de modèles</button>':''}`;
    const v=selected?visual(selected,1000):null;
    const detail=selected?`<div class="z42-detail fl-detail"><figure>${photo(selected,1000)}<figcaption>${esc(v.label)}${v.url&&v.page?` · <a href="${esc(v.url+'#page='+v.page)}" target="_blank" rel="noopener noreferrer">voir la page ${v.page} ↗</a>`:''}</figcaption></figure><section>
       <div class="z42-spec"><b>${esc(selected.variantName)}</b><span>Réf. ${esc(selected.reference)} · ${esc(technical(selected,st.grades).join(' · '))}</span>
       ${ma&&selected.marazziPackStep?`<span>${number(selected.marazziPackStep)} ${esc(units[selected.pricingUnit])} / boîte · ${number(selected.florimPcsPerPack)} pièces</span>`:(selected.florimPackArea||selected.sqmPerBox)?`<span>${number(selected.florimPackArea||selected.sqmPerBox)} m² / ${selected.florimPackKind==='box'?'boîte':'unité de conditionnement'}${selected.florimPcsPerPack?' · '+number(selected.florimPcsPerPack)+' pièces':''}</span>`:''}
+      ${wow&&selected.pricingUnit==='piece'&&selected.pcsPerBox?`<span>Vendu à la pièce · ${number(selected.pcsPerBox)} pièces par boîte fabricant</span>`:''}
+      ${wow?'<small>Port fournisseur en sus, à confirmer.</small>':''}
       ${selected.florimPackage?`<span>Emballage fabricant : ${esc(selected.florimPackage)}</span>`:''}
       ${selected.florimCrateCapacity?'<small>Frais de caisse éventuels à confirmer avant commande.</small>':''}</div>
-      <label class="z42-field">Quantité demandée (${esc(units[selected.pricingUnit])})<input data-fl="amount" type="number" step="${selected.pricingUnit==='piece'?1:.0001}" min="0" value="${esc(st.amount)}"></label>
+      ${wow&&selected.pricingStatus==='manufacturer-unpriced'?'<p role="status">Référence fabricant sans tarif vérifié. Non ajoutable au devis.</p>':`<label class="z42-field">Quantité demandée (${esc(units[selected.pricingUnit])})<input data-fl="amount" type="number" step="${selected.pricingUnit==='piece'?1:.0001}" min="0" value="${esc(st.amount)}"></label>
       ${selected.pricingUnit==='sqm'?`<label class="fl-safety"><input type="checkbox" data-fl="safety" ${st.safety?'checked':''}> Prévoir 10 % de marge</label>`: ''}
-      ${ma||fio?'':`<div class="fl-stock"><a href="${stockPortal}" target="_blank" rel="noopener noreferrer">Vérifier sur myFlorim ↗</a><small>Réf. ${esc(selected.reference)}<span data-fl-stock-area></span>. Stock à vérifier sur le portail.</small>${preparation(selected)?`<small>${esc(preparation(selected))}. Transport non compris.</small>`: ''}</div>`}
-      <div class="z42-quote" role="status"></div><button class="btn primary" data-fl-add type="button" disabled>Ajouter au devis</button>
+      ${ma||fio||wow?'':`<div class="fl-stock"><a href="${stockPortal}" target="_blank" rel="noopener noreferrer">Vérifier sur myFlorim ↗</a><small>Réf. ${esc(selected.reference)}<span data-fl-stock-area></span>. Stock à vérifier sur le portail.</small>${preparation(selected)?`<small>${esc(preparation(selected))}. Transport non compris.</small>`: ''}</div>`}
+      <div class="z42-quote" role="status"></div><button class="btn primary" data-fl-add type="button" disabled>Ajouter au devis</button>`}
+      ${wow&&source(selected.technicalSheetUrl)?`<a href="${esc(source(selected.technicalSheetUrl))}" target="_blank" rel="noopener noreferrer">Fiche technique de la référence ↗</a>`:''}
+      ${wow&&source(selected.wowModelSpecUrl)?`<a href="${esc(source(selected.wowModelSpecUrl))}" target="_blank" rel="noopener noreferrer">Données techniques du modèle · catalogue fabricant ↗</a>`:''}
+      ${wow&&source(selected.wowOfficialPhotoArchive)?`<a href="${esc(source(selected.wowOfficialPhotoArchive))}" target="_blank" rel="noopener noreferrer">Archive photo fabricant · rechercher la réf. ${esc(selected.reference)} ↗</a>`:''}
+      ${wow&&!source(selected.technicalSheetUrl)?'<small>Fiche technique de la référence non vérifiée. Les documents de la collection restent distincts.</small>':''}
       ${source(selected.manufacturerUrl)?`<a href="${esc(source(selected.manufacturerUrl))}" target="_blank" rel="noopener noreferrer">Voir chez le fabricant ↗</a>`:''}
     </section></div>`:'';
    const browse=scoped.filter(x=>!st.effect||st.mode==='collection'||(x.effects||[]).includes(st.effect));
@@ -130,13 +137,13 @@
    const homeActive=!!(st.format||st.finish);
    const counts=new Map(browse.map(c=>[c.key,(byCollection.get(c.key)||[]).filter(hits).length]));
    const cards=browse.filter(c=>n(c.label).includes(n(st.filter))&&(!homeActive||counts.get(c.key)));
-   const home=`<div class="fl-title"><h3>Explorer les surfaces</h3><p>Choisissez un effet ou retrouvez directement une collection.</p></div>
-    <div class="fl-pills" aria-label="Mode de navigation">${pill('mode','effect','Par effet',st.mode==='effect')}${pill('mode','collection','Par collection',st.mode==='collection')}</div>
-    ${ma||fio?'':`<div class="fl-pills" aria-label="Marque">${[['','Tous'],['Florim','Florim'],['CEDIT','CEDIT']].map(([k,t])=>pill('brand',k,t,st.brand===k)).join('')}</div>`}
+   const home=`<div class="fl-title"><h3>${wow?'Explorer les collections WOW Design':'Explorer les surfaces'}</h3><p>${wow?'Choisissez une collection pour voir les décors, formats et finitions.':'Choisissez un effet ou retrouvez directement une collection.'}</p></div>
+    ${wow?'':`<div class="fl-pills" aria-label="Mode de navigation">${pill('mode','effect','Par effet',st.mode==='effect')}${pill('mode','collection','Par collection',st.mode==='collection')}</div>`}
+    ${ma||fio||wow?'':`<div class="fl-pills" aria-label="Marque">${[['','Tous'],['Florim','Florim'],['CEDIT','CEDIT']].map(([k,t])=>pill('brand',k,t,st.brand===k)).join('')}</div>`}
     ${st.mode==='effect'?`<div class="fl-pills" aria-label="Effets">${pill('effect','','Tous les effets',!st.effect)}${Object.entries(st.meta?.effects||{}).filter(([k])=>scoped.some(x=>x.effects.includes(k))).map(([k,v])=>pill('effect',k,v,k===st.effect)).join('')}</div>`:''}
     <div class="fl-filters">${input('filter','Rechercher une collection',st.filter)}${select('format','Format',uniq(scopedRows,facetFormat),st.format,'Tous les formats')}${select('finish','Finition',uniq(scopedRows,facetFinish),st.finish,'Toutes les finitions')}${homeActive?'<button type="button" class="btn ghost" data-fl-clear>Effacer format et finition</button>':''}</div>
     ${!st.meta?`<p>${st.error?'Les collections n’ont pas pu être chargées.':'Chargement des collections…'}</p>`:`<div class="z42-grid">${cards.map(x=>`<button class="z42-cover" type="button" data-collection="${esc(x.key)}">${img(x.image,520,x.label)}<span><b>${esc(x.label)}</b><small>${esc(x.brand)} · ${homeActive?counts.get(x.key)+' réf. correspondantes':x.count?x.count+' réf. tarifées':'Catalogue fabricant'}</small></span></button>`).join('')}</div>${cards.length?'':'<p>Aucune collection ne correspond.</p>'}`}`;
-   return `<header class="z42-head"><div><p>HYDROPOLIS STUDIO / SURFACES</p><h2>${ma?'Marazzi':fio?'Fioranese':'Florim <span>+ CEDIT</span>'}</h2></div><button class="btn ghost" type="button" data-fl-close autofocus>Fermer</button></header><main class="z42-content">${st.collection?coll+detail+collectionDocs+renderModels():home}</main>`;
+   return `<header class="z42-head"><div><p>HYDROPOLIS STUDIO / SURFACES</p><h2>${ma?'Marazzi':fio?'Fioranese':wow?'WOW Design':'Florim <span>+ CEDIT</span>'}</h2></div><button class="btn ghost" type="button" data-fl-close autofocus>Fermer</button></header><main class="z42-content">${st.collection?coll+detail+collectionDocs+renderModels():home}</main>`;
   }
   function render(focus='',reset=false){
    const scroll=dialog.querySelector('main')?.scrollTop||0;dialog.innerHTML=html();amount();
@@ -162,7 +169,7 @@
   dialog.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement){e.target.alt='Visuel indisponible';e.target.removeAttribute('src');}},true);
   dialog.addEventListener('close',()=>dialog.remove(),{once:true});
   document.body.appendChild(dialog);render();dialog.showModal();
-  if(!ma&&!fio)swatches().then(m=>{st.swatches=m;if(dialog.open&&st.collection)render();});
+  if(!ma&&!fio&&!wow)swatches().then(m=>{st.swatches=m;if(dialog.open&&st.collection)render();});
   manifest(profile+'-slip-grades').catch(()=>null).then(m=>{st.grades=m;st.gradesPending=false;if(dialog.open&&st.collection){const f=document.activeElement?.dataset.fl;const pos=f==='modelSearch'?document.activeElement.selectionStart:null;render(f?`[data-fl="${f}"]`:'');if(pos!=null)dialog.querySelector('[data-fl="modelSearch"]')?.setSelectionRange(pos,pos);}});
   manifest(profile+'-collections').then(m=>{st.meta=m;if(dialog.open)render()}).catch(()=>{st.error=true;if(dialog.open)render()});
   Promise.resolve().then(()=>getPrices?.()).then(v=>{st.prices=v}).catch(()=>{}).finally(()=>{st.pending=false;if(dialog.open)amount();});

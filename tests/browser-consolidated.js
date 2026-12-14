@@ -345,8 +345,27 @@ const check=(name,value)=>{assert(value,name);report.checks.push(name);};
       const selected=await page.evaluate(()=>state.selected.filter(x=>x.manufacturer==='Sira Concrete'&&!x.accessoryFor).at(-1));check('Sira conserve finition au projet '+family.collection,selected.finishCode==='OB'&&selected.remoteImageUrl===after);
     }
     const roughIn=await page.evaluate(()=>{
-      const p=CATALOG.find(p=>p.manufacturer==='Alpi'&&p.internalReference);const rec=createSelectedProductRecord(p,state.rooms[0]?.id);commitSelectedRecords([rec]);setProductQuantity(rec.id,3);const children=state.selected.filter(x=>x.accessoryFor===rec.id);const purchase=children.reduce((sum,x)=>sum+purchaseCostFor(x),purchaseCostFor(rec));const total=children.reduce((sum,x)=>sum+Number(x.price),Number(rec.price));const before=state.selected.length;reconcileProjectRoughIns();const idempotent=state.selected.length===before;removeProduct(rec.id);return {children:children.length,quantity:children[0]?.quantity,total,purchase,expected:Number(p.price)+Number(p.internalPrice),idempotent,removed:!state.selected.some(x=>x.id===rec.id||x.accessoryFor===rec.id)};
-    });report.roughIn=roughIn;check('corps ALPI natif, quantité, prix, suppression',roughIn.children===1&&roughIn.quantity===3&&roughIn.total===roughIn.expected&&roughIn.idempotent&&roughIn.removed);
+      // Test both the current tariff (a code alone does not price the body) and
+      // existing, explicitly priced records whose exact body still matches.
+      const p=CATALOG.find(p=>p.manufacturer==='Alpi'&&p.internalReference&&Number(p.internalPrice||0)===0&&Number(catalogIndex.get('Alpi|'+p.internalReference)?.price)>0);
+      if(!p)throw Error('Missing current Alpi fixture with body code but no assembly price');
+      const room=state.rooms[0]?.id,body=catalogIndex.get('Alpi|'+p.internalReference);
+      const unpriced=createSelectedProductRecord(p,room);
+      commitSelectedRecords([unpriced]);
+      const unpricedDoesNotAddBody=!state.selected.some(x=>x.accessoryFor===unpriced.id);
+      removeProduct(unpriced.id);
+      const rec=createSelectedProductRecord({...p,internalPrice:Number(body.price),totalPrice:Number(p.price)+Number(body.price)},room);
+      commitSelectedRecords([rec]);setProductQuantity(rec.id,3);
+      const children=state.selected.filter(x=>x.accessoryFor===rec.id);
+      const total=children.reduce((sum,x)=>sum+Number(x.price),Number(rec.price));
+      const before=state.selected.length;reconcileProjectRoughIns();
+      const idempotent=state.selected.length===before;
+      removeProduct(rec.id);
+      return {unpricedDoesNotAddBody,children:children.length,quantity:children[0]?.quantity,total,
+        expected:Number(p.price)+Number(body.price),idempotent,removed:!state.selected.some(x=>x.id===rec.id||x.accessoryFor===rec.id)};
+    });
+    report.roughIn=roughIn;check('corps ALPI sans tarif : pas de ligne chiffrée inventée',roughIn.unpricedDoesNotAddBody);
+    check('corps ALPI à prix confirmé : quantité, tarif et suppression',roughIn.children===1&&roughIn.quantity===3&&Math.abs(roughIn.total-roughIn.expected)<0.001&&roughIn.idempotent&&roughIn.removed);
 
     // V11.62.3: exercise actual browser route, beyond static unit checks.
     const guideDocs=await page.evaluate(()=>{
@@ -573,7 +592,7 @@ const check=(name,value)=>{assert(value,name);report.checks.push(name);};
     for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
       await page.setViewportSize(viewport);
       for(const spec of [
-        {brand:'Lefroy Brooks',collection:'1900 Classic',base:'BL1185',first:'BL1185-CP',second:'BL1185-NK',finish1:'CP',finish2:'NK'},
+        {brand:'Lefroy Brooks',collection:'Collection test variantes',base:'TEST9751',first:'TEST9751-CP',second:'TEST9751-NK',finish1:'CP',finish2:'NK'},
         {brand:'Zucchetti',collection:'Octo',base:'ZOC564',first:'ZOC564.C40',second:'ZOC564.C50',finish1:'C40',finish2:'C50'}
       ]){
         await page.evaluate(spec=>{
@@ -586,9 +605,10 @@ const check=(name,value)=>{assert(value,name);report.checks.push(name);};
             window.__visualGuideAdded={same:rows.includes(p),reference:p.reference,price:p.price};
           });
         },spec);
-        await page.locator('#manufacturerGuidedSelector [data-go="collection"]').first().click();
+        // Select the isolated fixture, not the first live indexed manufacturer model.
+        await page.locator('#manufacturerGuidedSelector [data-go="collection"][data-value="'+spec.collection+'"]').click();
         await page.locator('#manufacturerGuidedSelector [data-go="category"]').first().click();
-        await page.locator('#manufacturerGuidedSelector [data-go="model"]').first().click();
+        await page.locator('#manufacturerGuidedSelector [data-go="model"][data-value="'+spec.base+'"]').click();
         const tiles=page.locator('#manufacturerGuidedSelector [data-mg-finish]');
         await tiles.first().waitFor();
         check('V11.64 deux variantes visuelles '+spec.brand+' '+viewport.width,await tiles.count()===2);
@@ -1270,6 +1290,8 @@ const check=(name,value)=>{assert(value,name);report.checks.push(name);};
     await page.evaluate(()=>{applyProjectState(JSON.parse(JSON.stringify(compactStateForCloud())));showView('preview');buildDocument();});
     check('Concepteur : coordonnées sauvegardées dans le dossier',await page.locator('.contact-name').innerText()==='Concepteur du projet'&&(await page.locator('.contact-person').innerText()).includes('concepteur@example.test')&&(await page.locator('.contact-address').innerText()).includes('84000 Avignon'));
     check('Concepteur : profil du commercial inchangé',await page.evaluate(()=>JSON.stringify(salespersonProfile()))===originalSalesProfile);
+    // Reopening a saved presentation returns to read-only preview.
+    if(!(await page.locator('#dossierDesignerEditBtn').isVisible()))await page.locator('#layoutEditBtn').click();
     await page.locator('#dossierDesignerEditBtn').click();
     await page.locator('#dossierDesignerReset').click();
     check('Concepteur : retour au profil possible',await page.evaluate(()=>!state.project.dossierDesigner));

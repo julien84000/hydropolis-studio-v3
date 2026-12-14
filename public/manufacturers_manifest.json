@@ -203,6 +203,11 @@
       "purchaseDiscount": 50
     },
     {
+      "name": "Samo",
+      "catalog": "catalog_samo_web.json",
+      "capabilities": ["catalog", "official-model-configurator", "dimensions-validation", "technical-doc-if-exposed"]
+    },
+    {
       "name": "TDA",
       "catalog": "catalog_tda_web.json",
       "capabilities": [
