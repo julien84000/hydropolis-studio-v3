@@ -608,6 +608,7 @@ require("./samo-purchase-server").install(app,{requireAuth,requireAdmin});
 require("./clou-media-server").install(app,{requireAuth,axios,limit:requestLimit(24,60*1000,"clou-media")});
 require("./wowdesign-price-server").install(app,{requireAuth});
 require("./tile-freight-server").install(app,{requireAuth});
+require("./freightmaster-server").install(app,{requireAuth,limit:requestLimit(10,60*1000,"freightmaster-quotes")});
 require("./alpi-private-server").install(app,{requireAuth,requireAdmin,pgPool,dataDir:HYDRO_DATA_DIR,production:process.env.NODE_ENV==="production" || !!process.env.RENDER});
 function publicUser(u){
   return {
