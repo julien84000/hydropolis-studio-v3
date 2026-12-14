@@ -4,7 +4,7 @@
     "attendues": 142245,
     "lignes": 142245,
     "codesDistincts": 142244,
-    "auMoinsUnePreuveIndexee": 70635
+    "auMoinsUnePreuveIndexee": 70776
   },
   "diffs": [],
   "brands": {
@@ -163,20 +163,6 @@
       "knownR": 0,
       "evidenceKinds": {}
     },
-    "Gessi": {
-      "expected": 16211,
-      "observed": 16211,
-      "distinct": 16211,
-      "duplicateRows": 0,
-      "withoutRef": 0,
-      "photoFieldEmpty": 16211,
-      "documentFieldEmpty": 16211,
-      "atLeastOneEvidence": 1167,
-      "knownR": 0,
-      "evidenceKinds": {
-        "visuel-index-finition-code": 1167
-      }
-    },
     "Lefroy Brooks": {
       "expected": 3397,
       "observed": 3397,
@@ -205,6 +191,20 @@
       "evidenceKinds": {
         "visuel-tarif-2024-modele-pas-finition": 36303,
         "poignee-a-choisir-separement": 210
+      }
+    },
+    "Gessi": {
+      "expected": 16211,
+      "observed": 16211,
+      "distinct": 16211,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 16211,
+      "documentFieldEmpty": 16211,
+      "atLeastOneEvidence": 1167,
+      "knownR": 0,
+      "evidenceKinds": {
+        "visuel-index-finition-code": 1167
       }
     },
     "Ritmonio": {
@@ -262,18 +262,6 @@
       "knownR": 0,
       "evidenceKinds": {}
     },
-    "TDA": {
-      "expected": 20,
-      "observed": 20,
-      "distinct": 20,
-      "duplicateRows": 0,
-      "withoutRef": 0,
-      "photoFieldEmpty": 20,
-      "documentFieldEmpty": 20,
-      "atLeastOneEvidence": 0,
-      "knownR": 0,
-      "evidenceKinds": {}
-    },
     "Vismaravetro": {
       "expected": 18,
       "observed": 18,
@@ -282,6 +270,18 @@
       "withoutRef": 0,
       "photoFieldEmpty": 18,
       "documentFieldEmpty": 18,
+      "atLeastOneEvidence": 0,
+      "knownR": 0,
+      "evidenceKinds": {}
+    },
+    "TDA": {
+      "expected": 20,
+      "observed": 20,
+      "distinct": 20,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 20,
+      "documentFieldEmpty": 20,
       "atLeastOneEvidence": 0,
       "knownR": 0,
       "evidenceKinds": {}
@@ -353,9 +353,11 @@
       "withoutRef": 0,
       "photoFieldEmpty": 480,
       "documentFieldEmpty": 1145,
-      "atLeastOneEvidence": 0,
+      "atLeastOneEvidence": 141,
       "knownR": 0,
-      "evidenceKinds": {}
+      "evidenceKinds": {
+        "page-fabricant-reference-et-collection": 141
+      }
     },
     "Zucchetti": {
       "expected": 12053,

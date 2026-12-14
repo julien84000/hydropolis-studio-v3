@@ -65,7 +65,7 @@
 - [Plans, notices et cotes](audit-plans-notices-cotes.md) : contrôles Alpi, Amphora, Naxani, Sbordoni, TDA, Vismaravetro et Radaway ; plan de validation des trous par risque métier.
 - [Cas tests fabricant : même référence, usage et conditionnement](audit-cas-tests-carrelage.md) : 41zero42 One, Florim Cast 01 et Fioranese Fio.Glossy Brick.
 - [Cas tests fabricant : assemblages et robinetterie](audit-cas-tests-robinetterie-parois.md) : corps Coalbrook distincts, variantes Ten Ten et composition TDA en angle ou trois côtés.
-- [Matrice par article : couverture et lacunes](audit-ledger/README.md) : les 142 245 entrées réconciliées, dont 70 635 avec au moins une association dans les index ciblés (parfois au modèle seulement) ; un doublon de clé Resigres entre familles. Les preuves individuelles restent partielles.
+- [Matrice par article : couverture et lacunes](audit-ledger/README.md) : les 142 245 entrées réconciliées, dont 70 776 avec au moins une association dans les index ciblés (parfois au modèle seulement) ; un doublon de clé Resigres entre familles. Les preuves individuelles restent partielles.
 
 ### Zucchetti : les six commandes HOOP à distinguer des corps d’encastrement
 
@@ -103,3 +103,8 @@ Même périmètre : 142 245 lignes, 29 marques. Champs présents et preuves docu
 ### Préparer la recherche guidée
 
 [Recette Groq et prochaines preuves par fabricant](audit-groq-recette-et-preuves.md). Les règles de recherche sont documentées ; leur exécution avec Groq n’est pas validée.
+
+
+### Clôture de la première passe
+
+Les 29 marques et les 1 227 regroupements de la base initiale ont été traités dans l’inventaire et les annexes. Le registre associe 70 776 lignes à une ou plusieurs preuves ciblées ; 71 469 n’en ont pas dans ce registre. Les 141 nouveaux rattachements Galassia sont des pages fabricant par code et collection, pas 141 fiches techniques contrôlées. Les catalogues ajoutés après l’inventaire ne sont pas inclus. Pour terminer la vérification à la ligne, les exports ou tarifs fabricant indiqués dans la recette restent à rapprocher ; l’absence d’une preuve indexée n’est pas une preuve d’absence chez le fabricant. Aucun changement de production.

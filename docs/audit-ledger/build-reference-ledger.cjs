@@ -3,7 +3,7 @@
 // node build-reference-ledger.cjs <checkout> <inventaire.json> <répertoire sortie>
 const fs=require('node:fs'),path=require('node:path'),z=require('node:zlib');
 const assert=require('node:assert/strict');
-const [repo,inventory,out]=process.argv.slice(2);
+const [repo,inventory,out,galassiaCsv=path.join(__dirname,"galassia-pages-code.csv")]=process.argv.slice(2);
 const pub=path.resolve(repo,'public');
 const read=f=>{const b=fs.readFileSync(path.join(pub,f));return JSON.parse((b[0]===31&&b[1]===139?z.gunzipSync(b):b).toString());};
 const expected=JSON.parse(fs.readFileSync(inventory,'utf8'));
@@ -65,6 +65,15 @@ const amphora=require(path.join(pub,'amphora-technical-index.js'));
 const sd=require(path.join(pub,'sbordoni-documents.js'));
 const ones=new Set(['4100886','4100887','4100889','4100890','4100891','4100892','4100893','4100894']);
 const brickWalls=new Set(['GB731TR','GB732TR','GB733TR','GB734TR','GB736TR','GB737TR']);
+const galassiaPages=new Map(fs.readFileSync(galassiaCsv,"utf8").trim().split(/\r?\n/).slice(1).map(line=>{
+ const [code,collection,level,links]=line.split(";");
+ assert.equal(level,"page_code_et_collection");
+ const urls=links.split(/\s*\|\s*/).map(raw=>new URL(raw));
+ assert(urls.every(u=>u.protocol==="https:"&&u.hostname==="www.ceramicagalassia.it"&&u.pathname.startsWith("/catalogo/")));
+ return [JSON.stringify([code,collection]),urls.map(u=>u.href)];
+}));
+assert.equal(galassiaPages.size,141);
+const galassiaConsumed=new Set();
 const brands=Object.fromEntries(Object.keys(expected).map(k=>[k,{expected:expected[k].rows,observed:0,distinct:0,duplicateRows:0,withoutRef:0,photoFieldEmpty:0,documentFieldEmpty:0,atLeastOneEvidence:0,knownR:0,evidenceKinds:{}}]));
 const keys=new Set();const exportRows=[];
 const present=(...vals)=>vals.some(v=>typeof v==='string'&&v.trim()||Array.isArray(v)&&v.some(x=>x));
@@ -102,6 +111,15 @@ for(const {r,source} of all){
    if(zTech.bodySheets[r.internalReference]&&(!pair||pair.bodies.length!==1))push(true,'fiche-corps-propose-coherence-a-verifier');
    break;
   }
+  case 'Galassia':{
+   const key=JSON.stringify([ref,String(r.collection||'')]);
+   if(galassiaPages.has(key)){
+    assert(!galassiaConsumed.has(key), "Rattachement Galassia ambigu");
+    galassiaConsumed.add(key);
+    e.push('page-fabricant-reference-et-collection');
+   }
+   break;
+  }
   case 'Catalano':push(cd.has(k),'dessin-catalogue-code');push(cse.has(k),'fiche-index-code');push(!cse.has(k)&&csa.has(k),'fiche-index-alias');break;
   case 'Coalbrook':push(cpi.has(k),'visuel-index-code');push(cpd.has(k),'document-index-code');break;
   case 'Lefroy Brooks':push(lfv.has(k),'variante-fabricant-code');push(lfm.has(k),'page-modele-code');break;
@@ -117,6 +135,7 @@ for(const {r,source} of all){
  // Aucun prix, condition commerciale, contact, ou lien de projet n’est exporté.
  exportRows.push({marque:r.manufacturer,reference:ref,collection:String(r.collection||''),categorie:String(r.category||''),origine:source,champPhoto:photo,champTechnique:doc,photoPortee:String(r.imageFinishMatch||''),classeR:grade,usageConfirme:application,preuves:e,compositionAConfirmer:r.auditCompositionAConfirmer===true,typeIdentifiant:r.internalSelectionOnly?'selection-interne':'code-catalogue'});
 }
+assert.equal(galassiaConsumed.size,galassiaPages.size);
 const sum=(k)=>Object.values(brands).reduce((a,v)=>a+v[k],0);
 const global={marques:Object.keys(brands).length,attendues:sum('expected'),lignes:sum('observed'),codesDistincts:sum('distinct'),auMoinsUnePreuveIndexee:sum('atLeastOneEvidence')};
 assert.equal(global.attendues,142245);
