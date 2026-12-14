@@ -21,3 +21,23 @@ L’[index fabricant Diametro35 Impronte](https://www.ritmonio.it/en/bath-shower
 - **289 lignes (19 bases)** : les montages observés n’ont pas de composant PM/E0BA après la base. Cela indique uniquement l’absence d’un tel code dans cet index, pas qu’un corps d’encastrement ne sera jamais nécessaire.
 
 Le relevé qualifie **la piste d’assemblage**, pas les finitions, le stock ou le prix. Le compteur global de preuve par article demeure inchangé.
+
+
+## Autres index fabricant : les 2 992 lignes à qualifier sont maintenant ventilées
+
+Le [second CSV](audit-ledger/ritmonio-autres-compositions.csv) contient 311 compositions publiées, avec lien par montage. Jointure inchangée : égalité de la collection et du premier composant, pas de rapprochement à partir d’un suffixe, d’une similarité de nom ou d’une finition. Les montages sont le niveau de preuve, non le SKU tarifaire complet.
+
+| Collection | Montages indexés | Lignes Studio reliées | Un candidat PM/E0BA | Plusieurs | Aucun PM/E0BA listé |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| DOT316 | 29 | 112 | 108 | 4 | 0 |
+| Diametro35 | 44 | 626 | 519 | 47 | 60 |
+| Taormina | 64 | 640 | 432 | 16 | 192 |
+| Diametro35 Inox Concrete | 16 | 0 | 0 | 0 | 0 |
+| Haptic | 53 | 224 | 168 | 8 | 48 |
+| DOT316 Round | 29 | 53 | 48 | 0 | 5 |
+| Diametro35 Inox | 37 | 0 | 0 | 0 | 0 |
+| Diametro35 S | 39 | 584 | 560 | 22 | 2 |
+| **Sous-total** | **311** | **2 239** | **1 835** | **97** | **307** |
+| **Avec Impronte** | **540** | **2 992** | **2 267** | **129** | **596** |
+
+Zéro rapprochement pour les deux collections Inox de ce lot signifie que les premiers codes des pages ouvertes ne correspondent pas strictement aux codes de base Studio dans ces collections. Cela ne démontre ni l’absence d’un corps possible ni la disparition d’un produit. Les 100 lignes PM0000G/H citées plus haut sont un contrôle transversal, pas un volume à ajouter à ce tableau. Les 2 992 lignes étaient déjà signalées à examiner : cette réconciliation produit une file de validation priorisée, sans les reclasser toutes en articles vérifiés.
