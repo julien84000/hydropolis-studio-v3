@@ -530,6 +530,9 @@
       "installation": "Pose libre",
       "choiceAxes": [
         "Type de finition"
+      ],
+      "observations": [
+        "Le 3D fabricant règle les couleurs RAL/NCS selon la finition, puis le socle et les accessoires (Poniente, Gregal, Mistral)."
       ]
     },
     {
@@ -555,7 +558,168 @@
         "Colormateria",
         "Blanc brillant"
       ],
-      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/2026-Arc-140-160/configurador.html"
+      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/2026-Arc-140-160/configurador.html",
+      "dimensions": "140 × 70 ou 160 × 75 cm",
+      "installation": "Pose libre",
+      "choiceAxes": [
+        "Dimensions",
+        "Finition"
+      ],
+      "observations": [
+        "Accessoires proposés par le configurateur fabricant : plateaux Gregal et Mistral, appui-tête Poniente."
+      ],
+      "variants": [
+        {
+          "ref": "BN156140070WM",
+          "finish": "Blanc mat",
+          "price": 2455,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "140 × 70 cm",
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 62
+          }
+        },
+        {
+          "ref": "BN156140070WG",
+          "finish": "Blanc brillant",
+          "price": 2353,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "140 × 70 cm",
+            "Blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 62
+          }
+        },
+        {
+          "ref": "BN156140070WMRAL",
+          "finish": "ColorMateria ext. sur blanc mat",
+          "price": 2967,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "140 × 70 cm",
+            "ColorMateria ext. sur blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 62
+          }
+        },
+        {
+          "ref": "BN156140070WGRAL",
+          "finish": "ColorMateria ext. sur blanc brillant",
+          "price": 2762,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "140 × 70 cm",
+            "ColorMateria ext. sur blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 62
+          }
+        },
+        {
+          "ref": "BN156140070CMA",
+          "finish": "ColorMateria intégral",
+          "price": 3376,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "140 × 70 cm",
+            "ColorMateria intégral"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 62
+          }
+        },
+        {
+          "ref": "BN156160075WM",
+          "finish": "Blanc mat",
+          "price": 2558,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "160 × 75 cm",
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 62
+          }
+        },
+        {
+          "ref": "BN156160075WG",
+          "finish": "Blanc brillant",
+          "price": 2455,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "160 × 75 cm",
+            "Blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 62
+          }
+        },
+        {
+          "ref": "BN156160075WMRAL",
+          "finish": "ColorMateria ext. sur blanc mat",
+          "price": 3018,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "160 × 75 cm",
+            "ColorMateria ext. sur blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 62
+          }
+        },
+        {
+          "ref": "BN156160075WGRAL",
+          "finish": "ColorMateria ext. sur blanc brillant",
+          "price": 2916,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "160 × 75 cm",
+            "ColorMateria ext. sur blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 62
+          }
+        },
+        {
+          "ref": "BN156160075CMA",
+          "finish": "ColorMateria intégral",
+          "price": 3530,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "160 × 75 cm",
+            "ColorMateria intégral"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 62
+          }
+        }
+      ]
     },
     {
       "id": "arc-8",
@@ -580,7 +744,87 @@
         "Colormateria",
         "Blanc brillant"
       ],
-      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/2026-Arc-130/configurador.html"
+      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/2026-Arc-130/configurador.html",
+      "dimensions": "Ø 130 × 60 cm",
+      "installation": "Pose libre",
+      "choiceAxes": [
+        "Finition"
+      ],
+      "observations": [
+        "Accessoires proposés par le configurateur fabricant : plateau Gregal et appui-tête Poniente."
+      ],
+      "variants": [
+        {
+          "ref": "BN156D130WM",
+          "finish": "Blanc mat",
+          "price": 3135,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 64
+          }
+        },
+        {
+          "ref": "BN156D130WG",
+          "finish": "Blanc brillant",
+          "price": 3025,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 64
+          }
+        },
+        {
+          "ref": "BN156D130WMRAL",
+          "finish": "ColorMateria ext. sur blanc mat",
+          "price": 3740,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "ColorMateria ext. sur blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 64
+          }
+        },
+        {
+          "ref": "BN156D130WGRAL",
+          "finish": "ColorMateria ext. sur blanc brillant",
+          "price": 3630,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "ColorMateria ext. sur blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 64
+          }
+        },
+        {
+          "ref": "BN156D130CMA",
+          "finish": "ColorMateria intégral",
+          "price": 4290,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "ColorMateria intégral"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 64
+          }
+        }
+      ]
     },
     {
       "id": "arc-angolo_bathtub",
@@ -605,7 +849,168 @@
         "Colormateria",
         "Blanc brillant"
       ],
-      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/2026-Arc-angolo/configurador.html"
+      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/2026-Arc-angolo/configurador.html",
+      "dimensions": "160 × 75 cm",
+      "installation": "Angle",
+      "choiceAxes": [
+        "Côté",
+        "Finition"
+      ],
+      "observations": [
+        "Accessoires proposés : plateau Gregal et appui-tête Poniente. Perçage pour robinetterie sous conditions."
+      ],
+      "variants": [
+        {
+          "ref": "BN158160075IWM",
+          "finish": "Blanc mat",
+          "price": 2762,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Gauche",
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 69
+          }
+        },
+        {
+          "ref": "BN158160075IWG",
+          "finish": "Blanc brillant",
+          "price": 2660,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Gauche",
+            "Blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 69
+          }
+        },
+        {
+          "ref": "BN158160075IWMRAL",
+          "finish": "ColorMateria ext. sur blanc mat",
+          "price": 2916,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Gauche",
+            "ColorMateria ext. sur blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 69
+          }
+        },
+        {
+          "ref": "BN158160075IWGRAL",
+          "finish": "ColorMateria ext. sur blanc brillant",
+          "price": 2864,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Gauche",
+            "ColorMateria ext. sur blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 69
+          }
+        },
+        {
+          "ref": "BN158160075ICMA",
+          "finish": "ColorMateria intégral",
+          "price": 3478,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Gauche",
+            "ColorMateria intégral"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 69
+          }
+        },
+        {
+          "ref": "BN158160075DWM",
+          "finish": "Blanc mat",
+          "price": 2762,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Droite",
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 69
+          }
+        },
+        {
+          "ref": "BN158160075DWG",
+          "finish": "Blanc brillant",
+          "price": 2660,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Droite",
+            "Blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 69
+          }
+        },
+        {
+          "ref": "BN158160075DWMRAL",
+          "finish": "ColorMateria ext. sur blanc mat",
+          "price": 2916,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Droite",
+            "ColorMateria ext. sur blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 69
+          }
+        },
+        {
+          "ref": "BN158160075DWGRAL",
+          "finish": "ColorMateria ext. sur blanc brillant",
+          "price": 2864,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Droite",
+            "ColorMateria ext. sur blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 69
+          }
+        },
+        {
+          "ref": "BN158160075DCMA",
+          "finish": "ColorMateria intégral",
+          "price": 3478,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Droite",
+            "ColorMateria intégral"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 69
+          }
+        }
+      ]
     },
     {
       "id": "arc_back_to_wall_bathtub",
@@ -630,7 +1035,87 @@
         "Colormateria",
         "Blanc brillant"
       ],
-      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/2026-Arc-muro/configurador.html"
+      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/2026-Arc-muro/configurador.html",
+      "dimensions": "160 × 75 cm",
+      "installation": "Dos au mur",
+      "choiceAxes": [
+        "Finition"
+      ],
+      "observations": [
+        "Accessoires proposés : plateau Gregal et appui-tête Poniente. Perçage pour robinetterie sous conditions."
+      ],
+      "variants": [
+        {
+          "ref": "BN157160075WM",
+          "finish": "Blanc mat",
+          "price": 2814,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 66
+          }
+        },
+        {
+          "ref": "BN157160075WG",
+          "finish": "Blanc brillant",
+          "price": 2712,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 66
+          }
+        },
+        {
+          "ref": "BN157160075WMRAL",
+          "finish": "ColorMateria ext. sur blanc mat",
+          "price": 3018,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "ColorMateria ext. sur blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 66
+          }
+        },
+        {
+          "ref": "BN157160075WGRAL",
+          "finish": "ColorMateria ext. sur blanc brillant",
+          "price": 2916,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "ColorMateria ext. sur blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 66
+          }
+        },
+        {
+          "ref": "BN157160075CMA",
+          "finish": "ColorMateria intégral",
+          "price": 3581,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "ColorMateria intégral"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 66
+          }
+        }
+      ]
     },
     {
       "id": "fold-simple-hook-bathroom",
@@ -694,7 +1179,10 @@
         "Pierre Pietra Grey",
         "Chêne"
       ],
-      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/oasis-semitotem/configurador.html"
+      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/oasis-semitotem/configurador.html",
+      "observations": [
+        "Le configurateur du fabricant permet de choisir la vasque (blanc mat, ColorMateria extérieur ou intégral, Carrare, Marquina ou Pietra Grey), puis le semi-piédestal et sa finition. Les variantes tarifaires ne sont pas encore rapprochées."
+      ]
     },
     {
       "id": "cubo-mixer-shower-column",
