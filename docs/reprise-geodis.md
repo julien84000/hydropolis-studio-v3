@@ -17,3 +17,6 @@
 - Test HTTP Express isolé : 401 avant authentification ; 200 no-store avec montant seul, poids et réserve (pas de grille) ; 422 pour envoi résidentiel de 804 kg. Aucun appel à Geodis.
 - Test de parsing des deux PDF fournis : 13 × 16 valeurs et 2 frais annexes correctement reconnus ; essai réel **sans sortir les montants** : 804 kg sur deux palettes professionnelles fictives conformes → 810 kg taxables ; en résidentiel : refus.
 - Avant déploiement : tester l’interface dans un environnement isolé avec manipulation d’un devis test (frais privés ailleurs), bascule pro/particulier, refus de report tant que frais inconnus, unicité de la ligne port client, bascule entre deux projets, et export devis. Comparer plusieurs vrais envois à des cotations et factures Geodis, avant toute mise en service.
+
+## Bouton Marge & devis
+Le bouton « Calculer les frais de livraison via Geodis » ouvre le formulaire près du montant de livraison client. Le test Chromium vérifie que le calcul ne modifie pas le montant actuel, que le report exige les suppléments confirmés puis un clic, et que fermer le formulaire invalide le résultat. Cette pré-estimation ne vaut pas devis du transporteur et ne doit pas servir pour une expédition hors gabarit ou un cas non couvert par l’annexe.
