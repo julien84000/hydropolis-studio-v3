@@ -86,7 +86,28 @@ function mount(host,model,table,{canAdd,onAdd,baseFor,onError}){
     refresh();
    };
    tile.append(select,img,make("strong",row.label),make("small",row.reference),make("small",formatHT(row.priceHT)));
-   grid.append(tile);controlRows.push([row,select,tile]);
+   const hint=make("small","","sanycces-option-hint");
+   hint.hidden=true;
+   tile.append(hint);
+   if(row.requiresPedestalAnyOf)select.setAttribute("aria-describedby","sanycces-option-hint-"+row.reference);
+   hint.id="sanycces-option-hint-"+row.reference;
+   grid.append(tile);
+   let action=null;
+   if(model.id==="calma"&&row.reference==="BNACC154"&&row.requiresPedestalAnyOf?.join()=== "PIBN154170080BM"){
+    const feet=table.rows.find(x=>x.reference==="PIBN154170080BM");
+    if(feet){
+     action=make("button","Choisir les pieds noirs · "+formatHT(feet.priceHT),"sanycces-option-compat-action");
+     action.type="button";action.hidden=true;
+     action.onclick=()=>{
+      const support=controlRows.find(([x])=>x.reference===feet.reference)?.[1];
+      if(!support)return;
+      support.checked=true;pick.pedestal=feet.reference;
+      refresh();select.focus({preventScroll:true});
+     };
+     grid.after(action);
+    }
+   }
+   controlRows.push([row,select,tile,hint,action]);
   }
  }
  const colorsBox=make("div","","sanycces-custom-colors");
@@ -98,16 +119,27 @@ function mount(host,model,table,{canAdd,onAdd,baseFor,onError}){
   label.append(input);colorsBox.append(label);fields.set(r.reference,label);
  }
  box.append(colorsBox);
- const total=make("p","","sanycces-option-total"), add=make("button","Ajouter la configuration au devis");
- add.type="button";add.hidden=!canAdd;total.setAttribute("aria-live","polite");box.append(total,add);
+ const footer=make("div","","sanycces-option-footer");
+ const total=make("p","","sanycces-option-total"), add=make("button","Ajouter la configuration au devis","sanycces-option-cta");
+ total.id="sanycces-option-total";add.setAttribute("aria-describedby",total.id);
+ add.type="button";add.hidden=!canAdd;total.setAttribute("aria-live","polite");
+ footer.append(total,add);box.append(footer);
  let ready=[],busy=false;
  function refresh(){
-  for(const [r,select,tile] of controlRows){
-   const compatible=(!r.requiresPedestalAnyOf||r.requiresPedestalAnyOf.includes(pick.pedestal))&&
+  for(const [r,select,tile,hint,action] of controlRows){
+   const supportOk=!r.requiresPedestalAnyOf||r.requiresPedestalAnyOf.includes(pick.pedestal);
+   const compatible=supportOk&&
     !(r.exclusiveGroup&&table.rows.some(other=>other.reference!==r.reference&&other.exclusiveGroup===r.exclusiveGroup&&pick.accessories.includes(other.reference)))&&
     !(r.reference==="ACCLV018"&&pick.accessories.includes("ACCLV003"))&&!(r.reference==="ACCLV003"&&pick.accessories.includes("ACCLV018"));
    if(!compatible){select.checked=false;pick.accessories=pick.accessories.filter(x=>x!==r.reference);}
    select.disabled=!compatible;tile.dataset.disabled=String(!compatible);tile.dataset.chosen=String(select.checked);
+   if(!supportOk){
+    const labels=r.requiresPedestalAnyOf.map(ref=>table.rows.find(x=>x.reference===ref)?.label||ref);
+    hint.textContent=model.id==="calma"&&r.reference==="BNACC154"?"Disponible uniquement avec les pieds en métal noir mat.":"Compatible seulement avec : "+labels.join(" ou ")+".";
+   }else if(!compatible)hint.textContent="Désélectionnez l’autre option de la même famille.";
+   else hint.textContent="";
+   hint.hidden=!hint.textContent;
+   if(action)action.hidden=supportOk;
   }
   for(const [ref,label] of fields)label.hidden=![pick.basin,pick.pedestal,...pick.accessories].includes(ref);
   try{

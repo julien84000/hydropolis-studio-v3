@@ -52,8 +52,14 @@ const options=require('../public/sanycces-options/oasis-semitotem-options.json')
  assert.equal(await form.locator('input[value=BNACC154]').isDisabled(),true);
  await form.locator('input[value=ZOBN154170080WG]').check();
  assert.equal(await form.locator('input[value=BNACC154]').isDisabled(),true);
- await form.locator('input[value=PIBN154170080BM]').check();
+ assert.match(await form.locator('#sanycces-option-hint-BNACC154').innerText(),/pieds en métal noir mat/);
+ await form.getByRole('button',{name:/Choisir les pieds noirs/}).click();
+ assert.equal(await form.locator('input[value=PIBN154170080BM]').isChecked(),true);
  assert.equal(await form.locator('input[value=ZOBN154170080WG]').isChecked(),false);
+ const cta=form.getByRole('button',{name:'Ajouter la configuration au devis'});
+ assert.equal(await cta.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(41, 76, 57)');
+ assert.equal(await cta.evaluate(e=>getComputedStyle(e).color),'rgb(255, 255, 255)');
+ assert.equal(await form.locator('.sanycces-option-footer').evaluate(e=>getComputedStyle(e).position),'sticky');
  await form.locator('input[value=BNACC154]').check();
  const selectedFoot=form.locator('input[value=PIBN154170080BM]').locator('..');
  assert.equal(await selectedFoot.getAttribute('data-chosen'),'true');
