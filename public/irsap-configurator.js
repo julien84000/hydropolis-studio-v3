@@ -21,6 +21,14 @@ function availableFinishes(rows){
  const m=new Map();for(const r of rows)if(r.finish?.code&&r.finish?.label)m.set(r.finish.code,r.finish);
  return [...m.values()].sort((a,b)=>a.label.localeCompare(b.label,'fr'));
 }
+function documentLinks(row){
+ const links=[];
+ for(const [key,label] of [['technicalSheet','Fiche technique'],['installation','Notice de pose']]){
+  const url=official(row?.[key]);
+  if(url&&/\.pdf$/i.test(new URL(url).pathname)&&!links.some(entry=>entry.url===url))links.push({url,label});
+ }
+ return links;
+}
 function open({groups,loadRows,swatches={},onAdd}){
  const el=(tag,txt='',cls='')=>{const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;return n;};
  const d=el('dialog','','irsap-dialog'),h=el('h2','IRSAP'),close=el('button','Fermer');d.id='irsap-configurator';h.id='irsap-heading';d.setAttribute('aria-labelledby',h.id);
@@ -67,7 +75,9 @@ function open({groups,loadRows,swatches={},onAdd}){
    for(const r of filtered.slice(0,40)){
     const row=el('li',[r.reference,r.designation,energies[r.energy],r.powerW||r.power?(''+(r.powerW||r.power)+' W'+(r.powerBasis?' · '+r.powerBasis:'')):''].filter(Boolean).join(' · '));
     if(r.photo){const img=el('img');img.className='irsap-result-image';img.src=official(r.photo,'image');img.alt=r.photoMatch==='exact-reference-and-finish'?'Photo de la référence et de la finition':'Photo de modèle, finition illustrative';img.loading='lazy';row.append(img);}
-    if(r.technicalSheet&&official(r.technicalSheet))row.append(link(r.technicalSheet,'Fiche technique'));
+    const documents=documentLinks(r);
+    for(const {url,label} of documents)row.append(link(url,label));
+    if(!documents.some(entry=>entry.label==='Fiche technique'))row.append(el('small','Fiche technique de cette référence à vérifier'));
     if(r.status==='price-verified'&&Number.isFinite(r.saleHT)&&r.saleHT>0){
      row.append(el('strong',euro(r.saleHT)+' HT'+(r.ecoHT>0?' · éco-contribution '+euro(r.ecoHT)+' HT à part':'')));
      if(typeof onAdd==='function'){
@@ -86,5 +96,5 @@ function open({groups,loadRows,swatches={},onAdd}){
  }
  d.addEventListener('close',()=>d.remove(),{once:true});document.body.append(d);d.showModal();render();return d;
 }
-return {open,browseGroups,variants,availableFinishes,official};
+return {open,browseGroups,variants,availableFinishes,documentLinks,official};
 });

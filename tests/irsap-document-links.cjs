@@ -1,0 +1,10 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {documentLinks}=require('../public/irsap-configurator.js');
+const sheet='https://www.irsap.com/resources/images/products/technical_documents/FR/FICHE.pdf';
+const notice='https://www.irsap.com/resources/images/products/technical_documents/FR/NOTICE.pdf';
+assert.deepEqual(documentLinks({technicalSheet:sheet,installation:notice}),[{url:sheet,label:'Fiche technique'},{url:notice,label:'Notice de pose'}]);
+assert.deepEqual(documentLinks({installation:notice}),[{url:notice,label:'Notice de pose'}]);
+assert.deepEqual(documentLinks({technicalSheet:sheet,installation:sheet}),[{url:sheet,label:'Fiche technique'}]);
+assert.deepEqual(documentLinks({technicalSheet:'https://example.com/fake.pdf',installation:'https://www.irsap.com/fr/heat/radiateur/step-e'}),[]);
+console.log('IRSAP : fiche et notice séparées, sans doublon ni remplacement par une page de gamme.');
