@@ -1,0 +1,261 @@
+{
+  "release": {
+    "version": "11.64.162",
+    "commit": "dff224a4c9690e0019af10f420ee7469324a24fd",
+    "liveAt": "2026-12-14T16:07:03.998638Z"
+  },
+  "baseline": {
+    "brands": 29,
+    "rows": 142245,
+    "associatedRows": 70776
+  },
+  "additional": {
+    "Sanycces": {
+      "modelEntries": 262,
+      "variantsInCatalogue": 176,
+      "manufacturerSheetLinks": 252,
+      "verifiedFinishPhotoAssociations": 179,
+      "modelsWithThesePhotos": 40,
+      "unitWarning": "Never add model and variant counters to the frozen line total."
+    },
+    "otherCodePresence": [
+      "Clou",
+      "Samo",
+      "WOW Design",
+      "Whitebirk"
+    ],
+    "otherCodePresenceScope": "Code present on live revision; authenticated catalog availability/coverage not observed.",
+    "notIncluded": [
+      "Ceramica Cielo",
+      "IRSAP"
+    ]
+  },
+  "lot": {
+    "brand": "Marazzi",
+    "collection": "Terracotto",
+    "source": "https://www.marazzi.it/collezioni/terracotto/",
+    "declaredEffect": [
+      "cotto",
+      "cemento"
+    ],
+    "studioStyle": {
+      "labels": [
+        "contemporain",
+        "inspiration artisanale"
+      ],
+      "evidence": "Nuances mates, variations chromatiques et formats modulaires ; pas de datation historique documentée."
+    },
+    "rows": [
+      {
+        "reference": "MQXL",
+        "shade": "ARGILLA",
+        "sizeCm": [
+          9.1,
+          37.5
+        ],
+        "thicknessMm": 10,
+        "surfaceLabel": null,
+        "slipClass": null,
+        "photoScope": "ambiance-collection",
+        "technicalSource": "https://www.marazzi.it/collezioni/terracotto/",
+        "technicalPdf": null
+      },
+      {
+        "reference": "MR0G",
+        "shade": "ARGILLA",
+        "sizeCm": [
+          18.6,
+          37.5
+        ],
+        "thicknessMm": 10,
+        "surfaceLabel": null,
+        "slipClass": null,
+        "photoScope": "ambiance-collection",
+        "technicalSource": "https://www.marazzi.it/collezioni/terracotto/",
+        "technicalPdf": null
+      },
+      {
+        "reference": "MR0Q",
+        "shade": "ARGILLA",
+        "sizeCm": [
+          37.5,
+          37.5
+        ],
+        "thicknessMm": 10,
+        "surfaceLabel": null,
+        "slipClass": null,
+        "photoScope": "ambiance-collection",
+        "technicalSource": "https://www.marazzi.it/collezioni/terracotto/",
+        "technicalPdf": null
+      },
+      {
+        "reference": "MR0H",
+        "shade": "TERRA",
+        "sizeCm": [
+          18.6,
+          37.5
+        ],
+        "thicknessMm": 10,
+        "surfaceLabel": null,
+        "slipClass": null,
+        "photoScope": "ambiance-collection",
+        "technicalSource": "https://www.marazzi.it/collezioni/terracotto/",
+        "technicalPdf": null
+      },
+      {
+        "reference": "MQXM",
+        "shade": "COTTO",
+        "sizeCm": [
+          9.1,
+          37.5
+        ],
+        "thicknessMm": 10,
+        "surfaceLabel": null,
+        "slipClass": null,
+        "photoScope": "ambiance-collection",
+        "technicalSource": "https://www.marazzi.it/collezioni/terracotto/",
+        "technicalPdf": null
+      },
+      {
+        "reference": "MR0N",
+        "shade": "COTTO",
+        "sizeCm": [
+          37.5,
+          37.5
+        ],
+        "thicknessMm": 10,
+        "surfaceLabel": null,
+        "slipClass": null,
+        "photoScope": "ambiance-collection",
+        "technicalSource": "https://www.marazzi.it/collezioni/terracotto/",
+        "technicalPdf": null
+      },
+      {
+        "reference": "MRCP",
+        "shade": "VANILLA",
+        "sizeCm": [
+          9.1,
+          37.5
+        ],
+        "thicknessMm": 10,
+        "surfaceLabel": "Grip",
+        "slipClass": null,
+        "photoScope": "ambiance-collection",
+        "technicalSource": "https://www.marazzi.it/collezioni/terracotto/",
+        "technicalPdf": null
+      },
+      {
+        "reference": "MRCS",
+        "shade": "VANILLA",
+        "sizeCm": [
+          18.6,
+          37.5
+        ],
+        "thicknessMm": 10,
+        "surfaceLabel": "Grip",
+        "slipClass": null,
+        "photoScope": "ambiance-collection",
+        "technicalSource": "https://www.marazzi.it/collezioni/terracotto/",
+        "technicalPdf": null
+      },
+      {
+        "reference": "MQX4",
+        "shade": "TABACCO",
+        "sizeCm": [
+          9.1,
+          37.5
+        ],
+        "thicknessMm": 10,
+        "surfaceLabel": null,
+        "slipClass": null,
+        "photoScope": "ambiance-collection",
+        "technicalSource": "https://www.marazzi.it/collezioni/terracotto/",
+        "technicalPdf": null
+      },
+      {
+        "reference": "MR0K",
+        "shade": "TABACCO",
+        "sizeCm": [
+          18.6,
+          37.5
+        ],
+        "thicknessMm": 10,
+        "surfaceLabel": null,
+        "slipClass": null,
+        "photoScope": "ambiance-collection",
+        "technicalSource": "https://www.marazzi.it/collezioni/terracotto/",
+        "technicalPdf": null
+      },
+      {
+        "reference": "MR0L",
+        "shade": "TABACCO",
+        "sizeCm": [
+          37.5,
+          37.5
+        ],
+        "thicknessMm": 10,
+        "surfaceLabel": null,
+        "slipClass": null,
+        "photoScope": "ambiance-collection",
+        "technicalSource": "https://www.marazzi.it/collezioni/terracotto/",
+        "technicalPdf": null
+      },
+      {
+        "reference": "MQXK",
+        "shade": "GRANATA",
+        "sizeCm": [
+          9.1,
+          37.5
+        ],
+        "thicknessMm": 10,
+        "surfaceLabel": null,
+        "slipClass": null,
+        "photoScope": "ambiance-collection",
+        "technicalSource": "https://www.marazzi.it/collezioni/terracotto/",
+        "technicalPdf": null
+      },
+      {
+        "reference": "MQX5",
+        "shade": "VANILLA",
+        "sizeCm": [
+          9.1,
+          37.5
+        ],
+        "thicknessMm": 10,
+        "surfaceLabel": null,
+        "slipClass": null,
+        "photoScope": "ambiance-collection",
+        "technicalSource": "https://www.marazzi.it/collezioni/terracotto/",
+        "technicalPdf": null
+      },
+      {
+        "reference": "MR0F",
+        "shade": "VANILLA",
+        "sizeCm": [
+          18.6,
+          37.5
+        ],
+        "thicknessMm": 10,
+        "surfaceLabel": null,
+        "slipClass": null,
+        "photoScope": "ambiance-collection",
+        "technicalSource": "https://www.marazzi.it/collezioni/terracotto/",
+        "technicalPdf": null
+      },
+      {
+        "reference": "MR0P",
+        "shade": "VANILLA",
+        "sizeCm": [
+          37.5,
+          37.5
+        ],
+        "thicknessMm": 10,
+        "surfaceLabel": null,
+        "slipClass": null,
+        "photoScope": "ambiance-collection",
+        "technicalSource": "https://www.marazzi.it/collezioni/terracotto/",
+        "technicalPdf": null
+      }
+    ]
+  }
+}
