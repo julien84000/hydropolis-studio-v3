@@ -60,9 +60,18 @@ test('disabled, exhausted, timed out and malformed responses fall back safely',a
   return goodResponse();
  },async post=>{
   for(let i=0;i<3;i++)assert.deepEqual(await (await post(q)).json(),{source:'local'});
-  assert.deepEqual(await (await post(q)).json(),{source:'groq',status:'unsupported',filters:{}});
+  assert.deepEqual(await (await post({query:'mitigeur lavabo laiton massif'})).json(),{source:'groq',status:'unsupported',filters:{}});
   for(let i=0;i<2;i++)assert.equal((await (await post(q)).json()).source,'groq');
   assert.deepEqual(await (await post(q)).json(),{source:'local'});
   assert.equal(calls,6);
+ });
+});
+
+test('false rejection of basic brass request does not block; unknown constraints do',async()=>{
+ await withRoute(active,async()=>goodResponse(output({status:'unsupported'})),async post=>{
+  const simple=await post({query:'je veux un mitigeur style industriel en laiton'});
+  assert.deepEqual(await simple.json(),{source:'local'});
+  const specific=await post({query:'je veux un mitigeur style industriel en laiton massif'});
+  assert.deepEqual(await specific.json(),{source:'groq',status:'unsupported',filters:{}});
  });
 });

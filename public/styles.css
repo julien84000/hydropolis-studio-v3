@@ -3612,3 +3612,7 @@ main{background:transparent}
 #catalogGuidedCriteria{display:flex;flex-basis:100%;gap:6px;flex-wrap:wrap}
 #catalogGuidedCriteria button{border:1px solid #d4d1c9;border-radius:16px;padding:4px 8px;background:white;color:#222}
 @media(max-width:480px){.catalog-guided-form>div{flex-wrap:wrap}.catalog-guided input{flex-basis:100%}}
+
+/* Keep the pilot opt-in next to its caption, not at full search-input width. */
+.catalog-guided-form label:has(> #catalogGuidedAi){display:flex;align-items:center;gap:7px;margin-top:8px;cursor:pointer}
+.catalog-guided-form #catalogGuidedAi{width:auto;min-width:0;height:auto;margin:0;padding:0;flex:0 0 auto;accent-color:#91703c}
