@@ -413,26 +413,6 @@
     ],
     "codeEvidence": [
       {
-        "url": "https://www.ceramicacielo.it/en/products/11/2/shui+comfort+round+washbasin+40/62",
-        "refs": [
-          "SHCOLAT40"
-        ],
-        "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+%C3%A0+poser/shui+comfort+vasque+ronde+40/62",
-        "galleries": [
-          {
-            "url": "https://img.ceramicacielo.it/prodotti/20180518-1141-shcolat40-TOP.webp",
-            "caption": null
-          },
-          {
-            "url": "https://img.ceramicacielo.it/prodotti/20180518-1142-shcolat40-1.webp",
-            "caption": "Round washbasin 40 - Lino"
-          }
-        ],
-        "docs": [
-          "https://img.ceramicacielo.it/prodotti-pdf/SHCOLAT40.pdf"
-        ]
-      },
-      {
         "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/minimo+round+washbasin/63",
         "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+%C3%A0+poser/vasque+ronde+minimo/63",
         "title": "Minimo round washbasin",
@@ -454,6 +434,123 @@
           "https://img.ceramicacielo.it/prodotti-pdf/MILAT.pdf",
           "https://img.ceramicacielo.it/prodotti-pdf/manutenzione_ceramica.pdf",
           "https://img.ceramicacielo.it/prodotti-pdf/istr_lav_appoggio.pdf"
+        ]
+      },
+      {
+        "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/shui+on+top+bowl+without+overflow+%C3%B840/82",
+        "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+%C3%A0+poser/vasque+shui+%26agrave%3B+poser+sans+trop-plein+%26oslash%3B40/82",
+        "title": "Shui on top bowl without overflow ø40",
+        "thumbnail": "https://img.ceramicacielo.it/prodotti/20230220-5605-shui40.webp",
+        "refs": [
+          "SHBA40"
+        ],
+        "galleries": [
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20180430-524-shba40-TOP.webp",
+            "caption": null
+          },
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20180430-525-shba40-1.webp",
+            "caption": "Shui 40 on top bowl - Brina"
+          },
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20180703-1827-shba40-2.webp",
+            "caption": "Shui 40 on top bowl - Muschio"
+          },
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20180430-527-shba40-3.webp",
+            "caption": "Shui 40 on top bowl - Cemento"
+          },
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20180430-528-shba40-4.webp",
+            "caption": "Shui 40 on top bowl - Fango"
+          }
+        ],
+        "docs": [
+          "https://img.ceramicacielo.it/prodotti-pdf/SHBA40.pdf",
+          "https://img.ceramicacielo.it/prodotti-pdf/manutenzione_ceramica.pdf",
+          "https://img.ceramicacielo.it/prodotti-pdf/istr_lav_appoggio.pdf"
+        ]
+      },
+      {
+        "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/minimo+square+washbasin/64",
+        "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+%C3%A0+poser/vasque+carr%26eacute%3Be+minimo/64",
+        "title": "Minimo square washbasin",
+        "thumbnail": "https://img.ceramicacielo.it/prodotti/20230220-5587-milaq.webp",
+        "refs": [
+          "MILAQ"
+        ],
+        "galleries": [
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20190122-2546-milaq-TOP-2.webp",
+            "caption": null
+          },
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20230331-6362-minimo-quadrato.webp",
+            "caption": "Minimo square washbasin Lino, on Minimultiplo top Fango. Luc square mirror. Luisa Anemone drawers."
+          }
+        ],
+        "docs": [
+          "https://img.ceramicacielo.it/prodotti-pdf/MILAQ.pdf",
+          "https://img.ceramicacielo.it/prodotti-pdf/manutenzione_ceramica.pdf",
+          "https://img.ceramicacielo.it/prodotti-pdf/istr_lav_appoggio.pdf"
+        ]
+      },
+      {
+        "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/on+top+bowl+without+overflow+%C3%B845/83",
+        "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+%C3%A0+poser/vasque+%26agrave%3B+poser+sans+trop-plein+%26oslash%3B45/83",
+        "title": "On top bowl without overflow ø45",
+        "thumbnail": "https://img.ceramicacielo.it/prodotti/20230220-5607-shui45.webp",
+        "refs": [
+          "SHBA45"
+        ],
+        "galleries": [
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20180518-1214-bacinella-45-TOP.webp",
+            "caption": null
+          },
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20180518-1218-shba45-1.webp",
+            "caption": "Shui 45 on top bowl - Breccia Arabescata finish"
+          },
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20180518-1219-shba45-2.webp",
+            "caption": "Shui 45 on top bowl - Muschio"
+          },
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20180703-1828-shba45-3.webp",
+            "caption": "Shui 45 on top bowl - Muschio"
+          },
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20180703-1829-shba45-4.webp",
+            "caption": "Shui 45 on top bowl - Lavagna"
+          }
+        ],
+        "docs": [
+          "https://img.ceramicacielo.it/prodotti-pdf/SHBA45.pdf",
+          "https://img.ceramicacielo.it/prodotti-pdf/manutenzione_ceramica.pdf",
+          "https://img.ceramicacielo.it/prodotti-pdf/istr_lav_appoggio.pdf"
+        ],
+        "referenceEvidence": "Code imprimé sur fiche fabricant ; fiche nomme Le Bacinelle alors que la même page est référencée en Shui Comfort."
+      },
+      {
+        "url": "https://www.ceramicacielo.it/en/products/11/2/shui+comfort+round+washbasin+40/62",
+        "refs": [
+          "SHCOLAT40"
+        ],
+        "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+%C3%A0+poser/shui+comfort+vasque+ronde+40/62",
+        "galleries": [
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20180518-1141-shcolat40-TOP.webp",
+            "caption": null
+          },
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20180518-1142-shcolat40-1.webp",
+            "caption": "Round washbasin 40 - Lino"
+          }
+        ],
+        "docs": [
+          "https://img.ceramicacielo.it/prodotti-pdf/SHCOLAT40.pdf"
         ]
       },
       {
@@ -505,6 +602,172 @@
         ]
       },
       {
+        "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/shui+comfort+square+washbasin+40/60",
+        "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+%C3%A0+poser/shui+comfort+vasque+carr%26eacute%3Be+40/60",
+        "title": "Shui Comfort square washbasin 40",
+        "thumbnail": "https://img.ceramicacielo.it/prodotti/20230220-5590-shcolaq40.webp",
+        "refs": [
+          "SHCOLAQ40"
+        ],
+        "galleries": [
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20180518-1144-shcolq40-TOP.webp",
+            "caption": null
+          },
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20180703-1823-shcolq40-1.webp",
+            "caption": "Square washbasin 40 - Polvere"
+          }
+        ],
+        "docs": [
+          "https://img.ceramicacielo.it/prodotti-pdf/SHCOLAQ40.pdf",
+          "https://img.ceramicacielo.it/prodotti-pdf/manutenzione_ceramica.pdf",
+          "https://img.ceramicacielo.it/prodotti-pdf/istr_lav_appoggio.pdf"
+        ]
+      },
+      {
+        "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/shui+comfort+rectangular+washbasin+60+x+40/59",
+        "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+%C3%A0+poser/shui+comfort+vasque+rectangulaire+60+x+40/59",
+        "title": "Shui Comfort rectangular washbasin 60 x 40",
+        "thumbnail": "https://img.ceramicacielo.it/prodotti/20230220-5591-shcolar60.webp",
+        "refs": [
+          "SHCOLAR60"
+        ],
+        "galleries": [
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20180518-1134-shcolr60-TOP.webp",
+            "caption": null
+          },
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20230331-6363-rettangolare-60.webp",
+            "caption": "Rectangular washbasin 60 oltremare. Oval Box mirror Smeraldo finish."
+          }
+        ],
+        "docs": [
+          "https://img.ceramicacielo.it/prodotti-pdf/SHCOLAR60.pdf",
+          "https://img.ceramicacielo.it/prodotti-pdf/manutenzione_ceramica.pdf",
+          "https://img.ceramicacielo.it/prodotti-pdf/istr_lav_appoggio.pdf"
+        ]
+      },
+      {
+        "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/rectangular+on+top+washbasin+60+with+overflow/78",
+        "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+%C3%A0+poser/vasque+%26agrave%3B+poser+rectangulaire+60+avec+trop-plein/78",
+        "title": "Rectangular on top washbasin 60 with overflow",
+        "thumbnail": "https://img.ceramicacielo.it/prodotti/20230220-5615-appoggio60troppopieno.webp",
+        "refs": [
+          "SHLAA6020"
+        ],
+        "galleries": [
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20180430-506-shlaa6020-TOP.webp",
+            "caption": null
+          },
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20180430-507-shlaa6020-1.webp",
+            "caption": "Rectangular washbasin 60 - Brina"
+          }
+        ],
+        "docs": [
+          "https://img.ceramicacielo.it/prodotti-pdf/SHLAA6020.pdf",
+          "https://img.ceramicacielo.it/prodotti-pdf/manutenzione_ceramica.pdf",
+          "https://img.ceramicacielo.it/prodotti-pdf/istr_lav_appoggio.pdf"
+        ]
+      },
+      {
+        "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/shui+comfort+round+washbasin%2C+with+one+hole+45/221",
+        "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+%C3%A0+poser/shui+comfort+vasque+ronde+monotrou+45/221",
+        "title": "Shui Comfort round washbasin, with one hole 45",
+        "thumbnail": "https://img.ceramicacielo.it/prodotti/20230220-5593-shcolatf.webp",
+        "refs": [
+          "SHCOLATF"
+        ],
+        "galleries": [
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20190402-2600-TOP.webp",
+            "caption": null
+          },
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20190402-2601-1.webp",
+            "caption": "Shui Comfort round washbasin - Talco"
+          }
+        ],
+        "docs": [
+          "https://img.ceramicacielo.it/prodotti-pdf/SHCOLATF.pdf",
+          "https://img.ceramicacielo.it/prodotti-pdf/manutenzione_ceramica.pdf",
+          "https://img.ceramicacielo.it/prodotti-pdf/istr_lav_appoggio.pdf"
+        ]
+      },
+      {
+        "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/rectangular+on+top+washbasin+75+with+overflow/79",
+        "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+%C3%A0+poser/vasque+%26agrave%3B+poser+rectangulaire+75+avec+trop-plein/79",
+        "title": "Rectangular on top washbasin 75 with overflow",
+        "thumbnail": "https://img.ceramicacielo.it/prodotti/20230220-5616-appoggio75troppopieno.webp",
+        "refs": [
+          "SHLAA7520"
+        ],
+        "galleries": [
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20180518-1238-shlaa7520-TOP.webp",
+            "caption": null
+          },
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20180518-1239-shlaa7520-1.webp",
+            "caption": "Rectangular washbasin 75 - glossy white"
+          }
+        ],
+        "docs": [
+          "https://img.ceramicacielo.it/prodotti-pdf/SHLAA7520.pdf",
+          "https://img.ceramicacielo.it/prodotti-pdf/manutenzione_ceramica.pdf",
+          "https://img.ceramicacielo.it/prodotti-pdf/istr_lav_appoggio.pdf"
+        ]
+      },
+      {
+        "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/rectangular+on+top+washbasin+100+with+overflow/80",
+        "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+%C3%A0+poser/vasque+%26agrave%3B+poser+rectangulaire+100+avec+trop-plein/80",
+        "title": "Rectangular on top washbasin 100 with overflow",
+        "thumbnail": "https://img.ceramicacielo.it/prodotti/20230220-5617-appoggio100troppopieno.webp",
+        "refs": [
+          "SHLAA10020"
+        ],
+        "galleries": [
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20180518-1244-shlaa7520-TOP.webp",
+            "caption": null
+          },
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20180518-1245-shlaa7520-1.webp",
+            "caption": "Rectangular washbasin 100 - glossy white"
+          }
+        ],
+        "docs": [
+          "https://img.ceramicacielo.it/prodotti-pdf/SHLAA10020.pdf",
+          "https://img.ceramicacielo.it/prodotti-pdf/manutenzione_ceramica.pdf",
+          "https://img.ceramicacielo.it/prodotti-pdf/istr_lav_appoggio.pdf"
+        ]
+      },
+      {
+        "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/shui+comfort+square+washbasin+45%2C+with+one+hole+44x43/222",
+        "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+suspendu/shui+comfort+vasque+carr%26egrave%3Be+monotrou+44x43/222",
+        "title": "Shui Comfort square washbasin 45, with one hole 44x43",
+        "thumbnail": "https://img.ceramicacielo.it/prodotti/20230220-5594-shcolaqf.webp",
+        "refs": [
+          "SHCOLAQF"
+        ],
+        "galleries": [
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20190402-2603-TOP.webp",
+            "caption": null
+          },
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20190402-2604-1.webp",
+            "caption": "Shui Comfort square washbasin - Arenaria"
+          }
+        ],
+        "docs": [
+          "https://img.ceramicacielo.it/prodotti-pdf/SHCOLAQF.pdf"
+        ]
+      },
+      {
         "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/shui+comfort+rectangular+washbasin%2C+with+one+hole/223",
         "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+suspendu/lavabo+shui+comfort+rectangulaire+monotrou/223",
         "title": "Shui Comfort rectangular washbasin, with one hole",
@@ -550,6 +813,75 @@
           "https://img.ceramicacielo.it/prodotti-pdf/SHCOVSK.pdf",
           "https://img.ceramicacielo.it/prodotti-pdf/pieghevole_manutenzione_cpv_def.pdf",
           "https://img.ceramicacielo.it/prodotti-pdf/istr_sosp_cpv_wc_shuicomfort_quickrelease.pdf"
+        ]
+      },
+      {
+        "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/wall-hung+one+hole+bidet/70",
+        "fr": "https://www.ceramicacielo.it/fr/produits/wc+et+bidet/cuvettes+et+bidets+suspendu/bidet+suspendu+monotrou/70",
+        "title": "Wall-hung one hole bidet",
+        "thumbnail": "https://img.ceramicacielo.it/prodotti/20230515-6942-bidet-sosp.webp",
+        "refs": [
+          "SHCOBS"
+        ],
+        "galleries": [
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20180518-1167-bidet-sospeso-TOP.webp",
+            "caption": null
+          },
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20180518-1168-bidet-sospeso-1.webp",
+            "caption": "Wall-hung wc and bidet - Brina"
+          }
+        ],
+        "docs": [
+          "https://img.ceramicacielo.it/prodotti-pdf/SHCOBS.pdf",
+          "https://img.ceramicacielo.it/prodotti-pdf/istr_sanitario_sospeso.pdf"
+        ]
+      },
+      {
+        "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/back+to+wall+one+hole+bidet/66",
+        "fr": "https://www.ceramicacielo.it/fr/produits/wc+et+bidet/cuvettes+et+bidets+au+sol/back+to+wall+one+hole+bidet/66",
+        "title": "Back to wall one hole bidet",
+        "thumbnail": "https://img.ceramicacielo.it/prodotti/20230515-6943-bidet-terra.webp",
+        "refs": [
+          "SHCOBI"
+        ],
+        "galleries": [
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20230331-6369-bidet-terra.webp",
+            "caption": null
+          },
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20230331-6370-bidet_terra.webp",
+            "caption": "Shui Comfort back to wall wc and bidet Pomice finishes. Matt Black tray for accessorizes, Matt White shelf in livingtec. Towel rail rectangular version 30  and roll holder Matt Black"
+          }
+        ],
+        "docs": [
+          "https://img.ceramicacielo.it/prodotti-pdf/SHCOBI.pdf"
+        ]
+      },
+      {
+        "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/back-to-wall+wc+with+adjustable+water+inlet%7C%7Coutlet+-+rimless/67",
+        "fr": "https://www.ceramicacielo.it/fr/produits/wc+et+bidet/cuvettes+et+bidets+au+sol/back-to-wall+wc+with+adjustable+water+inlet%7C%7Coutlet+-+sans+bride/67",
+        "title": "Back-to-wall WC with adjustable water inlet/outlet - rimless",
+        "thumbnail": "https://img.ceramicacielo.it/prodotti/20230515-6945-vaso-terra.webp",
+        "refs": [
+          "SHCOVAKTR"
+        ],
+        "galleries": [
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20180518-1157-wc-a-terra-con-scarico-traslato-senza-brida-TOP.webp",
+            "caption": null
+          },
+          {
+            "url": "https://img.ceramicacielo.it/prodotti/20230331-6371-wc_terra.webp",
+            "caption": "Back-to-wall bidet and wc with adjustable water inlet/outlet  - rimless - Gloss White"
+          }
+        ],
+        "docs": [
+          "https://img.ceramicacielo.it/prodotti-pdf/SHCOVAKTR.pdf",
+          "https://img.ceramicacielo.it/prodotti-pdf/pieghevole_manutenzione_cpv_def.pdf",
+          "https://img.ceramicacielo.it/prodotti-pdf/istr_terra_cpv_wc_shuicomfort_quickrelease.pdf"
         ]
       },
       {
