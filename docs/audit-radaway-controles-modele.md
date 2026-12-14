@@ -1,0 +1,12 @@
+# Radaway : contrôles ciblés des modèles et assemblages
+
+Les 149 entrées du périmètre d’audit sont des sélections Studio, réparties en 22 libellés, et non 149 codes tarifaires. Les sources ci-dessous corroborent dimensions, géométrie ou règles d’assemblage à la portée indiquée. Elles ne modifient pas le total du registre de preuve par article.
+
+| Modèle | Contrôle constructeur | Portée de la preuve |
+| --- | --- | --- |
+| [Modo (X/New) II, cotes](https://www.radaway.pl/wp-content/uploads/catalog-sheets/pl/radaway-karta-katalogowa-modo-new-ii.pdf#page=2) et [références p. 1](https://www.radaway.pl/wp-content/uploads/catalog-sheets/pl/radaway-karta-katalogowa-modo-new-ii.pdf#page=1) | À 120 cm nominal : largeur X1 1 185–1 195 mm, H 2 000 mm, X2 ≤ 1 200 mm ; pose à gauche ou à droite. | Rapprochement de `RAD-MODELE-MODO-NEW-II` au modèle. Ne pas confondre les deux familles de codes du tableau, les articles finis, les versions avec porte-serviette ni les finitions. Pas de prix français déduit du document polonais. |
+| [Alienta DWJ+S, cotes](https://www.radaway.pl/wp-content/uploads/catalog-sheets/en/radaway-catalogue-sheet-alienta-dwj-s.pdf#page=2) | Exemple DWJ 120 : X1 1 185–1 205 mm, passage 500 mm, H 1 900 mm. Le côté S 90 a une cote X2 de 885–900 mm. Pour trois côtés, trois références : une porte DWJ et deux retours S. | Modèle et composition documentés pour cette variante ; ne pas attribuer à toutes les sélections Alienta. |
+| [Furo SL KDD, codes](https://www.radaway.pl/wp-content/uploads/catalog-sheets/cz/radaway-catalogue-sheet-furo-sl-kdd.pdf#page=1) | Deux parties distinctes. Exemple 100 chrome/verre transparent : `10305100-01-01L` et `10305100-01-01R`. | Les deux codes sont explicitement imprimés ; ne pas remplacer gauche/droite par un SKU global ni assimiler toute la gamme Furo SL au KDD. |
+| [Nes 6 Black Walk-in II Factory](https://www.radaway.pl/kategoria/nes-black-walk-in-ii-factory/) | Graphisme de type verrière, à confirmer visuellement selon variante. | Indice d’inspiration industrielle pour ce modèle Factory, pas pour tout Nes 6 noir. Ne pas confondre dessin imprimé et montants structurels. |
+
+Tests de recherche : « paroi 120 » ne prouve ni le passage ni la largeur de pose ; « verrière atelier » ne doit pas renvoyer indistinctement tous les profilés noirs. Le fabricant propose aussi Torrenta et Fuenta, absents des 22 libellés de ce relevé ; leur existence ne prouve pas une intégration dans Studio.
