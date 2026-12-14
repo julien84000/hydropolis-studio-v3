@@ -1,9 +1,9 @@
 /* FreightMaster — livraison client, distincte du port fournisseur. */
 (function(){
   'use strict';
-  const trigger=document.getElementById('freightmasterClientBtn');
+  const triggers=document.querySelectorAll('[data-freightmaster-open]');
   const dialog=document.getElementById('freightmasterDialog');
-  if(!trigger||!dialog)return;
+  if(!triggers.length||!dialog)return;
   const form=dialog.querySelector('form'), rows=dialog.querySelector('[data-pallets]'), results=dialog.querySelector('[data-results]'), status=dialog.querySelector('[data-status]');
   const field=n=>form.elements.namedItem(n);
   const euro=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n);
@@ -20,9 +20,9 @@
   }
   dialog.querySelector('[data-add]').onclick=addPallet;
   dialog.querySelector('[data-close]').onclick=()=>dialog.close();
-  form.addEventListener('input',invalidate);
+  form.addEventListener('input',e=>{if(!results.contains(e.target))invalidate()});
   dialog.addEventListener('close',()=>{generation++;context=null;results.replaceChildren()});
-  trigger.addEventListener('click',async()=>{
+  for(const trigger of triggers)trigger.addEventListener('click',async()=>{
     form.reset();rows.replaceChildren();addPallet();
     const saved=state.project?.freightmasterDelivery;
     const cp=String(state.project?.location||'').match(/(?:^|\D)(\d{5})(?:\D|$)/);
