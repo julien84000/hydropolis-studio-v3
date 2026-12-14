@@ -63,3 +63,4 @@
 - [Contrôles par matrices de configurateur](audit-preuves-configurateurs.md) : Bette, Carrodrain, Hidrobox, Hotbath et Sira. Distingue tarifs, variantes effectivement configurables et médias.
 - [Jointures par codes complets](audit-jointures-references.md) : Alpi, Catalano, Coalbrook, Lefroy Brooks et Florim/CEDIT. Les liens ne valent pas une nouvelle vérification du contenu des PDF ou des photos.
 - [Plans, notices et cotes](audit-plans-notices-cotes.md) : contrôles Alpi, Amphora, Naxani, Sbordoni, TDA, Vismaravetro et Radaway ; plan de validation des trous par risque métier.
+- [Cas tests fabricant : même référence, usage et conditionnement](audit-cas-tests-carrelage.md) : 41zero42 One, Florim Cast 01 et Fioranese Fio.Glossy Brick.
