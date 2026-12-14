@@ -1,0 +1,395 @@
+{
+  "global": {
+    "marques": 29,
+    "attendues": 142245,
+    "lignes": 142245,
+    "codesDistincts": 142244,
+    "auMoinsUnePreuveIndexee": 24499
+  },
+  "diffs": [],
+  "brands": {
+    "Naxani": {
+      "expected": 2191,
+      "observed": 2191,
+      "distinct": 2191,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 511,
+      "documentFieldEmpty": 2191,
+      "atLeastOneEvidence": 0,
+      "knownR": 0,
+      "evidenceKinds": {}
+    },
+    "Radaway": {
+      "expected": 149,
+      "observed": 149,
+      "distinct": 149,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 131,
+      "documentFieldEmpty": 149,
+      "atLeastOneEvidence": 0,
+      "knownR": 0,
+      "evidenceKinds": {}
+    },
+    "CEDIT": {
+      "expected": 521,
+      "observed": 521,
+      "distinct": 521,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 88,
+      "documentFieldEmpty": 521,
+      "atLeastOneEvidence": 333,
+      "knownR": 160,
+      "evidenceKinds": {
+        "conditionnement-index-code": 248,
+        "classe-R-index-exact": 160
+      }
+    },
+    "41zero42": {
+      "expected": 461,
+      "observed": 461,
+      "distinct": 461,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 461,
+      "documentFieldEmpty": 0,
+      "atLeastOneEvidence": 8,
+      "knownR": 8,
+      "evidenceKinds": {
+        "fiche-fabricant-one-code": 8
+      }
+    },
+    "Florim": {
+      "expected": 5889,
+      "observed": 5889,
+      "distinct": 5889,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 483,
+      "documentFieldEmpty": 5889,
+      "atLeastOneEvidence": 2811,
+      "knownR": 2246,
+      "evidenceKinds": {
+        "conditionnement-index-code": 1198,
+        "classe-R-index-exact": 2246
+      }
+    },
+    "Marazzi": {
+      "expected": 6159,
+      "observed": 6159,
+      "distinct": 6159,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 2404,
+      "documentFieldEmpty": 6159,
+      "atLeastOneEvidence": 2152,
+      "knownR": 2152,
+      "evidenceKinds": {
+        "classe-R-index-exact": 2152
+      }
+    },
+    "Amphora": {
+      "expected": 171,
+      "observed": 171,
+      "distinct": 171,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 3,
+      "documentFieldEmpty": 171,
+      "atLeastOneEvidence": 165,
+      "knownR": 0,
+      "evidenceKinds": {
+        "dessin-modele": 165,
+        "notice-modele": 117
+      }
+    },
+    "Alpi": {
+      "expected": 4646,
+      "observed": 4646,
+      "distinct": 4646,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 4646,
+      "documentFieldEmpty": 4646,
+      "atLeastOneEvidence": 2345,
+      "knownR": 0,
+      "evidenceKinds": {
+        "dessin-tarif-fr-code": 2227,
+        "fiche-index-fabricant-code": 457
+      }
+    },
+    "Catalano": {
+      "expected": 1430,
+      "observed": 1430,
+      "distinct": 1430,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 1430,
+      "documentFieldEmpty": 1430,
+      "atLeastOneEvidence": 604,
+      "knownR": 0,
+      "evidenceKinds": {
+        "dessin-catalogue-code": 500,
+        "fiche-index-alias": 266,
+        "fiche-index-code": 82
+      }
+    },
+    "Coalbrook": {
+      "expected": 1513,
+      "observed": 1513,
+      "distinct": 1513,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 1005,
+      "documentFieldEmpty": 916,
+      "atLeastOneEvidence": 532,
+      "knownR": 0,
+      "evidenceKinds": {
+        "visuel-index-code": 508,
+        "document-index-code": 71
+      }
+    },
+    "Hotbath": {
+      "expected": 2554,
+      "observed": 2554,
+      "distinct": 2554,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 2554,
+      "documentFieldEmpty": 2554,
+      "atLeastOneEvidence": 0,
+      "knownR": 0,
+      "evidenceKinds": {}
+    },
+    "Gessi": {
+      "expected": 16211,
+      "observed": 16211,
+      "distinct": 16211,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 16211,
+      "documentFieldEmpty": 16211,
+      "atLeastOneEvidence": 1167,
+      "knownR": 0,
+      "evidenceKinds": {
+        "visuel-index-finition-code": 1167
+      }
+    },
+    "Lefroy Brooks": {
+      "expected": 3397,
+      "observed": 3397,
+      "distinct": 3397,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 3397,
+      "documentFieldEmpty": 3397,
+      "atLeastOneEvidence": 2500,
+      "knownR": 0,
+      "evidenceKinds": {
+        "variante-fabricant-code": 2472,
+        "page-modele-code": 32
+      }
+    },
+    "Nicolazzi": {
+      "expected": 36303,
+      "observed": 36303,
+      "distinct": 36303,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 36303,
+      "documentFieldEmpty": 36303,
+      "atLeastOneEvidence": 0,
+      "knownR": 0,
+      "evidenceKinds": {}
+    },
+    "Ritmonio": {
+      "expected": 16082,
+      "observed": 16082,
+      "distinct": 16082,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 16082,
+      "documentFieldEmpty": 16082,
+      "atLeastOneEvidence": 0,
+      "knownR": 0,
+      "evidenceKinds": {}
+    },
+    "Recor": {
+      "expected": 196,
+      "observed": 196,
+      "distinct": 196,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 134,
+      "documentFieldEmpty": 196,
+      "atLeastOneEvidence": 0,
+      "knownR": 0,
+      "evidenceKinds": {}
+    },
+    "Fioranese": {
+      "expected": 1156,
+      "observed": 1156,
+      "distinct": 1156,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 1156,
+      "documentFieldEmpty": 1156,
+      "atLeastOneEvidence": 6,
+      "knownR": 0,
+      "evidenceKinds": {
+        "catalogue-fabricant-2025-code": 6
+      }
+    },
+    "Resigres": {
+      "expected": 38,
+      "observed": 38,
+      "distinct": 37,
+      "duplicateRows": 1,
+      "withoutRef": 0,
+      "photoFieldEmpty": 38,
+      "documentFieldEmpty": 38,
+      "atLeastOneEvidence": 0,
+      "knownR": 0,
+      "evidenceKinds": {}
+    },
+    "TDA": {
+      "expected": 20,
+      "observed": 20,
+      "distinct": 20,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 20,
+      "documentFieldEmpty": 20,
+      "atLeastOneEvidence": 0,
+      "knownR": 0,
+      "evidenceKinds": {}
+    },
+    "Vismaravetro": {
+      "expected": 18,
+      "observed": 18,
+      "distinct": 18,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 18,
+      "documentFieldEmpty": 18,
+      "atLeastOneEvidence": 0,
+      "knownR": 0,
+      "evidenceKinds": {}
+    },
+    "Sira Concrete": {
+      "expected": 5,
+      "observed": 5,
+      "distinct": 5,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 5,
+      "documentFieldEmpty": 5,
+      "atLeastOneEvidence": 0,
+      "knownR": 0,
+      "evidenceKinds": {}
+    },
+    "Dornbracht": {
+      "expected": 8996,
+      "observed": 8996,
+      "distinct": 8996,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 8996,
+      "documentFieldEmpty": 8996,
+      "atLeastOneEvidence": 0,
+      "knownR": 0,
+      "evidenceKinds": {}
+    },
+    "Sbordoni": {
+      "expected": 5216,
+      "observed": 5216,
+      "distinct": 5216,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 603,
+      "documentFieldEmpty": 5216,
+      "atLeastOneEvidence": 106,
+      "knownR": 0,
+      "evidenceKinds": {
+        "document-regles-et-alias": 106
+      }
+    },
+    "Treemme": {
+      "expected": 14306,
+      "observed": 14306,
+      "distinct": 14306,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 9151,
+      "documentFieldEmpty": 13928,
+      "atLeastOneEvidence": 11770,
+      "knownR": 0,
+      "evidenceKinds": {
+        "visionneuse-index-code": 11413,
+        "photo-index-octets-verifies": 1034
+      }
+    },
+    "Galassia": {
+      "expected": 1147,
+      "observed": 1147,
+      "distinct": 1147,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 480,
+      "documentFieldEmpty": 1145,
+      "atLeastOneEvidence": 0,
+      "knownR": 0,
+      "evidenceKinds": {}
+    },
+    "Zucchetti": {
+      "expected": 12053,
+      "observed": 12053,
+      "distinct": 12053,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 12053,
+      "documentFieldEmpty": 12053,
+      "atLeastOneEvidence": 0,
+      "knownR": 0,
+      "evidenceKinds": {}
+    },
+    "Bette": {
+      "expected": 1377,
+      "observed": 1377,
+      "distinct": 1377,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 1377,
+      "documentFieldEmpty": 1377,
+      "atLeastOneEvidence": 0,
+      "knownR": 0,
+      "evidenceKinds": {}
+    },
+    "Carrodrain": {
+      "expected": 13,
+      "observed": 13,
+      "distinct": 13,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 13,
+      "documentFieldEmpty": 13,
+      "atLeastOneEvidence": 0,
+      "knownR": 0,
+      "evidenceKinds": {}
+    },
+    "Hidrobox": {
+      "expected": 27,
+      "observed": 27,
+      "distinct": 27,
+      "duplicateRows": 0,
+      "withoutRef": 0,
+      "photoFieldEmpty": 27,
+      "documentFieldEmpty": 27,
+      "atLeastOneEvidence": 0,
+      "knownR": 0,
+      "evidenceKinds": {}
+    }
+  }
+}
