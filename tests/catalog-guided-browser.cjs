@@ -32,6 +32,16 @@ let browser;
   assert.doesNotMatch((await p.locator('#results article .meta').allTextContents()).join(' '),/poli|brillant/i);
   await p.locator('#catalogGuidedSurface').selectOption('Brossé');
   assert.equal(await p.locator('#catalogGuidedSurface').inputValue(),'Brossé');
+  await p.route('**/api/catalog/interpret',route=>{
+   assert.deepEqual(route.request().postDataJSON(),{query:'Un robinet lavabo avec le style des années 30'});
+   return route.fulfill({json:{source:'groq',status:'ok',filters:{style:['Rétro']}}});
+  });
+  await p.locator('#catalogGuidedAi').check();
+  await input.fill('Un robinet lavabo avec le style des années 30');
+  await input.press('Enter');
+  await p.waitForFunction(()=>document.querySelector('#catalogGuidedStatus').textContent.includes('Groq'));
+  assert.equal(await p.locator('#catalogGuidedStyle').inputValue(),'Rétro');
+  assert.match(await p.locator('button[data-guided-clear="usage"]').innerText(),/Lavabo/);
   await p.locator('#brandRail [data-maker="Coalbrook"]').click();
   assert.equal(await p.locator('#catalogGuidedFilters').isVisible(),false);
   assert.equal(await p.locator('#manufacturerFilter').inputValue(),'Coalbrook');

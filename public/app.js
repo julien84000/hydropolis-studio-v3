@@ -2261,7 +2261,8 @@ function launchAlpiConfigurator(initial,roomId){
     }).catch(error=>{console.error("[Alpi configurator]",error);alert("Alpi : "+(error.message||error));});
 }
 
-let catalogGuidedFilters=null;
+let catalogGuidedFilters=null, guidedRequest=null, guidedSource="local";
+function cancelGuidedRequest(){guidedRequest?.abort();guidedRequest=null;}
 let guidedLastRows=null, guidedLastLength=-1, guidedLastSignature="";
 function paintCatalogGuided(rows){
  const host=$("#catalogGuidedFilters"), api=window.HydroCatalogGuided;
@@ -2270,7 +2271,7 @@ function paintCatalogGuided(rows){
  if(!catalogGuidedFilters)return;
  const status=$("#catalogGuidedStatus");
  status.textContent=!catalogReady?"Chargement des catalogues…":rows.length
-   ? "Résultats issus du catalogue · styles renseignés sur une sélection de collections."
+   ? (guidedSource==="groq"?"Critères interprétés avec Groq":"Recherche locale")+" · résultats issus du catalogue."
    : "Aucune référence ne correspond à tous les critères. Retire un filtre pour élargir.";
  for(const [k,id] of [["style","Style"],["tone","Tone"],["surface","Surface"]]){
    const select=$("#catalogGuided"+id), values=catalogGuidedFilters[k]||[];
@@ -2289,6 +2290,7 @@ function paintCatalogGuided(rows){
  if(chips._guidedMarkup!==markup){chips.innerHTML=markup;chips._guidedMarkup=markup;}
 }
 function leaveCatalogGuided(){
+ cancelGuidedRequest();
  if(!catalogGuidedFilters)return;
  catalogGuidedFilters=null;
  $("#catalogGuidedFilters").hidden=true;
@@ -6599,29 +6601,56 @@ if(guidedAPI){
    const el=$("#catalogGuided"+id);
    guidedAPI.choices[key].forEach(value=>el.add(new Option(value,value)));
    el.addEventListener("change",()=>{
+     cancelGuidedRequest();
      if(!catalogGuidedFilters||el.value==="__combined__")return;
      if(el.value)catalogGuidedFilters[key]=[el.value];else delete catalogGuidedFilters[key];
      renderCatalog();
    });
  }
- $("#catalogGuidedForm").addEventListener("submit",event=>{
+ $("#catalogGuidedInput").addEventListener("input",cancelGuidedRequest);
+ $("#catalogGuidedAi").addEventListener("change",cancelGuidedRequest);
+ $("#catalogGuidedForm").addEventListener("submit",async event=>{
    event.preventDefault();
-   const parsed=guidedAPI.parse($("#catalogGuidedInput").value);
+   cancelGuidedRequest();
+   const query=$("#catalogGuidedInput").value.trim();
+   let parsed=guidedAPI.parse(query), source="local";
+   if(query&&$("#catalogGuidedAi").checked&&navigator.onLine!==false&&!parsed.unsupported){
+     const request=new AbortController();
+     guidedRequest=request;
+     const timeout=setTimeout(()=>request.abort(),2600);
+     $("#catalogGuidedStatus").textContent="Analyse de la demande…";
+     try{
+       const reply=await apiFetch("/api/catalog/interpret",{method:"POST",body:JSON.stringify({query}),signal:request.signal,cache:"no-store"});
+       if(guidedRequest!==request)return;
+       if(reply.source==="groq"&&reply.status==="unsupported")parsed={valid:false,unsupported:true};
+       if(reply.source==="groq"&&reply.status==="ok"){
+         // Preserve independently recognized constraints, including exclusions.
+         parsed={valid:true,filters:{...reply.filters,...parsed.filters}};
+         source="groq";
+       }
+     }catch{
+       if(guidedRequest!==request)return;
+     }finally{
+       clearTimeout(timeout);
+       if(guidedRequest===request)guidedRequest=null;
+     }
+   }
    if(!parsed.valid){
      leaveCatalogGuided();renderCatalog();
-     $("#catalogGuidedStatus").textContent=parsed.unsupported?"Les dimensions et le nombre de sorties se vérifient encore dans le configurateur. Essaie une recherche par usage, style ou finition.":"Pour l’instant, décris une robinetterie : par exemple « robinet lavabo noir mat ».";
+     $("#catalogGuidedStatus").textContent=parsed.unsupported?"Un critère ne peut pas être vérifié ici. Vérifie les dimensions, les sorties et les options dans le configurateur.":"Pour l’instant, décris une robinetterie : par exemple « robinet lavabo noir mat ».";
      return;
    }
    $("#searchInput").value="";
    ["manufacturerFilter","collectionFilter","categoryFilter","typeFilter","finishFilter"].forEach(id=>$("#"+id).value="");
    updateDependentFilters(true,true,true);
    clearTimeout(serverSearchTimer);
+   guidedSource=source;
    catalogGuidedFilters=parsed.filters;
    renderCatalog();
  });
  $("#catalogGuidedCriteria").addEventListener("click",event=>{
    const button=event.target.closest("[data-guided-clear]");
-   if(button&&catalogGuidedFilters){delete catalogGuidedFilters[button.dataset.guidedClear];renderCatalog();}
+   if(button&&catalogGuidedFilters){cancelGuidedRequest();delete catalogGuidedFilters[button.dataset.guidedClear];renderCatalog();}
  });
  $("#catalogGuidedReset").addEventListener("click",()=>{leaveCatalogGuided();renderCatalog();$("#catalogGuidedInput").focus();});
  $("#searchInput").addEventListener("input",leaveCatalogGuided);

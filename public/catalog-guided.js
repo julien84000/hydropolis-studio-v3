@@ -57,5 +57,22 @@
    return Array.isArray(v)&&v.some(x=>a[k]?.includes(x));
   });
  }
- return {parse,matches,labels,choices:Object.fromEntries(Object.entries(rules).map(([k,v])=>[k,Object.keys(v)]))};
+ const choices={...Object.fromEntries(Object.entries(rules).map(([k,v])=>[k,Object.keys(v)])),brand:brands};
+ function validateInterpretation(out){
+  if(!out||typeof out!=='object'||Array.isArray(out)||Object.keys(out).length!==Object.keys(labels).length+1||!['ok','unsupported','unclear'].includes(out.status))return null;
+  const filters={};
+  for(const key of Object.keys(labels)){
+   const value=out[key];
+   if(value===null)continue;
+   if(key==='budget'){
+    if(typeof value!=='number'||!Number.isFinite(value)||value<=0||value>99999)return null;
+    filters[key]=value;
+   }else{
+    if(!Array.isArray(value)||!value.length||new Set(value).size!==value.length||value.some(v=>!choices[key].includes(v)))return null;
+    filters[key]=value;
+   }
+  }
+  return {status:out.status,filters};
+ }
+ return {parse,matches,labels,choices,validateInterpretation};
 });
