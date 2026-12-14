@@ -52,7 +52,8 @@ function composition(model,table,{basin="",pedestal="",accessories=[],colors={},
   const mainDocs=i===0&&!existing.technicalSheetUrl&&official?{technicalSheetUrl:official,technicalSheetLabel:"Fiche technique fabricant du modèle"}:{};
   const source={pdf:table.source.document,page:r.pricePage||table.source.page,printedPages:r.pricePage?[2*r.pricePage-2,2*r.pricePage-1]:table.source.printedPages};
   const image=thumbnail(r.thumbnail);
-  return {...existing,...mainDocs,manufacturer:"Sanycces",reference:r.reference,collection:model.collection,category:i===0?spec.category:"Accessoires",productType:rules[r.group],
+  const optionDocs=i>0&&model.id==="cube"&&r.reference==="FAL121190120"?{technicalSheetUrl:"/sanycces-technical/cube-tablier-fal121190120.pdf",technicalSheetLabel:"Tableau fabricant des tabliers acryliques Cube (extrait)"}:{};
+  return {...existing,...mainDocs,...optionDocs,manufacturer:"Sanycces",reference:r.reference,collection:model.collection,category:i===0?spec.category:"Accessoires",productType:rules[r.group],
    ...(i===0&&/^https:\/\/sanycces\.es\/(?:en\/product|producto|fr\/producto)\/[a-zA-Z0-9_-]+\/$/.test(model.source||"")?{manufacturerUrl:model.source}:{}),
    designation:[model.title,i===0?"":rules[r.group],r.label,colorLabel].filter(Boolean).join(" · "),
    finish:[r.label,colorLabel].filter(Boolean).join(" · "),quantity:1,pricingUnit:"piece",price:r.priceHT,totalPrice:r.priceHT,pricingStatus:"verified",

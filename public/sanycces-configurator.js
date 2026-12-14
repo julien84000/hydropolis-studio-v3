@@ -158,6 +158,12 @@
     return {element:block,select(label){for(const [name,btn] of controls)btn.setAttribute("aria-pressed",String(name===label));}};
   }
   const verifiedTechnicalCopies=Object.freeze({
+    "modern-bathtub":"/sanycces-technical/modern-bathtub.pdf",
+    "trento":"/sanycces-technical/trento.pdf",
+    "bathtub_rondo":"/sanycces-technical/bathtub_rondo.pdf",
+    "rondo-2":"/sanycces-technical/rondo-2.pdf",
+    "serena":"/sanycces-technical/serena.pdf",
+    "cube":"/sanycces-technical/cube.pdf",
     "duna-bathtub-freestanding-170":"/sanycces-technical/duna-bathtub-freestanding-170.pdf",
     "calma":"/sanycces-technical/calma.pdf",
     "duna-pedestal-a-pared":"/sanycces-technical/duna-pedestal-a-pared.pdf",

@@ -1,0 +1,64 @@
+{
+  "modern-bathtub": {
+    "source": "https://drive.google.com/file/d/1Do_o2aQ7NJWTU4zaXiTZIt3efuN7z0o9/view",
+    "productPage": "https://sanycces.es/en/product/modern-bathtub/",
+    "modelCode": "BN303",
+    "kind": "model_technical_sheet_with_integrated_drawings",
+    "pages": 2,
+    "url": "/sanycces-technical/modern-bathtub.pdf",
+    "sha256": "7492e02c57d2bdfbe5d38835d5969220d05bce10a9d22e61febed9f418e34fc6"
+  },
+  "trento": {
+    "source": "https://drive.google.com/file/d/1BfD1c45cDmszw2zHqZPlp-Yk8bldRVVt/view",
+    "productPage": "https://sanycces.es/en/product/trento/",
+    "modelCode": "BN125",
+    "kind": "model_technical_sheet_with_integrated_drawings",
+    "pages": 2,
+    "url": "/sanycces-technical/trento.pdf",
+    "sha256": "5779aeb26df6af03af45514304f5cb3cd76c8bbf1eb717b16d4565e95b236b05"
+  },
+  "bathtub_rondo": {
+    "source": "https://drive.google.com/file/d/1DRmDenKBZLQWmjYoSuv-sDt69qivHO9j/view",
+    "productPage": "https://sanycces.es/en/product/bathtub_rondo/",
+    "modelCode": "BN312",
+    "kind": "model_technical_sheet_with_integrated_drawings",
+    "pages": 2,
+    "url": "/sanycces-technical/bathtub_rondo.pdf",
+    "sha256": "3bf16b30890f84396b3ae9cae47f10ae3b675d7ffe98482c037dd57d54c12dee"
+  },
+  "rondo-2": {
+    "source": "https://drive.google.com/file/d/1BFRcbL-XWUR5HrP1l38IXUSgV8hnBaLi/view",
+    "productPage": "https://sanycces.es/en/product/rondo-2/",
+    "modelCode": "LV312D3612",
+    "kind": "model_technical_sheet_with_integrated_drawings",
+    "pages": 1,
+    "url": "/sanycces-technical/rondo-2.pdf",
+    "sha256": "8b534a4e3544fd554831c842044f270996f1caff9ebb3a3179f72c78e43cae9d"
+  },
+  "serena": {
+    "source": "https://drive.google.com/file/d/1CBUtz03cvI7Ns-WkRzrWtu05FdveDKrK/view",
+    "productPage": "https://sanycces.es/en/product/serena/",
+    "modelCode": "BN118",
+    "kind": "model_technical_sheet_with_integrated_drawings",
+    "pages": 4,
+    "url": "/sanycces-technical/serena.pdf",
+    "sha256": "2f6f33409ed4415736797a1a9e58ea8983b4b0f6d4b4780153bab3e07f95eb5d"
+  },
+  "cube": {
+    "source": "https://drive.google.com/file/d/1C17nDOK_QJ7XemVJhOYKbZYVYOirtqck/view",
+    "productPage": "https://sanycces.es/en/product/cube/",
+    "modelCode": "BN121",
+    "kind": "model_technical_sheet_with_integrated_drawings",
+    "pages": 4,
+    "url": "/sanycces-technical/cube.pdf",
+    "sha256": "df7159ceb7c5269bfa85f655f8800cf36b88c720fc76fb1c23e883ba406b73f5"
+  },
+  "FAL121190120": {
+    "source": "https://drive.google.com/file/d/1C17nDOK_QJ7XemVJhOYKbZYVYOirtqck/view",
+    "kind": "excerpt_accessory_specification_not_standalone_installation_notice",
+    "sourcePage": 4,
+    "pages": 1,
+    "url": "/sanycces-technical/cube-tablier-fal121190120.pdf",
+    "sha256": "cf976d83e53be676c10506b37ca07ebe086e190c6f56bd69dd89862e86e94b3e"
+  }
+}
