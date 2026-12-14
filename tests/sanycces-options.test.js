@@ -78,3 +78,29 @@ test("Calma needs exactly one verified support; exposed waste needs black feet",
  assert.equal(rec[0].category,"Bain");
  for(const r of rec){assert.ok(options.thumbnail(r.image));assert.ok(r.sanyccesComposition.thumbnailSource.startsWith("https://sanycces.es/"));}
 });
+
+
+test("Duna and Ofuro distinguish sizes, verified supports, accessories and HT prices",()=>{
+ const standard=require("../public/sanycces-options/duna-bath-options.json");
+ const ofuro=require("../public/sanycces-options/duna-ofuro-options.json");
+ const models=require("../public/sanycces-catalogue.json").models;
+ const dm=models.find(x=>x.id===standard.modelId), om=models.find(x=>x.id===ofuro.modelId);
+ assert.ok(options.validateTable(dm,standard));
+ assert.ok(options.validateTable(om,ofuro));
+ assert.equal(standard.rows.length,8);
+ assert.equal(ofuro.rows.length,6);
+ assert.equal(standard.source.page,34);
+ assert.deepEqual(ofuro.source.printedPages,[66,67]);
+ assert.equal(options.validateTable(om,standard),false);
+ const a=options.composition(dm,standard,{basin:"BN301160075WM",pedestal:"PIBN301RB",accessories:["BA002BN301MA"]});
+ assert.deepEqual(a.map(x=>[x.reference,x.price]),[["BN301160075WM",3350],["PIBN301RB",770],["BA002BN301MA",347]]);
+ assert.equal(a.reduce((z,x)=>z+x.price,0),4467);
+ assert.equal(options.composition(dm,standard,{basin:"BN301160075WM"})[0].price,3350);
+ assert.throws(()=>options.composition(dm,standard,{basin:"BN301160075WM",accessories:["BA002BN301MA","BNACC208"]}),/une seule option/);
+ assert.throws(()=>options.composition(dm,standard,{basin:"BN301160075WM",pedestal:"PIBN301CMA"}),/Précisez le RAL/);
+ assert.throws(()=>options.composition(om,ofuro,{basin:"BN301130075WM",pedestal:"PIBN301WM"}),/Support incompatible/);
+ const b=options.composition(om,ofuro,{basin:"BN301130075WM",accessories:["ACCBN301","BNACC208"]});
+ assert.deepEqual(b.map(x=>[x.reference,x.price]),[["BN301130075WM",3245],["ACCBN301",385],["BNACC208",308]]);
+ assert.equal(b.reduce((z,x)=>z+x.price,0),3938);
+ assert.ok([...a,...b].every(x=>options.thumbnail(x.image)&&x.image===x.sanyccesComposition.thumbnail));
+});
