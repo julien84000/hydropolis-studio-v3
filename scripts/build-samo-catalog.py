@@ -51,6 +51,12 @@ for number, row in source('B01_COMMERCE'):
         m=re.fullmatch(r'.*?, H([0-9]+)cm, L([0-9]+(?:,[0-9]+)?)(?:-([0-9]+(?:,[0-9]+)?))?cm, Rev, Panneaux: Verre ([0-9]+)mm (.+?), Cadre: (.+)',row['LIBELLE240'])
         assert m, (number,ref,row['LIBELLE240'])
         h,lo,hi,glass_mm,glass,profile=m.groups()
+        # Two truncated FAB-DIS labels for the same B2255 frame. The ULU/TR
+        # row in the same French workbook and the Samo HEXA dimensional table agree.
+        if ref in {'B2255L96TR','B2255ULUST'} and row['MKT3']=='B2255' and (h,lo,hi)==('200','97','10'):
+            hi='101'
+            item['label']=item['label'].replace('L97-10cm', 'L97-101cm', 1)
+        assert 0<cm_mm(lo)<=cm_mm(hi or lo), (number,ref,lo,hi)
         if family=='ARTICA' and key=='NICCHIA_1A_BAT':
             opening='Pivotante' # primary commercial designation, not family key
         item.update(layout=layout,opening=opening,height=cm_mm(h),lo=cm_mm(lo),hi=cm_mm(hi or lo),glassMm=int(glass_mm),hand='Réversible',

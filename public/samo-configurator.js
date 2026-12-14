@@ -7,9 +7,22 @@ const unique=values=>[...new Set(values)];
 function bands(rows){
  return [...new Map(rows.map(x=>[x.lo+':'+x.hi,[x.lo,x.hi]])).values()].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
 }
+const validBand=x=>Number.isInteger(x.lo)&&Number.isInteger(x.hi)&&x.lo>0&&x.hi>=x.lo;
+function mergedBands(rows){
+ const groups=[];
+ for(const [lo,hi] of bands(rows.filter(validBand))){
+  const last=groups[groups.length-1];
+  if(last&&lo<=last[1])last[1]=Math.max(last[1],hi);
+  else groups.push([lo,hi]);
+ }
+ return groups;
+}
+function standardScope(rows,layout,opening){
+ return rows.filter(x=>x.role==='product'&&x.layout===layout&&x.active&&validBand(x)&&(!opening||x.opening===opening));
+}
 function compatible(rows,layout,opening,width,height){
  if(!supported.includes(layout)||!opening||!Number.isInteger(width)||width<=0||!Number.isInteger(height)||height<=0)return [];
- return rows.filter(x=>x.role==='product'&&x.layout===layout&&x.opening===opening&&x.active&& x.height===height&&x.lo<=width&&width<=x.hi);
+ return standardScope(rows,layout,opening).filter(x=>x.height===height&&x.lo<=width&&width<=x.hi);
 }
 // Samo's HEXA 2025 technical fiche identifies these references as individual
 // sides: two sides are needed for a square or rectangular corner. Tariff
@@ -79,7 +92,7 @@ let pending;
 function get(){return pending||=fetch('/samo-reference-index.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Catalogue Samo introuvable.');return r.json()}).catch(e=>{pending=null;throw e})}
 const money=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n/100);
 async function open(save,initialCollection=''){
- const d=document.createElement('dialog');d.className='tda-dialog';d.setAttribute('aria-labelledby','samo-title');
+ const d=document.createElement('dialog');d.className='tda-dialog samo-dialog';d.setAttribute('aria-labelledby','samo-title');
  d.innerHTML='<header><div><span class="tda-kicker">SAMO · PAROIS DE DOUCHE</span><h2 id="samo-title">Configurer une paroi Samo</h2></div><button type="button" class="tda-close" aria-label="Fermer">×</button></header><main class="tda-body">Chargement…</main>';
  document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.querySelector('.tda-close').onclick=()=>d.close();d.showModal();
  const host=d.querySelector('main');
@@ -87,7 +100,7 @@ async function open(save,initialCollection=''){
  if(!d.open)return;
  let layout='',opening='',width='',widthB='',height='',collection=initialCollection||'',model='',ref='',error='';
  function opts(key,label,values,selected){
-  return '<label>'+esc(label)+'<select data-key="'+key+'"><option value="">Choisir…</option>'+values.map(([id,n])=>'<option value="'+esc(id)+'" '+(id===selected?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label>';
+  return '<label>'+esc(label)+'<select data-key="'+key+'">'+(key==='height'&&values.length===1?'':'<option value="">Choisir…</option>')+values.map(([id,n])=>'<option value="'+esc(id)+'" '+(id===selected?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label>';
  }
  function angleView(valid){
   const bandText=bands(hexaSides(data.rows)).map(([a,b])=>a+'–'+b).join(' · ');
@@ -124,14 +137,11 @@ async function open(save,initialCollection=''){
      +'<p><strong>Total '+money(selected.cents)+' HT</strong> '+(!valid?'(tarif non encore utilisable dans Studio)':'')+'</p><button class="btn primary" type="button" data-save '+(!valid?'disabled':'')+'>Ajouter l’ensemble au devis</button></section>':'');
  }
  function render(){
-  const raw=data.rows.filter(x=>x.role==='product'&&x.active&&x.layout===layout);
-  const scope=raw.filter(x=>x.opening===opening);
-  const matching=compatible(data.rows,layout,opening,Number(width),Number(height));
-  const options=matching.filter(x=>x.collection===collection&&x.kind===model);
-  const selected=options.find(x=>x.ref===ref);
+  const raw=standardScope(data.rows,layout);
+  const scope=opening?standardScope(data.rows,layout,opening):[];
   const valid=live(data.effectiveDate);
   const dims=scope.filter(x=>!height||x.height===Number(height));
-  const widths=bands(dims).map(([a,b])=>a===b?a:a+'–'+b).join(' · ');
+  const widths=mergedBands(dims).map(([a,b])=>a===b?a:a+'–'+b).join(' · ');
   if(layout==='peninsula'){
    host.innerHTML='<p>Péninsule à trois côtés Samo · assemblage vérifié HEXA</p>'+opts('layout','1. Implantation',Object.entries(layouts),layout)+peninsulaView(valid)+(error?'<p role="alert">'+esc(error)+'</p>':'');
    return;
@@ -147,22 +157,50 @@ async function open(save,initialCollection=''){
    +(scope.length&&supported.includes(layout)?'<section><h3>3. Dimensions finies</h3>'+opts('height','Hauteur (mm)',unique(scope.map(x=>x.height)).sort((a,b)=>a-b).map(x=>[String(x),x+' mm']),height)
        +'<label>Largeur (mm)<input type="number" step="1" min="'+Math.min(...dims.map(x=>x.lo))+'" max="'+Math.max(...dims.map(x=>x.hi))+'" data-key="width" value="'+esc(width)+'"></label>'
        +'<p>Largeurs autorisées : '+esc(widths)+' mm. Les écarts entre plages ne sont pas couverts.</p></section>':'')
-   +(width&&height&&opening?(matching.length?opts('collection','4. Collection compatible',unique(matching.map(x=>x.collection)).map(x=>[x,x]),collection):'<p>Aucune référence standard ne correspond. Sur-mesure à confirmer avec Samo, sans tarif automatique.</p>'):'')
-   +(matching.some(x=>x.collection===collection)?opts('model','5. Variante de modèle',unique(matching.filter(x=>x.collection===collection).map(x=>x.kind)).map(k=>[k,matching.find(x=>x.collection===collection&&x.kind===k).opening]),model):'')
+   +'<div data-samo-results aria-live="polite">'+standardResults(valid)+'</div>'
+   +(error?'<p role="alert">'+esc(error)+'</p>':'');
+ }
+ function standardResults(valid){
+   const measured=Number(width), matching=compatible(data.rows,layout,opening,measured,Number(height));
+   if(!width||!opening)return '';
+   if(!height)return '<p>Choisissez la hauteur souhaitée pour voir les modèles compatibles.</p>';
+   if(!matching.length)return '<p>Aucune référence standard à ces cotes. Vérifiez les plages ci-dessus ou demandez un sur-mesure à Samo.</p>';
+   const collections=unique(matching.map(x=>x.collection));
+   if(!collections.includes(collection))collection=collections.length===1?collections[0]:'';
+   const models=unique(matching.filter(x=>x.collection===collection).map(x=>x.kind));
+   if(!models.includes(model))model=models.length===1?models[0]:'';
+   const options=matching.filter(x=>x.collection===collection&&x.kind===model);
+   const selected=options.find(x=>x.ref===ref);
+   return opts('collection','4. Collection compatible',collections.map(x=>[x,x]),collection)
+   +(models.length?opts('model','5. Variante de modèle',models.map(k=>{
+     const x=matching.find(x=>x.collection===collection&&x.kind===k);
+     return [k,x.label.split(',')[0].replace(/^.*? - /,'')];
+   }),model):'')
    +(options.length?opts('ref','6. Profilé et verre',options.map(x=>[x.ref,x.profile+' · '+x.glass+' · '+x.ref]),ref):'')
    +(selected?'<section><h3>'+esc(selected.ref)+'</h3><p>'+esc(selected.hand)+' · Verre '+selected.glassMm+' mm</p>'
       +(selected.photos[0]?'<img loading="lazy" style="max-width:250px;max-height:210px;object-fit:contain" src="'+esc(selected.photos[0].url)+'" alt="Visuel du modèle Samo"><p>Photo fabricant du modèle, finition illustrative.</p>':'<p>Visuel non rattaché à cette référence.</p>')
       +(selected.notices[0]?'<a href="'+esc(selected.notices[0].url)+'" target="_blank" rel="noopener noreferrer">Notice de montage ↗</a>':'<p>Notice non rattachée à cette référence.</p>')
-      +'<p><strong>'+money(selected.cents)+' HT</strong> '+(!valid?'(tarif non encore utilisable dans Studio)':'')+'</p><button class="btn primary" type="button" data-save '+(!valid?'disabled':'')+'>Ajouter au devis</button></section>':'')
-   +(error?'<p role="alert">'+esc(error)+'</p>':'');
+      +'<p><strong>'+money(selected.cents)+' HT</strong> '+(!valid?'(tarif non encore utilisable dans Studio)':'')+'</p><button class="btn primary" type="button" data-save '+(!valid?'disabled':'')+'>Ajouter au devis</button></section>':'');
  }
+ // Keep the dimension controls mounted while typing, so leaving the field
+ // does not replace the select the user is about to click.
+ host.addEventListener('input',event=>{
+  if(event.target.dataset.key!=='width'||!supported.includes(layout))return;
+  width=event.target.value;error='';model='';ref='';
+  const results=host.querySelector('[data-samo-results]');
+  if(results)results.innerHTML=standardResults(live(data.effectiveDate));
+ });
  host.addEventListener('change',event=>{
   const target=event.target,k=target.dataset.key;if(!k)return;
   const v=target.value;error='';
   if(k==='layout'){layout=v;opening='';width='';widthB='';height='';collection='';model='';ref=''}
-  if(k==='opening'){opening=v;width='';widthB='';height='';collection='';model='';ref=''}
+  if(k==='opening'){
+   opening=v;width='';widthB='';collection='';model='';ref='';
+   const hs=unique(standardScope(data.rows,layout,opening).map(x=>x.height));
+   height=!v?'':layout==='angle'||layout==='peninsula'?'2000':hs.length===1?String(hs[0]):'';
+  }
   if(k==='height'){height=v;model='';ref=''}
-  if(k==='width'){width=v;model='';ref=''}
+  if(k==='width'){if(supported.includes(layout)&&width===v)return;width=v;model='';ref=''}
   if(k==='widthB'){widthB=v;model='';ref=''}
   if(k==='collection'){collection=v;model='';ref=''}
   if(k==='model'){model=v;ref=''}
@@ -192,5 +230,5 @@ async function open(save,initialCollection=''){
  });
  render();
 }
-return {bands,compatible,hexaSides,anglePairs,angleRecords,peninsulaAssemblies,peninsulaRecords,live,record,open};
+return {bands,mergedBands,compatible,hexaSides,anglePairs,angleRecords,peninsulaAssemblies,peninsulaRecords,live,record,open};
 });
