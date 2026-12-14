@@ -37,3 +37,16 @@ test('supplier notice not masquerading as a dimensioned technical drawing',()=>{
  assert.equal(r.installationGuideUrl,'https://asset-ildam.samo.it/download/17139');
  assert.equal(r.technicalSheetUrl,undefined);
 });
+test('HEXA carré ou rectangle: chaque côté est mesuré, tarif exact par référence, deux lignes cohérentes',()=>{
+ assert.equal(api.hexaSides(rows).length,18);
+ const pairs=api.anglePairs(rows,680,880,2000);
+ assert.equal(pairs.length,3);
+ const chrome=pairs.find(p=>p.key==='B2221ULUTR|B2224ULUTR');
+ assert.equal(chrome.cents,59600);
+ const recorded=api.angleRecords(chrome,680,880,data);
+ assert.deepEqual(recorded.map(r=>[r.reference,r.price,r.showerConfiguration.component]),[['B2221ULUTR',282,1],['B2224ULUTR',314,2]]);
+ assert.ok(recorded.every(r=>r.showerConfiguration.measuredDimensionsMm.join(',')==='680,880'&&r.technicalSheetUrl.includes('markeplay')));
+ assert.equal(api.anglePairs(rows,680,680,2000).find(p=>p.key==='B2221ULUTR|B2221ULUTR').cents,56400);
+ assert.deepEqual(api.anglePairs(rows,700,880,2000),[]);
+ assert.deepEqual(api.anglePairs(rows,680,880,1900),[]);
+});

@@ -8557,12 +8557,16 @@ window.addEventListener("hydro-hotbath-media-ready",()=>{
 (()=>{
  function launch(p,roomId){
   if(!window.HydroSamo?.open){alert('Configurateur Samo non chargé.');return;}
-  return window.HydroSamo.open(x=>{
-   if(x.manufacturer!=='Samo'||!x.reference||!Number.isFinite(x.price)||x.price<=0)throw new Error('Référence ou prix Samo non vérifié.');
-   const selected=createSelectedProductRecord(x,normalizedRoomId(roomId));
-   if(!selected)throw new Error('Impossible de préparer la ligne Samo.');
-   const visuals=x.image?[x.image]:[];
-   commitSelectedRecords([Object.assign(selected,x,{catalogPrice:x.price,catalogTotalPrice:x.price,pdfImage:x.image||'',images:visuals,pdfImages:visuals})],{showProject:true});
+  return window.HydroSamo.open(choice=>{
+   const rows=Array.isArray(choice)?choice:[choice];
+   if(!rows.length||rows.length>2||rows.some(x=>x?.manufacturer!=='Samo'||!x.reference||!Number.isFinite(x.price)||x.price<=0))throw new Error('Référence ou prix Samo non vérifié.');
+   const records=rows.map(x=>{
+    const selected=createSelectedProductRecord(x,normalizedRoomId(roomId));
+    if(!selected)throw new Error('Impossible de préparer la ligne Samo.');
+    const visuals=x.image?[x.image]:[];
+    return Object.assign(selected,x,{catalogPrice:x.price,catalogTotalPrice:x.price,pdfImage:x.image||'',images:visuals,pdfImages:visuals});
+   });
+   commitSelectedRecords(records,{showProject:true});
   },p?.collection||'').catch(e=>alert('Samo : '+e.message));
  }
  document.addEventListener('click',e=>{if(e.target.closest('[data-samo-open]'))launch(null,$('#targetRoom')?.value||state.rooms[0]?.id||'');});
