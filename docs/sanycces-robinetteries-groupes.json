@@ -1,0 +1,222 @@
+{
+  "source": {
+    "groups": "https://sanycces.es/fr/produits/?categoria=robinetteries",
+    "members": "https://sanycces.es/en/products/",
+    "notes": "Images/labels : arbre de catégories du fabricant en français. Membres : classes des cartes officielles EN, dont les identifiants sont déjà les slugs Studio. Les catégories se recoupent, aucun groupe par défaut inféré pour les cartes non classées."
+  },
+  "catalogueModelCount": 119,
+  "mappedModels": 104,
+  "groups": [
+    {
+      "id": "outdoor",
+      "label": "Extérieur",
+      "manufacturerLabel": "Extérierur",
+      "manufacturerSlug": "exterierur",
+      "url": "https://sanycces.es/fr/pro_categoria/exterierur/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/07/para-exterior_400x500.jpg",
+      "manufacturerIndexTerms": [
+        "outdoor",
+        "ourdoor"
+      ],
+      "modelIds": [
+        "pool-thermostatic-shower-column",
+        "pool_mixer-shower-column",
+        "pool-outdoor-shower-mixer",
+        "pool-ceiling-shower-head",
+        "pool_wall-mounted-shower-head",
+        "pool-horizontal-wall-mounted-thermostatic-shower-mixer",
+        "pool-horizontal_wall-mounted-_thermostatic_shower_mixer_2-3_ways",
+        "pool_horizontal_wall-mounted_2_ways-2",
+        "pool_horizontal_wall-mounted_2_ways"
+      ]
+    },
+    {
+      "id": "bath",
+      "label": "Pour baignoire",
+      "manufacturerLabel": "Pour baignoire",
+      "manufacturerSlug": "pour-baignoire",
+      "url": "https://sanycces.es/fr/pro_categoria/pour-baignoire/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/07/para-banera_400x500.jpg",
+      "manufacturerIndexTerms": [
+        "for-bathtub"
+      ],
+      "modelIds": [
+        "deck-mounted-mixer-for-bathtub-dedal",
+        "horizontal_wall-mounted_mixer_2-3_ways_sanybox-inox",
+        "pool_wallmounted_bathtub_spout",
+        "loop-wall-mounted-bathtub-spout",
+        "pool_deckmounted_mixer_bathtub",
+        "loop_deckmounted_mixer_bathtub",
+        "pool_freestanding_bathtub_faucet",
+        "loop-freestanding-faucet-for-bathtub",
+        "cubo-deck-mounted-double-handle-mixer-for-bathtub",
+        "cubo-freestanding-faucet",
+        "dedal-7",
+        "wall-mounted-bathtub-spout",
+        "sanybox-inox_connection",
+        "horizontal-wall-mounted-thermostatic-shower-mixer-2-3-ways"
+      ]
+    },
+    {
+      "id": "bidet",
+      "label": "Pour bidet",
+      "manufacturerLabel": "Pour bidet",
+      "manufacturerSlug": "pour-bidet",
+      "url": "https://sanycces.es/fr/pro_categoria/pour-bidet/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/07/para-bide_400x500.jpg",
+      "manufacturerIndexTerms": [
+        "for-bidet"
+      ],
+      "modelIds": [
+        "pool_bidet_mixer",
+        "loop-bidet-mixer",
+        "cubo-bidet-mixer",
+        "dedal-bidet-mixer"
+      ]
+    },
+    {
+      "id": "shower",
+      "label": "Pour la douche",
+      "manufacturerLabel": "Pour la duche",
+      "manufacturerSlug": "pour-la-duche",
+      "url": "https://sanycces.es/fr/pro_categoria/pour-la-duche/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/07/para-ducha_400x500.jpg",
+      "manufacturerIndexTerms": [
+        "for-shower-en"
+      ],
+      "modelIds": [
+        "loop-mixer-shower-column",
+        "loop-thermostatic-shower-column",
+        "cubo-mixer-shower-column",
+        "loop-exposed-bath-shower-thermostatic-mixer",
+        "loop-exposed-shower-thermostatic-mixer",
+        "loop-wall-mounted-shower-mixer-2-ways",
+        "grey-silicone-flexible-hose",
+        "loop-loop-hand",
+        "loop-hand-shower-fixed-wall-support-with-water-outle",
+        "loop-pvc-flexible-hose",
+        "pool-thermostatic-shower-column",
+        "pool_mixer-shower-column",
+        "horizontal_wall-mounted_mixer_2-3_ways_sanybox-inox",
+        "loop-sliding-shower-bar",
+        "pool-outdoor-shower-mixer",
+        "pool-ceiling-shower-head",
+        "pool_wall-mounted-shower-head",
+        "loop-wall-shower-outlet",
+        "loop-hand-shower-fixed-wall-support",
+        "loop-wall-mounted-shower-mixer-1-way",
+        "loop-multi-position-wall-mounted-thermostatic-shower-mixer",
+        "loop-horizontal-wall-mounted-shower-thermostatic-mixer",
+        "loop-wall-mounted-shower-thermostatic-mixer-1-2-3-ways",
+        "loop-exposed-bath-shower-mixer",
+        "loop-ceiling-shower-arm",
+        "loop-hand-shower-fixed-wall-support-2",
+        "pool-horizontal-wall-mounted-thermostatic-shower-mixer",
+        "pool-horizontal_wall-mounted-_thermostatic_shower_mixer_2-3_ways",
+        "pool_horizontal_wall-mounted_2_ways-2",
+        "pool_horizontal_wall-mounted_2_ways",
+        "loop-wall-mounted-shower-mixer",
+        "loop-exposed-shower-mixer",
+        "cubo-wall-shower-outlet",
+        "cubo-hand-shower-fixed-wall-support-with-water-outlet",
+        "cubo-hand-shower-fixed-wall-support-2",
+        "cubo-hand-shower-fixed-wall-support",
+        "cubo-sliding-shower-bar",
+        "cubo-hand-shower",
+        "cubo-wall-shower-arm",
+        "cubo-ceiling-shower-arm",
+        "cubo-shower-head",
+        "cubo-wall-mounted-shower-thermostatic-mixer-1-2-3-ways",
+        "cubo-wall-mounted-shower-mixer-2-ways",
+        "cubo-wall-mounted-shower-mixer-1-way",
+        "cubo-thermostatic-shower-column",
+        "cubo-exposed-bath-shower-mixer",
+        "black-matt-silicone-shower-hose",
+        "sanybox-wall-mounted-shower-mixer-1-way",
+        "loop-pop-hand-shower",
+        "sanybox-multi-position-wall-mounted-thermostatic-shower-mixer",
+        "dedal-wall-mounted-shower-mixer-o",
+        "horizontal-wall-mounted-thermostatic-2-ways-shower-mixer",
+        "wall-mounted-shower-mixer-2-ways",
+        "dedal-hand-shower",
+        "loop-loop-shower-head",
+        "loop-wall-shower-arm",
+        "dedal-braided-flexible-hose",
+        "sanybox",
+        "sanybox-8",
+        "horizontal-wall-mounted-thermostatic-shower-mixer-2-3-ways",
+        "cubo-12",
+        "cubo-11",
+        "cubo-8",
+        "sanybox-7",
+        "sanybox-6",
+        "sanybox-5"
+      ]
+    },
+    {
+      "id": "basin",
+      "label": "Pour lavabo",
+      "manufacturerLabel": "Pour lavabo",
+      "manufacturerSlug": "pour-lavabo",
+      "url": "https://sanycces.es/fr/pro_categoria/pour-lavabo/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/07/a-pared_400x500.jpg",
+      "manufacturerIndexTerms": [
+        "for-basins"
+      ],
+      "modelIds": [
+        "pool-3",
+        "pool-2",
+        "loop-9",
+        "loop-wall-mounted-basin-mixer",
+        "loop-freestanding-basin-mixer",
+        "pool_monomando_lavabo",
+        "pool_monomando_alto_lavabo",
+        "loop-high-basin-mixer",
+        "cubo-freestanding-basin-mixer",
+        "cubo-wall-mounted-basin-mixer",
+        "cubo-basin-mixer",
+        "cubo-high-basin-mixer",
+        "loop-wall-mounted-mixer",
+        "loop-basin-mixer",
+        "dedal-basin-mixer",
+        "dedal-high-basin-mixer",
+        "dedal-freestanding-basin-mixer",
+        "dedal-wall-mounted-basin-mixer-o",
+        "sanybox-wall-mounted-basin-mixer",
+        "sanybox-horizontal-wall-mounted-mixer-2-way",
+        "sanybox-inox"
+      ]
+    },
+    {
+      "id": "toilet",
+      "label": "Pour les toilettes",
+      "manufacturerLabel": "Pour les toilettes",
+      "manufacturerSlug": "pour-les-toilettes",
+      "url": "https://sanycces.es/fr/pro_categoria/pour-les-toilettes/",
+      "image": "https://sanycces.es/wp-content/uploads/2026/07/para-inodoro_400x500-copia.jpg",
+      "manufacturerIndexTerms": [
+        "for-toilet"
+      ],
+      "modelIds": [
+        "loop-wall-mounted-bidet-wc-mixer"
+      ]
+    }
+  ],
+  "unclassified": [
+    "metallic-botle-trap-tube",
+    "metallic-botle-trap-square",
+    "loop-loop-1-2-stopcock",
+    "loop-basin-angle-valve",
+    "cubo-basin-angle-valve",
+    "curve",
+    "54231",
+    "54194",
+    "54245",
+    "54236",
+    "sanydur-pop-up-waste",
+    "54226",
+    "54221",
+    "54204",
+    "54199"
+  ]
+}
