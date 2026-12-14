@@ -1,0 +1,42 @@
+[
+  {
+    "reference": "ITVSK",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/itvsk.webp",
+    "pdfPage": 99,
+    "printedPage": 98,
+    "match": "model-only"
+  },
+  {
+    "reference": "ITBS",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/itbs.webp",
+    "pdfPage": 100,
+    "printedPage": 99,
+    "match": "model-only"
+  },
+  {
+    "reference": "ITVAK",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/itvak.webp",
+    "pdfPage": 101,
+    "printedPage": 100,
+    "match": "model-only"
+  },
+  {
+    "reference": "ITBI",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/itbi.webp",
+    "pdfPage": 102,
+    "printedPage": 101,
+    "match": "model-only"
+  },
+  {
+    "reference": "CALAO55",
+    "collection": "I Catini",
+    "image": "/cielo-pdf-models/calao55.webp",
+    "pdfPage": 155,
+    "printedPage": 154,
+    "match": "model-only"
+  }
+]
