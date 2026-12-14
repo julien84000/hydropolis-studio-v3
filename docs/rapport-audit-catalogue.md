@@ -57,3 +57,8 @@
 1. Joindre les identifiants canonisés aux sources/registre du configurateur sans écraser suffixes ou dimensions. Distinguer une source exact SKU d’une source modèle générique ; sur une entrée dynamique, lister les déclinaisons à partir du configurateur plutôt que du seul objet de base.
 2. Marquer chaque code : confirmé, partiel (ex. modèle sans finition), source contradictoire, non rapproché. Conserver liens, date, catégorie et règle de rapprochement. Refaire une passe sur les médias et options, notamment les vrais corps d’encastrement, accessoires et filtres de pose.
 3. Vérifier les cas tests avec les données enrichies avant déploiement. Aucun changement de production n’est inclus dans cet audit.
+
+### Vérifications complémentaires sur les articles
+
+- [Contrôles par matrices de configurateur](audit-preuves-configurateurs.md) : Bette, Carrodrain, Hidrobox, Hotbath et Sira. Distingue tarifs, variantes effectivement configurables et médias.
+- [Jointures par codes complets](audit-jointures-references.md) : Alpi, Catalano, Coalbrook, Lefroy Brooks et Florim/CEDIT. Les liens ne valent pas une nouvelle vérification du contenu des PDF ou des photos.
