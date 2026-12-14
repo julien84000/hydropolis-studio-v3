@@ -1,0 +1,12 @@
+# Bette — tests de non-régression pour la recherche guidée
+
+Sources fabricant consultées le 14 décembre 2026. Vérification au niveau des modèles et options cités, pas de nouveau décompte de variantes ni de changement en production.
+
+| Recherche | Résultat et garde-fou |
+|---|---|
+| Baignoire ovale en îlot | [BetteStarlet Oval Silhouette](https://www.my-bette.com/fr/produit/baignoires/bettestarlet-oval-silhouette) : îlot, duo, vidage centré ; ses vidages sont prémontés à l’usine. [Starlet Oval 2700](https://www.my-bette.com/fr/produit/baignoires/bettestarlet-oval) : même empreinte 1500 × 800 × 420 mm, mais autre modèle ; la cote ne doit pas fusionner les fiches. [Starlet Oval V Silhouette](https://www.my-bette.com/fr/produits/baignoires/baignoires-d-angle) figure dans les baignoires d’angle ; « Silhouette » ne suffit pas pour classer en îlot. |
+| Baignoire îlot à habillage textile | [BetteLux Oval Couture 3466 TX](https://www.my-bette.com/en/product/baths/bettelux-oval-couture) : la page différencie le textile (non inclus dans le prix indiqué par le fabricant) et les teintes d’émail brillantes/mates. Type îlot, habillage textile et lecture contemporaine fondée sur le volume ovale épuré et le parement texturé. Un décor photo industriel ne suffit pas à qualifier la baignoire d’industrielle. La page internationale ne valide ni le prix ni la disponibilité en France. |
+| Baignoire blanche antidérapante / carrelage R10 | [BetteAntidérapant Sense](https://www.my-bette.com/fr/produits/autres-sujets-sur-les-produits/betteantiderapant-sense) : blanc brillant 000 et groupe C DIN EN 16165 affiché par Bette. Ne pas convertir C en R10, ni présumer l’option en Snow 440 ou sur une autre couleur. Une demande carrelage R10 nécessite la classe R explicite de la référence de carrelage. |
+| Vidage avec remplissage par trop-plein | [Exemple hôtel Bette](https://www.my-bette.com/fr/projet/domaines-d-application/construction-d-un-hotel) : Mono Flow émaillé Silhouette Ø52 cité dans la configuration. [BetteLux Oval Silhouette](https://www.my-bette.com/fr/produit/baignoires/bettelux-oval-silhouette) : BetteFontaine et balnéo incompatibles sur cette famille. Ne pas transférer la compatibilité modèle à modèle ni déduire le code couleur d’un visuel. |
+
+Priorité : conserver séparément la pose, la géométrie, l’effet matière, le support décoratif, la classe assortie de sa méthode et l’option de vidage à la variante. Une donnée absente ne doit pas être complétée par Groq.
