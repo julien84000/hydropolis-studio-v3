@@ -1,0 +1,453 @@
+{
+  "modelId": "serena",
+  "primaryGroup": "baignoire",
+  "source": {
+    "document": "BATHTUBS_E_2026.pdf",
+    "page": 77,
+    "printedPages": [
+      152,
+      153
+    ],
+    "publicLanding": "https://sanycces.es/en/product/serena/"
+  },
+  "rows": [
+    {
+      "group": "baignoire",
+      "reference": "BN11814070",
+      "priceHT": 307,
+      "primaryFamily": "140 × 70 cm",
+      "label": "140 × 70 cm · Blanc brillant · Sans hydromassage · bonde non incluse",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11815070",
+      "priceHT": 311,
+      "primaryFamily": "150 × 70 cm",
+      "label": "150 × 70 cm · Blanc brillant · Sans hydromassage · bonde non incluse",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11816070",
+      "priceHT": 315,
+      "primaryFamily": "160 × 70 cm",
+      "label": "160 × 70 cm · Blanc brillant · Sans hydromassage · bonde non incluse",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11816075",
+      "priceHT": 321,
+      "primaryFamily": "160 × 75 cm",
+      "label": "160 × 75 cm · Blanc brillant · Sans hydromassage · bonde non incluse",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11817070",
+      "priceHT": 317,
+      "primaryFamily": "170 × 70 cm",
+      "label": "170 × 70 cm · Blanc brillant · Sans hydromassage · bonde non incluse",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11817075",
+      "priceHT": 339,
+      "primaryFamily": "170 × 75 cm",
+      "label": "170 × 75 cm · Blanc brillant · Sans hydromassage · bonde non incluse",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11818080",
+      "priceHT": 382,
+      "primaryFamily": "180 × 80 cm",
+      "label": "180 × 80 cm · Blanc brillant · Sans hydromassage · bonde non incluse",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11814070B",
+      "priceHT": 912,
+      "primaryFamily": "140 × 70 cm",
+      "label": "140 × 70 cm · Blanc brillant · Confort",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11815070B",
+      "priceHT": 912,
+      "primaryFamily": "150 × 70 cm",
+      "label": "150 × 70 cm · Blanc brillant · Confort",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11816070B",
+      "priceHT": 912,
+      "primaryFamily": "160 × 70 cm",
+      "label": "160 × 70 cm · Blanc brillant · Confort",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11816075B",
+      "priceHT": 953,
+      "primaryFamily": "160 × 75 cm",
+      "label": "160 × 75 cm · Blanc brillant · Confort",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11817070B",
+      "priceHT": 912,
+      "primaryFamily": "170 × 70 cm",
+      "label": "170 × 70 cm · Blanc brillant · Confort",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11817075B",
+      "priceHT": 953,
+      "primaryFamily": "170 × 75 cm",
+      "label": "170 × 75 cm · Blanc brillant · Confort",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11818080B",
+      "priceHT": 1011,
+      "primaryFamily": "180 × 80 cm",
+      "label": "180 × 80 cm · Blanc brillant · Confort",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11814070TT",
+      "priceHT": 1138,
+      "primaryFamily": "140 × 70 cm",
+      "label": "140 × 70 cm · Blanc brillant · T Confort",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11815070TT",
+      "priceHT": 1138,
+      "primaryFamily": "150 × 70 cm",
+      "label": "150 × 70 cm · Blanc brillant · T Confort",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11816070TT",
+      "priceHT": 1138,
+      "primaryFamily": "160 × 70 cm",
+      "label": "160 × 70 cm · Blanc brillant · T Confort",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11816075TT",
+      "priceHT": 1154,
+      "primaryFamily": "160 × 75 cm",
+      "label": "160 × 75 cm · Blanc brillant · T Confort",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11817070TT",
+      "priceHT": 1138,
+      "primaryFamily": "170 × 70 cm",
+      "label": "170 × 70 cm · Blanc brillant · T Confort",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11817075TT",
+      "priceHT": 1154,
+      "primaryFamily": "170 × 75 cm",
+      "label": "170 × 75 cm · Blanc brillant · T Confort",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11818080TT",
+      "priceHT": 1220,
+      "primaryFamily": "180 × 80 cm",
+      "label": "180 × 80 cm · Blanc brillant · T Confort",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11814070BW",
+      "priceHT": 1286,
+      "primaryFamily": "140 × 70 cm",
+      "label": "140 × 70 cm · Blanc brillant · B Confort",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11815070BW",
+      "priceHT": 1286,
+      "primaryFamily": "150 × 70 cm",
+      "label": "150 × 70 cm · Blanc brillant · B Confort",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11816070BW",
+      "priceHT": 1286,
+      "primaryFamily": "160 × 70 cm",
+      "label": "160 × 70 cm · Blanc brillant · B Confort",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11816075BW",
+      "priceHT": 1305,
+      "primaryFamily": "160 × 75 cm",
+      "label": "160 × 75 cm · Blanc brillant · B Confort",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11817070BW",
+      "priceHT": 1286,
+      "primaryFamily": "170 × 70 cm",
+      "label": "170 × 70 cm · Blanc brillant · B Confort",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11817075BW",
+      "priceHT": 1305,
+      "primaryFamily": "170 × 75 cm",
+      "label": "170 × 75 cm · Blanc brillant · B Confort",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11818080BW",
+      "priceHT": 1340,
+      "primaryFamily": "180 × 80 cm",
+      "label": "180 × 80 cm · Blanc brillant · B Confort",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11814070DS",
+      "priceHT": 1715,
+      "primaryFamily": "140 × 70 cm",
+      "label": "140 × 70 cm · Blanc brillant · DS Confort",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11815070DS",
+      "priceHT": 1715,
+      "primaryFamily": "150 × 70 cm",
+      "label": "150 × 70 cm · Blanc brillant · DS Confort",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11816070DS",
+      "priceHT": 1715,
+      "primaryFamily": "160 × 70 cm",
+      "label": "160 × 70 cm · Blanc brillant · DS Confort",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11816075DS",
+      "priceHT": 1842,
+      "primaryFamily": "160 × 75 cm",
+      "label": "160 × 75 cm · Blanc brillant · DS Confort",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11817070DS",
+      "priceHT": 1715,
+      "primaryFamily": "170 × 70 cm",
+      "label": "170 × 70 cm · Blanc brillant · DS Confort",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11817075DS",
+      "priceHT": 1842,
+      "primaryFamily": "170 × 75 cm",
+      "label": "170 × 75 cm · Blanc brillant · DS Confort",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11818080DS",
+      "priceHT": 2096,
+      "primaryFamily": "180 × 80 cm",
+      "label": "180 × 80 cm · Blanc brillant · DS Confort",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11814070E",
+      "priceHT": 3328,
+      "primaryFamily": "140 × 70 cm",
+      "label": "140 × 70 cm · Blanc brillant · Elegance",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11815070E",
+      "priceHT": 3328,
+      "primaryFamily": "150 × 70 cm",
+      "label": "150 × 70 cm · Blanc brillant · Elegance",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11816070E",
+      "priceHT": 3328,
+      "primaryFamily": "160 × 70 cm",
+      "label": "160 × 70 cm · Blanc brillant · Elegance",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11816075E",
+      "priceHT": 3449,
+      "primaryFamily": "160 × 75 cm",
+      "label": "160 × 75 cm · Blanc brillant · Elegance",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11817070E",
+      "priceHT": 3328,
+      "primaryFamily": "170 × 70 cm",
+      "label": "170 × 70 cm · Blanc brillant · Elegance",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11817075E",
+      "priceHT": 3449,
+      "primaryFamily": "170 × 75 cm",
+      "label": "170 × 75 cm · Blanc brillant · Elegance",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN11818080E",
+      "priceHT": 3630,
+      "primaryFamily": "180 × 80 cm",
+      "label": "180 × 80 cm · Blanc brillant · Elegance",
+      "thumbnail": "data:image/webp;base64,UklGRjoDAABXRUJQVlA4IC4DAAAwFACdASprAGAAPnk0lUakoyIhMNdJmJAPCWNtQVABYbWvCY2N1CDvz6g0RZmFlocgbbBHaBJDo5xQyN0JjcVXZDf5oVocn/LoDH2WO9v9RIqlX8y/JNQ/BDMJy100gBF/z+BggjSdAjaCLXEZsIjxOBb4Ohy0IHwC0wIDAJacvV3dSjVUSj7UyvYoMrj0yX1EUyV4zOIVjbWKfp7vjVwPRm38KD4CoUktcAD+50CnnK7HTtvAaWq6ryERWUDESdD/wUt3baeApLOWt0QhnV8NyS5WPmlswQFQdHBAcBcBTNKakgZDvywhhmwVzXEV0N2y3NPp0Md/VFTei1b1mljlRFjrHF/WU2vpkI+PnHrIQsWgh72/jCAltET+A204pObZ4I+9P7dKIedULuWQftOAYoI+AmllXI3hj6gU5qFX1vfAV56gVkhfvbtLQ3bMqH639MtGpF54wbxOM5e73umsDlbo6yKJRfPsLGEARmOp0NcCKcuV8BrxYGOIeamKQEtKMOyQws7CTHYJ9Y2BQAwrLGITNNaTPVO9VNTndj4DfCJEoObv70l+n2NPW6jqTOh55JCXk90Mjb5Q8lLE0F8s9v9+NyCpIIx2E7p9x+pzs1wTjgztNtBclnwOrQpMI96OOybgH4U8M4gK8P5clXtUbO2ZZFuhJwnXug899W63bpGoFrBKOIUlTiRSgtUvS/p/E3UPxXQOocwL4NvyAoUobRXWZwNxci/et49CyP6WFw4jEvg76WYO/xHET86i8zVJinXiagHB7aMMcaqHx+rJMHIB8UyA6cUGALjLqDLw0sz/JsS49dZ3BH+j+NHbNke8x47+2RQUpOgW0WuyesZ+Mn1PnLM2njfvDRbq2KVzjGLP9bSVlzIOloxObu74QbjbZxucbxdUFNE4CutkFq6f1aMCHekugsfvEWdF4a/Kwr01svvfz1fkmx+DejciUs2Moy1th55C8Kjlfhb3aN+9Jo9rCMT6g53r0qg3K9EvvS7CzYBqNiYEaY2jZfc6FjPfk38Wh404g+Vod46p+DcE5HYvVX0IlN2GS4UJxTSatRgTISYDo3/3wuu36QAA",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "reference": "SGBN001",
+      "label": "Traitement antidérapant Sanygrip",
+      "priceHT": 191,
+      "pricePage": 92,
+      "thumbnail": "data:image/webp;base64,UklGRvwDAABXRUJQVlA4IPADAAAwGgCdASqEAGAAPnk0lUekoqIhKrY8OJAPCWkAFtYss/t/QPecD7PyN5U/5DwB9LueE053pX9L9APpn5kHmj/dvAGmX/0P/W/k77l3+r/hfNZ8vf9z+5fAN/NP6h/zf7F7QHqy/ar2Wv1Z//44SDfTKuFZAT1Ig5fu48hLbl8GNf1Z6uo4xxNrCDRFlC+tJ+XVtIKiXc+E18DwaHxK4pSqPchXC4tnhFcejQO84z3cCj1NLOQc35iE0c1uGVhSzEfpcNtQlQLoVkpNOb9SGsjGnPOXNiGB5ARcAAD+/4KhGzl6TX6H2jadwyet5mUgO0bSeJmgZxe0VlTaf6z9sjev/DbqejMbFMfqIAIzWtzshQ17ddyxGIRd+13mtS2oXyc+y+Unz5FNq2MT72W1NGbg3Ubsv7U8ol/klwBNz8Jj1P+gKBLijLiL2yL4zHXK665yRHmGneMFxisW6o0kKVvpfin/4CuLfbexky/lHW2dGlBgP5Rfk/2oV1z9COcT/Vo31UV8D3poUzl6k2v0YA5wD3QD3QhKfwZHJn9gD4r19Biu0rvrWymhd2sK5eunPnSEkiggs38WRFyRUmiwt41+7D0JVrS9tq8RZhhLDt0RJu5rGQaD4crtXFI/eLzJBlHWzbLKHOh4wJsdCTwGrLQSNuktpRv58eXvD9iJ+uExK9cQxkJE/ODu/Jgl6bI9UYy05q2seIme4As/ebgOXqmfenWjqpxIyLztym+CEd+NzEmz/xe8VuUufOqh7Y3ADzASnhNmlKCXEjpbwxqbtGVP/arKA4iR9a09CKNU9MYo130YeYKchPliMdmRNFo3dVQKeHYfFOqOhze3h3k40iLb8QMK3SZcb2uuefu/IjsuldHSWNfcX8/UIFeBDmZTjACygH8vpxjIj+Sgx9dHqvtGPmluFGsTg5fquYEbatn1t653dp1/q5oONRgv4eHn5ne7t4FklSvrfJkF4Ae+1v8xE6cAHty8H8uFEMdegHlBWGsfZoqHwh3I2bf9cVrWyxm9ROsFOxeasiaPedCmV2Ss0EH2K7JYFZtmqRYOSY/RwRLm1gDHbY90tc+ecX9mRqNy3Ehoe7OuqJvRwioJRfEyamwJFkXUBdJ/Y7v9RbZRwNBPQN31Gk/Wacrva5WskF/0957WaUDvvtieHxaxzOHyjIxB8+t8kSs8R3lFpdwUFVeRdc101VOxDLnG0ZUnVnPw+Hx/+bBzUjbrEH3N/kFPdipf4l5f7waCsZ+2W+T+L2i71iG9ze7pL/AEsSOT9sJQhNaRnCOoG0tcIY/4p5MPsvdsSqLBIrY8gALhsjbY3Q7M+ENw5I0bIlUBGikYYAA=",
+      "thumbnailNote": "Cartouche repère · pas de photo fabricant validée.",
+      "group": "accessoire"
+    },
+    {
+      "reference": "BABN001MA",
+      "label": "Plateau Mistral 86 × 20 cm",
+      "priceHT": 385,
+      "pricePage": 38,
+      "thumbnail": "data:image/webp;base64,UklGRpwCAABXRUJQVlA4IJACAACQEgCdASp7AGAAPnk8lkgko6IhKhd5cJAPCWUA0uYjwM5NfdDcA/Ne8t8xvnq2Tods3LXXItuEwvA11pc8AW+jN+XA5yvCcPt/4yyl88jWpII23RNvT8ij/YDz7j7+OR2/7+1eDTfa//Fva2weeelvCCw3mAjKXYv5Cez2xh/Qw7m9XvL2H/9g43lGgwSIQCU0ouydMgdd74PvvMQAAP72VclBfeEXAOcUXBcoww989bK9CQ0Ee4dfY7AcRpi0nDuUtVwYRUdRbm+creou9Jn3luhxhfjdsW1aZsRUETNyeHv1rHw669fdym+6ANocfCHZNJDCmQZ386SJGTrMYeFyciOtL6JVHoIv8AG25yX1JY05Sa7yDblcqSBi0LZXPxozIQ5eQzTWdbTEbnjzWQOmFESZ/9nW8gIGHnNz15XmY9kyWpQ0uQht3e5G3HNUXtI4vm8aufSIpyfPymMImkjTXqVNJvtwiXvCkyDDT9KEI9EKbDTDYrcWsypN+6gl7coM3p280Dv17gG0S3wW/0+5rP0A2urfB7F192qz3NckJ+XrFX7IF6ydputc8Rg0SsyGr0ERPETl6q3++Q8SCtgf3xbGm4JC8+In6k9r/xELSE/oIqQ9uUmzYvp3RPfxTyMOoaxY8+dV1hvYcr+Mq3GfDeYOwnNJr/XUf+gmcv0MwQJsaztS2wuN50B7sDu2SQpcqrGi+jLEyeZj1ou+K79BKgs33ipf+yKfp6F6Nskn7sjIWSHIZzloUSVWubaBRVQ85adu8rPRBQb5x/BRNHA1j4igvJAHeJTFfoSW4hLvrT4caCBM4ywxfWqYjsjMLSruLwPTavXFLERFzhsC5zasZWoWrGhTY1cDRmtMnKgAAA==",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2024/04/16KNPgha95UHkPPGxqtUOh-rvysZr7tRw.jpg",
+      "group": "accessoire"
+    }
+  ]
+}
