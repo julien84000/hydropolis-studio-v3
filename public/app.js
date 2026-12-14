@@ -3766,12 +3766,12 @@ function renderTileFreight(f){
  const format=n=>String(n||"").replace("x"," × ");
  const waiting=[!f.configured?"Barème interne non disponible":null,
   f.missing.length&&!f.knownOverride?f.missing.length+" référence(s) sans poids vérifié":null,
-  !f.hasPickups?"Nombre d’enlèvements par le transporteur à renseigner (0 si dépôt à Sassuolo)":null,
+  !f.hasPickups?"Nombre d’enlèvements invalide : saisir de 1 à 100 arrêts":null,
   f.unknownCrates.length&&!x.confirmCrates?f.unknownCrates.length+" référence(s) avec caisse ou format de transport à confirmer":null,
   f.gross>22000&&!f.fullTruck?"Plus de 22 t : confirmer camion complet ou préciser les expéditions":null,
   f.tarePending?"Poids documentaire : certains supports n’ont pas de tare connue. Remplacer par le brut réel avant la commande si nécessaire.":null].filter(Boolean);
  const checks=`<label class="z42-field">Poids brut confirmé (kg)<input data-tf="grossKg" type="number" min="0.001" max="50000" step="0.001" value="${esc(x.grossKg??"")}" placeholder="Poids calculé si laissé vide"></label>
- <label class="z42-field">Enlèvements par Gazzotti<input data-tf="pickups" type="number" min="0" max="100" step="1" value="${esc(x.pickups??"")}" placeholder="À renseigner"></label>
+ <label class="z42-field">Enlèvements par Gazzotti (1 inclus par défaut)<input data-tf="pickups" type="number" min="1" max="100" step="1" value="${esc(f.pickups??"")}" placeholder="1"></label>
  <label><input data-tf="fullTruck" type="checkbox" ${x.fullTruck?"checked":""}> Camion complet confirmé</label>
  <label><input data-tf="confirmCrates" type="checkbox" ${x.confirmCrates?"checked":""}> Saisir les caisses et suppléments confirmés</label>`;
  const crates=x.confirmCrates?`<div class="tile-freight-fields">${window.HydroTileFreight.formats.map(k=>`<label class="z42-field">Caisses ${format(k)} cm<input data-tf="crate:${k}" type="number" min="0" max="300" step="1" value="${esc(x.crates?.[k]??0)}"></label>`).join("")}
@@ -3780,7 +3780,7 @@ function renderTileFreight(f){
  section.innerHTML=`<h3>Port fournisseur carrelage</h3><p>Sassuolo → Le Pontet · Gazzotti · barème du 01/04/2026. Un seul envoi groupé pour le projet. Gasoil inclus. Coût interne, non ajouté au devis client.</p>
  <div class="tile-freight-fields">${checks}</div>${crates}
  <p><b>${f.gross===null?"Poids brut incomplet":kg(f.gross)} · ${f.total!==null?money(f.total)+" de port fournisseur":f.estimate!==null?money(f.estimate)+" estimés avant éléments à confirmer":"Port à confirmer"}</b></p>
- <p>Transport ${money(f.base)} · caisses et suppléments ${money(f.crates)} · enlèvements ${money(f.pickupCost)}</p>
+ <p>Transport ${money(f.base)} · caisses et suppléments ${money(f.crates)} · ${f.pickups??"—"} enlèvement(s) ${money(f.pickupCost)}</p>
  ${waiting.length?`<p role="status">${waiting.map(esc).join(" · ")}</p>`:""}
  <details><summary>Détail des poids et formats par référence</summary><div class="margin-table-wrap"><table class="margin-table"><thead><tr><th>Référence</th><th>Format carreau</th><th>Format caisse connu</th><th>Colis</th><th>Poids estimé</th></tr></thead><tbody>${trs}</tbody></table></div></details>`;
  section.onchange=event=>{

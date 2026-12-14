@@ -42,7 +42,11 @@
   const override=num(input.grossKg),fullTruck=!!input.fullTruck;
   const knownOverride=override>0&&override<=50000;
   const gross=knownOverride?override:(!missing.length&&hasKnownWeight?round(weight,3):null);
-  const pickup=num(input.pickups),hasPickups=Number.isSafeInteger(pickup)&&pickup>=0&&pickup<=100;
+  // Gazzotti collects even single-supplier loads. Keep a minimum of one stop,
+  // while multiple real stops can be entered without guessing from brand count.
+  const rawPickups=input.pickups,requested=num(rawPickups);
+  const pickup=(rawPickups==null||String(rawPickups).trim()===''||requested===0)?1:requested;
+  const hasPickups=Number.isSafeInteger(pickup)&&pickup>=1&&pickup<=100;
   const useManual=input.confirmCrates===true;
   const crateCounts=useManual?Object.fromEntries(formats.map(k=>[k,normalizeCount(input.crates?.[k])])):auto;
   const extra=num(input.extraEuro),extraCents=(useManual&&extra>=0&&extra<=100000)?Math.round(extra*100):0;
@@ -58,7 +62,7 @@
    if(base!==null&&hasPickups&&(useManual||!unknownCrates.size))total=estimate;
   }
   return {hasRows:!!groups.size,groups:[...groups.values()],missing,unknownCrates:[...unknownCrates],gross,weight:round(weight,3),knownOverride,tarePending:!knownOverride&&tarePending,
-   base:base===null?null:base/100,crates:crates===null?null:crates/100,pickupCost:pickupCost===null?null:pickupCost/100,crateCounts,estimate,total,fullTruck,hasPickups,configured:validRates(rates)};
+   base:base===null?null:base/100,crates:crates===null?null:crates/100,pickupCost:pickupCost===null?null:pickupCost/100,crateCounts,estimate,total,fullTruck,pickups:hasPickups?pickup:null,hasPickups,configured:validRates(rates)};
  }
  function normalizeCount(x){const v=num(x);return Number.isSafeInteger(v)&&v>=0&&v<=300?v:0;}
  function big(f){const [x,y]=f.split('x').map(Number);return (x>=120&&y>=120)||f==='80x180';}

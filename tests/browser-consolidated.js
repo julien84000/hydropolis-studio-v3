@@ -592,7 +592,7 @@ const check=(name,value)=>{assert(value,name);report.checks.push(name);};
     for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
       await page.setViewportSize(viewport);
       for(const spec of [
-        {brand:'Lefroy Brooks',collection:'1900 Classic',base:'BL1185',first:'BL1185-CP',second:'BL1185-NK',finish1:'CP',finish2:'NK'},
+        {brand:'Lefroy Brooks',collection:'Collection test variantes',base:'TEST9751',first:'TEST9751-CP',second:'TEST9751-NK',finish1:'CP',finish2:'NK'},
         {brand:'Zucchetti',collection:'Octo',base:'ZOC564',first:'ZOC564.C40',second:'ZOC564.C50',finish1:'C40',finish2:'C50'}
       ]){
         await page.evaluate(spec=>{
@@ -605,9 +605,10 @@ const check=(name,value)=>{assert(value,name);report.checks.push(name);};
             window.__visualGuideAdded={same:rows.includes(p),reference:p.reference,price:p.price};
           });
         },spec);
-        await page.locator('#manufacturerGuidedSelector [data-go="collection"]').first().click();
+        // Select the isolated fixture, not the first live indexed manufacturer model.
+        await page.locator('#manufacturerGuidedSelector [data-go="collection"][data-value="'+spec.collection+'"]').click();
         await page.locator('#manufacturerGuidedSelector [data-go="category"]').first().click();
-        await page.locator('#manufacturerGuidedSelector [data-go="model"]').first().click();
+        await page.locator('#manufacturerGuidedSelector [data-go="model"][data-value="'+spec.base+'"]').click();
         const tiles=page.locator('#manufacturerGuidedSelector [data-mg-finish]');
         await tiles.first().waitFor();
         check('V11.64 deux variantes visuelles '+spec.brand+' '+viewport.width,await tiles.count()===2);
