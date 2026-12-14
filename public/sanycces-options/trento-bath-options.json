@@ -1,0 +1,157 @@
+{
+  "modelId": "trento",
+  "primaryGroup": "baignoire",
+  "source": {
+    "document": "BATHTUBS_E_2026.pdf",
+    "page": 72,
+    "printedPages": [
+      142,
+      143
+    ],
+    "publicLanding": "https://sanycces.es/producto/banera_trento/"
+  },
+  "rows": [
+    {
+      "group": "baignoire",
+      "reference": "BN125150075WM",
+      "priceHT": 1705,
+      "primaryFamily": "150 × 75 cm",
+      "label": "150 × 75 cm · Blanc mat",
+      "thumbnail": "data:image/webp;base64,UklGRmADAABXRUJQVlA4IFQDAADwEwCdASqAAGAAPnk2lkekoyIhrVQJuJAPCWcGcAzbXfSfyeWvhA0Vm+xrS1pqC+WyrE+XdcXSIM0XDiEVh4Ytj3Ob7/ojM9UwKNK1X93R7XkCSw6aqG+u/inKxE7/1dfndsytIVuaGRjKcAkfwZ05kuJDLzHPEuOEA4aXPTqDl1gVbOAYzm7pF2MVFoUEhwAavYF5hr5h5UVUIwDsHbLop4z8MjCNSAAA/vvug8KuudjIKR6psJvQUYYHqgOoG7G53vy1bpvvE6UyeBaQ4CD+/Iu1XilC9rBM2SkcSY4QjH0pPxEDFr8iMGjMA6eK/N5Ei0K89ClfNif628pPFG8x8anOLwIz2BbaP/ZvUC3OJ3O8EzUK7cVR/81t3VW9ZNOHB7eIg8wJJegj2EX/GSj2vKRcXLUNC5ILY/tkL5exPMI1yafYx8eUn8aKHgjJM2WB7+jMd1TSNcsWqbckbTV+67CNWNLuKyR2v5limI/MUJZQMS+4VdJ4f+cicN09umwyreHGOXZDxEZw5xjXaVBp6QReK8Vljy5Rm/y2VoKQBEeeiHlQr80Cr7h8bIlUD22zG0AD0j7iWX/MS0eu6D54Qvjc7hPKxuH1EqGGlXmCWZvj5msNmxzINRFjD5wlEXF0WSDKuH8Hza/yvxPU7wXjz4MPIrEWjUuwW/tYD7BCbdDop1e/cDGa2twja0DuMDo9wp6PdiOqciidmK8Ddb1mfu0KFrks1gHHVOLATmpYjBybIO+c2TA6DdXat8QFT4dTsKLIHLBDGhA0D50lpOQGUWF1aRS2I0o6NpVsqC7PLPiqBcV/XnyN9g0KUXgB1LkZVKG8U8dku07dU/83zHc9tHBfTEWoA0TXF9ll1vHK7GeoTvqfP5JB1aXyyK/Dib31CevMN3SszpkSKIwNhOsYL9QlBHr6VfED75/w2dA7lDkOvwLg5epk8k0dmBBpfI8Xmjt8VQnqwI65QrqAKHpIbSIroTEtRNrJUWL7neqtvq1IXl12ApECqtRAhMhLRXeb5N5+8T7TvzPWI7Cw58GjNb3g1UO3Q1SjfODav4b8Mtjv8mIlKg9mynQfzO4G0SEqdV/Wdi1PSxo9a+5ZVaeUMTgw+zSZUa7EmDDrT8RidsQoIAA=",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2024/11/BN_TRENTO-vertical_sanydur.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN125150075WG",
+      "priceHT": 1595,
+      "primaryFamily": "150 × 75 cm",
+      "label": "150 × 75 cm · Blanc brillant",
+      "thumbnail": "data:image/webp;base64,UklGRmADAABXRUJQVlA4IFQDAADwEwCdASqAAGAAPnk2lkekoyIhrVQJuJAPCWcGcAzbXfSfyeWvhA0Vm+xrS1pqC+WyrE+XdcXSIM0XDiEVh4Ytj3Ob7/ojM9UwKNK1X93R7XkCSw6aqG+u/inKxE7/1dfndsytIVuaGRjKcAkfwZ05kuJDLzHPEuOEA4aXPTqDl1gVbOAYzm7pF2MVFoUEhwAavYF5hr5h5UVUIwDsHbLop4z8MjCNSAAA/vvug8KuudjIKR6psJvQUYYHqgOoG7G53vy1bpvvE6UyeBaQ4CD+/Iu1XilC9rBM2SkcSY4QjH0pPxEDFr8iMGjMA6eK/N5Ei0K89ClfNif628pPFG8x8anOLwIz2BbaP/ZvUC3OJ3O8EzUK7cVR/81t3VW9ZNOHB7eIg8wJJegj2EX/GSj2vKRcXLUNC5ILY/tkL5exPMI1yafYx8eUn8aKHgjJM2WB7+jMd1TSNcsWqbckbTV+67CNWNLuKyR2v5limI/MUJZQMS+4VdJ4f+cicN09umwyreHGOXZDxEZw5xjXaVBp6QReK8Vljy5Rm/y2VoKQBEeeiHlQr80Cr7h8bIlUD22zG0AD0j7iWX/MS0eu6D54Qvjc7hPKxuH1EqGGlXmCWZvj5msNmxzINRFjD5wlEXF0WSDKuH8Hza/yvxPU7wXjz4MPIrEWjUuwW/tYD7BCbdDop1e/cDGa2twja0DuMDo9wp6PdiOqciidmK8Ddb1mfu0KFrks1gHHVOLATmpYjBybIO+c2TA6DdXat8QFT4dTsKLIHLBDGhA0D50lpOQGUWF1aRS2I0o6NpVsqC7PLPiqBcV/XnyN9g0KUXgB1LkZVKG8U8dku07dU/83zHc9tHBfTEWoA0TXF9ll1vHK7GeoTvqfP5JB1aXyyK/Dib31CevMN3SszpkSKIwNhOsYL9QlBHr6VfED75/w2dA7lDkOvwLg5epk8k0dmBBpfI8Xmjt8VQnqwI65QrqAKHpIbSIroTEtRNrJUWL7neqtvq1IXl12ApECqtRAhMhLRXeb5N5+8T7TvzPWI7Cw58GjNb3g1UO3Q1SjfODav4b8Mtjv8mIlKg9mynQfzO4G0SEqdV/Wdi1PSxo9a+5ZVaeUMTgw+zSZUa7EmDDrT8RidsQoIAA=",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2024/11/BN_TRENTO-vertical_sanydur.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN125150075WMRAL",
+      "priceHT": 2420,
+      "primaryFamily": "150 × 75 cm",
+      "label": "150 × 75 cm · ColorMateria ext. sur blanc mat",
+      "thumbnail": "data:image/webp;base64,UklGRmADAABXRUJQVlA4IFQDAADwEwCdASqAAGAAPnk2lkekoyIhrVQJuJAPCWcGcAzbXfSfyeWvhA0Vm+xrS1pqC+WyrE+XdcXSIM0XDiEVh4Ytj3Ob7/ojM9UwKNK1X93R7XkCSw6aqG+u/inKxE7/1dfndsytIVuaGRjKcAkfwZ05kuJDLzHPEuOEA4aXPTqDl1gVbOAYzm7pF2MVFoUEhwAavYF5hr5h5UVUIwDsHbLop4z8MjCNSAAA/vvug8KuudjIKR6psJvQUYYHqgOoG7G53vy1bpvvE6UyeBaQ4CD+/Iu1XilC9rBM2SkcSY4QjH0pPxEDFr8iMGjMA6eK/N5Ei0K89ClfNif628pPFG8x8anOLwIz2BbaP/ZvUC3OJ3O8EzUK7cVR/81t3VW9ZNOHB7eIg8wJJegj2EX/GSj2vKRcXLUNC5ILY/tkL5exPMI1yafYx8eUn8aKHgjJM2WB7+jMd1TSNcsWqbckbTV+67CNWNLuKyR2v5limI/MUJZQMS+4VdJ4f+cicN09umwyreHGOXZDxEZw5xjXaVBp6QReK8Vljy5Rm/y2VoKQBEeeiHlQr80Cr7h8bIlUD22zG0AD0j7iWX/MS0eu6D54Qvjc7hPKxuH1EqGGlXmCWZvj5msNmxzINRFjD5wlEXF0WSDKuH8Hza/yvxPU7wXjz4MPIrEWjUuwW/tYD7BCbdDop1e/cDGa2twja0DuMDo9wp6PdiOqciidmK8Ddb1mfu0KFrks1gHHVOLATmpYjBybIO+c2TA6DdXat8QFT4dTsKLIHLBDGhA0D50lpOQGUWF1aRS2I0o6NpVsqC7PLPiqBcV/XnyN9g0KUXgB1LkZVKG8U8dku07dU/83zHc9tHBfTEWoA0TXF9ll1vHK7GeoTvqfP5JB1aXyyK/Dib31CevMN3SszpkSKIwNhOsYL9QlBHr6VfED75/w2dA7lDkOvwLg5epk8k0dmBBpfI8Xmjt8VQnqwI65QrqAKHpIbSIroTEtRNrJUWL7neqtvq1IXl12ApECqtRAhMhLRXeb5N5+8T7TvzPWI7Cw58GjNb3g1UO3Q1SjfODav4b8Mtjv8mIlKg9mynQfzO4G0SEqdV/Wdi1PSxo9a+5ZVaeUMTgw+zSZUa7EmDDrT8RidsQoIAA=",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2024/11/BN_TRENTO-vertical_sanydur.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives.",
+      "requiredInput": "RAL / NCS"
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN125150075WGRAL",
+      "priceHT": 2310,
+      "primaryFamily": "150 × 75 cm",
+      "label": "150 × 75 cm · ColorMateria ext. sur blanc brillant",
+      "thumbnail": "data:image/webp;base64,UklGRmADAABXRUJQVlA4IFQDAADwEwCdASqAAGAAPnk2lkekoyIhrVQJuJAPCWcGcAzbXfSfyeWvhA0Vm+xrS1pqC+WyrE+XdcXSIM0XDiEVh4Ytj3Ob7/ojM9UwKNK1X93R7XkCSw6aqG+u/inKxE7/1dfndsytIVuaGRjKcAkfwZ05kuJDLzHPEuOEA4aXPTqDl1gVbOAYzm7pF2MVFoUEhwAavYF5hr5h5UVUIwDsHbLop4z8MjCNSAAA/vvug8KuudjIKR6psJvQUYYHqgOoG7G53vy1bpvvE6UyeBaQ4CD+/Iu1XilC9rBM2SkcSY4QjH0pPxEDFr8iMGjMA6eK/N5Ei0K89ClfNif628pPFG8x8anOLwIz2BbaP/ZvUC3OJ3O8EzUK7cVR/81t3VW9ZNOHB7eIg8wJJegj2EX/GSj2vKRcXLUNC5ILY/tkL5exPMI1yafYx8eUn8aKHgjJM2WB7+jMd1TSNcsWqbckbTV+67CNWNLuKyR2v5limI/MUJZQMS+4VdJ4f+cicN09umwyreHGOXZDxEZw5xjXaVBp6QReK8Vljy5Rm/y2VoKQBEeeiHlQr80Cr7h8bIlUD22zG0AD0j7iWX/MS0eu6D54Qvjc7hPKxuH1EqGGlXmCWZvj5msNmxzINRFjD5wlEXF0WSDKuH8Hza/yvxPU7wXjz4MPIrEWjUuwW/tYD7BCbdDop1e/cDGa2twja0DuMDo9wp6PdiOqciidmK8Ddb1mfu0KFrks1gHHVOLATmpYjBybIO+c2TA6DdXat8QFT4dTsKLIHLBDGhA0D50lpOQGUWF1aRS2I0o6NpVsqC7PLPiqBcV/XnyN9g0KUXgB1LkZVKG8U8dku07dU/83zHc9tHBfTEWoA0TXF9ll1vHK7GeoTvqfP5JB1aXyyK/Dib31CevMN3SszpkSKIwNhOsYL9QlBHr6VfED75/w2dA7lDkOvwLg5epk8k0dmBBpfI8Xmjt8VQnqwI65QrqAKHpIbSIroTEtRNrJUWL7neqtvq1IXl12ApECqtRAhMhLRXeb5N5+8T7TvzPWI7Cw58GjNb3g1UO3Q1SjfODav4b8Mtjv8mIlKg9mynQfzO4G0SEqdV/Wdi1PSxo9a+5ZVaeUMTgw+zSZUa7EmDDrT8RidsQoIAA=",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2024/11/BN_TRENTO-vertical_sanydur.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives.",
+      "requiredInput": "RAL / NCS"
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN125150075CMA",
+      "priceHT": 3190,
+      "primaryFamily": "150 × 75 cm",
+      "label": "150 × 75 cm · ColorMateria intégral",
+      "thumbnail": "data:image/webp;base64,UklGRmADAABXRUJQVlA4IFQDAADwEwCdASqAAGAAPnk2lkekoyIhrVQJuJAPCWcGcAzbXfSfyeWvhA0Vm+xrS1pqC+WyrE+XdcXSIM0XDiEVh4Ytj3Ob7/ojM9UwKNK1X93R7XkCSw6aqG+u/inKxE7/1dfndsytIVuaGRjKcAkfwZ05kuJDLzHPEuOEA4aXPTqDl1gVbOAYzm7pF2MVFoUEhwAavYF5hr5h5UVUIwDsHbLop4z8MjCNSAAA/vvug8KuudjIKR6psJvQUYYHqgOoG7G53vy1bpvvE6UyeBaQ4CD+/Iu1XilC9rBM2SkcSY4QjH0pPxEDFr8iMGjMA6eK/N5Ei0K89ClfNif628pPFG8x8anOLwIz2BbaP/ZvUC3OJ3O8EzUK7cVR/81t3VW9ZNOHB7eIg8wJJegj2EX/GSj2vKRcXLUNC5ILY/tkL5exPMI1yafYx8eUn8aKHgjJM2WB7+jMd1TSNcsWqbckbTV+67CNWNLuKyR2v5limI/MUJZQMS+4VdJ4f+cicN09umwyreHGOXZDxEZw5xjXaVBp6QReK8Vljy5Rm/y2VoKQBEeeiHlQr80Cr7h8bIlUD22zG0AD0j7iWX/MS0eu6D54Qvjc7hPKxuH1EqGGlXmCWZvj5msNmxzINRFjD5wlEXF0WSDKuH8Hza/yvxPU7wXjz4MPIrEWjUuwW/tYD7BCbdDop1e/cDGa2twja0DuMDo9wp6PdiOqciidmK8Ddb1mfu0KFrks1gHHVOLATmpYjBybIO+c2TA6DdXat8QFT4dTsKLIHLBDGhA0D50lpOQGUWF1aRS2I0o6NpVsqC7PLPiqBcV/XnyN9g0KUXgB1LkZVKG8U8dku07dU/83zHc9tHBfTEWoA0TXF9ll1vHK7GeoTvqfP5JB1aXyyK/Dib31CevMN3SszpkSKIwNhOsYL9QlBHr6VfED75/w2dA7lDkOvwLg5epk8k0dmBBpfI8Xmjt8VQnqwI65QrqAKHpIbSIroTEtRNrJUWL7neqtvq1IXl12ApECqtRAhMhLRXeb5N5+8T7TvzPWI7Cw58GjNb3g1UO3Q1SjfODav4b8Mtjv8mIlKg9mynQfzO4G0SEqdV/Wdi1PSxo9a+5ZVaeUMTgw+zSZUa7EmDDrT8RidsQoIAA=",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2024/11/BN_TRENTO-vertical_sanydur.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives.",
+      "requiredInput": "RAL / NCS"
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN125170080WM",
+      "priceHT": 1870,
+      "primaryFamily": "170 × 80 cm",
+      "label": "170 × 80 cm · Blanc mat",
+      "thumbnail": "data:image/webp;base64,UklGRmADAABXRUJQVlA4IFQDAADwEwCdASqAAGAAPnk2lkekoyIhrVQJuJAPCWcGcAzbXfSfyeWvhA0Vm+xrS1pqC+WyrE+XdcXSIM0XDiEVh4Ytj3Ob7/ojM9UwKNK1X93R7XkCSw6aqG+u/inKxE7/1dfndsytIVuaGRjKcAkfwZ05kuJDLzHPEuOEA4aXPTqDl1gVbOAYzm7pF2MVFoUEhwAavYF5hr5h5UVUIwDsHbLop4z8MjCNSAAA/vvug8KuudjIKR6psJvQUYYHqgOoG7G53vy1bpvvE6UyeBaQ4CD+/Iu1XilC9rBM2SkcSY4QjH0pPxEDFr8iMGjMA6eK/N5Ei0K89ClfNif628pPFG8x8anOLwIz2BbaP/ZvUC3OJ3O8EzUK7cVR/81t3VW9ZNOHB7eIg8wJJegj2EX/GSj2vKRcXLUNC5ILY/tkL5exPMI1yafYx8eUn8aKHgjJM2WB7+jMd1TSNcsWqbckbTV+67CNWNLuKyR2v5limI/MUJZQMS+4VdJ4f+cicN09umwyreHGOXZDxEZw5xjXaVBp6QReK8Vljy5Rm/y2VoKQBEeeiHlQr80Cr7h8bIlUD22zG0AD0j7iWX/MS0eu6D54Qvjc7hPKxuH1EqGGlXmCWZvj5msNmxzINRFjD5wlEXF0WSDKuH8Hza/yvxPU7wXjz4MPIrEWjUuwW/tYD7BCbdDop1e/cDGa2twja0DuMDo9wp6PdiOqciidmK8Ddb1mfu0KFrks1gHHVOLATmpYjBybIO+c2TA6DdXat8QFT4dTsKLIHLBDGhA0D50lpOQGUWF1aRS2I0o6NpVsqC7PLPiqBcV/XnyN9g0KUXgB1LkZVKG8U8dku07dU/83zHc9tHBfTEWoA0TXF9ll1vHK7GeoTvqfP5JB1aXyyK/Dib31CevMN3SszpkSKIwNhOsYL9QlBHr6VfED75/w2dA7lDkOvwLg5epk8k0dmBBpfI8Xmjt8VQnqwI65QrqAKHpIbSIroTEtRNrJUWL7neqtvq1IXl12ApECqtRAhMhLRXeb5N5+8T7TvzPWI7Cw58GjNb3g1UO3Q1SjfODav4b8Mtjv8mIlKg9mynQfzO4G0SEqdV/Wdi1PSxo9a+5ZVaeUMTgw+zSZUa7EmDDrT8RidsQoIAA=",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2024/11/BN_TRENTO-vertical_sanydur.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN125170080WG",
+      "priceHT": 1760,
+      "primaryFamily": "170 × 80 cm",
+      "label": "170 × 80 cm · Blanc brillant",
+      "thumbnail": "data:image/webp;base64,UklGRmADAABXRUJQVlA4IFQDAADwEwCdASqAAGAAPnk2lkekoyIhrVQJuJAPCWcGcAzbXfSfyeWvhA0Vm+xrS1pqC+WyrE+XdcXSIM0XDiEVh4Ytj3Ob7/ojM9UwKNK1X93R7XkCSw6aqG+u/inKxE7/1dfndsytIVuaGRjKcAkfwZ05kuJDLzHPEuOEA4aXPTqDl1gVbOAYzm7pF2MVFoUEhwAavYF5hr5h5UVUIwDsHbLop4z8MjCNSAAA/vvug8KuudjIKR6psJvQUYYHqgOoG7G53vy1bpvvE6UyeBaQ4CD+/Iu1XilC9rBM2SkcSY4QjH0pPxEDFr8iMGjMA6eK/N5Ei0K89ClfNif628pPFG8x8anOLwIz2BbaP/ZvUC3OJ3O8EzUK7cVR/81t3VW9ZNOHB7eIg8wJJegj2EX/GSj2vKRcXLUNC5ILY/tkL5exPMI1yafYx8eUn8aKHgjJM2WB7+jMd1TSNcsWqbckbTV+67CNWNLuKyR2v5limI/MUJZQMS+4VdJ4f+cicN09umwyreHGOXZDxEZw5xjXaVBp6QReK8Vljy5Rm/y2VoKQBEeeiHlQr80Cr7h8bIlUD22zG0AD0j7iWX/MS0eu6D54Qvjc7hPKxuH1EqGGlXmCWZvj5msNmxzINRFjD5wlEXF0WSDKuH8Hza/yvxPU7wXjz4MPIrEWjUuwW/tYD7BCbdDop1e/cDGa2twja0DuMDo9wp6PdiOqciidmK8Ddb1mfu0KFrks1gHHVOLATmpYjBybIO+c2TA6DdXat8QFT4dTsKLIHLBDGhA0D50lpOQGUWF1aRS2I0o6NpVsqC7PLPiqBcV/XnyN9g0KUXgB1LkZVKG8U8dku07dU/83zHc9tHBfTEWoA0TXF9ll1vHK7GeoTvqfP5JB1aXyyK/Dib31CevMN3SszpkSKIwNhOsYL9QlBHr6VfED75/w2dA7lDkOvwLg5epk8k0dmBBpfI8Xmjt8VQnqwI65QrqAKHpIbSIroTEtRNrJUWL7neqtvq1IXl12ApECqtRAhMhLRXeb5N5+8T7TvzPWI7Cw58GjNb3g1UO3Q1SjfODav4b8Mtjv8mIlKg9mynQfzO4G0SEqdV/Wdi1PSxo9a+5ZVaeUMTgw+zSZUa7EmDDrT8RidsQoIAA=",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2024/11/BN_TRENTO-vertical_sanydur.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives."
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN125170080WMRAL",
+      "priceHT": 2640,
+      "primaryFamily": "170 × 80 cm",
+      "label": "170 × 80 cm · ColorMateria ext. sur blanc mat",
+      "thumbnail": "data:image/webp;base64,UklGRmADAABXRUJQVlA4IFQDAADwEwCdASqAAGAAPnk2lkekoyIhrVQJuJAPCWcGcAzbXfSfyeWvhA0Vm+xrS1pqC+WyrE+XdcXSIM0XDiEVh4Ytj3Ob7/ojM9UwKNK1X93R7XkCSw6aqG+u/inKxE7/1dfndsytIVuaGRjKcAkfwZ05kuJDLzHPEuOEA4aXPTqDl1gVbOAYzm7pF2MVFoUEhwAavYF5hr5h5UVUIwDsHbLop4z8MjCNSAAA/vvug8KuudjIKR6psJvQUYYHqgOoG7G53vy1bpvvE6UyeBaQ4CD+/Iu1XilC9rBM2SkcSY4QjH0pPxEDFr8iMGjMA6eK/N5Ei0K89ClfNif628pPFG8x8anOLwIz2BbaP/ZvUC3OJ3O8EzUK7cVR/81t3VW9ZNOHB7eIg8wJJegj2EX/GSj2vKRcXLUNC5ILY/tkL5exPMI1yafYx8eUn8aKHgjJM2WB7+jMd1TSNcsWqbckbTV+67CNWNLuKyR2v5limI/MUJZQMS+4VdJ4f+cicN09umwyreHGOXZDxEZw5xjXaVBp6QReK8Vljy5Rm/y2VoKQBEeeiHlQr80Cr7h8bIlUD22zG0AD0j7iWX/MS0eu6D54Qvjc7hPKxuH1EqGGlXmCWZvj5msNmxzINRFjD5wlEXF0WSDKuH8Hza/yvxPU7wXjz4MPIrEWjUuwW/tYD7BCbdDop1e/cDGa2twja0DuMDo9wp6PdiOqciidmK8Ddb1mfu0KFrks1gHHVOLATmpYjBybIO+c2TA6DdXat8QFT4dTsKLIHLBDGhA0D50lpOQGUWF1aRS2I0o6NpVsqC7PLPiqBcV/XnyN9g0KUXgB1LkZVKG8U8dku07dU/83zHc9tHBfTEWoA0TXF9ll1vHK7GeoTvqfP5JB1aXyyK/Dib31CevMN3SszpkSKIwNhOsYL9QlBHr6VfED75/w2dA7lDkOvwLg5epk8k0dmBBpfI8Xmjt8VQnqwI65QrqAKHpIbSIroTEtRNrJUWL7neqtvq1IXl12ApECqtRAhMhLRXeb5N5+8T7TvzPWI7Cw58GjNb3g1UO3Q1SjfODav4b8Mtjv8mIlKg9mynQfzO4G0SEqdV/Wdi1PSxo9a+5ZVaeUMTgw+zSZUa7EmDDrT8RidsQoIAA=",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2024/11/BN_TRENTO-vertical_sanydur.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives.",
+      "requiredInput": "RAL / NCS"
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN125170080WGRAL",
+      "priceHT": 2530,
+      "primaryFamily": "170 × 80 cm",
+      "label": "170 × 80 cm · ColorMateria ext. sur blanc brillant",
+      "thumbnail": "data:image/webp;base64,UklGRmADAABXRUJQVlA4IFQDAADwEwCdASqAAGAAPnk2lkekoyIhrVQJuJAPCWcGcAzbXfSfyeWvhA0Vm+xrS1pqC+WyrE+XdcXSIM0XDiEVh4Ytj3Ob7/ojM9UwKNK1X93R7XkCSw6aqG+u/inKxE7/1dfndsytIVuaGRjKcAkfwZ05kuJDLzHPEuOEA4aXPTqDl1gVbOAYzm7pF2MVFoUEhwAavYF5hr5h5UVUIwDsHbLop4z8MjCNSAAA/vvug8KuudjIKR6psJvQUYYHqgOoG7G53vy1bpvvE6UyeBaQ4CD+/Iu1XilC9rBM2SkcSY4QjH0pPxEDFr8iMGjMA6eK/N5Ei0K89ClfNif628pPFG8x8anOLwIz2BbaP/ZvUC3OJ3O8EzUK7cVR/81t3VW9ZNOHB7eIg8wJJegj2EX/GSj2vKRcXLUNC5ILY/tkL5exPMI1yafYx8eUn8aKHgjJM2WB7+jMd1TSNcsWqbckbTV+67CNWNLuKyR2v5limI/MUJZQMS+4VdJ4f+cicN09umwyreHGOXZDxEZw5xjXaVBp6QReK8Vljy5Rm/y2VoKQBEeeiHlQr80Cr7h8bIlUD22zG0AD0j7iWX/MS0eu6D54Qvjc7hPKxuH1EqGGlXmCWZvj5msNmxzINRFjD5wlEXF0WSDKuH8Hza/yvxPU7wXjz4MPIrEWjUuwW/tYD7BCbdDop1e/cDGa2twja0DuMDo9wp6PdiOqciidmK8Ddb1mfu0KFrks1gHHVOLATmpYjBybIO+c2TA6DdXat8QFT4dTsKLIHLBDGhA0D50lpOQGUWF1aRS2I0o6NpVsqC7PLPiqBcV/XnyN9g0KUXgB1LkZVKG8U8dku07dU/83zHc9tHBfTEWoA0TXF9ll1vHK7GeoTvqfP5JB1aXyyK/Dib31CevMN3SszpkSKIwNhOsYL9QlBHr6VfED75/w2dA7lDkOvwLg5epk8k0dmBBpfI8Xmjt8VQnqwI65QrqAKHpIbSIroTEtRNrJUWL7neqtvq1IXl12ApECqtRAhMhLRXeb5N5+8T7TvzPWI7Cw58GjNb3g1UO3Q1SjfODav4b8Mtjv8mIlKg9mynQfzO4G0SEqdV/Wdi1PSxo9a+5ZVaeUMTgw+zSZUa7EmDDrT8RidsQoIAA=",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2024/11/BN_TRENTO-vertical_sanydur.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives.",
+      "requiredInput": "RAL / NCS"
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN125170080CMA",
+      "priceHT": 3300,
+      "primaryFamily": "170 × 80 cm",
+      "label": "170 × 80 cm · ColorMateria intégral",
+      "thumbnail": "data:image/webp;base64,UklGRmADAABXRUJQVlA4IFQDAADwEwCdASqAAGAAPnk2lkekoyIhrVQJuJAPCWcGcAzbXfSfyeWvhA0Vm+xrS1pqC+WyrE+XdcXSIM0XDiEVh4Ytj3Ob7/ojM9UwKNK1X93R7XkCSw6aqG+u/inKxE7/1dfndsytIVuaGRjKcAkfwZ05kuJDLzHPEuOEA4aXPTqDl1gVbOAYzm7pF2MVFoUEhwAavYF5hr5h5UVUIwDsHbLop4z8MjCNSAAA/vvug8KuudjIKR6psJvQUYYHqgOoG7G53vy1bpvvE6UyeBaQ4CD+/Iu1XilC9rBM2SkcSY4QjH0pPxEDFr8iMGjMA6eK/N5Ei0K89ClfNif628pPFG8x8anOLwIz2BbaP/ZvUC3OJ3O8EzUK7cVR/81t3VW9ZNOHB7eIg8wJJegj2EX/GSj2vKRcXLUNC5ILY/tkL5exPMI1yafYx8eUn8aKHgjJM2WB7+jMd1TSNcsWqbckbTV+67CNWNLuKyR2v5limI/MUJZQMS+4VdJ4f+cicN09umwyreHGOXZDxEZw5xjXaVBp6QReK8Vljy5Rm/y2VoKQBEeeiHlQr80Cr7h8bIlUD22zG0AD0j7iWX/MS0eu6D54Qvjc7hPKxuH1EqGGlXmCWZvj5msNmxzINRFjD5wlEXF0WSDKuH8Hza/yvxPU7wXjz4MPIrEWjUuwW/tYD7BCbdDop1e/cDGa2twja0DuMDo9wp6PdiOqciidmK8Ddb1mfu0KFrks1gHHVOLATmpYjBybIO+c2TA6DdXat8QFT4dTsKLIHLBDGhA0D50lpOQGUWF1aRS2I0o6NpVsqC7PLPiqBcV/XnyN9g0KUXgB1LkZVKG8U8dku07dU/83zHc9tHBfTEWoA0TXF9ll1vHK7GeoTvqfP5JB1aXyyK/Dib31CevMN3SszpkSKIwNhOsYL9QlBHr6VfED75/w2dA7lDkOvwLg5epk8k0dmBBpfI8Xmjt8VQnqwI65QrqAKHpIbSIroTEtRNrJUWL7neqtvq1IXl12ApECqtRAhMhLRXeb5N5+8T7TvzPWI7Cw58GjNb3g1UO3Q1SjfODav4b8Mtjv8mIlKg9mynQfzO4G0SEqdV/Wdi1PSxo9a+5ZVaeUMTgw+zSZUa7EmDDrT8RidsQoIAA=",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2024/11/BN_TRENTO-vertical_sanydur.jpg",
+      "thumbnailNote": "Photo fabricant du modèle · dimensions et finition illustratives.",
+      "requiredInput": "RAL / NCS"
+    },
+    {
+      "reference": "BNACC202",
+      "label": "Éclairage LED périphérique",
+      "priceHT": 387,
+      "pricePage": 72,
+      "thumbnail": "data:image/webp;base64,UklGRkoEAABXRUJQVlA4ID4EAADwGwCdASqEAGAAPnk0lEekoyIhK1Q8yJAPCWkAFtb+AOu3+lfjl5p92/znkBM6f7Lx3/rvUq+TTdB+cf3L8ZvcD6GeZB/lfSDsweo1/Of8v+U/+Z+Bn/L/v3mv+af+n/jfgJ/mf9G/539n9oz1Z/uB7JX60f/8axAKwjwvaCWWVyghfG6wZpL1ZjR9/IH++2jaRZcqceAk3mKu59jPWLjbu4gctBWUkg1xH8aAvbNW5SDfacnf3v8U/0+CU1TFJZz7w4LHR60Ms7RVTSHOv+/71BT9gQSdFWOwJ7kGoqZf2zJIyjC+UGrAAP79d77EC8h9CvtP57Ora8zK8HcN+8ltUy15NtNZQR6j+ww8XvVhlFjjaZ2dGRkPn4sFSvKhAxi6KhkfwF09fpuF4Hg6tF3iz9J/1nI94Fwz3TSiB7VC1GpKuTR2E7qjvRV5tkdZezqQv+6vjRhxKW3uRpbE4zyPazbh3rxoHN3zY9vdychwbxaiRnl/YP+C+nxbejJ2v/1qmMAhHxkZ1H+urK+5UwTS0v2Ve5tDDnWj234CNno01/dz6RQaQMXP7tiZfB67BlsPNnSZW0167ztAZzOgap2Hf2h8sZwIpJmydqFxK1/fX+MGgvyZtveYQH0L+WT//mvxH341kuugEMlFiC9W8Nqlu3ycclWrN/aVdGxIC6rmQDIUfxdKIekHIecBkGddiffXHQJ3t69/vkLlaDGZTZSPYjUbq0z42tNKrWVlrHmMrP4ycxsauLLnb50d0rF3UZ/FaznAhnBvvrrCakIB2RsW9o/tu13A1fPaoktfiA0tPsXPlLYomp5hWdpJCbXemZVPoq/a9luDaMMl5CQNolcD1hvAGx7iz5hFWCuQm0sxGKjXFmcTre/LrZY6unnp7Y34WekBf7FvLYl9/dV2b+VD512Lr0eWASCuyQFKPrBlBqDVUI6YD7UDfh7D79qQ8H43CSPS6T4dxnPBBt6310vnUSe9DoAo5SjyRj86WCBigctowNATw/cSrhvDex+MfkIB6CBGrlN3HZ88/eA+JldxcVZeQ3uSM4Avo/3caM8AO9JtWD13eS9gNEq3usf9lmFxr4o3f+1aGvcDsg74o38CPARfTsKcVD7+plS6DJrw1S/PjPuSnSSv1sXh0rHfLeE6VX/mbB26TQBnqIL8szRPTyIFuvOqd1njj9xRDq81J+0it+pbF/91RlfHxAHdyo4FKqf9KTsgABGt7jtz1N27j7J7HU1wdrblrz08EbZdESe0Hs1EpgzE8+DMV3Tvhp4tGeXH6nCEJUNU1oxTO4PbzuDYRQ790zR9Wangx7uXDqsRJJK5/yBEDDZBgbfE+8XcjCXMoagFcPUDaWU31VzFmW1v2QDcrrCMHL+9U03C9bX1lmg970eASWv1kgGIzNv4V8LSxc4KzL2mxRQNKdnCN6mvtCoABYvOVKwAAAA=",
+      "thumbnailNote": "Cartouche repère · pas de photo fabricant validée.",
+      "group": "accessoire"
+    },
+    {
+      "reference": "SGBN001",
+      "label": "Traitement antidérapant Sanygrip",
+      "priceHT": 191,
+      "pricePage": 72,
+      "thumbnail": "data:image/webp;base64,UklGRvwDAABXRUJQVlA4IPADAAAwGgCdASqEAGAAPnk0lUekoqIhKrY8OJAPCWkAFtYss/t/QPecD7PyN5U/5DwB9LueE053pX9L9APpn5kHmj/dvAGmX/0P/W/k77l3+r/hfNZ8vf9z+5fAN/NP6h/zf7F7QHqy/ar2Wv1Z//44SDfTKuFZAT1Ig5fu48hLbl8GNf1Z6uo4xxNrCDRFlC+tJ+XVtIKiXc+E18DwaHxK4pSqPchXC4tnhFcejQO84z3cCj1NLOQc35iE0c1uGVhSzEfpcNtQlQLoVkpNOb9SGsjGnPOXNiGB5ARcAAD+/4KhGzl6TX6H2jadwyet5mUgO0bSeJmgZxe0VlTaf6z9sjev/DbqejMbFMfqIAIzWtzshQ17ddyxGIRd+13mtS2oXyc+y+Unz5FNq2MT72W1NGbg3Ubsv7U8ol/klwBNz8Jj1P+gKBLijLiL2yL4zHXK665yRHmGneMFxisW6o0kKVvpfin/4CuLfbexky/lHW2dGlBgP5Rfk/2oV1z9COcT/Vo31UV8D3poUzl6k2v0YA5wD3QD3QhKfwZHJn9gD4r19Biu0rvrWymhd2sK5eunPnSEkiggs38WRFyRUmiwt41+7D0JVrS9tq8RZhhLDt0RJu5rGQaD4crtXFI/eLzJBlHWzbLKHOh4wJsdCTwGrLQSNuktpRv58eXvD9iJ+uExK9cQxkJE/ODu/Jgl6bI9UYy05q2seIme4As/ebgOXqmfenWjqpxIyLztym+CEd+NzEmz/xe8VuUufOqh7Y3ADzASnhNmlKCXEjpbwxqbtGVP/arKA4iR9a09CKNU9MYo130YeYKchPliMdmRNFo3dVQKeHYfFOqOhze3h3k40iLb8QMK3SZcb2uuefu/IjsuldHSWNfcX8/UIFeBDmZTjACygH8vpxjIj+Sgx9dHqvtGPmluFGsTg5fquYEbatn1t653dp1/q5oONRgv4eHn5ne7t4FklSvrfJkF4Ae+1v8xE6cAHty8H8uFEMdegHlBWGsfZoqHwh3I2bf9cVrWyxm9ROsFOxeasiaPedCmV2Ss0EH2K7JYFZtmqRYOSY/RwRLm1gDHbY90tc+ecX9mRqNy3Ehoe7OuqJvRwioJRfEyamwJFkXUBdJ/Y7v9RbZRwNBPQN31Gk/Wacrva5WskF/0957WaUDvvtieHxaxzOHyjIxB8+t8kSs8R3lFpdwUFVeRdc101VOxDLnG0ZUnVnPw+Hx/+bBzUjbrEH3N/kFPdipf4l5f7waCsZ+2W+T+L2i71iG9ze7pL/AEsSOT9sJQhNaRnCOoG0tcIY/4p5MPsvdsSqLBIrY8gALhsjbY3Q7M+ENw5I0bIlUBGikYYAA=",
+      "thumbnailNote": "Cartouche repère · pas de photo fabricant validée.",
+      "group": "accessoire"
+    },
+    {
+      "reference": "BABN001MA",
+      "label": "Plateau Mistral 86 × 20 cm",
+      "priceHT": 385,
+      "pricePage": 72,
+      "thumbnail": "data:image/webp;base64,UklGRpwCAABXRUJQVlA4IJACAACQEgCdASp7AGAAPnk8lkgko6IhKhd5cJAPCWUA0uYjwM5NfdDcA/Ne8t8xvnq2Tods3LXXItuEwvA11pc8AW+jN+XA5yvCcPt/4yyl88jWpII23RNvT8ij/YDz7j7+OR2/7+1eDTfa//Fva2weeelvCCw3mAjKXYv5Cez2xh/Qw7m9XvL2H/9g43lGgwSIQCU0ouydMgdd74PvvMQAAP72VclBfeEXAOcUXBcoww989bK9CQ0Ee4dfY7AcRpi0nDuUtVwYRUdRbm+creou9Jn3luhxhfjdsW1aZsRUETNyeHv1rHw669fdym+6ANocfCHZNJDCmQZ386SJGTrMYeFyciOtL6JVHoIv8AG25yX1JY05Sa7yDblcqSBi0LZXPxozIQ5eQzTWdbTEbnjzWQOmFESZ/9nW8gIGHnNz15XmY9kyWpQ0uQht3e5G3HNUXtI4vm8aufSIpyfPymMImkjTXqVNJvtwiXvCkyDDT9KEI9EKbDTDYrcWsypN+6gl7coM3p280Dv17gG0S3wW/0+5rP0A2urfB7F192qz3NckJ+XrFX7IF6ydputc8Rg0SsyGr0ERPETl6q3++Q8SCtgf3xbGm4JC8+In6k9r/xELSE/oIqQ9uUmzYvp3RPfxTyMOoaxY8+dV1hvYcr+Mq3GfDeYOwnNJr/XUf+gmcv0MwQJsaztS2wuN50B7sDu2SQpcqrGi+jLEyeZj1ou+K79BKgs33ipf+yKfp6F6Nskn7sjIWSHIZzloUSVWubaBRVQ85adu8rPRBQb5x/BRNHA1j4igvJAHeJTFfoSW4hLvrT4caCBM4ywxfWqYjsjMLSruLwPTavXFLERFzhsC5zasZWoWrGhTY1cDRmtMnKgAAA==",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2024/04/16KNPgha95UHkPPGxqtUOh-rvysZr7tRw.jpg",
+      "group": "accessoire"
+    },
+    {
+      "reference": "BNACC208",
+      "label": "Appui-tête textile Poniente",
+      "priceHT": 308,
+      "pricePage": 72,
+      "thumbnail": "data:image/webp;base64,UklGRuABAABXRUJQVlA4INQBAAAQDgCdASqEAFcAPnk6lkiko6IhKFgJmJAPCWcIkCenHFcwPbXegvnlYtx1Yb5ptDWcDwi/wdtGKnfs26iINdt23r6gtrFKZVUjpxSI3Mpqrt1lh5u6/1dGLYpoLksQ40aNgZnGOothrWTeIUhyqNmpX4N2FeDEpOlwAP7VfHiMNbrOx7XB5651/wkEoLgcxVLkLw/H/ufGfmfbTddyEqfWAlIhd44/2plxpqjjGOPZlQgtnAIAgljix/nBMWPA9aFZKvt9eSJtuChgjF+LWrJu/jySYnj0GvCQ+kg9wAxckVsfsllvnjwbAqlcdIHrWutd2cqxeGKf1pD4aqetVEejyNmPp2T4lCkSqA+vTvisfFztLJCo+pq1Q8UbezWHSoSydsxcAhq8ulKaWNLAOtzFD52LfBM1v0QgKNzV9s6q7EVA0kFM3geKtQUOYNjRKtZz/ofIls/v5tZhqpPBqMO1MyN9r4P3fkXf56AngxxZaBa96eDzeo6GtA2P4TIkHNIwZI3NeQQqRIXCIeimm+kZGnhvsfUjSnmpCGXaCxPk1apvxs547MYqXCdVe8l72AqWJmBcP8LkO3W5+kBdMILaRnbwDGBkapnv3o/oC0qIuLcgAAA=",
+      "thumbnailSource": "https://sanycces.es/wp-content/uploads/2026/11/cbdb5.jpg",
+      "group": "accessoire"
+    }
+  ]
+}
