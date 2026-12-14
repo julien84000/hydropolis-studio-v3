@@ -49,3 +49,23 @@ test("la route exige authentification et rôle administrateur, sans cache", () =
   assert.match(reply.headers["Cache-Control"],/private, no-store/);
   assert.equal(reply.body.netPurchase,200);
 });
+
+test("le parcours catalogue → projet conserve le prix public, le modèle et la page fabricant", () => {
+  const fs = require("node:fs"), vm = require("node:vm");
+  const source = fs.readFileSync(require.resolve("../public/app.js"),"utf8");
+  const from = source.indexOf("function createSelectedProductRecord(");
+  const to = source.indexOf("function commitSelectedRecords(",from);
+  assert.ok(from > 0 && to > from);
+  const create = vm.runInNewContext(source.slice(from,to)+"\ncreateSelectedProductRecord", {
+    window:{},crypto:{randomUUID:()=> "test-item"},cachedManufacturerImage:()=>null,
+    normalizedRoomId:x=>x,recorEmbeddedVisual:()=>null
+  });
+  const a = rows.find(r=>r.reference==="WB-BELFAST");
+  const line = create(a,"cuisine");
+  assert.equal(line.roomId,"cuisine");
+  assert.equal(line.catalogPrice,506);
+  assert.equal(line.reference,"WB-BELFAST");
+  assert.equal(line.technicalSheetPage,7);
+  assert.ok(line.image.endsWith("/belfast.webp"));
+  assert.equal(line.purchasePrice,undefined);
+});

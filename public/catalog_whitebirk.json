@@ -38,7 +38,9 @@
     "manufacturerUrl": "https://www.whitebirksink.co/The-Classic-Collection/22-mellor.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=7",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
-    "technicalDocumentScope": "catalogue-supplier-page"
+    "technicalDocumentScope": "catalogue-supplier-page",
+    "technicalSheetPage": 7,
+    "technicalSheetType": "pdf"
   },
   {
     "manufacturer": "Whitebirk",
@@ -111,7 +113,9 @@
     "manufacturerUrl": "https://www.whitebirksink.co/The-Classic-Collection/23-belfast.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=7",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
-    "technicalDocumentScope": "catalogue-supplier-page"
+    "technicalDocumentScope": "catalogue-supplier-page",
+    "technicalSheetPage": 7,
+    "technicalSheetType": "pdf"
   },
   {
     "manufacturer": "Whitebirk",
@@ -153,7 +157,9 @@
     "manufacturerUrl": "https://www.whitebirksink.co/The-Classic-Collection/25-mini-belfast.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=8",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
-    "technicalDocumentScope": "catalogue-supplier-page"
+    "technicalDocumentScope": "catalogue-supplier-page",
+    "technicalSheetPage": 8,
+    "technicalSheetType": "pdf"
   },
   {
     "manufacturer": "Whitebirk",
@@ -195,7 +201,9 @@
     "manufacturerUrl": "https://www.whitebirksink.co/The-Classic-Collection/26-cleveleys.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=8",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
-    "technicalDocumentScope": "catalogue-supplier-page"
+    "technicalDocumentScope": "catalogue-supplier-page",
+    "technicalSheetPage": 8,
+    "technicalSheetType": "pdf"
   },
   {
     "manufacturer": "Whitebirk",
@@ -236,7 +244,9 @@
     "manufacturerUrl": "https://www.whitebirksink.co/The-Classic-Collection/27-samlesbury.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=9",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
-    "technicalDocumentScope": "catalogue-supplier-page"
+    "technicalDocumentScope": "catalogue-supplier-page",
+    "technicalSheetPage": 9,
+    "technicalSheetType": "pdf"
   },
   {
     "manufacturer": "Whitebirk",
@@ -432,7 +442,9 @@
     "manufacturerUrl": "https://www.whitebirksink.co/The-Classic-Collection/28-lostock.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=10",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
-    "technicalDocumentScope": "catalogue-supplier-page"
+    "technicalDocumentScope": "catalogue-supplier-page",
+    "technicalSheetPage": 10,
+    "technicalSheetType": "pdf"
   },
   {
     "manufacturer": "Whitebirk",
@@ -473,7 +485,9 @@
     "manufacturerUrl": "https://www.whitebirksink.co/The-Classic-Collection/29-pendleton.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=11",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
-    "technicalDocumentScope": "catalogue-supplier-page"
+    "technicalDocumentScope": "catalogue-supplier-page",
+    "technicalSheetPage": 11,
+    "technicalSheetType": "pdf"
   },
   {
     "manufacturer": "Whitebirk",
@@ -514,7 +528,9 @@
     "manufacturerUrl": "https://www.whitebirksink.co/The-Classic-Collection/30-ribbleton.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=11",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
-    "technicalDocumentScope": "catalogue-supplier-page"
+    "technicalDocumentScope": "catalogue-supplier-page",
+    "technicalSheetPage": 11,
+    "technicalSheetType": "pdf"
   },
   {
     "manufacturer": "Whitebirk",
@@ -555,7 +571,9 @@
     "manufacturerUrl": "https://www.whitebirksink.co/The-Classic-Collection/31-stonyhurst.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=12",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
-    "technicalDocumentScope": "catalogue-supplier-page"
+    "technicalDocumentScope": "catalogue-supplier-page",
+    "technicalSheetPage": 12,
+    "technicalSheetType": "pdf"
   },
   {
     "manufacturer": "Whitebirk",
@@ -596,7 +614,9 @@
     "manufacturerUrl": "https://www.whitebirksink.co/The-Rill-Collection/32-barley.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=14",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
-    "technicalDocumentScope": "catalogue-supplier-page"
+    "technicalDocumentScope": "catalogue-supplier-page",
+    "technicalSheetPage": 14,
+    "technicalSheetType": "pdf"
   },
   {
     "manufacturer": "Whitebirk",
@@ -637,7 +657,9 @@
     "manufacturerUrl": "https://www.whitebirksink.co/The-Rill-Collection/24-fluted-lostock.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=15",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
-    "technicalDocumentScope": "catalogue-supplier-page"
+    "technicalDocumentScope": "catalogue-supplier-page",
+    "technicalSheetPage": 15,
+    "technicalSheetType": "pdf"
   },
   {
     "manufacturer": "Whitebirk",
@@ -716,7 +738,9 @@
     "manufacturerUrl": "https://www.whitebirksink.co/The-Rill-Collection/33-warton.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=16",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
-    "technicalDocumentScope": "catalogue-supplier-page"
+    "technicalDocumentScope": "catalogue-supplier-page",
+    "technicalSheetPage": 16,
+    "technicalSheetType": "pdf"
   },
   {
     "manufacturer": "Whitebirk",
@@ -757,7 +781,9 @@
     "manufacturerUrl": "https://www.whitebirksink.co/The-Rill-Collection/34-trawden.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=17",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
-    "technicalDocumentScope": "catalogue-supplier-page"
+    "technicalDocumentScope": "catalogue-supplier-page",
+    "technicalSheetPage": 17,
+    "technicalSheetType": "pdf"
   },
   {
     "manufacturer": "Whitebirk",
@@ -900,7 +926,9 @@
     "manufacturerUrl": "https://www.whitebirksink.co/the-understone-collection/40-langho.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=22",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
-    "technicalDocumentScope": "catalogue-supplier-page"
+    "technicalDocumentScope": "catalogue-supplier-page",
+    "technicalSheetPage": 22,
+    "technicalSheetType": "pdf"
   },
   {
     "manufacturer": "Whitebirk",
@@ -941,6 +969,8 @@
     "manufacturerUrl": "https://www.whitebirksink.co/the-workstead-collection/41-wycoller.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=24",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
-    "technicalDocumentScope": "catalogue-supplier-page"
+    "technicalDocumentScope": "catalogue-supplier-page",
+    "technicalSheetPage": 24,
+    "technicalSheetType": "pdf"
   }
 ]
