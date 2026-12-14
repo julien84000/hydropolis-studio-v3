@@ -1915,5 +1915,267 @@
     ],
     "sourceEvidence": "literal-code",
     "imageMatch": "model-only"
+  },
+  {
+    "id": 368,
+    "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/kanto+washbasin/368",
+    "collection": "Kanto",
+    "refs": [
+      "KALS"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+suspendu/lavabo+kanto/368",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20241002-7728-kanto4.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20241002-7730-img-3.webp",
+        "caption": null
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/KALS_KALSSF.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 329,
+    "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/marcel+washbasin/329",
+    "collection": "Marcel",
+    "refs": [
+      "MALA"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+%C3%A0+poser/lavabo+marcel/329",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230913-7218-marcel_sospeso.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20250710-7966-img2.webp",
+        "caption": null
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/MALA_MASTE_MACE.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 326,
+    "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/plinio+85+washbasin/326",
+    "collection": "Plinio",
+    "refs": [
+      "PNLA85"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+%C3%A0+poser/lavabo+plinio+85/326",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230913-7210-lavabo85.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20250718-7972-img5.webp",
+        "caption": null
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/PNLA85-PNLA85SF-PNST85E-PNST85-PNP85L-PNP85E-PNC85L-PNC85E-PNSC10-PNSC.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 327,
+    "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/plinio+115+washbasin/327",
+    "collection": "Plinio",
+    "refs": [
+      "PNLA115"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+%C3%A0+poser/lavabo+plinio+115/327",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230913-7212-lavabo115.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20250718-7973-img6.webp",
+        "caption": null
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/PNLA115-PNLA115SF-PNST115E-PNST115-PNP115L-PNP115E-PNC115L-PNC115E-PNSC10-PNSC.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 331,
+    "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/narciso+doppio+washbasin/331",
+    "collection": "I Narcisi",
+    "refs": [
+      "NALAD"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+%C3%A0+poser/lavabo+narciso+doppio/331",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230914-7225-lavabo_narcisodoppio.webp",
+        "caption": null
+      }
+    ],
+    "docs": [],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 300,
+    "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/tino+mini+on+top+bowl/300",
+    "collection": "Le Bacinelle",
+    "refs": [
+      "BATO30"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+%C3%A0+poser/vasque+%26agrave%3B+poser+tino+mini/300",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230329-6102-tino-mini.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230331-6404-tino-mini.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230331-6405-tino-mini2.webp",
+        "caption": null
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/BATO30.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 134,
+    "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/handy+on+top+washbasin/134",
+    "collection": "Le Bacinelle",
+    "refs": [
+      "HALAT45"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+%C3%A0+poser/vasque+%26agrave%3B+poser+handy/134",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20211126-3435-halat45-TOP_.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20180716-2254-halat45-1.webp",
+        "caption": null
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/HALAT45.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 135,
+    "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/tino+on+top+bowl+h19/135",
+    "collection": "Le Bacinelle",
+    "refs": [
+      "BATO"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+%C3%A0+poser/vasque+%26agrave%3B+poser+tino+h19/135",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20180604-1530-Tino-TOP.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20180503-770-bato-1.webp",
+        "caption": null
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/BATO.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 258,
+    "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/marcel+mirror/258",
+    "collection": "Marcel",
+    "refs": [
+      "MASPRE"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/miroirs/armoires+de+toilette/miroir+marcel/258",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20220509-3609-Specchio-Marcel-top.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230315-5914-specchio2.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230315-5913-specchio1-.webp",
+        "caption": null
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/MASPRE.pdf"
+    ],
+    "sourceEvidence": "primary-technical-filename",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 400,
+    "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/elle+tonda+mirror/400",
+    "collection": "Elle",
+    "refs": [
+      "ELSPT"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/miroirs/miroirs/miroir+elle+tonda/400",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20250722-7976-specchio-elle-tonda.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20250722-7978-img-1.webp",
+        "caption": null
+      }
+    ],
+    "docs": [],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 401,
+    "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/elle+ovale+mirror/401",
+    "collection": "Elle",
+    "refs": [
+      "ELSPO"
+    ],
+    "fr": null,
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20250722-7982-specchio-elle-ovale.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20250722-7984-ovale2.webp",
+        "caption": null
+      }
+    ],
+    "docs": [],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
   }
 ]
