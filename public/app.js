@@ -2307,6 +2307,7 @@ function renderCatalog(){
    const fioraneseActive=fs.manufacturer==='Fioranese'||(!fs.manufacturer&&/^fioranese\b/i.test(String(q).trim()));
    const fioraneseLauncher=fioraneseActive?`<section class="galassia-launcher"><div><span class="eyebrow">FIORANESE · CONFIGURATEUR VISUEL</span><h3>Explorer les collections Fioranese</h3><p>Par effet ou collection · prix publics du tarif janvier 2025.</p></div><button type="button" class="fioranese-open">Configurer Fioranese</button></section>`:"";
    const sanyccesActive=fs.manufacturer==="Sanycces"||(!fs.manufacturer&&/^sanycces\b/i.test(String(q).trim()));
+   if(sanyccesActive&&count)count.textContent="Catalogue fabricant Sanycces";
    const sanyccesLauncher=sanyccesActive?`<section class="galassia-launcher"><div><span class="eyebrow">SANYCCES · CONFIGURATEUR VISUEL</span><h3>Explorer les modèles Sanycces</h3><p>Par famille ou par collection · visuels et documents du fabricant.</p></div><button type="button" class="sanycces-open">Configurer Sanycces</button></section>`:"";
    const marazziActive=fs.manufacturer==='Marazzi'||(!fs.manufacturer&&/^marazzi\b/i.test(String(q).trim()));
    const marazziLauncher=marazziActive?`<section class="galassia-launcher"><div><span class="eyebrow">MARAZZI · TARIF 2027</span><h3>Explorer les collections Marazzi</h3><p>Par effet ou par collection · commande par boîte.</p></div><button type="button" class="marazzi-open">Configurer Marazzi</button></section>`:"";
@@ -2348,7 +2349,7 @@ function renderCatalog(){
      '<div><span class="eyebrow">RECOR · CATALOGUE 2026</span><h3>Configurer les baignoires Recor</h3>'+
      '<p>Famille → modèle → dimensions → pieds → couleur RAL ou matière → vidage. Photos et plans techniques officiels.</p></div>'+
      '<button class="btn primary recor-explorer-open" type="button">Explorer les collections Recor</button></section>':'';
-   results.innerHTML=sanyccesLauncher+carrodrainLauncher+fioraneseLauncher+marazziLauncher+florimLauncher+zero42Launcher+treemmeLauncher+recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+alpiLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||`<div class="empty">Aucun résultat.</div>`);
+   results.innerHTML=sanyccesLauncher+carrodrainLauncher+fioraneseLauncher+marazziLauncher+florimLauncher+zero42Launcher+treemmeLauncher+recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+alpiLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||(sanyccesActive?"":`<div class="empty">Aucun résultat.</div>`));
    results.querySelector(".carrodrain-open")?.addEventListener("click",()=>window.HydroCarrodrainConfigurator?.open({manufacturer:"Carrodrain"},$("#targetRoom")?.value||state.rooms[0]?.id||"").catch(e=>toast(e.message)));
    results.querySelector(".fioranese-open")?.addEventListener("click",()=>launchFlorim(null,$("#targetRoom")?.value||state.rooms[0]?.id||"","Fioranese"));
    results.querySelector(".sanycces-open")?.addEventListener("click",()=>window.SanyccesConfigurator?.open(q));
