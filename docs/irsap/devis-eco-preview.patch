@@ -1,0 +1,135 @@
+diff --git a/public/app.js b/public/app.js
+index 3e2a8e5..d11cbb3 100644
+--- a/public/app.js
++++ b/public/app.js
+@@ -1899,10 +1899,33 @@ function updateDependentFilters(resetCollection=false,resetCategory=false,resetF
+   const productType=typeEl?.value||"";
+   fillSelect("finishFilter",filterValues("finish",{manufacturer,collection,category,productType}),!resetFinish);
+ }
++async function addIrsapToProject(p,roomId,projectId,auth){
++  if(cloud.loadingProject||!projectId||cloud.currentProjectId!==projectId||cloud.token!==auth||!roomById(roomId))
++    throw new Error("Le projet ou la session a changé. Rouvrez IRSAP depuis la bonne pièce.");
++  const quote=await apiFetch("/api/irsap-catalogue/quote?"+new URLSearchParams({reference:p.reference}),{cache:"no-store"});
++  if(cloud.loadingProject||cloud.currentProjectId!==projectId||cloud.token!==auth||!roomById(roomId))
++    throw new Error("Le projet ou la session a changé. Aucun article ajouté.");
++  if(quote.reference!==p.reference||quote.status!=="price-verified"||!Number.isFinite(quote.saleHT)||quote.saleHT<=0||
++    !Number.isFinite(quote.ecoHT)||quote.ecoHT<0)throw new Error("Tarif HT de cette référence non vérifié.");
++  const photo=window.HydroIrsap.official(quote.photo,"image");
++  const docs=window.HydroIrsap.documentLinks(quote);
++  const record=createSelectedProductRecord({
++    manufacturer:"IRSAP",reference:quote.reference,collection:quote.range,designation:quote.designation,
++    category:quote.kind==="seche-serviettes"?"Sèche-serviettes":"Radiateurs",
++    finish:quote.finish?.label||"",quantity:1,pricingUnit:"piece",price:quote.saleHT,totalPrice:quote.saleHT,
++    irsapEcoHT:quote.ecoHT,image:photo,images:photo?[photo]:[],
++    imageFinishMatch:quote.photoMatch==="exact-reference-and-finish"?"exact":"model-only",
++    imageSource:quote.photoMatch==="exact-reference-and-finish"?"Photo fabricant, finition exacte":"Photo fabricant, finition illustrative",
++    technicalSheetUrl:docs.find(x=>x.label==="Fiche technique")?.url||"",technicalSheetType:"pdf",
++    installationGuideUrl:docs.find(x=>x.label==="Notice de pose")?.url||"",
++    configuratorType:"irsap-fabdis"
++  },roomId);
++  return !!commitSelectedRecords([record],{showProject:true})[0];
++}
+ async function openIrsapCatalogue(){
+   if(!cloud.token)throw new Error("Connectez-vous pour ouvrir le catalogue IRSAP.");
+   if(document.querySelector("#irsap-configurator"))return;
+-  const auth=cloud.token;
++  const auth=cloud.token,projectId=cloud.currentProjectId,roomId=normalizedRoomId($("#targetRoom")?.value||"");
+   const readPublished=async(url,fallback)=>{try{const r=await fetch(url);return r.ok?await r.json():fallback;}catch{return fallback;}};
+   const [payload,covers,swatches]=await Promise.all([
+     apiFetch("/api/irsap-catalogue/groups",{cache:"no-store"}),
+@@ -1913,7 +1936,9 @@ async function openIrsapCatalogue(){
+   const images=new Map((Array.isArray(covers)?covers:[]).map(g=>[g.kind+"|"+g.name,g.cover]));
+   if(!Array.isArray(payload.groups))throw new Error("Catalogue IRSAP indisponible.");
+   const groups=payload.groups.filter(g=>g&&Array.isArray(g.energy)).map(g=>({kind:g.kind,name:g.range,supportedEnergy:g.energy,cover:images.get(g.kind+"|"+g.range)||null}));
+-  window.HydroIrsap.open({groups,swatches,loadRows:async g=>{
++  window.HydroIrsap.open({groups,swatches,
++    onAdd:projectId&&roomById(roomId)?p=>addIrsapToProject(p,roomId,projectId,auth):undefined,
++    loadRows:async g=>{
+     if(cloud.token!==auth)throw new Error("Session IRSAP expirée.");
+     const result=await apiFetch("/api/irsap-catalogue/group?"+new URLSearchParams({kind:g.kind,range:g.name}),{cache:"no-store"});
+     if(cloud.token!==auth)throw new Error("Session IRSAP expirée.");
+@@ -3841,17 +3866,29 @@ function renderTileFreight(f){
+  };
+  anchor.after(section);
+ }
++function irsapEcoUnit(p){
++  const v=p?.irsapEcoHT;
++  return p?.manufacturer==="IRSAP"&&typeof v==="number"&&Number.isFinite(v)&&v>0?v:0;
++}
++function irsapEcoQuoteRow(p,row){
++  const unit=irsapEcoUnit(p);
++  if(!unit)return [];
++  return [{...row,kind:"eco-contribution",reference:"",designation:"Éco-contribution (non remisable)",
++    manufacturer:"",finish:"",leadTime:"",packing:"",manual:false,discount:0,unit,netUnit:unit,
++    total:unit*row.qty,sourceIndex:null,sourceId:""}];
++}
+ function projectFinancials(){
+   const productList=selectedCatalogTotal();
+   const manualList=selectedManualTotal();
+   const packaging=florimPackaging();
+-  const list=productList+manualList+packaging.total;
++  const ecoHT=(state.selected||[]).filter(isRealSelectedProduct).reduce((sum,p)=>sum+irsapEcoUnit(p)*itemQuantity(p),0);
++  const list=productList+manualList+packaging.total+ecoHT;
+ 
+   const productsNet=(state.selected||[]).filter(isRealSelectedProduct)
+     .reduce((sum,p)=>sum+quoteLineNetUnit(p)*itemQuantity(p),0);
+   const manualNet=(state.rooms||[]).reduce((sum,r)=>
+     sum+validManualItemsForRoom(r).reduce((s,m)=>s+manualQuoteNetUnit(m)*manualItemQuantity(m),0),0);
+-  const netBeforeShipping=productsNet+manualNet+packaging.total;
++  const netBeforeShipping=productsNet+manualNet+packaging.total+ecoHT;
+   const discountAmount=list-netBeforeShipping;
+ 
+   const shipping=Math.max(0,Number(state.commercial?.shippingFee)||0);
+@@ -3867,7 +3904,8 @@ function projectFinancials(){
+ 
+   const marazziMissingCosts=(state.selected||[]).filter(p=>isRealSelectedProduct(p)&&p?.manufacturer==="Marazzi"&&marazziNet(p)===null).length;
+   const wowCostPending=(state.selected||[]).some(p=>isRealSelectedProduct(p)&&p?.manufacturer==="WOW Design");
+-  const purchaseCostsPending=!!marazziMissingCosts||wowCostPending;
++  const irsapCostPending=(state.selected||[]).some(p=>isRealSelectedProduct(p)&&p?.manufacturer==="IRSAP");
++  const purchaseCostsPending=!!marazziMissingCosts||wowCostPending||irsapCostPending;
+   const purchaseProducts=projectPurchaseCost();
+   const purchase=purchaseProducts+shipping+supplierShipping+packaging.total;
+ 
+@@ -3880,7 +3918,7 @@ function projectFinancials(){
+   const vat=net*vatRate/100;
+ 
+   return {
+-    list,discountRate:clientDiscountRate(),discountAmount,
++    list,ecoHT,discountRate:clientDiscountRate(),discountAmount,
+     productsNet,manualNet,shipping,supplierShipping,supplierShippingManual,recorSupplierShipping,negotiatedSupplierShipping,negotiatedFreight,tileTransport,net,
+     purchase,purchaseProducts,packaging,margin,marginOnSales,marginOnCost,marazziMissingCosts,wowCostPending,purchaseCostsPending,
+     vatRate,vat,ttc:net+vat,catalogNet:productsNet
+@@ -3937,6 +3975,7 @@ function quoteEditorRows(){
+         unit:quoteLineUnit(p),discount:quoteLineDiscount(p),
+         total:quoteLineNetUnit(p)*itemQuantity(p)
+       });
++      roomRows.push(...irsapEcoQuoteRow(p,roomRows.at(-1)));
+     });
+     validManualItemsForRoom(room).forEach(m=>{
+       const manualIndex=room.manual.indexOf(m);
+@@ -3982,7 +4021,7 @@ function renderQuoteEditor(){
+         bodyRows.push('<tr class="qe-space-group"><td colspan="8">'+esc(row.spaceLabel)+'</td></tr>');
+         lastSpace=row.space;
+       }
+-      if(row.kind==="packaging"){
++      if(row.kind==="packaging"||row.kind==="eco-contribution"){
+         bodyRows.push('<tr class="qe-product-row qe-packaging"><td>'+esc(row.reference)+'</td><td>'+esc(row.designation)+'<small class="qe-product-meta">Calculé selon la quantité commandée</small></td><td>—</td><td>'+row.qty+'</td><td>'+euro(row.unit)+'</td><td>—</td><td class="qe-total">'+euro(row.total)+'</td><td></td></tr>');
+         continue;
+       }
+@@ -4355,6 +4394,7 @@ function quoteRows(){
+         manufacturer:p.manufacturer||"",qty,unit,packing:quoteTilePacking(p,qty),netUnit:unit*(1-discount/100),
+         freight:0,leadTime:quoteLineLeadTime(p),manual:false,discount,sourceIndex,sourceId:p.id||""
+       });
++      roomRows.push(...irsapEcoQuoteRow(p,roomRows.at(-1)));
+     });
+     validManualItemsForRoom(room).forEach((m,manualIndex)=>{
+       const qty=manualItemQuantity(m);
+@@ -6537,7 +6577,7 @@ function downloadBlob(blob,name){const a=document.createElement("a");a.href=URL.
+ function exportExcel(){
+   const xmlEsc=v=>String(v??"").replace(/[&<>]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[ch]));
+   const rows=quoteRows().map(row=>{
+-    const product=row.manual?null:((Number.isInteger(row.sourceIndex)?(state.selected||[])[row.sourceIndex]:null) || (state.selected||[]).find(p=>p.manufacturer===row.manufacturer&&p.reference===row.reference&&String(p.finish||"")===String(row.finish||"")));
++    const product=row.manual||row.kind==="eco-contribution"?null:((Number.isInteger(row.sourceIndex)?(state.selected||[])[row.sourceIndex]:null) || (state.selected||[]).find(p=>p.manufacturer===row.manufacturer&&p.reference===row.reference&&String(p.finish||"")===String(row.finish||"")));
+     const purchaseUnit=row.packaging?row.unit:product?(purchaseCostFor(product)??""):"";
+     const totalNet=Number(row.netUnit||0)*Number(row.qty||1);
+     const totalPurchase=(row.packaging||product)&&purchaseUnit!==""?Number(purchaseUnit)*Number(row.qty||1):"";
