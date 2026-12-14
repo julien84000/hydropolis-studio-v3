@@ -66,3 +66,16 @@
 - [Cas tests fabricant : même référence, usage et conditionnement](audit-cas-tests-carrelage.md) : 41zero42 One, Florim Cast 01 et Fioranese Fio.Glossy Brick.
 - [Cas tests fabricant : assemblages et robinetterie](audit-cas-tests-robinetterie-parois.md) : corps Coalbrook distincts, variantes Ten Ten et composition TDA en angle ou trois côtés.
 - [Matrice par article : couverture et lacunes](audit-ledger/README.md) : les 142 245 entrées réconciliées, dont 70 635 avec au moins une association dans les index ciblés (parfois au modèle seulement) ; un doublon de clé Resigres entre familles. Les preuves individuelles restent partielles.
+
+### Zucchetti : les six commandes HOOP à distinguer des corps d’encastrement
+
+Les fiches produit officielles identifient ces articles comme **boutons marche/arrêt avec mécanisme**, et non comme corps d’encastrement génériques. Ce contrôle concerne 120 lignes HOOP (six codes de base, 20 lignes par code), déjà comptées dans les associations sitemap : aucun ajout au total de couverture. Les suffixes Studio ne sont pas chacun confirmés par la page de base, et aucun PDF non lu ni montage compatible n’est déclaré validé.
+
+| Code de base | Fonction | Écart de classification à examiner |
+|---|---|---|
+| [R96770](https://www.zucchettidesign.it/en/products/r96770) | Pomme de douche | Commande d’un organe, pas corps générique |
+| [R96771](https://www.zucchettidesign.it/en/products/r96771) | Douchette | Commande d’un organe, pas corps générique |
+| [R96772](https://www.zucchettidesign.it/en/products/r96772) | Jet lame | Studio : Robinetterie ; commande de jet à distinguer |
+| [R96773](https://www.zucchettidesign.it/en/products/r96773) | Douche latérale | Commande d’un organe, pas corps générique |
+| [R96774](https://www.zucchettidesign.it/en/products/r96774) | Jet pulvérisé | Studio : Robinetterie ; commande de jet à distinguer |
+| [R96775](https://www.zucchettidesign.it/en/products/r96775) | Bec de baignoire | Commande d’un organe, pas corps générique |
