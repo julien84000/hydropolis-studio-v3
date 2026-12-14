@@ -1,0 +1,62 @@
+{
+  "duna-bathtub-freestanding-170": {
+    "source": "https://drive.google.com/file/d/1DGXDrxyPJK8rce-48f6_6Z-w1JceZKmy/view",
+    "proof": "BN301 and explicit 160 x 75",
+    "pages": 2,
+    "sha256": "c41c1fdb31d19c1e63fa5769517467439ef943d928e693b812fbdd5c706cc48c"
+  },
+  "calma": {
+    "source": "https://drive.google.com/file/d/1HPmMnknWCHV2RELZjANRVZQaixFAZlUT/view",
+    "proof": "BN154 and explicit 170 x 80",
+    "pages": 2,
+    "sha256": "b476d1e20b2c251e6fc0b8e46a919e96534da9fdba5e8415705d5aa0987cbdf7"
+  },
+  "duna-pedestal-a-pared": {
+    "source": "https://drive.google.com/file/d/11uqWiMOnyIPubkAMJ7R0sMlMlagwVwim/view",
+    "proof": "PILV301UWM",
+    "pages": 1,
+    "sha256": "1cb693bb6869e2a91c112756707c46121c09723d67ef238992f5d633de9b71b3"
+  },
+  "duna-free-standing-pedestal": {
+    "source": "https://drive.google.com/file/d/11nx7vjTi8LLHi_gDufF3cYQkK5qjSJov/view",
+    "proof": "PILV301OWM",
+    "pages": 1,
+    "sha256": "2138e55e51a095d7ec0e4f86995a11c0721f62e8db465bd5055578ba41ddf8e0"
+  },
+  "arc_bathtub_freestanding": {
+    "source": "https://drive.google.com/file/d/1-mJ78w4WhqYBWVDK4qa8bVG8BiEcJRv7/view",
+    "proof": "BN156 freestanding",
+    "pages": 2,
+    "sha256": "45b080106df918e010e6ea64f506eaae14bc49c8c244f334b50082c80fe40e1f"
+  },
+  "cuadra-joy": {
+    "source": "https://drive.google.com/file/d/15hSxOhTqhyWXWVUiz8o70iSOjvs6eEy2/view",
+    "proof": "LV3170404090I/D",
+    "pages": 1,
+    "sha256": "169069c2bc1be42d3a0cd55c1e3ded12d51c9d00a13dc7e7463e8570a25c8927"
+  },
+  "ture": {
+    "source": "https://drive.google.com/file/d/19TNxf3502VJTO1j8iLD_Ym8iakPuNLab/view",
+    "proof": "LV309D4214",
+    "pages": 1,
+    "sha256": "72922709cd450fe52aed55e3640214e2a1ec9f87d6b2d35cf853ef3d89fdf3bc"
+  },
+  "vistabella": {
+    "source": "https://drive.google.com/file/d/15g2KQhLPKnzB6nkr5sY2I7BrrbhHYomd/view",
+    "proof": "LV320D4590",
+    "pages": 1,
+    "sha256": "52396fae58cf825f952a3cb767787047ab156c5c45cae5b68654ab2df3aa329d"
+  },
+  "mantua": {
+    "source": "https://drive.google.com/file/d/15tAB9UUuRQLBSVnNmqXpEwvUx_nwOU6L/view",
+    "proof": "LV532D4313",
+    "pages": 1,
+    "sha256": "213bfeb9f9ef9bd1ca62111d13025a942a764754f9d0d5341a2869a9abc8690d"
+  },
+  "roma": {
+    "source": "https://drive.google.com/file/d/15t0CsjRGl45aiobZA8Wf2SlIPT2RutIn/view",
+    "proof": "LV533504715WG and LV533564715WG",
+    "pages": 1,
+    "sha256": "f43ee31d1cfda6c00cc137b726591d2a160958c9b6578b22859d37c8d8a7f4da"
+  }
+}

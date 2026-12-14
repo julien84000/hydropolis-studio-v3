@@ -158,6 +158,16 @@
     return {element:block,select(label){for(const [name,btn] of controls)btn.setAttribute("aria-pressed",String(name===label));}};
   }
   const verifiedTechnicalCopies=Object.freeze({
+    "duna-bathtub-freestanding-170":"/sanycces-technical/duna-bathtub-freestanding-170.pdf",
+    "calma":"/sanycces-technical/calma.pdf",
+    "duna-pedestal-a-pared":"/sanycces-technical/duna-pedestal-a-pared.pdf",
+    "duna-free-standing-pedestal":"/sanycces-technical/duna-free-standing-pedestal.pdf",
+    "arc_bathtub_freestanding":"/sanycces-technical/arc_bathtub_freestanding.pdf",
+    "cuadra-joy":"/sanycces-technical/cuadra-joy.pdf",
+    "ture":"/sanycces-technical/ture.pdf",
+    "vistabella":"/sanycces-technical/vistabella.pdf",
+    "mantua":"/sanycces-technical/mantua.pdf",
+    "roma":"/sanycces-technical/roma.pdf",
     "vortex-wall-mounted-toilet":"/sanycces-technical/franc-wcm50454.pdf"
   });
   function quoteRecord(models, modelId, ref) {
@@ -172,14 +182,14 @@
     if(!category)return null;
     const options=(v.options||[]).filter(x=>x!==v.finish);
     const title=[model.title,...options,v.finish].filter(Boolean).join(" · ");
-    const drawing=doc("Plan coté"), technical=Object.hasOwn(verifiedTechnicalCopies,modelId)?verifiedTechnicalCopies[modelId]:doc("Fiche technique");
+    const drawing=({oasis:"/sanycces-technical/oasis-plan.pdf","oasis-bathutb-freestanding-d130":"/sanycces-technical/oasis-bathutb-freestanding-d130-plan.pdf"})[modelId]||doc("Plan coté"), technical=Object.hasOwn(verifiedTechnicalCopies,modelId)?verifiedTechnicalCopies[modelId]:doc("Fiche technique");
     return {manufacturer:"Sanycces",reference:v.ref,collection:model.collection,category,productType:model.family,
       designation:title, finish:v.finish,quantity:1,pricingUnit:"piece",price:v.price,totalPrice:v.price,
       pricingStatus:"verified",configuratorType:"sanycces-2026",manufacturerUrl:safeLink(model.source),
       image,images:image?[image]:[],imageSource:exact?"Photo fabricant de la finition choisie":image?"Photo fabricant du modèle · finition illustrative":"",
       imageFinishMatch:exact?"exact":image?"model-only":"missing",sanyccesVariant:{model:model.id,options,priceSource:v.priceSource},
       ...(technical?{technicalSheetUrl:technical,technicalSheetLabel:"Fiche technique fabricant du modèle"}:{}),
-      ...(drawing?{drawingUrl:drawing,drawingType:/\.png$/i.test(drawing)?"image":"",drawingLabel:"Plan coté fabricant du modèle"}:{})};
+      ...(drawing?{drawingUrl:drawing,drawingType:drawing.endsWith(".pdf")?"pdf":/\.png$/i.test(drawing)?"image":"",drawingLabel:"Plan coté fabricant du modèle"}:{})};
   }
   function priceText(x) {
     const print=Number.isFinite(x.price)?x.price.toLocaleString("fr-FR",{style:"currency",currency:"EUR"})+" HT":"Tarif non vérifié";
@@ -245,6 +255,16 @@
     if(!finishSource)finishSource=fetch("/sanycces-finish-media.json").then(r=>r.ok?r.json():[]).then(rows=>Array.isArray(rows)?rows:[]).catch(()=>{finishSource=null;return [];});
     return finishSource;
   }
+  let finishCohorts;
+  function loadFinishCohorts(){
+    if(!finishCohorts)finishCohorts=fetch("/sanycces-media-cohorts.json").then(r=>r.ok?r.json():[]).then(rows=>Array.isArray(rows)?rows:[]).catch(()=>{finishCohorts=null;return [];});
+    return finishCohorts;
+  }
+  function variantsForPreview(model,records){
+    if(model.variants?.length)return [];
+    const source=records.find(r=>r.modelId===model.id&&safeLink(r.source));
+    return (source?.variants||[]).filter(v=>typeof v.label==="string"&&v.label.trim()&&v.photos&&typeof v.photos==="object");
+  }
   function applyFinishMedia(models,records){
     const byId=new Map(records.filter(r=>safeLink(r.source)&&r.photos&&typeof r.photos==="object").map(r=>[r.modelId,r.photos]));
     for(const model of models){
@@ -279,7 +299,7 @@
     const status=el("p","Chargement des modèles…");status.setAttribute("aria-live","polite");d.append(top,status);if(roomName)d.append(el("p","Pièce de destination : "+roomName));
     d.addEventListener("close",()=>d.remove(),{once:true});document.body.append(d);d.showModal();
     try {
-      const [{models},tapGroups,finishMedia]=await Promise.all([load(),loadTapGroups(),loadFinishMedia()]); if(!d.isConnected)return;
+      const [{models},tapGroups,finishMedia,cohorts]=await Promise.all([load(),loadTapGroups(),loadFinishMedia(),loadFinishCohorts()]); if(!d.isConnected)return;
       applyFinishMedia(models,finishMedia);
       const canQuote=(id,ref)=>typeof onAdd==="function"&&!!quoteRecord(models,id,ref);
       async function requestQuote(id,ref,btn){
@@ -394,8 +414,8 @@
         selectPhoto(0);
         const photoNote=el("small",defaultPhotoNote,"sanycces-photo-note");
         gallery.append(photoNote);
-        function showFinishPhoto(finish){
-          const exact=exactFinishPhoto(r,finish);
+        function showFinishPhoto(finish,model=r){
+          const exact=exactFinishPhoto(model,finish);
           if(exact){
             visual(focusPhoto,exact,r.title+" · "+finish,true);
             thumbButtons.forEach(b=>b.setAttribute("aria-pressed","false"));
@@ -431,10 +451,29 @@
           });
         } else if(r.variants?.length){ renderChoices(info,r,requestQuote,canQuote,showFinishPhoto);info.querySelector("details").open=true; }
         else{
-          const hasPhotos=(r.finishes||[]).some(finish=>exactFinishPhoto(r,finish));
-          let palette;
-          palette=finishSwatches(r,finish=>{palette.select(finish);showFinishPhoto(finish);},hasPhotos);
-          if(palette)info.append(palette.element);
+          const modelVariants=variantsForPreview(r,cohorts);
+          const paletteHost=el("div","","sanycces-palette-host");
+          const showPalette=(model,onChoose)=>{
+            paletteHost.replaceChildren();
+            const hasPhotos=(model.finishes||[]).some(finish=>exactFinishPhoto(model,finish));
+            let palette;palette=finishSwatches(model,finish=>{palette.select(finish);showFinishPhoto(finish,model);onChoose(finish);},hasPhotos);
+            if(palette)paletteHost.append(palette.element);
+            return palette;
+          };
+          if(modelVariants.length){
+            let retainedFinish="";
+            const label=el("label","Variante du produit"),choose=el("select");
+            choose.setAttribute("aria-label","Variante du produit");
+            modelVariants.forEach((v,i)=>{const o=el("option",v.label);o.value=String(i);choose.append(o);});
+            function changeVariant(){
+              const v=modelVariants[Number(choose.value)||0];
+              const model={...r,title:v.label,finishes:Object.keys(v.photos),finishMedia:v.photos};
+              const finish=model.finishes.includes(retainedFinish)?retainedFinish:model.finishes.find(x=>/^CR\s/.test(x))||model.finishes[0];
+              const pal=showPalette(model,value=>{retainedFinish=value;});
+              if(finish){retainedFinish=finish;pal.select(finish);showFinishPhoto(finish,model);}
+            }
+            choose.onchange=changeVariant;label.append(choose);info.append(label,paletteHost);changeVariant();
+          }else{showPalette(r,()=>{});info.append(paletteHost);}
           info.append(el("p","Tarif non vérifié · consultation uniquement"));
         }
         for(const note of r.observations||[])info.append(el("p",note));
@@ -451,7 +490,7 @@
         count.textContent=list.length+" modèle"+(list.length!==1?"s":"");
         if(!list.length)grid.append(el("p","Aucun modèle ne correspond à ces filtres."));
         list.slice(0,limit).forEach(r=>{
-          const tile=el("button","","sanycces-product");tile.type="button";
+          const tile=el("button","","sanycces-product");tile.type="button";tile.dataset.modelId=r.id;
           const figure=el("span","","sanycces-product-photo");
           visual(figure,r.image);
           const title=el("strong",r.title), type=el("small",r.family);

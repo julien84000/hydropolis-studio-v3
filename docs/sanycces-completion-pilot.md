@@ -1,0 +1,4 @@
+# Sanycces — lot de complétion après V11.64.162
+Oasis Ø130 et baignoire Tempo : tarif fabricant BATHTUBS_E_2026.pdf p. 20 et 49 ; socle bicolore inclus pour Oasis, corde CUBN obligatoire avec Tempo à 319 € HT. Kits Raw Metal à compléter séparément. Ces tarifs ne concernent pas les produits homonymes de dimensions différentes.
+Galeries Loop/Loop K et Dedal : 36 photos de finition constructeur sur 7 variantes physiques, fichiers d'origine de l'onglet galerie, vérifiés en taille et décodage. Pas de prix inventé. On ne remplace jamais une variante physique par une autre.
+Fiches : 10 PDF fabricant supplémentaires copiés (voir preuves), 2 plans distincts pour Oasis 170 et Ø130 découpés sans champs tarifaires. Le PDF local vérifié est conservé dans la ligne quand présente, sans changer l'accès au document source. Les autres liens restent à vérifier.

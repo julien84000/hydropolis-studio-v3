@@ -1,0 +1,206 @@
+[
+  {
+    "modelId": "loop-exposed-shower-thermostatic-mixer",
+    "source": "https://sanycces.es/en/product/loop-exposed-shower-thermostatic-mixer/",
+    "variants": [
+      {
+        "id": "SANYCCES_LOOP_TDU01",
+        "label": "Loop · TDU01",
+        "photos": {
+          "BG Doré brossé": {
+            "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_LOOP_TDU01BG.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_707.jpg"
+          },
+          "BM Noir mat": {
+            "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_LOOP_TDU01BM.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_703.jpg"
+          },
+          "CR Chromé": {
+            "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_LOOP_TDU01CR.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_702.jpg"
+          },
+          "MG Metal gun": {
+            "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_LOOP_TDU01MG.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_704.jpg"
+          },
+          "NB Nickel brossé": {
+            "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_LOOP_TDU01NB.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_706.jpg"
+          },
+          "RG Doré rose brossé": {
+            "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_LOOP_TDU01RG.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_708.jpg"
+          }
+        }
+      },
+      {
+        "id": "SANYCCES_LOOP-K_TDU011",
+        "label": "Loop K · TDU011",
+        "photos": {
+          "BG Doré brossé": {
+            "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_LOOP-K_TDU011BG.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_707.jpg"
+          },
+          "BM Noir mat": {
+            "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_LOOP-K_TDU011BM.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_703.jpg"
+          },
+          "CR Chromé": {
+            "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_LOOP-K_TDU011CR.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_702.jpg"
+          },
+          "MG Metal gun": {
+            "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_LOOP-K_TDU011MG.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_704.jpg"
+          },
+          "NB Nickel brossé": {
+            "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_LOOP-K_TDU011NB.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_706.jpg"
+          },
+          "RG Doré rose brossé": {
+            "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_LOOP-K_TDU011RG.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_708.jpg"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "modelId": "loop-wall-mounted-shower-mixer-2-ways",
+    "source": "https://sanycces.es/en/product/loop-wall-mounted-shower-mixer-2-ways/",
+    "variants": [
+      {
+        "id": "SANYCCES_LOOP_ME2001",
+        "label": "Loop · ME2001",
+        "photos": {
+          "BG Doré brossé": {
+            "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_LOOP_ME2001BG.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_707.jpg"
+          },
+          "BM Noir mat": {
+            "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_LOOP_ME2001BM.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_703.jpg"
+          },
+          "CR Chromé": {
+            "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_LOOP_ME2001CR.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_702.jpg"
+          },
+          "MG Metal gun": {
+            "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_LOOP_ME2001MG.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_704.jpg"
+          },
+          "NB Nickel brossé": {
+            "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_LOOP_ME2001NB.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_706.jpg"
+          },
+          "RG Doré rose brossé": {
+            "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_LOOP_ME2001RG.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_708.jpg"
+          }
+        }
+      },
+      {
+        "id": "SANYCCES_LOOP-K_ME2011",
+        "label": "Loop K · ME2011",
+        "photos": {
+          "BG Doré brossé": {
+            "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_LOOP-K_ME2011BG.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_707.jpg"
+          },
+          "BM Noir mat": {
+            "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_LOOP-K_ME2011BM.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_703.jpg"
+          },
+          "CR Chromé": {
+            "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_LOOP-K_ME2011CR.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_702.jpg"
+          },
+          "MG Metal gun": {
+            "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_LOOP-K_ME2011MG.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_704.jpg"
+          },
+          "NB Nickel brossé": {
+            "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_LOOP-K_ME2011NB.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_706.jpg"
+          },
+          "RG Doré rose brossé": {
+            "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_LOOP-K_ME2011RG.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_708.jpg"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "modelId": "dedal-basin-mixer",
+    "source": "https://sanycces.es/en/product/dedal-basin-mixer/",
+    "variants": [
+      {
+        "id": "SANYCCES_MONO005",
+        "label": "Dedal · MONO005",
+        "photos": {
+          "BM Noir mat": {
+            "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_MONO005BM.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_703.jpg"
+          },
+          "CR Chromé": {
+            "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_MONO005CR.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_702.jpg"
+          },
+          "RG Doré rose brossé": {
+            "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_MONO005RG.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_708.jpg"
+          },
+          "RM Métal brut": {
+            "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_MONO005RM.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_705.jpg"
+          }
+        }
+      },
+      {
+        "id": "SANYCCES_MONO055",
+        "label": "Dedal · MONO055",
+        "photos": {
+          "BM Noir mat": {
+            "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_MONO055BM.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_703.jpg"
+          },
+          "CR Chromé": {
+            "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_MONO055CR.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_702.jpg"
+          },
+          "RG Doré rose brossé": {
+            "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_MONO055RG.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_708.jpg"
+          },
+          "RM Métal brut": {
+            "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_MONO055RM.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_705.jpg"
+          }
+        }
+      },
+      {
+        "id": "SANYCCES_MONO555",
+        "label": "Dedal · MONO555",
+        "photos": {
+          "BM Noir mat": {
+            "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_MONO555BM.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_703.jpg"
+          },
+          "CR Chromé": {
+            "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_MONO555CR.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_702.jpg"
+          },
+          "RG Doré rose brossé": {
+            "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_MONO555RG.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_708.jpg"
+          },
+          "RM Métal brut": {
+            "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_MONO555RM.png",
+            "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_705.jpg"
+          }
+        }
+      }
+    ]
+  }
+]

@@ -46,7 +46,7 @@ function composition(model,table,{basin="",pedestal="",accessories=[],colors={},
   const colorLabel=secondary?(tempoBicolour?"Fond "+custom+" · dessus et intérieur "+secondary:"Baignoire "+custom+" · socle "+secondary):custom;
   const existing=i===0?(baseFor(model.id,r.reference)||{}):{};
   const official=model.documents?.find(x=>x.label==="Fiche technique"&&/^https:\/\/drive\.google\.com\/file\/d\/[A-Za-z0-9_-]+\/view$/.test(x.href))?.href;
-  const mainDocs=i===0&&official?{technicalSheetUrl:official,technicalSheetLabel:"Fiche technique fabricant du modèle"}:{};
+  const mainDocs=i===0&&!existing.technicalSheetUrl&&official?{technicalSheetUrl:official,technicalSheetLabel:"Fiche technique fabricant du modèle"}:{};
   const source={pdf:table.source.document,page:table.source.page,printedPages:table.source.printedPages};
   const image=thumbnail(r.thumbnail);
   return {...existing,...mainDocs,manufacturer:"Sanycces",reference:r.reference,collection:model.collection,category:i===0?spec.category:"Accessoires",productType:rules[r.group],
