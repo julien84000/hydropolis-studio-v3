@@ -157,6 +157,9 @@
     block.append(el("small",model.finishMedia?"Pastilles fabricant.":"Teintes indicatives ; les pastilles ne sont pas des photos du produit.","sanycces-photo-note"));
     return {element:block,select(label){for(const [name,btn] of controls)btn.setAttribute("aria-pressed",String(name===label));}};
   }
+  const verifiedTechnicalCopies=Object.freeze({
+    "vortex-wall-mounted-toilet":"/sanycces-technical/franc-wcm50454.pdf"
+  });
   function quoteRecord(models, modelId, ref) {
     const model=models.find(r=>r.id===modelId);
     const matches=model?.variants?.filter(v=>v.ref===ref&&v.taxBasis==="HT"&&v.currency==="EUR"&&v.priceSource?.page>0&&Number.isFinite(v.price)&&v.price>0)||[];
@@ -169,7 +172,7 @@
     if(!category)return null;
     const options=(v.options||[]).filter(x=>x!==v.finish);
     const title=[model.title,...options,v.finish].filter(Boolean).join(" · ");
-    const drawing=doc("Plan coté"), technical=doc("Fiche technique");
+    const drawing=doc("Plan coté"), technical=Object.hasOwn(verifiedTechnicalCopies,modelId)?verifiedTechnicalCopies[modelId]:doc("Fiche technique");
     return {manufacturer:"Sanycces",reference:v.ref,collection:model.collection,category,productType:model.family,
       designation:title, finish:v.finish,quantity:1,pricingUnit:"piece",price:v.price,totalPrice:v.price,
       pricingStatus:"verified",configuratorType:"sanycces-2026",manufacturerUrl:safeLink(model.source),
@@ -453,7 +456,7 @@
           visual(figure,r.image);
           const title=el("strong",r.title), type=el("small",r.family);
           const tax=r.variants?.some(v=>v.taxBasis==="HT"&&v.priceSource?.page>0)?"Tarifs HT disponibles":"Consultation uniquement";
-          tile.append(figure,title,type,el("small",tax,"sanycces-price-hint"));
+          tile.append(figure,title,type);if(r.dimensions)tile.append(el("small",r.dimensions));tile.append(el("small",tax,"sanycces-price-hint"));
           tile.onclick=()=>showProduct(r,tile);grid.append(tile);
         });
         more.hidden=limit>=list.length;
