@@ -4133,10 +4133,16 @@ function renderMarginDashboard(){
 function bindGeodisClientFreight(){
   const shipping=document.getElementById('shippingFee');
   if(!shipping||document.getElementById('geodisFreight'))return;
-  const panel=document.createElement('details');
+  const trigger=document.createElement('button');
+  trigger.type='button';
+  trigger.className='btn';
+  trigger.textContent='Calculer les frais de livraison via Geodis';
+  trigger.setAttribute('aria-controls','geodisFreight');
+  trigger.setAttribute('aria-expanded','false');
+  const panel=document.createElement('section');
   panel.id='geodisFreight';
+  panel.hidden=true;
   panel.innerHTML=`
-    <summary>Estimer le port client avec Geodis</summary>
     <p>Entrepôt → client. Ne modifie pas le port fournisseur.</p>
     <div class="fields two">
       <label>Destinataire <select data-k="type"><option value="">Choisir</option><option value="particulier">Particulier / résidentiel</option><option value="pro">Professionnel</option></select></label>
@@ -4157,7 +4163,7 @@ function bindGeodisClientFreight(){
       <label><input type="checkbox" data-k="verified"> J’ai vérifié tous les suppléments applicables</label>
       <button type="button" class="btn" data-k="apply" disabled>Reporter sur le devis</button>
     </div>`;
-  shipping.closest('label').after(panel);
+  shipping.closest('label').after(trigger,panel);
   const el=k=>panel.querySelector('[data-k="'+k+'"]');
   const currentContext=()=>String(cloud.user?.id||'')+':'+String(cloud.currentProjectId||'')+':'+String(state.project?.name||'');
   let estimate=null,serial=0;
@@ -4193,7 +4199,11 @@ function bindGeodisClientFreight(){
     el('apply').textContent=good?'Reporter '+euro((estimate.amountCents+Math.round(el('extras').valueAsNumber*100))/100)+' HT sur le devis':'Reporter sur le devis';
   }
   panel.addEventListener('input',e=>el('confirm').contains(e.target)?refreshButton():invalidate());
-  panel.addEventListener('toggle',()=>{if(!panel.open)invalidate();});
+  trigger.onclick=()=>{
+    panel.hidden=!panel.hidden;
+    trigger.setAttribute('aria-expanded',String(!panel.hidden));
+    if(panel.hidden)invalidate();else el('type').focus();
+  };
   el('add').onclick=add;
   el('estimate').onclick=async()=>{
     invalidate();
