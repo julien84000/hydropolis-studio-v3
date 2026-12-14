@@ -25,7 +25,10 @@ function documentLinks(row){
  const links=[];
  for(const [key,label] of [['technicalSheet','Fiche technique'],['installation','Notice de pose']]){
   const url=official(row?.[key]);
-  if(url&&/\.pdf$/i.test(new URL(url).pathname)&&!links.some(entry=>entry.url===url))links.push({url,label});
+  const u=url&&new URL(url);
+  const direct=u&&/^\/(?:resources\/|cache\/images\/).+\.pdf$/i.test(u.pathname);
+  const officialDownload=key==='installation'&&u&&/^\/fr\/assistance\/documento\/48\/[1-9]\d{0,7}\/download$/.test(u.pathname);
+  if(u&&!u.search&&!u.hash&&(direct||officialDownload)&&!links.some(entry=>entry.url===url))links.push({url,label});
  }
  return links;
 }

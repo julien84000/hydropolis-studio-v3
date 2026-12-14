@@ -22,8 +22,9 @@ function media(value,type){
  if(!value)return '';
  const u=new URL(value);
  if(u.origin!=='https://www.irsap.com'||u.username||u.password||u.search||u.hash)throw Error('Média non autorisé.');
+ if(type==='notice'&&/^\/fr\/assistance\/documento\/48\/[1-9]\d{0,7}\/download$/.test(u.pathname))return u.href;
  const generic=u.pathname.startsWith('/resources/')||u.pathname.startsWith('/cache/images/');
- if(!generic||!(type==='pdf'?/\.pdf$/i:/\.(?:png|webp|jpe?g)$/i).test(u.pathname))throw Error('Média invalide.');
+ if(!generic||!((type==='pdf'||type==='notice')?/\.pdf$/i:/\.(?:png|webp|jpe?g)$/i).test(u.pathname))throw Error('Média invalide.');
  return u.href;
 }
 function validate(bytes){
@@ -44,7 +45,7 @@ function validate(bytes){
   const item={reference:r.reference,kind:r.kind,energy:r.energy,range:r.range,designation:r.designation,tariffDate:r.tariffDate,
    finish:{code:r.finishCode,label:r.finishLabel},powerW:r.powerW,powerBasis:r.powerBasis,price4:r.price4,eco4:r.eco4,status:r.status,
    photo:media(r.photo,'image'),photoMatch:r.photo&&r.photoMatch==='exact-reference-and-finish'?'exact-reference-and-finish':r.photo?'model-only':'missing',
-   technicalSheet:media(r.technicalSheet,'pdf'),installation:media(r.installation,'pdf')};
+   technicalSheet:media(r.technicalSheet,'pdf'),installation:media(r.installation,'notice')};
   byRef.set(item.reference,item);const groupKey=item.kind+'|'+item.range;
   if(!byGroup.has(groupKey))byGroup.set(groupKey,[]);byGroup.get(groupKey).push(item);
  }
@@ -69,7 +70,13 @@ function adminCosts(catalogue,items,today,terms){
  const netCents=Number((net4xBP+500000n)/1000000n);
  return {netHT:netCents/100,supplierFreightHT:net4xBP>=franco4xBP?0:terms.portCents/100};
 }
-function install(app,{requireAuth,requireAdmin,pgPool,dataDir,production,getTerms=()=>null,clock=dayNow}){
+function termsFromEnvironment(env=process.env){
+ const vars=[env.IRSAP_PURCHASE_DISCOUNT_BP,env.IRSAP_FRANCO_NET_CENTS,env.IRSAP_SUPPLIER_PORT_CENTS];
+ if(!vars.every(v=>typeof v==='string'&&/^(0|[1-9]\d{0,8})$/.test(v)))return null;
+ const [discountBasisPoints,francoNetCents,portCents]=vars.map(Number);
+ return {discountBasisPoints,francoNetCents,portCents};
+}
+function install(app,{requireAuth,requireAdmin,pgPool,dataDir,production,getTerms=termsFromEnvironment,clock=dayNow}){
  const express=require('express');const route='/api/irsap-catalogue',local=path.join(dataDir,'irsap-tariff-private.gz');
  let last=null;
  const noStore=(req,res,next)=>{res.set({'Cache-Control':'private, no-store, max-age=0','Pragma':'no-cache','Surrogate-Control':'no-store','Vary':'Authorization'});next();};

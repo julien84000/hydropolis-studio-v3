@@ -1899,14 +1899,37 @@ function updateDependentFilters(resetCollection=false,resetCategory=false,resetF
   const productType=typeEl?.value||"";
   fillSelect("finishFilter",filterValues("finish",{manufacturer,collection,category,productType}),!resetFinish);
 }
+async function openIrsapCatalogue(){
+  if(!cloud.token)throw new Error("Connectez-vous pour ouvrir le catalogue IRSAP.");
+  if(document.querySelector("#irsap-configurator"))return;
+  const auth=cloud.token;
+  const readPublished=async(url,fallback)=>{try{const r=await fetch(url);return r.ok?await r.json():fallback;}catch{return fallback;}};
+  const [payload,covers,swatches]=await Promise.all([
+    apiFetch("/api/irsap-catalogue/groups",{cache:"no-store"}),
+    readPublished("/irsap-collection-covers.json",[]),
+    readPublished("/irsap-finish-samples.json",{})
+  ]);
+  if(!cloud.token||cloud.token!==auth||document.querySelector("#irsap-configurator"))return;
+  const images=new Map((Array.isArray(covers)?covers:[]).map(g=>[g.kind+"|"+g.name,g.cover]));
+  if(!Array.isArray(payload.groups))throw new Error("Catalogue IRSAP indisponible.");
+  const groups=payload.groups.filter(g=>g&&Array.isArray(g.energy)).map(g=>({kind:g.kind,name:g.range,supportedEnergy:g.energy,cover:images.get(g.kind+"|"+g.range)||null}));
+  window.HydroIrsap.open({groups,swatches,loadRows:async g=>{
+    if(cloud.token!==auth)throw new Error("Session IRSAP expirée.");
+    const result=await apiFetch("/api/irsap-catalogue/group?"+new URLSearchParams({kind:g.kind,range:g.name}),{cache:"no-store"});
+    if(cloud.token!==auth)throw new Error("Session IRSAP expirée.");
+    return result.rows;
+  }});
+}
+
 function renderBrandRail(){
   const host=$("#brandRail");if(!host)return;
   const current=$("#manufacturerFilter")?.value||"";
-  const makers=valuesFor("manufacturer")
+  const makers=[...new Set([...valuesFor("manufacturer"),...(window.HydroIrsap&&cloud.token?["IRSAP"]:[])])]
     .sort((a,b)=>String(a).localeCompare(String(b),"fr",{sensitivity:"base"}));
-  host.innerHTML=["",...makers].map(m=>`<button type="button" class="brand-chip ${m===current?"active":""}" data-maker="${esc(m)}">${esc(m||"Toutes les marques")}<small>${m==="Sanycces"?"Configurateur":(m?CATALOG.filter(p=>p.manufacturer===m).length:CATALOG.length).toLocaleString("fr-FR")}</small></button>`).join("");
+  host.innerHTML=["",...makers].map(m=>`<button type="button" class="brand-chip ${m===current?"active":""}" data-maker="${esc(m)}">${esc(m||"Toutes les marques")}<small>${m==="Sanycces"||m==="IRSAP"?"Configurateur":(m?CATALOG.filter(p=>p.manufacturer===m).length:CATALOG.length).toLocaleString("fr-FR")}</small></button>`).join("");
   $$(".brand-chip",host).forEach(btn=>btn.onclick=()=>{
     const maker=btn.dataset.maker||"";
+    if(maker==="IRSAP"){openIrsapCatalogue().catch(e=>toast(e.message));return;}
     $("#searchInput").value="";
     $("#manufacturerFilter").value=maker;
     $("#collectionFilter").value="";$("#categoryFilter").value="";$("#finishFilter").value="";
@@ -5380,6 +5403,7 @@ function showView(v){
   $("#viewSubtitle").textContent=t[v][1];
   renderV11Overview(v);
 
+  if(v==="catalog")renderBrandRail();
   if(v==="dashboard")renderDashboardEcosystem();
   if(v==="projects")renderProjectHub();
   if(v==="favorites")renderFavoritesView();
