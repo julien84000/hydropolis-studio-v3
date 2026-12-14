@@ -3814,9 +3814,9 @@ function projectFinancials(){
   const tileTransport=tileFreight();
   const negotiatedSupplierShipping=negotiatedFreight.total+(tileTransport.total||0);
   const supplierShipping=supplierShippingManual+recorSupplierShipping+negotiatedSupplierShipping;
-  // Historical manual/Recor freight is expressly recharged. Newly negotiated
-  // supplier carriage is an internal purchasing cost, not an automatic client fee.
-  const net=netBeforeShipping+shipping+supplierShippingManual+recorSupplierShipping;
+  // Goods-in carriage belongs only to purchasing costs. Only the client
+  // delivery amount belongs in the commercial estimate and customer outputs.
+  const net=netBeforeShipping+shipping;
 
   const marazziMissingCosts=(state.selected||[]).filter(p=>isRealSelectedProduct(p)&&p?.manufacturer==="Marazzi"&&marazziNet(p)===null).length;
   const wowCostPending=(state.selected||[]).some(p=>isRealSelectedProduct(p)&&p?.manufacturer==="WOW Design");
@@ -3824,9 +3824,9 @@ function projectFinancials(){
   const purchaseProducts=projectPurchaseCost();
   const purchase=purchaseProducts+shipping+supplierShipping+packaging.total;
 
-  const margin=productsNet-purchaseProducts-negotiatedSupplierShipping;
+  const margin=productsNet-purchaseProducts-supplierShipping;
   const marginOnSales=productsNet>0?margin/productsNet*100:0;
-  const purchaseBase=purchaseProducts+negotiatedSupplierShipping;
+  const purchaseBase=purchaseProducts+supplierShipping;
   const marginOnCost=purchaseBase>0?margin/purchaseBase*100:0;
 
   const vatRate=clampPercent(state.commercial?.vatRate??20);
@@ -4080,10 +4080,10 @@ function renderMarginDashboard(){
   if(k) k.innerHTML=`
     <div class="margin-kpi"><span>Tarif public projet</span><strong>${euro(f.list)} HT</strong></div>
     <div class="margin-kpi"><span>Vente produits après remises</span><strong>${euro(f.productsNet)} HT</strong><small>Remise globale + éventuelles remises article</small></div>
-    <div class="margin-kpi"><span>Frais de port facturés</span><strong>${euro(f.shipping)} HT</strong><small>Ajoutés au devis</small></div>
+    <div class="margin-kpi"><span>Livraison client facturée</span><strong>${euro(f.shipping)} HT</strong><small>Ajoutés au devis</small></div>
     <div class="margin-kpi"><span>Port fournisseur</span><strong>${euro(f.supplierShipping)} HT</strong><small>${f.negotiatedSupplierShipping?`${euro(f.negotiatedSupplierShipping)} HT de port négocié déduit de la marge · `:""}${f.recorSupplierShipping?`${euro(f.recorSupplierShipping)} HT Recor · `:""}port manuel séparé</small></div>
     <div class="margin-kpi"><span>Coût d'achat produits</span><strong>${(f.purchaseCostsPending||purchaseSeparate)?"Non calculé ici":euro(f.purchaseProducts)+" HT"}</strong></div>
-    <div class="margin-kpi highlight"><span>Marge brute après port fournisseur automatique</span><strong>${(f.purchaseCostsPending||purchaseSeparate)?"Non calculée ici":euro(f.margin)+" HT"}</strong>${(f.purchaseCostsPending||purchaseSeparate)?"":`<small>Taux de marque ${f.marginOnSales.toLocaleString("fr-FR",{maximumFractionDigits:1})}% · taux de marge ${f.marginOnCost.toLocaleString("fr-FR",{maximumFractionDigits:1})}%</small>`}</div>`;
+    <div class="margin-kpi highlight"><span>Marge brute après port fournisseur</span><strong>${(f.purchaseCostsPending||purchaseSeparate)?"Non calculée ici":euro(f.margin)+" HT"}</strong>${(f.purchaseCostsPending||purchaseSeparate)?"":`<small>Taux de marque ${f.marginOnSales.toLocaleString("fr-FR",{maximumFractionDigits:1})}% · taux de marge ${f.marginOnCost.toLocaleString("fr-FR",{maximumFractionDigits:1})}%</small>`}</div>`;
 
   renderTileFreight(f.tileTransport);
   renderClouPurchaseEstimate();
@@ -4392,8 +4392,7 @@ function quotePages(startNo){
       ${last?`<div class="quote-totals">
         <div><span>Sous-total tarif HT</span><b>${euro(f.list)}</b></div>
         ${f.discountAmount>0.005?`<div class="quote-discount"><span>Total remises commerciales</span><b>− ${euro(f.discountAmount)}</b></div>`:""}
-        ${f.shipping>0?`<div><span>Frais de port HT</span><b>${euro(f.shipping)}</b></div>`:""}
-        ${f.supplierShipping>0?`<div><span>Port fournisseur HT</span><b>${euro(f.supplierShipping)}</b></div>`:""}
+        ${f.shipping>0?`<div><span>Livraison client HT</span><b>${euro(f.shipping)}</b></div>`:""}
         <div class="quote-total-ht"><span>Total HT</span><b>${euro(f.net)}</b></div>
         <div><span>TVA ${f.vatRate.toLocaleString("fr-FR",{maximumFractionDigits:1})}%</span><b>${euro(f.vat)}</b></div>
         <div class="quote-grand-total"><span>GRAND TOTAL TTC</span><b>${euro(f.ttc)}</b></div>
