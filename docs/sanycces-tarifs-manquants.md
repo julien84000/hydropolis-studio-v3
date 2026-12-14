@@ -1,10 +1,10 @@
 # Sanycces : couverture tarifaire et documents
 
-Revue après validation du devis Arc Angolo. Aucun nouveau tarif activé. Les trois PDF 2026 fournis restent la source tarifaire ; ni la recherche dans les pièces jointes et la Library, ni les publications officielles consultées n'ont identifié de tarif **vasques France 2026 HT** exploitable. Les documents techniques ne valent pas tarif. Les prix de distributeurs et les anciens catalogues sont exclus.
+Revue après validation du devis Arc Angolo. Mise à jour du 14 décembre : 72 références HT sur les 33 cartes vasques, à partir de BASINS_E_2026.pdf fourni par Julien. Les finitions à personnaliser, options et compositions à confirmer ne sont pas chiffrées automatiquement. Les trois PDF 2026 fournis restent la source tarifaire ; ni la recherche dans les pièces jointes et la Library, ni les publications officielles consultées n'ont identifié de tarif **vasques France 2026 HT** exploitable. Les documents techniques ne valent pas tarif. Les prix de distributeurs et les anciens catalogues sont exclus.
 
 | Famille | Modèles | Au moins un SKU chiffré | Sans SKU chiffré | Source et prochain rapprochement |
 |---|---:|---:|---:|---|
-| Vasques | 33 | 0 | 33 | Tarif fabricant 2026 HT complet requis |
+| Vasques | 33 | 33 | 0 | BASINS_E_2026, pages PDF 53 à 81 ; compléter les finitions à personnaliser et les options |
 | Robinetterie | 119 | 0 | 119 | Tarif par finition + correspondances Sanybox requis |
 | Parois de douche | 12 | 0 | 12 | Tarif dimensions/verres/profils requis |
 | Receveurs de douche | 12 | 0 | 12 | Tarif formats/finitions/vidages requis |
@@ -17,9 +17,9 @@ Revue après validation du devis Arc Angolo. Aucun nouveau tarif activé. Les tr
 | Plans de toilette | 1 | 0 | 1 | Tarif fabricant à récupérer |
 | Divers | 1 | 0 | 1 | Identité de la carte fabricant à confirmer |
 
-Il s'agit des modèles de l'index, pas du nombre de variantes. Les 101 références HT déjà validées sont inchangées.
+Il s'agit des modèles de l'index, pas du nombre de variantes. Les 101 références HT précédemment validées sont inchangées ; 72 sont ajoutées sur les vasques.
 
-## Vasques à traiter en premier
+## Historique : exemples identifiés avant réception du tarif des vasques
 
 | Article | Codes attestés, sans montant | Choix à rapprocher du tarif |
 |---|---|---|

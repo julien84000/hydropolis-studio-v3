@@ -73,3 +73,16 @@ test("quotes only verified HT variants with exact reference and unchanged unit p
   const noHt=[{id:"s",family:"Baignoires",variants:[{ref:"f",currency:"EUR",price:10,taxBasis:"TTC",priceSource:{page:1}}]}];
   assert.equal(quoteRecord(noHt,"s","f"),null);
 });
+
+
+test("BASINS 2026: 72 variantes exactes HT et choix de dimensions et de côté",()=>{
+ const {models}=catalogue;
+ const variants=models.filter(m=>m.family==="Vasques").flatMap(m=>m.variants||[]);
+ assert.equal(variants.length,72);
+ assert.equal(new Set(variants.map(v=>v.ref)).size,72);
+ for(const v of variants)assert.equal(v.priceSource.pdf,"BASINS_E_2026.pdf");
+ for(const [model,ref,price] of [["duna-basin","LV301D43WM",435],["oasis-countertop-basin","LV302434313WM",462],["tempo-2","LV352D4090WG",1650],["mini","LV5280412111DWG",134],["cardiff-muro","LV30712046102SWM",682],["bol","LV311D4112WM",220],["cuadra-joy","LV3170404090DWMMA",1452],["vistabella","LV320D4590WM",990]]){
+  const row=quoteRecord(models,model,ref);assert.equal(row.reference,ref);assert.equal(row.totalPrice,price);
+ }
+ assert.equal(quoteRecord(models,"tempo-2","LV352D4090WMRAL"),null);
+});

@@ -153,8 +153,68 @@
       "officialConfigurator": "https://sanycces.es/CONFIGURADOR/duna-basin/configurador.html",
       "installation": "À poser",
       "observations": [
-        "Le 3D Duna permet de choisir la vasque Sanydur ou pierre (Carrare, Marquina, Pietra Grey), le piédestal mural ou sur pied, la finition et le perçage. Tablette et porte-serviettes sont des options séparées. Tarif vasque à rapprocher."
-      ]
+        "Le 3D Duna permet de choisir la vasque Sanydur ou pierre (Carrare, Marquina, Pietra Grey), le piédestal mural ou sur pied, la finition et le perçage. Tablette et porte-serviettes sont des options séparées. Tarif vasque à rapprocher.",
+        "Le tarif BASINS p. 55 indique H 11 cm ; confirmer la cote sur le plan avant commande en cas de divergence."
+      ],
+      "variants": [
+        {
+          "ref": "LV401D43CA",
+          "finish": "Marbre de Carrare",
+          "price": 1760,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Marbre de Carrare"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 55
+          }
+        },
+        {
+          "ref": "LV401D43MA",
+          "finish": "Marbre Marquina",
+          "price": 1760,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Marbre Marquina"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 55
+          }
+        },
+        {
+          "ref": "LV401D43PG",
+          "finish": "Pierre Pietra Grey",
+          "price": 1760,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Pierre Pietra Grey"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 55
+          }
+        },
+        {
+          "ref": "LV301D43WM",
+          "finish": "Blanc mat",
+          "price": 435,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 55
+          }
+        }
+      ],
+      "dimensions": "Ø 43 × H 11 cm (tarif 2026)"
     },
     {
       "id": "duna-ofuro",
@@ -406,6 +466,22 @@
       "officialConfigurator": "https://sanycces.es/CONFIGURADOR/duna-basin/configurador.html",
       "observations": [
         "Le 3D Duna permet de choisir la vasque Sanydur ou pierre (Carrare, Marquina, Pietra Grey), le piédestal mural ou sur pied, la finition et le perçage. Tablette et porte-serviettes sont des options séparées. Tarif vasque à rapprocher."
+      ],
+      "variants": [
+        {
+          "ref": "PILV301UWM",
+          "finish": "Blanc mat",
+          "price": 935,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 55
+          }
+        }
       ]
     },
     {
@@ -464,7 +540,23 @@
       "observations": [
         "Le 3D Duna permet de choisir la vasque Sanydur ou pierre (Carrare, Marquina, Pietra Grey), le piédestal mural ou sur pied, la finition et le perçage. Tablette et porte-serviettes sont des options séparées. Tarif vasque à rapprocher."
       ],
-      "dimensions": "43,5 × 18 × 74 cm"
+      "dimensions": "43,5 × 18 × 74 cm",
+      "variants": [
+        {
+          "ref": "PILV301OWM",
+          "finish": "Blanc mat",
+          "price": 935,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 55
+          }
+        }
+      ]
     },
     {
       "id": "loop-thermostatic-shower-column",
@@ -523,6 +615,36 @@
       "dimensions": "Ø 40 × 90 cm",
       "observations": [
         "Le 3D fabricant règle la finition (blanc mat/brillant ou ColorMateria, selon le type), les couleurs, la corde (Sand, Marengo, Mix) et sa fixation. Tarif vasque à rapprocher."
+      ],
+      "variants": [
+        {
+          "ref": "LV352D4090WM",
+          "finish": "Blanc mat",
+          "price": 1540,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 57
+          }
+        },
+        {
+          "ref": "LV352D4090WG",
+          "finish": "Blanc brillant",
+          "price": 1650,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 57
+          }
+        }
       ]
     },
     {
@@ -702,7 +824,65 @@
         "Pierre Pietra Grey"
       ],
       "dimensions": "43 × 43 × 13 cm",
-      "installation": "À poser"
+      "installation": "À poser",
+      "variants": [
+        {
+          "ref": "LV402434313CA",
+          "finish": "Marbre de Carrare",
+          "price": 1870,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Marbre de Carrare"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 54
+          }
+        },
+        {
+          "ref": "LV402434313MA",
+          "finish": "Marbre Marquina",
+          "price": 1870,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Marbre Marquina"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 54
+          }
+        },
+        {
+          "ref": "LV402434313PG",
+          "finish": "Pierre Pietra Grey",
+          "price": 1870,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Pierre Pietra Grey"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 54
+          }
+        },
+        {
+          "ref": "LV302434313WM",
+          "finish": "Blanc mat",
+          "price": 462,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 54
+          }
+        }
+      ]
     },
     {
       "id": "oasis-semipedestal",
@@ -729,6 +909,64 @@
         "Colormateria",
         "Marbre Marquina",
         "Pierre Pietra Grey"
+      ],
+      "variants": [
+        {
+          "ref": "LV402434335CA",
+          "finish": "Marbre de Carrare",
+          "price": 4070,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Marbre de Carrare"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 53
+          }
+        },
+        {
+          "ref": "LV402434335MA",
+          "finish": "Marbre Marquina",
+          "price": 4070,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Marbre Marquina"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 53
+          }
+        },
+        {
+          "ref": "LV402434335PG",
+          "finish": "Pierre Pietra Grey",
+          "price": 4070,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Pierre Pietra Grey"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 53
+          }
+        },
+        {
+          "ref": "LV302434335WM",
+          "finish": "Blanc mat",
+          "price": 770,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 53
+          }
+        }
       ]
     },
     {
@@ -762,6 +1000,22 @@
       "officialConfigurator": "https://sanycces.es/CONFIGURADOR/oasis-totem/configurador.html",
       "observations": [
         "Le 3D Oasis Totem permet de choisir la finition de la vasque, le piédestal et sa finition, puis le plateau en liège. Tarif vasque à rapprocher."
+      ],
+      "variants": [
+        {
+          "ref": "PILVWM",
+          "finish": "Blanc mat",
+          "price": 770,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 54
+          }
+        }
       ]
     },
     {
@@ -1626,6 +1880,22 @@
       "officialConfigurator": "https://sanycces.es/CONFIGURADOR/oasis-semitotem/configurador.html",
       "observations": [
         "Le configurateur du fabricant permet de choisir la vasque (blanc mat, ColorMateria extérieur ou intégral, Carrare, Marquina ou Pietra Grey), puis le semi-piédestal et sa finition. Les variantes tarifaires ne sont pas encore rapprochées."
+      ],
+      "variants": [
+        {
+          "ref": "SPILVWM",
+          "finish": "Blanc mat",
+          "price": 1045,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 53
+          }
+        }
       ]
     },
     {
@@ -3270,6 +3540,50 @@
         "Blanc mat",
         "Noir mat",
         "Blanc brillant"
+      ],
+      "variants": [
+        {
+          "ref": "LV5310463314WG",
+          "finish": "Blanc brillant",
+          "price": 198,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "LV5310463314WM",
+          "finish": "Blanc mat",
+          "price": 308,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "LV5310463314BM",
+          "finish": "Noir mat",
+          "price": 308,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Noir mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 80
+          }
+        }
       ]
     },
     {
@@ -3352,6 +3666,22 @@
       ],
       "finishes": [
         "Blanc brillant"
+      ],
+      "variants": [
+        {
+          "ref": "LV5110403012WG",
+          "finish": "Blanc brillant",
+          "price": 138,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 81
+          }
+        }
       ]
     },
     {
@@ -3646,6 +3976,42 @@
       ],
       "finishes": [
         "Blanc brillant"
+      ],
+      "variants": [
+        {
+          "ref": "LV5280412111IWG",
+          "finish": "Blanc brillant",
+          "price": 134,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Gauche",
+            "Blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 81
+          }
+        },
+        {
+          "ref": "LV5280412111DWG",
+          "finish": "Blanc brillant",
+          "price": 134,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Droite",
+            "Blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 81
+          }
+        }
+      ],
+      "choiceAxes": [
+        "Côté",
+        "Finition"
       ]
     },
     {
@@ -3800,6 +4166,72 @@
       "finishes": [
         "Blanc mat",
         "Colormateria"
+      ],
+      "choiceAxes": [
+        "Côté",
+        "Tablette"
+      ],
+      "variants": [
+        {
+          "ref": "LV318D4090IWMWM",
+          "finish": "Vasque blanc mat · tablette Blanc mat",
+          "price": 1059,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Gauche",
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 59
+          }
+        },
+        {
+          "ref": "LV318D4090IWMMA",
+          "finish": "Vasque blanc mat · tablette Iroko",
+          "price": 1367,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Gauche",
+            "Iroko"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 59
+          }
+        },
+        {
+          "ref": "LV318D4090DWMWM",
+          "finish": "Vasque blanc mat · tablette Blanc mat",
+          "price": 1059,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Droite",
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 59
+          }
+        },
+        {
+          "ref": "LV318D4090DWMMA",
+          "finish": "Vasque blanc mat · tablette Iroko",
+          "price": 1367,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Droite",
+            "Iroko"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 59
+          }
+        }
       ]
     },
     {
@@ -3823,6 +4255,72 @@
       "finishes": [
         "Blanc mat",
         "Colormateria"
+      ],
+      "choiceAxes": [
+        "Côté",
+        "Tablette"
+      ],
+      "variants": [
+        {
+          "ref": "LV3170404090IWMWM",
+          "finish": "Vasque blanc mat · tablette Blanc mat",
+          "price": 1137,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Gauche",
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 58
+          }
+        },
+        {
+          "ref": "LV3170404090IWMMA",
+          "finish": "Vasque blanc mat · tablette Iroko",
+          "price": 1452,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Gauche",
+            "Iroko"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 58
+          }
+        },
+        {
+          "ref": "LV3170404090DWMWM",
+          "finish": "Vasque blanc mat · tablette Blanc mat",
+          "price": 1137,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Droite",
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 58
+          }
+        },
+        {
+          "ref": "LV3170404090DWMMA",
+          "finish": "Vasque blanc mat · tablette Iroko",
+          "price": 1452,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Droite",
+            "Iroko"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 58
+          }
+        }
       ]
     },
     {
@@ -4771,6 +5269,102 @@
         "Blanc mat",
         "Noir mat",
         "Blanc brillant"
+      ],
+      "variants": [
+        {
+          "ref": "LV5200393913WG",
+          "finish": "Blanc brillant",
+          "price": 198,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "39 × 39 cm",
+            "Blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "LV5200393913WM",
+          "finish": "Blanc mat",
+          "price": 275,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "39 × 39 cm",
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "LV5200393913BM",
+          "finish": "Noir mat",
+          "price": 275,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "39 × 39 cm",
+            "Noir mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "LV5200514013WG",
+          "finish": "Blanc brillant",
+          "price": 209,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "50,5 × 40 cm",
+            "Blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "LV5200514013WM",
+          "finish": "Blanc mat",
+          "price": 319,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "50,5 × 40 cm",
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "LV5200514013BM",
+          "finish": "Noir mat",
+          "price": 319,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "50,5 × 40 cm",
+            "Noir mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 80
+          }
+        }
+      ],
+      "choiceAxes": [
+        "Dimension / configuration",
+        "Finition"
       ]
     },
     {
@@ -4842,6 +5436,42 @@
       "finishes": [
         "Blanc mat",
         "Colormateria"
+      ],
+      "variants": [
+        {
+          "ref": "LV312D3612WM",
+          "finish": "Blanc mat",
+          "price": 275,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Ø 36 cm",
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 64
+          }
+        },
+        {
+          "ref": "LV312D4012WM",
+          "finish": "Blanc mat",
+          "price": 297,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Ø 40 cm",
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 64
+          }
+        }
+      ],
+      "choiceAxes": [
+        "Dimension / configuration",
+        "Finition"
       ]
     },
     {
@@ -4865,6 +5495,42 @@
       "finishes": [
         "Blanc mat",
         "Colormateria"
+      ],
+      "variants": [
+        {
+          "ref": "LV311D4115WM",
+          "finish": "Blanc mat",
+          "price": 248,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Ø 41 × H 15 cm",
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 65
+          }
+        },
+        {
+          "ref": "LV311D4112WM",
+          "finish": "Blanc mat",
+          "price": 220,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Ø 41 × H 12 cm",
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 65
+          }
+        }
+      ],
+      "choiceAxes": [
+        "Dimension / configuration",
+        "Finition"
       ]
     },
     {
@@ -4887,6 +5553,117 @@
       ],
       "finishes": [
         "Blanc mat"
+      ],
+      "variants": [
+        {
+          "ref": "LV30706046101SWM",
+          "finish": "Blanc mat",
+          "price": 440,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "60 × 46 cm · 1 vasque",
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 66
+          }
+        },
+        {
+          "ref": "LV30708046101SWM",
+          "finish": "Blanc mat",
+          "price": 495,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "80 × 46 cm · 1 vasque",
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 66
+          }
+        },
+        {
+          "ref": "LV30710046101SWM",
+          "finish": "Blanc mat",
+          "price": 539,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "100 × 46 cm · 1 vasque",
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 66
+          }
+        },
+        {
+          "ref": "LV30712046101SWM",
+          "finish": "Blanc mat",
+          "price": 649,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "120 × 46 cm · 1 vasque",
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 66
+          }
+        },
+        {
+          "ref": "LV30712046102SWM",
+          "finish": "Blanc mat",
+          "price": 682,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "120 × 46 cm · 2 vasques",
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 66
+          }
+        },
+        {
+          "ref": "LV30714046102SWM",
+          "finish": "Blanc mat",
+          "price": 737,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "140 × 46 cm · 2 vasques",
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 66
+          }
+        },
+        {
+          "ref": "LV30716046102SWM",
+          "finish": "Blanc mat",
+          "price": 825,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "160 × 46 cm · 2 vasques",
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 66
+          }
+        }
+      ],
+      "choiceAxes": [
+        "Dimension / configuration",
+        "Finition"
       ]
     },
     {
@@ -4937,6 +5714,22 @@
       "finishes": [
         "Blanc mat",
         "Colormateria"
+      ],
+      "variants": [
+        {
+          "ref": "LV3060503120WM",
+          "finish": "Blanc mat",
+          "price": 495,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 62
+          }
+        }
       ]
     },
     {
@@ -5008,6 +5801,22 @@
       "installation": "Murale",
       "observations": [
         "Perçage pour robinetterie proposé par le configurateur fabricant ; référence et supplément non vérifiés."
+      ],
+      "variants": [
+        {
+          "ref": "LV3050503857WM",
+          "finish": "Blanc mat",
+          "price": 660,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 62
+          }
+        }
       ]
     },
     {
@@ -7224,6 +8033,22 @@
       "finishes": [
         "Blanc mat",
         "Colormateria"
+      ],
+      "variants": [
+        {
+          "ref": "LV318D4090WM",
+          "finish": "Blanc mat",
+          "price": 747,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 60
+          }
+        }
       ]
     },
     {
@@ -7247,6 +8072,22 @@
       "finishes": [
         "Blanc mat",
         "Colormateria"
+      ],
+      "variants": [
+        {
+          "ref": "LV3160404090WM",
+          "finish": "Blanc mat",
+          "price": 930,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 60
+          }
+        }
       ]
     },
     {
@@ -7270,6 +8111,22 @@
       "finishes": [
         "Blanc mat",
         "Colormateria"
+      ],
+      "variants": [
+        {
+          "ref": "LV3100435110WM",
+          "finish": "Blanc mat",
+          "price": 347,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 64
+          }
+        }
       ]
     },
     {
@@ -7293,6 +8150,22 @@
       "finishes": [
         "Blanc mat",
         "Colormateria"
+      ],
+      "variants": [
+        {
+          "ref": "LV309D4214WM",
+          "finish": "Blanc mat",
+          "price": 405,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 64
+          }
+        }
       ]
     },
     {
@@ -7316,6 +8189,22 @@
       "finishes": [
         "Blanc mat",
         "Colormateria"
+      ],
+      "variants": [
+        {
+          "ref": "LV320D4590WM",
+          "finish": "Blanc mat",
+          "price": 990,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 61
+          }
+        }
       ]
     },
     {
@@ -7339,6 +8228,22 @@
       "finishes": [
         "Blanc mat",
         "Colormateria"
+      ],
+      "variants": [
+        {
+          "ref": "LV3150404015WM",
+          "finish": "Blanc mat",
+          "price": 374,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 63
+          }
+        }
       ]
     },
     {
@@ -7362,6 +8267,22 @@
       "finishes": [
         "Blanc mat",
         "Colormateria"
+      ],
+      "variants": [
+        {
+          "ref": "LV314D4015WM",
+          "finish": "Blanc mat",
+          "price": 330,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 63
+          }
+        }
       ]
     },
     {
@@ -7385,6 +8306,22 @@
       "finishes": [
         "Blanc mat",
         "Colormateria"
+      ],
+      "variants": [
+        {
+          "ref": "LV3130604011WM",
+          "finish": "Blanc mat",
+          "price": 330,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 63
+          }
+        }
       ]
     },
     {
@@ -7408,6 +8345,22 @@
       "finishes": [
         "Blanc mat",
         "Colormateria"
+      ],
+      "variants": [
+        {
+          "ref": "LV3080503115WM",
+          "finish": "Blanc mat",
+          "price": 440,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 62
+          }
+        }
       ]
     },
     {
@@ -7432,6 +8385,50 @@
         "Blanc mat",
         "Noir mat",
         "Blanc brillant"
+      ],
+      "variants": [
+        {
+          "ref": "LV519D3611WG",
+          "finish": "Blanc brillant",
+          "price": 176,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 79
+          }
+        },
+        {
+          "ref": "LV519D3611WM",
+          "finish": "Blanc mat",
+          "price": 231,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 79
+          }
+        },
+        {
+          "ref": "LV519D3611BM",
+          "finish": "Noir mat",
+          "price": 231,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Noir mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 79
+          }
+        }
       ]
     },
     {
@@ -7762,6 +8759,22 @@
       ],
       "finishes": [
         "Blanc brillant"
+      ],
+      "variants": [
+        {
+          "ref": "LV532D4313WG",
+          "finish": "Blanc brillant",
+          "price": 139,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 81
+          }
+        }
       ]
     },
     {
@@ -7784,6 +8797,42 @@
       ],
       "finishes": [
         "Blanc brillant"
+      ],
+      "variants": [
+        {
+          "ref": "LV533504715WG",
+          "finish": "Blanc brillant",
+          "price": 165,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "50 × 47 cm",
+            "Blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 81
+          }
+        },
+        {
+          "ref": "LV533604715WG",
+          "finish": "Blanc brillant",
+          "price": 193,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "60 × 47 cm",
+            "Blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 81
+          }
+        }
+      ],
+      "choiceAxes": [
+        "Dimension / configuration",
+        "Finition"
       ]
     },
     {
@@ -7808,6 +8857,50 @@
         "Blanc mat",
         "Noir mat",
         "Blanc brillant"
+      ],
+      "variants": [
+        {
+          "ref": "LV5210613913WG",
+          "finish": "Blanc brillant",
+          "price": 220,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "LV5210613913WM",
+          "finish": "Blanc mat",
+          "price": 330,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "LV5210613913BM",
+          "finish": "Noir mat",
+          "price": 330,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Noir mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 80
+          }
+        }
       ]
     },
     {
@@ -7832,6 +8925,50 @@
         "Blanc mat",
         "Noir mat",
         "Blanc brillant"
+      ],
+      "variants": [
+        {
+          "ref": "LV503D4115WG",
+          "finish": "Blanc brillant",
+          "price": 165,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 79
+          }
+        },
+        {
+          "ref": "LV503D4115WM",
+          "finish": "Blanc mat",
+          "price": 253,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 79
+          }
+        },
+        {
+          "ref": "LV503D4115BM",
+          "finish": "Noir mat",
+          "price": 253,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Noir mat"
+          ],
+          "priceSource": {
+            "pdf": "BASINS_E_2026.pdf",
+            "page": 79
+          }
+        }
       ]
     },
     {

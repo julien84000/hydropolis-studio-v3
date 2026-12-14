@@ -21,7 +21,7 @@
     const v=matches[0];
     const image=safeLink(model.image,"drawings");
     const doc=(label)=>model.documents?.find(d=>d.label===label&&safeLink(d.href,"documents"))?.href||"";
-    const category={"Baignoires":"Bain","WC et bidets":"WC","Accessoires":"Accessoires"}[model.family]||null;
+    const category={"Baignoires":"Bain","Vasques":"Lavabo","WC et bidets":"WC","Accessoires":"Accessoires"}[model.family]||null;
     if(!category)return null;
     const options=(v.options||[]).filter(x=>x!==v.finish);
     const title=[model.title,...options,v.finish].filter(Boolean).join(" · ");
