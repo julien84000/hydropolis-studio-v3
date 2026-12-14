@@ -4,7 +4,7 @@
     "attendues": 142245,
     "lignes": 142245,
     "codesDistincts": 142244,
-    "auMoinsUnePreuveIndexee": 70131
+    "auMoinsUnePreuveIndexee": 70635
   },
   "diffs": [],
   "brands": {
@@ -215,12 +215,13 @@
       "withoutRef": 0,
       "photoFieldEmpty": 16082,
       "documentFieldEmpty": 16082,
-      "atLeastOneEvidence": 590,
+      "atLeastOneEvidence": 1052,
       "knownR": 0,
       "evidenceKinds": {
         "variante-code-catalogue-fabricant": 3,
-        "page-fabricant-modele": 582,
-        "plan-fabricant-modele": 8
+        "page-fabricant-modele": 1022,
+        "plan-fabricant-modele": 8,
+        "page-fabricant-code": 30
       }
     },
     "Recor": {
@@ -364,12 +365,15 @@
       "withoutRef": 0,
       "photoFieldEmpty": 12053,
       "documentFieldEmpty": 12053,
-      "atLeastOneEvidence": 8067,
+      "atLeastOneEvidence": 8109,
       "knownR": 0,
       "evidenceKinds": {
         "sitemap-fabricant-code": 668,
-        "fiche-fabricant-pdf-ouvert-code": 2,
-        "sitemap-fabricant-modele": 7399
+        "fiche-fabricant-pdf-ouvert-code": 19,
+        "sitemap-fabricant-modele": 7399,
+        "fiche-corps-propose-coherence-a-verifier": 1708,
+        "choix-corps-2-ou-3-voies-documente": 6,
+        "corps-reference-confirmee-sur-fiche-exterieure": 19
       }
     },
     "Bette": {

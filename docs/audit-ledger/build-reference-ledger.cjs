@@ -41,7 +41,8 @@ const ritPlanBase=new Set(['PR50AA211','PR50AA212']);
 const sourceDir=path.join(path.dirname(path.resolve(inventory)),'fabricant-pages');
 const take=(f)=>JSON.parse(fs.readFileSync(path.join(sourceDir,f),'utf8'));
 const zMap=take('zucchetti-product-codes.json').items;
-const zukDocs=new Set(['R96701','R96301']);
+const zTech=take('zucchetti-opened-specs.json');
+const zukDocs=new Set(['R96301',...Object.keys(zTech.bodySheets)]);
 const ritPages=take('ritmonio-product-codes.json');
 const ritCandidates=Object.fromEntries(Object.entries(ritPages).map(([k,v])=>[k,new Set(Object.keys(v.items).filter(x=>x.includes('+')).map(x=>x.split('+')[0]))]));
 
@@ -93,7 +94,13 @@ for(const {r,source} of all){
    const code=ref.toUpperCase(),base=String(r.base||'').trim().toUpperCase();
    if(Object.hasOwn(zMap,code))push(true,'sitemap-fabricant-code');
    else push(Object.hasOwn(zMap,base),'sitemap-fabricant-modele');
-   push(zukDocs.has(code),'fiche-fabricant-pdf-ouvert-code');break;
+   push(zukDocs.has(code),'fiche-fabricant-pdf-ouvert-code');
+   const pair=zTech.manufacturerPairs[base];
+   if(pair&&pair.bodies.length===1&&pair.bodies[0]===r.internalReference)push(true,'corps-reference-confirmee-sur-fiche-exterieure');
+   if(pair&&pair.bodies.length>1){r.auditCompositionAConfirmer=true;push(true,'choix-corps-2-ou-3-voies-documente');}
+   // A valid document for the proposed body does not prove that it fits every trim.
+   if(zTech.bodySheets[r.internalReference]&&(!pair||pair.bodies.length!==1))push(true,'fiche-corps-propose-coherence-a-verifier');
+   break;
   }
   case 'Catalano':push(cd.has(k),'dessin-catalogue-code');push(cse.has(k),'fiche-index-code');push(!cse.has(k)&&csa.has(k),'fiche-index-alias');break;
   case 'Coalbrook':push(cpi.has(k),'visuel-index-code');push(cpd.has(k),'document-index-code');break;

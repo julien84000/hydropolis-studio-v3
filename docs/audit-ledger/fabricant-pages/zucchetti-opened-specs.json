@@ -1,0 +1,105 @@
+{
+  "bodySheets": {
+    "R96701": {
+      "url": "https://assets.zucchettidesign.it/uploads/downloads/pdf/R96701.pdf",
+      "codeOnFirstPage": true
+    },
+    "R96702": {
+      "url": "https://assets.zucchettidesign.it/uploads/downloads/pdf/R96702.pdf",
+      "codeOnFirstPage": true
+    },
+    "R96703": {
+      "url": "https://assets.zucchettidesign.it/uploads/downloads/pdf/R96703.pdf",
+      "codeOnFirstPage": true
+    },
+    "R96704": {
+      "url": "https://assets.zucchettidesign.it/uploads/downloads/pdf/R96704.pdf",
+      "codeOnFirstPage": true
+    },
+    "R96706": {
+      "url": "https://assets.zucchettidesign.it/uploads/downloads/pdf/R96706.pdf",
+      "codeOnFirstPage": true
+    },
+    "R96710": {
+      "url": "https://assets.zucchettidesign.it/uploads/downloads/pdf/R96710.pdf",
+      "codeOnFirstPage": true
+    },
+    "R96715": {
+      "url": "https://assets.zucchettidesign.it/uploads/downloads/pdf/R96715.pdf",
+      "codeOnFirstPage": true
+    },
+    "R96716": {
+      "url": "https://assets.zucchettidesign.it/uploads/downloads/pdf/R96716.pdf",
+      "codeOnFirstPage": true
+    },
+    "R96720": {
+      "url": "https://assets.zucchettidesign.it/uploads/downloads/pdf/R96720.pdf",
+      "codeOnFirstPage": true
+    },
+    "R96725": {
+      "url": "https://assets.zucchettidesign.it/uploads/downloads/pdf/R96725.pdf",
+      "codeOnFirstPage": true
+    },
+    "R96730": {
+      "url": "https://assets.zucchettidesign.it/uploads/downloads/pdf/R96730.pdf",
+      "codeOnFirstPage": true
+    },
+    "R96731": {
+      "url": "https://assets.zucchettidesign.it/uploads/downloads/pdf/R96731.pdf",
+      "codeOnFirstPage": true
+    },
+    "R96732": {
+      "url": "https://assets.zucchettidesign.it/uploads/downloads/pdf/R96732.pdf",
+      "codeOnFirstPage": true
+    },
+    "R96733": {
+      "url": "https://assets.zucchettidesign.it/uploads/downloads/pdf/R96733.pdf",
+      "codeOnFirstPage": true
+    },
+    "R96734": {
+      "url": "https://assets.zucchettidesign.it/uploads/downloads/pdf/R96734.pdf",
+      "codeOnFirstPage": true
+    },
+    "R96735": {
+      "url": "https://assets.zucchettidesign.it/uploads/downloads/pdf/R96735.pdf",
+      "codeOnFirstPage": true
+    },
+    "R96737": {
+      "url": "https://assets.zucchettidesign.it/uploads/downloads/pdf/R96737.pdf",
+      "codeOnFirstPage": true
+    },
+    "R96738": {
+      "url": "https://assets.zucchettidesign.it/uploads/downloads/pdf/R96738.pdf",
+      "codeOnFirstPage": true
+    }
+  },
+  "unreadSizeCap": [
+    "R96770",
+    "R96771",
+    "R96772",
+    "R96773",
+    "R96774",
+    "R96775"
+  ],
+  "manufacturerPairs": {
+    "ZHO820": {
+      "bodies": [
+        "R96701"
+      ],
+      "url": "https://www.zucchettidesign.it/en/products/zho820"
+    },
+    "ZBR417": {
+      "bodies": [
+        "R96720"
+      ],
+      "url": "https://www.zucchettidesign.it/en/products/zbr417"
+    },
+    "ZAL806": {
+      "bodies": [
+        "R96734",
+        "R96735"
+      ],
+      "url": "https://www.zucchettidesign.it/en/products/zal806"
+    }
+  }
+}
