@@ -2264,17 +2264,46 @@ function launchAlpiConfigurator(initial,roomId){
 let catalogGuidedFilters=null, guidedRequest=null, guidedSource="local";
 function cancelGuidedRequest(){guidedRequest?.abort();guidedRequest=null;}
 let guidedLastRows=null, guidedLastLength=-1, guidedLastSignature="";
+let guidedTileEvidence=null, guidedTilePreferences=null;
+async function loadGuidedTileEvidence(){
+ const keys=['florim','marazzi','fioranese'];
+ const read=async pathname=>{const r=await fetch(pathname,{cache:'no-cache'});if(!r.ok)throw Error('Source catalogue indisponible');return r.json();};
+ const [gradeSets,sets]=await Promise.all([
+  Promise.allSettled(keys.map(k=>read('/'+k+'-slip-grades.json'))),
+  Promise.allSettled(keys.map(k=>read('/'+k+'-collections.json')))
+ ]);
+ const ok=x=>x.status==='fulfilled';
+ if(!gradeSets.some(ok))throw Error('Classes antidérapantes non disponibles');
+ const get=(xs,i)=>ok(xs[i])?xs[i].value:undefined;
+ return {grades:Object.assign(Object.create(null),...gradeSets.filter(ok).map(x=>x.value)),
+  manifests:{Florim:get(sets,0),CEDIT:get(sets,0),Marazzi:get(sets,1),Fioranese:get(sets,2)}};
+}
+const guidedControls=[
+ ["style","Style",false],["tone","Tone",false],["surface","Surface",false],
+ ["metal","Metal",false],["installation","Installation",false],["holes","Holes",false],
+ ["tileFormat","TileFormat",true],["tileThickness","TileThickness",true],
+ ["tileFinish","TileFinish",true],["tileR","TileR",true]
+];
 function paintCatalogGuided(rows){
  const host=$("#catalogGuidedFilters"), api=window.HydroCatalogGuided;
  if(!host||!api)return;
  host.hidden=!catalogGuidedFilters;
  if(!catalogGuidedFilters)return;
  const status=$("#catalogGuidedStatus");
- status.textContent=!catalogReady?"Chargement des catalogues…":rows.length
+ const tile=!!catalogGuidedFilters.family?.includes('Carrelage');
+ status.textContent=tile&&catalogReady
+   ? (rows.length?"Carrelage : résultats sur les critères documentés.":"Aucun carrelage confirmé pour ces critères dans les sources intégrées.")+
+      (guidedTilePreferences?.preferredVein?" Le veinage reste à confirmer sur le visuel.":"")+
+      (guidedTilePreferences?.preferredTone?" La couleur demandée sert à classer les résultats.":"")
+   : !catalogReady?"Chargement des catalogues…":rows.length
    ? (guidedSource==="groq"?"Critères interprétés avec Groq":"Recherche locale")+" · résultats issus du catalogue."
    : "Aucune référence ne correspond à tous les critères. Retire un filtre pour élargir.";
- for(const [k,id] of [["style","Style"],["tone","Tone"],["surface","Surface"]]){
+ for(const [k,id,isTile] of guidedControls){
    const select=$("#catalogGuided"+id), values=catalogGuidedFilters[k]||[];
+   select.closest("label").hidden=tile!==isTile;select.disabled=tile!==isTile;
+   if(values.length===1&&![...select.options].some(o=>o.value===values[0])){
+     const opt=new Option(values[0],values[0]);select.add(opt);
+   }
    if(values.length>1){
      let multi=select.querySelector('option[data-combined]');
      if(!multi){multi=new Option("","__combined__");multi.dataset.combined="true";select.append(multi);}
@@ -2286,13 +2315,13 @@ function paintCatalogGuided(rows){
    }
  }
  const chips=$("#catalogGuidedCriteria");
- const markup=Object.entries(catalogGuidedFilters).filter(([k])=>!["style","tone","surface"].includes(k)).map(([k,v])=>`<button type="button" data-guided-clear="${esc(k)}" aria-label="Retirer le filtre ${esc(api.labels[k])}">${esc(api.labels[k])} : ${esc(Array.isArray(v)?v.join(" ou "):euro(v))} ×</button>`).join("");
+ const markup=Object.entries(catalogGuidedFilters).filter(([k])=>!["style","tone","surface","family"].includes(k)).map(([k,v])=>`<button type="button" data-guided-clear="${esc(k)}" aria-label="Retirer le filtre ${esc(api.labels[k]||window.HydroCatalogGuidedTiles?.labels[k]||k)}">${esc(api.labels[k]||window.HydroCatalogGuidedTiles?.labels[k]||k)} : ${esc(Array.isArray(v)?v.join(" ou "):euro(v))} ×</button>`).join("");
  if(chips._guidedMarkup!==markup){chips.innerHTML=markup;chips._guidedMarkup=markup;}
 }
 function leaveCatalogGuided(){
  cancelGuidedRequest();
  if(!catalogGuidedFilters)return;
- catalogGuidedFilters=null;
+ catalogGuidedFilters=null; guidedTilePreferences=null;
  $("#catalogGuidedFilters").hidden=true;
  $("#catalogGuidedStatus").textContent="Exemples : « robinet lavabo noir mat », « mélangeur rétro laiton brossé ».";
 }
@@ -2306,11 +2335,14 @@ function renderCatalog(){
    const local=catalogGuidedFilters?[]:catalogIndex.maker(fs.manufacturer).filter(p=>filterEntries.every(([k,v])=>catalogueFieldMatches(p,k,v))&&matches(p,q));
    const merged=new Map(local.map(p=>[productKey(p),p]));
    for(const p of (catalogGuidedFilters?[]:serverSearchRows)){if(matches(p,q)&&Object.entries(fs).every(([k,v])=>catalogueFieldMatches(p,k,v))){const key=productKey(p);if(!merged.has(key))merged.set(key,p)}}
-   const guidedSignature=JSON.stringify(catalogGuidedFilters);
+   const guidedSignature=JSON.stringify([catalogGuidedFilters,guidedTilePreferences]);
    let rows;
    if(catalogGuidedFilters){
      if(guidedLastLength!==CATALOG.length||guidedLastSignature!==guidedSignature||!guidedLastRows){
-       guidedLastRows=CATALOG.filter(p=>window.HydroCatalogGuided.matches(p,catalogGuidedFilters,p=>p.manufacturer==="Treemme"&&p.internalReference?Number(p.price)+Number(p.internalPrice):catalogDisplayPrice(p)));
+       const tiles=window.HydroCatalogGuidedTiles;
+       guidedLastRows=catalogGuidedFilters.family?.includes('Carrelage')
+         ? CATALOG.filter(p=>tiles.matches(p,catalogGuidedFilters,guidedTileEvidence)).sort((a,b)=>tiles.score(b,guidedTilePreferences)-tiles.score(a,guidedTilePreferences))
+         : CATALOG.filter(p=>window.HydroCatalogGuided.matches(p,catalogGuidedFilters,p=>p.manufacturer==="Treemme"&&p.internalReference?Number(p.price)+Number(p.internalPrice):catalogDisplayPrice(p)));
        guidedLastLength=CATALOG.length;guidedLastSignature=guidedSignature;
      }
      rows=guidedLastRows;
@@ -6597,13 +6629,14 @@ async function bootstrap(){
 /* V11.45_BOOTSTRAP_DEFERRED: bootstrap is called by v1145.js after overrides */
 const guidedAPI=window.HydroCatalogGuided;
 if(guidedAPI){
- for(const [key,id] of [["style","Style"],["tone","Tone"],["surface","Surface"]]){
+ for(const [key,id,isTile] of guidedControls){
    const el=$("#catalogGuided"+id);
-   guidedAPI.choices[key].forEach(value=>el.add(new Option(value,value)));
+   (isTile?window.HydroCatalogGuidedTiles.choices[key]:guidedAPI.choices[key]).forEach(value=>el.add(new Option(value,value)));
    el.addEventListener("change",()=>{
      cancelGuidedRequest();
      if(!catalogGuidedFilters||el.value==="__combined__")return;
      if(el.value)catalogGuidedFilters[key]=[el.value];else delete catalogGuidedFilters[key];
+     if(key==="metal"&&el.value)delete catalogGuidedFilters.tone;
      renderCatalog();
    });
  }
@@ -6613,8 +6646,25 @@ if(guidedAPI){
    event.preventDefault();
    cancelGuidedRequest();
    const query=$("#catalogGuidedInput").value.trim();
-   let parsed=guidedAPI.parse(query), source="local";
-   if(query&&$("#catalogGuidedAi").checked&&navigator.onLine!==false&&!parsed.unsupported){
+   const tile=window.HydroCatalogGuidedTiles?.parse(query);
+   if(tile&&!tile.valid){
+     leaveCatalogGuided();renderCatalog();
+     $("#catalogGuidedStatus").textContent="Cette combinaison de critères carrelage n’est pas encore vérifiable. Utilise les filtres du configurateur de la marque.";
+     return;
+   }
+   if(tile){
+     const request=new AbortController();guidedRequest=request;
+     $("#catalogGuidedStatus").textContent="Vérification des formats et des finitions…";
+     try{if(!guidedTileEvidence)guidedTileEvidence=await loadGuidedTileEvidence();}
+     catch{
+       if(guidedRequest===request){leaveCatalogGuided();renderCatalog();$("#catalogGuidedStatus").textContent="Sources techniques temporairement indisponibles. Aucun résultat n’est présenté comme vérifié.";}
+       return;
+     }
+     if(guidedRequest!==request)return;
+     guidedRequest=null;
+   }
+   let parsed=tile||guidedAPI.parse(query), source="local";
+   if(!tile&&query&&$("#catalogGuidedAi").checked&&navigator.onLine!==false&&!parsed.unsupported){
      const request=new AbortController();
      guidedRequest=request;
      const timeout=setTimeout(()=>request.abort(),2600);
@@ -6625,7 +6675,9 @@ if(guidedAPI){
        if(reply.source==="groq"&&reply.status==="unsupported")parsed={valid:false,unsupported:true};
        if(reply.source==="groq"&&reply.status==="ok"){
          // Preserve independently recognized constraints, including exclusions.
-         parsed={valid:true,filters:{...reply.filters,...parsed.filters}};
+         const filters={...reply.filters,...parsed.filters};
+         if(parsed.filters.metal&&!parsed.filters.tone)delete filters.tone;
+         parsed={valid:true,filters};
          source="groq";
        }
      }catch{
@@ -6637,7 +6689,7 @@ if(guidedAPI){
    }
    if(!parsed.valid){
      leaveCatalogGuided();renderCatalog();
-     $("#catalogGuidedStatus").textContent=parsed.unsupported?"Un critère ne peut pas être vérifié ici. Vérifie les dimensions, les sorties et les options dans le configurateur.":"Pour l’instant, décris une robinetterie : par exemple « robinet lavabo noir mat ».";
+     $("#catalogGuidedStatus").textContent=parsed.unsupported?"Un critère ne peut pas être vérifié ici. Vérifie les dimensions, les sorties et les options dans le configurateur.":"Cette demande n’est pas encore prise en charge par la recherche guidée. Tu peux toujours utiliser le catalogue ou le configurateur de la marque.";
      return;
    }
    $("#searchInput").value="";
@@ -6645,6 +6697,7 @@ if(guidedAPI){
    updateDependentFilters(true,true,true);
    clearTimeout(serverSearchTimer);
    guidedSource=source;
+   guidedTilePreferences=tile?{preferredTone:tile.preferredTone,preferredVein:tile.preferredVein}:null;
    catalogGuidedFilters=parsed.filters;
    renderCatalog();
  });

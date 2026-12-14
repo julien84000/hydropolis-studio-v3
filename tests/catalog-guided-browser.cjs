@@ -21,6 +21,18 @@ let browser;
   await p.evaluate(()=>showView('catalog'));
   const input=p.locator('#catalogGuidedInput');
   assert.ok(await input.isVisible());
+  await input.fill('marbre 120 x 120 cm R10 plutôt vert');
+  await input.press('Enter');
+  await p.waitForFunction(()=>document.querySelector('#catalogGuidedStatus').textContent.includes('couleur demandée'),{}, {timeout:8000}).catch(async e=>{console.error(await p.locator('#catalogGuidedStatus').innerText(),errors);throw e;});
+  assert.match(await p.locator('button[data-guided-clear="tileFormat"]').innerText(),/120 × 120/);
+  assert.match(await p.locator('button[data-guided-clear="tileR"]').innerText(),/R10/);
+  assert.equal(await p.locator('#catalogGuidedStyle').isVisible(),false);
+  assert.equal(await p.locator('#catalogGuidedTileFormat').inputValue(),'120 × 120 cm');
+  assert.equal(await p.locator('#catalogGuidedTileR').inputValue(),'R10');
+  await p.locator('#catalogGuidedTileR').selectOption('R11');
+  assert.match(await p.locator('button[data-guided-clear="tileR"]').innerText(),/R11/);
+  assert.equal(await p.locator('#catalogGuidedTileFormat').inputValue(),'120 × 120 cm');
+
   await input.fill('Un mitigeur mural rétro, doré mais pas brillant');
   await input.press('Enter');
   await p.locator('#results .v11-product-card').first().waitFor();
@@ -32,6 +44,12 @@ let browser;
   assert.doesNotMatch((await p.locator('#results article .meta').allTextContents()).join(' '),/poli|brillant/i);
   await p.locator('#catalogGuidedSurface').selectOption('Brossé');
   assert.equal(await p.locator('#catalogGuidedSurface').inputValue(),'Brossé');
+  assert.equal(await p.locator('#catalogGuidedTileR').isVisible(),false);
+  await p.locator('#catalogGuidedMetal').selectOption('Laiton');
+  assert.equal(await p.locator('#catalogGuidedTone').inputValue(),'');
+  await p.locator('#catalogGuidedHoles').selectOption('3 trous');
+  assert.match(await p.locator('button[data-guided-clear="holes"]').innerText(),/3 trous/);
+
   await p.route('**/api/catalog/interpret',route=>{
    assert.deepEqual(route.request().postDataJSON(),{query:'Un robinet lavabo avec le style des années 30'});
    return route.fulfill({json:{source:'groq',status:'ok',filters:{style:['Rétro']}}});

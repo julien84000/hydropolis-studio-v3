@@ -48,3 +48,21 @@ test('les détails et styles sourcés ne sont pas assimilés à la finition',()=
  assert.deepEqual(api.parse('robinet moleté').filters.detail,['Moleté']);
  assert.equal(api.parse('mitigeur laiton massif').unsupported,true);
 });
+
+test('Ten Ten apparaît en style industriel sans déduire une finition ou un percement',()=>{
+ const api=require('../public/catalog-guided');
+ const row=require('../public/catalog_lefroy_brooks.json').find(p=>p.reference==='TH1044CP');
+ assert.ok(row);
+ assert.equal(api.matches(row,{style:['Industriel']},()=>10),true);
+ assert.equal(api.matches(row,{style:['Industriel'],tone:['Doré']},()=>10),false);
+ assert.equal(api.matches(row,{style:['Industriel'],holes:['3 trous']},()=>10),false);
+});
+
+test('une finition laiton brossé exclut l’or et le bronze brossés',()=>{
+ const api=require('../public/catalog-guided.js');
+ const q=api.parse('mitigeur mural 3 trous en laiton brossé');
+ assert.deepEqual(q.filters.metal,['Laiton']);
+ assert.equal(q.filters.tone,undefined);
+ const p={manufacturer:'Hotbath',collection:'Guy',category:'Robinetterie',designation:'mitigeur mural 3 trous'};
+ for(const [finish,want] of [['Laiton brossé',true],['Or brossé',false],['Tuscan Bronze brossé',false],['Laiton poli',false]])assert.equal(api.matches({...p,finish},q.filters),want,finish);
+});

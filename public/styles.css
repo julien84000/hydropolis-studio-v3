@@ -3616,3 +3616,5 @@ main{background:transparent}
 /* Keep the pilot opt-in next to its caption, not at full search-input width. */
 .catalog-guided-form label:has(> #catalogGuidedAi){display:flex;align-items:center;gap:7px;margin-top:8px;cursor:pointer}
 .catalog-guided-form #catalogGuidedAi{width:auto;min-width:0;height:auto;margin:0;padding:0;flex:0 0 auto;accent-color:#91703c}
+
+.catalog-guided-filters label[hidden] { display: none; }

@@ -224,17 +224,24 @@
       <button class="btn ghost" id="newRoomQuick">+ Nouvelle pièce</button>
     </div>
     <section class="catalog-guided" aria-labelledby="guidedCatalogTitle">
-      <h3 id="guidedCatalogTitle">Trouver une robinetterie</h3>
+      <h3 id="guidedCatalogTitle">Recherche guidée du catalogue</h3>
       <form id="catalogGuidedForm" class="catalog-guided-form">
         <label for="catalogGuidedInput" class="eyebrow">Décris ce que tu cherches</label>
         <div><input id="catalogGuidedInput" type="search" maxlength="220" placeholder="Un mitigeur mural rétro, doré mais pas brillant"><button class="btn primary" type="submit">Rechercher</button></div>
       <label><input id="catalogGuidedAi" type="checkbox"> Aide IA (Groq). Ne saisis aucune donnée client.</label>
       </form>
-      <p class="catalog-guided-note" id="catalogGuidedStatus" role="status">Exemples : « robinet lavabo noir mat », « mélangeur rétro laiton brossé ».</p>
+      <p class="catalog-guided-note" id="catalogGuidedStatus" role="status">Exemples : « robinet lavabo noir mat », « marbre 120 × 120 cm R10 plutôt vert ».</p>
       <div id="catalogGuidedFilters" class="catalog-guided-filters" hidden>
         <label>Style<select id="catalogGuidedStyle"><option value="">Tous les styles</option></select></label>
         <label>Teinte<select id="catalogGuidedTone"><option value="">Toutes les teintes</option></select></label>
         <label>Aspect<select id="catalogGuidedSurface"><option value="">Tous les aspects</option></select></label>
+        <label hidden>Finition nommée<select disabled id="catalogGuidedMetal"><option value="">Toutes les finitions</option></select></label>
+        <label hidden>Position<select disabled id="catalogGuidedInstallation"><option value="">Toutes les positions</option></select></label>
+        <label hidden>Percements<select disabled id="catalogGuidedHoles"><option value="">Tous les percements</option></select></label>
+        <label hidden>Format<select disabled id="catalogGuidedTileFormat"><option value="">Tous les formats</option></select></label>
+        <label hidden>Épaisseur<select disabled id="catalogGuidedTileThickness"><option value="">Toutes les épaisseurs</option></select></label>
+        <label hidden>Finition<select disabled id="catalogGuidedTileFinish"><option value="">Toutes les finitions</option></select></label>
+        <label hidden>Antidérapance<select disabled id="catalogGuidedTileR"><option value="">Toutes les classes</option></select></label>
         <button class="btn ghost" type="button" id="catalogGuidedReset">Revenir au catalogue</button>
         <div id="catalogGuidedCriteria" aria-label="Autres filtres détectés"></div>
       </div>
@@ -450,6 +457,7 @@
 <script src="/runtime-config.js"></script>
 <script src="catalog-index.js?v=__APP_VERSION__"></script>
 <script src="catalog-guided.js?v=__APP_VERSION__"></script>
+<script src="catalog-guided-tiles.js?v=__APP_VERSION__"></script>
 <script src="rough-in.js?v=__APP_VERSION__"></script>
 <script src="official-media.js?v=__APP_VERSION__"></script>
 <script src="sbordoni-documents.js?v=__APP_VERSION__"></script>

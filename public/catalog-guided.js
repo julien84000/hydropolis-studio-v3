@@ -9,13 +9,14 @@
   mounting:{Encastré:/\b(encastr\w*|concealed|built in)\b/,Apparent:/\b(apparent\w*|exposed)\b/},
   type:{Mitigeur:/\b(mitigeurs?|single lever|monocommande|one handle)\b/,Mélangeur:/\b(melangeurs?|two handles?)\b/,Thermostatique:/\b(thermostati\w*|thermostatic)\b/},
   tone:{Doré:/\b(dor\w*|gold|laiton|brass|or|champagne)\b/,Chrome:/\b(chrom\w*|chrome)\b/,Nickel:/\b(nickel)\b/,Inox:/\b(inox\w*|stainless steel)\b/,Bronze:/\b(bronze)\b/,Cuivre:/\b(cuivre\w*|copper)\b/,Noir:/\b(noir\w*|black)\b/,Blanc:/\b(blanc\w*|white)\b/},
+  metal:{Laiton:/\b(laiton|brass|ottone)\b/,Or:/\b(or|gold|oro)\b/},
   surface:{Brossé:/\b(bross\w*|brushed|spazzolat\w*)\b/,Mat:/\b(mat|mate|mats|mattes?|opaco)\b/,Poli:/\b(poli\w*|polished|brillan\w*|shiny|glossy)\b/,Patiné:/\b(patin\w*|vieilli\w*|antiqu\w*|aged)\b/},
   style:{Classique:/\b(classique|classic|croisillons?)\b/,Rétro:/\b(retro|vintage|art deco)\b/,'Contemporain doux':/\b(contemporain doux|contemporain|arrondi\w*)\b/,Minimaliste:/\b(minimaliste|minimal|epure\w*)\b/,Industriel:/\b(industriel\w*|industrial)\b/,Transitionnel:/\b(transitionnel\w*|transitional)\b/},
   detail:{Moleté:/\b(molet\w*|knurl\w*)\b/,Croisillon:/\b(croisillon\w*|crossbar|cross bar|crosshead)\b/,Rainuré:/\b(rainur\w*|cannel\w*|fluted|grooved)\b/}
  };
- const labels={usage:'Usage',installation:'Position',mounting:'Pose',type:'Type',tone:'Teinte',surface:'Aspect',style:'Style',detail:'Détail',holes:'Percements',outlets:'Sorties',budget:'Prix public HT max.',brand:'Marque'};
+ const labels={usage:'Usage',installation:'Position',mounting:'Pose',type:'Type',tone:'Teinte',metal:'Finition nommée',surface:'Aspect',style:'Style',detail:'Détail',holes:'Percements',outlets:'Sorties',budget:'Prix public HT max.',brand:'Marque'};
  const collections={
-  'lefroy brooks':{classic:['Classique','Rétro'],'belle aire':['Classique','Rétro'],mackintosh:['Rétro'],fifth:['Rétro'],xo:['Minimaliste']},
+  'lefroy brooks':{classic:['Classique','Rétro'],'belle aire':['Classique','Rétro'],mackintosh:['Rétro'],'ten ten':['Industriel'],fifth:['Rétro'],xo:['Minimaliste']},
   dornbracht:{madison:['Classique','Rétro'],tara:['Classique'],mem:['Minimaliste'],meta:['Minimaliste'],vaia:['Contemporain doux','Transitionnel']},
   coalbrook:{bank:['Classique','Rétro','Industriel'],bay:['Contemporain doux'],decca:['Industriel'],domo:['Minimaliste']},
   hotbath:{chap:['Classique','Rétro'],archie:['Minimaliste'],'cobber x':['Industriel']},
@@ -40,6 +41,8 @@
   for(const [key,re] of Object.entries(rules)){
    const v=values(q,re);if(v.length)f[key]=v;
   }
+  if(f.metal?.length===1)delete f.tone;
+  if(/\b(pas|non|sans)\s+(?:laiton|brass|or|gold)\b/.test(q))return {filters:{},valid:false,unsupported:true};
   if(/\b(pas|non|sans)\s+(trop\s+)?(brillant\w*|poli\w*)\b/.test(q))f.surface=['Brossé','Mat'];
   if(/\b(pas|non|sans)\s+(trop\s+)?(encastr\w*|apparent\w*|noir\w*|chrome\w*|dor\w*|bross\w*|mat)\b/.test(q))return {filters:{},valid:false};
   const b=q.match(/(?:moins de|jusqu a|max(?:imum)?|budget(?: de)?|sous)\s*(\d{1,5}(?:[.,]\d{1,2})?)\s*(?:€|eur\b|euros?\b)/);
@@ -73,7 +76,7 @@
   }));
   const detail=values(d,rules.detail);
   if(maker==='coalbrook'&&collection==='bank'&&!detail.includes('Croisillon'))detail.push('Croisillon');
-  const result={...technicalCounts,detail,usage:values(cat||d,rules.usage),installation:values(d,rules.installation),mounting:values(d,rules.mounting),type:values(d,rules.type),tone:values(term,rules.tone),surface:values(term,rules.surface),style,brand:[p.manufacturer]};
+  const result={...technicalCounts,detail,usage:values(cat||d,rules.usage),installation:values(d,rules.installation),mounting:values(d,rules.mounting),type:values(d,rules.type),tone:values(term,rules.tone),metal:values(term,rules.metal),surface:values(term,rules.surface),style,brand:[p.manufacturer]};
   cache.set(p,result);return result;
  }
  function matches(p,filters,priceFn){
