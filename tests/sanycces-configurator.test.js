@@ -2,7 +2,7 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const catalogue = require("../public/sanycces-catalogue.json");
-const { filter, safeLink } = require("../public/sanycces-configurator.js");
+const { filter, safeLink, matchingVariants } = require("../public/sanycces-configurator.js");
 const { readSanyccesPurchaseTerms, computeSanyccesPurchase } = require("../sanycces-purchase-server.js");
 
 test("unique manufacturer model IDs; source and document origins are restricted", () => {
@@ -41,4 +41,16 @@ test("unknown commercial terms yield unknown results, not zero shipping", () => 
   assert.deepEqual(computeSanyccesPurchase(400, {...terms,thresholdBasis:"net"}), { net: 300, freight: 0 });
   assert.deepEqual(computeSanyccesPurchase(399.98, {...terms,thresholdBasis:"net"}), { net: 299.99, freight: null });
   assert.deepEqual(computeSanyccesPurchase(399.98, {...terms,thresholdBasis:"net",belowThresholdShipping:8}), { net: 299.99, freight: 8 });
+});
+
+test("configuration selects exact Sanycces variant rather than a synthetic reference", () => {
+  const { models } = catalogue;
+  const noa=models.find(r=>r.id==="noa_bathtub");
+  const m=matchingVariants(noa.variants,["Ø 190 cm","Avec tablier","Elegance"]);
+  assert.deepEqual(m.map(x=>[x.ref,x.price]),[["BN155D190EF",9233]]);
+  assert.equal(matchingVariants(noa.variants,["Ø 170 cm"]).length,0);
+  const a=models.find(r=>r.id==="arc-angolo_bathtub");
+  assert.deepEqual(matchingVariants(a.variants,["Droite","Blanc brillant"]).map(x=>x.ref),["BN158160075DWG"]);
+  assert.ok(a.officialConfigurator.includes("Arc-angolo"));
+  assert.ok(filter(models,"","Robinetterie","","Inox").length>0);
 });
