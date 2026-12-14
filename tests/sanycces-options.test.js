@@ -59,3 +59,22 @@ test("live app entry adds one grouped commit preserving links and thumbnails",()
  assert.throws(()=>run(rows,room.id,"p1"),/Aucun article ajouté/);
  assert.equal(calls.length,1);
 });
+
+
+test("Calma needs exactly one verified support; exposed waste needs black feet",()=>{
+ const data=require("../public/sanycces-options/calma-options.json");
+ const m=require("../public/sanycces-catalogue.json").models.find(x=>x.id==="calma");
+ assert.ok(options.validateTable(m,data));
+ assert.equal(data.rows.length,15);
+ assert.equal(data.source.page,58);
+ assert.deepEqual(data.source.printedPages,[114,115]);
+ const basin="BN154170080WG", feet="PIBN154170080BM", waste="BNACC154";
+ assert.throws(()=>options.composition(m,data,{basin}),/socle ou les pieds obligatoires/);
+ assert.throws(()=>options.composition(m,data,{basin,pedestal:"ZOBN154170080WG",accessories:[waste]}),/compatible/);
+ assert.throws(()=>options.composition(m,data,{basin,pedestal:"ZOBN154170080WGRAL"}),/Précisez le RAL/);
+ const rec=options.composition(m,data,{basin,pedestal:feet,accessories:[waste]});
+ assert.deepEqual(rec.map(x=>[x.reference,x.price]),[[basin,2888],[feet,715],[waste,165]]);
+ assert.equal(rec.reduce((sum,x)=>sum+x.price,0),3768);
+ assert.equal(rec[0].category,"Bain");
+ for(const r of rec){assert.ok(options.thumbnail(r.image));assert.ok(r.sanyccesComposition.thumbnailSource.startsWith("https://sanycces.es/"));}
+});
