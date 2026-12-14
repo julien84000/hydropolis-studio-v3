@@ -1,0 +1,111 @@
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.HydroCieloConfigurator=api;})(typeof window==='undefined'?null:window,function(){
+ 'use strict';
+ const groups=[
+  ['Vasques',[[2,'À poser'],[1,'Suspendues'],[4,'Semi-encastrées et sous plan'],[11,'Sur pied'],[15,'Avec meuble ou structure']]],
+  ['Meubles',[[20,'Meubles avec vasque']]],
+  ['WC et bidets',[[10,'À poser'],[9,'Suspendus'],[12,'WC monobloc'],[6,'Urinoirs suspendus']]],
+  ['Baignoires et receveurs',[[17,'Receveurs de douche'],[8,'Baignoires îlot']]],
+  ['Miroirs',[[21,'Avec rangement'],[22,'Sans rangement']]],
+  ['Accessoires',[[24,'Porte-serviettes et accessoires'],[25,'Sacs'],[16,'Paniers'],[23,'Poufs et rangements']]]
+ ];
+ const clean=s=>String(s??'').trim();
+ const norm=s=>clean(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const official=(s,kind)=>{
+  try{
+   const u=new URL(s);
+   if(u.protocol!=='https:'||u.port||u.username||u.password)return '';
+   if(kind==='image')return u.hostname==='img.ceramicacielo.it'&&/^\/prodotti\//.test(u.pathname)&&/\.(?:webp|jpg|jpeg|png)$/i.test(u.pathname)?u.href:'';
+   if(kind==='pdf')return u.hostname==='img.ceramicacielo.it'&&/^\/prodotti-pdf\//.test(u.pathname)&&/\.pdf$/i.test(u.pathname)?u.href:'';
+   return u.hostname==='www.ceramicacielo.it'?u.href:'';
+  }catch{return '';}
+ };
+ function pid(s){const u=official(s);return u?new URL(u).pathname.match(/\/(\d+)\/?$/)?.[1]||'':'';}
+ function exactDoc(u,ref){const s=official(u,'pdf');return s&&decodeURIComponent(new URL(s).pathname.split('/').pop()).toUpperCase()===ref.toUpperCase()+'.PDF'?s:'';}
+ function visualSeed(data, cardsByType={}){
+  const types=new Map((data.types||[]).filter(t=>Number.isInteger(t.id)&&official(t.url)).map(t=>[t.id,{...t,image:official(t.image,'image')}]));
+  const collections=(data.collections||[]).filter(c=>official(c.url)&&clean(c.label)).map(c=>({...c,image:official(c.image,'image'),id:pid(c.url)}));
+  const evidence=new Map((data.shuiComfort?.codeEvidence||[]).filter(e=>pid(e.url)&&Array.isArray(e.refs)).map(e=>[pid(e.url),e]));
+  const srcCollection=pid(data.shuiComfort?.source),rows=new Map();
+  function add(p,type,collectionId){
+   const id=pid(p.url);if(!id)return;
+   const e=evidence.get(id), refs=(e?.refs||[]).filter(r=>/^[-A-Z0-9]{2,30}$/.test(r));
+   const docs=[...new Set(refs.flatMap(ref=>(e?.docs||[]).map(u=>exactDoc(u,ref)).filter(Boolean)))];
+   const existing=rows.get(id);
+   if(existing){
+    if(type!==null&&!existing.typeIds.includes(type))existing.typeIds.push(type);
+    if(collectionId&&!existing.collectionIds.includes(collectionId))existing.collectionIds.push(collectionId);
+    return;
+   }
+   rows.set(id,{id,refs,label:p.label,collectionIds:collectionId?[collectionId]:[],typeIds:type!==null?[type]:[],url:official(e?.fr)||official(p.url),image:official(p.image,'image'),docs,
+    gallery:(e?.galleries||[]).filter(x=>official(x.url,'image')).map(x=>({url:official(x.url,'image'),caption:clean(x.caption)}))});
+  }
+  for(const t of cardsByType.types||[]){
+   if(!types.has(t.id))continue;
+   for(const p of t.cards||[]){
+    const groups=p.listedCollection?collections.filter(x=>norm(x.label)===norm(p.listedCollection)):[];
+    add(p,t.id,groups.length===1?groups[0].id:null);
+   }
+  }
+  for(const p of data.shuiComfort?.cards||[]){
+   const kind=[...types.values()].find(x=>p.url.startsWith(x.url+'/'));
+   add(p,kind?.id??null,srcCollection);
+  }
+  return {types,collections,rows:[...rows.values()]};
+ }
+ const el=(tag,label='',cls='')=>{const x=document.createElement(tag);if(label)x.textContent=label;if(cls)x.className=cls;return x;};
+ function visual(url,name){const s=official(url,'image');if(!s)return el('span','Visuel à vérifier','cielo-no-image');const im=el('img');im.alt=name;im.loading='lazy';im.src=s;im.addEventListener('error',()=>im.replaceWith(el('span','Visuel à vérifier','cielo-no-image')),{once:true});return im;}
+ function link(url,label,kind){const u=official(url,kind);if(!u)return null;const a=el('a',label);a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a;}
+ function open(data,cardsByType){
+  document.querySelector('#cielo-configurator')?.close();
+  const api=visualSeed(data,cardsByType),d=el('dialog','','cielo-catalogue');d.id='cielo-configurator';d.setAttribute('aria-labelledby','cielo-title');
+  const top=el('header','','cielo-header'),title=el('h2','Catalogue Ceramica Cielo'),close=el('button','Fermer');title.id='cielo-title';
+  close.type='button';close.onclick=()=>d.close();top.append(title,close);d.append(top);
+  const modes=el('div','','cielo-modes'),byCollection=el('button','Par collection'),byType=el('button','Par type de produit');
+  byCollection.type=byType.type='button';modes.append(byCollection,byType);d.append(modes);
+  const search=el('input');search.type='search';search.placeholder='Collection, type, modèle ou référence';search.setAttribute('aria-label','Rechercher chez Cielo');
+  const status=el('p');status.setAttribute('role','status');
+  const body=el('div');d.append(search,status,body);let mode='collections',group=null,product=null;
+  function refresh(){
+   body.replaceChildren();const q=norm(search.value);
+   byCollection.setAttribute('aria-pressed',String(mode==='collections'));byType.setAttribute('aria-pressed',String(mode==='types'));
+   if(group){
+    const back=el('button',product?'Retour aux modèles':'Retour au catalogue');back.type='button';back.onclick=()=>{if(product)product=null;else group=null;refresh();};body.append(back);
+    if(product){
+     body.append(el('h3',product.label));
+     if(product.refs.length)body.append(el('p','Référence fabricant : '+product.refs.join(' · ')));
+     const gallery=el('div','','cielo-gallery'),pictures=product.gallery.length?product.gallery:[{url:product.image,caption:''}];
+     for(const p of pictures){const fig=el('figure');fig.append(visual(p.url,p.caption||product.label));if(p.caption)fig.append(el('figcaption',p.caption));gallery.append(fig);}
+     body.append(gallery);
+     const own=link(product.url,'Voir la fiche fabricant');if(own)body.append(own);
+     for(const u of product.docs){const doc=link(u,'Fiche technique · '+new URL(u).pathname.split('/').pop().replace(/\.pdf$/i,''),'pdf');if(doc)body.append(doc);}
+     status.textContent='Tarif non importé · consultation uniquement.';
+     return;
+    }
+    const rows=api.rows.filter(p=>mode==='collections'?p.collectionIds.includes(group.id):p.typeIds.includes(group.id)).filter(p=>!q||norm(p.label+' '+p.refs.join(' ')).includes(q));
+    body.append(el('h3',group.label));
+    const a=link(group.url,'Voir la gamme complète chez Cielo');if(a)body.append(a);
+    status.textContent=rows.length?rows.length+' modèles documentés dans cet aperçu · tarifs en attente.':'Les modèles de cette rubrique restent à importer.';
+    const grid=el('div','','cielo-grid');body.append(grid);
+    for(const p of rows)grid.append(card(p,()=>{product=p;refresh();}));
+    return;
+   }
+   status.textContent='Galeries fabricant. Les prix et l’ajout au devis ne sont pas activés.';
+   const select=c=>{group=c;product=null;search.value='';refresh();};
+   if(mode==='collections'){
+    const grid=el('div','','cielo-grid');body.append(grid);
+    for(const c of api.collections.filter(c=>!q||norm(c.label).includes(q)))grid.append(card(c,()=>select(c)));
+   }else for(const [label,items] of groups){
+    const visible=items.filter(([id,name])=>api.types.has(id)&&(!q||norm(label+' '+name).includes(q)));
+    if(!visible.length)continue;
+    body.append(el('h3',label));const grid=el('div','','cielo-grid');body.append(grid);
+    for(const [id,name] of visible){const t={...api.types.get(id),label:name};grid.append(card(t,()=>select(t)));}
+   }
+  }
+  function card(item,action){const b=el('button','','cielo-card');b.type='button';b.append(visual(item.image,""),el('strong',item.label));b.onclick=action;return b;}
+  function change(m){mode=m;group=product=null;refresh();}
+  byCollection.onclick=()=>change('collections');byType.onclick=()=>change('types');search.oninput=refresh;
+  d.addEventListener('close',()=>d.remove(),{once:true});document.body.append(d);d.showModal();refresh();
+  return d;
+ }
+ return {open,visualSeed,official,pid,exactDoc,groups};
+});

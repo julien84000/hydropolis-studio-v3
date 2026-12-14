@@ -1,0 +1,2526 @@
+{
+  "source": "https://www.ceramicacielo.it/en/collections",
+  "scope": "Navigation officielle par type. Les identifiants sont des pages, pas des SKU tarifaires.",
+  "counts": {
+    "types": 18,
+    "cards": 336,
+    "distinctPages": 308,
+    "cardsWithoutImage": 0
+  },
+  "types": [
+    {
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins",
+      "id": 2,
+      "label": "on-top washbasins",
+      "fetched": true,
+      "cards": [
+        {
+          "pageId": 343,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/itaca+oval+washbasin/343",
+          "image": "https://img.ceramicacielo.it/prodotti/20250225-7832-lavabo-ovaleappoggio.webp",
+          "label": "Itaca oval washbasin",
+          "listedCollection": "Itaca"
+        },
+        {
+          "pageId": 368,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/kanto+washbasin/368",
+          "image": "https://img.ceramicacielo.it/prodotti/20241002-7727-kanto_lavabo_sosp.webp",
+          "label": "Kanto washbasin",
+          "listedCollection": "Kanto"
+        },
+        {
+          "pageId": 359,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/otis+oval+washbasin+with+one+hole/359",
+          "image": "https://img.ceramicacielo.it/prodotti/20241128-7812-otis_lavabo_sosp-.webp",
+          "label": "Otis oval washbasin with one hole",
+          "listedCollection": "Otis"
+        },
+        {
+          "pageId": 329,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/marcel+washbasin/329",
+          "image": "https://img.ceramicacielo.it/prodotti/20230913-7217-marcel_sospeso.webp",
+          "label": "Marcel washbasin",
+          "listedCollection": "Marcel"
+        },
+        {
+          "pageId": 326,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/plinio+85+washbasin/326",
+          "image": "https://img.ceramicacielo.it/prodotti/20230913-7209-lavabo85.webp",
+          "label": "Plinio 85 washbasin",
+          "listedCollection": "Plinio"
+        },
+        {
+          "pageId": 327,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/plinio+115+washbasin/327",
+          "image": "https://img.ceramicacielo.it/prodotti/20230913-7211-lavabo115.webp",
+          "label": "Plinio 115 washbasin",
+          "listedCollection": "Plinio"
+        },
+        {
+          "pageId": 328,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/plinio+140+washbasin/328",
+          "image": "https://img.ceramicacielo.it/prodotti/20230913-7214-lavabo140.webp",
+          "label": "Plinio 140 washbasin",
+          "listedCollection": "Plinio"
+        },
+        {
+          "pageId": 330,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/narciso+mini+washbasin/330",
+          "image": "https://img.ceramicacielo.it/prodotti/20230914-7220-lavabo_mini_appoggio_sx.webp",
+          "label": "Narciso Mini washbasin",
+          "listedCollection": "I Narcisi"
+        },
+        {
+          "pageId": 331,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/narciso+doppio+washbasin/331",
+          "image": "https://img.ceramicacielo.it/prodotti/20230914-7224-lavabo_narcisodoppio.webp",
+          "label": "Narciso Doppio washbasin",
+          "listedCollection": "I Narcisi"
+        },
+        {
+          "pageId": 284,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/round+washbasin/284",
+          "image": "https://img.ceramicacielo.it/prodotti/20230329-6013-lavabotondo.webp",
+          "label": "Round washbasin",
+          "listedCollection": "Theo"
+        },
+        {
+          "pageId": 285,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/oval+washbasin/285",
+          "image": "https://img.ceramicacielo.it/prodotti/20230329-6020-lavabo-ovale.webp",
+          "label": "Oval washbasin",
+          "listedCollection": "Theo"
+        },
+        {
+          "pageId": 265,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/round+on+top+bowl+catino+45/265",
+          "image": "https://img.ceramicacielo.it/prodotti/20230203-5304-bacinella_tonda.webp",
+          "label": "Round on top bowl Catino 45",
+          "listedCollection": "I Catini"
+        },
+        {
+          "pageId": 264,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/oval+on+top+bowl+catino+55/264",
+          "image": "https://img.ceramicacielo.it/prodotti/20230203-5305-bacinella_ovale55.webp",
+          "label": "Oval on top bowl Catino 55",
+          "listedCollection": "I Catini"
+        },
+        {
+          "pageId": 266,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/oval+on+top+bowl+catino+65/266",
+          "image": "https://img.ceramicacielo.it/prodotti/20230203-5306-bacinella_ovale65.webp",
+          "label": "Oval on top bowl Catino 65",
+          "listedCollection": "I Catini"
+        },
+        {
+          "pageId": 380,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/tiberino+round+washbasin+with+one+hole/380",
+          "image": "https://img.ceramicacielo.it/prodotti/20250626-7883-tiberino_new_lavabo.webp",
+          "label": "Tiberino round washbasin with one hole",
+          "listedCollection": "Arcadia"
+        },
+        {
+          "pageId": 293,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/round+washbasin+with+one+hole/293",
+          "image": "https://img.ceramicacielo.it/prodotti/20230329-6067-lplat.webp",
+          "label": "Round washbasin with one hole",
+          "listedCollection": "Les Petites"
+        },
+        {
+          "pageId": 324,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/tino+mini+on+top+bowl/324",
+          "image": "https://img.ceramicacielo.it/prodotti/20230613-6971-tino-mini.webp",
+          "label": "Tino Mini on top bowl",
+          "listedCollection": "Les Petites"
+        },
+        {
+          "pageId": 294,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/square+washbasin+with+one+hole/294",
+          "image": "https://img.ceramicacielo.it/prodotti/20230329-6074-lplaq.webp",
+          "label": "Square washbasin with one hole",
+          "listedCollection": "Les Petites"
+        },
+        {
+          "pageId": 295,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/oval+washbasin+with+one+hole/295",
+          "image": "https://img.ceramicacielo.it/prodotti/20230329-6080-ovale-appoggio.webp",
+          "label": "Oval washbasin with one hole",
+          "listedCollection": "Les Petites"
+        },
+        {
+          "pageId": 296,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/rectangular+washbasin+with+one+hole/296",
+          "image": "https://img.ceramicacielo.it/prodotti/20230329-6084-rett-appoggio.webp",
+          "label": "Rectangular washbasin with one hole",
+          "listedCollection": "Les Petites"
+        },
+        {
+          "pageId": 297,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/square+35+washbasin+with+one+hole/297",
+          "image": "https://img.ceramicacielo.it/prodotti/20230329-6088-quad-35-appoggio.webp",
+          "label": "Square 35 washbasin with one hole",
+          "listedCollection": "Les Petites"
+        },
+        {
+          "pageId": 298,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/oval+46+washbasin+with+one+hole/298",
+          "image": "https://img.ceramicacielo.it/prodotti/20230329-6093-sosp-ovale-46.webp",
+          "label": "Oval 46 washbasin with one hole",
+          "listedCollection": "Les Petites"
+        },
+        {
+          "pageId": 299,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/oval+60+washbasin+with+one+hole/299",
+          "image": "https://img.ceramicacielo.it/prodotti/20230329-6097-sosp-ovale-60.webp",
+          "label": "Oval 60 washbasin with one hole",
+          "listedCollection": "Les Petites"
+        },
+        {
+          "pageId": 63,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/minimo+round+washbasin/63",
+          "image": "https://img.ceramicacielo.it/prodotti/20230220-5586-milat.webp",
+          "label": "Minimo round washbasin",
+          "listedCollection": "Shui Comfort"
+        },
+        {
+          "pageId": 82,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/shui+on+top+bowl+without+overflow+%C3%B840/82",
+          "image": "https://img.ceramicacielo.it/prodotti/20230220-5605-shui40.webp",
+          "label": "Shui on top bowl without overflow ø40",
+          "listedCollection": "Shui Comfort"
+        },
+        {
+          "pageId": 64,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/minimo+square+washbasin/64",
+          "image": "https://img.ceramicacielo.it/prodotti/20230220-5587-milaq.webp",
+          "label": "Minimo square washbasin",
+          "listedCollection": "Shui Comfort"
+        },
+        {
+          "pageId": 83,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/on+top+bowl+without+overflow+%C3%B845/83",
+          "image": "https://img.ceramicacielo.it/prodotti/20230220-5607-shui45.webp",
+          "label": "On top bowl without overflow ø45",
+          "listedCollection": "Shui Comfort"
+        },
+        {
+          "pageId": 62,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/shui+comfort+round+washbasin+40/62",
+          "image": "https://img.ceramicacielo.it/prodotti/20230220-5588-shcolat40.webp",
+          "label": "Shui Comfort round washbasin 40",
+          "listedCollection": "Shui Comfort"
+        },
+        {
+          "pageId": 81,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/on+top+bowl+with+overflow/81",
+          "image": "https://img.ceramicacielo.it/prodotti/20230220-5608-shuiforo.webp",
+          "label": "On top bowl with overflow",
+          "listedCollection": "Shui Comfort"
+        },
+        {
+          "pageId": 61,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/shui+comfort+oval+washbasin+60+x+38/61",
+          "image": "https://img.ceramicacielo.it/prodotti/20230220-5589-shcolao60.webp",
+          "label": "Shui Comfort oval washbasin 60 x 38",
+          "listedCollection": "Shui Comfort"
+        },
+        {
+          "pageId": 60,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/shui+comfort+square+washbasin+40/60",
+          "image": "https://img.ceramicacielo.it/prodotti/20230220-5590-shcolaq40.webp",
+          "label": "Shui Comfort square washbasin 40",
+          "listedCollection": "Shui Comfort"
+        },
+        {
+          "pageId": 59,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/shui+comfort+rectangular+washbasin+60+x+40/59",
+          "image": "https://img.ceramicacielo.it/prodotti/20230220-5591-shcolar60.webp",
+          "label": "Shui Comfort rectangular washbasin 60 x 40",
+          "listedCollection": "Shui Comfort"
+        },
+        {
+          "pageId": 78,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/rectangular+on+top+washbasin+60+with+overflow/78",
+          "image": "https://img.ceramicacielo.it/prodotti/20230220-5615-appoggio60troppopieno.webp",
+          "label": "Rectangular on top washbasin 60 with overflow",
+          "listedCollection": "Shui Comfort"
+        },
+        {
+          "pageId": 221,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/shui+comfort+round+washbasin%2C+with+one+hole+45/221",
+          "image": "https://img.ceramicacielo.it/prodotti/20230220-5593-shcolatf.webp",
+          "label": "Shui Comfort round washbasin, with one hole 45",
+          "listedCollection": "Shui Comfort"
+        },
+        {
+          "pageId": 222,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/shui+comfort+square+washbasin+45%2C+with+one+hole+44x43/222",
+          "image": "https://img.ceramicacielo.it/prodotti/20230220-5594-shcolaqf.webp",
+          "label": "Shui Comfort square washbasin 45, with one hole 44x43",
+          "listedCollection": "Shui Comfort"
+        },
+        {
+          "pageId": 223,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/shui+comfort+rectangular+washbasin%2C+with+one+hole/223",
+          "image": "https://img.ceramicacielo.it/prodotti/20230220-5595-shcolarf.webp",
+          "label": "Shui Comfort rectangular washbasin, with one hole",
+          "listedCollection": "Shui Comfort"
+        },
+        {
+          "pageId": 79,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/rectangular+on+top+washbasin+75+with+overflow/79",
+          "image": "https://img.ceramicacielo.it/prodotti/20230220-5616-appoggio75troppopieno.webp",
+          "label": "Rectangular on top washbasin 75 with overflow",
+          "listedCollection": "Shui Comfort"
+        },
+        {
+          "pageId": 80,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/rectangular+on+top+washbasin+100+with+overflow/80",
+          "image": "https://img.ceramicacielo.it/prodotti/20230220-5617-appoggio100troppopieno.webp",
+          "label": "Rectangular on top washbasin 100 with overflow",
+          "listedCollection": "Shui Comfort"
+        },
+        {
+          "pageId": 232,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/eco+on+top+bowl+%C3%9862/232",
+          "image": "https://img.ceramicacielo.it/prodotti/20230315-5869-ecosmall.webp",
+          "label": "ECO on top bowl Ø62",
+          "listedCollection": "Era"
+        },
+        {
+          "pageId": 233,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/eco+on+top+bowl+%C3%9858/233",
+          "image": "https://img.ceramicacielo.it/prodotti/20230315-5870-ecosmall.webp",
+          "label": "ECO on top bowl Ø58",
+          "listedCollection": "Era"
+        },
+        {
+          "pageId": 234,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/era+on+top+bowl+%C3%9845/234",
+          "image": "https://img.ceramicacielo.it/prodotti/20230315-5871-era.webp",
+          "label": "ERA on top bowl Ø45",
+          "listedCollection": "Era"
+        },
+        {
+          "pageId": 235,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/era+small+on+top+bowl+%C3%9840/235",
+          "image": "https://img.ceramicacielo.it/prodotti/20230315-5872-era-small.webp",
+          "label": "ERA Small on top bowl Ø40",
+          "listedCollection": "Era"
+        },
+        {
+          "pageId": 236,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/handy+on+top+washbasin/236",
+          "image": "https://img.ceramicacielo.it/prodotti/20230315-5873-handy.webp",
+          "label": "HANDY on top washbasin",
+          "listedCollection": "Era"
+        },
+        {
+          "pageId": 281,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/round+on+top+bowl+catino+45/281",
+          "image": "https://img.ceramicacielo.it/prodotti/20230315-5847-bacinella_tondaCopia.webp",
+          "label": "Round on top bowl Catino 45",
+          "listedCollection": "Le Bacinelle"
+        },
+        {
+          "pageId": 282,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/oval+on+top+bowl+catino+55/282",
+          "image": "https://img.ceramicacielo.it/prodotti/20230315-5853-bacinella_ovale55.webp",
+          "label": "Oval on top bowl Catino 55",
+          "listedCollection": "Le Bacinelle"
+        },
+        {
+          "pageId": 283,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/oval+on+top+bowl+catino+65/283",
+          "image": "https://img.ceramicacielo.it/prodotti/20230315-5858-bacinella_ovale65.webp",
+          "label": "Oval on top bowl Catino 65",
+          "listedCollection": "Le Bacinelle"
+        },
+        {
+          "pageId": 301,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/round+washbasin+theo/301",
+          "image": "https://img.ceramicacielo.it/prodotti/20230329-6108-lavabotondo.webp",
+          "label": "Round washbasin Theo",
+          "listedCollection": "Le Bacinelle"
+        },
+        {
+          "pageId": 321,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/mare+round+washbasin+45/321",
+          "image": "https://img.ceramicacielo.it/prodotti/20230505-6908-mare-tondo.webp",
+          "label": "Mare Round washbasin 45",
+          "listedCollection": "Le Bacinelle"
+        },
+        {
+          "pageId": 132,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/eco+on+top+bowl+%C3%9862/132",
+          "image": "https://img.ceramicacielo.it/prodotti/20230214-5539-eco.webp",
+          "label": "ECO on top bowl Ø62",
+          "listedCollection": "Le Bacinelle"
+        },
+        {
+          "pageId": 300,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/tino+mini+on+top+bowl/300",
+          "image": "https://img.ceramicacielo.it/prodotti/20230329-6101-tino-mini.webp",
+          "label": "Tino Mini on top bowl",
+          "listedCollection": "Le Bacinelle"
+        },
+        {
+          "pageId": 224,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/eco+on+top+bowl+%C3%9858/224",
+          "image": "https://img.ceramicacielo.it/prodotti/20230214-5540-ecosmall.webp",
+          "label": "ECO on top bowl Ø58",
+          "listedCollection": "Le Bacinelle"
+        },
+        {
+          "pageId": 133,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/era+on+top+bowl+%C3%9845/133",
+          "image": "https://img.ceramicacielo.it/prodotti/20230214-5541-era.webp",
+          "label": "ERA on top bowl Ø45",
+          "listedCollection": "Le Bacinelle"
+        },
+        {
+          "pageId": 225,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/era+on+top+bowl+%C3%9840/225",
+          "image": "https://img.ceramicacielo.it/prodotti/20230214-5542-era-small.webp",
+          "label": "ERA on top bowl Ø40",
+          "listedCollection": "Le Bacinelle"
+        },
+        {
+          "pageId": 302,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/oval+washbasin/302",
+          "image": "https://img.ceramicacielo.it/prodotti/20230329-6111-lavabo-ovale.webp",
+          "label": "Oval washbasin",
+          "listedCollection": "Le Bacinelle"
+        },
+        {
+          "pageId": 322,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/mare+oval+washbasin+60/322",
+          "image": "https://img.ceramicacielo.it/prodotti/20230505-6911-mare-ovale.webp",
+          "label": "Mare oval washbasin 60",
+          "listedCollection": "Le Bacinelle"
+        },
+        {
+          "pageId": 134,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/handy+on+top+washbasin/134",
+          "image": "https://img.ceramicacielo.it/prodotti/20230214-5543-handy.webp",
+          "label": "HANDY on top washbasin",
+          "listedCollection": "Le Bacinelle"
+        },
+        {
+          "pageId": 136,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/tina+on+top+bowl+h26/136",
+          "image": "https://img.ceramicacielo.it/prodotti/20230214-5544-tina.webp",
+          "label": "TINA on top bowl h26",
+          "listedCollection": "Le Bacinelle"
+        },
+        {
+          "pageId": 135,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/tino+on+top+bowl+h19/135",
+          "image": "https://img.ceramicacielo.it/prodotti/20230214-5545-tino.webp",
+          "label": "TINO on top bowl h19",
+          "listedCollection": "Le Bacinelle"
+        },
+        {
+          "pageId": 214,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/on+top+bowl+without+overflow+%C3%B840/214",
+          "image": "https://img.ceramicacielo.it/prodotti/20230214-5546-shui40.webp",
+          "label": "On top bowl without overflow ø40",
+          "listedCollection": "Le Bacinelle"
+        },
+        {
+          "pageId": 215,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/on+top+bowl+without+overflow+%C3%B845/215",
+          "image": "https://img.ceramicacielo.it/prodotti/20230214-5547-shui45.webp",
+          "label": "On top bowl without overflow ø45",
+          "listedCollection": "Le Bacinelle"
+        },
+        {
+          "pageId": 216,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/on+top+bowl+with+overflow/216",
+          "image": "https://img.ceramicacielo.it/prodotti/20230214-5549-shuiforo.webp",
+          "label": "On top bowl with overflow",
+          "listedCollection": "Le Bacinelle"
+        },
+        {
+          "pageId": 268,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/mare+round+washbasin+45/268",
+          "image": "https://img.ceramicacielo.it/prodotti/20230203-5323-mare-tondo.webp",
+          "label": "Mare Round washbasin 45",
+          "listedCollection": "Mare"
+        },
+        {
+          "pageId": 269,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/mare+oval+washbasin+60/269",
+          "image": "https://img.ceramicacielo.it/prodotti/20230203-5321-mare-ovale.webp",
+          "label": "Mare oval washbasin 60",
+          "listedCollection": "Mare"
+        },
+        {
+          "pageId": 270,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/mare+rectangular+washbasin+60/270",
+          "image": "https://img.ceramicacielo.it/prodotti/20230203-5322-mare-rettangolare.webp",
+          "label": "Mare rectangular washbasin 60",
+          "listedCollection": "Mare"
+        },
+        {
+          "pageId": 271,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/mare+ovale+50+with+one+hole+washbasin/271",
+          "image": "https://img.ceramicacielo.it/prodotti/20230210-5435-mare-sospeso-50.webp",
+          "label": "Mare Ovale 50 with one hole washbasin",
+          "listedCollection": "Mare"
+        },
+        {
+          "pageId": 272,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/mare+ovale+60+with+one+hole+washbasin/272",
+          "image": "https://img.ceramicacielo.it/prodotti/20230210-5436-mare-sospeso-60.webp",
+          "label": "Mare Ovale 60 with one hole washbasin",
+          "listedCollection": "Mare"
+        },
+        {
+          "pageId": 273,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/mare+ovale+70+with+one+hole+washbasin/273",
+          "image": "https://img.ceramicacielo.it/prodotti/20230203-5320-mare-sospeso-70.webp",
+          "label": "Mare Ovale 70 with one hole washbasin",
+          "listedCollection": "Mare"
+        },
+        {
+          "pageId": 8,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/on+top+washbasin+60/8",
+          "image": "https://img.ceramicacielo.it/prodotti/20230216-5574-appoggio-60.webp",
+          "label": "On top washbasin 60",
+          "listedCollection": "Le Giare"
+        },
+        {
+          "pageId": 99,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/rectangular+washbasin+50/99",
+          "image": "https://img.ceramicacielo.it/prodotti/20230223-5643-sospeso-50.webp",
+          "label": "Rectangular washbasin 50",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 98,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/rectangular+washbasin+60/98",
+          "image": "https://img.ceramicacielo.it/prodotti/20230223-5644-sospeso-60.webp",
+          "label": "Rectangular washbasin 60",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 97,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/rectangular+washbasin+80/97",
+          "image": "https://img.ceramicacielo.it/prodotti/20230223-5645-sospeso-80.webp",
+          "label": "Rectangular washbasin 80",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 96,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/rectangular+washbasin+100/96",
+          "image": "https://img.ceramicacielo.it/prodotti/20230223-5646-sospeso-100.webp",
+          "label": "Rectangular washbasin 100",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 36,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/on+top+or+wall-hung+rectangular+washbasin+50/36",
+          "image": "https://img.ceramicacielo.it/prodotti/20230227-5674-appoggio50.webp",
+          "label": "On top or wall-hung rectangular washbasin 50",
+          "listedCollection": "Enjoy"
+        },
+        {
+          "pageId": 35,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/wall-hung+rectangular+washbasin+60/35",
+          "image": "https://img.ceramicacielo.it/prodotti/20230227-5675-appoggio60.webp",
+          "label": "Wall-hung rectangular washbasin 60",
+          "listedCollection": "Enjoy"
+        },
+        {
+          "pageId": 34,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/wall-hung+rectangular+washbasin+70/34",
+          "image": "https://img.ceramicacielo.it/prodotti/20230227-5676-appoggio70.webp",
+          "label": "Wall-hung rectangular washbasin 70",
+          "listedCollection": "Enjoy"
+        }
+      ],
+      "image": "https://img.ceramicacielo.it/prodotti/20230330-6177-shcolao60.jpg"
+    },
+    {
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins",
+      "id": 1,
+      "label": "wall-hung washbasins",
+      "fetched": true,
+      "cards": [
+        {
+          "pageId": 405,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/teseo+75+wall-hung+single-hole+washbasin/405",
+          "image": "https://img.ceramicacielo.it/prodotti/20260731-9364-teseo75-sololavabo.webp",
+          "label": "Teseo 75 Wall-Hung Single-Hole Washbasin",
+          "listedCollection": "Teseo"
+        },
+        {
+          "pageId": 406,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/teseo+140+wall-hung+single-hole+washbasin/406",
+          "image": "https://img.ceramicacielo.it/prodotti/20260604-9137-teseo140-lavabo.webp",
+          "label": "Teseo 140 Wall-Hung Single-Hole Washbasin",
+          "listedCollection": "Teseo"
+        },
+        {
+          "pageId": 422,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/teseo+75+wall-hung+single-hole+washbasin+with+shelf/422",
+          "image": "https://img.ceramicacielo.it/prodotti/20260731-9366-teseo75-lav-mensola.webp",
+          "label": "Teseo 75 Wall-Hung Single-Hole Washbasin with Shelf",
+          "listedCollection": "Teseo"
+        },
+        {
+          "pageId": 423,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/teseo+140+wall-hung+single-hole+washbasin+with+shelf/423",
+          "image": "https://img.ceramicacielo.it/prodotti/20260612-9320-teseo140-mensola.webp",
+          "label": "Teseo 140 Wall-Hung Single-Hole Washbasin with Shelf",
+          "listedCollection": "Teseo"
+        },
+        {
+          "pageId": 408,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/enea+wall-hung+washbasin+with+single+tap+hole/408",
+          "image": "https://img.ceramicacielo.it/prodotti/20260609-9171-enea_simm_lavaabo.webp",
+          "label": "Enea wall-hung washbasin with single tap hole",
+          "listedCollection": "Enea"
+        },
+        {
+          "pageId": 409,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/enea+side+wall-hung+washbasin+with+single+tap+hole/409",
+          "image": "https://img.ceramicacielo.it/prodotti/20260609-9170-enea_asimm_lavabo.webp",
+          "label": "Enea Side wall-hung washbasin with single tap hole",
+          "listedCollection": "Enea"
+        },
+        {
+          "pageId": 368,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/kanto+washbasin/368",
+          "image": "https://img.ceramicacielo.it/prodotti/20241002-7727-kanto_lavabo_sosp.webp",
+          "label": "Kanto washbasin",
+          "listedCollection": "Kanto"
+        },
+        {
+          "pageId": 359,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/otis+oval+washbasin+with+one+hole/359",
+          "image": "https://img.ceramicacielo.it/prodotti/20241128-7812-otis_lavabo_sosp-.webp",
+          "label": "Otis oval washbasin with one hole",
+          "listedCollection": "Otis"
+        },
+        {
+          "pageId": 332,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/siwa+washbasin/332",
+          "image": "https://img.ceramicacielo.it/prodotti/20230914-7227-siwa_sospeso.webp",
+          "label": "Siwa washbasin",
+          "listedCollection": "Siwa"
+        },
+        {
+          "pageId": 329,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/marcel+washbasin/329",
+          "image": "https://img.ceramicacielo.it/prodotti/20230913-7217-marcel_sospeso.webp",
+          "label": "Marcel washbasin",
+          "listedCollection": "Marcel"
+        },
+        {
+          "pageId": 326,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/plinio+85+washbasin/326",
+          "image": "https://img.ceramicacielo.it/prodotti/20230913-7209-lavabo85.webp",
+          "label": "Plinio 85 washbasin",
+          "listedCollection": "Plinio"
+        },
+        {
+          "pageId": 327,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/plinio+115+washbasin/327",
+          "image": "https://img.ceramicacielo.it/prodotti/20230913-7211-lavabo115.webp",
+          "label": "Plinio 115 washbasin",
+          "listedCollection": "Plinio"
+        },
+        {
+          "pageId": 328,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/plinio+140+washbasin/328",
+          "image": "https://img.ceramicacielo.it/prodotti/20230913-7214-lavabo140.webp",
+          "label": "Plinio 140 washbasin",
+          "listedCollection": "Plinio"
+        },
+        {
+          "pageId": 330,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/narciso+mini+washbasin/330",
+          "image": "https://img.ceramicacielo.it/prodotti/20230914-7220-lavabo_mini_appoggio_sx.webp",
+          "label": "Narciso Mini washbasin",
+          "listedCollection": "I Narcisi"
+        },
+        {
+          "pageId": 331,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/narciso+doppio+washbasin/331",
+          "image": "https://img.ceramicacielo.it/prodotti/20230914-7224-lavabo_narcisodoppio.webp",
+          "label": "Narciso Doppio washbasin",
+          "listedCollection": "I Narcisi"
+        },
+        {
+          "pageId": 333,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/sella+washbasin/333",
+          "image": "https://img.ceramicacielo.it/prodotti/20230914-7230-sella_lavabo.webp",
+          "label": "Sella washbasin",
+          "listedCollection": "Sella"
+        },
+        {
+          "pageId": 297,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/square+35+washbasin+with+one+hole/297",
+          "image": "https://img.ceramicacielo.it/prodotti/20230329-6088-quad-35-appoggio.webp",
+          "label": "Square 35 washbasin with one hole",
+          "listedCollection": "Les Petites"
+        },
+        {
+          "pageId": 298,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/oval+46+washbasin+with+one+hole/298",
+          "image": "https://img.ceramicacielo.it/prodotti/20230329-6093-sosp-ovale-46.webp",
+          "label": "Oval 46 washbasin with one hole",
+          "listedCollection": "Les Petites"
+        },
+        {
+          "pageId": 299,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/oval+60+washbasin+with+one+hole/299",
+          "image": "https://img.ceramicacielo.it/prodotti/20230329-6097-sosp-ovale-60.webp",
+          "label": "Oval 60 washbasin with one hole",
+          "listedCollection": "Les Petites"
+        },
+        {
+          "pageId": 222,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/shui+comfort+square+washbasin+45%2C+with+one+hole+44x43/222",
+          "image": "https://img.ceramicacielo.it/prodotti/20230220-5594-shcolaqf.webp",
+          "label": "Shui Comfort square washbasin 45, with one hole 44x43",
+          "listedCollection": "Shui Comfort"
+        },
+        {
+          "pageId": 223,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/shui+comfort+rectangular+washbasin%2C+with+one+hole/223",
+          "image": "https://img.ceramicacielo.it/prodotti/20230220-5595-shcolarf.webp",
+          "label": "Shui Comfort rectangular washbasin, with one hole",
+          "listedCollection": "Shui Comfort"
+        },
+        {
+          "pageId": 231,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/wall-hung+washbasin+45/231",
+          "image": "https://img.ceramicacielo.it/prodotti/20230420-6794-ERA45_portasciugamano-dx.webp",
+          "label": "Wall-hung washbasin 45",
+          "listedCollection": "Era"
+        },
+        {
+          "pageId": 237,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/wall-hung+washbasin+48/237",
+          "image": "https://img.ceramicacielo.it/prodotti/20230420-6795-ERA48_portasc-dx.webp",
+          "label": "Wall-hung washbasin 48",
+          "listedCollection": "Era"
+        },
+        {
+          "pageId": 238,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/wall-hung+washbasin+60/238",
+          "image": "https://img.ceramicacielo.it/prodotti/20230420-6796-ERA60_sx_struttura.webp",
+          "label": "Wall-hung washbasin 60",
+          "listedCollection": "Era"
+        },
+        {
+          "pageId": 239,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/wall-hung+washbasin+80/239",
+          "image": "https://img.ceramicacielo.it/prodotti/20230420-6797-era80_dx.webp",
+          "label": "Wall-hung washbasin 80",
+          "listedCollection": "Era"
+        },
+        {
+          "pageId": 240,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/wall-hung+washbasin+100/240",
+          "image": "https://img.ceramicacielo.it/prodotti/20230420-6798-era100_lavabosx_stru.webp",
+          "label": "Wall-hung washbasin 100",
+          "listedCollection": "Era"
+        },
+        {
+          "pageId": 241,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/wall-hung+washbasin+120/241",
+          "image": "https://img.ceramicacielo.it/prodotti/20230420-6799-ERA120_strut.webp",
+          "label": "Wall-hung washbasin 120",
+          "listedCollection": "Era"
+        },
+        {
+          "pageId": 271,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/mare+ovale+50+with+one+hole+washbasin/271",
+          "image": "https://img.ceramicacielo.it/prodotti/20230210-5435-mare-sospeso-50.webp",
+          "label": "Mare Ovale 50 with one hole washbasin",
+          "listedCollection": "Mare"
+        },
+        {
+          "pageId": 272,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/mare+ovale+60+with+one+hole+washbasin/272",
+          "image": "https://img.ceramicacielo.it/prodotti/20230210-5436-mare-sospeso-60.webp",
+          "label": "Mare Ovale 60 with one hole washbasin",
+          "listedCollection": "Mare"
+        },
+        {
+          "pageId": 273,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/mare+ovale+70+with+one+hole+washbasin/273",
+          "image": "https://img.ceramicacielo.it/prodotti/20230203-5320-mare-sospeso-70.webp",
+          "label": "Mare Ovale 70 with one hole washbasin",
+          "listedCollection": "Mare"
+        },
+        {
+          "pageId": 9,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/wall-hung+washbasin+70/9",
+          "image": "https://img.ceramicacielo.it/prodotti/20230216-5575-sospeso70.webp",
+          "label": "Wall-hung washbasin 70",
+          "listedCollection": "Le Giare"
+        },
+        {
+          "pageId": 10,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/wall-hung+washbasin+56/10",
+          "image": "https://img.ceramicacielo.it/prodotti/20230216-5576-sospeso56.webp",
+          "label": "Wall-hung washbasin 56",
+          "listedCollection": "Le Giare"
+        },
+        {
+          "pageId": 99,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/rectangular+washbasin+50/99",
+          "image": "https://img.ceramicacielo.it/prodotti/20230223-5643-sospeso-50.webp",
+          "label": "Rectangular washbasin 50",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 98,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/rectangular+washbasin+60/98",
+          "image": "https://img.ceramicacielo.it/prodotti/20230223-5644-sospeso-60.webp",
+          "label": "Rectangular washbasin 60",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 97,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/rectangular+washbasin+80/97",
+          "image": "https://img.ceramicacielo.it/prodotti/20230223-5645-sospeso-80.webp",
+          "label": "Rectangular washbasin 80",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 96,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/rectangular+washbasin+100/96",
+          "image": "https://img.ceramicacielo.it/prodotti/20230223-5646-sospeso-100.webp",
+          "label": "Rectangular washbasin 100",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 36,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/on+top+or+wall-hung+rectangular+washbasin+50/36",
+          "image": "https://img.ceramicacielo.it/prodotti/20230227-5674-appoggio50.webp",
+          "label": "On top or wall-hung rectangular washbasin 50",
+          "listedCollection": "Enjoy"
+        },
+        {
+          "pageId": 35,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/wall-hung+rectangular+washbasin+60/35",
+          "image": "https://img.ceramicacielo.it/prodotti/20230227-5675-appoggio60.webp",
+          "label": "Wall-hung rectangular washbasin 60",
+          "listedCollection": "Enjoy"
+        },
+        {
+          "pageId": 34,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/wall-hung+rectangular+washbasin+70/34",
+          "image": "https://img.ceramicacielo.it/prodotti/20230227-5676-appoggio70.webp",
+          "label": "Wall-hung rectangular washbasin 70",
+          "listedCollection": "Enjoy"
+        }
+      ],
+      "image": "https://img.ceramicacielo.it/prodotti/20230330-6178-mare-sospeso-60.jpg"
+    },
+    {
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/semi-recessed+and+undercounter+washbasins",
+      "id": 4,
+      "label": "semi-recessed and undercounter washbasins",
+      "fetched": true,
+      "cards": [
+        {
+          "pageId": 334,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/semi-recessed+and+undercounter+washbasins/undercounter+rectangular+washbasin/334",
+          "image": "https://img.ceramicacielo.it/prodotti/20240930-7493-filo_sottopiano.webp",
+          "label": "Undercounter rectangular washbasin",
+          "listedCollection": "Filo"
+        },
+        {
+          "pageId": 42,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/semi-recessed+and+undercounter+washbasins/semi-recessed+round+washbasin/42",
+          "image": "https://img.ceramicacielo.it/prodotti/20230227-5677-semincasso-tondo.webp",
+          "label": "Semi-recessed round washbasin",
+          "listedCollection": "Enjoy"
+        },
+        {
+          "pageId": 44,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/semi-recessed+and+undercounter+washbasins/semi-recessed+square+washbasin/44",
+          "image": "https://img.ceramicacielo.it/prodotti/20230227-5678-semincasso-quad.webp",
+          "label": "Semi-recessed square washbasin",
+          "listedCollection": "Enjoy"
+        },
+        {
+          "pageId": 45,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/semi-recessed+and+undercounter+washbasins/undercounter+round+washbasin/45",
+          "image": "https://img.ceramicacielo.it/prodotti/20230404-6685-sottopiano-tondo.webp",
+          "label": "Undercounter round washbasin",
+          "listedCollection": "Enjoy"
+        },
+        {
+          "pageId": 46,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/semi-recessed+and+undercounter+washbasins/undercounter+oval+washbasin/46",
+          "image": "https://img.ceramicacielo.it/prodotti/20230404-6686-sottopiano-ovale.webp",
+          "label": "Undercounter oval washbasin",
+          "listedCollection": "Enjoy"
+        },
+        {
+          "pageId": 47,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/semi-recessed+and+undercounter+washbasins/undercounter+rectangular+washbasin/47",
+          "image": "https://img.ceramicacielo.it/prodotti/20230404-6687-sottopiano-rettangolare.webp",
+          "label": "Undercounter rectangular washbasin",
+          "listedCollection": "Enjoy"
+        }
+      ],
+      "image": "https://img.ceramicacielo.it/prodotti/20230330-6179-semincasso-quad.jpg"
+    },
+    {
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/freestanding+washbasins",
+      "id": 11,
+      "label": "freestanding washbasins",
+      "fetched": true,
+      "cards": [
+        {
+          "pageId": 344,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/freestanding+washbasins/itaca+pedestal+washbasin/344",
+          "image": "https://img.ceramicacielo.it/prodotti/20250225-7834-colonna-.webp",
+          "label": "Itaca pedestal washbasin",
+          "listedCollection": "Itaca"
+        },
+        {
+          "pageId": 345,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/freestanding+washbasins/itaca+round+freestanding+washbasin/345",
+          "image": "https://img.ceramicacielo.it/prodotti/20240930-7577-freestanding.webp",
+          "label": "Itaca round freestanding washbasin",
+          "listedCollection": "Itaca"
+        },
+        {
+          "pageId": 360,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/freestanding+washbasins/otis+single-hole+oval+suspended+washbasin+with+smooth+column/360",
+          "image": "https://img.ceramicacielo.it/prodotti/20241001-7685-otis_colonna.webp",
+          "label": "Otis single-hole oval suspended washbasin with smooth column",
+          "listedCollection": "Otis"
+        },
+        {
+          "pageId": 361,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/freestanding+washbasins/otis+single-hole+oval+suspended+washbasin+with+twin+column/361",
+          "image": "https://img.ceramicacielo.it/prodotti/20241001-7691-otis_colonna_doppia.webp",
+          "label": "Otis single-hole oval suspended washbasin with twin column",
+          "listedCollection": "Otis"
+        },
+        {
+          "pageId": 7,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/freestanding+washbasins/freestanding+washbasin/7",
+          "image": "https://img.ceramicacielo.it/prodotti/20230216-5573-freestanding.webp",
+          "label": "Freestanding washbasin",
+          "listedCollection": "Le Giare"
+        }
+      ],
+      "image": "https://img.ceramicacielo.it/prodotti/20260528-9119-freestanding.webp"
+    },
+    {
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks",
+      "id": 15,
+      "label": "washbasins with cabinets/frameworks",
+      "fetched": true,
+      "cards": [
+        {
+          "pageId": 420,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/catino+rettangolare+80/420",
+          "image": "https://img.ceramicacielo.it/prodotti/20261009-9509-catino-ret-cassetto.webp",
+          "label": "Catino Rettangolare 80",
+          "listedCollection": "Catino Rettangolare 80"
+        },
+        {
+          "pageId": 426,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/teseo+75+with+wall-mounted+cabinet/426",
+          "image": "https://img.ceramicacielo.it/prodotti/20261021-9577-tese.webp",
+          "label": "Teseo 75 with Wall-Mounted Cabinet",
+          "listedCollection": "Teseo"
+        },
+        {
+          "pageId": 427,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/teseo+140+with+floor-standing+cabinet/427",
+          "image": "https://img.ceramicacielo.it/prodotti/20261021-9579-teseo_140_mobile.webp",
+          "label": "Teseo 140 with Floor-Standing Cabinet",
+          "listedCollection": "Teseo"
+        },
+        {
+          "pageId": 410,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/enea+washbasin+with+wall-hung+cabinet/410",
+          "image": "https://img.ceramicacielo.it/prodotti/20260609-9177-enea_simm_mobile.webp",
+          "label": "Enea washbasin with wall-hung cabinet",
+          "listedCollection": "Enea"
+        },
+        {
+          "pageId": 412,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/enea+side+washbasin+with+wall-hung+cabinet/412",
+          "image": "https://img.ceramicacielo.it/prodotti/20260609-9183-enea_asimm_mobile.webp",
+          "label": "Enea Side washbasin with wall-hung cabinet",
+          "listedCollection": "Enea"
+        },
+        {
+          "pageId": 335,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/filo+cabinet+90+with+horizontal+decoration/335",
+          "image": "https://img.ceramicacielo.it/prodotti/20240930-7505-oriz-sx.webp",
+          "label": "Filo cabinet 90 with horizontal decoration",
+          "listedCollection": "Filo"
+        },
+        {
+          "pageId": 336,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/filo+cabinet+90+with+vertical+decoration/336",
+          "image": "https://img.ceramicacielo.it/prodotti/20240930-7513-vert-sx.webp",
+          "label": "Filo cabinet 90 with vertical decoration",
+          "listedCollection": "Filo"
+        },
+        {
+          "pageId": 337,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/filo+cabinet+90+with+front+drawer+in+solid+wooden+strips/337",
+          "image": "https://img.ceramicacielo.it/prodotti/20240930-7530-doghe-sx.webp",
+          "label": "Filo cabinet 90 with front drawer in solid wooden strips",
+          "listedCollection": "Filo"
+        },
+        {
+          "pageId": 338,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/filo+washbasin+with+shelf/338",
+          "image": "https://img.ceramicacielo.it/prodotti/20240930-7540-mensola-sx.webp",
+          "label": "Filo washbasin with shelf",
+          "listedCollection": "Filo"
+        },
+        {
+          "pageId": 373,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/delfo+76+ceramic+top/373",
+          "image": "https://img.ceramicacielo.it/prodotti/20241002-7760-76-rub-dx.webp",
+          "label": "Delfo 76 ceramic top",
+          "listedCollection": "Delfo Rettangolare"
+        },
+        {
+          "pageId": 374,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/delfo+113+ceramic+top/374",
+          "image": "https://img.ceramicacielo.it/prodotti/20241002-7766-113-sx-rubdx.webp",
+          "label": "Delfo 113 ceramic top",
+          "listedCollection": "Delfo Rettangolare"
+        },
+        {
+          "pageId": 375,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/delfo+152+ceramic+top/375",
+          "image": "https://img.ceramicacielo.it/prodotti/20241011-7803-152_catinooale.webp",
+          "label": "Delfo 152 ceramic top",
+          "listedCollection": "Delfo Rettangolare"
+        },
+        {
+          "pageId": 350,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/itaca+freestanding+washbasin+with+floor-standing+cabinet+90/350",
+          "image": "https://img.ceramicacielo.it/prodotti/20250723-7994-mobile-corto-terra-dx-.webp",
+          "label": "Itaca freestanding washbasin with floor-standing cabinet 90",
+          "listedCollection": "Itaca"
+        },
+        {
+          "pageId": 352,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/itaca+freestanding+washbasin+with+floor-standing+cabinet+128/352",
+          "image": "https://img.ceramicacielo.it/prodotti/20250723-7995-mobile-lungo-terra-dx-.webp",
+          "label": "Itaca freestanding washbasin with floor-standing cabinet 128",
+          "listedCollection": "Itaca"
+        },
+        {
+          "pageId": 351,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/itaca+freestanding+washbasin+with+suspended+cabinet+90/351",
+          "image": "https://img.ceramicacielo.it/prodotti/20250723-7996-mobile-corto-sosp-dx-.webp",
+          "label": "Itaca freestanding washbasin with suspended cabinet 90",
+          "listedCollection": "Itaca"
+        },
+        {
+          "pageId": 353,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/itaca+freestanding+washbasin+with+suspended+cabinet+128/353",
+          "image": "https://img.ceramicacielo.it/prodotti/20250723-7997-mobile-lungo-sosp-dx-.webp",
+          "label": "Itaca freestanding washbasin with suspended cabinet 128",
+          "listedCollection": "Itaca"
+        },
+        {
+          "pageId": 354,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/itaca+freestanding+washbasin+with+central+floor-standing+cabinet/354",
+          "image": "https://img.ceramicacielo.it/prodotti/20250723-7998-mobile-lungo-terra-centrale-.webp",
+          "label": "Itaca freestanding washbasin with central floor-standing cabinet",
+          "listedCollection": "Itaca"
+        },
+        {
+          "pageId": 382,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/itaca+freestanding+washbasin+with+symmetrical+cabinet/382",
+          "image": "https://img.ceramicacielo.it/prodotti/20250626-7892-mobile-simmetrico-sx.webp",
+          "label": "Itaca freestanding washbasin with symmetrical cabinet",
+          "listedCollection": "Itaca"
+        },
+        {
+          "pageId": 383,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/floor+module+40+for+washbasin+housing+-+left+%7C%7C+tight/383",
+          "image": "https://img.ceramicacielo.it/prodotti/20250626-7897-mobile-modulo40-scasso-sx.webp",
+          "label": "Floor module 40 for washbasin housing - left / tight",
+          "listedCollection": "Itaca"
+        },
+        {
+          "pageId": 369,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/kanto+washbasin+with+ceramic+shelf/369",
+          "image": "https://img.ceramicacielo.it/prodotti/20241002-7732-kanto_mensola.webp",
+          "label": "Kanto washbasin with ceramic shelf",
+          "listedCollection": "Kanto"
+        },
+        {
+          "pageId": 370,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/kanto+washbasin+with+cabinet+50/370",
+          "image": "https://img.ceramicacielo.it/prodotti/20241002-7738-kanto_mobile50.webp",
+          "label": "Kanto washbasin with cabinet 50",
+          "listedCollection": "Kanto"
+        },
+        {
+          "pageId": 371,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/kanto+washbasin+with+cabinet+87/371",
+          "image": "https://img.ceramicacielo.it/prodotti/20241002-7743-kanto_mobile87.webp",
+          "label": "Kanto washbasin with cabinet 87",
+          "listedCollection": "Kanto"
+        },
+        {
+          "pageId": 191,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/siwa+washbasin+with+cabinet/191",
+          "image": "https://img.ceramicacielo.it/prodotti/20230203-5328-siwa.webp",
+          "label": "Siwa washbasin with cabinet",
+          "listedCollection": "Siwa"
+        },
+        {
+          "pageId": 257,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/marcel+washbasin+with+cabinet/257",
+          "image": "https://img.ceramicacielo.it/prodotti/20230203-5314-marcel.webp",
+          "label": "Marcel washbasin with cabinet",
+          "listedCollection": "Marcel"
+        },
+        {
+          "pageId": 184,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/plinio+85+washbasin+with+cabinet/184",
+          "image": "https://img.ceramicacielo.it/prodotti/20230209-5393-plinio85cassetto.webp",
+          "label": "Plinio 85 washbasin with cabinet",
+          "listedCollection": "Plinio"
+        },
+        {
+          "pageId": 252,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/plinio+115+washbasin+with+cabinet/252",
+          "image": "https://img.ceramicacielo.it/prodotti/20230209-5388-plinio115_cassetto.webp",
+          "label": "Plinio 115 washbasin with cabinet",
+          "listedCollection": "Plinio"
+        },
+        {
+          "pageId": 251,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/plinio+140+washbasin+with+cabinet/251",
+          "image": "https://img.ceramicacielo.it/prodotti/20230209-5390-plinio140_cassetto.webp",
+          "label": "Plinio 140 washbasin with cabinet",
+          "listedCollection": "Plinio"
+        },
+        {
+          "pageId": 147,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/milano/147",
+          "image": "https://img.ceramicacielo.it/prodotti/20230213-5482-milano_cassettiera.webp",
+          "label": "Milano",
+          "listedCollection": "Milano"
+        },
+        {
+          "pageId": 153,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/narciso+vanity/153",
+          "image": "https://img.ceramicacielo.it/prodotti/20230210-5442-vanity.webp",
+          "label": "Narciso Vanity",
+          "listedCollection": "I Narcisi"
+        },
+        {
+          "pageId": 152,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/narciso+doppio/152",
+          "image": "https://img.ceramicacielo.it/prodotti/20230210-5443-doppio.webp",
+          "label": "Narciso Doppio",
+          "listedCollection": "I Narcisi"
+        },
+        {
+          "pageId": 151,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/narciso+mini/151",
+          "image": "https://img.ceramicacielo.it/prodotti/20230331-6253-mini.webp",
+          "label": "Narciso Mini",
+          "listedCollection": "I Narcisi"
+        },
+        {
+          "pageId": 286,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/theo+mini/286",
+          "image": "https://img.ceramicacielo.it/prodotti/20230329-6025-theo-mini.webp",
+          "label": "Theo Mini",
+          "listedCollection": "Theo"
+        },
+        {
+          "pageId": 287,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/theo+70/287",
+          "image": "https://img.ceramicacielo.it/prodotti/20230329-6031-theo-70.webp",
+          "label": "Theo 70",
+          "listedCollection": "Theo"
+        },
+        {
+          "pageId": 288,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/theo+78/288",
+          "image": "https://img.ceramicacielo.it/prodotti/20230329-6037-theo-78.webp",
+          "label": "Theo 78",
+          "listedCollection": "Theo"
+        },
+        {
+          "pageId": 289,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/theo+103/289",
+          "image": "https://img.ceramicacielo.it/prodotti/20230329-6042-theo-103.webp",
+          "label": "Theo 103",
+          "listedCollection": "Theo"
+        },
+        {
+          "pageId": 290,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/theo+175+with+4+doors+and+an+open+compartment/290",
+          "image": "https://img.ceramicacielo.it/prodotti/20230329-6047-theo-175---4-ante.webp",
+          "label": "Theo 175 with 4 doors and an open compartment",
+          "listedCollection": "Theo"
+        },
+        {
+          "pageId": 291,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/theo+175+with+2+doors+and+3+open+compartments/291",
+          "image": "https://img.ceramicacielo.it/prodotti/20230329-6051-theo-175---2-ante.webp",
+          "label": "Theo 175 with 2 doors and 3 open compartments",
+          "listedCollection": "Theo"
+        },
+        {
+          "pageId": 292,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/theo+175+with+2+doors+and+an+open+compartment/292",
+          "image": "https://img.ceramicacielo.it/prodotti/20250917-8025-theo-175----2-cassettoni.webp",
+          "label": "Theo 175 with 2 doors and an open compartment",
+          "listedCollection": "Theo"
+        },
+        {
+          "pageId": 183,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/kyros+washbasin+with+cabinet/183",
+          "image": "https://img.ceramicacielo.it/prodotti/20230213-5511-kyros.webp",
+          "label": "Kyros washbasin with cabinet",
+          "listedCollection": "Kyros"
+        },
+        {
+          "pageId": 307,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/tiberio/307",
+          "image": "https://img.ceramicacielo.it/prodotti/20230331-6442-tiberio.webp",
+          "label": "Tiberio",
+          "listedCollection": "I Catini"
+        },
+        {
+          "pageId": 419,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/catino+rettangolare+80/419",
+          "image": "https://img.ceramicacielo.it/prodotti/20260610-9215-catino-ret-cassetto.webp",
+          "label": "Catino Rettangolare 80",
+          "listedCollection": "I Catini"
+        },
+        {
+          "pageId": 138,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/catino+round/138",
+          "image": "https://img.ceramicacielo.it/prodotti/20230203-5298-tondo.webp",
+          "label": "Catino Round",
+          "listedCollection": "I Catini"
+        },
+        {
+          "pageId": 139,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/catino+ovale/139",
+          "image": "https://img.ceramicacielo.it/prodotti/20230203-5300-catino_ovale.webp",
+          "label": "Catino Ovale",
+          "listedCollection": "I Catini"
+        },
+        {
+          "pageId": 143,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/catino+doppio+with+drawer/143",
+          "image": "https://img.ceramicacielo.it/prodotti/20230203-5299-catino_doppio.webp",
+          "label": "Catino Doppio with drawer",
+          "listedCollection": "I Catini"
+        },
+        {
+          "pageId": 146,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/catino+rettangolare+with+shelf/146",
+          "image": "https://img.ceramicacielo.it/prodotti/20230203-5301-catino_rettangolare.webp",
+          "label": "Catino Rettangolare with shelf",
+          "listedCollection": "I Catini"
+        },
+        {
+          "pageId": 194,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/elle+tonda/194",
+          "image": "https://img.ceramicacielo.it/prodotti/20230213-5493-elle_tonda.webp",
+          "label": "Elle Tonda",
+          "listedCollection": "Elle"
+        },
+        {
+          "pageId": 195,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/elle+ovale/195",
+          "image": "https://img.ceramicacielo.it/prodotti/20230213-5494-ovale_composizione.webp",
+          "label": "Elle Ovale",
+          "listedCollection": "Elle"
+        },
+        {
+          "pageId": 381,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/tiberino+n/381",
+          "image": "https://img.ceramicacielo.it/prodotti/20250626-7887-tiberino_new.webp",
+          "label": "Tiberino N",
+          "listedCollection": "Arcadia"
+        },
+        {
+          "pageId": 158,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/tiberino/158",
+          "image": "https://img.ceramicacielo.it/prodotti/20230213-5517-tiberino_.webp",
+          "label": "Tiberino",
+          "listedCollection": "Arcadia"
+        },
+        {
+          "pageId": 254,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/delfo+76/254",
+          "image": "https://img.ceramicacielo.it/prodotti/20230313-5790-76liscio_sx.webp",
+          "label": "Delfo 76",
+          "listedCollection": "Delfo"
+        },
+        {
+          "pageId": 242,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/delfo/242",
+          "image": "https://img.ceramicacielo.it/prodotti/20230313-5791-113liscio_sx.webp",
+          "label": "Delfo",
+          "listedCollection": "Delfo"
+        },
+        {
+          "pageId": 279,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/delfo+152/279",
+          "image": "https://img.ceramicacielo.it/prodotti/20230313-5792-liscio-lato-sx-bacinella-sx-rubinetto.webp",
+          "label": "Delfo 152",
+          "listedCollection": "Delfo"
+        },
+        {
+          "pageId": 280,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/delfo+226/280",
+          "image": "https://img.ceramicacielo.it/prodotti/20230313-5809-liscio_bacinella-sx-rubinetto.webp",
+          "label": "Delfo 226",
+          "listedCollection": "Delfo"
+        },
+        {
+          "pageId": 259,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/tiberio/259",
+          "image": "https://img.ceramicacielo.it/prodotti/20230329-6128-tiberio.webp",
+          "label": "Tiberio",
+          "listedCollection": "Tiberio"
+        },
+        {
+          "pageId": 200,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/multiplo+with+ceramic+shelf/200",
+          "image": "https://img.ceramicacielo.it/prodotti/20230210-5407-piano120.webp",
+          "label": "Multiplo with ceramic shelf",
+          "listedCollection": "Multiplo"
+        },
+        {
+          "pageId": 202,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/multiplo+-+open+day+cabinet/202",
+          "image": "https://img.ceramicacielo.it/prodotti/20230404-6635-giorno120.webp",
+          "label": "Multiplo - open day cabinet",
+          "listedCollection": "Multiplo"
+        },
+        {
+          "pageId": 185,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/sella+wall-hung+washbasin+with+cabinet/185",
+          "image": "https://img.ceramicacielo.it/prodotti/20230213-5512-sella.webp",
+          "label": "Sella wall-hung washbasin with cabinet",
+          "listedCollection": "Sella"
+        },
+        {
+          "pageId": 306,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/sella+t+wall-hung+washbasin+with+cabinet+in+fenix/306",
+          "image": "https://img.ceramicacielo.it/prodotti/20230403-6566-sellat.webp",
+          "label": "Sella T wall-hung washbasin with cabinet in Fenix",
+          "listedCollection": "Sella"
+        },
+        {
+          "pageId": 303,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/les+petites+ovale+46+with+framework/303",
+          "image": "https://img.ceramicacielo.it/prodotti/20230403-6576-struttura-46-conpiano.webp",
+          "label": "Les Petites Ovale 46 with framework",
+          "listedCollection": "Les Petites"
+        },
+        {
+          "pageId": 304,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/les+petites+ovale+60+with+framework/304",
+          "image": "https://img.ceramicacielo.it/prodotti/20230403-6588-struttura-60-conpiano.webp",
+          "label": "Les Petites Ovale 60 with framework",
+          "listedCollection": "Les Petites"
+        },
+        {
+          "pageId": 305,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/les+petites+quadrato+35+with+framework/305",
+          "image": "https://img.ceramicacielo.it/prodotti/20230330-6242-struttura-quad-con-piano.webp",
+          "label": "Les Petites Quadrato 35 with framework",
+          "listedCollection": "Les Petites"
+        },
+        {
+          "pageId": 237,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/wall-hung+washbasin+48/237",
+          "image": "https://img.ceramicacielo.it/prodotti/20230420-6795-ERA48_portasc-dx.webp",
+          "label": "Wall-hung washbasin 48",
+          "listedCollection": "Era"
+        },
+        {
+          "pageId": 238,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/wall-hung+washbasin+60/238",
+          "image": "https://img.ceramicacielo.it/prodotti/20230420-6796-ERA60_sx_struttura.webp",
+          "label": "Wall-hung washbasin 60",
+          "listedCollection": "Era"
+        },
+        {
+          "pageId": 239,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/wall-hung+washbasin+80/239",
+          "image": "https://img.ceramicacielo.it/prodotti/20230420-6797-era80_dx.webp",
+          "label": "Wall-hung washbasin 80",
+          "listedCollection": "Era"
+        },
+        {
+          "pageId": 240,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/wall-hung+washbasin+100/240",
+          "image": "https://img.ceramicacielo.it/prodotti/20230420-6798-era100_lavabosx_stru.webp",
+          "label": "Wall-hung washbasin 100",
+          "listedCollection": "Era"
+        },
+        {
+          "pageId": 241,
+          "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/wall-hung+washbasin+120/241",
+          "image": "https://img.ceramicacielo.it/prodotti/20230420-6799-ERA120_strut.webp",
+          "label": "Wall-hung washbasin 120",
+          "listedCollection": "Era"
+        }
+      ],
+      "image": "https://img.ceramicacielo.it/prodotti/20230330-6181-tiberio.jpg"
+    },
+    {
+      "url": "https://www.ceramicacielo.it/en/products/furnitures/cabinets+with+washbasin",
+      "id": 20,
+      "label": "cabinets with washbasin",
+      "fetched": true,
+      "cards": [
+        {
+          "pageId": 424,
+          "url": "https://www.ceramicacielo.it/en/products/furnitures/cabinets+with+washbasin/teseo+140+ceramic+shelf+with+basins/424",
+          "image": "https://img.ceramicacielo.it/prodotti/20260714-9357-mensolateseo-140.webp",
+          "label": "Teseo 140 Ceramic Shelf with Basins",
+          "listedCollection": "Teseo"
+        },
+        {
+          "pageId": 425,
+          "url": "https://www.ceramicacielo.it/en/products/furnitures/cabinets+with+washbasin/teseo+75+ceramic+shelf+with+basins/425",
+          "image": "https://img.ceramicacielo.it/prodotti/20260731-9368-mensolaateseo_75.webp",
+          "label": "Teseo 75 Ceramic Shelf with Basins",
+          "listedCollection": "Teseo"
+        },
+        {
+          "pageId": 421,
+          "url": "https://www.ceramicacielo.it/en/products/furnitures/cabinets+with+washbasin/ermes+cabinet+with+washbasin/421",
+          "image": "https://img.ceramicacielo.it/prodotti/20260610-9237-ermes.webp",
+          "label": "Ermes cabinet with washbasin",
+          "listedCollection": "Ermes"
+        },
+        {
+          "pageId": 411,
+          "url": "https://www.ceramicacielo.it/en/products/furnitures/cabinets+with+washbasin/ares+cabinet+unit+with+washbasin/411",
+          "image": "https://img.ceramicacielo.it/prodotti/20260610-9219-ares.webp",
+          "label": "Ares cabinet unit with washbasin",
+          "listedCollection": "Ares"
+        }
+      ],
+      "image": "https://img.ceramicacielo.it/prodotti/20230131-5153-icona-mobile.jpg"
+    },
+    {
+      "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet",
+      "id": 10,
+      "label": "floor mounted wc &amp; bidet",
+      "fetched": true,
+      "cards": [
+        {
+          "pageId": 346,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/itaca+floor-standing+bidet/346",
+          "image": "https://img.ceramicacielo.it/prodotti/20241001-7595-bidet-terra.webp",
+          "label": "Itaca floor-standing bidet",
+          "listedCollection": "Itaca"
+        },
+        {
+          "pageId": 347,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/itaca+floor-standing+wc+-+rimless/347",
+          "image": "https://img.ceramicacielo.it/prodotti/20241001-7602-wc-terra.webp",
+          "label": "Itaca floor-standing wc - rimless",
+          "listedCollection": "Itaca"
+        },
+        {
+          "pageId": 364,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/otis+back+to+wall+wc+-+rimless/364",
+          "image": "https://img.ceramicacielo.it/prodotti/20241001-7709-otis_wc_terra.webp",
+          "label": "Otis back to wall wc - rimless",
+          "listedCollection": "Otis"
+        },
+        {
+          "pageId": 365,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/otis+back+to+wall+bidet/365",
+          "image": "https://img.ceramicacielo.it/prodotti/20241001-7714-otis_bidet_terra.webp",
+          "label": "Otis back to wall bidet",
+          "listedCollection": "Otis"
+        },
+        {
+          "pageId": 66,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/back+to+wall+one+hole+bidet/66",
+          "image": "https://img.ceramicacielo.it/prodotti/20230515-6943-bidet-terra.webp",
+          "label": "Back to wall one hole bidet",
+          "listedCollection": "Shui Comfort"
+        },
+        {
+          "pageId": 67,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/back-to-wall+wc+with+adjustable+water+inlet%7C%7Coutlet+-+rimless/67",
+          "image": "https://img.ceramicacielo.it/prodotti/20230515-6945-vaso-terra.webp",
+          "label": "Back-to-wall WC with adjustable water inlet/outlet - rimless",
+          "listedCollection": "Shui Comfort"
+        },
+        {
+          "pageId": 229,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/back+to+wall+one+hole+bidet/229",
+          "image": "https://img.ceramicacielo.it/prodotti/20231010-7250-era-bidet-ter.webp",
+          "label": "Back to wall one hole bidet",
+          "listedCollection": "Era"
+        },
+        {
+          "pageId": 228,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/back+to+wall+wc+era+-+rimless/228",
+          "image": "https://img.ceramicacielo.it/prodotti/20230317-5942-ERA_TERRA.webp",
+          "label": "Back to wall Wc Era - rimless",
+          "listedCollection": "Era"
+        },
+        {
+          "pageId": 274,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/mare+back+to+wall+wc+-++rimless/274",
+          "image": "https://img.ceramicacielo.it/prodotti/20230203-5326-mare-wc-terra.webp",
+          "label": "Mare back to wall wc - rimless",
+          "listedCollection": "Mare"
+        },
+        {
+          "pageId": 275,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/mare+back+to+wall+bidet/275",
+          "image": "https://img.ceramicacielo.it/prodotti/20230203-5325-mare-bidet-terra.webp",
+          "label": "Mare back to wall bidet",
+          "listedCollection": "Mare"
+        },
+        {
+          "pageId": 14,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/wc/14",
+          "image": "https://img.ceramicacielo.it/prodotti/20230216-5581-wcterra.webp",
+          "label": "Wc",
+          "listedCollection": "Le Giare"
+        },
+        {
+          "pageId": 16,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/back+to+wall+one+hole+bidet/16",
+          "image": "https://img.ceramicacielo.it/prodotti/20230216-5583-bidetterra_rev.webp",
+          "label": "Back to wall one hole bidet",
+          "listedCollection": "Le Giare"
+        },
+        {
+          "pageId": 386,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/back+to+wall+wc+-+rimless/386",
+          "image": "https://img.ceramicacielo.it/prodotti/20250729-8015-wc-terra---slim.webp",
+          "label": "Back to wall wc - rimless",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 387,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/back+to+wall+one+hole+bidet+pro/387",
+          "image": "https://img.ceramicacielo.it/prodotti/20250626-7913-bidet-terra.webp",
+          "label": "Back to wall one hole bidet Pro",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 392,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/back+to+wall+wc+mini+pro+-+rimless/392",
+          "image": "https://img.ceramicacielo.it/prodotti/20250729-8017-wc-terra---slim.webp",
+          "label": "Back to wall wc MINI Pro - rimless",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 393,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/mini+pro+back+to+wall+one-hole+bidet/393",
+          "image": "https://img.ceramicacielo.it/prodotti/20250626-7925-bidet-terra-mini.webp",
+          "label": "MINI Pro back to wall one-hole bidet",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 110,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/back+to+wall+wc./110",
+          "image": "https://img.ceramicacielo.it/prodotti/20230531-6964-wc-terra.webp",
+          "label": "Back to wall wc.",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 253,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/back+to+wall+wc+-+rimless/253",
+          "image": "https://img.ceramicacielo.it/prodotti/20230531-6965-wc-terra.webp",
+          "label": "Back to wall wc - rimless",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 112,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/back-to-wall+wc+with+adjustable+water+inlet%7C%7Coutlet/112",
+          "image": "https://img.ceramicacielo.it/prodotti/20230531-6966-wc-terra.webp",
+          "label": "Back-to-wall WC with adjustable water inlet/outlet",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 111,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/back+to+wall+one+hole+bidet/111",
+          "image": "https://img.ceramicacielo.it/prodotti/20230223-5663-bidet-terra.webp",
+          "label": "Back to wall one hole bidet",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 113,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/mini+wc+with+floor+trap/113",
+          "image": "https://img.ceramicacielo.it/prodotti/20230223-5664-wc-terra-mini.webp",
+          "label": "MINI wc with floor trap",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 137,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/mini+wc+with+wall+trap/137",
+          "image": "https://img.ceramicacielo.it/prodotti/20230223-5665-wc-terra-mini.webp",
+          "label": "MINI wc with wall trap",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 114,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/mini+back+to+wall+one-hole+bidet/114",
+          "image": "https://img.ceramicacielo.it/prodotti/20230223-5666-bidet-terra-mini.webp",
+          "label": "MINI back to wall one-hole bidet",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 50,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/back+to+wall+toilet/50",
+          "image": "https://img.ceramicacielo.it/prodotti/20230227-5686-wc-terra.webp",
+          "label": "Back to wall toilet",
+          "listedCollection": "Enjoy"
+        },
+        {
+          "pageId": 51,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/back+to+wall+one+hole+bidet/51",
+          "image": "https://img.ceramicacielo.it/prodotti/20230227-5687-bidet-terra.webp",
+          "label": "Back to wall one hole bidet",
+          "listedCollection": "Enjoy"
+        },
+        {
+          "pageId": 396,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/back+to+wall+toilet+pro/396",
+          "image": "https://img.ceramicacielo.it/prodotti/20250627-7934-wc-terra.webp",
+          "label": "Back to wall toilet Pro",
+          "listedCollection": "Enjoy"
+        },
+        {
+          "pageId": 397,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/back+to+wall+one+hole+bidet+pro/397",
+          "image": "https://img.ceramicacielo.it/prodotti/20250627-7937-bidet-terra.webp",
+          "label": "Back to wall one hole bidet Pro",
+          "listedCollection": "Enjoy"
+        }
+      ],
+      "image": "https://img.ceramicacielo.it/prodotti/20230330-6183-ERA_TERRA.jpg"
+    },
+    {
+      "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet",
+      "id": 9,
+      "label": "wall hung wc &amp; bidet",
+      "fetched": true,
+      "cards": [
+        {
+          "pageId": 348,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/itaca+wall-hung+bidet/348",
+          "image": "https://img.ceramicacielo.it/prodotti/20241001-7597-bidet-sosp.webp",
+          "label": "Itaca wall-hung bidet",
+          "listedCollection": "Itaca"
+        },
+        {
+          "pageId": 349,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/itaca+wall-hung+-+rimless/349",
+          "image": "https://img.ceramicacielo.it/prodotti/20241001-7605-wc-sosp.webp",
+          "label": "Itaca wall-hung - rimless",
+          "listedCollection": "Itaca"
+        },
+        {
+          "pageId": 362,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/otis+wall-hung+-+rimless/362",
+          "image": "https://img.ceramicacielo.it/prodotti/20241001-7697-otis_wc_sosp.webp",
+          "label": "Otis wall-hung - rimless",
+          "listedCollection": "Otis"
+        },
+        {
+          "pageId": 363,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/otis+wall-hung+bidet/363",
+          "image": "https://img.ceramicacielo.it/prodotti/20241001-7705-otis_bidet_sosp.webp",
+          "label": "Otis wall-hung bidet",
+          "listedCollection": "Otis"
+        },
+        {
+          "pageId": 260,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/catino+wall-hung+-+rimless/260",
+          "image": "https://img.ceramicacielo.it/prodotti/20230515-6930-catini_wc.webp",
+          "label": "Catino wall-hung - rimless",
+          "listedCollection": "I Catini"
+        },
+        {
+          "pageId": 261,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/wall-hung+one+hole+bidet+catino/261",
+          "image": "https://img.ceramicacielo.it/prodotti/20230203-5309-catini_bidet.webp",
+          "label": "Wall-hung one hole bidet Catino",
+          "listedCollection": "I Catini"
+        },
+        {
+          "pageId": 69,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/wall-hung+wc+-+rimless/69",
+          "image": "https://img.ceramicacielo.it/prodotti/20230515-6941-vaso-sosp.webp",
+          "label": "Wall-hung wc - rimless",
+          "listedCollection": "Shui Comfort"
+        },
+        {
+          "pageId": 70,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/wall-hung+one+hole+bidet/70",
+          "image": "https://img.ceramicacielo.it/prodotti/20230515-6942-bidet-sosp.webp",
+          "label": "Wall-hung one hole bidet",
+          "listedCollection": "Shui Comfort"
+        },
+        {
+          "pageId": 227,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/wall-hung+wc+-+rimless/227",
+          "image": "https://img.ceramicacielo.it/prodotti/20230515-6935-ERA_WC-SOSP.webp",
+          "label": "Wall-hung wc - rimless",
+          "listedCollection": "Era"
+        },
+        {
+          "pageId": 230,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/wall-hung+era+one+hole+bidet/230",
+          "image": "https://img.ceramicacielo.it/prodotti/20231010-7249-era-bidet-so.webp",
+          "label": "Wall-hung Era one hole bidet",
+          "listedCollection": "Era"
+        },
+        {
+          "pageId": 276,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/mare+wall-hung+-+rimless/276",
+          "image": "https://img.ceramicacielo.it/prodotti/20230515-6934-mare-sosp.webp",
+          "label": "Mare wall-hung - rimless",
+          "listedCollection": "Mare"
+        },
+        {
+          "pageId": 277,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/mare+wall-hung+bidet/277",
+          "image": "https://img.ceramicacielo.it/prodotti/20230203-5327-mare-bidet-sosp.webp",
+          "label": "Mare wall-hung bidet",
+          "listedCollection": "Mare"
+        },
+        {
+          "pageId": 13,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/wall-hung+wc/13",
+          "image": "https://img.ceramicacielo.it/prodotti/20230216-5578-wcsosp.webp",
+          "label": "Wall-hung wc",
+          "listedCollection": "Le Giare"
+        },
+        {
+          "pageId": 18,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/wall-hung+one+hole+bidet/18",
+          "image": "https://img.ceramicacielo.it/prodotti/20230216-5580-bidet_sosprev.webp",
+          "label": "Wall-hung one hole bidet",
+          "listedCollection": "Le Giare"
+        },
+        {
+          "pageId": 384,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/pro+wall-hung+wc+-+rimless/384",
+          "image": "https://img.ceramicacielo.it/prodotti/20250729-8013-wc-sosp---slim.webp",
+          "label": "Pro wall-hung wc - rimless",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 385,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/pro+wall-hung+one+hole+bidet/385",
+          "image": "https://img.ceramicacielo.it/prodotti/20250626-7907-bidet-sosp.webp",
+          "label": "Pro wall-hung one hole bidet",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 390,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/mini+pro+wall-hung+one+hole+bidet/390",
+          "image": "https://img.ceramicacielo.it/prodotti/20250626-7916-bidet-sosp-mini.webp",
+          "label": "MINI Pro wall-hung one hole bidet",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 391,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/pro+mini+wall-hung+wc+-+rimless/391",
+          "image": "https://img.ceramicacielo.it/prodotti/20250729-8019-wc-sosp---slim.webp",
+          "label": "Pro MINI wall-hung wc - rimless",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 104,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/new+wall-hung+wc/104",
+          "image": "https://img.ceramicacielo.it/prodotti/20230223-5650-wc-sosp.webp",
+          "label": "NEW wall-hung wc",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 105,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/new+wall-hung+wc+-+rimless/105",
+          "image": "https://img.ceramicacielo.it/prodotti/20230223-5651-wc-sosp.webp",
+          "label": "NEW Wall-hung wc - rimless",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 106,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/new+wall-hung+one+hole+bidet/106",
+          "image": "https://img.ceramicacielo.it/prodotti/20230223-5656-bidet-sosp.webp",
+          "label": "NEW wall-hung one hole bidet",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 108,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/mini+wall-hung+wc/108",
+          "image": "https://img.ceramicacielo.it/prodotti/20230223-5657-wc-sosp.webp",
+          "label": "MINI wall-hung wc",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 107,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/mini+wall-hung+wc+-+rimless/107",
+          "image": "https://img.ceramicacielo.it/prodotti/20230223-5658-wc-sosp.webp",
+          "label": "MINI wall-hung wc - rimless",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 109,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/mini+wall-hung+one+hole+bidet/109",
+          "image": "https://img.ceramicacielo.it/prodotti/20230223-5659-bidet-sosp-mini.webp",
+          "label": "MINI wall-hung one hole bidet",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 52,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/wall-hung+toilet/52",
+          "image": "https://img.ceramicacielo.it/prodotti/20230515-6932-wc-sosp.webp",
+          "label": "Wall-hung toilet",
+          "listedCollection": "Enjoy"
+        },
+        {
+          "pageId": 56,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/wall-hung+toilet+-+rimless/56",
+          "image": "https://img.ceramicacielo.it/prodotti/20230515-6933-wc-sosp.webp",
+          "label": "Wall-hung toilet - RIMLESS",
+          "listedCollection": "Enjoy"
+        },
+        {
+          "pageId": 53,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/wall-hung+one+hole+bidet/53",
+          "image": "https://img.ceramicacielo.it/prodotti/20230227-5683-bidet-sosp.webp",
+          "label": "Wall-hung one hole bidet",
+          "listedCollection": "Enjoy"
+        },
+        {
+          "pageId": 54,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/wall-hung+wc+48+-+rimless/54",
+          "image": "https://img.ceramicacielo.it/prodotti/20230516-6946-wc-sosp.webp",
+          "label": "Wall-hung wc 48 - rimless",
+          "listedCollection": "Enjoy"
+        },
+        {
+          "pageId": 55,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/wall-hung+one+hole+bidet+48/55",
+          "image": "https://img.ceramicacielo.it/prodotti/20230227-5685-bidet-sosp.webp",
+          "label": "Wall-hung one hole bidet 48",
+          "listedCollection": "Enjoy"
+        },
+        {
+          "pageId": 394,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/wall-hung+toilet+pro+-+rimless/394",
+          "image": "https://img.ceramicacielo.it/prodotti/20250627-7928-wc-sosp.webp",
+          "label": "Wall-hung toilet Pro - rimless",
+          "listedCollection": "Enjoy"
+        },
+        {
+          "pageId": 395,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/wall-hung+one+hole+bidet+pro/395",
+          "image": "https://img.ceramicacielo.it/prodotti/20250627-7931-bidet-sosp.webp",
+          "label": "Wall-hung one hole bidet Pro",
+          "listedCollection": "Enjoy"
+        },
+        {
+          "pageId": 398,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/wall-hung+toilet+pro+mini+-+rimless/398",
+          "image": "https://img.ceramicacielo.it/prodotti/20250627-7940-wc-sosp.webp",
+          "label": "Wall-hung toilet Pro MINI - rimless",
+          "listedCollection": "Enjoy"
+        },
+        {
+          "pageId": 399,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/wall-hung+one+hole+bidet+pro+mini/399",
+          "image": "https://img.ceramicacielo.it/prodotti/20250627-7943-bidet-sosp.webp",
+          "label": "Wall-hung one hole bidet Pro MINI",
+          "listedCollection": "Enjoy"
+        },
+        {
+          "pageId": 308,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/catino+wall-hung+-+rimless/308",
+          "image": "https://img.ceramicacielo.it/prodotti/20230515-6931-catini_wc.webp",
+          "label": "Catino wall-hung - rimless",
+          "listedCollection": "Catino"
+        },
+        {
+          "pageId": 309,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/wall-hung+one+hole+bidet+catino/309",
+          "image": "https://img.ceramicacielo.it/prodotti/20230331-6454-catini_bidet.webp",
+          "label": "Wall-hung one hole bidet Catino",
+          "listedCollection": "Catino"
+        }
+      ],
+      "image": "https://img.ceramicacielo.it/prodotti/20230330-6184-ERA_WC-SOSP.jpg"
+    },
+    {
+      "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/close+coupled+toilets",
+      "id": 12,
+      "label": "close coupled toilets",
+      "fetched": true,
+      "cards": [
+        {
+          "pageId": 115,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/close+coupled+toilets/wc+with+monoblock+cistern/115",
+          "image": "https://img.ceramicacielo.it/prodotti/20230223-5667-monoblocco-1.webp",
+          "label": "Wc with monoblock cistern",
+          "listedCollection": "Smile"
+        },
+        {
+          "pageId": 116,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/close+coupled+toilets/mini+monoblock+wc+and+cistern/116",
+          "image": "https://img.ceramicacielo.it/prodotti/20230223-5669-monoblocco-2.webp",
+          "label": "MINI Monoblock wc and cistern",
+          "listedCollection": "Smile"
+        }
+      ],
+      "image": "https://img.ceramicacielo.it/prodotti/20230330-6182-monoblocco-1.jpg"
+    },
+    {
+      "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall-hung+urinals",
+      "id": 6,
+      "label": "wall-hung urinals",
+      "fetched": true,
+      "cards": [
+        {
+          "pageId": 244,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall-hung+urinals/wall-hung+era+urinal/244",
+          "image": "https://img.ceramicacielo.it/prodotti/20250617-7863-era_orinatoio2.webp",
+          "label": "Wall-hung Era urinal",
+          "listedCollection": "Era"
+        },
+        {
+          "pageId": 404,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall-hung+urinals/wall-hung+era+urinal/404",
+          "image": "https://img.ceramicacielo.it/prodotti/20260522-9112-era_orinatoio2.webp",
+          "label": "Wall-hung Era urinal",
+          "listedCollection": "Orinatoi"
+        },
+        {
+          "pageId": 31,
+          "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall-hung+urinals/mini+ball+wall-hung+urinal/31",
+          "image": "https://img.ceramicacielo.it/prodotti/20250617-7864-miniball2.webp",
+          "label": "Mini Ball wall-hung urinal",
+          "listedCollection": "Orinatoi"
+        }
+      ],
+      "image": "https://img.ceramicacielo.it/prodotti/20230330-6189-ERA_ORINATOIO.jpg"
+    },
+    {
+      "url": "https://www.ceramicacielo.it/en/products/bathtubs+and+shower+trays/shower+trays",
+      "id": 17,
+      "label": "shower trays",
+      "fetched": true,
+      "cards": [
+        {
+          "pageId": 267,
+          "url": "https://www.ceramicacielo.it/en/products/bathtubs+and+shower+trays/shower+trays/augusto+shower+tray/267",
+          "image": "https://img.ceramicacielo.it/prodotti/20230203-5311-augusto.webp",
+          "label": "Augusto Shower tray",
+          "listedCollection": "I Catini"
+        },
+        {
+          "pageId": 163,
+          "url": "https://www.ceramicacielo.it/en/products/bathtubs+and+shower+trays/shower+trays/infinito+new+-+h3/163",
+          "image": "https://img.ceramicacielo.it/prodotti/20250627-7946-80x120.webp",
+          "label": "Infinito New - H3",
+          "listedCollection": "Piatti doccia"
+        },
+        {
+          "pageId": 167,
+          "url": "https://www.ceramicacielo.it/en/products/bathtubs+and+shower+trays/shower+trays/sessanta+-+h6/167",
+          "image": "https://img.ceramicacielo.it/prodotti/20230228-5704-80x140.webp",
+          "label": "Sessanta - H6",
+          "listedCollection": "Piatti doccia"
+        },
+        {
+          "pageId": 323,
+          "url": "https://www.ceramicacielo.it/en/products/bathtubs+and+shower+trays/shower+trays/augusto+shower+tray/323",
+          "image": "https://img.ceramicacielo.it/prodotti/20230508-6921-augusto.webp",
+          "label": "Augusto Shower tray",
+          "listedCollection": "Piatti doccia"
+        },
+        {
+          "pageId": 220,
+          "url": "https://www.ceramicacielo.it/en/products/bathtubs+and+shower+trays/shower+trays/venticinque+-+h2%2C5/220",
+          "image": "https://img.ceramicacielo.it/prodotti/20230301-5723-h3_80x140.webp",
+          "label": "Venticinque - H2,5",
+          "listedCollection": "Piatti doccia"
+        }
+      ],
+      "image": "https://img.ceramicacielo.it/prodotti/20230330-6185-augusto.jpg"
+    },
+    {
+      "url": "https://www.ceramicacielo.it/en/products/bathtubs+and+shower+trays/bath+tubs",
+      "id": 8,
+      "label": "bath tubs",
+      "fetched": true,
+      "cards": [
+        {
+          "pageId": 418,
+          "url": "https://www.ceramicacielo.it/en/products/bathtubs+and+shower+trays/bath+tubs/teti+bathtub+in+solid+surface/418",
+          "image": "https://img.ceramicacielo.it/prodotti/20260610-9216-teti.webp",
+          "label": "Teti bathtub in Solid Surface",
+          "listedCollection": "Teti"
+        },
+        {
+          "pageId": 262,
+          "url": "https://www.ceramicacielo.it/en/products/bathtubs+and+shower+trays/bath+tubs/ofelia+solid+surface+bathtub+with+framework/262",
+          "image": "https://img.ceramicacielo.it/prodotti/20230203-5312-ofelia.webp",
+          "label": "Ofelia Solid Surface bathtub with framework",
+          "listedCollection": "I Catini"
+        },
+        {
+          "pageId": 378,
+          "url": "https://www.ceramicacielo.it/en/products/bathtubs+and+shower+trays/bath+tubs/ofelia+solid+surface+bathtub/378",
+          "image": "https://img.ceramicacielo.it/prodotti/20250626-7877-ofelia-nostr.webp",
+          "label": "Ofelia Solid Surface bathtub",
+          "listedCollection": "I Catini"
+        },
+        {
+          "pageId": 263,
+          "url": "https://www.ceramicacielo.it/en/products/bathtubs+and+shower+trays/bath+tubs/ottavia+solid+surface+bathtub+with+framework/263",
+          "image": "https://img.ceramicacielo.it/prodotti/20230203-5313-ottavia.webp",
+          "label": "Ottavia Solid Surface bathtub with framework",
+          "listedCollection": "I Catini"
+        },
+        {
+          "pageId": 379,
+          "url": "https://www.ceramicacielo.it/en/products/bathtubs+and+shower+trays/bath+tubs/ottavia+solid+surface+bathtub/379",
+          "image": "https://img.ceramicacielo.it/prodotti/20250626-7880-ottavia-nostr.webp",
+          "label": "Ottavia Solid Surface bathtub",
+          "listedCollection": "I Catini"
+        },
+        {
+          "pageId": 172,
+          "url": "https://www.ceramicacielo.it/en/products/bathtubs+and+shower+trays/bath+tubs/dafne+solid+surface+bath+tub/172",
+          "image": "https://img.ceramicacielo.it/prodotti/20230213-5523-dafne.webp",
+          "label": "Dafne Solid Surface bath tub",
+          "listedCollection": "Arcadia"
+        },
+        {
+          "pageId": 174,
+          "url": "https://www.ceramicacielo.it/en/products/bathtubs+and+shower+trays/bath+tubs/febe+solid+surface+bath+tub/174",
+          "image": "https://img.ceramicacielo.it/prodotti/20230213-5524-febe.webp",
+          "label": "Febe Solid Surface bath tub",
+          "listedCollection": "Arcadia"
+        },
+        {
+          "pageId": 71,
+          "url": "https://www.ceramicacielo.it/en/products/bathtubs+and+shower+trays/bath+tubs/shui+comfort+solid+surface+bath+tub/71",
+          "image": "https://img.ceramicacielo.it/prodotti/20230220-5604-vasca.webp",
+          "label": "Shui Comfort Solid Surface bath tub",
+          "listedCollection": "Shui Comfort"
+        }
+      ],
+      "image": "https://img.ceramicacielo.it/prodotti/20230330-6186-ofelia.jpg"
+    },
+    {
+      "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage",
+      "id": 21,
+      "label": "mirror with storage",
+      "fetched": true,
+      "cards": [
+        {
+          "pageId": 416,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/orfeo+mirror+cabinet+with+led+light/416",
+          "image": "https://img.ceramicacielo.it/prodotti/20260609-9195-orfeo-contenitore-nero.webp",
+          "label": "Orfeo mirror cabinet with LED light",
+          "listedCollection": "Teseo"
+        },
+        {
+          "pageId": 413,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/enea+mirrors+with+led+light+and+compositions/413",
+          "image": "https://img.ceramicacielo.it/prodotti/20260609-9188-specchio-enea-comp2.webp",
+          "label": "Enea mirrors with LED light and compositions",
+          "listedCollection": "Enea"
+        },
+        {
+          "pageId": 417,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/sirio+mirror+cabinet/417",
+          "image": "https://img.ceramicacielo.it/prodotti/20260610-9199-sirio.webp",
+          "label": "Sirio mirror cabinet",
+          "listedCollection": "Enea"
+        },
+        {
+          "pageId": 339,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/filo+container+mirror+with+led+light%2C+mirror+sides%2C+right/339",
+          "image": "https://img.ceramicacielo.it/prodotti/20240930-7553-specchio-dx.webp",
+          "label": "Filo container mirror with LED light, mirror sides, right",
+          "listedCollection": "Filo"
+        },
+        {
+          "pageId": 340,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/filo+container+mirror+with+led+light%2C+mirror+sides%2C+left/340",
+          "image": "https://img.ceramicacielo.it/prodotti/20240930-7557-specchio-sx.webp",
+          "label": "Filo container mirror with LED light, mirror sides, left",
+          "listedCollection": "Filo"
+        },
+        {
+          "pageId": 341,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/filo+container+mirror+with+led+light%2C+lacquered%2C+right/341",
+          "image": "https://img.ceramicacielo.it/prodotti/20240930-7561-specchio-laccato-dx.webp",
+          "label": "Filo container mirror with LED light, lacquered, right",
+          "listedCollection": "Filo"
+        },
+        {
+          "pageId": 342,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/filo+container+mirror+with+led+light%2C+lacquered%2C+left/342",
+          "image": "https://img.ceramicacielo.it/prodotti/20240930-7564-specchio-laccato-sx.webp",
+          "label": "Filo container mirror with LED light, lacquered, left",
+          "listedCollection": "Filo"
+        },
+        {
+          "pageId": 258,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/marcel+mirror/258",
+          "image": "https://img.ceramicacielo.it/prodotti/20230203-5316-specchio-marcel.webp",
+          "label": "Marcel Mirror",
+          "listedCollection": "Marcel"
+        },
+        {
+          "pageId": 325,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/theo+doppio+mirror/325",
+          "image": "https://img.ceramicacielo.it/prodotti/20230620-6982-specchio-doppio.webp",
+          "label": "Theo Doppio mirror",
+          "listedCollection": "Theo"
+        },
+        {
+          "pageId": 311,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/theo+right+mirror/311",
+          "image": "https://img.ceramicacielo.it/prodotti/20230403-6465-specchio-dx.webp",
+          "label": "Theo right mirror",
+          "listedCollection": "Theo"
+        },
+        {
+          "pageId": 312,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/theo+left+mirror/312",
+          "image": "https://img.ceramicacielo.it/prodotti/20230403-6469-specchio-sx.webp",
+          "label": "Theo left mirror",
+          "listedCollection": "Theo"
+        },
+        {
+          "pageId": 313,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/theo+rectangular+mirror/313",
+          "image": "https://img.ceramicacielo.it/prodotti/20230403-6474-specchio-ret.webp",
+          "label": "Theo rectangular mirror",
+          "listedCollection": "Theo"
+        },
+        {
+          "pageId": 188,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/round+box+mirror/188",
+          "image": "https://img.ceramicacielo.it/prodotti/20230331-6293-roundbox90.webp",
+          "label": "Round Box mirror",
+          "listedCollection": "I Catini"
+        },
+        {
+          "pageId": 247,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/round+box+mirror+75/247",
+          "image": "https://img.ceramicacielo.it/prodotti/20230203-5349-roundbox75.webp",
+          "label": "Round Box mirror 75",
+          "listedCollection": "I Catini"
+        },
+        {
+          "pageId": 189,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/oval+box+mirror/189",
+          "image": "https://img.ceramicacielo.it/prodotti/20230203-5339-ovalbox.webp",
+          "label": "Oval Box mirror",
+          "listedCollection": "I Catini"
+        },
+        {
+          "pageId": 377,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/oval+box+mirror%2C+left/377",
+          "image": "https://img.ceramicacielo.it/prodotti/20250626-7871-ovalbox_sx.webp",
+          "label": "Oval Box mirror, left",
+          "listedCollection": "I Catini"
+        },
+        {
+          "pageId": 317,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/zip+mirror/317",
+          "image": "https://img.ceramicacielo.it/prodotti/20230403-6510-zipcontenitore.webp",
+          "label": "Zip mirror",
+          "listedCollection": "Arcadia"
+        },
+        {
+          "pageId": 318,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/mirror+alex+container/318",
+          "image": "https://img.ceramicacielo.it/prodotti/20230403-6516-alex.webp",
+          "label": "Mirror Alex container",
+          "listedCollection": "Arcadia"
+        },
+        {
+          "pageId": 402,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/pan+mirror+with+side+cabinet/402",
+          "image": "https://img.ceramicacielo.it/prodotti/20250722-7985-PAN-elemento-laterale.webp",
+          "label": "Pan mirror with side cabinet",
+          "listedCollection": "Arcadia"
+        },
+        {
+          "pageId": 403,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/pan+mirror+with+central+cabinet/403",
+          "image": "https://img.ceramicacielo.it/prodotti/20250722-7989-pan-centrale.webp",
+          "label": "Pan mirror with central cabinet",
+          "listedCollection": "Arcadia"
+        },
+        {
+          "pageId": 175,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/elio+mirror/175",
+          "image": "https://img.ceramicacielo.it/prodotti/20230214-5536-elio-.webp",
+          "label": "Elio mirror",
+          "listedCollection": "Arcadia"
+        },
+        {
+          "pageId": 180,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/simple+box+mirror/180",
+          "image": "https://img.ceramicacielo.it/prodotti/20230214-5537-simple-box-.webp",
+          "label": "Simple Box mirror",
+          "listedCollection": "Arcadia"
+        },
+        {
+          "pageId": 181,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/simple+tall+box+mirror/181",
+          "image": "https://img.ceramicacielo.it/prodotti/20230214-5538-simple-tall-box-.webp",
+          "label": "Simple Tall Box mirror",
+          "listedCollection": "Arcadia"
+        }
+      ],
+      "image": "https://img.ceramicacielo.it/prodotti/20230330-6187-roundbox75.jpg"
+    },
+    {
+      "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage",
+      "id": 22,
+      "label": "mirror without storage",
+      "fetched": true,
+      "cards": [
+        {
+          "pageId": 415,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/orfeo+mirror+with+led+light/415",
+          "image": "https://img.ceramicacielo.it/prodotti/20260609-9193-orfeo-nero.webp",
+          "label": "Orfeo mirror with LED light",
+          "listedCollection": "Teseo"
+        },
+        {
+          "pageId": 414,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/ettore+ceramic+mirror+with+led+light/414",
+          "image": "https://img.ceramicacielo.it/prodotti/20260609-9192-ettore.webp",
+          "label": "Ettore ceramic mirror with LED light",
+          "listedCollection": "Ares"
+        },
+        {
+          "pageId": 372,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/kanto+mirror/372",
+          "image": "https://img.ceramicacielo.it/prodotti/20241002-7748-kanto-specchio-dx.webp",
+          "label": "Kanto mirror",
+          "listedCollection": "Kanto"
+        },
+        {
+          "pageId": 193,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/round+mirror+composition/193",
+          "image": "https://img.ceramicacielo.it/prodotti/20230203-5329-siwa-specchio-tondo.webp",
+          "label": "round mirror composition",
+          "listedCollection": "Siwa"
+        },
+        {
+          "pageId": 310,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/mirror+theo+60/310",
+          "image": "https://img.ceramicacielo.it/prodotti/20230403-6461-specchio-con-gancio.webp",
+          "label": "Mirror Theo 60",
+          "listedCollection": "Theo"
+        },
+        {
+          "pageId": 187,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/round+mirror/187",
+          "image": "https://img.ceramicacielo.it/prodotti/20230202-5285-round120.webp",
+          "label": "Round Mirror",
+          "listedCollection": "I Catini"
+        },
+        {
+          "pageId": 248,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/round+mirror+75/248",
+          "image": "https://img.ceramicacielo.it/prodotti/20230403-6521-round-75.webp",
+          "label": "Round Mirror 75",
+          "listedCollection": "I Catini"
+        },
+        {
+          "pageId": 250,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/round+mirror+60/250",
+          "image": "https://img.ceramicacielo.it/prodotti/20230202-5287-round60.webp",
+          "label": "Round Mirror 60",
+          "listedCollection": "I Catini"
+        },
+        {
+          "pageId": 190,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/oval+mirror/190",
+          "image": "https://img.ceramicacielo.it/prodotti/20230202-5288-oval.webp",
+          "label": "Oval mirror",
+          "listedCollection": "I Catini"
+        },
+        {
+          "pageId": 278,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/mirror+%C3%B860+with+leather+belt/278",
+          "image": "https://img.ceramicacielo.it/prodotti/20230308-5773-specchio-cinta.webp",
+          "label": "Mirror ø60 with leather belt",
+          "listedCollection": "I Catini"
+        },
+        {
+          "pageId": 400,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/elle+tonda+mirror/400",
+          "image": "https://img.ceramicacielo.it/prodotti/20250722-7975-specchio-elle-tonda.webp",
+          "label": "Elle Tonda mirror",
+          "listedCollection": "Elle"
+        },
+        {
+          "pageId": 401,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/elle+ovale+mirror/401",
+          "image": "https://img.ceramicacielo.it/prodotti/20250722-7981-specchio-elle-ovale.webp",
+          "label": "Elle Ovale mirror",
+          "listedCollection": "Elle"
+        },
+        {
+          "pageId": 314,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/mirror+luc+square+with+light/314",
+          "image": "https://img.ceramicacielo.it/prodotti/20230403-6496-luc-quadrato.webp",
+          "label": "Mirror Luc square with light",
+          "listedCollection": "Arcadia"
+        },
+        {
+          "pageId": 315,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/mirror+luc+rectangular+with+light/315",
+          "image": "https://img.ceramicacielo.it/prodotti/20230403-6502-luc-rettangolare-2.webp",
+          "label": "Mirror Luc rectangular with light",
+          "listedCollection": "Arcadia"
+        },
+        {
+          "pageId": 316,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/zip+mirror/316",
+          "image": "https://img.ceramicacielo.it/prodotti/20230403-6507-zip.webp",
+          "label": "Zip mirror",
+          "listedCollection": "Arcadia"
+        },
+        {
+          "pageId": 155,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/pluto+mirror/155",
+          "image": "https://img.ceramicacielo.it/prodotti/20230214-5525-pluto.webp",
+          "label": "Pluto mirror",
+          "listedCollection": "Arcadia"
+        },
+        {
+          "pageId": 156,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/argo+mirror+ceiling+installation/156",
+          "image": "https://img.ceramicacielo.it/prodotti/20230214-5526-argo_soffitto.webp",
+          "label": "Argo mirror ceiling installation",
+          "listedCollection": "Arcadia"
+        },
+        {
+          "pageId": 157,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/argo+mirror+wall-hung+installation/157",
+          "image": "https://img.ceramicacielo.it/prodotti/20230214-5527-argo_parete.webp",
+          "label": "Argo mirror wall-hung installation",
+          "listedCollection": "Arcadia"
+        },
+        {
+          "pageId": 154,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/polifemo+mirror+with+led+light+with+switch/154",
+          "image": "https://img.ceramicacielo.it/prodotti/20230214-5528-polifemo.webp",
+          "label": "Polifemo mirror with led light with switch",
+          "listedCollection": "Arcadia"
+        },
+        {
+          "pageId": 243,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/pan+mirror/243",
+          "image": "https://img.ceramicacielo.it/prodotti/20230127-4743-PAN.webp",
+          "label": "Pan mirror",
+          "listedCollection": "Arcadia"
+        },
+        {
+          "pageId": 177,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/eos+mirror/177",
+          "image": "https://img.ceramicacielo.it/prodotti/20230214-5532-eos.webp",
+          "label": "Eos mirror",
+          "listedCollection": "Arcadia"
+        },
+        {
+          "pageId": 178,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/eos-c+mirror/178",
+          "image": "https://img.ceramicacielo.it/prodotti/20230214-5533-eosc.webp",
+          "label": "Eos-c mirror",
+          "listedCollection": "Arcadia"
+        },
+        {
+          "pageId": 213,
+          "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/le+giare+mirror/213",
+          "image": "https://img.ceramicacielo.it/prodotti/20230216-5585-specchio.webp",
+          "label": "Le Giare mirror",
+          "listedCollection": "Le Giare"
+        }
+      ],
+      "image": "https://img.ceramicacielo.it/prodotti/20230330-6188-eosc.jpg"
+    },
+    {
+      "url": "https://www.ceramicacielo.it/en/products/furnishings/towel+rails+and+accessories",
+      "id": 24,
+      "label": "towel rails and accessories",
+      "fetched": true,
+      "cards": [
+        {
+          "pageId": 355,
+          "url": "https://www.ceramicacielo.it/en/products/furnishings/towel+rails+and+accessories/fitting+for+itaca+oval+washbasin/355",
+          "image": "https://img.ceramicacielo.it/prodotti/20250225-7835-colonna-accessorio-sx.webp",
+          "label": "Fitting for Itaca oval washbasin",
+          "listedCollection": "Itaca"
+        },
+        {
+          "pageId": 356,
+          "url": "https://www.ceramicacielo.it/en/products/furnishings/towel+rails+and+accessories/integrated+fitting+for+itaca+floor-standing+wc+and+bidet/356",
+          "image": "https://img.ceramicacielo.it/prodotti/20241001-7656-wc-bidet-accessorio-rubsx.webp",
+          "label": "Integrated fitting for Itaca floor-standing WC and bidet",
+          "listedCollection": "Itaca"
+        },
+        {
+          "pageId": 357,
+          "url": "https://www.ceramicacielo.it/en/products/furnishings/towel+rails+and+accessories/fitting+for+itaca+floorstanding+wc%2C+with+toilet+roll+holder/357",
+          "image": "https://img.ceramicacielo.it/prodotti/20241001-7661-wc-acc-dx.webp",
+          "label": "Fitting for Itaca floorstanding WC, with toilet roll holder",
+          "listedCollection": "Itaca"
+        },
+        {
+          "pageId": 358,
+          "url": "https://www.ceramicacielo.it/en/products/furnishings/towel+rails+and+accessories/fitting+for+itaca+floor-standing+bidet%2C+with+tap+hole+and+housing+for+dispenser/358",
+          "image": "https://img.ceramicacielo.it/prodotti/20241001-7666-bidet-acc-dx.webp",
+          "label": "Fitting for Itaca floor-standing bidet, with tap hole and housing for dispenser",
+          "listedCollection": "Itaca"
+        },
+        {
+          "pageId": 366,
+          "url": "https://www.ceramicacielo.it/en/products/furnishings/towel+rails+and+accessories/semicircular+shelf/366",
+          "image": "https://img.ceramicacielo.it/prodotti/20241128-7810-otis_mensola_semi-.webp",
+          "label": "Semicircular shelf",
+          "listedCollection": "Otis"
+        },
+        {
+          "pageId": 367,
+          "url": "https://www.ceramicacielo.it/en/products/furnishings/towel+rails+and+accessories/round+shelf/367",
+          "image": "https://img.ceramicacielo.it/prodotti/20241128-7811-otis_mensola_tonda-.webp",
+          "label": "Round shelf",
+          "listedCollection": "Otis"
+        },
+        {
+          "pageId": 205,
+          "url": "https://www.ceramicacielo.it/en/products/furnishings/towel+rails+and+accessories/towel+rail/205",
+          "image": "https://img.ceramicacielo.it/prodotti/20230404-6752-portasciugamani-anello-ACPA.webp",
+          "label": "Towel rail",
+          "listedCollection": "Accessori"
+        },
+        {
+          "pageId": 206,
+          "url": "https://www.ceramicacielo.it/en/products/furnishings/towel+rails+and+accessories/metal+accessory+bars/206",
+          "image": "https://img.ceramicacielo.it/prodotti/20230405-6768-mensola-ovale.webp",
+          "label": "Metal accessory bars",
+          "listedCollection": "Accessori"
+        },
+        {
+          "pageId": 207,
+          "url": "https://www.ceramicacielo.it/en/products/furnishings/towel+rails+and+accessories/accessories/207",
+          "image": "https://img.ceramicacielo.it/prodotti/20230404-6755-portarotolo-aperto-ACBRA.webp",
+          "label": "Accessories",
+          "listedCollection": "Accessori"
+        }
+      ],
+      "image": "https://img.ceramicacielo.it/prodotti/20230131-5163-mensolaovale.jpg"
+    },
+    {
+      "url": "https://www.ceramicacielo.it/en/products/furnishings/leather+bag",
+      "id": 25,
+      "label": "leather bag",
+      "fetched": true,
+      "cards": [
+        {
+          "pageId": 208,
+          "url": "https://www.ceramicacielo.it/en/products/furnishings/leather+bag/leather+bag/208",
+          "image": "https://img.ceramicacielo.it/prodotti/20230130-4855-saccasiwa.webp",
+          "label": "Leather bag",
+          "listedCollection": "Complementi d'arredo"
+        },
+        {
+          "pageId": 209,
+          "url": "https://www.ceramicacielo.it/en/products/furnishings/leather+bag/narciso+leather+bag/209",
+          "image": "https://img.ceramicacielo.it/prodotti/20230130-4856-saccanarciso.webp",
+          "label": "Narciso leather bag",
+          "listedCollection": "Complementi d'arredo"
+        },
+        {
+          "pageId": 210,
+          "url": "https://www.ceramicacielo.it/en/products/furnishings/leather+bag/siwa+storage+pouch/210",
+          "image": "https://img.ceramicacielo.it/prodotti/20230203-5330-sacca-siwa.webp",
+          "label": "Siwa storage pouch",
+          "listedCollection": "Complementi d'arredo"
+        }
+      ],
+      "image": "https://img.ceramicacielo.it/prodotti/20230330-6194-saccanarciso.jpg"
+    },
+    {
+      "url": "https://www.ceramicacielo.it/en/products/furnishings/basket",
+      "id": 16,
+      "label": "basket",
+      "fetched": true,
+      "cards": [
+        {
+          "pageId": 218,
+          "url": "https://www.ceramicacielo.it/en/products/furnishings/basket/leather+basket/218",
+          "image": "https://img.ceramicacielo.it/prodotti/20230315-5904-cesta.webp",
+          "label": "Leather basket",
+          "listedCollection": "Complementi d'arredo"
+        }
+      ],
+      "image": "https://img.ceramicacielo.it/prodotti/20230330-6193-cesta.jpg"
+    },
+    {
+      "url": "https://www.ceramicacielo.it/en/products/furnishings/pouffe+and+storage",
+      "id": 23,
+      "label": "pouffe and storage",
+      "fetched": true,
+      "cards": [
+        {
+          "pageId": 319,
+          "url": "https://www.ceramicacielo.it/en/products/furnishings/pouffe+and+storage/luisa/319",
+          "image": "https://img.ceramicacielo.it/prodotti/20230503-6894-composizione35_20base.webp",
+          "label": "Luisa",
+          "listedCollection": "Luisa"
+        },
+        {
+          "pageId": 211,
+          "url": "https://www.ceramicacielo.it/en/products/furnishings/pouffe+and+storage/pouf+otto/211",
+          "image": "https://img.ceramicacielo.it/prodotti/20230315-5922-pouftondo.webp",
+          "label": "Pouf Otto",
+          "listedCollection": "Complementi d'arredo"
+        }
+      ],
+      "image": "https://img.ceramicacielo.it/prodotti/20230330-6192-pouftondo.jpg"
+    }
+  ]
+}
