@@ -13,9 +13,11 @@ function color(raw){
 }
 function validateTable(model,table){
  if(!model||table?.modelId!==model.id||!Array.isArray(table.rows)||!/^(?:BASINS|BATHTUBS)_E_2026\.pdf$/.test(table.source?.document||"")||!Number.isInteger(table.source?.page)||table.source.page<1)return false;
- const spec=config(table), seen=new Set(), pedestal=new Set(table.rows.filter(r=>r.group===spec.support).map(r=>r.reference));
+ const spec=config(table), seen=new Set(), pedestal=new Set(table.rows.filter(r=>r.group===spec.support).map(r=>r.reference)), primary=new Set(table.rows.filter(r=>r.group===spec.primary).map(r=>r.reference));
  return table.rows.some(r=>r.group===spec.primary)&&table.rows.every(r=>{
   if(![spec.primary,spec.support,"accessoire"].includes(r.group)||!/^[-A-Z0-9]{3,30}$/.test(r.reference)||seen.has(r.reference)||!Number.isFinite(r.priceHT)||r.priceHT<=0||!thumbnail(r.thumbnail)||typeof r.label!=="string"||!r.label.trim())return false;
+  if(r.pricePage!==undefined&&(!Number.isInteger(r.pricePage)||r.pricePage<1))return false;
+  if(r.requiresPrimaryAnyOf&&!(r.group==="accessoire"&&Array.isArray(r.requiresPrimaryAnyOf)&&r.requiresPrimaryAnyOf.length&&r.requiresPrimaryAnyOf.every(x=>primary.has(x))))return false;
   seen.add(r.reference);
   return (!r.requiredInput||r.requiredInput==="RAL / NCS")&&(!r.requiredSecondaryColor||r.group===spec.primary&&r.requiredInput==="RAL / NCS"&&r.includesPlinth===true)&&(!r.requiresPedestalAnyOf||(r.group==="accessoire"&&Array.isArray(r.requiresPedestalAnyOf)&&r.requiresPedestalAnyOf.length>0&&r.requiresPedestalAnyOf.every(x=>pedestal.has(x))));
  });
@@ -33,6 +35,7 @@ function composition(model,table,{basin="",pedestal="",accessories=[],colors={},
  const parts=[main,...(foot?[foot]:[]),...accessories.map(x=>{
   const r=get(x,"accessoire");
   if(!r||(r.requiresPedestalAnyOf&&!r.requiresPedestalAnyOf.includes(pedestal)))throw Error("Un accessoire n’est pas compatible avec le semi-piédestal choisi.");
+  if(r.requiresPrimaryAnyOf&&!r.requiresPrimaryAnyOf.includes(basin))throw Error("Un accessoire n’est pas compatible avec la dimension choisie.");
   return r;
  })];
  if(accessories.includes("ACCLV018")&&accessories.includes("ACCLV003"))throw Error("Choisissez un seul siphon.");
@@ -46,13 +49,14 @@ function composition(model,table,{basin="",pedestal="",accessories=[],colors={},
   const existing=i===0?(baseFor(model.id,r.reference)||{}):{};
   const official=model.documents?.find(x=>x.label==="Fiche technique"&&/^https:\/\/drive\.google\.com\/file\/d\/[A-Za-z0-9_-]+\/view$/.test(x.href))?.href;
   const mainDocs=i===0&&official?{technicalSheetUrl:official,technicalSheetLabel:"Fiche technique fabricant du modèle"}:{};
-  const source={pdf:table.source.document,page:table.source.page,printedPages:table.source.printedPages};
+  const source={pdf:table.source.document,page:r.pricePage||table.source.page,printedPages:r.pricePage?[2*r.pricePage-2,2*r.pricePage-1]:table.source.printedPages};
   const image=thumbnail(r.thumbnail);
   return {...existing,...mainDocs,manufacturer:"Sanycces",reference:r.reference,collection:model.collection,category:i===0?spec.category:"Accessoires",productType:rules[r.group],
+   ...(i===0&&/^https:\/\/sanycces\.es\/(?:en\/product|producto|fr\/producto)\/[a-zA-Z0-9_-]+\/$/.test(model.source||"")?{manufacturerUrl:model.source}:{}),
    designation:[model.title,i===0?"":rules[r.group],r.label,colorLabel].filter(Boolean).join(" · "),
    finish:[r.label,colorLabel].filter(Boolean).join(" · "),quantity:1,pricingUnit:"piece",price:r.priceHT,totalPrice:r.priceHT,pricingStatus:"verified",
-   configuratorType:"sanycces-2026",image,images:[image],imageFinishMatch:custom||r.thumbnailSource?"model-only":"exact",
-   imageSource:r.thumbnailSource?(custom?"Miniature fabricant · couleur personnalisée non simulée":"Miniature fabricant · support/finition selon le libellé"):(custom?"Miniature du tarif fabricant · couleur personnalisée non simulée":"Miniature du tarif fabricant"),
+   configuratorType:"sanycces-2026",image,images:[image],imageFinishMatch:custom||r.thumbnailSource||r.thumbnailNote?"model-only":"exact",
+   imageSource:r.thumbnailNote||(r.thumbnailSource?(custom?"Miniature fabricant · couleur personnalisée non simulée":"Miniature fabricant · support/finition selon le libellé"):(custom?"Miniature du tarif fabricant · couleur personnalisée non simulée":"Miniature du tarif fabricant")),
    sanyccesVariant:{model:model.id,group:r.group,options:[r.label,...(colorLabel?[colorLabel]:[])],priceSource:source},
    sanyccesComposition:{model:model.id,role:i===0?"main":"option",thumbnail:image,thumbnailSource:r.thumbnailSource||source}
   };
@@ -71,8 +75,19 @@ function mount(host,model,table,{canAdd,onAdd,baseFor,onError}){
  const supportLabel=["Pieds","Socle"].includes(table.supportLabel)?table.supportLabel:rules[spec.support];
  const groups=[[spec.primary,"basin",rules[spec.primary]+" et finition"],[spec.support,"pedestal",supportLabel+(table.supportRequired?" (socle ou pieds obligatoires)":" (facultatif)")],["accessoire","accessories","Accessoires (facultatifs)"]]
   .filter(([kind])=>table.rows.some(row=>row.group===kind));
+ let primaryFamily="";
  for(const [index,[kind,key,title]] of groups.entries()){
-  const grid=make("div","","sanycces-option-grid");group((index+1)+". "+title).append(grid);
+  const grid=make("div","","sanycces-option-grid"), fieldset=group((index+1)+". "+title);
+  const sizes=[...new Set(table.rows.filter(x=>x.group===spec.primary&&x.primaryFamily).map(x=>x.primaryFamily))];
+  if(key==="basin"&&sizes.length>1){
+   const label=make("label","Dimensions ");
+   const choice=make("select");choice.setAttribute("aria-label","Dimensions de la baignoire");
+   choice.add(new Option("Choisir les dimensions",""));
+   sizes.forEach(size=>choice.add(new Option(size,size)));
+   choice.onchange=()=>{primaryFamily=choice.value;pick.basin="";refresh();};
+   label.append(choice);fieldset.append(label);
+  }else if(key==="basin"&&sizes.length===1)primaryFamily=sizes[0];
+  fieldset.append(grid);
   if(key==="pedestal"&&!table.supportRequired){
    const label=make("label","","sanycces-option-tile");
    const none=make("input");none.type="radio";none.name="sanycces-option-pedestal";none.checked=true;
@@ -90,6 +105,7 @@ function mount(host,model,table,{canAdd,onAdd,baseFor,onError}){
     refresh();
    };
    tile.append(select,img,make("strong",row.label),make("small",row.reference),make("small",formatHT(row.priceHT)));
+   if(row.thumbnailNote)tile.append(make("small",row.thumbnailNote));
    const hint=make("small","","sanycces-option-hint");
    hint.hidden=true;
    tile.append(hint);
@@ -142,12 +158,16 @@ function mount(host,model,table,{canAdd,onAdd,baseFor,onError}){
    const supportOk=!r.requiresPedestalAnyOf||r.requiresPedestalAnyOf.includes(pick.pedestal);
    const builtIn=r.group===spec.support&&table.rows.some(main=>main.reference===pick.basin&&main.includesPlinth);
    if(builtIn&&pick.pedestal===r.reference)pick.pedestal="";
-   const compatible=supportOk&&!builtIn&&
+   const primaryOk=!r.requiresPrimaryAnyOf||r.requiresPrimaryAnyOf.includes(pick.basin);
+   const sizeOk=!r.primaryFamily||r.primaryFamily===primaryFamily;
+   if(r.primaryFamily){tile.hidden=!sizeOk;tile.style.display=sizeOk?"":"none";}
+   const compatible=supportOk&&!builtIn&&primaryOk&&sizeOk&&
     !(r.exclusiveGroup&&table.rows.some(other=>other.reference!==r.reference&&other.exclusiveGroup===r.exclusiveGroup&&pick.accessories.includes(other.reference)))&&
     !(r.reference==="ACCLV018"&&pick.accessories.includes("ACCLV003"))&&!(r.reference==="ACCLV003"&&pick.accessories.includes("ACCLV018"));
    if(!compatible){select.checked=false;pick.accessories=pick.accessories.filter(x=>x!==r.reference);}
    select.disabled=!compatible;tile.dataset.disabled=String(!compatible);tile.dataset.chosen=String(select.checked);
-   if(builtIn)hint.textContent="Socle déjà inclus dans la finition bicolore.";
+   if(!primaryOk)hint.textContent="Réservé aux dimensions compatibles du modèle.";
+   else if(builtIn)hint.textContent="Socle déjà inclus dans la finition bicolore.";
    else if(!supportOk){
     const labels=r.requiresPedestalAnyOf.map(ref=>table.rows.find(x=>x.reference===ref)?.label||ref);
     hint.textContent=model.id==="calma"&&r.reference==="BNACC154"?"Disponible uniquement avec les pieds en métal noir mat.":"Compatible seulement avec : "+labels.join(" ou ")+".";
