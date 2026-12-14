@@ -11,6 +11,40 @@
     return rows.filter(r => (!family || r.family === family) && (!collection || r.collection === collection) && (!material || r.materials?.includes(material)) && (!finish || r.finishes?.includes(finish)) &&
       words.every(w => normalized([r.title,r.family,r.collection,r.dimensions,...(r.materials||[]),...(r.finishes||[]),...(r.variants || []).map(x=>x.ref+" "+x.finish)].join(" ")).includes(w)));
   }
+  function matchingVariants(rows, selections) {
+    return rows.filter(r=>selections.every((value,i)=>!value||r.options?.[i]===value));
+  }
+  function priceText(x) {
+    const print=Number.isFinite(x.price)?x.price.toLocaleString("fr-FR",{style:"currency",currency:"EUR"})+" · tarif imprimé (HT/TTC à confirmer)":"Tarif non vérifié";
+    return [x.ref,x.finish,print].filter(Boolean).join(" · ");
+  }
+  function renderChoices(card, product) {
+    const details=el("details"), summary=el("summary",product.choiceAxes?.length?"Configurer ce modèle":"Références et finitions du tarif");
+    details.append(summary);
+    if(!product.choiceAxes?.length) {
+      product.variants.forEach(x=>details.append(el("p",priceText(x))));
+    } else {
+      const row=el("div","","sanycces-row"), selections=product.choiceAxes.map(()=>""), output=el("p","Choisissez les options pour voir la référence.");
+      output.setAttribute("aria-live","polite");details.append(row,output);
+      const selects=product.choiceAxes.map((axis,i)=>{
+        const select=el("select");select.setAttribute("aria-label",axis);row.append(select);
+        select.onchange=()=>{selections[i]=select.value;selections.fill("",i+1);update();};
+        return select;
+      });
+      function update(){
+        selects.forEach((select,i)=>{
+          const available=matchingVariants(product.variants,selections.slice(0,i));
+          select.replaceChildren(new Option(product.choiceAxes[i],""));
+          [...new Set(available.map(r=>r.options?.[i]).filter(Boolean))].forEach(value=>select.add(new Option(value,value)));
+          select.value=selections[i];select.disabled=i>0&&!selections[i-1];
+        });
+        const rows=matchingVariants(product.variants,selections);
+        output.textContent=selections.every(Boolean)&&rows.length===1?priceText(rows[0]):"Choisissez les options pour voir la référence.";
+      }
+      update();
+    }
+    card.append(details);
+  }
   function el(tag, label, cls) { const e=document.createElement(tag); if (label) e.textContent=label; if (cls) e.className=cls; return e; }
   function addLink(parent, url, label, kind) { const href=safeLink(url,kind); if (!href) return; const a=el("a",label); a.href=href; a.target="_blank"; a.rel="noopener noreferrer"; parent.append(a); }
   let source;
@@ -54,14 +88,12 @@
           if (href) { const img=el("img"); img.src=href;img.loading="lazy";img.alt="";img.width=280;img.height=180;img.addEventListener("error",()=>{img.replaceWith(el("p","Visuel à confirmer"));},{once:true});card.append(img); }
           else card.append(el("p","Visuel à confirmer"));
           card.append(el("h3",r.title),el("small",r.family));
-          if(r.dimensions)card.append(el("p",r.dimensions));
+          if(r.dimensions||r.installation)card.append(el("p",[r.dimensions,r.installation].filter(Boolean).join(" · ")));
           if(r.finishes?.length)card.append(el("small","Finitions au catalogue : "+r.finishes.join(", ")+" (photo du modèle)"));
-          if(r.variants?.length) {
-            const details=el("details"), summary=el("summary","Références et finitions du tarif");details.append(summary);
-            for(const x of r.variants) details.append(el("p",[x.ref,x.finish,Number.isFinite(x.price)?x.price.toLocaleString("fr-FR",{style:"currency",currency:"EUR"})+" · tarif imprimé (HT/TTC à confirmer)":"Tarif non vérifié"].filter(Boolean).join(" · ")));
-            card.append(details);
-          }
+          if(r.variants?.length)renderChoices(card,r);
+          for(const note of r.observations||[])card.append(el("p",note));
           const links=el("div","","sanycces-links");addLink(links,r.source,"Fiche fabricant","product");
+          addLink(links,r.officialConfigurator,"Configurer en 3D chez Sanycces","product");
           const activeDocs=(r.documents||[]).filter(doc=>safeLink(doc.href,"documents"));
           activeDocs.forEach(doc=>addLink(links,doc.href,doc.label,"documents"));
           if(!activeDocs.length)links.append(el("small","Document technique non vérifié"));
@@ -71,7 +103,7 @@
       families.onchange=collections.onchange=materials.onchange=()=>{updateFilters();render();};finishes.onchange=search.oninput=render;updateFilters();render();search.focus();
     } catch { status.textContent="Le catalogue Sanycces n’a pas pu être chargé. Fermez puis rouvrez le configurateur."; }
   }
-  const api={open,filter,safeLink};
+  const api={open,filter,safeLink,matchingVariants};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   if(root)root.SanyccesConfigurator=api;
 })(typeof window==="undefined"?null:window);
