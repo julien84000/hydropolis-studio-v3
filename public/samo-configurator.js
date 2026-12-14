@@ -61,8 +61,10 @@ function peninsulaRecords(pair,front,widthReturn,data){
     measuredDimensionsMm:[front,widthReturn,widthReturn],components:pair.sides.map(y=>y.ref),component:i+1,sourceAssembly:hexaPeninsulaSheet}};
  });
 }
+// Hydropolis a autorisé l’usage anticipé pour ses devis le 14/12/2026.
+const quoteStartDate='2026-12-14';
 function live(date, now=new Date()){
- return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(now)>=date;
+ return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(now)>=(date==='2027-02-01'?quoteStartDate:date);
 }
 function record(x,measure,meta){
  const image=x.photos[0]?.url||'', notice=x.notices[0]?.url||'';
@@ -71,7 +73,7 @@ function record(x,measure,meta){
   pricingSource:meta.source+' · B01_COMMERCE ligne '+x.row,manufacturerUrl:'https://www.samo.it/fr/brand/Samo',
   image,imageSource:image?'Samo · visuel fabricant, finition illustrative':'',imageFinishMatch:image?'model-only':'',
   installationGuideUrl:notice,installationGuideLabel:notice?'Notice fabricant Samo · '+x.ref:'',
-  configuratorType:'samo',showerConfiguration:{manufacturer:'Samo',installation:x.layout,opening:x.opening,hand:x.hand,glassMm:x.glassMm,installationRangeMm:[x.lo,x.hi],heightMm:x.height,measuredWidthMm:measure,tariffEffectiveDate:meta.effectiveDate}};
+  configuratorType:'samo',showerConfiguration:{manufacturer:'Samo',installation:x.layout,opening:x.opening,hand:x.hand,glassMm:x.glassMm,installationRangeMm:[x.lo,x.hi],heightMm:x.height,measuredWidthMm:measure,tariffEffectiveDate:meta.effectiveDate,tariffQuoteStartDate:meta.effectiveDate==='2027-02-01'?quoteStartDate:meta.effectiveDate}};
 }
 let pending;
 function get(){return pending||=fetch('/samo-reference-index.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Catalogue Samo introuvable.');return r.json()}).catch(e=>{pending=null;throw e})}
@@ -103,7 +105,7 @@ async function open(save,initialCollection=''){
    +(selected&&collection==='HEXA'?'<section><h3>HEXA · deux côtés</h3>'+selected.sides.map((x,i)=>'<p>Côté '+(i===0?'A':'B')+' : '+esc(x.ref)+' · '+money(x.cents)+' HT · '+x.lo+'–'+x.hi+' mm</p>').join('')
      +(selected.sides[0].photos[0]?'<img loading="lazy" style="max-width:250px;max-height:210px;object-fit:contain" src="'+esc(selected.sides[0].photos[0].url)+'" alt="HEXA, angle coulissant"><p>Photo fabricant du modèle, finition illustrative.</p>':'')
      +'<p><a href="'+esc(hexaAngleSheet)+'" target="_blank" rel="noopener noreferrer">Schéma d’implantation et fiche technique ↗</a></p>'
-     +'<p><strong>Total '+money(selected.cents)+' HT</strong> '+(!valid?'(tarif futur : ajout au devis indisponible avant le 1er février 2027)':'')+'</p><button class="btn primary" type="button" data-save '+(!valid?'disabled':'')+'>Ajouter les deux côtés au devis</button></section>':'');
+     +'<p><strong>Total '+money(selected.cents)+' HT</strong> '+(!valid?'(tarif non encore utilisable dans Studio)':'')+'</p><button class="btn primary" type="button" data-save '+(!valid?'disabled':'')+'>Ajouter les deux côtés au devis</button></section>':'');
  }
  function peninsulaView(valid){
   const complete=opening&&width&&widthB&&height;
@@ -119,7 +121,7 @@ async function open(save,initialCollection=''){
    +(sets.length&&collection==='HEXA'?opts('ref','5. Profilé et verre de l’ensemble',sets.map(x=>[x.key,x.sides[0].profile+' · '+x.sides[0].glass]),ref):'')
    +(selected&&collection==='HEXA'?'<section><h3>HEXA · trois éléments</h3>'+selected.sides.map((x,i)=>'<p>'+['Façade','Retour gauche','Retour droit'][i]+' : '+esc(x.ref)+' · '+money(x.cents)+' HT · '+x.lo+'–'+x.hi+' mm</p>').join('')
      +'<p><a href="'+esc(hexaPeninsulaSheet)+'" target="_blank" rel="noopener noreferrer">Schéma d’implantation et fiche technique ↗</a></p>'
-     +'<p><strong>Total '+money(selected.cents)+' HT</strong> '+(!valid?'(tarif futur : ajout au devis indisponible avant le 1er février 2027)':'')+'</p><button class="btn primary" type="button" data-save '+(!valid?'disabled':'')+'>Ajouter l’ensemble au devis</button></section>':'');
+     +'<p><strong>Total '+money(selected.cents)+' HT</strong> '+(!valid?'(tarif non encore utilisable dans Studio)':'')+'</p><button class="btn primary" type="button" data-save '+(!valid?'disabled':'')+'>Ajouter l’ensemble au devis</button></section>':'');
  }
  function render(){
   const raw=data.rows.filter(x=>x.role==='product'&&x.active&&x.layout===layout);
@@ -138,7 +140,7 @@ async function open(save,initialCollection=''){
    host.innerHTML='<p>Angle coulissant Samo · assemblage vérifié HEXA</p>'+opts('layout','1. Implantation',Object.entries(layouts),layout)+angleView(valid)+(error?'<p role="alert">'+esc(error)+'</p>':'');
    return;
   }
-  host.innerHTML='<p><a href="https://www.samo.it/fr/brand/Samo" target="_blank" rel="noopener noreferrer">Catalogue officiel Samo ↗</a> · Tarif France applicable au 1er février 2027.</p>'
+  host.innerHTML='<p><a href="https://www.samo.it/fr/brand/Samo" target="_blank" rel="noopener noreferrer">Catalogue officiel Samo ↗</a> · Tarif France 2027 utilisé dès le 14/12/2026 pour les devis Hydropolis. Date d’effet fabricant : 01/02/2027.</p>'
    +opts('layout','1. Implantation',Object.entries(layouts),layout)
    +(!layout?'':!supported.includes(layout)?'<p>La sélection de cet assemblage nécessite une validation fabricant (deux côtés, rayon ou raccords). Aucun ensemble ni prix complet ne sera proposé sans cette vérification.</p>':
      opts('opening','2. Ouverture',unique(raw.map(x=>x.opening)).map(x=>[x,x]),opening))
@@ -151,7 +153,7 @@ async function open(save,initialCollection=''){
    +(selected?'<section><h3>'+esc(selected.ref)+'</h3><p>'+esc(selected.hand)+' · Verre '+selected.glassMm+' mm</p>'
       +(selected.photos[0]?'<img loading="lazy" style="max-width:250px;max-height:210px;object-fit:contain" src="'+esc(selected.photos[0].url)+'" alt="Visuel du modèle Samo"><p>Photo fabricant du modèle, finition illustrative.</p>':'<p>Visuel non rattaché à cette référence.</p>')
       +(selected.notices[0]?'<a href="'+esc(selected.notices[0].url)+'" target="_blank" rel="noopener noreferrer">Notice de montage ↗</a>':'<p>Notice non rattachée à cette référence.</p>')
-      +'<p><strong>'+money(selected.cents)+' HT</strong> '+(!valid?'(tarif futur : ajout au devis indisponible avant le 1er février 2027)':'')+'</p><button class="btn primary" type="button" data-save '+(!valid?'disabled':'')+'>Ajouter au devis</button></section>':'')
+      +'<p><strong>'+money(selected.cents)+' HT</strong> '+(!valid?'(tarif non encore utilisable dans Studio)':'')+'</p><button class="btn primary" type="button" data-save '+(!valid?'disabled':'')+'>Ajouter au devis</button></section>':'')
    +(error?'<p role="alert">'+esc(error)+'</p>':'');
  }
  host.addEventListener('change',event=>{

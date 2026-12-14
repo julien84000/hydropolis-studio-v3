@@ -28,8 +28,15 @@ test('selects exact euro price and identified variant, without coding a finish s
 test('incomplete assemblies cannot be added as complete enclosures',()=>{
  for(const k of ['angle','arrondi','peninsula','component'])assert.deepEqual(api.compatible(rows,k,'Coulissante',870,1900),[]);
 });
-test('tariff effective date uses France calendar and refuses premature quote',()=>{
- assert.equal(api.live(effectiveDate,new Date('2027-01-31T22:59:59Z')),false);
+test('Samo 2027 tariff can be quoted from 14 December in France without changing supplier effective date',()=>{
+ assert.equal(effectiveDate,'2027-02-01');
+ assert.equal(api.live(effectiveDate,new Date('2026-12-13T22:59:59Z')),false);
+ assert.equal(api.live(effectiveDate,new Date('2026-12-13T23:00:00Z')),true);
+ assert.equal(api.live(effectiveDate,new Date('2026-12-14T12:06:32Z')),true);
+ assert.equal(api.live('2027-03-01',new Date('2026-12-14T12:06:32Z')),false);
+ const conf=api.record(rows.find(x=>x.ref==='B2234ULUTR'),1570,data).showerConfiguration;
+ assert.equal(conf.tariffEffectiveDate,'2027-02-01');
+ assert.equal(conf.tariffQuoteStartDate,'2026-12-14');
  assert.equal(api.live(effectiveDate,new Date('2027-01-31T23:00:00Z')),true);
 });
 test('supplier notice not masquerading as a dimensioned technical drawing',()=>{
