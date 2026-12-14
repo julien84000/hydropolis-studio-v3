@@ -5519,8 +5519,12 @@ function boardItemHtml(p,idx,originLabel=""){
 
 
 function catalanoClientGalleryPages(r,p,startNo){
-  if(!/catalano/i.test(p?.manufacturer||""))return {html:"",nextNo:startNo};
-  const imgs=productVisuals(p);
+  const whitebirk=p?.manufacturer==="Whitebirk";
+  if(!whitebirk&&!/catalano/i.test(p?.manufacturer||""))return {html:"",nextNo:startNo};
+  const all=productVisuals(p);
+  const scene=whitebirk?all.find(src=>/^\/assets\/whitebirk\/[a-z0-9-]+-ambiance\.webp$/.test(src)):null;
+  const imgs=whitebirk?(scene?[all.find(src=>src!==scene),scene].filter(Boolean):[]):all;
+  const brand=whitebirk?"Whitebirk":"Catalano";
   if(imgs.length<=1)return {html:"",nextNo:startNo};
   const perPage=6;
   let html="", no=startNo;
@@ -5530,16 +5534,16 @@ function catalanoClientGalleryPages(r,p,startNo){
     const pageCount=Math.ceil(imgs.length/perPage);
     html+=`<section class="page editorial-page catalano-gallery-page" data-parallax-page>
       <div class="page-ambient page-ambient-a" data-parallax-layer="0.04"></div>
-      <div class="board-head"><div><div class="section-kicker">${esc(r.title)} · CATALANO</div><h2>Galerie fabricant</h2></div><div class="editorial-brand">Hydropolis</div></div>
+      <div class="board-head"><div><div class="section-kicker">${esc(r.title)} · ${brand.toUpperCase()}</div><h2>Galerie fabricant</h2></div><div class="editorial-brand">Hydropolis</div></div>
       <div class="catalano-gallery-meta">
-        <div><b>${esc(p.designation||"Produit Catalano")}</b>${p.finish?`<span>${esc(p.finish)}</span>`:""}</div>
+        <div><b>${esc(p.designation||brand)}</b>${p.finish?`<span>${esc(p.finish)}</span>`:""}</div>
         ${state.showSupplierReferences!==false&&p.reference?`<div class="catalano-gallery-ref">Réf. ${esc(p.reference)}</div>`:""}
       </div>
       <div class="catalano-client-gallery count-${chunk.length}">
-        ${chunk.map((src,i)=>`<figure><img src="${esc(src)}" alt="${esc(p.designation||"Catalano")} · vue ${offset+i+1}" loading="eager"><figcaption>Vue ${offset+i+1}</figcaption></figure>`).join("")}
+        ${chunk.map((src,i)=>`<figure><img src="${esc(src)}" alt="${esc(p.designation||brand)} · vue ${offset+i+1}" loading="eager"><figcaption>${whitebirk?(src===scene?"Mise en situation":"Photo produit"):"Vue "+(offset+i+1)}</figcaption></figure>`).join("")}
       </div>
-      <div class="catalano-gallery-note">Images issues en priorité de la fiche produit officielle Catalano. Les vues d’ambiance peuvent présenter une autre finition que la référence sélectionnée.</div>
-      <div class="page-no">${no++}</div><div class="editorial-footer"><span>Maison Hydropolis</span><span>Catalano · Galerie ${pageIndex}/${pageCount}</span></div>
+      <div class="catalano-gallery-note">${whitebirk?"Visuels du catalogue Whitebirk Hydropolis. La robinetterie et les accessoires de la mise en scène ne sont pas inclus sauf mention contraire.":"Images issues en priorité de la fiche produit officielle Catalano. Les vues d’ambiance peuvent présenter une autre finition que la référence sélectionnée."}</div>
+      <div class="page-no">${no++}</div><div class="editorial-footer"><span>Maison Hydropolis</span><span>${brand} · Galerie ${pageIndex}/${pageCount}</span></div>
     </section>`;
   }
   return {html,nextNo:no};

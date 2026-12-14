@@ -11,7 +11,9 @@ test("25 références exactes et tarif Hydropolis public, sans coût incorporé"
   assert.equal(by.get("WB-WADDINGTON-36").price, 1195);
   assert.equal(by.get("WB-LINEAR-PENDLETON").price, 1150);
   assert.equal(by.get("WB-BELFAST").whitebirkSalesTiers.professionnelHT, 380);
-  assert.equal(rows.filter(r => r.image).length, 17);
+  assert.equal(rows.filter(r => r.image).length, 25);
+  assert.equal(rows.filter(r => r.officialImageUrl).length, 17);
+  assert.deepEqual(rows.filter(r => r.whitebirkAmbiance).map(r=>r.model),["Langho","Wycoller"]);
   for (const r of rows) {
     assert.equal(r.price, r.whitebirkSalesTiers.publicHT);
     assert.equal(r.totalPrice, r.price);
@@ -68,4 +70,20 @@ test("le parcours catalogue → projet conserve le prix public, le modèle et la
   assert.equal(line.technicalSheetPage,7);
   assert.ok(line.image.endsWith("/belfast.webp"));
   assert.equal(line.purchasePrice,undefined);
+});
+
+test("Galerie client : ambiance Whitebirk uniquement si le modèle en a une, sans régression Catalano",()=>{
+ const fs=require("node:fs"), vm=require("node:vm");
+ const src=fs.readFileSync(require.resolve("../public/app.js"),"utf8");
+ const from=src.indexOf("function catalanoClientGalleryPages("), to=src.indexOf("function coverMoodboardImages(",from);
+ const render=vm.runInNewContext(src.slice(from,to)+"\ncatalanoClientGalleryPages",{productVisuals:p=>p.images||[],esc:x=>x,state:{}});
+ assert.equal(render({title:"Cuisine"},rows.find(r=>r.model==="Mellor"),5).html,"");
+ const langho=render({title:"Cuisine"},rows.find(r=>r.model==="Langho"),5);
+ assert.equal(langho.nextNo,6);
+ assert.ok(langho.html.indexOf("/langho.webp")<langho.html.indexOf("/langho-ambiance.webp"));
+ assert.match(langho.html,/Photo produit.*Mise en situation/s);
+ for(const r of rows)for(const u of r.images)assert.ok(fs.existsSync(require("node:path").join(__dirname,"../public",u)));
+ const c=render({title:"Bain"},{manufacturer:"Catalano",images:["/c1","/c2"]},5);
+ assert.match(c.html,/CATALANO/);
+ assert.equal(c.nextNo,6);
 });

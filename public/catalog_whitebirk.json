@@ -29,18 +29,19 @@
       "aPartirDeQuatreHT": 284
     },
     "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe.",
-    "image": "https://www.whitebirksink.co/56-large_default/mellor.webp",
     "images": [
-      "https://www.whitebirksink.co/56-large_default/mellor.webp"
+      "/assets/whitebirk/mellor.webp"
     ],
-    "imageSource": "Whitebirk · photo officielle du modèle",
-    "imageFinishMatch": "exact",
+    "imageSource": "Hydropolis · catalogue Whitebirk 2026, photographie du modèle",
+    "imageFinishMatch": "model-only",
     "manufacturerUrl": "https://www.whitebirksink.co/The-Classic-Collection/22-mellor.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=7",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
     "technicalDocumentScope": "catalogue-supplier-page",
     "technicalSheetPage": 7,
-    "technicalSheetType": "pdf"
+    "technicalSheetType": "pdf",
+    "officialImageUrl": "https://www.whitebirksink.co/56-large_default/mellor.webp",
+    "image": "/assets/whitebirk/mellor.webp"
   },
   {
     "manufacturer": "Whitebirk",
@@ -71,7 +72,14 @@
       "professionnelHT": 275,
       "aPartirDeQuatreHT": 238
     },
-    "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe."
+    "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe.",
+    "officialImageUrl": null,
+    "image": "/assets/whitebirk/barrow.webp",
+    "images": [
+      "/assets/whitebirk/barrow.webp"
+    ],
+    "imageSource": "Hydropolis · catalogue Whitebirk 2026, photographie du modèle",
+    "imageFinishMatch": "model-only"
   },
   {
     "manufacturer": "Whitebirk",
@@ -104,18 +112,19 @@
     },
     "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe.",
     "whitebirkDrain": "1,5″",
-    "image": "https://www.whitebirksink.co/180-large_default/belfast.webp",
     "images": [
-      "https://www.whitebirksink.co/180-large_default/belfast.webp"
+      "/assets/whitebirk/belfast.webp"
     ],
-    "imageSource": "Whitebirk · photo officielle du modèle",
-    "imageFinishMatch": "exact",
+    "imageSource": "Hydropolis · catalogue Whitebirk 2026, photographie du modèle",
+    "imageFinishMatch": "model-only",
     "manufacturerUrl": "https://www.whitebirksink.co/The-Classic-Collection/23-belfast.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=7",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
     "technicalDocumentScope": "catalogue-supplier-page",
     "technicalSheetPage": 7,
-    "technicalSheetType": "pdf"
+    "technicalSheetType": "pdf",
+    "officialImageUrl": "https://www.whitebirksink.co/180-large_default/belfast.webp",
+    "image": "/assets/whitebirk/belfast.webp"
   },
   {
     "manufacturer": "Whitebirk",
@@ -148,18 +157,19 @@
     },
     "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe.",
     "whitebirkDrain": "1,5″",
-    "image": "https://www.whitebirksink.co/71-large_default/mini-belfast.webp",
     "images": [
-      "https://www.whitebirksink.co/71-large_default/mini-belfast.webp"
+      "/assets/whitebirk/mini-belfast.webp"
     ],
-    "imageSource": "Whitebirk · photo officielle du modèle",
-    "imageFinishMatch": "exact",
+    "imageSource": "Hydropolis · catalogue Whitebirk 2026, photographie du modèle",
+    "imageFinishMatch": "model-only",
     "manufacturerUrl": "https://www.whitebirksink.co/The-Classic-Collection/25-mini-belfast.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=8",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
     "technicalDocumentScope": "catalogue-supplier-page",
     "technicalSheetPage": 8,
-    "technicalSheetType": "pdf"
+    "technicalSheetType": "pdf",
+    "officialImageUrl": "https://www.whitebirksink.co/71-large_default/mini-belfast.webp",
+    "image": "/assets/whitebirk/mini-belfast.webp"
   },
   {
     "manufacturer": "Whitebirk",
@@ -192,18 +202,19 @@
     },
     "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe.",
     "whitebirkDrain": "1,5″",
-    "image": "https://www.whitebirksink.co/77-large_default/cleveleys.webp",
     "images": [
-      "https://www.whitebirksink.co/77-large_default/cleveleys.webp"
+      "/assets/whitebirk/cleveleys.webp"
     ],
-    "imageSource": "Whitebirk · photo officielle du modèle",
-    "imageFinishMatch": "exact",
+    "imageSource": "Hydropolis · catalogue Whitebirk 2026, photographie du modèle",
+    "imageFinishMatch": "model-only",
     "manufacturerUrl": "https://www.whitebirksink.co/The-Classic-Collection/26-cleveleys.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=8",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
     "technicalDocumentScope": "catalogue-supplier-page",
     "technicalSheetPage": 8,
-    "technicalSheetType": "pdf"
+    "technicalSheetType": "pdf",
+    "officialImageUrl": "https://www.whitebirksink.co/77-large_default/cleveleys.webp",
+    "image": "/assets/whitebirk/cleveleys.webp"
   },
   {
     "manufacturer": "Whitebirk",
@@ -235,18 +246,19 @@
       "aPartirDeQuatreHT": 611
     },
     "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe.",
-    "image": "https://www.whitebirksink.co/83-large_default/samlesbury.webp",
     "images": [
-      "https://www.whitebirksink.co/83-large_default/samlesbury.webp"
+      "/assets/whitebirk/samlesbury.webp"
     ],
-    "imageSource": "Whitebirk · photo officielle du modèle",
-    "imageFinishMatch": "exact",
+    "imageSource": "Hydropolis · catalogue Whitebirk 2026, photographie du modèle",
+    "imageFinishMatch": "model-only",
     "manufacturerUrl": "https://www.whitebirksink.co/The-Classic-Collection/27-samlesbury.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=9",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
     "technicalDocumentScope": "catalogue-supplier-page",
     "technicalSheetPage": 9,
-    "technicalSheetType": "pdf"
+    "technicalSheetType": "pdf",
+    "officialImageUrl": "https://www.whitebirksink.co/83-large_default/samlesbury.webp",
+    "image": "/assets/whitebirk/samlesbury.webp"
   },
   {
     "manufacturer": "Whitebirk",
@@ -277,7 +289,14 @@
       "professionnelHT": 651,
       "aPartirDeQuatreHT": 565
     },
-    "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe."
+    "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe.",
+    "officialImageUrl": null,
+    "image": "/assets/whitebirk/slaidburn.webp",
+    "images": [
+      "/assets/whitebirk/slaidburn.webp"
+    ],
+    "imageSource": "Hydropolis · catalogue Whitebirk 2026, photographie du modèle",
+    "imageFinishMatch": "model-only"
   },
   {
     "manufacturer": "Whitebirk",
@@ -308,7 +327,14 @@
       "professionnelHT": 302,
       "aPartirDeQuatreHT": 262
     },
-    "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe."
+    "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe.",
+    "officialImageUrl": null,
+    "image": "/assets/whitebirk/waddington-24.webp",
+    "images": [
+      "/assets/whitebirk/waddington-24.webp"
+    ],
+    "imageSource": "Hydropolis · catalogue Whitebirk 2026, photographie du modèle",
+    "imageFinishMatch": "model-only"
   },
   {
     "manufacturer": "Whitebirk",
@@ -339,7 +365,14 @@
       "professionnelHT": 389,
       "aPartirDeQuatreHT": 337
     },
-    "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe."
+    "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe.",
+    "officialImageUrl": null,
+    "image": "/assets/whitebirk/waddington-30.webp",
+    "images": [
+      "/assets/whitebirk/waddington-30.webp"
+    ],
+    "imageSource": "Hydropolis · catalogue Whitebirk 2026, photographie du modèle",
+    "imageFinishMatch": "model-only"
   },
   {
     "manufacturer": "Whitebirk",
@@ -370,7 +403,14 @@
       "professionnelHT": 455,
       "aPartirDeQuatreHT": 394
     },
-    "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe."
+    "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe.",
+    "officialImageUrl": null,
+    "image": "/assets/whitebirk/waddington-33.webp",
+    "images": [
+      "/assets/whitebirk/waddington-33.webp"
+    ],
+    "imageSource": "Hydropolis · catalogue Whitebirk 2026, photographie du modèle",
+    "imageFinishMatch": "model-only"
   },
   {
     "manufacturer": "Whitebirk",
@@ -401,7 +441,14 @@
       "professionnelHT": 897,
       "aPartirDeQuatreHT": 777
     },
-    "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe."
+    "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe.",
+    "officialImageUrl": null,
+    "image": "/assets/whitebirk/waddington-36.webp",
+    "images": [
+      "/assets/whitebirk/waddington-36.webp"
+    ],
+    "imageSource": "Hydropolis · catalogue Whitebirk 2026, photographie du modèle",
+    "imageFinishMatch": "model-only"
   },
   {
     "manufacturer": "Whitebirk",
@@ -433,18 +480,19 @@
       "aPartirDeQuatreHT": 710
     },
     "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe.",
-    "image": "https://www.whitebirksink.co/89-large_default/lostock.webp",
     "images": [
-      "https://www.whitebirksink.co/89-large_default/lostock.webp"
+      "/assets/whitebirk/lostock.webp"
     ],
-    "imageSource": "Whitebirk · photo officielle du modèle",
-    "imageFinishMatch": "exact",
+    "imageSource": "Hydropolis · catalogue Whitebirk 2026, photographie du modèle",
+    "imageFinishMatch": "model-only",
     "manufacturerUrl": "https://www.whitebirksink.co/The-Classic-Collection/28-lostock.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=10",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
     "technicalDocumentScope": "catalogue-supplier-page",
     "technicalSheetPage": 10,
-    "technicalSheetType": "pdf"
+    "technicalSheetType": "pdf",
+    "officialImageUrl": "https://www.whitebirksink.co/89-large_default/lostock.webp",
+    "image": "/assets/whitebirk/lostock.webp"
   },
   {
     "manufacturer": "Whitebirk",
@@ -476,18 +524,19 @@
       "aPartirDeQuatreHT": 608
     },
     "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe.",
-    "image": "https://www.whitebirksink.co/107-large_default/pendleton.webp",
     "images": [
-      "https://www.whitebirksink.co/107-large_default/pendleton.webp"
+      "/assets/whitebirk/pendleton.webp"
     ],
-    "imageSource": "Whitebirk · photo officielle du modèle",
-    "imageFinishMatch": "exact",
+    "imageSource": "Hydropolis · catalogue Whitebirk 2026, photographie du modèle",
+    "imageFinishMatch": "model-only",
     "manufacturerUrl": "https://www.whitebirksink.co/The-Classic-Collection/29-pendleton.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=11",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
     "technicalDocumentScope": "catalogue-supplier-page",
     "technicalSheetPage": 11,
-    "technicalSheetType": "pdf"
+    "technicalSheetType": "pdf",
+    "officialImageUrl": "https://www.whitebirksink.co/107-large_default/pendleton.webp",
+    "image": "/assets/whitebirk/pendleton.webp"
   },
   {
     "manufacturer": "Whitebirk",
@@ -519,18 +568,19 @@
       "aPartirDeQuatreHT": 621
     },
     "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe.",
-    "image": "https://www.whitebirksink.co/99-large_default/ribbleton.webp",
     "images": [
-      "https://www.whitebirksink.co/99-large_default/ribbleton.webp"
+      "/assets/whitebirk/ribbleton.webp"
     ],
-    "imageSource": "Whitebirk · photo officielle du modèle",
-    "imageFinishMatch": "exact",
+    "imageSource": "Hydropolis · catalogue Whitebirk 2026, photographie du modèle",
+    "imageFinishMatch": "model-only",
     "manufacturerUrl": "https://www.whitebirksink.co/The-Classic-Collection/30-ribbleton.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=11",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
     "technicalDocumentScope": "catalogue-supplier-page",
     "technicalSheetPage": 11,
-    "technicalSheetType": "pdf"
+    "technicalSheetType": "pdf",
+    "officialImageUrl": "https://www.whitebirksink.co/99-large_default/ribbleton.webp",
+    "image": "/assets/whitebirk/ribbleton.webp"
   },
   {
     "manufacturer": "Whitebirk",
@@ -562,18 +612,19 @@
       "aPartirDeQuatreHT": 912
     },
     "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe.",
-    "image": "https://www.whitebirksink.co/110-large_default/stonyhurst.webp",
     "images": [
-      "https://www.whitebirksink.co/110-large_default/stonyhurst.webp"
+      "/assets/whitebirk/stonyhurst.webp"
     ],
-    "imageSource": "Whitebirk · photo officielle du modèle",
-    "imageFinishMatch": "exact",
+    "imageSource": "Hydropolis · catalogue Whitebirk 2026, photographie du modèle",
+    "imageFinishMatch": "model-only",
     "manufacturerUrl": "https://www.whitebirksink.co/The-Classic-Collection/31-stonyhurst.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=12",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
     "technicalDocumentScope": "catalogue-supplier-page",
     "technicalSheetPage": 12,
-    "technicalSheetType": "pdf"
+    "technicalSheetType": "pdf",
+    "officialImageUrl": "https://www.whitebirksink.co/110-large_default/stonyhurst.webp",
+    "image": "/assets/whitebirk/stonyhurst.webp"
   },
   {
     "manufacturer": "Whitebirk",
@@ -605,18 +656,19 @@
       "aPartirDeQuatreHT": 426
     },
     "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe.",
-    "image": "https://www.whitebirksink.co/116-large_default/barley.webp",
     "images": [
-      "https://www.whitebirksink.co/116-large_default/barley.webp"
+      "/assets/whitebirk/barley.webp"
     ],
-    "imageSource": "Whitebirk · photo officielle du modèle",
-    "imageFinishMatch": "exact",
+    "imageSource": "Hydropolis · catalogue Whitebirk 2026, photographie du modèle",
+    "imageFinishMatch": "model-only",
     "manufacturerUrl": "https://www.whitebirksink.co/The-Rill-Collection/32-barley.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=14",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
     "technicalDocumentScope": "catalogue-supplier-page",
     "technicalSheetPage": 14,
-    "technicalSheetType": "pdf"
+    "technicalSheetType": "pdf",
+    "officialImageUrl": "https://www.whitebirksink.co/116-large_default/barley.webp",
+    "image": "/assets/whitebirk/barley.webp"
   },
   {
     "manufacturer": "Whitebirk",
@@ -648,18 +700,19 @@
       "aPartirDeQuatreHT": 710
     },
     "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe.",
-    "image": "https://www.whitebirksink.co/65-large_default/fluted-lostock.webp",
     "images": [
-      "https://www.whitebirksink.co/65-large_default/fluted-lostock.webp"
+      "/assets/whitebirk/fluted-lostock.webp"
     ],
-    "imageSource": "Whitebirk · photo officielle du modèle",
-    "imageFinishMatch": "exact",
+    "imageSource": "Hydropolis · catalogue Whitebirk 2026, photographie du modèle",
+    "imageFinishMatch": "model-only",
     "manufacturerUrl": "https://www.whitebirksink.co/The-Rill-Collection/24-fluted-lostock.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=15",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
     "technicalDocumentScope": "catalogue-supplier-page",
     "technicalSheetPage": 15,
-    "technicalSheetType": "pdf"
+    "technicalSheetType": "pdf",
+    "officialImageUrl": "https://www.whitebirksink.co/65-large_default/fluted-lostock.webp",
+    "image": "/assets/whitebirk/fluted-lostock.webp"
   },
   {
     "manufacturer": "Whitebirk",
@@ -691,13 +744,14 @@
       "aPartirDeQuatreHT": 748
     },
     "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe.",
-    "image": "https://www.whitebirksink.co/444-large_default/reeded-lostock.webp",
     "images": [
-      "https://www.whitebirksink.co/444-large_default/reeded-lostock.webp"
+      "/assets/whitebirk/reeded-lostock.webp"
     ],
-    "imageSource": "Whitebirk · photo officielle du modèle",
-    "imageFinishMatch": "exact",
-    "manufacturerUrl": "https://www.whitebirksink.co/The-Rill-Collection/67-reeded-lostock.html"
+    "imageSource": "Hydropolis · catalogue Whitebirk 2026, photographie du modèle",
+    "imageFinishMatch": "model-only",
+    "manufacturerUrl": "https://www.whitebirksink.co/The-Rill-Collection/67-reeded-lostock.html",
+    "officialImageUrl": "https://www.whitebirksink.co/444-large_default/reeded-lostock.webp",
+    "image": "/assets/whitebirk/reeded-lostock.webp"
   },
   {
     "manufacturer": "Whitebirk",
@@ -729,18 +783,19 @@
       "aPartirDeQuatreHT": 655
     },
     "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe.",
-    "image": "https://www.whitebirksink.co/123-large_default/warton.webp",
     "images": [
-      "https://www.whitebirksink.co/123-large_default/warton.webp"
+      "/assets/whitebirk/warton.webp"
     ],
-    "imageSource": "Whitebirk · photo officielle du modèle",
-    "imageFinishMatch": "exact",
+    "imageSource": "Hydropolis · catalogue Whitebirk 2026, photographie du modèle",
+    "imageFinishMatch": "model-only",
     "manufacturerUrl": "https://www.whitebirksink.co/The-Rill-Collection/33-warton.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=16",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
     "technicalDocumentScope": "catalogue-supplier-page",
     "technicalSheetPage": 16,
-    "technicalSheetType": "pdf"
+    "technicalSheetType": "pdf",
+    "officialImageUrl": "https://www.whitebirksink.co/123-large_default/warton.webp",
+    "image": "/assets/whitebirk/warton.webp"
   },
   {
     "manufacturer": "Whitebirk",
@@ -772,18 +827,19 @@
       "aPartirDeQuatreHT": 912
     },
     "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe.",
-    "image": "https://www.whitebirksink.co/131-large_default/trawden.webp",
     "images": [
-      "https://www.whitebirksink.co/131-large_default/trawden.webp"
+      "/assets/whitebirk/trawden.webp"
     ],
-    "imageSource": "Whitebirk · photo officielle du modèle",
-    "imageFinishMatch": "exact",
+    "imageSource": "Hydropolis · catalogue Whitebirk 2026, photographie du modèle",
+    "imageFinishMatch": "model-only",
     "manufacturerUrl": "https://www.whitebirksink.co/The-Rill-Collection/34-trawden.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=17",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
     "technicalDocumentScope": "catalogue-supplier-page",
     "technicalSheetPage": 17,
-    "technicalSheetType": "pdf"
+    "technicalSheetType": "pdf",
+    "officialImageUrl": "https://www.whitebirksink.co/131-large_default/trawden.webp",
+    "image": "/assets/whitebirk/trawden.webp"
   },
   {
     "manufacturer": "Whitebirk",
@@ -815,13 +871,14 @@
       "aPartirDeQuatreHT": 468
     },
     "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe.",
-    "image": "https://www.whitebirksink.co/415-large_default/linear-barley.webp",
     "images": [
-      "https://www.whitebirksink.co/415-large_default/linear-barley.webp"
+      "/assets/whitebirk/linear-barley.webp"
     ],
-    "imageSource": "Whitebirk · photo officielle du modèle",
-    "imageFinishMatch": "exact",
-    "manufacturerUrl": "https://www.whitebirksink.co/the-horizon-collection/64-linear-barley.html"
+    "imageSource": "Hydropolis · catalogue Whitebirk 2026, photographie du modèle",
+    "imageFinishMatch": "model-only",
+    "manufacturerUrl": "https://www.whitebirksink.co/the-horizon-collection/64-linear-barley.html",
+    "officialImageUrl": "https://www.whitebirksink.co/415-large_default/linear-barley.webp",
+    "image": "/assets/whitebirk/linear-barley.webp"
   },
   {
     "manufacturer": "Whitebirk",
@@ -853,13 +910,14 @@
       "aPartirDeQuatreHT": 748
     },
     "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe.",
-    "image": "https://www.whitebirksink.co/424-large_default/linear-pendleton.webp",
     "images": [
-      "https://www.whitebirksink.co/424-large_default/linear-pendleton.webp"
+      "/assets/whitebirk/linear-pendleton.webp"
     ],
-    "imageSource": "Whitebirk · photo officielle du modèle",
-    "imageFinishMatch": "exact",
-    "manufacturerUrl": "https://www.whitebirksink.co/the-horizon-collection/65-linear-pendleton.html"
+    "imageSource": "Hydropolis · catalogue Whitebirk 2026, photographie du modèle",
+    "imageFinishMatch": "model-only",
+    "manufacturerUrl": "https://www.whitebirksink.co/the-horizon-collection/65-linear-pendleton.html",
+    "officialImageUrl": "https://www.whitebirksink.co/424-large_default/linear-pendleton.webp",
+    "image": "/assets/whitebirk/linear-pendleton.webp"
   },
   {
     "manufacturer": "Whitebirk",
@@ -891,7 +949,14 @@
       "aPartirDeQuatreHT": 748
     },
     "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe.",
-    "manufacturerUrl": "https://www.whitebirksink.co/the-horizon-collection/66-linear-lostock.html"
+    "manufacturerUrl": "https://www.whitebirksink.co/the-horizon-collection/66-linear-lostock.html",
+    "officialImageUrl": null,
+    "image": "/assets/whitebirk/linear-lostock.webp",
+    "images": [
+      "/assets/whitebirk/linear-lostock.webp"
+    ],
+    "imageSource": "Hydropolis · catalogue Whitebirk 2026, photographie du modèle",
+    "imageFinishMatch": "model-only"
   },
   {
     "manufacturer": "Whitebirk",
@@ -928,7 +993,16 @@
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
     "technicalDocumentScope": "catalogue-supplier-page",
     "technicalSheetPage": 22,
-    "technicalSheetType": "pdf"
+    "technicalSheetType": "pdf",
+    "officialImageUrl": null,
+    "image": "/assets/whitebirk/langho.webp",
+    "images": [
+      "/assets/whitebirk/langho.webp",
+      "/assets/whitebirk/langho-ambiance.webp"
+    ],
+    "imageSource": "Hydropolis · catalogue Whitebirk 2026, photographie du modèle",
+    "imageFinishMatch": "model-only",
+    "whitebirkAmbiance": "/assets/whitebirk/langho-ambiance.webp"
   },
   {
     "manufacturer": "Whitebirk",
@@ -960,17 +1034,20 @@
       "aPartirDeQuatreHT": 857
     },
     "installationNote": "Tolérance de fabrication ±2 % : relever les cotes sur l’évier livré avant découpe.",
-    "image": "https://www.whitebirksink.co/449-large_default/wycoller.webp",
     "images": [
-      "https://www.whitebirksink.co/449-large_default/wycoller.webp"
+      "/assets/whitebirk/wycoller.webp",
+      "/assets/whitebirk/wycoller-ambiance.webp"
     ],
-    "imageSource": "Whitebirk · photo officielle du modèle",
-    "imageFinishMatch": "exact",
+    "imageSource": "Hydropolis · catalogue Whitebirk 2026, photographie du modèle",
+    "imageFinishMatch": "model-only",
     "manufacturerUrl": "https://www.whitebirksink.co/the-workstead-collection/41-wycoller.html",
     "technicalSheetUrl": "https://www.whitebirksink.co/img/cms/pdf/Whitebirk-Kitchen-Brochure-2025.pdf#page=24",
     "technicalSheetLabel": "Whitebirk · caractéristiques et cotes dans la brochure fabricant",
     "technicalDocumentScope": "catalogue-supplier-page",
     "technicalSheetPage": 24,
-    "technicalSheetType": "pdf"
+    "technicalSheetType": "pdf",
+    "officialImageUrl": "https://www.whitebirksink.co/449-large_default/wycoller.webp",
+    "image": "/assets/whitebirk/wycoller.webp",
+    "whitebirkAmbiance": "/assets/whitebirk/wycoller-ambiance.webp"
   }
 ]
