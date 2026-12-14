@@ -1,0 +1,5 @@
+# Recherche guidée carrelage, préparation
+
+Non déployé. Parseur déterministe séparé de Groq : une demande explicite sur le carrelage exige un format et une classe R appariés à la même référence. La requête exemple 120 × 120 R10 effet marbre conserve les filtres techniques. La teinte demandée sert à classer les résultats quand le nom du décor la documente ; le veinage reste à examiner sur le visuel, sans inférence. Les effets ne sont repris que pour une collection de marque appariée de façon non ambiguë avec un effet unique. Les index de grades disponibles ne couvrent pas tout le catalogue : une autre référence ou un champ absent n'est jamais utilisé comme preuve.
+
+12 tests ciblés et parcours Chromium bureau/mobile avec fournisseur simulé. Le branchement Groq réel est vérifié sur l'ancienne copie pour deux requêtes robinetterie, pas sur la production ni pour le carrelage. Les autres familles restent à traiter. Priorité utilisateur actuelle : Sanycces ; conserver ce lot préparatoire séparé, ne pas publier.
