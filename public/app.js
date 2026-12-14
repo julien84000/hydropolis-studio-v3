@@ -1862,7 +1862,9 @@ function fillSelect(id,values,keepValue=true){
  if(previous && values.includes(previous)) el.value=previous; else el.value="";
 }
 function valuesFor(key,manufacturer=""){
- return [...new Set(CATALOG.filter(p=>!manufacturer||p.manufacturer===manufacturer).map(p=>p[key]).filter(Boolean))];
+ const values=[...new Set(CATALOG.filter(p=>!manufacturer||p.manufacturer===manufacturer).map(p=>p[key]).filter(Boolean))];
+ if(key==="manufacturer"&&!manufacturer&&!values.includes("Sanycces"))values.push("Sanycces");
+ return values;
 }
 function catalogueFieldMatches(p,key,value){
   if(!value)return true;
@@ -2310,6 +2312,9 @@ function renderCatalog(){
    const florimLauncher=florimActive?`<section class="galassia-launcher"><div><span class="eyebrow">FLORIM / CEDIT · CONFIGURATEUR VISUEL</span><h3>Explorer les collections Florim et CEDIT</h3><p>Par effet ou par collection · tarifs fabricant 2027.</p></div><button type="button" class="florim-open">Ouvrir le configurateur</button></section>`:"";
    const zero42Active=fs.manufacturer==="41zero42"||(!fs.manufacturer&&/^41zero42\b/i.test(String(q).trim()));
    const zero42Launcher=zero42Active?`<section class="galassia-launcher"><div><span class="eyebrow">41ZERO42 · CONFIGURATEUR VISUEL</span><h3>Explorer les collections 41zero42</h3><p>31 collections photographiées · formats, décors et conditionnement · tarif janvier 2027.</p></div><button type="button" class="zero42-open">Voir les collections</button></section>`:"";
+   const sanyccesActive=fs.manufacturer==="Sanycces"||(!fs.manufacturer&&/^sanycces\b/i.test(String(q).trim()));
+   if(sanyccesActive&&count)count.textContent="Catalogue fabricant Sanycces";
+   const sanyccesLauncher=sanyccesActive?`<section class="galassia-launcher"><div><span class="eyebrow">SANYCCES · CONFIGURATEUR VISUEL</span><h3>Explorer les modèles Sanycces</h3><p>Par famille ou par collection · visuels, fiches et tarifs HT vérifiés.</p></div><button type="button" class="sanycces-open">Configurer Sanycces</button></section>`:"";
    const clouLauncher=(fs.manufacturer==='Clou'||(!fs.manufacturer&&/^clou\b/i.test(String(q).trim())))?'<section class="galassia-launcher"><div><span class="eyebrow">CLOU · TARIF 2027</span><h3>Explorer les familles Clou</h3></div><button type="button" class="clou-open">Configurer Clou</button></section>':"";
    const carrodrainLauncher=(/^Carrodrain$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^carrodrain\b/i.test(String(q).trim())))?`<section class="galassia-launcher"><div><span class="eyebrow">CARRODRAIN · CONFIGURATEUR</span><h3>Choisir un caniveau Carrodrain</h3><p>Famille → modèle → LOW/PRO → longueur → finition. Le corps et le siphon sont inclus dans le kit.</p></div><button type="button" class="carrodrain-open">Configurer Carrodrain</button></section>`:"";
    const treemmeActive=fs.manufacturer==="Treemme"||(!fs.manufacturer&&/^treemme\b/i.test(String(q).trim()));
@@ -2345,7 +2350,14 @@ function renderCatalog(){
      '<div><span class="eyebrow">RECOR · CATALOGUE 2026</span><h3>Configurer les baignoires Recor</h3>'+
      '<p>Famille → modèle → dimensions → pieds → couleur RAL ou matière → vidage. Photos et plans techniques officiels.</p></div>'+
      '<button class="btn primary recor-explorer-open" type="button">Explorer les collections Recor</button></section>':'';
-   results.innerHTML=clouLauncher+carrodrainLauncher+fioraneseLauncher+marazziLauncher+florimLauncher+zero42Launcher+treemmeLauncher+recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+alpiLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||`<div class="empty">Aucun résultat.</div>`);
+   results.innerHTML=sanyccesLauncher+clouLauncher+carrodrainLauncher+fioraneseLauncher+marazziLauncher+florimLauncher+zero42Launcher+treemmeLauncher+recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+alpiLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||(sanyccesActive?"":`<div class="empty">Aucun résultat.</div>`));
+   results.querySelector(".sanycces-open")?.addEventListener("click",()=>{
+     const room=roomById($("#targetRoom")?.value)||state.rooms[0];
+     const projectId=cloud.currentProjectId;
+     const app=window.SanyccesConfigurator;
+     if(!app?.open){toast("Configurateur Sanycces indisponible.");return;}
+     app.open(q,{roomName:room?.title||"",onAdd:room?chosen=>addSanyccesToProject(chosen,room.id,projectId):undefined});
+   });
    results.querySelector(".clou-open")?.addEventListener("click",()=>{
      const room=roomById($("#targetRoom")?.value)||state.rooms[0];
      if(!room){toast("Crée une pièce avant d’ajouter un article Clou.");return;}
@@ -2772,7 +2784,7 @@ function commitSelectedRecords(records,{showProject=false}={}){
     const isRitmonio=/^Ritmonio$/i.test(item.manufacturer||"");
     // A grouped Sbordoni result already owns its exact catalogue composition image.
     // Do not replace it with a generic manufacturer lookup.
-    if(item.configuratorType!=="tda-2026-tariff" && item.manufacturer!=="41zero42" && item.configuratorType!=="florim-2027" && item.configuratorType!=="marazzi-2027" && !item.recorConfiguration && !item.lefroyGuidedConfiguration && !item.lefroyGuidedChild && !item.lefroyOfficialTapImage && !item.sbordoniGrouped && !item.sbordoniWCConfiguration && !item.sbordoniWCConfigurationAccessory && !(item.siraConfiguration && item.image) && item.manufacturer!=="Galassia" && !(item.manufacturer==="Vismaravetro" && item.image && item.imageFinishMatch==="collection-only") && !(item.manufacturer==="Hidrobox" && item.hidroboxConfiguration?.officialConfiguratorImage))enqueueSelectedImageSearch(item);
+    if(item.configuratorType!=="tda-2026-tariff" && item.manufacturer!=="Sanycces" && item.manufacturer!=="41zero42" && item.configuratorType!=="florim-2027" && item.configuratorType!=="marazzi-2027" && !item.recorConfiguration && !item.lefroyGuidedConfiguration && !item.lefroyGuidedChild && !item.lefroyOfficialTapImage && !item.sbordoniGrouped && !item.sbordoniWCConfiguration && !item.sbordoniWCConfigurationAccessory && !(item.siraConfiguration && item.image) && item.manufacturer!=="Galassia" && !(item.manufacturer==="Vismaravetro" && item.image && item.imageFinishMatch==="collection-only") && !(item.manufacturer==="Hidrobox" && item.hidroboxConfiguration?.officialConfiguratorImage))enqueueSelectedImageSearch(item);
     if(isRitmonio && !item.technicalSheetUrl){
       fetchRitmonioDocuments(item).then(docs=>{
         if(docs?.technicalSheet?.url){saveState();renderRooms();}
@@ -3209,6 +3221,19 @@ function addNaxaniConfigured(p,roomId){
  }
  commitSelectedRecords(records,{showProject:true});
  return main.id;
+}
+
+function addSanyccesToProject(p,roomId,projectId){
+  if(cloud.loadingProject||cloud.currentProjectId!==projectId)throw new Error("Le projet a changé. Rouvre le configurateur Sanycces depuis la bonne pièce.");
+  const room=roomById(roomId);
+  if(!room)throw new Error("La pièce n’est plus disponible. Choisis une autre pièce.");
+  if(p?.manufacturer!=="Sanycces"||p.configuratorType!=="sanycces-2026"||p.pricingStatus!=="verified"||!Number.isFinite(p.price)||p.price<=0)
+    throw new Error("Aucun tarif HT vérifié pour cette référence Sanycces.");
+  const record=createSelectedProductRecord(p,roomId);
+  if(!record)throw new Error("L’article Sanycces n’a pas été ajouté.");
+  const ids=commitSelectedRecords([record],{showProject:true});
+  if(ids.length===1)toast("Sanycces "+record.reference+" ajouté à "+(room.title||"la pièce")+".");
+  return ids[0]||null;
 }
 
 function addClouToProject(p,roomId,projectId){
