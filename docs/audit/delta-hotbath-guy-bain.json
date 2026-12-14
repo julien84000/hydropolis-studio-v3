@@ -1,0 +1,234 @@
+{
+  "brand": "Hotbath",
+  "collection": "Guy",
+  "lot": "Bain : Diamond et Row, cinq modèles",
+  "scope": "Pages fabricant UK pour modèle–finition et plans ; notice Hotbath IT/FR pour les pièces extérieures et le corps compatible ; jointure tarif Studio FR, sans transfert prix/marché.",
+  "counts": {
+    "studio_guy_rows": 186,
+    "confirmed_variant_rows": 20,
+    "confirmed_body_rows": 1,
+    "remaining_studio_rows_outside_lot": 165,
+    "exact_sku_photos_reverified": 0
+  },
+  "rows": [
+    {
+      "sku": "GY073D.BBP",
+      "base": "GY073D",
+      "finish": "BBP",
+      "label": "Laiton brossé PVD",
+      "collection": "Guy",
+      "base_image": false,
+      "curated_tb": null
+    },
+    {
+      "sku": "GY073D.GN",
+      "base": "GY073D",
+      "finish": "GN",
+      "label": "Nickel brossé",
+      "collection": "Guy",
+      "base_image": false,
+      "curated_tb": null
+    },
+    {
+      "sku": "GY073D.MBP",
+      "base": "GY073D",
+      "finish": "MBP",
+      "label": "Noir mat PVD",
+      "collection": "Guy",
+      "base_image": false,
+      "curated_tb": null
+    },
+    {
+      "sku": "GY073D.TB",
+      "base": "GY073D",
+      "finish": "TB",
+      "label": "Tuscan Bronze",
+      "collection": "Guy",
+      "base_image": false,
+      "curated_tb": "https://hotbath.com/images/compano/GY073D/GY073DTB_02.png?resolution=600x600&quality=85&isLogo=true"
+    },
+    {
+      "sku": "GY073R.BBP",
+      "base": "GY073R",
+      "finish": "BBP",
+      "label": "Laiton brossé PVD",
+      "collection": "Guy",
+      "base_image": false,
+      "curated_tb": null
+    },
+    {
+      "sku": "GY073R.GN",
+      "base": "GY073R",
+      "finish": "GN",
+      "label": "Nickel brossé",
+      "collection": "Guy",
+      "base_image": false,
+      "curated_tb": null
+    },
+    {
+      "sku": "GY073R.MBP",
+      "base": "GY073R",
+      "finish": "MBP",
+      "label": "Noir mat PVD",
+      "collection": "Guy",
+      "base_image": false,
+      "curated_tb": null
+    },
+    {
+      "sku": "GY073R.TB",
+      "base": "GY073R",
+      "finish": "TB",
+      "label": "Tuscan Bronze",
+      "collection": "Guy",
+      "base_image": false,
+      "curated_tb": "https://hotbath.com/images/compano/GY073R/GY073RTB_02.png?resolution=600x600&quality=85&isLogo=true"
+    },
+    {
+      "sku": "GY176.BBP",
+      "base": "GY176",
+      "finish": "BBP",
+      "label": "Laiton brossé PVD",
+      "collection": "Guy",
+      "base_image": false,
+      "curated_tb": null
+    },
+    {
+      "sku": "GY176.GN",
+      "base": "GY176",
+      "finish": "GN",
+      "label": "Nickel brossé",
+      "collection": "Guy",
+      "base_image": false,
+      "curated_tb": null
+    },
+    {
+      "sku": "GY176.MBP",
+      "base": "GY176",
+      "finish": "MBP",
+      "label": "Noir mat PVD",
+      "collection": "Guy",
+      "base_image": false,
+      "curated_tb": null
+    },
+    {
+      "sku": "GY176.TB",
+      "base": "GY176",
+      "finish": "TB",
+      "label": "Tuscan Bronze",
+      "collection": "Guy",
+      "base_image": false,
+      "curated_tb": "https://hotbath.com/images/compano/GY176/GY176TB_02.png?resolution=600x600&quality=85&isLogo=true"
+    },
+    {
+      "sku": "GY177DEXT.BBP",
+      "base": "GY177D",
+      "finish": "BBP",
+      "label": "Laiton brossé PVD",
+      "collection": "Guy",
+      "base_image": false,
+      "curated_tb": null
+    },
+    {
+      "sku": "GY177DEXT.GN",
+      "base": "GY177D",
+      "finish": "GN",
+      "label": "Nickel brossé",
+      "collection": "Guy",
+      "base_image": false,
+      "curated_tb": null
+    },
+    {
+      "sku": "GY177DEXT.MBP",
+      "base": "GY177D",
+      "finish": "MBP",
+      "label": "Noir mat PVD",
+      "collection": "Guy",
+      "base_image": false,
+      "curated_tb": null
+    },
+    {
+      "sku": "GY177DEXT.TB",
+      "base": "GY177D",
+      "finish": "TB",
+      "label": "Tuscan Bronze",
+      "collection": "Guy",
+      "base_image": false,
+      "curated_tb": "https://hotbath.com/images/compano/GY177D/GY177DTB_02.png?resolution=600x600&quality=85&isLogo=true"
+    },
+    {
+      "sku": "GY177REXT.BBP",
+      "base": "GY177R",
+      "finish": "BBP",
+      "label": "Laiton brossé PVD",
+      "collection": "Guy",
+      "base_image": false,
+      "curated_tb": null
+    },
+    {
+      "sku": "GY177REXT.GN",
+      "base": "GY177R",
+      "finish": "GN",
+      "label": "Nickel brossé",
+      "collection": "Guy",
+      "base_image": false,
+      "curated_tb": null
+    },
+    {
+      "sku": "GY177REXT.MBP",
+      "base": "GY177R",
+      "finish": "MBP",
+      "label": "Noir mat PVD",
+      "collection": "Guy",
+      "base_image": false,
+      "curated_tb": null
+    },
+    {
+      "sku": "GY177REXT.TB",
+      "base": "GY177R",
+      "finish": "TB",
+      "label": "Tuscan Bronze",
+      "collection": "Guy",
+      "base_image": false,
+      "curated_tb": "https://hotbath.com/images/compano/GY177R/GY177RTB_02.png?resolution=600x600&quality=85&isLogo=true"
+    },
+    {
+      "sku": "HB.GY177",
+      "base": "GY177",
+      "finish": "",
+      "label": "",
+      "collection": "Guy",
+      "base_image": false,
+      "curated_tb": null
+    }
+  ],
+  "manufacturer_pages": {
+    "GY176": "https://hotbath.com/en-gb/product/guy-diamond-gy176/",
+    "GY177D": "https://hotbath.com/en-gb/product/guy-diamond-gy177d/",
+    "GY073D": "https://hotbath.com/en-gb/product/guy-diamond-gy073d/",
+    "GY177R": "https://hotbath.com/en-gb/product/guy-row-gy177r/",
+    "GY073R": "https://hotbath.com/en-gb/product/guy-row-gy073r/"
+  },
+  "documents": {
+    "plan": "Les cinq pages offrent TECH TEK 2026 au niveau modèle. PDF et notice ne sont pas assimilés ; on n’atteste pas leur contenu au niveau de chaque finition.",
+    "notice_url": "https://hotbath.it/documents/ProdCateg/3607/HBCB177-93-IT_14-05-25.pdf#page=2",
+    "compatibility": {
+      "trim": [
+        "GY177DEXT",
+        "GY177REXT"
+      ],
+      "body_manufacturer": "HBGY177",
+      "body_studio": "HB.GY177",
+      "purchase_separate": true,
+      "do_not_use": "HBCB177 (ACE / COBBER dans cette notice, pas Guy)"
+    }
+  },
+  "anomalies": {
+    "naming": "Les pages fabricant déclarent Tuscan Bronze pour TB ; référentiel de photos Studio libelle finishName « Tuscan Brass ». Conserver TB pour jointure, indexer bronze pour ces pages et signaler la différence FR/UK si libellé fournisseur divergent : ne pas confondre avec une finition laiton ou métal de base.",
+    "trim": "Les pages fabricant titrent GY177D/R, mais les lignes tarifaires GY177DEXT/REXT sont la partie extérieure, pas le kit avec corps. Retenir la distinction technique et ne pas annoncer un prix complet à partir de la seule ligne EXT."
+  },
+  "style": {
+    "manufacturer": "Diamond et Row sont des décors de bec, pas des classifications d’époque.",
+    "studio": "À garder séparément comme contemporain graphique/ornemental (Diamond) ou graphique à lignes (Row), avec confiance moyenne ; pas Art déco ni industriel par défaut, ne pas déduire d’une seule finition."
+  },
+  "checks": "21 références Studio distinctes ; chacun des cinq modèles comporte exactement BBP, GN, MBP et TB. 7 tests locaux Hotbath corps d’encastrement passés. Aucun essai authentifié, ni déploiement."
+}
