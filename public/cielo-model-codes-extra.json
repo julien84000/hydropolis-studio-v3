@@ -529,5 +529,729 @@
       }
     ],
     "docs": []
+  },
+  {
+    "id": 359,
+    "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/otis+oval+washbasin+with+one+hole/359",
+    "collection": "Otis",
+    "refs": [
+      "OTLS"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+suspendu/lavabo+otis+ovale+avec+un+trou/359",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20241001-7677-otis2.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20241001-7679-img-4.webp",
+        "caption": "Otis oval washbasin with one hole, Lino"
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20260928-9430-vert2.webp",
+        "caption": "Otis oval washbasin with one hole, Lino"
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/OTLS_OTLSSF_OTPLSX_OTPLDX.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 284,
+    "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/round+washbasin/284",
+    "collection": "Theo",
+    "refs": [
+      "THLAT"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+%C3%A0+poser/lavabo+rond/284",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20260504-9106-theo1.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20260504-9104-1theo.webp",
+        "caption": "Round Theo washbasin - Arenaria"
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/THLAT.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 285,
+    "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/oval+washbasin/285",
+    "collection": "Theo",
+    "refs": [
+      "THLAO"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+%C3%A0+poser/lavabo+ovale/285",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230329-6021-theo1.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230330-6233-img1_ovale.webp",
+        "caption": "Theo oval washbasin - Corallo"
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/THLAO.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 271,
+    "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/mare+ovale+50+with+one+hole+washbasin/271",
+    "collection": "Mare",
+    "refs": [
+      "MRLS50"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+suspendu/mare+ovale+50+avec+un+trou/271",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20221214-3808-Mare-top.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20250925-8080-img4.webp",
+        "caption": "Mare Ovale 50 with one hole washbasin - Ninfea"
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/MRLS50.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 272,
+    "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/mare+ovale+60+with+one+hole+washbasin/272",
+    "collection": "Mare",
+    "refs": [
+      "MRLS60"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+suspendu/mare+ovale+60+avec+un+trou/272",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20221214-3811-Mare-top.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20250924-8060-img-3.webp",
+        "caption": "Mare Ovale 60 with one hole washbasin - Talco"
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/MRLS60.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 273,
+    "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/mare+ovale+70+with+one+hole+washbasin/273",
+    "collection": "Mare",
+    "refs": [
+      "MRLS70"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+suspendu/mare+ovale+70+avec+un+trou/273",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20221214-3814-Mare-top.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20221214-3815-monoforo-sospeso-1.webp",
+        "caption": "Mare Ovale 70 with one hole washbasin - Smeraldo"
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/MRLS70.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 231,
+    "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/wall-hung+washbasin+45/231",
+    "collection": "Era",
+    "refs": [
+      "ERLA45"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+suspendu/lavabo+suspendu+45/231",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20191010-2708-img-TOP.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20191010-2709-img1.webp",
+        "caption": "Washbasin 80 with structure - Talco"
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/ERLA45-ERPL45.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 237,
+    "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/wall-hung+washbasin+48/237",
+    "collection": "Era",
+    "refs": [
+      "ERLA48"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+suspendu/lavabo+suspendu+48/237",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20191010-2732-img-TOP.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20191010-2733-img1.webp",
+        "caption": "Washbasin 80 with structure - Talco"
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/ERLA48-ERST48-ERPLST.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 241,
+    "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/wall-hung+washbasin+120/241",
+    "collection": "Era",
+    "refs": [
+      "ERLA120"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+suspendu/lavabo+suspendu+120/241",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20191010-2748-img-TOP.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20191010-2749-img-1.webp",
+        "caption": "Washbasin 80 - Arenaria"
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/ERLA120-ERST120-ERPLST.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 354,
+    "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/itaca+freestanding+washbasin+with+central+floor-standing+cabinet/354",
+    "collection": "Itaca",
+    "refs": [
+      "ITMTCL"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/vasques/lavabo+avec+mobilier%7C%7Cstructure/lavabo+sur+pied+avec+meuble+au+sol/354",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20241001-7647-itac10.webp",
+        "caption": null
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/ITMTCL-ITMTCLSF.pdf"
+    ],
+    "sourceEvidence": "primary-technical-filename",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 286,
+    "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/theo+mini/286",
+    "collection": "Theo",
+    "refs": [
+      "THMF55"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/vasques/lavabo+avec+mobilier%7C%7Cstructure/theo+mini/286",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230329-6027-theo1.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230331-6268-1.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230331-6269-2.webp",
+        "caption": null
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/THMF55.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 287,
+    "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/theo+70/287",
+    "collection": "Theo",
+    "refs": [
+      "THMF70"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/vasques/lavabo+avec+mobilier%7C%7Cstructure/theo+70/287",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230329-6032-theo-70.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230329-6034-img1.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230329-6035-img2.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230329-6036-img3.webp",
+        "caption": null
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/THMF70.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 288,
+    "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/theo+78/288",
+    "collection": "Theo",
+    "refs": [
+      "THMF78"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/vasques/lavabo+avec+mobilier%7C%7Cstructure/theo+78/288",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230329-6038-theo-78.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230329-6124-imgzoom.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20231124-7282-img1.webp",
+        "caption": null
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/THMF78.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 289,
+    "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/theo+103/289",
+    "collection": "Theo",
+    "refs": [
+      "THMF103"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/vasques/lavabo+avec+mobilier%7C%7Cstructure/theo+103/289",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230329-6043-theo-103.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230329-6045-img1.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230329-6046-img2.webp",
+        "caption": null
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/THMF103-THMF103SF.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 290,
+    "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/theo+175+with+4+doors+and+an+open+compartment/290",
+    "collection": "Theo",
+    "refs": [
+      "THMF175A4"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/vasques/lavabo+avec+mobilier%7C%7Cstructure/theo+175+avec+4+grands+tiroirs+et+un+compartiment+ouvert/290",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230329-6048-theo-175---4-ante.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230329-6050-img4.webp",
+        "caption": null
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/THMF175A4-THMF175A4SF.pdf"
+    ],
+    "sourceEvidence": "primary-technical-filename",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 291,
+    "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/theo+175+with+2+doors+and+3+open+compartments/291",
+    "collection": "Theo",
+    "refs": [
+      "THMF175A2"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/vasques/lavabo+avec+mobilier%7C%7Cstructure/theo+175+avec+2+portes+et+3+compartiments+ouverts/291",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230329-6052-theo-175---2-ante.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230331-6270-2ante_1.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230329-6055-img2.webp",
+        "caption": null
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/THMF175A2-THMF175A2SF.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 292,
+    "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/theo+175+with+2+doors+and+an+open+compartment/292",
+    "collection": "Theo",
+    "refs": [
+      "THMF175C2"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/vasques/lavabo+avec+mobilier%7C%7Cstructure/theo+175+avec+2+portes+et+un+compartiment+ouvert/292",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20250917-8026-theo-175----2-cassettoni.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230329-6061-img3.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230329-6062-img4.webp",
+        "caption": null
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/THMF175C2-THMF175C2SF.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 365,
+    "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/otis+back+to+wall+bidet/365",
+    "collection": "Otis",
+    "refs": [
+      "OTBI"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/wc+et+bidet/cuvettes+et+bidets+au+sol/bidet+au+sol+otis/365",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20241001-7715-otis5.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20241001-7717-img-1.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20260928-9437-260420_OMAR-CIELO-225_A.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20250924-8043-img-8.webp",
+        "caption": null
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/OTBI.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 310,
+    "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/mirror+theo+60/310",
+    "collection": "Theo",
+    "refs": [
+      "THSPT60"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/miroirs/miroirs/miroir+theo+60/310",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230403-6462-specchio-con-gancio.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230403-6464-theo-specchio-60.webp",
+        "caption": null
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/THSPT60.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 366,
+    "url": "https://www.ceramicacielo.it/en/products/furnishings/towel+rails+and+accessories/semicircular+shelf/366",
+    "collection": "Otis",
+    "refs": [
+      "OTMS"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/compl%C3%A9ments/porte-serviettes+et+accessoires/%26eacute%3Btag%26egrave%3Bre+semicirculaire/366",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20241001-7720-otis1.webp",
+        "caption": null
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/OTMS_OTMSE.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 367,
+    "url": "https://www.ceramicacielo.it/en/products/furnishings/towel+rails+and+accessories/round+shelf/367",
+    "collection": "Otis",
+    "refs": [
+      "OTMT"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/compl%C3%A9ments/porte-serviettes+et+accessoires/%26eacute%3Btag%26egrave%3Bre+ronde/367",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20241001-7723-otis6.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20260928-9431-vert1.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20260928-9432-orizz1.webp",
+        "caption": null
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/OTMT_OTMTE.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 9,
+    "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/wall-hung+washbasin+70/9",
+    "collection": "Le Giare",
+    "refs": [
+      "LGLS70"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+suspendu/vasque+suspendu+70/9",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20180517-1099-lgls70-top.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20180521-1263-lgls70-3.webp",
+        "caption": null
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/LGLS70.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 10,
+    "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/wall-hung+washbasin+56/10",
+    "collection": "Le Giare",
+    "refs": [
+      "LGLS56"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+suspendu/vasque+suspendu+56/10",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20180424-140-lgls56-top.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20180424-141-lgls56-1.webp",
+        "caption": null
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/LGLS56.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 7,
+    "url": "https://www.ceramicacielo.it/en/products/washbasins/freestanding+washbasins/freestanding+washbasin/7",
+    "collection": "Le Giare",
+    "refs": [
+      "LGFREE"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/vasques/vasque+centre+de+pi%C3%A8ce/vasque+autoportante/7",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20180423-121-lgfree_top.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20180423-122-lgfree_1.webp",
+        "caption": null
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/LGFREE.pdf"
+    ],
+    "sourceEvidence": "literal-code",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 378,
+    "url": "https://www.ceramicacielo.it/en/products/bathtubs+and+shower+trays/bath+tubs/ofelia+solid+surface+bathtub/378",
+    "collection": "I Catini",
+    "refs": [
+      "CASBAT"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/baignoires+et+receveurs+de+douche/baignoires+en+%C3%AElot/baignoire+in+solid+surface+ofelia/378",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20250626-7878-ofelia-nostr.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20250716-7967-ofelia1.webp",
+        "caption": null
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/CASBAT.pdf"
+    ],
+    "sourceEvidence": "primary-technical-filename",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 379,
+    "url": "https://www.ceramicacielo.it/en/products/bathtubs+and+shower+trays/bath+tubs/ottavia+solid+surface+bathtub/379",
+    "collection": "I Catini",
+    "refs": [
+      "CABAT"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/baignoires+et+receveurs+de+douche/baignoires+en+%C3%AElot/baignoire+in+solid+surface+ottavia/379",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20250626-7881-ottavia-nostr.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20250716-7968-ottavia-nostr.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20250716-7970-ottavia-nostr-2.webp",
+        "caption": null
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/CABAT.pdf"
+    ],
+    "sourceEvidence": "primary-technical-filename",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 247,
+    "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/round+box+mirror+75/247",
+    "collection": "I Catini",
+    "refs": [
+      "CASPCT75"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/miroirs/armoires+de+toilette/armoire+de+toilette+round+box+75/247",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20200721-2996-CASPCT75-provvisoria1.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20230331-6297-roundbox75_1.webp",
+        "caption": null
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/CASPCT75.pdf"
+    ],
+    "sourceEvidence": "primary-technical-filename",
+    "imageMatch": "model-only"
+  },
+  {
+    "id": 187,
+    "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/round+mirror/187",
+    "collection": "I Catini",
+    "refs": [
+      "CASPT"
+    ],
+    "fr": "https://www.ceramicacielo.it/fr/produits/miroirs/miroirs/round+miroir/187",
+    "galleries": [
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20180607-1601-Round-mirror-TOP.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20180607-1602-Round-mirror-1.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20180702-1786-Round-mirror-2.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20180702-1785-Round-mirror-3.webp",
+        "caption": null
+      },
+      {
+        "url": "https://img.ceramicacielo.it/prodotti/20180702-1787-Round-mirror-4.webp",
+        "caption": null
+      }
+    ],
+    "docs": [
+      "https://img.ceramicacielo.it/prodotti-pdf/CASPT.pdf"
+    ],
+    "sourceEvidence": "primary-technical-filename",
+    "imageMatch": "model-only"
   }
 ]
