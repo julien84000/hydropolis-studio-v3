@@ -199,6 +199,17 @@
     if (!source) source=fetch("/sanycces-catalogue.json").then(r=>{if(!r.ok)throw Error("catalogue");return r.json();}).catch(error=>{source=null;throw error;});
     return source;
   }
+  const illustratedOptions={"oasis-free-standing-semi-pedestal":"/sanycces-options/oasis-semitotem-options.json"};
+  const optionLoads=new Map();
+  function loadIllustratedOptions(modelId){
+    const path=illustratedOptions[modelId];
+    if(!path)return Promise.resolve(null);
+    if(!optionLoads.has(path))optionLoads.set(path,fetch(path).then(resp=>{
+      if(!resp.ok)throw Error("Fichier indisponible");
+      return resp.json();
+    }).catch(error=>{optionLoads.delete(path);throw error;}));
+    return optionLoads.get(path);
+  }
   async function open(query="", {roomName="",onAdd}={}) {
     document.getElementById("sanycces-configurator")?.close();
     const d=el("dialog","","sanycces-config");d.id="sanycces-configurator";d.setAttribute("aria-labelledby","sanycces-title");
@@ -305,7 +316,27 @@
         info.append(el("p",[r.collection,r.family].filter(Boolean).join(" · "),"sanycces-eyebrow"),el("h3",r.title));
         if(r.dimensions||r.installation)info.append(el("p",[r.dimensions,r.installation].filter(Boolean).join(" · ")));
         if(r.finishes?.length)info.append(el("p","Finitions au catalogue : "+r.finishes.join(", ")));
-        if(r.variants?.length){ renderChoices(info,r,requestQuote,canQuote);info.querySelector("details").open=true; }
+        if(illustratedOptions[r.id]){
+          const host=el("div"), indicator=el("p","Chargement des options illustrées…");host.append(indicator);info.append(host);
+          loadIllustratedOptions(r.id).then(table=>{
+            if(!host.isConnected)return;
+            host.replaceChildren();
+            const mounted=window.SanyccesOptions?.mount(host,r,table,{
+              canAdd:typeof onAdd==="function",
+              baseFor:(id,ref)=>quoteRecord(models,id,ref),
+              onError:err=>{status.textContent=err.message||"Impossible d’ajouter la configuration.";},
+              onAdd:async records=>{
+                if(typeof onAdd!=="function")return false;
+                const added=await onAdd(records);
+                if(added)d.close();
+                return added;
+              }
+            });
+            if(!mounted)throw Error("Options non vérifiées.");
+          }).catch(()=>{
+            if(host.isConnected)host.replaceChildren(el("p","Options illustrées indisponibles. Fermez puis rouvrez le configurateur."));
+          });
+        } else if(r.variants?.length){ renderChoices(info,r,requestQuote,canQuote);info.querySelector("details").open=true; }
         else info.append(el("p","Tarif non vérifié · consultation uniquement"));
         for(const note of r.observations||[])info.append(el("p",note));
         const links=el("div","","sanycces-links");addLink(links,r.source,"Fiche fabricant","product");
