@@ -84,3 +84,18 @@
   .sanycces-config .sanycces-filters select {flex:1 1 43%;}
   .sanycces-config .sanycces-shelves .sanycces-family > span:last-child {font-size:12px;}
 }
+
+.sanycces-option-box{margin-block:14px;min-width:0}.sanycces-option-box h4{margin:0 0 6px}
+.sanycces-option-group{border:1px solid #dedcd5;border-radius:10px;padding:8px;margin:12px 0;min-width:0}
+.sanycces-option-group legend{padding-inline:6px;font-weight:650}
+.sanycces-option-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,117px),1fr));gap:7px;max-height:300px;overflow:auto}
+.sanycces-option-tile{position:relative;display:grid;grid-template-rows:auto auto auto auto;gap:4px;padding:7px;min-width:0;border:1px solid #dfddd6;border-radius:8px;cursor:pointer;background:#fff;color:inherit;line-height:1.15}
+.sanycces-option-tile input{position:absolute;inset:5px auto auto 5px}
+.sanycces-option-tile img{width:100%;height:62px;object-fit:contain;background:#f7f6f1}
+.sanycces-option-tile strong,.sanycces-option-tile small{overflow-wrap:anywhere}
+.sanycces-option-tile strong{font-size:.87rem}.sanycces-option-tile small{font-size:.77rem}
+.sanycces-option-tile:focus-within,.sanycces-option-tile[data-chosen="true"]{border-color:#516455;box-shadow:0 0 0 1px #516455}
+.sanycces-option-tile[data-disabled="true"]{opacity:.55;cursor:not-allowed}
+.sanycces-option-tile>span{padding-left:22px}
+.sanycces-custom-colors label:not([hidden]){display:grid;gap:4px;margin:6px 0}.sanycces-custom-colors input{min-height:36px;width:100%}
+.sanycces-option-total{font-weight:650;margin-block:12px}.sanycces-option-box>button{padding:9px 13px}

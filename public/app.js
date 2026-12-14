@@ -3231,12 +3231,36 @@ function addSanyccesToProject(p,roomId,projectId){
   if(cloud.loadingProject||cloud.currentProjectId!==projectId)throw new Error("Le projet a changé. Rouvre le configurateur Sanycces depuis la bonne pièce.");
   const room=roomById(roomId);
   if(!room)throw new Error("La pièce n’est plus disponible. Choisis une autre pièce.");
-  if(p?.manufacturer!=="Sanycces"||p.configuratorType!=="sanycces-2026"||p.pricingStatus!=="verified"||!Number.isFinite(p.price)||p.price<=0)
+  const group=Array.isArray(p), items=group?p:[p];
+  if(!items.length||items.some(x=>x?.manufacturer!=="Sanycces"||x.configuratorType!=="sanycces-2026"||x.pricingStatus!=="verified"||!Number.isFinite(x.price)||x.price<=0||x.totalPrice!==x.price||x.quantity!==1))
     throw new Error("Aucun tarif HT vérifié pour cette référence Sanycces.");
-  const record=createSelectedProductRecord(p,roomId);
-  if(!record)throw new Error("L’article Sanycces n’a pas été ajouté.");
-  const ids=commitSelectedRecords([record],{showProject:true});
-  if(ids.length===1)toast("Sanycces "+record.reference+" ajouté à "+(room.title||"la pièce")+".");
+  if(group){
+    const model=items[0].sanyccesComposition?.model;
+    const valid=!!model&&typeof window.SanyccesOptions?.thumbnail==="function"&&new Set(items.map(x=>x.reference)).size===items.length&&items.every((x,i)=>
+      x.sanyccesComposition?.model===model&&x.sanyccesComposition?.role===(i===0?"main":"option")&&
+      !!window.SanyccesOptions.thumbnail(x.sanyccesComposition.thumbnail)&&x.sanyccesComposition.thumbnail===x.image);
+    if(!valid)throw new Error("Configuration Sanycces incomplète. Aucun article ajouté.");
+  }
+  const main=createSelectedProductRecord(items[0],roomId);
+  if(!main)throw new Error("L’article Sanycces n’a pas été ajouté.");
+  const records=[main];
+  for(const item of items.slice(1)){
+    const row=createSelectedProductRecord(item,roomId,main.id);
+    if(!row)throw new Error("Une option Sanycces est introuvable. Aucun article ajouté.");
+    records.push(row);
+  }
+  if(group){
+    records.forEach((row,i)=>{
+      const src=items[i].image;
+      row.image=row.pdfImage=src;
+      row.images=row.pdfImages=[src];
+      row.remoteImageUrl="";row.remoteImages=[];
+      row.imageFinishMatch=items[i].imageFinishMatch;
+      row.imageSource=row.imageStatus=items[i].imageSource;
+    });
+  }
+  const ids=commitSelectedRecords(records,{showProject:true});
+  if(ids.length===records.length)toast((group?"Configuration Sanycces ("+records.length+" articles)":"Sanycces "+main.reference)+" ajouté à "+(room.title||"la pièce")+".");
   return ids[0]||null;
 }
 
