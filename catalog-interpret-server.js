@@ -16,6 +16,7 @@ const instructions=[
  'Renvoie les filtres explicitement demandés, ou null. Les valeurs d’un même champ sont des alternatives.',
  'Vocabulaire : « mitigeur » est type Mitigeur, « style industriel » est style Industriel, « en laiton » seul désigne la teinte Doré dans ce catalogue. « Laiton brossé » donne teinte Doré et aspect Brossé.',
  'Exemple : « je veux un mitigeur style industriel en laiton » = status ok, type Mitigeur, style Industriel, tone Doré, tous les autres champs null. Ne rejette pas une demande parce que la pièce, le format ou le budget ne sont pas spécifiés.',
+ 'Pour « 3 trous » utilise holes [3 trous] ; pour « 2 sorties » utilise outlets [2 sorties]. Un croisillon, un détail moleté ou rainuré relève de detail, pas de la finition.',
  'En revanche, laiton massif ou sans plomb sont des exigences matière à signaler comme non prises en charge.',
  'Déduis la pose uniquement si demandée. Sans brillant : Brossé ou Mat. Une exclusion non représentable ne doit pas être ignorée.',
  'Budget : maximum public HT en euros, sinon null. Ne convertis pas le TTC, ne devine rien.',

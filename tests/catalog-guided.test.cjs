@@ -28,3 +28,23 @@ test('la recherche pilote s’appuie sur des variantes du catalogue réel',()=>{
 	assert.ok(hits.length>0);
 	assert.ok(hits.every(x=>x.reference&&x.finish));
 });
+test('percements et sorties sont deux critères indépendants, documentés sur la référence',()=>{
+ const {valid,filters}=api.parse('robinet industriel en laiton 3 trous');
+ assert.ok(valid);
+ assert.deepEqual(filters.holes,['3 trous']);
+ const bank=require('../public/catalog_coalbrook.json').find(p=>p.reference==='BA1005BB');
+ assert.ok(api.matches(bank,filters));
+ assert.ok(!api.matches(p('laiton brossé',{designation:'Robinet lavabo 3 sorties'}),filters));
+ assert.ok(!api.matches(p('laiton brossé',{designation:'Robinet lavabo 1 trou compatible avec support 3 trous'}),filters));
+ assert.equal(api.parse('mitigeur 2 ou 3 trous').unsupported,true);
+ assert.equal(api.parse('mitigeur pas 3 trous').unsupported,true);
+ assert.equal(api.parse('mélangeur lavabo trois trous').filters.holes[0],'3 trous');
+ assert.equal(api.parse('mitigeur douche 2 sorties').filters.outlets[0],'2 sorties');
+ const bad={manufacturer:'Zucchetti',collection:'INCASSI_BUILT-IN PARTS',designation:'Encastré part pour 3 trous mitigeur bain-douche avec 2 way inverseur'};
+ assert.ok(!api.matches(bad,{holes:['3 trous']}));
+});
+test('les détails et styles sourcés ne sont pas assimilés à la finition',()=>{
+ assert.deepEqual(api.parse('robinet transitionnel noir').filters.style,['Transitionnel']);
+ assert.deepEqual(api.parse('robinet moleté').filters.detail,['Moleté']);
+ assert.equal(api.parse('mitigeur laiton massif').unsupported,true);
+});
