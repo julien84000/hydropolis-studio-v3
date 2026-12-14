@@ -1,5 +1,5 @@
 {
-  "total": 138431,
+  "total": 138436,
   "chunks": [
     {
       "file": "catalog_41zero42.json",
@@ -120,6 +120,11 @@
       "file": "catalog_vismaravetro_web.json",
       "label": "Vismaravetro · Parois de douche",
       "count": 18
+    },
+    {
+      "file": "catalog_samo_web.json",
+      "label": "Samo · Parois de douche",
+      "count": 5
     },
     {
       "file": "catalog_tda_web.json",
