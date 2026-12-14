@@ -1,0 +1,349 @@
+{
+  "note": "Research fixtures only. Geometry identifies candidates, not verified finish. Page is 1-based PDF page; printedPage is the normal document folio. No prices or private purchase conditions.",
+  "stats": {
+    "tariffModelCount": 1070,
+    "withTableMatch": 819,
+    "tablePages": 303,
+    "withOnePhotoOneCode": 220,
+    "withDrawingCandidate": 354,
+    "withAnyImageCandidate": 435
+  },
+  "sample": {
+    "ITVAK": [
+      {
+        "page": 101,
+        "printedPage": 100,
+        "rangeY": [
+          94.6,
+          442.2
+        ],
+        "rowCodes": [
+          "ITVAK"
+        ],
+        "photos": [
+          {
+            "xref": 561,
+            "bbox": [
+              33.35,
+              83.83,
+              209.77,
+              196.11
+            ],
+            "pixels": [
+              368,
+              234
+            ]
+          }
+        ],
+        "designCandidates": [
+          32.68,
+          204.12,
+          199.17,
+          286.94
+        ]
+      }
+    ],
+    "ITVSK": [
+      {
+        "page": 99,
+        "printedPage": 98,
+        "rangeY": [
+          94.6,
+          343.4
+        ],
+        "rowCodes": [
+          "ITVSK"
+        ],
+        "photos": [
+          {
+            "xref": 553,
+            "bbox": [
+              33.29,
+              83.77,
+              209.83,
+              196.11
+            ],
+            "pixels": [
+              368,
+              234
+            ]
+          }
+        ],
+        "designCandidates": [
+          32.68,
+          204.21,
+          190.09,
+          326.89
+        ]
+      }
+    ],
+    "CPVITT": [
+      {
+        "page": 99,
+        "printedPage": 98,
+        "rangeY": [
+          343.4,
+          418.2
+        ],
+        "rowCodes": [
+          "CPVITT"
+        ],
+        "photos": [],
+        "designCandidates": [
+          35.6,
+          348.69,
+          202.75,
+          392.81
+        ]
+      },
+      {
+        "page": 101,
+        "printedPage": 100,
+        "rangeY": [
+          442.2,
+          551.4
+        ],
+        "rowCodes": [
+          "CPVITT"
+        ],
+        "photos": [],
+        "designCandidates": [
+          33.51,
+          489.46,
+          72.19,
+          515.4
+        ]
+      }
+    ],
+    "CPVITTF": [
+      {
+        "page": 99,
+        "printedPage": 98,
+        "rangeY": [
+          418.2,
+          538.6
+        ],
+        "rowCodes": [
+          "CPVITTF"
+        ],
+        "photos": [],
+        "designCandidates": [
+          35.6,
+          427.18,
+          202.75,
+          487.93
+        ]
+      },
+      {
+        "page": 101,
+        "printedPage": 100,
+        "rangeY": [
+          551.4,
+          667
+        ],
+        "rowCodes": [
+          "CPVITTF"
+        ],
+        "photos": [],
+        "designCandidates": [
+          33.51,
+          599.36,
+          72.19,
+          625.3
+        ]
+      }
+    ],
+    "MILA": [
+      {
+        "page": 401,
+        "printedPage": 400,
+        "rangeY": [
+          94.6,
+          359.1
+        ],
+        "rowCodes": [
+          "MILA",
+          "MILASF"
+        ],
+        "photos": [
+          {
+            "xref": 1823,
+            "bbox": [
+              32.81,
+              84.43,
+              262.57,
+              267.63
+            ],
+            "pixels": [
+              479,
+              382
+            ]
+          }
+        ],
+        "designCandidates": [
+          31.53,
+          275.29,
+          193.55,
+          339.64
+        ]
+      }
+    ],
+    "MILASF": [
+      {
+        "page": 401,
+        "printedPage": 400,
+        "rangeY": [
+          94.6,
+          359.1
+        ],
+        "rowCodes": [
+          "MILA",
+          "MILASF"
+        ],
+        "photos": [
+          {
+            "xref": 1823,
+            "bbox": [
+              32.81,
+              84.43,
+              262.57,
+              267.63
+            ],
+            "pixels": [
+              479,
+              382
+            ]
+          }
+        ],
+        "designCandidates": [
+          31.53,
+          275.29,
+          193.55,
+          339.64
+        ]
+      }
+    ],
+    "MICE": [
+      {
+        "page": 401,
+        "printedPage": 400,
+        "rangeY": [
+          659,
+          724.9
+        ],
+        "rowCodes": [
+          "MICE"
+        ],
+        "photos": [],
+        "designCandidates": null
+      }
+    ],
+    "MRLS60": [
+      {
+        "page": 501,
+        "printedPage": 500,
+        "rangeY": [
+          267.7,
+          394.8
+        ],
+        "rowCodes": [
+          "MRLS60",
+          "MRLS60SF"
+        ],
+        "photos": [
+          {
+            "xref": 2332,
+            "bbox": [
+              33.65,
+              288.07,
+              98.65,
+              324.27
+            ],
+            "pixels": [
+              271,
+              151
+            ]
+          }
+        ],
+        "designCandidates": null
+      }
+    ],
+    "MRLS60SF": [
+      {
+        "page": 501,
+        "printedPage": 500,
+        "rangeY": [
+          267.7,
+          394.8
+        ],
+        "rowCodes": [
+          "MRLS60",
+          "MRLS60SF"
+        ],
+        "photos": [
+          {
+            "xref": 2332,
+            "bbox": [
+              33.65,
+              288.07,
+              98.65,
+              324.27
+            ],
+            "pixels": [
+              271,
+              151
+            ]
+          }
+        ],
+        "designCandidates": null
+      }
+    ],
+    "ACM12": [
+      {
+        "page": 489,
+        "printedPage": 488,
+        "rangeY": [
+          379.6,
+          485.5
+        ],
+        "rowCodes": [
+          "ACM12",
+          "ACM30",
+          "ACM50",
+          "ACM72"
+        ],
+        "photos": [],
+        "designCandidates": null
+      }
+    ],
+    "SHCOLAT40": [
+      {
+        "page": 533,
+        "printedPage": 532,
+        "rangeY": [
+          514,
+          641.2
+        ],
+        "rowCodes": [
+          "SHCOLAT40"
+        ],
+        "photos": [
+          {
+            "xref": 2471,
+            "bbox": [
+              28.19,
+              517.75,
+              128.41,
+              576.39
+            ],
+            "pixels": [
+              417,
+              245
+            ]
+          }
+        ],
+        "designCandidates": null
+      }
+    ]
+  }
+}
