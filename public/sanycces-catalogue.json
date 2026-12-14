@@ -10,7 +10,20 @@
       "manufacturerTitle": "Pool · Freestanding basin mixer",
       "source": "https://sanycces.es/en/product/pool-3/",
       "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-LAVABO-EXENTO.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1APIrZoNoq4wWPk7aYb4hDarFbsMwcwli/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Inox"
+      ],
+      "finishes": [
+        "NB Nickel brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "duna-bathtub-freestanding-170",
@@ -20,7 +33,21 @@
       "manufacturerTitle": "Duna · Bathtub",
       "source": "https://sanycces.es/en/product/duna-bathtub-freestanding-170/",
       "image": "https://sanycces.es/wp-content/uploads/2024/04/10BFJzeO0QYviUlgO2ZChdTZUAKVF7pwz.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1DGXDrxyPJK8rce-48f6_6Z-w1JceZKmy/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria"
+      ],
+      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/duna/configurador.html"
     },
     {
       "id": "duna-step",
@@ -30,7 +57,20 @@
       "manufacturerTitle": "Duna · Acces step black cork",
       "source": "https://sanycces.es/en/product/duna-step/",
       "image": "https://sanycces.es/wp-content/uploads/2024/04/145WrGNFya-WeAvO_gl1C_9NTd4rmiQCH.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/14ijde-WF8bcGNcChoi4JYzlJ5HCmbLka/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Liège"
+      ],
+      "finishes": [
+        "Black cork",
+        "Liège"
+      ]
     },
     {
       "id": "duna-basin",
@@ -40,17 +80,48 @@
       "manufacturerTitle": "Duna · Basin",
       "source": "https://sanycces.es/en/product/duna-basin/",
       "image": "https://sanycces.es/wp-content/uploads/2024/04/12gQ_XoNXGRfq_0j4eMNnsJb-wco5SOBh.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1DTemsrVtBAzSLyq3CXzOij0iHnCbVEt6/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Pierre naturelle",
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Marbre de Carrare",
+        "Colormateria",
+        "Marbre Marquina",
+        "Pierre Pietra Grey"
+      ],
+      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/duna-basin/configurador.html"
     },
     {
       "id": "duna-ofuro",
       "title": "Duna Ofuro · baignoire",
-      "collection": "Duna Ofuro",
+      "collection": "Duna",
       "family": "Baignoires",
       "manufacturerTitle": "Duna Ofuro · Bathtub",
       "source": "https://sanycces.es/en/product/duna-ofuro/",
       "image": "https://sanycces.es/wp-content/uploads/2024/04/10DObYi-n4hQhd5uG6VeQh8dy6cWF7tu_.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1DEWtaoUZaTFTMNRQLyqXLWRELeXaphqi/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria"
+      ]
     },
     {
       "id": "calma",
@@ -60,67 +131,153 @@
       "manufacturerTitle": "Calma · Bathtub",
       "source": "https://sanycces.es/en/product/calma/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-Calma-15.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1HPmMnknWCHV2RELZjANRVZQaixFAZlUT/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Acrylique sanitaire"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria",
+        "Blanc brillant"
+      ],
+      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/calma/configurador.html",
+      "dimensions": "170 × 80 × 60 ou 66 cm",
+      "installation": "Pose libre",
+      "observations": [
+        "La page fabricant répertorie les pieds métal, le traitement antidérapant Sanygrip et le socle. Compatibilité à valider selon la configuration."
+      ]
     },
     {
       "id": "calma-wooden-bath-tray",
       "title": "Calma · Tray for Calma bathtub",
       "collection": "Calma",
-      "family": "Baignoires",
+      "family": "Accessoires",
       "manufacturerTitle": "Calma · Tray for Calma bathtub",
       "source": "https://sanycces.es/en/product/calma-wooden-bath-tray/",
       "image": "https://sanycces.es/wp-content/uploads/2024/04/15_AUnXJMFo1BMzMfujx23eL8ws5NV8jx.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1BN1JiCOhjCiOu7wae0q01vcPoBWhqSa6/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Iroko"
+      ],
+      "finishes": [
+        "Iroko wood"
+      ]
     },
     {
       "id": "poniente",
       "title": "Poniente · Fabric headrest",
       "collection": "Poniente",
-      "family": "Baignoires",
+      "family": "Accessoires",
       "manufacturerTitle": "Poniente · Fabric headrest",
       "source": "https://sanycces.es/en/product/poniente/",
       "image": "https://sanycces.es/wp-content/uploads/2026/11/cbdb5.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/19bU2kCR5DApJSTWZearqFvo2qZwtJ7Ik/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "finishes": [
+        "Beige nautical textile",
+        "Iroko wood"
+      ]
     },
     {
       "id": "duna-pedestal-a-pared",
       "title": "Duna pedestal a pared · vasque",
-      "collection": "Duna pedestal a pared",
+      "collection": "Duna",
       "family": "Vasques",
       "manufacturerTitle": "Duna pedestal a pared · Basin",
       "source": "https://sanycces.es/en/product/duna-pedestal-a-pared/",
       "image": "https://sanycces.es/wp-content/uploads/2024/04/12uAxJuwhVvRGwFSWXqIOqhvc76oPo34o.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Chêne",
+        "Pierre naturelle",
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria",
+        "Chêne"
+      ],
+      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/duna-basin/configurador.html"
     },
     {
       "id": "loop-mixer-shower-column",
       "title": "Loop · colonne de douche avec mitigeur",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · Mixer shower column",
       "source": "https://sanycces.es/en/product/loop-mixer-shower-column/",
       "image": "https://sanycces.es/wp-content/uploads/2025/01/COMO001CR-1.png",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "duna-free-standing-pedestal",
       "title": "Duna free-standing pedestal · vasque",
-      "collection": "Duna free-standing pedestal",
+      "collection": "Duna",
       "family": "Vasques",
       "manufacturerTitle": "Duna free-standing pedestal · Basin",
       "source": "https://sanycces.es/en/product/duna-free-standing-pedestal/",
       "image": "https://sanycces.es/wp-content/uploads/2024/04/12mjXWjrZPrmRYETNsW0BjOH1mAKLqyjD.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Chêne",
+        "Pierre naturelle",
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria",
+        "Chêne"
+      ],
+      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/duna-basin/configurador.html"
     },
     {
       "id": "loop-thermostatic-shower-column",
       "title": "Loop · colonne de douche thermostatique",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · Thermostatic shower column",
       "source": "https://sanycces.es/en/product/loop-thermostatic-shower-column/",
       "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_LOOP_COTE-1.png",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "tempo-2",
@@ -130,7 +287,19 @@
       "manufacturerTitle": "Tempo · Basin",
       "source": "https://sanycces.es/en/product/tempo-2/",
       "image": "https://sanycces.es/wp-content/uploads/2024/04/13BfWisBlUa9mGCjrt1KHIztuLkjVUgg4.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria",
+        "Marengo",
+        "Mix",
+        "Sable",
+        "Blanc brillant"
+      ],
+      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/tempo-basin/configurador.html"
     },
     {
       "id": "tempo",
@@ -140,7 +309,19 @@
       "manufacturerTitle": "Tempo · Bathtub",
       "source": "https://sanycces.es/en/product/tempo/",
       "image": "https://sanycces.es/wp-content/uploads/2022/01/TEMPO_1.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Acrylique sanitaire"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria",
+        "Marengo",
+        "Mix",
+        "Sable",
+        "Blanc brillant"
+      ],
+      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/tempo/configurador.html"
     },
     {
       "id": "oasis-countertop-basin",
@@ -150,7 +331,20 @@
       "manufacturerTitle": "Oasis · Basin",
       "source": "https://sanycces.es/en/product/oasis-countertop-basin/",
       "image": "https://sanycces.es/wp-content/uploads/2024/10/1L7LP2d1R6dQ7ifSei05gTFAcbEH5R9nO.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Pierre naturelle",
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Marbre de Carrare",
+        "Colormateria",
+        "Marbre Marquina",
+        "Pierre Pietra Grey"
+      ],
+      "dimensions": "43 × 43 × 13 cm",
+      "installation": "À poser"
     },
     {
       "id": "oasis-semipedestal",
@@ -160,7 +354,18 @@
       "manufacturerTitle": "Oasis semipedestal · Basin",
       "source": "https://sanycces.es/en/product/oasis-semipedestal/",
       "image": "https://sanycces.es/wp-content/uploads/2024/10/1Ko_FmnQCiL607S1AcN0tWbfvOORcKXs1.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Pierre naturelle",
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Marbre de Carrare",
+        "Colormateria",
+        "Marbre Marquina",
+        "Pierre Pietra Grey"
+      ]
     },
     {
       "id": "oasis-free-standing-pedestal-for-basin",
@@ -170,7 +375,27 @@
       "manufacturerTitle": "Oasis free-standing pedestal for basin · Basin",
       "source": "https://sanycces.es/en/product/oasis-free-standing-pedestal-for-basin/",
       "image": "https://sanycces.es/wp-content/uploads/2024/10/1KsTVfIn2ZxkWbu2nl68NXnxS0PhJ7RzA.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/12tiSMCs-EFTaJK2iMPDU-LAUoIEiYjxI/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Noyer américain",
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Noyer américain",
+        "Atelier textil",
+        "Marbre de Carrare",
+        "Colormateria",
+        "Marbre Marquina",
+        "Pierre Pietra Grey"
+      ],
+      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/oasis-totem/configurador.html"
     },
     {
       "id": "oasis-bathutb-freestanding-d130",
@@ -180,7 +405,26 @@
       "manufacturerTitle": "Oasis · Bathtub",
       "source": "https://sanycces.es/en/product/oasis-bathutb-freestanding-d130/",
       "image": "https://sanycces.es/wp-content/uploads/2024/10/1KuR7vJKBIrdjG5QCBwAeOUHt7FJUsU2C.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1D8_dZecA9x_zUtlCSPxl6SvW4rO5aNYa/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Noyer américain",
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Noyer américain",
+        "Atelier textil",
+        "Colormateria",
+        "Natural Textures",
+        "Oak wood slats"
+      ],
+      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/oasis-130/configurador.html"
     },
     {
       "id": "oasis",
@@ -190,7 +434,13 @@
       "manufacturerTitle": "Oasis · Bathtub",
       "source": "https://sanycces.es/en/product/oasis/",
       "image": "https://sanycces.es/wp-content/uploads/2024/10/1Kt_AVOSIz5MbMnmRHgTajusyiY47I3KY.jpg",
-      "documents": [],
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1D9dgEFlxFRES_7Oht68YmTEx1mi5jx7y/view",
+          "servedFromProductPage": true
+        }
+      ],
       "dimensions": "170 × 80 × 55 cm",
       "variants": [
         {
@@ -202,7 +452,10 @@
           "priceSource": {
             "pdf": "BATHTUBS_E_2026.pdf",
             "page": 19
-          }
+          },
+          "options": [
+            "Blanc mat"
+          ]
         },
         {
           "ref": "BN302170080WMRAL",
@@ -213,7 +466,10 @@
           "priceSource": {
             "pdf": "BATHTUBS_E_2026.pdf",
             "page": 19
-          }
+          },
+          "options": [
+            "ColorMateria ext."
+          ]
         },
         {
           "ref": "BN302170080WMRAB",
@@ -224,7 +480,10 @@
           "priceSource": {
             "pdf": "BATHTUBS_E_2026.pdf",
             "page": 19
-          }
+          },
+          "options": [
+            "ColorMateria ext. bicolore"
+          ]
         },
         {
           "ref": "BN302170080CMA",
@@ -235,7 +494,10 @@
           "priceSource": {
             "pdf": "BATHTUBS_E_2026.pdf",
             "page": 19
-          }
+          },
+          "options": [
+            "ColorMateria intégral"
+          ]
         },
         {
           "ref": "BN302170080CMB",
@@ -246,8 +508,28 @@
           "priceSource": {
             "pdf": "BATHTUBS_E_2026.pdf",
             "page": 19
-          }
+          },
+          "options": [
+            "ColorMateria intégral bicolore"
+          ]
         }
+      ],
+      "materials": [
+        "Noyer américain",
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Noyer américain",
+        "Atelier textil",
+        "Colormateria",
+        "Natural Textures",
+        "Oak wood slats"
+      ],
+      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/oasis/configurador.html",
+      "installation": "Pose libre",
+      "choiceAxes": [
+        "Type de finition"
       ]
     },
     {
@@ -258,7 +540,22 @@
       "manufacturerTitle": "Arc · Bathtub",
       "source": "https://sanycces.es/en/product/arc_bathtub_freestanding/",
       "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_ARC_BATHTUB_5.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1-mJ78w4WhqYBWVDK4qa8bVG8BiEcJRv7/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Acrylique sanitaire"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria",
+        "Blanc brillant"
+      ],
+      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/2026-Arc-140-160/configurador.html"
     },
     {
       "id": "arc-8",
@@ -268,17 +565,47 @@
       "manufacturerTitle": "Arc · Bathtub",
       "source": "https://sanycces.es/en/product/arc-8/",
       "image": "https://sanycces.es/wp-content/uploads/2026/04/130_pers_2_CMA.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1c1yDZFEg0QzOd9ygJMLSBNrr78A2Ozcb/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Acrylique sanitaire"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria",
+        "Blanc brillant"
+      ],
+      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/2026-Arc-130/configurador.html"
     },
     {
       "id": "arc-angolo_bathtub",
       "title": "Arc angolo · baignoire",
-      "collection": "Arc angolo",
+      "collection": "Arc",
       "family": "Baignoires",
       "manufacturerTitle": "Arc angolo · Bathtub",
       "source": "https://sanycces.es/en/product/arc-angolo_bathtub/",
       "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_ARC_BATHTUB_8.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1bDsWSq-faehO97-eK5nBd4L86-e6tp3C/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Acrylique sanitaire"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria",
+        "Blanc brillant"
+      ],
+      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/2026-Arc-angolo/configurador.html"
     },
     {
       "id": "arc_back_to_wall_bathtub",
@@ -288,7 +615,22 @@
       "manufacturerTitle": "Arc · Bathtub",
       "source": "https://sanycces.es/en/product/arc_back_to_wall_bathtub/",
       "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_ARC_BATHTUB_6.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/14h-QeyEF1Qwf9wudxVqxCVR8KPuW5mMX/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Acrylique sanitaire"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria",
+        "Blanc brillant"
+      ],
+      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/2026-Arc-muro/configurador.html"
     },
     {
       "id": "fold-simple-hook-bathroom",
@@ -298,7 +640,25 @@
       "manufacturerTitle": "Fold · Simple hook",
       "source": "https://sanycces.es/en/product/fold-simple-hook-bathroom/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/1FoX58-AihTg-qeqNvsmyL06Vs5WWbNJc.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1UoKICp9DrKFjIrPJBZULSQ20bNKFkcgg/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Inox"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "oasis-free-standing-semi-pedestal",
@@ -308,7 +668,33 @@
       "manufacturerTitle": "Oasis free-standing semi-pedestal · Basin",
       "source": "https://sanycces.es/en/product/oasis-free-standing-semi-pedestal/",
       "image": "https://sanycces.es/wp-content/uploads/2024/10/1LH247kiWSE41RSQJEhDyIjQ8J4yHpgp_.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/13-Tioub_0uTJj3ZUpNS0WSafzlbRSV1w/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Noyer américain",
+        "Iroko",
+        "Pierre naturelle",
+        "Chêne",
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Noyer américain",
+        "Atelier textil",
+        "Marbre de Carrare",
+        "Colormateria",
+        "Marbre Marquina",
+        "Natural Textures",
+        "Oak wood slats",
+        "Pierre Pietra Grey",
+        "Chêne"
+      ],
+      "officialConfigurator": "https://sanycces.es/CONFIGURADOR/oasis-semitotem/configurador.html"
     },
     {
       "id": "cubo-mixer-shower-column",
@@ -318,7 +704,20 @@
       "manufacturerTitle": "Cubo · Mixer shower column",
       "source": "https://sanycces.es/en/product/cubo-mixer-shower-column/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17Xrxb-hdUrbo2YRxv9h5lEfzyKIUh98S.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1Hx_mUSFCD1_VpTgwmF87V8-nSvYhbEtW/view?usp=drive_link",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "modern-bathtub",
@@ -328,67 +727,167 @@
       "manufacturerTitle": "Modern · Bathtub",
       "source": "https://sanycces.es/en/product/modern-bathtub/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/D_BN_MODERN_CMA.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1Do_o2aQ7NJWTU4zaXiTZIt3efuN7z0o9/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria"
+      ]
     },
     {
       "id": "loop-exposed-bath-shower-thermostatic-mixer",
       "title": "Loop · Thermostatic mixer",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · Thermostatic mixer",
       "source": "https://sanycces.es/en/product/loop-exposed-bath-shower-thermostatic-mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/16tAxpetdcp85VCuteHAOPpWlhXuTKwKh.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1qrnYqMmMBTBuaErityMXfGSN21wmOSs1/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "loop-exposed-shower-thermostatic-mixer",
       "title": "Loop · Thermostatic mixer",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · Thermostatic mixer",
       "source": "https://sanycces.es/en/product/loop-exposed-shower-thermostatic-mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/16tJ9MOu05Q1MfY3g9pf5jQznJboqqDae.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1yfIx9ocUymEQcRU2uvuMamCP5tr555W0/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "gregal-bathtub-tray",
       "title": "Gregal · Side tray Ø30 cm",
       "collection": "Gregal",
-      "family": "Baignoires",
+      "family": "Accessoires",
       "manufacturerTitle": "Gregal · Side tray Ø30 cm",
       "source": "https://sanycces.es/en/product/gregal-bathtub-tray/",
       "image": "https://sanycces.es/wp-content/uploads/2024/04/16KvSKta9y6My4drYQa3S_qJUZoQz-Ilv.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1l6HbH0rZPJMkMJkEi9rrcRVKYsYNVLLi/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Iroko"
+      ],
+      "finishes": [
+        "Iroko wood"
+      ]
     },
     {
       "id": "loop-wall-mounted-bidet-wc-mixer",
       "title": "Loop · wall-mounted bidet-WC mixer",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · wall-mounted bidet-WC mixer",
       "source": "https://sanycces.es/en/product/loop-wall-mounted-bidet-wc-mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/16bcnogrLkilo_llLGB6Bz9ZKMACfL75Z.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1ftfDImXibHBg1iOtDCo5OglFBLVOWy7f/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "mistral-bathtub-tray",
       "title": "Mistral · Tray for freestanding bathtubs 86x20 cm",
       "collection": "Mistral",
-      "family": "Baignoires",
+      "family": "Accessoires",
       "manufacturerTitle": "Mistral · Tray for freestanding bathtubs 86x20 cm",
       "source": "https://sanycces.es/en/product/mistral-bathtub-tray/",
       "image": "https://sanycces.es/wp-content/uploads/2024/04/16KNPgha95UHkPPGxqtUOh-rvysZr7tRw.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1CSdjoN9j1DuOd_f1jKU5dt-nrPKkaLET/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Iroko"
+      ],
+      "finishes": [
+        "Iroko wood"
+      ]
     },
     {
       "id": "loop-wall-mounted-shower-mixer-2-ways",
       "title": "Loop · Wall-mounted shower mixer 2 ways",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · Wall-mounted shower mixer 2 ways",
       "source": "https://sanycces.es/en/product/loop-wall-mounted-shower-mixer-2-ways/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/16zSV2Nlu6D7G6EMVEcIojosP472O2iB5.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "single-fixed-panel",
@@ -398,7 +897,29 @@
       "manufacturerTitle": "Single · Fixed panel",
       "source": "https://sanycces.es/en/product/single-fixed-panel/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/SINGLE-RG-FUME.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Aluminium",
+        "Verre trempé"
+      ],
+      "finishes": [
+        "Decor",
+        "Ice Fume",
+        "Ice Coffee",
+        "BG Doré brossé",
+        "BM Noir mat",
+        "Transparent",
+        "Coffee",
+        "CR Chromé",
+        "Ice",
+        "Flute",
+        "Fumé",
+        "MG Metal gun",
+        "Miroir",
+        "NB Nickel brossé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "style-pivot-door",
@@ -408,17 +929,37 @@
       "manufacturerTitle": "Style · Pivot door",
       "source": "https://sanycces.es/en/product/style-pivot-door/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/MP102_MP100L-NUEVO.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Aluminium",
+        "Verre trempé"
+      ],
+      "finishes": [
+        "Transparent",
+        "MG Metal gun",
+        "NB Nickel brossé"
+      ]
     },
     {
       "id": "grey-silicone-flexible-hose",
       "title": "Loop · Flexible hose",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · Flexible hose",
       "source": "https://sanycces.es/en/product/grey-silicone-flexible-hose/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/16vk-A-k8mrFztUxJ5dxsQ5e5oJPTGj1J.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "slim-sliding-door",
@@ -428,27 +969,68 @@
       "manufacturerTitle": "Slim · Sliding door",
       "source": "https://sanycces.es/en/product/slim-sliding-door/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/SLIM-DESLIZANTE-ENTREPAREDES-BG.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Aluminium",
+        "Verre trempé"
+      ],
+      "finishes": [
+        "Ice Fume",
+        "Ice Coffee",
+        "BG Doré brossé",
+        "BM Noir mat",
+        "Transparent",
+        "Coffee",
+        "CR Chromé",
+        "Ice",
+        "Fumé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "loop-loop-hand",
       "title": "Loop · douchette",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · Hand shower",
       "source": "https://sanycces.es/en/product/loop-loop-hand/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/1720bmzZ7dVd9HFWyowj17RAu3YHV_Aun.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "loop-hand-shower-fixed-wall-support-with-water-outle",
       "title": "Loop · hand shower fixed wall support with water outlet",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · hand shower fixed wall support with water outlet",
       "source": "https://sanycces.es/en/product/loop-hand-shower-fixed-wall-support-with-water-outle/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17-UVnvR8vq8xNDu1-rrh1IqeYYCyu99y.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "deck-mounted-mixer-for-bathtub-dedal",
@@ -458,27 +1040,47 @@
       "manufacturerTitle": "Dedal · Deck mounted mixer",
       "source": "https://sanycces.es/en/product/deck-mounted-mixer-for-bathtub-dedal/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17zDX5Rc-3rhpqCFIPS6mB6wxgTY5BvmQ.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "loop-pvc-flexible-hose",
       "title": "Loop · Flexible hose",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · Flexible hose",
       "source": "https://sanycces.es/en/product/loop-pvc-flexible-hose/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/171sEstCfcrq_ufPs3g4Qa6Uq3DxMiKUn.jpg",
-      "documents": []
+      "documents": [],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "calma-3",
       "title": "Calma · Freestandig bathtub siphon",
       "collection": "Calma",
-      "family": "Baignoires",
+      "family": "Accessoires",
       "manufacturerTitle": "Calma · Freestandig bathtub siphon",
       "source": "https://sanycces.es/en/product/calma-3/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/1GWi3BBZZFVOIA2Y6dbR2goOzaPQI2A3b.jpg",
-      "documents": []
+      "documents": [],
+      "finishes": [
+        "BM Noir mat"
+      ]
     },
     {
       "id": "pool-thermostatic-shower-column",
@@ -488,7 +1090,14 @@
       "manufacturerTitle": "Pool · Thermostatic shower column",
       "source": "https://sanycces.es/en/product/pool-thermostatic-shower-column/",
       "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_COLUMNA-DE-DUCHA-TERMOSTATICA.png",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Inox"
+      ],
+      "finishes": [
+        "NB Nickel brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "pool_mixer-shower-column",
@@ -498,17 +1107,27 @@
       "manufacturerTitle": "Pool · Mixer shower column",
       "source": "https://sanycces.es/en/product/pool_mixer-shower-column/",
       "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_COLUMNA-DE-DUCHA-MONOMANDO.png",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Inox"
+      ],
+      "finishes": [
+        "NB Nickel brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "horizontal_wall-mounted_mixer_2-3_ways_sanybox-inox",
       "title": "Sanybox Inox · Horizontal wall-mounted mixer 2 ways",
-      "collection": "Sanybox Inox",
+      "collection": "Pool",
       "family": "Robinetterie",
       "manufacturerTitle": "Sanybox Inox · Horizontal wall-mounted mixer 2 ways",
       "source": "https://sanycces.es/en/product/horizontal_wall-mounted_mixer_2-3_ways_sanybox-inox/",
       "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_SANYBOX_INOX_MONOMNOD-HORIZONTAL-3-VIAS-MURAL.png",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Inox"
+      ]
     },
     {
       "id": "metallic-botle-trap-tube",
@@ -518,7 +1137,16 @@
       "manufacturerTitle": "· Metallic botle trap tube",
       "source": "https://sanycces.es/en/product/metallic-botle-trap-tube/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/1GH_G8xc83oxXaC0Sr9IQqeMU5jPcHlPr.jpg",
-      "documents": []
+      "documents": [],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "metallic-botle-trap-square",
@@ -528,17 +1156,32 @@
       "manufacturerTitle": "· Metallic botle trap square",
       "source": "https://sanycces.es/en/product/metallic-botle-trap-square/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/ACCLV006CR.png",
-      "documents": []
+      "documents": [],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "loop-sliding-shower-bar",
       "title": "Loop · Sliding shower bar",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · Sliding shower bar",
       "source": "https://sanycces.es/en/product/loop-sliding-shower-bar/",
       "image": "https://sanycces.es/wp-content/uploads/2024/10/SANYCCES_LOOP_BAR00170-1.png",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "pool-outdoor-shower-mixer",
@@ -548,7 +1191,20 @@
       "manufacturerTitle": "Pool · Outdoor shower mixer",
       "source": "https://sanycces.es/en/product/pool-outdoor-shower-mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_DUCHA-DE-EXTERIOR.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1R19PyZl024TgkSFn5pgyHRRMNAlOedZY/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Inox"
+      ],
+      "finishes": [
+        "NB Nickel brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "pool-ceiling-shower-head",
@@ -558,7 +1214,20 @@
       "manufacturerTitle": "Pool · Ceiling shower head",
       "source": "https://sanycces.es/en/product/pool-ceiling-shower-head/",
       "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_ROCIADOR-A-TECHO.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1gKNRMUqUt2g5wn4ld7QGq95naEoSsABM/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Inox"
+      ],
+      "finishes": [
+        "NB Nickel brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "pool_wall-mounted-shower-head",
@@ -568,77 +1237,209 @@
       "manufacturerTitle": "Pool · Wall mounted shower head",
       "source": "https://sanycces.es/en/product/pool_wall-mounted-shower-head/",
       "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_ROCIADOR-A-PARED.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1Cv_TR_sATCMl4xSHLEd6rld0Bb3XcNcb/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Inox"
+      ],
+      "finishes": [
+        "NB Nickel brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "loop-wall-shower-outlet",
       "title": "Loop · Wall shower outlet",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · Wall shower outlet",
       "source": "https://sanycces.es/en/product/loop-wall-shower-outlet/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17-UODDL06k5ExePhKo8CwPcRUkhynLz2.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/11-h2t7gMJxPEYce71qb6IRlVHzfxtyTW/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "loop-hand-shower-fixed-wall-support",
       "title": "Loop · Hand shower fixed wall support",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · Hand shower fixed wall support",
       "source": "https://sanycces.es/en/product/loop-hand-shower-fixed-wall-support/",
       "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_LOOP_SOO001CR.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1s3JyxV6G_0iakc6PiR-LZkUA75M78ahD/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "loop-wall-mounted-shower-mixer-1-way",
       "title": "Loop · Wall-mounted shower mixer 1 way",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · Wall-mounted shower mixer 1 way",
       "source": "https://sanycces.es/en/product/loop-wall-mounted-shower-mixer-1-way/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17-DIJ-MRqe9ELuFPVFiFssbHBx96DFLq.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/16m0b1JgWVkv0Y7JueAsG2UOYonoU0M2l/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "loop-multi-position-wall-mounted-thermostatic-shower-mixer",
       "title": "Loop · Multi-position wall-mounted thermostatic shower mixer",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · Multi-position wall-mounted thermostatic shower mixer",
       "source": "https://sanycces.es/en/product/loop-multi-position-wall-mounted-thermostatic-shower-mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2026/07/SANYCCES_TEHV001CR_HV.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/12WPeBdql0ZWEvgp9gb-tVq62U0I5OWvM/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "loop-horizontal-wall-mounted-shower-thermostatic-mixer",
       "title": "Loop · Horizontal wall-mounted shower thermostatic mixer 2-3 ways",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · Horizontal wall-mounted shower thermostatic mixer 2-3 ways",
       "source": "https://sanycces.es/en/product/loop-horizontal-wall-mounted-shower-thermostatic-mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2024/06/16xRXEqnFUzgb5sRWACywleM0fgEuRQZD.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/13V_oZmg1MuvvQcCVYg-O5KZxQgFY2f9y/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "loop-wall-mounted-shower-thermostatic-mixer-1-2-3-ways",
       "title": "Loop · Wall-mounted shower thermostatic mixer 1-2-3 ways",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · Wall-mounted shower thermostatic mixer 1-2-3 ways",
       "source": "https://sanycces.es/en/product/loop-wall-mounted-shower-thermostatic-mixer-1-2-3-ways/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/16zOCkkmMuNg4LRGWnzFtiqIAyDpT5q2-.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1GQ_JzK4jm9R5wFj7b48hkvlfVgM3VNM9/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "loop-exposed-bath-shower-mixer",
       "title": "Loop · Exposed bath-shower mixer",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · Exposed bath-shower mixer",
       "source": "https://sanycces.es/en/product/loop-exposed-bath-shower-mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/16uN_Pve-BNsyI92FPa89sETRxxAMlnBb.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1KcFJlmY0OozRIMu1__5o4CNjcRyFMlK6/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "loop-ceiling-shower-arm",
@@ -648,17 +1449,51 @@
       "manufacturerTitle": "Loop · Ceiling shower arm",
       "source": "https://sanycces.es/en/product/loop-ceiling-shower-arm/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/1726QZif3vqKIsD5eyCuImD1U5qpbfOe1.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1yCBrl9bJQrxjQCZeFKWjy9rmOO6-QPZM/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "loop-hand-shower-fixed-wall-support-2",
       "title": "Loop · Hand shower fixed wall support",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · Hand shower fixed wall support",
       "source": "https://sanycces.es/en/product/loop-hand-shower-fixed-wall-support-2/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/170achBXDvyjA88raDu83sV1oj4IYObJ3.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/138-XYQvgXLkccsbB2AdWPIW5HAKk0a-e/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "pool-horizontal-wall-mounted-thermostatic-shower-mixer",
@@ -668,7 +1503,20 @@
       "manufacturerTitle": "Pool · Horizontal wall-mounted thermostatic shower mixer",
       "source": "https://sanycces.es/en/product/pool-horizontal-wall-mounted-thermostatic-shower-mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_TERMOSTATICO-DE-DUCHA-MURAL-2.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1jq7u2ZJWpnZAer0zDlWS4Blj1ZQIRcwV/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Inox"
+      ],
+      "finishes": [
+        "NB Nickel brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "pool-horizontal_wall-mounted-_thermostatic_shower_mixer_2-3_ways",
@@ -678,7 +1526,20 @@
       "manufacturerTitle": "Pool · Horizontal wall-mounted thermostatic shower mixer",
       "source": "https://sanycces.es/en/product/pool-horizontal_wall-mounted-_thermostatic_shower_mixer_2-3_ways/",
       "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_TERMOSTATICO-DE-DUCHA-MURAL.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1I20I0p5D66hjasO6Ya8FJEMaaP6WRoMX/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Inox"
+      ],
+      "finishes": [
+        "NB Nickel brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "pool_horizontal_wall-mounted_2_ways-2",
@@ -688,7 +1549,20 @@
       "manufacturerTitle": "Pool · Wall-mounted horizontal shower mixer",
       "source": "https://sanycces.es/en/product/pool_horizontal_wall-mounted_2_ways-2/",
       "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-DE-DUCHA-MURAL-2.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1KsVZ3d9wgN1CKgmSLwA8TEUunvCAsDY4/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Inox"
+      ],
+      "finishes": [
+        "NB Nickel brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "pool_horizontal_wall-mounted_2_ways",
@@ -698,17 +1572,41 @@
       "manufacturerTitle": "Pool · Wall-mounted horizontal shower mixer",
       "source": "https://sanycces.es/en/product/pool_horizontal_wall-mounted_2_ways/",
       "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-DE-DUCHA-MURAL.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1ECl32r80IL25o_yOROHjAVa7b_DFy1ij/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Inox"
+      ],
+      "finishes": [
+        "NB Nickel brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "loop-wall-mounted-shower-mixer",
       "title": "Loop · Wall-mounted shower mixer",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · Wall-mounted shower mixer",
       "source": "https://sanycces.es/en/product/loop-wall-mounted-shower-mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/16_uKbGUCLle59wE6OU-N0-sXMT7X-QVn.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "pool_wallmounted_bathtub_spout",
@@ -718,17 +1616,35 @@
       "manufacturerTitle": "Pool · Mounted bathtub spout",
       "source": "https://sanycces.es/en/product/pool_wallmounted_bathtub_spout/",
       "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_CANO-BANERA.png",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Inox"
+      ],
+      "finishes": [
+        "NB Nickel brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "loop-wall-mounted-bathtub-spout",
       "title": "Loop · Wall-mounted bathtub spout",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · Wall-mounted bathtub spout",
       "source": "https://sanycces.es/en/product/loop-wall-mounted-bathtub-spout/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/16uwo1R8YMZwUPQQhsD_mE5L-9V8olycR.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "pool-2",
@@ -738,7 +1654,14 @@
       "manufacturerTitle": "Pool · Wall-mounted basin mixer",
       "source": "https://sanycces.es/en/product/pool-2/",
       "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-MURAL.png",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Inox"
+      ],
+      "finishes": [
+        "NB Nickel brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "loop-9",
@@ -748,27 +1671,56 @@
       "manufacturerTitle": "Pool · Wall-mounted basin mixer",
       "source": "https://sanycces.es/en/product/loop-9/",
       "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_POOL_MONOMANDO-MURAL-CON-PLACA.png",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Inox"
+      ],
+      "finishes": [
+        "NB Nickel brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "loop-exposed-shower-mixer",
       "title": "Loop · Exposed shower mixer",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · Exposed shower mixer",
       "source": "https://sanycces.es/en/product/loop-exposed-shower-mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/16uVZnaNx7h7mSpVXiSia9WGRzhyYnT6Q.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "loop-wall-mounted-basin-mixer",
       "title": "Loop · mitigeur mural de lavabo",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · Wall-mounted basin mixer",
       "source": "https://sanycces.es/en/product/loop-wall-mounted-basin-mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/16clxJLu5u39cK_9MDpL4OCbdvdq6XMOk.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "loop",
@@ -778,17 +1730,46 @@
       "manufacturerTitle": "Loop · Glass wiper with hook",
       "source": "https://sanycces.es/en/product/loop/",
       "image": "https://sanycces.es/wp-content/uploads/2024/04/151N9k3cZiA7OQLgqWnojAevp9o3Ws-PN.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "loop-freestanding-basin-mixer",
       "title": "Loop · mitigeur de lavabo sur pied",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · Freestanding basin mixer",
       "source": "https://sanycces.es/en/product/loop-freestanding-basin-mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/16brep9Do-_bS9jYDGGpxJXG0f_8dWmEs.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1XjdnncgusC80rebwKq2whfa5-5JuYZdK/view?usp=drive_link",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "pool_deckmounted_mixer_bathtub",
@@ -798,17 +1779,47 @@
       "manufacturerTitle": "Pool · Deck mounted mixer for bathtub",
       "source": "https://sanycces.es/en/product/pool_deckmounted_mixer_bathtub/",
       "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_GRIFERIA-BORDE-BANERA.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/11YPSn1_koqhiP3LcqyGOv61MI0PTalXo/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Inox"
+      ],
+      "finishes": [
+        "NB Nickel brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "loop_deckmounted_mixer_bathtub",
       "title": "Loop · Deck mounted mixer",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · Deck mounted mixer",
       "source": "https://sanycces.es/en/product/loop_deckmounted_mixer_bathtub/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/16a7jzyPkNVh_U8N3CNQQThcXiBNa4K7p.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1ghTR5Hxgg6pAn31IJB_-f5O7x6dIetXN/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "pool_monomando_lavabo",
@@ -818,7 +1829,20 @@
       "manufacturerTitle": "Pool · For basins",
       "source": "https://sanycces.es/en/product/pool_monomando_lavabo/",
       "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-LAVABO.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/181ghRBJ41pgfcOFzz5Roupa0AJdwrPdF/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Inox"
+      ],
+      "finishes": [
+        "NB Nickel brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "pool_monomando_alto_lavabo",
@@ -828,17 +1852,47 @@
       "manufacturerTitle": "Pool · Faucets",
       "source": "https://sanycces.es/en/product/pool_monomando_alto_lavabo/",
       "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-LAVABO-ALTO.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1aGjP7Vll0MGOWrQOQ8efZozDUEr15dyh/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Inox"
+      ],
+      "finishes": [
+        "NB Nickel brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "loop-high-basin-mixer",
       "title": "Loop · mitigeur haut de lavabo",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · High basin mixer",
       "source": "https://sanycces.es/en/product/loop-high-basin-mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/16dJR7CoHPLMbHs4-byjhMUchU2LHl5DJ.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1QNEp7uL_fT0MagojGDPTOe194ow6aADn/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "pool_freestanding_bathtub_faucet",
@@ -848,17 +1902,47 @@
       "manufacturerTitle": "Pool · Freestanding faucet for bathtub",
       "source": "https://sanycces.es/en/product/pool_freestanding_bathtub_faucet/",
       "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-BANARA-EXENTO.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1Sza7tt7cbRKd3ZSUNgvYslmlsZC-hfTN/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Inox"
+      ],
+      "finishes": [
+        "NB Nickel brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "loop-freestanding-faucet-for-bathtub",
       "title": "Loop · freestanding faucet",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · freestanding faucet",
       "source": "https://sanycces.es/en/product/loop-freestanding-faucet-for-bathtub/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/16ayzgLgaiEfGH0PX2VR09dJBaceQiVaV.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1rslBZVgI_cuAhtcWzwHCWgyhasdcAZeT/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "pool_bidet_mixer",
@@ -868,17 +1952,47 @@
       "manufacturerTitle": "Pool · For bidet",
       "source": "https://sanycces.es/en/product/pool_bidet_mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-BIDET.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1sBPue1T17MW8oStPuKBhAkZzZbmLGiBm/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Inox"
+      ],
+      "finishes": [
+        "NB Nickel brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "loop-bidet-mixer",
       "title": "Loop · mitigeur de bidet",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · Bidet mixer",
       "source": "https://sanycces.es/en/product/loop-bidet-mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/16d2z17owD2gnjuVxj0hzG-FoPmS8u7au.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/16aGfXixF-d4_jv_2ebqY68qKvul0_iUn/view?usp=drive_link",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "pool-towell-rail-20",
@@ -888,37 +2002,103 @@
       "manufacturerTitle": "Pool · Towell rail 20 cm",
       "source": "https://sanycces.es/en/product/pool-towell-rail-20/",
       "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES-accesorios-Pool_toallero_4.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1k-WR_woVog1OypdXgI3fpVUWlotIAQdR/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Inox"
+      ],
+      "finishes": [
+        "NB Nickel brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "loop-furniture-towel",
       "title": "Loop · Furniture towel rail",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Accessoires",
       "manufacturerTitle": "Loop · Furniture towel rail",
       "source": "https://sanycces.es/en/product/loop-furniture-towel/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/TAM001_DESTACADA.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1c91MBo0nGlkxwxICaAey61kOsm3LrjMH/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "loop-loop-1-2-stopcock",
       "title": "Loop · 1/2\" Stopcock",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · 1/2\" Stopcock",
       "source": "https://sanycces.es/en/product/loop-loop-1-2-stopcock/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_LLA001CR.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1ealT-8jhIs8U74PbWKgZImLBA4It4Ql2/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "loop-basin-angle-valve",
       "title": "Loop · Basin angle valve 3/8\"",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · Basin angle valve 3/8\"",
       "source": "https://sanycces.es/en/product/loop-basin-angle-valve/",
       "image": "https://sanycces.es/wp-content/uploads/2025/07/SANYCCES_TOL001CR.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1cfHPlm6csL8brfrXk7oZlsJlDc8zBSSn/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "pool-single-hook",
@@ -928,7 +2108,20 @@
       "manufacturerTitle": "Pool · Single hook",
       "source": "https://sanycces.es/en/product/pool-single-hook/",
       "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES-accesorios-Pool_colgador_1.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1iD2KWu_m5AuJ__tKYnIHb-0wzTu2khQP/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Inox"
+      ],
+      "finishes": [
+        "NB Nickel brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "gemini",
@@ -938,17 +2131,46 @@
       "manufacturerTitle": "Gemini · Shelf",
       "source": "https://sanycces.es/en/product/gemini/",
       "image": "https://sanycces.es/wp-content/uploads/2024/04/14uZFe1YuHgm7z_So7ivtTnxrc3FyFL2Y.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/109v98DlEvr6VpIF49m6UZXx3h6yejxSB/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Aluminium"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "loop-40",
       "title": "Loop · patère simple",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Accessoires",
       "manufacturerTitle": "Loop · Single hook",
       "source": "https://sanycces.es/en/product/loop-40/",
       "image": "https://sanycces.es/wp-content/uploads/2023/05/Loop-gancho-simple1.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "modena",
@@ -958,7 +2180,15 @@
       "manufacturerTitle": "Modena · Basin",
       "source": "https://sanycces.es/en/product/modena/",
       "image": "https://sanycces.es/wp-content/uploads/2021/06/LV_MODENA-perspectiva.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Céramique vitrifiée"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Noir mat",
+        "Blanc brillant"
+      ]
     },
     {
       "id": "wc-concealed-cistern",
@@ -988,7 +2218,15 @@
       "manufacturerTitle": "Duna · Brush tumbler",
       "source": "https://sanycces.es/en/product/duna-marble-brush-tumbler/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-5-2025-10-0529.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Pierre naturelle"
+      ],
+      "finishes": [
+        "Marbre de Carrare",
+        "Marbre Marquina",
+        "Pierre Pietra Grey"
+      ]
     },
     {
       "id": "drain-elbow-s-shape-for-wc",
@@ -1008,7 +2246,13 @@
       "manufacturerTitle": "Cosenza · Basin",
       "source": "https://sanycces.es/en/product/cosenza/",
       "image": "https://sanycces.es/wp-content/uploads/2021/06/LV_COSENZA-perspectiva_BB.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Céramique vitrifiée"
+      ],
+      "finishes": [
+        "Blanc brillant"
+      ]
     },
     {
       "id": "frame-for-bidet",
@@ -1038,7 +2282,22 @@
       "manufacturerTitle": "Actuator plate WC inox · Sanitary ware",
       "source": "https://sanycces.es/en/product/actuator-plate-wc-inox/",
       "image": "https://sanycces.es/wp-content/uploads/2026/06/WCACC005RG.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1_vxxdt53-2JrI3qCYUKzixp7hYzESj6m/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "actuator-plate-wc-abs",
@@ -1048,7 +2307,19 @@
       "manufacturerTitle": "Actuator plate WC ABS · Sanitary ware",
       "source": "https://sanycces.es/en/product/actuator-plate-wc-abs/",
       "image": "https://sanycces.es/wp-content/uploads/2026/06/WCACC004WG.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1ajSBB5hM_5zNRSooC8eB0UAmp22ntA1a/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Noir mat",
+        "CR Chromé",
+        "Blanc brillant"
+      ]
     },
     {
       "id": "concealed-cistern-for-floor-mounted-toilet",
@@ -1058,17 +2329,40 @@
       "manufacturerTitle": "Concealed cistern for floor-mounted toilet · Sanitary ware",
       "source": "https://sanycces.es/en/product/concealed-cistern-for-floor-mounted-toilet/",
       "image": "https://sanycces.es/wp-content/uploads/2026/06/WCACC003.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1pufww8bbBKthpWWMmqHJfKQq8jMETT8j/view",
+          "servedFromProductPage": true
+        }
+      ]
     },
     {
       "id": "loop-37",
       "title": "Loop · porte-serviettes",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Accessoires",
       "manufacturerTitle": "Loop · Towel rail",
       "source": "https://sanycces.es/en/product/loop-37/",
       "image": "https://sanycces.es/wp-content/uploads/2023/05/TAL00145_CAT..jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/13wKxTBmANIiHhwCa8Q9z7Q3NHX7REy_v/view?usp=drive_link",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "duna-marble-long-tray",
@@ -1078,7 +2372,21 @@
       "manufacturerTitle": "Duna · Long tray",
       "source": "https://sanycces.es/en/product/duna-marble-long-tray/",
       "image": "",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/18g65uqLAwGP3sh4Jj2_83r2ns0rXXfie/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Pierre naturelle"
+      ],
+      "finishes": [
+        "Marbre de Carrare",
+        "Marbre Marquina",
+        "Pierre Pietra Grey"
+      ]
     },
     {
       "id": "duna-marble-round-tray-duna-collection",
@@ -1088,7 +2396,21 @@
       "manufacturerTitle": "Duna · Round tray",
       "source": "https://sanycces.es/en/product/duna-marble-round-tray-duna-collection/",
       "image": "https://sanycces.es/wp-content/uploads/2024/10/1-Pj9bDQFZYWhdZtsaKuzwPxurfDoGsc_.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/18jj7rGt85eqAVLKdN73NeBfYm4FaKA3h/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Pierre naturelle"
+      ],
+      "finishes": [
+        "Marbre de Carrare",
+        "Marbre Marquina",
+        "Pierre Pietra Grey"
+      ]
     },
     {
       "id": "duna-marble-bowl",
@@ -1098,7 +2420,21 @@
       "manufacturerTitle": "Duna · Bowl",
       "source": "https://sanycces.es/en/product/duna-marble-bowl/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-5-2025-10-0395.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/18l1jX8lEHlNXTvXJPARN0Qr_S5lTWmQK/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Pierre naturelle"
+      ],
+      "finishes": [
+        "Marbre de Carrare",
+        "Marbre Marquina",
+        "Pierre Pietra Grey"
+      ]
     },
     {
       "id": "duna-marble-vase",
@@ -1108,7 +2444,21 @@
       "manufacturerTitle": "Duna · Vase",
       "source": "https://sanycces.es/en/product/duna-marble-vase/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-ACCESORIOS-DUNA_JARRON.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/18wHRwBSqqzOnzl9spsGfpZt6jAWsMH6H/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Pierre naturelle"
+      ],
+      "finishes": [
+        "Marbre de Carrare",
+        "Marbre Marquina",
+        "Pierre Pietra Grey"
+      ]
     },
     {
       "id": "duna-marble-soap-tray",
@@ -1118,7 +2468,13 @@
       "manufacturerTitle": "Duna · Soap tray",
       "source": "https://sanycces.es/en/product/duna-marble-soap-tray/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_DUNA_ACCESSORIES_JABONERA.jpg",
-      "documents": [],
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/18c-tvNiYsh4VCqAqo86OA-lR0Z2UstRh/view",
+          "servedFromProductPage": true
+        }
+      ],
       "dimensions": "Ø 12 cm",
       "variants": [
         {
@@ -1154,6 +2510,14 @@
             "page": 10
           }
         }
+      ],
+      "materials": [
+        "Pierre naturelle"
+      ],
+      "finishes": [
+        "Marbre de Carrare",
+        "Marbre Marquina",
+        "Pierre Pietra Grey"
       ]
     },
     {
@@ -1164,7 +2528,19 @@
       "manufacturerTitle": "Mini · Basin",
       "source": "https://sanycces.es/en/product/mini/",
       "image": "https://sanycces.es/wp-content/uploads/2015/06/MINI-scaled.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/15uwv52n0uJ6ZlWtvat6bYQWcb2xmFCj1/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Céramique vitrifiée"
+      ],
+      "finishes": [
+        "Blanc brillant"
+      ]
     },
     {
       "id": "siena",
@@ -1174,7 +2550,27 @@
       "manufacturerTitle": "Siena · Shower tray",
       "source": "https://sanycces.es/en/product/siena/",
       "image": "https://sanycces.es/wp-content/uploads/2024/04/13U-DWPGI97Yq7qkuhO1g5lqbiB2pvmNL.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1-ayO56-pkUqRi4PIC7hGJf4OOV6Qow32/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Sanydur"
+      ],
+      "finishes": [
+        "Black RAL7021",
+        "Cocoa RAL 7006",
+        "Colormateria",
+        "Cream RAL1015",
+        "Grey RAL7036",
+        "Moka RAL1019",
+        "Print Surface",
+        "Sand RAL7032",
+        "White RAL9016"
+      ]
     },
     {
       "id": "bahia",
@@ -1184,17 +2580,55 @@
       "manufacturerTitle": "Bahía · Shower tray",
       "source": "https://sanycces.es/en/product/bahia/",
       "image": "https://sanycces.es/wp-content/uploads/2024/04/13MWn6b2vNwZhD8HVYoan1RFNSazB60NP.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1-_wOfHdd6lZE-hk2odoRfodxx2Q8wGCd/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Sanydur"
+      ],
+      "finishes": [
+        "Black RAL7021",
+        "Cocoa RAL 7006",
+        "Colormateria",
+        "Cream RAL1015",
+        "Grey RAL7036",
+        "Moka RAL1019",
+        "Print Surface",
+        "Sand RAL7032",
+        "White RAL9016"
+      ]
     },
     {
       "id": "loop-hook",
       "title": "Loop Hook · Hook for shower enclosure",
-      "collection": "Loop Hook",
+      "collection": "Loop · Loop K",
       "family": "Accessoires",
       "manufacturerTitle": "Loop Hook · Hook for shower enclosure",
       "source": "https://sanycces.es/en/product/loop-hook/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/1JJNMOeHE9u2jVoOziQY7IoH4oAmnSzcI.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1c8065mVRFeosC-BNCB1R71o19JzPFrPC/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Inox"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "fold-toilet_brush",
@@ -1204,17 +2638,40 @@
       "manufacturerTitle": "Fold · Toilet brush holder",
       "source": "https://sanycces.es/en/product/fold-toilet_brush/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_FOLD_ESCOBILLERO-1.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1UlJ3PQgj5T2Q5aw6LlJh03nPJBOQ_dhp/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Inox"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "cuadra-joy-2",
       "title": "Cuadra Joy · Cuadra soap tray",
       "collection": "Cuadra Joy",
-      "family": "Vasques",
+      "family": "Accessoires",
       "manufacturerTitle": "Cuadra Joy · Cuadra soap tray",
       "source": "https://sanycces.es/en/product/cuadra-joy-2/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-CUADRA_JOY_jabonera.jpg",
-      "documents": []
+      "documents": [],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria",
+        "Iroko wood"
+      ]
     },
     {
       "id": "circo-joy",
@@ -1224,7 +2681,14 @@
       "manufacturerTitle": "Circo Joy · Basin",
       "source": "https://sanycces.es/en/product/circo-joy/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-CIRCO_JOY_LAVABO_15.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria"
+      ]
     },
     {
       "id": "cuadra-joy",
@@ -1234,7 +2698,14 @@
       "manufacturerTitle": "Cuadra Joy · Basin",
       "source": "https://sanycces.es/en/product/cuadra-joy/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-CUADRA_JOY_11.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria"
+      ]
     },
     {
       "id": "isla-alta-isla-baja",
@@ -1244,7 +2715,21 @@
       "manufacturerTitle": "Isla alta | Isla baja · Side tables",
       "source": "https://sanycces.es/en/product/isla-alta-isla-baja/",
       "image": "https://sanycces.es/wp-content/uploads/2024/04/13zNwvsPyiAgbSppNuaAzcvW2O7ini8nl.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Chêne",
+        "Pierre naturelle"
+      ],
+      "finishes": [
+        "Marbre de Carrare",
+        "Grey",
+        "Marbre Marquina",
+        "Chêne",
+        "Pierre Pietra Grey",
+        "Vert sauge",
+        "Bleu acier",
+        "Terracotta"
+      ]
     },
     {
       "id": "murano",
@@ -1254,7 +2739,19 @@
       "manufacturerTitle": "Murano · Shelf and towel rail",
       "source": "https://sanycces.es/en/product/murano/",
       "image": "https://sanycces.es/wp-content/uploads/2024/04/14xcKWifFfHoNELHrjU3bkIwmZfzURMv_.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Aluminium"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "arc-floor-standing-rimless-flow-toilet",
@@ -1264,7 +2761,15 @@
       "manufacturerTitle": "Arc · Floor standing toilet",
       "source": "https://sanycces.es/en/product/arc-floor-standing-rimless-flow-toilet/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/18IOnFmI3fPSd2_5shPEL0VmrDSrautD1.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Céramique vitrifiée"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Noir mat",
+        "Blanc brillant"
+      ]
     },
     {
       "id": "arc-bidet",
@@ -1274,12 +2779,20 @@
       "manufacturerTitle": "Arc · Floor standing bidet",
       "source": "https://sanycces.es/en/product/arc-bidet/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/18Hc_jLg6KZW9DhmaiYqCzk3EgsNwsLdM.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Céramique vitrifiée"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Noir mat",
+        "Blanc brillant"
+      ]
     },
     {
       "id": "arc-compact-wall-hung-toilet",
       "title": "Arc Compact · WC suspendu",
-      "collection": "Arc Compact",
+      "collection": "Arc",
       "family": "WC et bidets",
       "manufacturerTitle": "Arc Compact · Wall hung toilet",
       "source": "https://sanycces.es/en/product/arc-compact-wall-hung-toilet/",
@@ -1329,6 +2842,14 @@
             "page": 22
           }
         }
+      ],
+      "materials": [
+        "Céramique vitrifiée"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Noir mat",
+        "Blanc brillant"
       ]
     },
     {
@@ -1339,7 +2860,17 @@
       "manufacturerTitle": "Arc · Wall hung toilet",
       "source": "https://sanycces.es/en/product/arc-pack-rimless-wall-hung-toilet/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/18HLmoEUONADehRb06tuZBYGsUMDvDghw.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Céramique vitrifiée"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Gris mat",
+        "Noir mat",
+        "Sabbia matt",
+        "Blanc brillant"
+      ]
     },
     {
       "id": "cima",
@@ -1349,7 +2880,19 @@
       "manufacturerTitle": "Cima · Puff seat",
       "source": "https://sanycces.es/en/product/cima/",
       "image": "https://sanycces.es/wp-content/uploads/2024/04/13y5F5r-bxWswVqdVUgDb5lgJyGZ7f7Va.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/140RCkLWswJGwT7064h73Q3jZffPmSN-p/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "finishes": [
+        "Grey textile",
+        "Sage green textile",
+        "Steel blue textile",
+        "Terracotta textile"
+      ]
     },
     {
       "id": "arc-wall-hung-bidet",
@@ -1359,7 +2902,23 @@
       "manufacturerTitle": "Arc · Wall hung bidet",
       "source": "https://sanycces.es/en/product/arc-wall-hung-bidet/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/18H9T4nDlwMcWiPvtTComsY3SaikOVHeQ.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/10eNaOZ1P8UoctOOdWAaTFFxuXVF8qcV3/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Céramique vitrifiée"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Gris mat",
+        "Noir mat",
+        "Sabbia matt",
+        "Blanc brillant"
+      ]
     },
     {
       "id": "quarc-pack-rimless-wall-hung-toilet",
@@ -1369,7 +2928,21 @@
       "manufacturerTitle": "Quarc · Wall hung toilet",
       "source": "https://sanycces.es/en/product/quarc-pack-rimless-wall-hung-toilet/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/18LRcd4ic14-nxS4QXDVT3qBejcRtWfDS.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/10n_NBkm-G5aOgax23tRTn81yEtBbnHFs/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Céramique vitrifiée"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Noir mat",
+        "Blanc brillant"
+      ]
     },
     {
       "id": "quarc-close-coupled-toilet",
@@ -1379,7 +2952,21 @@
       "manufacturerTitle": "Quarc · Close coupled toilet",
       "source": "https://sanycces.es/en/product/quarc-close-coupled-toilet/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/QUARC-INIODORO-CON-CISTERNA.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/11YeWD9zFubdZq8a5O3Uobi_uFnPjE_FG/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Céramique vitrifiée"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Noir mat",
+        "Blanc brillant"
+      ]
     },
     {
       "id": "quarc-floor-standing-toilet",
@@ -1389,7 +2976,21 @@
       "manufacturerTitle": "Quarc · Floor standing toilet",
       "source": "https://sanycces.es/en/product/quarc-floor-standing-toilet/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/18KydZignYlfE1nNY5jarjnwu8NL2G9-Y.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/11Nt7g6antMgQxTER4bNTVPfQoMfstf5S/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Céramique vitrifiée"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Noir mat",
+        "Blanc brillant"
+      ]
     },
     {
       "id": "quarc-wall-hung-bidet",
@@ -1399,7 +3000,21 @@
       "manufacturerTitle": "Quarc · Wall hung bidet",
       "source": "https://sanycces.es/en/product/quarc-wall-hung-bidet/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/18LPryDWF0qs2u03WFi7S51qI2nV6Glen.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/10iZ5t7rfcMWpBzL99muieY1UX7v64T3C/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Céramique vitrifiée"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Noir mat",
+        "Blanc brillant"
+      ]
     },
     {
       "id": "quarc-bidet",
@@ -1409,7 +3024,21 @@
       "manufacturerTitle": "Quarc · Floor standing bidet",
       "source": "https://sanycces.es/en/product/quarc-bidet/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/18K5dIqxlwABTwIsIjzxQQO0fjeoQobDq.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/10l94Zv-tNo0sDGB13DZMIDFJrhKHLKNI/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Céramique vitrifiée"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Noir mat",
+        "Blanc brillant"
+      ]
     },
     {
       "id": "trento",
@@ -1419,7 +3048,21 @@
       "manufacturerTitle": "Trento · Bathtub",
       "source": "https://sanycces.es/en/product/trento/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/BN_TRENTO-vertical_sanydur.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1BfD1c45cDmszw2zHqZPlp-Yk8bldRVVt/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Acrylique sanitaire"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria",
+        "Blanc brillant"
+      ]
     },
     {
       "id": "bathtub_rondo",
@@ -1429,7 +3072,21 @@
       "manufacturerTitle": "Rondo · Bathtub",
       "source": "https://sanycces.es/en/product/bathtub_rondo/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/BN_RONDO-mate-CMA.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1DRmDenKBZLQWmjYoSuv-sDt69qivHO9j/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria",
+        "Blanc brillant"
+      ]
     },
     {
       "id": "cubo-wall-shower-outlet",
@@ -1439,7 +3096,20 @@
       "manufacturerTitle": "Cubo · Wall shower outlet",
       "source": "https://sanycces.es/en/product/cubo-wall-shower-outlet/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17e-4ScYF71MeQLPQ_Gk9Ylt73yuEx2XY.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/17BR7ks9ueCelCBSmVHRUn-3BfIPtOD7D/view?usp=drive_link",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "cubo-hand-shower-fixed-wall-support-with-water-outlet",
@@ -1449,7 +3119,20 @@
       "manufacturerTitle": "Cubo · hand shower fixed wall support with water outlet",
       "source": "https://sanycces.es/en/product/cubo-hand-shower-fixed-wall-support-with-water-outlet/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17fIPgGLVgFEE0mnNTyZIgklAly7T1iUn.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1uJq2LBmOR8gF7UrMldwBL8e5qn9E-iGO/view?usp=drive_link",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "cubo-hand-shower-fixed-wall-support-2",
@@ -1459,7 +3142,20 @@
       "manufacturerTitle": "Cubo · Hand shower fixed wall support",
       "source": "https://sanycces.es/en/product/cubo-hand-shower-fixed-wall-support-2/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17hAT4UG7YgVPZuSEfwuUMHOQf7DHD5Rc.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1kFTcBJjeELkhdkaUEkkpsI5SXrHwLHy1/view?usp=drive_link",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "cubo-hand-shower-fixed-wall-support",
@@ -1469,7 +3165,20 @@
       "manufacturerTitle": "Cubo · Hand shower fixed wall support",
       "source": "https://sanycces.es/en/product/cubo-hand-shower-fixed-wall-support/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17hyDr4BhCVgs10Qgen-KsnVxQcAciKH1.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1Y1cCTIvnbCtzPwrSRmVWZp46PkpbdCra/view?usp=drive_link",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "cubo-sliding-shower-bar",
@@ -1479,7 +3188,20 @@
       "manufacturerTitle": "Cubo · Sliding shower bar",
       "source": "https://sanycces.es/en/product/cubo-sliding-shower-bar/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17j3aH7ml0NFNshubt9ixZtq84jjBaFaH.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1KKe_XNUhfqLGLK5ejnxWYmc68ixVHDL6/view?usp=drive_link",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "cubo-hand-shower",
@@ -1489,7 +3211,20 @@
       "manufacturerTitle": "Cubo · Hand shower",
       "source": "https://sanycces.es/en/product/cubo-hand-shower/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17iMv5fZDM2NSYVxz-ImZYzIw1SHh99da.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1V4pKahDBM6X7dGpEXMZ8Jo_45N-6pO4h/view?usp=drive_link",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "cubo-wall-shower-arm",
@@ -1499,7 +3234,20 @@
       "manufacturerTitle": "Cubo · Wall shower arm",
       "source": "https://sanycces.es/en/product/cubo-wall-shower-arm/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17YrofD30u9ahswDIg2GOYLoZfIg53VVa.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1bbLq0rQe8Cs78LuvHkhPnvX2TkSCJ9FN/view?usp=drive_link",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "cubo-ceiling-shower-arm",
@@ -1509,7 +3257,14 @@
       "manufacturerTitle": "Cubo · Ceiling shower arm",
       "source": "https://sanycces.es/en/product/cubo-ceiling-shower-arm/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17YcAzk1MDwbINkB3FvU61m86jJhU3hRA.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "cubo-shower-head",
@@ -1519,7 +3274,14 @@
       "manufacturerTitle": "Cubo · Shower head",
       "source": "https://sanycces.es/en/product/cubo-shower-head/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17Zmb0ORKdUOJcTWd9iUWcSGvXWe-5nox.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "cubo-wall-mounted-shower-thermostatic-mixer-1-2-3-ways",
@@ -1529,7 +3291,14 @@
       "manufacturerTitle": "Cubo · Wall-mounted shower thermostatic mixer 1-2-3 ways",
       "source": "https://sanycces.es/en/product/cubo-wall-mounted-shower-thermostatic-mixer-1-2-3-ways/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17_pWUFyj6LmFAkxahjQrXAEf55RmCHjN.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "cubo-wall-mounted-shower-mixer-2-ways",
@@ -1539,7 +3308,14 @@
       "manufacturerTitle": "Cubo · Wall-mounted shower mixer 2 ways",
       "source": "https://sanycces.es/en/product/cubo-wall-mounted-shower-mixer-2-ways/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17apbXL7Z7emNiA1mHhGxDI6PVYXTXJ77.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "cubo-wall-mounted-shower-mixer-1-way",
@@ -1549,7 +3325,14 @@
       "manufacturerTitle": "Cubo · wall-mounted shower mixer 1 way",
       "source": "https://sanycces.es/en/product/cubo-wall-mounted-shower-mixer-1-way/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17b7KyM3Sk5byTxxO_Q8xpFEVh3EfpTkk.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "cubo-thermostatic-shower-column",
@@ -1559,7 +3342,14 @@
       "manufacturerTitle": "Cubo · thermostatic shower column",
       "source": "https://sanycces.es/en/product/cubo-thermostatic-shower-column/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17bLkZv7UOAN9YvtfIO3EAP-AKoEWCq6V.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "strato",
@@ -1569,7 +3359,21 @@
       "manufacturerTitle": "Strato · Shower tray",
       "source": "https://sanycces.es/en/product/strato/",
       "image": "https://sanycces.es/wp-content/uploads/2024/04/13hgOeyu0GyvFDnIn19_fbbUq9NkpgjPp.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Sanydur"
+      ],
+      "finishes": [
+        "Black RAL7021",
+        "Cocoa RAL 7006",
+        "Colormateria",
+        "Cream RAL1015",
+        "Grey RAL7036",
+        "Moka RAL1019",
+        "Print Surface",
+        "Sand RAL7032",
+        "White RAL9016"
+      ]
     },
     {
       "id": "cubo-exposed-bath-shower-mixer",
@@ -1579,7 +3383,14 @@
       "manufacturerTitle": "Cubo · Exposed bath-shower mixer",
       "source": "https://sanycces.es/en/product/cubo-exposed-bath-shower-mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17X4RgmmhY7xe4uJDmqU-98zIZ3Pz3gU8.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "pool-toilet-paper-holder",
@@ -1589,7 +3400,14 @@
       "manufacturerTitle": "Pool · Toilet paper holder",
       "source": "https://sanycces.es/en/product/pool-toilet-paper-holder/",
       "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES-accesorios-Pool_portarrollo_7.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Inox"
+      ],
+      "finishes": [
+        "NB Nickel brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "cubo-deck-mounted-double-handle-mixer-for-bathtub",
@@ -1599,7 +3417,14 @@
       "manufacturerTitle": "Cubo · Deck mounted double handle mixer for bathtub",
       "source": "https://sanycces.es/en/product/cubo-deck-mounted-double-handle-mixer-for-bathtub/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17TegzV0iF3P1JoU5MOodAoprmtSq8ee_.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "cubo-freestanding-faucet",
@@ -1609,7 +3434,14 @@
       "manufacturerTitle": "Cubo · freestanding faucet",
       "source": "https://sanycces.es/en/product/cubo-freestanding-faucet/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17UmsOc6-ljtwjs2a-WFNUkWgOZ4PHxzf.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "cubo-freestanding-basin-mixer",
@@ -1619,7 +3451,14 @@
       "manufacturerTitle": "Cubo · Freestanding basin mixer",
       "source": "https://sanycces.es/en/product/cubo-freestanding-basin-mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17VP7AwvWKlhGluvQ5MP-qvz-oX9uvMrL.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "cubo-wall-mounted-basin-mixer",
@@ -1629,7 +3468,14 @@
       "manufacturerTitle": "Cubo · Wall-mounted basin mixer",
       "source": "https://sanycces.es/en/product/cubo-wall-mounted-basin-mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17Vc8TkIzbcJcFN2GpgdPPCZ2NrHXotCR.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "cubo-bidet-mixer",
@@ -1639,7 +3485,14 @@
       "manufacturerTitle": "Cubo · Bidet mixer",
       "source": "https://sanycces.es/en/product/cubo-bidet-mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17NvLSsVojqCzJAbNgEk-GAfwr2pN0qbf.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "cubo-basin-mixer",
@@ -1649,7 +3502,14 @@
       "manufacturerTitle": "Cubo · Basin mixer",
       "source": "https://sanycces.es/en/product/cubo-basin-mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17QX_mC9lk3aX5jNNp1z-BMZaL8fsOFaL.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "catania",
@@ -1659,7 +3519,15 @@
       "manufacturerTitle": "Catania · Basin",
       "source": "https://sanycces.es/en/product/catania/",
       "image": "https://sanycces.es/wp-content/uploads/2018/03/CATANIA-3.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Céramique vitrifiée"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Noir mat",
+        "Blanc brillant"
+      ]
     },
     {
       "id": "cubo-high-basin-mixer",
@@ -1669,7 +3537,14 @@
       "manufacturerTitle": "Cubo · High basin mixer",
       "source": "https://sanycces.es/en/product/cubo-high-basin-mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17Pj1Hjk2rKAypg1FfwyjPP1UMmCP-9wZ.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "dedal-7",
@@ -1679,7 +3554,16 @@
       "manufacturerTitle": "Dedal · freestanding faucet",
       "source": "https://sanycces.es/en/product/dedal-7/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17zepPx7dpmYE2iBkDevCTXyhTuFqaYL5.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "rondo-2",
@@ -1689,7 +3573,14 @@
       "manufacturerTitle": "Rondo · Basin",
       "source": "https://sanycces.es/en/product/rondo-2/",
       "image": "https://sanycces.es/wp-content/uploads/2018/03/RONDO-2.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria"
+      ]
     },
     {
       "id": "bol",
@@ -1699,7 +3590,14 @@
       "manufacturerTitle": "Bol · Basin",
       "source": "https://sanycces.es/en/product/bol/",
       "image": "https://sanycces.es/wp-content/uploads/2018/03/bol-4.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria"
+      ]
     },
     {
       "id": "cardiff-muro",
@@ -1709,17 +3607,34 @@
       "manufacturerTitle": "Cardiff Muro · Basin",
       "source": "https://sanycces.es/en/product/cardiff-muro/",
       "image": "https://sanycces.es/wp-content/uploads/2018/03/LV_CARDIF-3.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat"
+      ]
     },
     {
       "id": "loop-wall-mounted-mixer",
       "title": "Loop · mitigeur mural de lavabo",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · Wall-mounted basin mixer",
       "source": "https://sanycces.es/en/product/loop-wall-mounted-mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2026/03/SANYCCES_LOOP_MEN001SCR.png",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "cork",
@@ -1729,27 +3644,51 @@
       "manufacturerTitle": "Cork · Basin",
       "source": "https://sanycces.es/en/product/cork/",
       "image": "https://sanycces.es/wp-content/uploads/2018/03/CORK.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria"
+      ]
     },
     {
       "id": "loop-basin-mixer",
       "title": "Loop · mitigeur de lavabo",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · Basin mixer",
       "source": "https://sanycces.es/en/product/loop-basin-mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/16dNv8HtzNflwAySEG1oFkGt59VUOifG0.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "black-matt-silicone-shower-hose",
       "title": "Loop · Flexible hose",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop · Flexible hose",
       "source": "https://sanycces.es/en/product/black-matt-silicone-shower-hose/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/1726wZYqM0iGJAxRiqzLdsJ-9UqqZCCb6.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat"
+      ]
     },
     {
       "id": "kaliya",
@@ -1759,7 +3698,25 @@
       "manufacturerTitle": "Kaliya · Basin",
       "source": "https://sanycces.es/en/product/kaliya/",
       "image": "https://sanycces.es/wp-content/uploads/2018/03/KALIYA.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1A1Ndkb4eudy6ytH-JKnpwdj6bjK9GMjP/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria"
+      ],
+      "dimensions": "50 × 38 × 57 cm",
+      "installation": "Murale",
+      "observations": [
+        "Perçage pour robinetterie proposé par le configurateur fabricant ; référence et supplément non vérifiés."
+      ]
     },
     {
       "id": "cover",
@@ -1769,17 +3726,43 @@
       "manufacturerTitle": "Cover · Shower tray",
       "source": "https://sanycces.es/en/product/cover/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/PLATO-COVER_HOLE.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1-qNlYnw5T3yzhQ2JJRol_KdET49C7J-X/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Sanydur"
+      ],
+      "finishes": [
+        "Black RAL7021",
+        "Cocoa RAL 7006",
+        "Colormateria",
+        "Cream RAL1015",
+        "Grey RAL7036",
+        "Moka RAL1019",
+        "Print Surface",
+        "Sand RAL7032",
+        "White RAL9016"
+      ]
     },
     {
       "id": "sanybox-wall-mounted-shower-mixer-1-way",
       "title": "Sanybox · Concealed body for shower mixer 1 way",
-      "collection": "Sanybox",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Sanybox · Concealed body for shower mixer 1 way",
       "source": "https://sanycces.es/en/product/sanybox-wall-mounted-shower-mixer-1-way/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/ME1000.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1hMCL9F-HE347oLHq4ADe3vcwnspRFcQQ/view",
+          "servedFromProductPage": true
+        }
+      ]
     },
     {
       "id": "serena",
@@ -1789,17 +3772,46 @@
       "manufacturerTitle": "Serena · Bathtub",
       "source": "https://sanycces.es/en/product/serena/",
       "image": "https://sanycces.es/wp-content/uploads/2017/04/serena-portada.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1CBUtz03cvI7Ns-WkRzrWtu05FdveDKrK/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Acrylique sanitaire"
+      ],
+      "finishes": [
+        "Blanc brillant"
+      ]
     },
     {
       "id": "loop-pop-hand-shower",
       "title": "Loop Pop · douchette",
-      "collection": "Loop Pop",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Loop Pop · Hand shower",
       "source": "https://sanycces.es/en/product/loop-pop-hand-shower/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_LOOP-POP_TEL003.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/176YGXZaIGOwgke-MhvXALxXocYNJPTWj/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "vortex-wall-mounted-toilet",
@@ -1809,7 +3821,21 @@
       "manufacturerTitle": "Franc · Wall-hung toilet",
       "source": "https://sanycces.es/en/product/vortex-wall-mounted-toilet/",
       "image": "https://sanycces.es/wp-content/uploads/2025/09/FRANC-WC-WM.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/14kknGbDrMvFf469qtFssJsyyYPrc4LBn/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Céramique vitrifiée"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Noir mat",
+        "Blanc brillant"
+      ]
     },
     {
       "id": "fold-shelf",
@@ -1819,7 +3845,25 @@
       "manufacturerTitle": "Fold · Shelf",
       "source": "https://sanycces.es/en/product/fold-shelf/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/1GTZTcaOt6d-fuW7r7L_RsnUhMDpH_-_C.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1UWK87UU7f6nyNXpOwEHzVZrsNWv8yIOM/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Inox"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "fold-corner-shelf",
@@ -1829,7 +3873,25 @@
       "manufacturerTitle": "Fold · Corner shelf",
       "source": "https://sanycces.es/en/product/fold-corner-shelf/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/1FSNGjdEEfaTY7IqrdtazbPnecMcm-pNw.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1U_msx1lkeOatKMzpEQ3A1W6Yq0M9klv6/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Inox"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "bali",
@@ -1839,17 +3901,35 @@
       "manufacturerTitle": "Bali · Bathtub",
       "source": "https://sanycces.es/en/product/bali/",
       "image": "https://sanycces.es/wp-content/uploads/2017/04/BALI_2.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1ByMQ6RfJCe6GNzjFKkco8YAEB058RL5C/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Acrylique sanitaire"
+      ],
+      "finishes": [
+        "Blanc brillant"
+      ]
     },
     {
       "id": "sanybox-multi-position-wall-mounted-thermostatic-shower-mixer",
       "title": "Sanybox · Multi-position wall-mounted thermostatic shower mixer",
-      "collection": "Sanybox",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Sanybox · Multi-position wall-mounted thermostatic shower mixer",
       "source": "https://sanycces.es/en/product/sanybox-multi-position-wall-mounted-thermostatic-shower-mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2026/07/TEHV000-1.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1VD8Q8ox57HUMAaOo2i3TAyU0nA_jA2Dg/view",
+          "servedFromProductPage": true
+        }
+      ]
     },
     {
       "id": "franc-wall-hung-bidet",
@@ -1859,7 +3939,21 @@
       "manufacturerTitle": "Franc · Wall hung bidet",
       "source": "https://sanycces.es/en/product/franc-wall-hung-bidet/",
       "image": "https://sanycces.es/wp-content/uploads/2025/09/FRANC-BT-WG.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1b_sNkVXidxRCNQpfGMWFteFkpyXGmk0w/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Céramique vitrifiée"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Noir mat",
+        "Blanc brillant"
+      ]
     },
     {
       "id": "cube",
@@ -1869,7 +3963,19 @@
       "manufacturerTitle": "Cube · Bathtub",
       "source": "https://sanycces.es/en/product/cube/",
       "image": "https://sanycces.es/wp-content/uploads/2017/04/CUBE-PORTADA.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1C17nDOK_QJ7XemVJhOYKbZYVYOirtqck/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Acrylique sanitaire"
+      ],
+      "finishes": [
+        "Blanc brillant"
+      ]
     },
     {
       "id": "arc-7",
@@ -1879,7 +3985,19 @@
       "manufacturerTitle": "Arc · Urinal separator",
       "source": "https://sanycces.es/en/product/arc-7/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/18GN59IwiBP6UWnyoPCmZm3tHR2Ve3oxR.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/10iVSa-xtcWerW_D2ujHv9hrxuDUK679b/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Céramique vitrifiée"
+      ],
+      "finishes": [
+        "Blanc brillant"
+      ]
     },
     {
       "id": "noa_bathtub",
@@ -1889,7 +4007,604 @@
       "manufacturerTitle": "Noa · Bathtub",
       "source": "https://sanycces.es/en/product/noa_bathtub/",
       "image": "https://sanycces.es/wp-content/uploads/2017/04/Banyera_noa_encastrada.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1DQDOK6lQxgMm_fioztgzQFdH8FbsVsLt/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Acrylique sanitaire"
+      ],
+      "finishes": [
+        "Blanc brillant"
+      ],
+      "dimensions": "Ø 160, 180 ou 190 cm",
+      "installation": "Encastrée",
+      "choiceAxes": [
+        "Diamètre",
+        "Tablier",
+        "Hydromassage"
+      ],
+      "variants": [
+        {
+          "ref": "BN155D160",
+          "finish": "Blanc brillant",
+          "price": 1881,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 160 cm",
+            "Sans tablier",
+            "Sans hydromassage"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D180",
+          "finish": "Blanc brillant",
+          "price": 2195,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 180 cm",
+            "Sans tablier",
+            "Sans hydromassage"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D190",
+          "finish": "Blanc brillant",
+          "price": 2508,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 190 cm",
+            "Sans tablier",
+            "Sans hydromassage"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D160FD",
+          "finish": "Blanc brillant",
+          "price": 3775,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 160 cm",
+            "Avec tablier",
+            "Sans hydromassage"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D180FD",
+          "finish": "Blanc brillant",
+          "price": 4450,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 180 cm",
+            "Avec tablier",
+            "Sans hydromassage"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D190FD",
+          "finish": "Blanc brillant",
+          "price": 4714,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 190 cm",
+            "Avec tablier",
+            "Sans hydromassage"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D160B",
+          "finish": "Blanc brillant",
+          "price": 2864,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 160 cm",
+            "Sans tablier",
+            "Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D180B",
+          "finish": "Blanc brillant",
+          "price": 3497,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 180 cm",
+            "Sans tablier",
+            "Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D190B",
+          "finish": "Blanc brillant",
+          "price": 3762,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 190 cm",
+            "Sans tablier",
+            "Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D160BF",
+          "finish": "Blanc brillant",
+          "price": 3971,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 160 cm",
+            "Avec tablier",
+            "Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D180BF",
+          "finish": "Blanc brillant",
+          "price": 4598,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 180 cm",
+            "Avec tablier",
+            "Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D190BF",
+          "finish": "Blanc brillant",
+          "price": 5240,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 190 cm",
+            "Avec tablier",
+            "Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D160TT",
+          "finish": "Blanc brillant",
+          "price": 3971,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 160 cm",
+            "Sans tablier",
+            "T Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D180TT",
+          "finish": "Blanc brillant",
+          "price": 4389,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 180 cm",
+            "Sans tablier",
+            "T Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D190TT",
+          "finish": "Blanc brillant",
+          "price": 4953,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 190 cm",
+            "Sans tablier",
+            "T Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D160TTF",
+          "finish": "Blanc brillant",
+          "price": 5330,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 160 cm",
+            "Avec tablier",
+            "T Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D180TTF",
+          "finish": "Blanc brillant",
+          "price": 5643,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 180 cm",
+            "Avec tablier",
+            "T Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D190TTF",
+          "finish": "Blanc brillant",
+          "price": 6166,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 190 cm",
+            "Avec tablier",
+            "T Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D160BW",
+          "finish": "Blanc brillant",
+          "price": 4180,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 160 cm",
+            "Sans tablier",
+            "B Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D180BW",
+          "finish": "Blanc brillant",
+          "price": 4640,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 180 cm",
+            "Sans tablier",
+            "B Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D190BW",
+          "finish": "Blanc brillant",
+          "price": 5141,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 190 cm",
+            "Sans tablier",
+            "B Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D160BWF",
+          "finish": "Blanc brillant",
+          "price": 5455,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 160 cm",
+            "Avec tablier",
+            "B Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D180BWF",
+          "finish": "Blanc brillant",
+          "price": 5768,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 180 cm",
+            "Avec tablier",
+            "B Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D190BWF",
+          "finish": "Blanc brillant",
+          "price": 6395,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 190 cm",
+            "Avec tablier",
+            "B Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D160DS",
+          "finish": "Blanc brillant",
+          "price": 5267,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 160 cm",
+            "Sans tablier",
+            "DS Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D180DS",
+          "finish": "Blanc brillant",
+          "price": 5894,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 180 cm",
+            "Sans tablier",
+            "DS Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D190DS",
+          "finish": "Blanc brillant",
+          "price": 6395,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 190 cm",
+            "Sans tablier",
+            "DS Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D160DSF",
+          "finish": "Blanc brillant",
+          "price": 6521,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 160 cm",
+            "Avec tablier",
+            "DS Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D180DSF",
+          "finish": "Blanc brillant",
+          "price": 7148,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 180 cm",
+            "Avec tablier",
+            "DS Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D190DSF",
+          "finish": "Blanc brillant",
+          "price": 7920,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 190 cm",
+            "Avec tablier",
+            "DS Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D160E",
+          "finish": "Blanc brillant",
+          "price": 7022,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 160 cm",
+            "Sans tablier",
+            "Elegance"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D180E",
+          "finish": "Blanc brillant",
+          "price": 7384,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 180 cm",
+            "Sans tablier",
+            "Elegance"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D190E",
+          "finish": "Blanc brillant",
+          "price": 8052,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 190 cm",
+            "Sans tablier",
+            "Elegance"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D160EF",
+          "finish": "Blanc brillant",
+          "price": 8276,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 160 cm",
+            "Avec tablier",
+            "Elegance"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D180EF",
+          "finish": "Blanc brillant",
+          "price": 8903,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 180 cm",
+            "Avec tablier",
+            "Elegance"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        },
+        {
+          "ref": "BN155D190EF",
+          "finish": "Blanc brillant",
+          "price": 9233,
+          "currency": "EUR",
+          "taxBasis": "unconfirmed",
+          "options": [
+            "Ø 190 cm",
+            "Avec tablier",
+            "Elegance"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 80
+          }
+        }
+      ]
     },
     {
       "id": "fold-towel-rail",
@@ -1899,7 +4614,25 @@
       "manufacturerTitle": "Fold · Towel rail",
       "source": "https://sanycces.es/en/product/fold-towel-rail/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/1H4EkrH-Qu7CjG4s09rn8VEi7116AzBQ2.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1URLVCm6VMNiIk1lhHvyoL1SwtRC5U38J/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Inox"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "arc-6",
@@ -1909,7 +4642,19 @@
       "manufacturerTitle": "Arc · Urinal",
       "source": "https://sanycces.es/en/product/arc-6/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/18Gs0i3xvw4OUraAXFvyVr1GPhxGppSA9.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/10f5mGZS2cVCoITa3ZLvVqg4hu99v07S3/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Céramique vitrifiée"
+      ],
+      "finishes": [
+        "Blanc brillant"
+      ]
     },
     {
       "id": "cubo-basin-angle-valve",
@@ -1919,7 +4664,20 @@
       "manufacturerTitle": "Cubo · Basin angle valve 3/8″",
       "source": "https://sanycces.es/en/product/cubo-basin-angle-valve/",
       "image": "https://sanycces.es/wp-content/uploads/2025/07/SANYCCES_CUBO_TOL0022CR.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://sanycces.es/wp-content/uploads/2025/07/FT_TOL002-CUBO-LLAVE-DE-PASO-LAVABO-0425-02.pdf",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "arc-close-coupled-toilet",
@@ -1929,7 +4687,21 @@
       "manufacturerTitle": "Arc · Close coupled toilet",
       "source": "https://sanycces.es/en/product/arc-close-coupled-toilet/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/ARC-INIODORO-CON-CISTERNA.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1gh4aWX2xx_gDkg90Yu7zX7PIf9T55ZUb/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Céramique vitrifiée"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Noir mat",
+        "Blanc brillant"
+      ]
     },
     {
       "id": "rust",
@@ -1939,7 +4711,20 @@
       "manufacturerTitle": "Rust · Bathtub",
       "source": "https://sanycces.es/en/product/rust/",
       "image": "https://sanycces.es/wp-content/uploads/2018/02/RUST-1-1.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1DmegdvhjegK87fsCbp4TvtIzxOB8q-uS/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Sanydur"
+      ],
+      "finishes": [
+        "Colormateria",
+        "Blanc mat"
+      ]
     },
     {
       "id": "curve",
@@ -1949,7 +4734,16 @@
       "manufacturerTitle": "Curve · Kitchen mixer",
       "source": "https://sanycces.es/en/product/curve/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/18C4ZB2fMRdJi_XirerYC-JwmfOeM0byF.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1DiQMdrJ74Zg0MUWlocAxY6PWVXvu4KM9/view?usp=drive_link",
+          "servedFromProductPage": true
+        }
+      ],
+      "finishes": [
+        "CR Chromé"
+      ]
     },
     {
       "id": "fold-toilet-paper-holder",
@@ -1959,7 +4753,25 @@
       "manufacturerTitle": "Fold · Toilet paper holder",
       "source": "https://sanycces.es/en/product/fold-toilet-paper-holder/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/1HWkL0ESrbWq357TkbVDD3YH__kipMaWd.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1UdOgXdNb232OZ2-YX4qFiHAG3m7adH44/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Inox"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "single-combi-door-shower-enclosure",
@@ -1969,7 +4781,34 @@
       "manufacturerTitle": "Single · Combi-door",
       "source": "https://sanycces.es/en/product/single-combi-door-shower-enclosure/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/SINGLE-PUERTA-COMBI.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/15j7r0XvICb0fmEFDEBJGtuhKLvqccJeO/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Aluminium",
+        "Verre trempé"
+      ],
+      "finishes": [
+        "Decor",
+        "Ice Fume",
+        "Ice Coffee",
+        "BG Doré brossé",
+        "BM Noir mat",
+        "Transparent",
+        "Coffee",
+        "CR Chromé",
+        "Ice",
+        "Fumé",
+        "MG Metal gun",
+        "Miroir",
+        "NB Nickel brossé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "single-swing-door-shower-enclosure",
@@ -1979,7 +4818,34 @@
       "manufacturerTitle": "Single · Swing door",
       "source": "https://sanycces.es/en/product/single-swing-door-shower-enclosure/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/MP920_SINGLE-PUERTA-ABATIBLE.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/15j7r0XvICb0fmEFDEBJGtuhKLvqccJeO/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Aluminium",
+        "Verre trempé"
+      ],
+      "finishes": [
+        "Decor",
+        "Ice Fume",
+        "Ice Coffee",
+        "BG Doré brossé",
+        "BM Noir mat",
+        "Transparent",
+        "Coffee",
+        "CR Chromé",
+        "Fumé",
+        "Ice",
+        "MG Metal gun",
+        "Miroir",
+        "NB Nickel brossé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "single-side-panel-for-a-shower-door",
@@ -1989,7 +4855,29 @@
       "manufacturerTitle": "Single · Side panel",
       "source": "https://sanycces.es/en/product/single-side-panel-for-a-shower-door/",
       "image": "https://sanycces.es/wp-content/uploads/2026/06/MP920L-V2.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Aluminium",
+        "Verre trempé"
+      ],
+      "finishes": [
+        "Decor",
+        "Ice Fume",
+        "Ice Coffee",
+        "BG Doré brossé",
+        "BM Noir mat",
+        "Transparent",
+        "Coffee",
+        "CR Chromé",
+        "Flute",
+        "Fumé",
+        "Ice",
+        "MG Metal gun",
+        "Miroir",
+        "NB Nickel brossé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "style-sliding-door",
@@ -1999,7 +4887,16 @@
       "manufacturerTitle": "Style · Sliding door",
       "source": "https://sanycces.es/en/product/style-sliding-door/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/MP100.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Aluminium",
+        "Verre trempé"
+      ],
+      "finishes": [
+        "Transparent",
+        "MG Metal gun",
+        "NB Nickel brossé"
+      ]
     },
     {
       "id": "slim-pivot-door",
@@ -2009,7 +4906,26 @@
       "manufacturerTitle": "Slim · Pivot door",
       "source": "https://sanycces.es/en/product/slim-pivot-door/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/SLIM-PIVOTANTE-RM.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Aluminium",
+        "Verre trempé"
+      ],
+      "finishes": [
+        "Ice Fume",
+        "Ice Coffee",
+        "BG Doré brossé",
+        "BM Noir mat",
+        "Transparent",
+        "Coffee",
+        "CR Chromé",
+        "Ice",
+        "Fumé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "dedal-basin-mixer",
@@ -2019,7 +4935,16 @@
       "manufacturerTitle": "Dedal · Basin mixer",
       "source": "https://sanycces.es/en/product/dedal-basin-mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/180wnmfalWtdpTJEqOmj34lEV1IAx4-PI.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "single-shower-enclosure-for-bathtubs",
@@ -2029,7 +4954,29 @@
       "manufacturerTitle": "Single · Bathtub panel",
       "source": "https://sanycces.es/en/product/single-shower-enclosure-for-bathtubs/",
       "image": "https://sanycces.es/wp-content/uploads/2024/04/13opp7zl-g1xCpwPoxVMo6ua0EqAz5HBS.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Aluminium",
+        "Verre trempé"
+      ],
+      "finishes": [
+        "Decor",
+        "Ice Fume",
+        "Ice Coffee",
+        "BG Doré brossé",
+        "BM Noir mat",
+        "Transparent",
+        "Coffee",
+        "CR Chromé",
+        "Ice",
+        "Flute",
+        "Fumé",
+        "MG Metal gun",
+        "Miroir",
+        "NB Nickel brossé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "single-central-swing-door",
@@ -2039,7 +4986,28 @@
       "manufacturerTitle": "Single · Central swing door",
       "source": "https://sanycces.es/en/product/single-central-swing-door/",
       "image": "https://sanycces.es/wp-content/uploads/2026/07/SINGLE-PUERTA-ABATIBLE-CENTRAL.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Aluminium",
+        "Verre trempé"
+      ],
+      "finishes": [
+        "Decor",
+        "Ice Fume",
+        "Ice Coffee",
+        "BG Doré brossé",
+        "BM Noir mat",
+        "Transparent",
+        "Coffee",
+        "CR Chromé",
+        "Fumé",
+        "Ice",
+        "MG Metal gun",
+        "Miroir",
+        "NB Nickel brossé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "double-swing-door-with-fixed-panels",
@@ -2049,7 +5017,28 @@
       "manufacturerTitle": "Single · Double central swing",
       "source": "https://sanycces.es/en/product/double-swing-door-with-fixed-panels/",
       "image": "https://sanycces.es/wp-content/uploads/2026/07/SINGLE-DOBLE-PUERTA-CENTRAL.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Aluminium",
+        "Verre trempé"
+      ],
+      "finishes": [
+        "Decor",
+        "Ice Fume",
+        "Ice Coffee",
+        "BG Doré brossé",
+        "BM Noir mat",
+        "Transparent",
+        "Coffee",
+        "CR Chromé",
+        "Fumé",
+        "Ice",
+        "MG Metal gun",
+        "Miroir",
+        "NB Nickel brossé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "single-double-swing-door",
@@ -2059,7 +5048,28 @@
       "manufacturerTitle": "Single · Double swing door",
       "source": "https://sanycces.es/en/product/single-double-swing-door/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/SINGLE-2-DOOR.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Aluminium",
+        "Verre trempé"
+      ],
+      "finishes": [
+        "Decor",
+        "Ice Fume",
+        "Ice Coffee",
+        "BG Doré brossé",
+        "BM Noir mat",
+        "Transparent",
+        "Coffee",
+        "CR Chromé",
+        "Ice",
+        "Fumé",
+        "MG Metal gun",
+        "Miroir",
+        "NB Nickel brossé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "dedal-high-basin-mixer",
@@ -2069,7 +5079,16 @@
       "manufacturerTitle": "Dedal · High basin mixer",
       "source": "https://sanycces.es/en/product/dedal-high-basin-mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/180hiNH6o2x5_Y4lD4OfPsy8RYc34intp.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "dedal-wall-mounted-shower-mixer-o",
@@ -2079,7 +5098,16 @@
       "manufacturerTitle": "Dedal · Wall-mounted shower mixer",
       "source": "https://sanycces.es/en/product/dedal-wall-mounted-shower-mixer-o/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_MH2D555OCR.png",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "horizontal-wall-mounted-thermostatic-2-ways-shower-mixer",
@@ -2089,7 +5117,16 @@
       "manufacturerTitle": "Dedal · Wall-mounted shower mixer",
       "source": "https://sanycces.es/en/product/horizontal-wall-mounted-thermostatic-2-ways-shower-mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_TH555CR.png",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "wall-mounted-bathtub-spout",
@@ -2099,7 +5136,16 @@
       "manufacturerTitle": "Dedal · Wall-mounted bathtub spout",
       "source": "https://sanycces.es/en/product/wall-mounted-bathtub-spout/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_BNCA005CR.png",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "wall-mounted-shower-mixer-2-ways",
@@ -2109,7 +5155,16 @@
       "manufacturerTitle": "Dedal · Wall-mounted shower mixer",
       "source": "https://sanycces.es/en/product/wall-mounted-shower-mixer-2-ways/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_MH2D555CR.png",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "dedal-freestanding-basin-mixer",
@@ -2119,7 +5174,16 @@
       "manufacturerTitle": "Dedal · Freestanding basin mixer",
       "source": "https://sanycces.es/en/product/dedal-freestanding-basin-mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17zmfAo9OKFQDiOiPPDdOtyZRyiagSFeE.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "dedal-wall-mounted-basin-mixer-o",
@@ -2129,7 +5193,16 @@
       "manufacturerTitle": "Dedal · Wall-mounted basin mixer",
       "source": "https://sanycces.es/en/product/dedal-wall-mounted-basin-mixer-o/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/188oAVZ3XGPcco2j8Mqf2wrNeusqNermI.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "dedal-bidet-mixer",
@@ -2139,7 +5212,16 @@
       "manufacturerTitle": "Dedal · Bidet mixer",
       "source": "https://sanycces.es/en/product/dedal-bidet-mixer/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/18-1kgiNllbXgO_td94VVM-3L58a7gEOA.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "dedal-hand-shower",
@@ -2149,7 +5231,16 @@
       "manufacturerTitle": "Dedal · Hand shower",
       "source": "https://sanycces.es/en/product/dedal-hand-shower/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_TEL005CR.png",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "loop-loop-shower-head",
@@ -2159,7 +5250,18 @@
       "manufacturerTitle": "Loop · Shower head",
       "source": "https://sanycces.es/en/product/loop-loop-shower-head/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/16oxhU7V2BV3-RRwGPTacdGiXkIUnUzXb.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "loop-wall-shower-arm",
@@ -2169,7 +5271,18 @@
       "manufacturerTitle": "Loop · Wall shower arm",
       "source": "https://sanycces.es/en/product/loop-wall-shower-arm/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/16nijHfiFwHvoFbutaChhZF9OlxZP5iTV.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "dedal-braided-flexible-hose",
@@ -2179,12 +5292,21 @@
       "manufacturerTitle": "Dedal · Braided flexible hose",
       "source": "https://sanycces.es/en/product/dedal-braided-flexible-hose/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_FLE005CR.png",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "sanybox-wall-mounted-basin-mixer",
       "title": "Sanybox · Concealed body for basin mixer",
-      "collection": "Sanybox",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Sanybox · Concealed body for basin mixer",
       "source": "https://sanycces.es/en/product/sanybox-wall-mounted-basin-mixer/",
@@ -2194,17 +5316,20 @@
     {
       "id": "sanybox-inox_connection",
       "title": "Sanybox Inox · Connection 1/2\"",
-      "collection": "Sanybox Inox",
+      "collection": "Pool",
       "family": "Robinetterie",
       "manufacturerTitle": "Sanybox Inox · Connection 1/2\"",
       "source": "https://sanycces.es/en/product/sanybox-inox_connection/",
       "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_SANYBOX_INOX_CONEXION-CANOA.png",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Inox"
+      ]
     },
     {
       "id": "sanybox",
       "title": "Sanybox · Concealed body for shower mixer 2 ways",
-      "collection": "Sanybox",
+      "collection": "Dedal",
       "family": "Robinetterie",
       "manufacturerTitle": "Sanybox · Concealed body for shower mixer 2 ways",
       "source": "https://sanycces.es/en/product/sanybox/",
@@ -2214,7 +5339,7 @@
     {
       "id": "sanybox-8",
       "title": "Sanybox · Concealed body for horizontal shower thermostatic mixer 2-3 ways",
-      "collection": "Sanybox",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Sanybox · Concealed body for horizontal shower thermostatic mixer 2-3 ways",
       "source": "https://sanycces.es/en/product/sanybox-8/",
@@ -2224,32 +5349,56 @@
     {
       "id": "sanybox-horizontal-wall-mounted-mixer-2-way",
       "title": "Sanybox · Concealed body for wall-mounted 2-way mixer",
-      "collection": "Sanybox",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Sanybox · Concealed body for wall-mounted 2-way mixer",
       "source": "https://sanycces.es/en/product/sanybox-horizontal-wall-mounted-mixer-2-way/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/MH2000.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1CLaF15nzEAjChxnGcbJtDAElI0Y3ZRug/view",
+          "servedFromProductPage": true
+        }
+      ]
     },
     {
       "id": "sanybox-inox",
       "title": "Sanybox Inox · mitigeur mural de lavabo",
-      "collection": "Sanybox Inox",
+      "collection": "Pool",
       "family": "Robinetterie",
       "manufacturerTitle": "Sanybox Inox · Wall-mounted basin mixer",
       "source": "https://sanycces.es/en/product/sanybox-inox/",
       "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_SANYBOX_INOX_MONOMANDO-DE-LAVABO-MURAL.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1OE90XoOhXoeJBiYlGPguRn78rpzDC0zt/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Inox"
+      ]
     },
     {
       "id": "horizontal-wall-mounted-thermostatic-shower-mixer-2-3-ways",
       "title": "Sanybox Inox · Horizontal wall-mounted thermostatic shower mixer 2-3 ways",
-      "collection": "Sanybox Inox",
+      "collection": "Pool",
       "family": "Robinetterie",
       "manufacturerTitle": "Sanybox Inox · Horizontal wall-mounted thermostatic shower mixer 2-3 ways",
       "source": "https://sanycces.es/en/product/horizontal-wall-mounted-thermostatic-shower-mixer-2-3-ways/",
       "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_SANYBOX_INOX_MONOMNOD-HORIZONTAL-2-3-VIAS-MURAL.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1q0NMmy8Xac4gbN4tm6UeJ7kdSb_CBctb/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Inox"
+      ]
     },
     {
       "id": "54231",
@@ -2259,7 +5408,13 @@
       "manufacturerTitle": "· Flexible pipe 1” 1/4 32mm",
       "source": "https://sanycces.es/en/product/54231/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/ACCLV019-TUBO-SIFON-DUNA.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/13UMB9yfjv2_OjTt_gRxV9VGbC6_504JT/view",
+          "servedFromProductPage": true
+        }
+      ]
     },
     {
       "id": "54194",
@@ -2269,7 +5424,18 @@
       "manufacturerTitle": "· Pop-up ceramic waste",
       "source": "https://sanycces.es/en/product/54194/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/ACCLV007BB.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/13102FoOko7g3llhoQZJlgobC6nSyG3XB/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Noir mat",
+        "Blanc brillant"
+      ]
     },
     {
       "id": "54245",
@@ -2279,7 +5445,16 @@
       "manufacturerTitle": "· Stainless steel flexible hose",
       "source": "https://sanycces.es/en/product/54245/",
       "image": "https://sanycces.es/wp-content/uploads/2024/04/15VG6UtIFqqns5MHOzor2N6WMEsa2JnIC.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/13ItIcUSw_AcNM5kC6G6NrmmEYXmc9yA7/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "finishes": [
+        "CR Chromé"
+      ]
     },
     {
       "id": "54236",
@@ -2289,7 +5464,16 @@
       "manufacturerTitle": "· 3 function ABS hand shower",
       "source": "https://sanycces.es/en/product/54236/",
       "image": "https://sanycces.es/wp-content/uploads/2024/04/15UFpkDVbiI9s8dXjc6HE2QTz4aPpRMy3.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/13X-rtZLM1GK0WhisPrbAG4hdA2BGq2bM/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "finishes": [
+        "CR Chromé"
+      ]
     },
     {
       "id": "sanydur-pop-up-waste",
@@ -2299,7 +5483,16 @@
       "manufacturerTitle": "· Sanydur pop-up waste",
       "source": "https://sanycces.es/en/product/sanydur-pop-up-waste/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/ACCLV010-DESAGUE-SANYDUR-ok.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1ngd1wbd8L8rzyonPnRsKaqd6xpzS2s5X/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "finishes": [
+        "Blanc mat"
+      ]
     },
     {
       "id": "54226",
@@ -2309,7 +5502,13 @@
       "manufacturerTitle": "· Vertical syphon 1” 1/4",
       "source": "https://sanycces.es/en/product/54226/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/ACCLV018-SIFON-1.png",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/13U10QYg-bNV3ICepTg7H1HdJ2Sa1QCHO/view",
+          "servedFromProductPage": true
+        }
+      ]
     },
     {
       "id": "54221",
@@ -2319,57 +5518,132 @@
       "manufacturerTitle": "· PP flexible siphon",
       "source": "https://sanycces.es/en/product/54221/",
       "image": "https://sanycces.es/wp-content/uploads/2024/10/1LMRYllz_2YrZwfVrZVcS1m8kDMNmF5m5.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/13FNh6t3JawGRt_ZafAWmfMHGf2-e-l6o/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "finishes": [
+        "CR Chromé"
+      ]
     },
     {
       "id": "bandeja-corcho",
       "title": "Bandeja corcho · Oasis soap tray",
       "collection": "Bandeja corcho",
-      "family": "Vasques",
+      "family": "Accessoires",
       "manufacturerTitle": "Bandeja corcho · Oasis soap tray",
       "source": "https://sanycces.es/en/product/bandeja-corcho/",
       "image": "https://sanycces.es/wp-content/uploads/2024/10/1Kk5MkmfH7_GD9yt0MzZSPDbUefv0UfnJ.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Liège"
+      ],
+      "finishes": [
+        "Liège"
+      ]
     },
     {
       "id": "circo-joy-2",
       "title": "Circo Joy · Circo soap tray",
       "collection": "Circo Joy",
-      "family": "Vasques",
+      "family": "Accessoires",
       "manufacturerTitle": "Circo Joy · Circo soap tray",
       "source": "https://sanycces.es/en/product/circo-joy-2/",
       "image": "https://sanycces.es/wp-content/uploads/2024/04/165zpnug3Y5z03Q1-X1R8PIuWxizflXYC.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Iroko"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria",
+        "Iroko wood"
+      ]
     },
     {
       "id": "loop-39",
       "title": "Loop · Tolilet brush holder",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Accessoires",
       "manufacturerTitle": "Loop · Tolilet brush holder",
       "source": "https://sanycces.es/en/product/loop-39/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_LOOP_03.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1tN8xPp-LuSb-5EqbPiaGHniQKiS89O0x/view?usp=drive_link",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton",
+        "Inox"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "loop-38",
       "title": "Loop · porte-serviettes",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Accessoires",
       "manufacturerTitle": "Loop · Towel rail",
       "source": "https://sanycces.es/en/product/loop-38/",
       "image": "https://sanycces.es/wp-content/uploads/2023/05/TAL00120..jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1LO4CmwwYq_nxTPTZ2iQ3wkSFpWEoPaEG/view?usp=drive_link",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "loop-36",
       "title": "Loop · porte-papier toilette",
-      "collection": "Loop",
+      "collection": "Loop · Loop K",
       "family": "Accessoires",
       "manufacturerTitle": "Loop · Toilet paper holder",
       "source": "https://sanycces.es/en/product/loop-36/",
       "image": "https://sanycces.es/wp-content/uploads/2023/05/POR001..jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1JCWSMfRn39HDo3_3mlMC1WV4KONk4PVm/view?usp=drive_link",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé"
+      ]
     },
     {
       "id": "cubo-30",
@@ -2379,7 +5653,20 @@
       "manufacturerTitle": "Cubo · Single hook",
       "source": "https://sanycces.es/en/product/cubo-30/",
       "image": "https://sanycces.es/wp-content/uploads/2023/06/Cubo-GANCHO-SIMPLE-2.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1R0YItUqIWrK_7X0Gc5wcs3Zd0NwsKcnP/view?usp=drive_link",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "cubo-29",
@@ -2389,7 +5676,14 @@
       "manufacturerTitle": "Cubo · Towel rail",
       "source": "https://sanycces.es/en/product/cubo-29/",
       "image": "https://sanycces.es/wp-content/uploads/2023/06/TAL00220..jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "cubo-28",
@@ -2399,7 +5693,14 @@
       "manufacturerTitle": "Cubo · Towel rail",
       "source": "https://sanycces.es/en/product/cubo-28/",
       "image": "https://sanycces.es/wp-content/uploads/2023/06/TAL00245-00260..jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "cubo-27",
@@ -2409,7 +5710,14 @@
       "manufacturerTitle": "Cubo · Toilet paper holder",
       "source": "https://sanycces.es/en/product/cubo-27/",
       "image": "https://sanycces.es/wp-content/uploads/2023/06/POR002..jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "cubo-26",
@@ -2419,7 +5727,15 @@
       "manufacturerTitle": "Cubo · Toilet brush holder",
       "source": "https://sanycces.es/en/product/cubo-26/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_CUBO_ESCOBILLERO.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton",
+        "Inox"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "circo",
@@ -2429,7 +5745,14 @@
       "manufacturerTitle": "Circo · Basin",
       "source": "https://sanycces.es/en/product/circo/",
       "image": "https://sanycces.es/wp-content/uploads/2024/04/16E2FXrVDnd6BcZBSzEfI_7ambvYEWvog.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria"
+      ]
     },
     {
       "id": "cuadra",
@@ -2439,7 +5762,14 @@
       "manufacturerTitle": "Cuadra · Basin",
       "source": "https://sanycces.es/en/product/cuadra/",
       "image": "https://sanycces.es/wp-content/uploads/2024/04/16DHSlKA4iC1dBHLmfdp_VFV32G0jL_Zj.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria"
+      ]
     },
     {
       "id": "nadir",
@@ -2449,7 +5779,14 @@
       "manufacturerTitle": "Nadir · Basin",
       "source": "https://sanycces.es/en/product/nadir/",
       "image": "https://sanycces.es/wp-content/uploads/2020/03/Nadir_01.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria"
+      ]
     },
     {
       "id": "ture",
@@ -2459,7 +5796,14 @@
       "manufacturerTitle": "Ture · Basin",
       "source": "https://sanycces.es/en/product/ture/",
       "image": "https://sanycces.es/wp-content/uploads/2020/03/Ture_04.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria"
+      ]
     },
     {
       "id": "vistabella",
@@ -2469,7 +5813,20 @@
       "manufacturerTitle": "Vistabella · Basin",
       "source": "https://sanycces.es/en/product/vistabella/",
       "image": "https://sanycces.es/wp-content/uploads/2024/04/13F0bq5RfTfPR8bt-CHo504TXGnfAqVVH.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/15g2KQhLPKnzB6nkr5sY2I7BrrbhHYomd/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria"
+      ]
     },
     {
       "id": "artana",
@@ -2479,7 +5836,20 @@
       "manufacturerTitle": "Artana · Basin",
       "source": "https://sanycces.es/en/product/artana/",
       "image": "https://sanycces.es/wp-content/uploads/2018/03/ARTANA-2.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1AmrdEft6ZBN0s92guqcqUHk1TLrQu0fs/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria"
+      ]
     },
     {
       "id": "lucena",
@@ -2489,7 +5859,20 @@
       "manufacturerTitle": "Lucena · Basin",
       "source": "https://sanycces.es/en/product/lucena/",
       "image": "https://sanycces.es/wp-content/uploads/2018/03/LUCENTA-2.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1B0Vq4ggP47xSg3b6Yvl943dMzDSF4hK0/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria"
+      ]
     },
     {
       "id": "eslida",
@@ -2499,7 +5882,20 @@
       "manufacturerTitle": "Eslida · Basin",
       "source": "https://sanycces.es/en/product/eslida/",
       "image": "https://sanycces.es/wp-content/uploads/2018/03/ESLIDA-3.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1B3wsS1SxU3-aYRCJ1yeA3HelQEksMNsa/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria"
+      ]
     },
     {
       "id": "rust-2",
@@ -2509,7 +5905,20 @@
       "manufacturerTitle": "Rust · Basin",
       "source": "https://sanycces.es/en/product/rust-2/",
       "image": "https://sanycces.es/wp-content/uploads/2018/03/RUST-1-1.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/19VjLwtGF9lKvY9c8h1JLNE7Sc9P6fqhr/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Sanydur"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Colormateria"
+      ]
     },
     {
       "id": "marsala",
@@ -2519,7 +5928,21 @@
       "manufacturerTitle": "Marsala · Basin",
       "source": "https://sanycces.es/en/product/marsala/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/1KNhPRDnL-LU3oVKTdJxRsnzhP-FIz_gy.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/15xDd7DLskoxmWTLsdqPvs0INnPbGf2If/view",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Céramique vitrifiée"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Noir mat",
+        "Blanc brillant"
+      ]
     },
     {
       "id": "cubo-12",
@@ -2529,7 +5952,20 @@
       "manufacturerTitle": "Cubo · exposed bath-shower thermostatic mixer",
       "source": "https://sanycces.es/en/product/cubo-12/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17XMtYRQq151nsBDvp2aXk5SiJnbjXW1e.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/198fCuc1vOUNTGL1yQkuTspWVU6KE85SL/view?usp=drive_link",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "cubo-11",
@@ -2539,7 +5975,20 @@
       "manufacturerTitle": "Cubo · Exposed shower thermostatic mixer",
       "source": "https://sanycces.es/en/product/cubo-11/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17XUCdhoZ0AxV7tKN34KiWVc9qeDaCr-B.jpg",
-      "documents": []
+      "documents": [
+        {
+          "label": "Fiche technique",
+          "href": "https://drive.google.com/file/d/1-j0eQftdybh304TlFyvf9Us5zhGjbzne/view?usp=drive_link",
+          "servedFromProductPage": true
+        }
+      ],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "cubo-8",
@@ -2549,7 +5998,14 @@
       "manufacturerTitle": "Cubo · Exposed shower mixer",
       "source": "https://sanycces.es/en/product/cubo-8/",
       "image": "https://sanycces.es/wp-content/uploads/2024/05/17TCpZ1STL6Vxs-KPFpDq2OUCUEg3DLnE.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Laiton"
+      ],
+      "finishes": [
+        "BM Noir mat",
+        "CR Chromé"
+      ]
     },
     {
       "id": "61453",
@@ -2559,7 +6015,15 @@
       "manufacturerTitle": "· Shower trays",
       "source": "https://sanycces.es/en/product/61453/",
       "image": "https://sanycces.es/wp-content/uploads/2025/06/REJILLCR-1.png",
-      "documents": []
+      "documents": [],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "54204",
@@ -2569,7 +6033,10 @@
       "manufacturerTitle": "· Universalbasin pop-up waste",
       "source": "https://sanycces.es/en/product/54204/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/ACCLV001.png",
-      "documents": []
+      "documents": [],
+      "finishes": [
+        "CR Chromé"
+      ]
     },
     {
       "id": "54199",
@@ -2579,7 +6046,16 @@
       "manufacturerTitle": "· Universalbasin pop-up waste, pop-up or always open",
       "source": "https://sanycces.es/en/product/54199/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/ACCLV005CR.png",
-      "documents": []
+      "documents": [],
+      "finishes": [
+        "BG Doré brossé",
+        "BM Noir mat",
+        "CR Chromé",
+        "MG Metal gun",
+        "NB Nickel brossé",
+        "RG Doré rose brossé",
+        "RM Métal brut"
+      ]
     },
     {
       "id": "54189",
@@ -2689,7 +6165,14 @@
       "manufacturerTitle": "Zero · Countertop",
       "source": "https://sanycces.es/en/product/zero/",
       "image": "https://sanycces.es/wp-content/uploads/2018/03/ZERO_01.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Chêne"
+      ],
+      "finishes": [
+        "Chêne",
+        "Wallnut"
+      ]
     },
     {
       "id": "mantua",
@@ -2699,7 +6182,13 @@
       "manufacturerTitle": "Mantua · Basin",
       "source": "https://sanycces.es/en/product/mantua/",
       "image": "https://sanycces.es/wp-content/uploads/2024/04/137N7zofNWorcrhtpkqfBgL9_m8agyTvK.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Céramique vitrifiée"
+      ],
+      "finishes": [
+        "Blanc brillant"
+      ]
     },
     {
       "id": "roma",
@@ -2709,7 +6198,13 @@
       "manufacturerTitle": "Roma · Basin",
       "source": "https://sanycces.es/en/product/roma/",
       "image": "https://sanycces.es/wp-content/uploads/2024/11/1J8J7wBYcjJZramXoYWPsGY8ITS-L47BO.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Céramique vitrifiée"
+      ],
+      "finishes": [
+        "Blanc brillant"
+      ]
     },
     {
       "id": "trapani",
@@ -2719,7 +6214,15 @@
       "manufacturerTitle": "Trapani · Basin",
       "source": "https://sanycces.es/en/product/trapani/",
       "image": "https://sanycces.es/wp-content/uploads/2018/03/LV_TRAPANI-persp-frontal.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Céramique vitrifiée"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Noir mat",
+        "Blanc brillant"
+      ]
     },
     {
       "id": "padova",
@@ -2729,12 +6232,20 @@
       "manufacturerTitle": "Padova · Basin",
       "source": "https://sanycces.es/en/product/padova/",
       "image": "https://sanycces.es/wp-content/uploads/2018/03/PADOVA.jpg",
-      "documents": []
+      "documents": [],
+      "materials": [
+        "Céramique vitrifiée"
+      ],
+      "finishes": [
+        "Blanc mat",
+        "Noir mat",
+        "Blanc brillant"
+      ]
     },
     {
       "id": "sanybox-7",
       "title": "Sanybox · Concealed body for shower thermostatic mixer 2-3 ways",
-      "collection": "Sanybox",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Sanybox · Concealed body for shower thermostatic mixer 2-3 ways",
       "source": "https://sanycces.es/en/product/sanybox-7/",
@@ -2744,7 +6255,7 @@
     {
       "id": "sanybox-6",
       "title": "Sanybox · Concealed body for shower thermostatic mixer 1 way",
-      "collection": "Sanybox",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Sanybox · Concealed body for shower thermostatic mixer 1 way",
       "source": "https://sanycces.es/en/product/sanybox-6/",
@@ -2754,7 +6265,7 @@
     {
       "id": "sanybox-5",
       "title": "Sanybox · Concealed body for shower mixer 2 ways",
-      "collection": "Sanybox",
+      "collection": "Loop · Loop K",
       "family": "Robinetterie",
       "manufacturerTitle": "Sanybox · Concealed body for shower mixer 2 ways",
       "source": "https://sanycces.es/en/product/sanybox-5/",
