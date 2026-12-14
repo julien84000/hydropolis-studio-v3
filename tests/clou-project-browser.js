@@ -1,0 +1,70 @@
+const assert = require('node:assert/strict');
+const fs=require('node:fs'), {spawn}=require('node:child_process');
+const {chromium}=require('playwright');
+const cwd=require('node:path').resolve(__dirname,'..');
+const data=fs.mkdtempSync('/tmp/clou-ui-data-');
+const base='http://127.0.0.1:10149';
+const env={...process.env,PORT:'10149',HYDRO_DATA_DIR:data,DATABASE_URL:'',HYDRO_CLOU_PURCHASE_POLICY:JSON.stringify({discountStandard:30,discountExposition:45,franco:190,portStandard:12,portBaignoireSimple:78,portBaignoireDouble:190,portClever:145,francoCuvettes:4})};
+(async()=>{let b;const s=spawn(process.execPath,['server.js'],{cwd,env,stdio:['ignore','ignore','pipe']});
+try {
+  for(let i=0;i<120;i++){try{if((await fetch(base+'/api/auth/status')).ok)break;}catch{}await new Promise(r=>setTimeout(r,200));}
+  const j=await (await fetch(base+'/api/auth/setup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Test Clou',username:'clou.smoke',password:'Disposable-clou-check-2026'})})).json();assert.ok(j.token);
+  const auth={Authorization:'Bearer '+j.token,'Content-Type':'application/json'};
+  const created=await (await fetch(base+'/api/projects',{method:'POST',headers:auth,body:JSON.stringify({name:'Client fictif Clou',data:{project:{name:'Client fictif Clou'},rooms:[{id:'room-a',title:'Entrée',manual:[]},{id:'room-b',title:'Salle de bains',manual:[]}],selected:[]}})})).json();assert.ok(created.project.id);
+  b=await chromium.launch({headless:true});
+  const p=await b.newPage({serviceWorkers:'block'}); 
+  await p.context().route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());
+  await p.addInitScript(token=>localStorage.setItem('hydropolis-auth-token',token),j.token);
+  await p.goto(base,{waitUntil:'domcontentloaded'});
+  await p.locator('#authOverlay').waitFor({state:'hidden',timeout:45000});
+  await p.evaluate(async id=>{if(cloud.currentProjectId!==id)await openCloudProject(id);},created.project.id);
+  await p.locator('button[data-view=project]').click();
+  await p.locator('[data-room-card=room-b] button.go-cat').click();
+  await p.waitForFunction(()=>Array.from(document.querySelector('#manufacturerFilter').options).some(o=>o.value==='Clou'),null,{timeout:45000});
+  await p.locator('#manufacturerFilter').selectOption({label:'Clou'});
+  await p.locator('.clou-open').click();
+  const dlg=p.locator('.clou-dialog');
+  assert.equal(await dlg.locator('button.clou-tile').count(),10);
+  await dlg.getByRole('button',{name:'Lavabos',exact:false}).first().click();
+  await dlg.locator('input[type=search]').fill('CL/02.27011');
+  const card=dlg.locator('article').filter({hasText:'CL/02.27011'});
+  await card.waitFor();
+  assert.match(await card.innerText(),/906,15.*HT/);
+  assert.match(await card.getByRole('link',{name:'Dessin technique'}).getAttribute('href'),/CL_02\.27011\.pdf$/);
+  await card.getByRole('button',{name:/Ajouter au (?:devis|projet)/}).click();
+  await p.waitForFunction(()=> JSON.stringify(state).includes('CL/02.27011'),null,{timeout:15000});
+  assert.deepEqual(await p.evaluate(()=>state.selected.map(x=>[x.reference,x.roomId])),[['CL/02.27011','room-b']]);
+  assert.ok(await p.locator('#view-project.active').isVisible(),'L’ajout doit ouvrir le projet, sans laisser le dialogue masquer le résultat.');
+  await p.locator('[data-room-card=room-b] .room-product').filter({hasText:'CL/02.27011'}).waitFor();
+  await p.locator('#saveBtn').click();
+  await p.waitForFunction(()=>!cloud.dirty);
+  const reopened=await (await fetch(base+'/api/projects/'+created.project.id,{headers:auth})).json();
+  assert.equal(reopened.project.data.selected[0].reference,'CL/02.27011');
+  assert.equal(reopened.project.data.selected[0].roomId,'room-b');
+  await p.reload({waitUntil:'domcontentloaded'});
+  await p.locator('#authOverlay').waitFor({state:'hidden',timeout:45000});
+  await p.waitForFunction(id=>cloud.currentProjectId===id,created.project.id);
+  await p.locator('button[data-view=project]').click();
+  await p.locator('[data-room-card=room-b] .room-product').filter({hasText:'CL/02.27011'}).waitFor();
+  const exactRefs=['IB/04.01141.20','CL/07.116.7038.67','IB/07.106.208.01.64'];
+  await p.waitForFunction(()=>catalogIndex.maker('Clou').length===1105);
+  await p.evaluate(refs=>{
+    for(const ref of refs){
+      const x=catalogIndex.get('Clou|'+ref);
+      state.selected.push(createSelectedProductRecord(x,'room-b'));
+    }
+    saveState();renderRooms();
+  },exactRefs);
+  await p.locator('#saveBtn').click();
+  await p.waitForFunction(()=>!cloud.dirty);
+  await p.reload({waitUntil:'domcontentloaded'});
+  await p.waitForFunction(id=>cloud.currentProjectId===id,created.project.id);
+  await p.locator('button[data-view=preview]').click();
+  const refs=['CL/02.27011',...exactRefs];
+  await p.waitForFunction(rs=>rs.every(ref=>[...document.querySelectorAll('#view-preview img')].some(im=>im.src.includes('/api/clou/photo?ref='+encodeURIComponent(ref))&&im.complete&&im.naturalWidth>0)),refs,{timeout:15000});
+  console.log('4 photos officielles (dont les 3 références de la capture) chargées dans la Présentation client après rechargement.');
+  console.log('Projet client → pièce Salle de bains → Clou → ajout visible → enregistrement → rechargement : validé.');
+  const z=await fetch(base+'/api/clou/purchase-estimate',{method:'POST',headers:auth,body:JSON.stringify({items:[{reference:'CL/02.27011',quantity:1}],mode:'standard'})});assert.equal(z.status,200);assert.equal((await fetch(base+'/api/clou/purchase-estimate',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).status,401);
+  console.log('Estimation administrateur isolée : validé.');
+}finally{if(b)await b.close();s.kill(); fs.rmSync(data,{recursive:true,force:true});}
+})().catch(e=>{console.error(e);process.exitCode=1;});

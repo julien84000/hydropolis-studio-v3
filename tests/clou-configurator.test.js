@@ -41,3 +41,24 @@ test('Clou : galerie et dessin exacts, pas une finition ni un hébergeur voisin'
  assert.match(m.image,/\/CL_01\.12345\.jpg$/);
  assert.match(m.technicalSheetUrl,/\/CL_01\.12345\.pdf$/);
 });
+
+test('Clou : photos d’origine précises et serveur en secours sans URL libre', async ()=>{
+ const {photoUrl}=require('../public/clou-configurator');
+ const {photoCandidates,readPhoto}=require('../clou-media-server');
+ const exact=rows.find(p=>p.reference==='IB/04.01141.20');
+ assert.equal(photoUrl(exact.reference),'/api/clou/photo?ref=IB%2F04.01141.20');
+ assert.equal(photoUrl('https://example.com/image.jpg'),'');
+ assert.equal(photoCandidates({...exact,image:'https://clou.nl.example.com/wp-content/uploads/2026/01/photo.jpg'}).length,1);
+ const attempts=[];
+ const result=await readPhoto(exact,{get:async(url,options)=>{
+   attempts.push(url);assert.equal(options.maxRedirects,0);
+   if(attempts.length===1)return {data:Buffer.from('<html>'),headers:{'content-type':'text/html'}};
+   return {data:Buffer.from([255,216,255]),headers:{'content-type':'image/jpeg'}};
+ }});
+ assert.equal(attempts.length,2);
+ assert.equal(result.mime,'image/jpeg');
+ for(const ref of ['CL/02.27011','IB/04.01141.20','CL/07.116.7038.67','IB/07.106.208.01.64']){
+   const file=ref.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.webp';
+   assert.equal(require('node:fs').readFileSync(require('node:path').join(__dirname,'../public/clou/verified',file)).toString('ascii',8,12),'WEBP');
+ }
+});

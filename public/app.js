@@ -1339,7 +1339,7 @@ function selectedImageNeedsForcedRefresh(p){
 function enqueueSelectedImageSearch(p,force=selectedImageNeedsForcedRefresh(p)){
   if(window.HydroDornbrachtTechnicalDocs?.get(p))return;
   if(p?.manufacturer==='Bette'&&p.collection==='Accessoires Bette')return;
-  if(p?.manufacturer==="Treemme")return;
+  if(p?.manufacturer==="Treemme"||p?.manufacturer==="Clou")return;
   if(p?.manufacturer==='Dornbracht'&&p.dornbrachtConfigured&&['exact','missing'].includes(p.imageFinishMatch))return;
   if(!p?.id||p.requiredRoughIn||p.customImage||selectedImageQueued.has(p.id))return;
   if(!force&&p.manufacturer==='Coalbrook'&&p.image&&p.coalbrookConfiguration?.compositionImage===p.image)return;
@@ -2346,7 +2346,14 @@ function renderCatalog(){
      '<p>Famille → modèle → dimensions → pieds → couleur RAL ou matière → vidage. Photos et plans techniques officiels.</p></div>'+
      '<button class="btn primary recor-explorer-open" type="button">Explorer les collections Recor</button></section>':'';
    results.innerHTML=clouLauncher+carrodrainLauncher+fioraneseLauncher+marazziLauncher+florimLauncher+zero42Launcher+treemmeLauncher+recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+alpiLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||`<div class="empty">Aucun résultat.</div>`);
-   results.querySelector(".clou-open")?.addEventListener("click",()=>window.HydroClouConfigurator?.open(CATALOG.filter(p=>p.manufacturer==="Clou"),p=>addCatalogProduct(p.reference,$("#targetRoom")?.value||state.rooms[0]?.id||"",productKey(p)),reference=>authRequest("/api/clou/media?ref="+encodeURIComponent(reference))));
+   results.querySelector(".clou-open")?.addEventListener("click",()=>{
+     const room=roomById($("#targetRoom")?.value)||state.rooms[0];
+     if(!room){toast("Crée une pièce avant d’ajouter un article Clou.");return;}
+     const projectId=cloud.currentProjectId;
+     window.HydroClouConfigurator?.open(catalogIndex.maker("Clou"),
+       p=>addClouToProject(p,room.id,projectId),
+       reference=>authRequest("/api/clou/media?ref="+encodeURIComponent(reference)),room.title);
+   });
    results.querySelector(".carrodrain-open")?.addEventListener("click",()=>window.HydroCarrodrainConfigurator?.open({manufacturer:"Carrodrain"},$("#targetRoom")?.value||state.rooms[0]?.id||"").catch(e=>toast(e.message)));
    results.querySelector(".fioranese-open")?.addEventListener("click",()=>launchFlorim(null,$("#targetRoom")?.value||state.rooms[0]?.id||"","Fioranese"));
    results.querySelector(".marazzi-open")?.addEventListener("click",()=>launchFlorim(null,$("#targetRoom")?.value||state.rooms[0]?.id||"","Marazzi"));
@@ -3204,6 +3211,17 @@ function addNaxaniConfigured(p,roomId){
  return main.id;
 }
 
+function addClouToProject(p,roomId,projectId){
+  if(cloud.loadingProject||cloud.currentProjectId!==projectId)throw new Error("Le projet a changé. Rouvre le configurateur Clou depuis la bonne pièce.");
+  if(!roomById(roomId))throw new Error("La pièce n’est plus disponible. Choisis une autre pièce.");
+  const exact=catalogIndex.get("Clou|"+p?.reference);
+  if(!exact||exact.manufacturer!=="Clou"||!Number.isFinite(exact.price)||exact.price<=0)
+    throw new Error("Impossible de retrouver cette référence Clou avec son tarif.");
+  const record=createSelectedProductRecord(exact,roomId);
+  if(!record)throw new Error("L’article Clou n’a pas été ajouté.");
+  return commitSelectedRecords([record],{showProject:true})[0];
+}
+
 function addCatalogProduct(ref,roomId,key="",selectedCollection=""){
   const p=productFromCatalogSources(ref,key);
   if(!p){
@@ -3215,6 +3233,10 @@ function addCatalogProduct(ref,roomId,key="",selectedCollection=""){
   if(isSurfaceConfigurator(p.manufacturer)){launchFlorim(p,targetRoomId);return;}
   if(p.manufacturer==="41zero42"){launchZero42(p,targetRoomId);return;}
   if(p.manufacturer==="Treemme"){launchTreemmeConfigurator(p,targetRoomId);return;}
+  if(p.manufacturer==="Clou"){
+    try{return addClouToProject(p,targetRoomId,cloud.currentProjectId);}
+    catch(e){toast(e.message);return null;}
+  }
   if(p.manufacturer==='Recor'&&p.category==='Bain'){
    launchRecorGuidedConfigurator(p,targetRoomId);return;
   }
@@ -4435,13 +4457,29 @@ function finishSwatchBadgeHtml(p){
   if(!info)return "";
   return `<div class="finish-swatch-badge" title="${esc(info.label)}"><span class="finish-swatch-dot" style="background:${esc(info.background)}">${info.swatchUrl?`<img src="${esc(info.swatchUrl)}" alt="${esc(info.label)}" onerror="this.remove()">`:""}</span><span class="finish-swatch-code">${esc(info.code)}</span></div>`;
 }
+function clouProjectPhoto(p){
+  if(p?.manufacturer!=="Clou"||p.customImage||p.customImageAsset?.file)return "";
+  const catalogue=productFromCatalogSources(p.reference,"Clou|"+p.reference);
+  const known=catalogue?.manufacturer==="Clou"&&catalogue.reference===p.reference?catalogue.image:"";
+  return known||p.imageFinishMatch==="exact"?window.HydroClouConfigurator?.photoUrl(p.reference)||"":"";
+}
+function clouImageFallback(p){
+  const exact=productFromCatalogSources(p.reference,"Clou|"+p.reference);
+  for(const src of [exact?.manufacturer==="Clou"&&exact.reference===p.reference?exact.image:"",p.imageFinishMatch==="exact"?p.image:""]){
+    if(/^https:\/\/clou\.nl\/wp-content\/uploads\//i.test(src||""))return src;
+  }
+  return "";
+}
 function productImageFrameHtml(src,p,alt="",imgClass=""){
   const cls=String(imgClass||"").trim();
   const classAttr=cls?` class="${esc(cls)}"`:"";
   const fallback=p?.manufacturer==="Alpi"&&!p.customImage?window.HydroAlpiProjectVisual?.fallbackUrl(src):"";
   const backupAttr=fallback?` data-alpi-photo-backup="${esc(fallback)}" onerror="if(this.dataset.alpiPhotoBackup){var next=this.dataset.alpiPhotoBackup;delete this.dataset.alpiPhotoBackup;this.src=next;}"`:"";
+  const clouImage=src.startsWith("/api/clou/photo?")&&p?.manufacturer==="Clou";
+  const clouBackup=clouImage?clouImageFallback(p):"";
+  const clouAttrs=clouImage?` data-clou-photo-backup="${esc(clouBackup)}" onerror="if(this.dataset.clouPhotoBackup){var next=this.dataset.clouPhotoBackup;delete this.dataset.clouPhotoBackup;this.src=next;}else{var note=document.createElement('span');note.className='photo-missing';note.textContent='Photo fabricant indisponible';this.replaceWith(note);}"`:"";
   return `<div class="product-visual-frame">
-    <img src="${esc(src)}"${backupAttr} alt="${esc(alt||p?.designation||p?.reference||"")}"${classAttr} referrerpolicy="no-referrer" decoding="async"${cls.includes("catalog")?' loading="lazy"':''}>
+    <img src="${esc(src)}"${backupAttr}${clouAttrs} alt="${esc(alt||p?.designation||p?.reference||"")}"${classAttr} referrerpolicy="no-referrer" decoding="async"${cls.includes("catalog")?' loading="lazy"':''}>
     ${p?.manufacturer==="Treemme"?"":finishSwatchBadgeHtml(p)}
   </div>`;
 }
@@ -4450,7 +4488,7 @@ function catalogThumbHtml(p,catalogVisual,finishLabel,favorite,img=null){
 }
 function roomProductImageHtml(p){
 
-  const src=window.HydroAlpiProjectVisual?.view(p)?.src||p.image;
+  const src=clouProjectPhoto(p)||window.HydroAlpiProjectVisual?.view(p)?.src||p.image;
   const treemme=window.HydroTreemmeMedia;
   const toggle=p.manufacturer==="Treemme"&&!p.customImage&&!p.customImageAsset?.file&&treemme?.simulationUrl(treemmeExactCatalogueProduct(p));
   return `<label data-id="${p.id}">${src?productImageFrameHtml(src,p,p.designation,"room-live-image"):"＋ Photo"}${nicolazziHandlePreviewHtml(p,{selectedHandle:p.nicolazziSelectedHandle})}<input class="prod-file" type="file" accept="image/*" hidden></label>${toggle?`<button type="button" class="btn ghost treemme-room-simulation" data-id="${esc(p.id)}">${p.treemmeVisualMode==="simulation"?"Retirer la simulation":"Simuler la finition"}</button>`:""}`;
@@ -5309,6 +5347,7 @@ function treemmeExactCatalogueProduct(p){
   return catalogIndex.maker("Treemme").find(c=>c.reference===p.reference);
 }
 function productVisuals(p){
+  const clou=clouProjectPhoto(p);if(clou)return [clou];
   if(p.manufacturer==="Treemme"){
     const src=window.HydroTreemmeMedia?.projectImage(p,treemmeExactCatalogueProduct(p))?.src;
     return src?[src]:[];
