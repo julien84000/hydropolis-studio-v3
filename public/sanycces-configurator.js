@@ -129,12 +129,41 @@
   function matchingVariants(rows, selections) {
     return rows.filter(r=>selections.every((value,i)=>!value||r.options?.[i]===value));
   }
+  const finishColors=Object.freeze({
+    "blanc mat":"#f2f1e9","blanc brillant":"#fff","noir mat":"#242424","noir brillant":"#151515",
+    "chrome":"#b9bdbe","inox brossé":"#a6aaa6","laiton brossé":"#ae8b55","or brossé":"#ad8e57","bronze brossé":"#846351"
+  });
+  function exactFinishPhoto(model, finish){
+    return safeLink(model.finishMedia?.[finish]?.image,"drawings");
+  }
+  function finishSwatches(model,onSelect,selectable){
+    const labels=[...new Set([...(model.finishes||[]),...(model.variants||[]).map(v=>v.finish)].filter(Boolean))];
+    if(!labels.length)return null;
+    const block=el("section","","sanycces-swatch-block"), grid=el("div","","sanycces-swatch-grid");
+    block.append(el("h4","Finitions"),grid);
+    const controls=[];
+    for(const label of labels){
+      const manufacturer=safeLink(model.finishMedia?.[label]?.swatch,"drawings"),color=finishColors[label.toLocaleLowerCase("fr")];
+      const item=el(selectable?"button":"span","","sanycces-swatch");
+      if(selectable){item.type="button";item.setAttribute("aria-pressed","false");item.setAttribute("aria-label","Choisir "+label);}
+      const sample=el("span","","sanycces-swatch-circle");sample.setAttribute("aria-hidden","true");
+      if(manufacturer){
+        const im=el("img");im.src=manufacturer;im.alt="";im.loading="lazy";sample.append(im);
+        im.addEventListener("error",()=>{im.remove();if(color)sample.style.backgroundColor=color;},{once:true});
+      }else if(color)sample.style.backgroundColor=color;
+      item.append(sample,el("span",label));grid.append(item);controls.push([label,item]);
+      if(selectable)item.onclick=()=>onSelect(label);
+    }
+    block.append(el("small",model.finishMedia?"Pastilles fabricant.":"Teintes indicatives ; les pastilles ne sont pas des photos du produit.","sanycces-photo-note"));
+    return {element:block,select(label){for(const [name,btn] of controls)btn.setAttribute("aria-pressed",String(name===label));}};
+  }
   function quoteRecord(models, modelId, ref) {
     const model=models.find(r=>r.id===modelId);
     const matches=model?.variants?.filter(v=>v.ref===ref&&v.taxBasis==="HT"&&v.currency==="EUR"&&v.priceSource?.page>0&&Number.isFinite(v.price)&&v.price>0)||[];
     if(matches.length!==1)return null;
     const v=matches[0];
-    const image=safeLink(model.image,"drawings");
+    const exact=exactFinishPhoto(model,v.finish);
+    const image=exact||safeLink(model.image,"drawings");
     const doc=(label)=>model.documents?.find(d=>d.label===label&&safeLink(d.href,"documents"))?.href||"";
     const category={"Baignoires":"Bain","Vasques":"Lavabo","WC et bidets":"WC","Accessoires":"Accessoires"}[model.family]||null;
     if(!category)return null;
@@ -144,8 +173,8 @@
     return {manufacturer:"Sanycces",reference:v.ref,collection:model.collection,category,productType:model.family,
       designation:title, finish:v.finish,quantity:1,pricingUnit:"piece",price:v.price,totalPrice:v.price,
       pricingStatus:"verified",configuratorType:"sanycces-2026",manufacturerUrl:safeLink(model.source),
-      image,images:image?[image]:[],imageSource:image?"Photo fabricant du modèle · finition illustrative":"",
-      imageFinishMatch:image?"model-only":"missing",sanyccesVariant:{model:model.id,options,priceSource:v.priceSource},
+      image,images:image?[image]:[],imageSource:exact?"Photo fabricant de la finition choisie":image?"Photo fabricant du modèle · finition illustrative":"",
+      imageFinishMatch:exact?"exact":image?"model-only":"missing",sanyccesVariant:{model:model.id,options,priceSource:v.priceSource},
       ...(technical?{technicalSheetUrl:technical,technicalSheetLabel:"Fiche technique fabricant du modèle"}:{}),
       ...(drawing?{drawingUrl:drawing,drawingType:/\.png$/i.test(drawing)?"image":"",drawingLabel:"Plan coté fabricant du modèle"}:{})};
   }
@@ -153,7 +182,7 @@
     const print=Number.isFinite(x.price)?x.price.toLocaleString("fr-FR",{style:"currency",currency:"EUR"})+" HT":"Tarif non vérifié";
     return [x.ref,x.finish,print].filter(Boolean).join(" · ");
   }
-  function renderChoices(card, product, requestQuote, canQuote) {
+  function renderChoices(card, product, requestQuote, canQuote, onFinish) {
     const details=el("details"), summary=el("summary",product.choiceAxes?.length?"Configurer ce modèle":"Références et finitions du tarif");
     details.append(summary);
     if(!product.choiceAxes?.length) {
@@ -170,6 +199,9 @@
       const row=el("div","","sanycces-row"), selections=product.choiceAxes.map(()=>""), output=el("p","Choisissez les options pour voir la référence.");
       output.setAttribute("aria-live","polite");const add=el("button","Ajouter au devis");add.type="button";add.hidden=true;
       details.append(row,output,add);
+      const swatches=product.choiceAxes.length===1&&product.choiceAxes[0]==="Finition"
+       ?finishSwatches({...product,finishes:[]},label=>{selections[0]=label;update();},true):null;
+      if(swatches)row.before(swatches.element);
       const selects=product.choiceAxes.map((axis,i)=>{
         const select=el("select");select.setAttribute("aria-label",axis);row.append(select);
         select.onchange=()=>{selections[i]=select.value;selections.fill("",i+1);update();};
@@ -187,6 +219,8 @@
         output.textContent=chosen?priceText(chosen):"Choisissez les options pour voir la référence.";
         add.hidden=!chosen||!canQuote(product.id,chosen.ref);
         add.onclick=chosen?()=>requestQuote(product.id,chosen.ref,add):null;
+        swatches?.select(chosen?.finish);
+        onFinish?.(chosen?.finish);
       }
       update();
     }
@@ -194,7 +228,15 @@
   }
   function el(tag, label, cls) { const e=document.createElement(tag); if (label) e.textContent=label; if (cls) e.className=cls; return e; }
   function addLink(parent, url, label, kind) { const href=safeLink(url,kind); if (!href) return; const a=el("a",label); a.href=href; a.target="_blank"; a.rel="noopener noreferrer"; parent.append(a); }
-  let source;
+  let source,groupSource;
+  function loadTapGroups(){
+    if(!groupSource)groupSource=fetch("/sanycces-tap-groups.json").then(r=>r.ok?r.json():null).then(x=>{
+      if(!Array.isArray(x?.groups))return [];
+      return x.groups.filter(g=>typeof g.id==="string"&&typeof g.label==="string"&&safeLink(g.image,"drawings")&&Array.isArray(g.modelIds))
+       .map(g=>({...g,modelIds:new Set(g.modelIds)}));
+    }).catch(()=>{groupSource=null;return [];});
+    return groupSource;
+  }
   function load() {
     if (!source) source=fetch("/sanycces-catalogue.json").then(r=>{if(!r.ok)throw Error("catalogue");return r.json();}).catch(error=>{source=null;throw error;});
     return source;
@@ -218,7 +260,7 @@
     const status=el("p","Chargement des modèles…");status.setAttribute("aria-live","polite");d.append(top,status);if(roomName)d.append(el("p","Pièce de destination : "+roomName));
     d.addEventListener("close",()=>d.remove(),{once:true});document.body.append(d);d.showModal();
     try {
-      const {models}=await load(); if(!d.isConnected)return;
+      const [{models},tapGroups]=await Promise.all([load(),loadTapGroups()]); if(!d.isConnected)return;
       const canQuote=(id,ref)=>typeof onAdd==="function"&&!!quoteRecord(models,id,ref);
       async function requestQuote(id,ref,btn){
         const record=quoteRecord(models,id,ref);
@@ -232,9 +274,11 @@
       top.className="sanycces-header";
       title.textContent="Catalogue Sanycces";
       const grid=el("div","","sanycces-grid"), browse=el("section","","sanycces-browse");
-      const shelves=el("div","","sanycces-shelves");
+      const shelves=el("div","","sanycces-shelves"),subShelves=el("div","","sanycces-tap-shelves");
+      subShelves.setAttribute("role","group");subShelves.setAttribute("aria-label","Groupes de robinetterie");subShelves.hidden=true;
+      const browseTitle=el("h3","Choisir une famille");
       const controls=el("div","","sanycces-filters"), search=el("input"), collections=el("select"), materials=el("select"), finishes=el("select");
-      let active=-1, limit=24, detail=null, returnFocus=null, browseScroll=0;
+      let active=-1,tapGroup=null, limit=24, detail=null, returnFocus=null, browseScroll=0;
       search.value=String(query).replace(/^sanycces\s*/i,"");search.type="search";search.placeholder="Modèle, référence ou finition";
       search.setAttribute("aria-label","Rechercher un modèle Sanycces");collections.setAttribute("aria-label","Collection");
       materials.setAttribute("aria-label","Matière");finishes.setAttribute("aria-label","Finition");
@@ -244,7 +288,7 @@
       const caption=el("div","","sanycces-catalogue-caption");caption.append(all,count);
       controls.append(collections,materials,finishes,reset);
       top.insertBefore(search,close);
-      browse.append(el("h3","Choisir une famille"),shelves,controls,caption,grid,more);
+      browse.append(browseTitle,shelves,subShelves,controls,caption,grid,more);
       d.append(browse);
       function options(select, label, rows, key) {
         const previous=select.value;select.replaceChildren(new Option(label,""));
@@ -252,8 +296,10 @@
         if ([...select.options].some(o=>o.value===previous))select.value=previous;
       }
       function familyScope(){return active<0?"":familiesIndex[active].types;}
+      function isTapFamily(){return familiesIndex[active]?.label==="Robinetteries";}
+      function scopedModels(){return isTapFamily()&&tapGroup?models.filter(m=>tapGroup.modelIds.has(m.id)):models;}
       function updateFilters() {
-        const scope=filter(models,"",familyScope());
+        const scope=filter(scopedModels(),"",familyScope());
         options(collections,"Toutes les collections",scope,"collection");
         const selected=filter(scope,"","",collections.value);
         options(materials,"Toutes les matières",selected,"materials");
@@ -278,12 +324,26 @@
         btn.append(holder,el("span",group.label));btn.onclick=()=>chooseFamily(i);shelves.append(btn);
         return btn;
       });
+      const tapButtons=tapGroups.map(g=>{
+        const b=el("button","","sanycces-family");b.type="button";b.setAttribute("aria-pressed","false");
+        const holder=el("span","","sanycces-family-photo");visual(holder,g.image);
+        b.append(holder,el("span",g.label));
+        b.onclick=()=>{tapGroup=tapGroup===g?null:g;limit=24;updateGroupView();updateFilters();render();};
+        subShelves.append(b);return b;
+      });
+      function updateGroupView(){
+        const drill=isTapFamily()&&tapGroups.length>0;
+        shelves.hidden=drill;subShelves.hidden=!drill;
+        browseTitle.textContent=drill?"Robinetteries":"Choisir une famille";
+        tapButtons.forEach((b,k)=>b.setAttribute("aria-pressed",String(tapGroups[k]===tapGroup)));
+        all.setAttribute("aria-pressed",String(active<0));
+        all.textContent=drill?"← Toutes les familles":"Toutes les familles";
+      }
       function chooseFamily(i){
-        active=i;limit=24;status.textContent="";
+        active=i;tapGroup=null;limit=24;status.textContent="";
         collections.value=materials.value=finishes.value="";
         buttons.forEach((b,k)=>b?.setAttribute("aria-pressed",String(k===active)));
-        all.setAttribute("aria-pressed",String(active<0));
-        updateFilters();render();
+        updateGroupView();updateFilters();render();
       }
       function removeDetail(){
         detail?.remove();detail=null;browse.hidden=false;search.hidden=false;d.scrollTop=browseScroll;
@@ -311,7 +371,16 @@
           gallery.append(thumbs);
         }
         selectPhoto(0);
-        gallery.append(el("small","Photos du modèle. La finition affichée n’est pas nécessairement celle de la référence choisie.","sanycces-photo-note"));
+        const photoNote=el("small","Photos du modèle. La finition affichée n’est pas nécessairement celle de la référence choisie.","sanycces-photo-note");
+        gallery.append(photoNote);
+        function showFinishPhoto(finish){
+          const exact=exactFinishPhoto(r,finish);
+          if(exact){
+            visual(focusPhoto,exact,r.title+" · "+finish,true);
+            thumbButtons.forEach(b=>b.setAttribute("aria-pressed","false"));
+            photoNote.textContent="Photo fabricant · "+finish;
+          }
+        }
         const info=el("div","","sanycces-info");
         info.append(el("p",[r.collection,r.family].filter(Boolean).join(" · "),"sanycces-eyebrow"),el("h3",r.title));
         if(r.dimensions||r.installation)info.append(el("p",[r.dimensions,r.installation].filter(Boolean).join(" · ")));
@@ -336,8 +405,11 @@
           }).catch(()=>{
             if(host.isConnected)host.replaceChildren(el("p","Options illustrées indisponibles. Fermez puis rouvrez le configurateur."));
           });
-        } else if(r.variants?.length){ renderChoices(info,r,requestQuote,canQuote);info.querySelector("details").open=true; }
-        else info.append(el("p","Tarif non vérifié · consultation uniquement"));
+        } else if(r.variants?.length){ renderChoices(info,r,requestQuote,canQuote,showFinishPhoto);info.querySelector("details").open=true; }
+        else{
+          const palette=finishSwatches(r,null,false);if(palette)info.append(palette.element);
+          info.append(el("p","Tarif non vérifié · consultation uniquement"));
+        }
         for(const note of r.observations||[])info.append(el("p",note));
         const links=el("div","","sanycces-links");addLink(links,r.source,"Fiche fabricant","product");
         addLink(links,r.officialConfigurator,"Configurer en 3D chez Sanycces","product");
@@ -347,7 +419,7 @@
         info.append(links);columns.append(gallery,info);detail.append(back,columns);d.append(detail);d.scrollTop=0;back.focus({preventScroll:true});
       }
       function render(){
-        const list=filter(models,search.value,familyScope(),collections.value,materials.value,finishes.value);
+        const list=filter(scopedModels(),search.value,familyScope(),collections.value,materials.value,finishes.value);
         grid.replaceChildren();
         count.textContent=list.length+" modèle"+(list.length!==1?"s":"");
         if(!list.length)grid.append(el("p","Aucun modèle ne correspond à ces filtres."));
