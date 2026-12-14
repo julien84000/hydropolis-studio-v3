@@ -69,3 +69,16 @@ test('HEXA péninsule porte coulissante avec deux retours fixes, mêmes finition
  assert.deepEqual(api.peninsulaAssemblies(rows,1100,780,2000),[]);
  assert.deepEqual(api.peninsulaAssemblies(rows,980,780,1900),[]);
 });
+
+test('HEXA B2255 catalogue correction restores both truncated finishes at 1000 and 1010 mm',()=>{
+ const affected=rows.filter(x=>x.base==='B2255');
+ assert.equal(affected.length,3);
+ for(const x of affected) {
+  assert.deepEqual([x.lo,x.hi,x.height,x.cents],[970,1010,2000,50800]);
+  assert.match(x.label,/L97-101cm/);
+ }
+ assert.equal(api.compatible(rows,'niche','Battante',1000,2000).filter(x=>x.base==='B2255').length,3);
+ for(const w of [969,1011])assert.equal(api.compatible(rows,'niche','Battante',w,2000).some(x=>x.base==='B2255'),false);
+ assert.ok(rows.filter(x=>x.role==='product').every(x=>x.hi>=x.lo));
+ assert.deepEqual(api.mergedBands([{lo:970,hi:100},{lo:970,hi:1000},{lo:970,hi:1010},{lo:1070,hi:1100}]),[[970,1010],[1070,1100]]);
+});
