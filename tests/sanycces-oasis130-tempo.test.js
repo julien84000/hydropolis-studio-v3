@@ -32,7 +32,7 @@ test("Oasis 130 bicolour persists two colours and cannot bill another socle",()=
 
 test("Tempo bath requires a CUBN kit, never a cheaper washbasin kit",()=>{
  assert.ok(opts.validateTable(model(tempo),tempo));
- assert.equal(tempo.rows.length,29);
+ assert.equal(tempo.rows.length,32);
  const basin="BN152170075WG";
  assert.throws(()=>pick(tempo,{basin}),/corde et sa fixation obligatoires/);
  assert.throws(()=>pick(tempo,{basin,pedestal:"CULA00701CR"}),/incompatible/);
@@ -40,7 +40,10 @@ test("Tempo bath requires a CUBN kit, never a cheaper washbasin kit",()=>{
  assert.equal(sum(rows),3306);
  assert.deepEqual(rows.map(x=>x.reference),[basin,"CUBN15201CR","BA002BN152MA"]);
  assert.ok(rows[1].sanyccesComposition.secondaryThumbnailSource.endsWith("/chrome.png"));
- assert.equal(tempo.rows.filter(x=>x.group==="support").length,18);
+ assert.equal(tempo.rows.filter(x=>x.group==="support").length,21);
+ const rm=tempo.rows.find(x=>x.reference==="CUBN15201RM");
+ assert.match(rm.thumbnailNote,/n’est pas illustrée/);
+ assert.equal(sum(pick(tempo,{basin,pedestal:rm.reference})),2959);
  assert.throws(()=>pick(tempo,{basin,pedestal:"CUBN15201CR",accessories:["BA002BN152MA","BABN001MA"]}),/une seule option/);
 });
 

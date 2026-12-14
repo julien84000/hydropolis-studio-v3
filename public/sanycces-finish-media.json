@@ -954,5 +954,20 @@
         "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_702.jpg"
       }
     }
+  },
+  {
+    "modelId": "franc-wall-hung-bidet",
+    "source": "https://sanycces.es/en/product/franc-wall-hung-bidet/",
+    "photos": {
+      "Blanc brillant": {
+        "image": "https://sanycces.es/wp-content/uploads/2025/09/FRANC-BT-WG.png"
+      },
+      "Blanc mat": {
+        "image": "https://sanycces.es/wp-content/uploads/2025/09/FRANC-BT-WM.png"
+      },
+      "Noir mat": {
+        "image": "https://sanycces.es/wp-content/uploads/2025/09/FRANC-BT-BM.png"
+      }
+    }
   }
 ]

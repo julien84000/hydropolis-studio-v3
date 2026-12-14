@@ -1,0 +1,63 @@
+{
+  "modelId": "franc-wall-hung-bidet",
+  "primaryGroup": "bidet",
+  "source": {
+    "document": "SANITARY WARE _E_2026.pdf",
+    "page": 13,
+    "printedPages": [
+      24,
+      25
+    ],
+    "publicLanding": "https://sanycces.es/en/product/franc-wall-hung-bidet/"
+  },
+  "rows": [
+    {
+      "group": "bidet",
+      "reference": "BDM50454WG",
+      "label": "Blanc brillant",
+      "priceHT": 326,
+      "thumbnail": "data:image/webp;base64,UklGRmwEAABXRUJQVlA4IGAEAADwLQCdASrEAKUAPlUokEWjoqGUepzsOAVEtIHYD4xQd1GVBNVTgmkW/y4od/+Lt5+q+GzT0BCRSmm71iTmwJkD/7fnn/devp9MpuH4H/k7bP9lza+573auQzRePyj10XMA2zuxVw8mWgBcZP28wiZeaatyQOVkl+lpFkjJSehlm4K6DesHDthCarebKPqSnKzJ28P4vffPXVgKZIR8JbBPzWzyENXQZR99B2h4gI/f9fmyEaX6u1maS4+AzPOpxqUcPhvLdKYV2woYyGgBUbwmvHOGJA9VvbCAimzo6rlxbCTqIaI7WX6LXxW3pcEmksHSSmElAglanIwMK4+BXUH/jOzjbiok1iX70JYaVl8NI9H3PwBY2zrtM/bHHkVlZwoB3rOHPjxy7XU8NUighLMXQgH6h1UOIPQQzhketaiGebHh9TT8B9lhFi+LR70h6qjhi1F6fqHKIjBUKmZu84s7f+gs4ZoATKg9b4dDZqv48gRmrYtwwdigAP78qANK2pDxFfU1TaH40fCMfTYdVjeO7FE4HH8xbMPB1FlNkDM2SpPMCKO2eXwAN4WwbBD5knvX91/z208snnQYxJSOxb2gA6defGXEcbiw2Ec2bCcsnDUeiJAiuDF6HZNOlh4BXPc/NEfD5g1JIhqPFy9guy7nDBKk6XzZkIuae8Zi0ft6//Jx1+Pb+/TPWonMycpO11ow6SVamVclsQ5bJ4VpmN232kepqLi6hfsulGZmoVJWnZ+k/y4Vt2GMDDbJ1SKenxa6oxZEz8OB7uNFbAZSHAPB9nJ2xaMmKwuvTMDnxNlbERTCoaRUkDXUCU4PxFejqHqiB94ZrHb11hlUBbn0wvnyokVmFkPWzCNX5FZhJhxAYy0RTCEOCxnPSxzIUxtBsQ9G8ABsUmP22cjC08q4Fk4hqim7GiNQ2TT/e7z4Qpy0SGc4M3ACcQ+v9JWsRKovbC1S3EC8SomrCUV9VZbVDOC2tIpSYk6/2XwL4ye0hsgXZZvBTm51viNoz08Fc710NGj3JwvMrInOiSY2HWupAWGz0uSk8owXRvFCf3EWbaX2y6BAy2/XWw3dTQtKKbvcpP99H/N9NffhqomSwF1s7FOrBGXsaCM53rkCIrMNKFENgmoP8NY0Ya8ZlTPcfdeNM+tG8B99ARFyJRzi+28yPK9GsUvM5VxoXawucZn7OY9SzUqoo6xfylwZlrvoFPq4rw30IlwpR1JwvUfLxkjQSRNPjpnVMdNL8BraYEciNaIhfcKJSjO0iFvsxFCUdh6sMpgCYID0mQRNthou0lrPjls3GJw2mxYRrCg41DJ62+A0ErzRbJj0ru4vV41A4L4g1qHgGCIq6R6K3jprZxGTfP9MM5IAizGwzWtSlTFeuDG1rmiCKAIdt/6Sakv/xXVW4kQP0uX8f7oCHFh5NeNexDv7HdiuF/Drxd4p/FDtvFigDb0RndrMXTJMFGhRSf5O2GyCP9DxStALlRpNv3ngAAAA"
+    },
+    {
+      "group": "accessoire",
+      "reference": "ACCLV007WG",
+      "label": "Bonde click-clack · Blanc brillant",
+      "priceHT": 72,
+      "thumbnail": "data:image/webp;base64,UklGRqIDAABXRUJQVlA4IJYDAADQFQCdASpaADwAPlUqkEYjoqGhIqugcAqJaQDWN20OU09ocpY+Gzhn907wDoBOt3ks/Qf7v+Y2T14IMZf+X9KP/g/vXno+cP+F7gn8k/oP+f/tX49+Az9gPYT/VwjSMctdP3sftgT0vBZju6Yc3ff3mUIxn7CYFDzLz3efioYZmvDD6MjLzJldPjToOrLc26qlWQR+yeyxNKGR9F7V0d66XMPORUuNfQqssVFjSEPWa4IMhySL3wAA/v7sczmVrSfTOBWOb/G78XPa82qTdhP5pGk7eJbOgvBp2BsX7lHyv7qxZDpvtZb7EBerl3MJSovSn+15i4ryXfLBRsHDbiPlmqMOOmidib/fSP6b91x7ag6tiv5EwS387e5MZMLajyGeTOHsHfk+Cr96ncz+S79q7kcJPuuKh8uDgRDmdz4j9cNHptVmw/JH1LP2+9RxuZ/H5GD58ErzH8g5aBQ36TvYq8rf/Ex82PQByydSq28N8u+7Zhx+/C5/ob5DFW9Y6v8kFW+zKCzJDOQRGvs9ZlSDNr7Y+WF8dp4MoZRcfBZo5rv8ZiuWoRTy1UW2wUyuf+rWewmM+hYECJmfCl2TH+YrsTWSHXjPrJmBwfBo/PRFYP0Fr8AOLntVqiiqzVGzpMcGWJa9Xg/mVDmO4newbjEI/lfeS7pu+i+rRvgtXXJ//qn63jjGRsFjohDWwwqDuJNIjNwrFDK029GREV/k7qvp/6lnHIxjQCUrJSdhrsLv8raZ+HR6vmpce5WAxV546ly10GDu039P8418M/HQSNVh7QAJ/j0H3X+veJLFW98O3VFGt/FqSWKlRnHT+jC5pIsVo7fF//7K7f3gFOzOk9k1Ww3rxNJDwKdP/BPoBt7Myx5xSR37HLmWRR8+UImxhzUdA3at8MaZ1y/BCq5nLIVqw78+V3+XZQHN8fCzwveNb1CFiDRiWR9rntb4vY6Cozk+TQxIMEHtusZ8Nn/3HS5HyN7RRX3cnjFSA4DZ82EC+OrCRcuXRx5OHhhNuwO5RciB08nOwL8c4U43My8q46fD5xhjpddMylXU983VH25ZLXmjL5LTL5X/Z/1LJvb6Z61bdk0SPeKbxyZ4wudP/7nxm6/+GDuJDurjGucWOqH7WKOM+HqrnoLlAnvs3K2gY6oLB9pzHqggBVsiGYNoJSXFirtvRDF22Jpbsf8gyG7xz3qDbc8rL3TPBMqDXJ0EVMuleHBEAAA=",
+      "exclusiveGroup": "bonde du bidet",
+      "thumbnailSource": "Schéma et échantillon de finition du tarif fabricant"
+    },
+    {
+      "group": "bidet",
+      "reference": "BDM50454WM",
+      "label": "Blanc mat",
+      "priceHT": 455,
+      "thumbnail": "data:image/webp;base64,UklGRkwDAABXRUJQVlA4IEADAAAwKQCdASrEAKUAPlUmj0Wjoi6UK61s6AVEtIBsZlN1KO0vXLgnz8pEE8j/+L2hv8RQPT1pE3i8C0tvs99Yq041v85B5c/XPnYcp+0XCv4IjZgFSuKHReRH1fJ2IdMLlFwi/emWL0K/Yvnxt99aSS7HX8v4/131QYsFzlgL3lsMoyF37r84IIwiSZ78Z2JjsOcIKevcteNecnXBlEGl0sxMvftkt4kTLueQDnszIGCibAIOdVTGqrQUIvhTY8S+07Pi0J7q3IF20K2TOyposY35OuRC5U6/laZMHr+Za564Du9Re/LIptsmpzIykBMzHG/2rUwK2HFvPeTQuJmRoxWNym6CSWaeIKHUMTj7DX1b4OK1xW+qUkASYKY5e3bf2QmG5RAFZdxYro3CjZpqm98A5WazvRA7sSC0tFHnyrN/Qd1XlBbzdN9oz0IlmKYUaE1EAAD+/KgR2ETS0sv6YZi1NhRnxDBd0Mlk/RaJwUPVa1kpLd53nNZqTcMGFhRXvHqvzRo4cfBgTcrR+rhhhEr7/6Y1aeSPjF8dHGmRE69V9r0OMbjeWl+Jtrr9pewl9PVr8TBemVCjfTDFKzO3NwuNhYavqnk6EjploBun0xZ0E0+CrbNG67u9OxgbHjsf/tzDeR8EzGZXditPVBx8YAe/Ljx/wLFKOqRa3AtcMIlelE4wp3cwuKz5VVUjtexP5iEn4T7tfMO/qk1dUSMtBSJAWyQGJavUyQ1xWITzG4r+HyLUeI0YLihArotv2RwozA/IupRcW5zMARFZsPWrYv0ZiQDLswj/cKEfmmN12Hzx8ZqQLcD9WZar9lqZLKA8ZH3BwPXTdlYlCcYhCIV6g2Z8Ikk/5KhMoJNZM6d04KLjuA6zZw31XtNEo6ELw0ZlSXSauSMRuf5KCW6lXLprbHJDpQW8xo6oFP7Rz7nXBYXoESe6UnnaewT4h9eo7/ZpcpZCRbTceFGYGTtANr3KLk6zmoA1gMFYigHjjOjhGJnsRDa9vGqb2jvFVecWEeJJno6mMq8XO2LGYijH10H9RCcA0JH7U97H4PB+jULj4XclkNkdFIJacYeGUGrXA2bIIG1shl/nNbDBB8nhiQlVOAAA"
+    },
+    {
+      "group": "accessoire",
+      "reference": "ACCLV007WM",
+      "label": "Bonde click-clack · Blanc mat",
+      "priceHT": 72,
+      "thumbnail": "data:image/webp;base64,UklGRnYDAABXRUJQVlA4IGoDAADQFQCdASpaADwAPlUqkEYjoqGhIqugcAqJaQDWOKr1xOiH8V+0OUa/DePfeDtGf3TvAO0KwD9bvJc+c/3r8xuYDi08EGMv/L+kv/wf3rzp/OH/C9wT+S/0H/P/2r8e/AZ+wHsJ/q4RpGOWun72P2wJ6Xgsx3dMYddlSU7vqie4vgUPMvPd5+Khhma8Ncm1K0eObUNF+QJsi/CHEbSBvUYtze0BW/T0UZ/KWKixpCHrNcEGQ16/xoAA/v+rEALgsS/nIdnvG/g98XQq42qTaE/3B+5POI9swuaO/bT3A3qrzLgdt0DgxAewy/WCKyWLMBNnlWF9N6X3xCEEI24cX3RyVPb9ePSPv1xR+fLqYG2hlP3jUC6OQ68L7BUnjMuwdCVodKTdFMI9gMk/ku/av3rd7k4CXZN77vEY2a1TUgD+m1XJ8azNbofUyCht5V2bD2+HgleY/kHMAG1vTcYQiGz/xMfNj0AgCXVxhApPfoGIc4/foO/7/RD6BvWOr/JS9Ew9DEoNqaylRXt4qFF+if1ErgwJ6+ZRjKObcRYCFtr0MgugUuNDUM8yHW6AZkKYcMBi2XCPSV8Upyr/ModfLo5uCwW/lQNuSa78RYwfAJsOqdePp1wbLV2sSc7GTX2/ppFEAKygmZyOp3l0IvJCs/Wnr6L6tJESx2nv/tT/+JAIJ1WomDoDz92RPrXIKEP8evdn9NGRHxzk7ojLhvWhMmH53xVtP92GumZoo9SvOU+r3BTccgfqinznHzw08iTq8b42f34Z6GspOszkwZi56uW5te8SWsybLO9lA1klywnOh3/thy/vAadmbvpLNeWoDc0yR8Y7Q6up4BBYnF9ySjBfsgOXX+nulEOvNrT4r1Bwq0O21AfO92zmker5KZhD3Cc1NnYuZc+Ga8mlkUzplICb15Bt7YeUMsBfia90keX9BaxVU93ab/camDPLOQnYvDCAZUxtd21CBv3jqwkfJ5p/BtrpG/1x6WXwGAKqCJ/AR5O256t3mvW01LLy45MbdWRZ2jDz1cNcr6vONtKQmvNO+Tquf/dkjZpf6l4ajS8CPeJq3Lye3fiymF891nJ8NnvNpmlGcj2cRxKSdeOgQMLeMaLjS7ODyGbDb4CBPl9KVcsfKGuK2Ox8v7g5PYziyeeNOSNguvSCCIAA",
+      "exclusiveGroup": "bonde du bidet",
+      "thumbnailSource": "Schéma et échantillon de finition du tarif fabricant"
+    },
+    {
+      "group": "bidet",
+      "reference": "BDM50454BM",
+      "label": "Noir mat",
+      "priceHT": 455,
+      "thumbnail": "data:image/webp;base64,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"
+    },
+    {
+      "group": "accessoire",
+      "reference": "ACCLV007BM",
+      "label": "Bonde click-clack · Noir mat",
+      "priceHT": 72,
+      "thumbnail": "data:image/webp;base64,UklGRqIDAABXRUJQVlA4IJYDAACQFQCdASpaADwAPlUqkEajoqGhIqowcAqJaQDWOKpfAH8z7Hf6hz9vjE+2+9eRP9N3S39v1knyWfmf9y/MLmA0omNP/T+lZ/leU35n/3X+A+AX+R/0X/Sf2/8dPmq9iP7Aewp+sChWHIfk7H/xOTV7nu8VUJ/iWZjEGOYqCrXKE9eF0RZ72vVxmvDVg6RLCnjvvtgmyL8bV4DSPPxIe7wkJSbGBEQ6az8LJvLWByIr8S//3O8AAP7xS/MLHsqg6tu8r/4mPLnlR3zmsUaON/3W2An4LmMJ1QU63B8ExHxA3nIVl/j9IGSXWYqtN6MZM9zw3rEXZKUzJW2nhDTXSxbFWpE5yPbQDFiVH+Jb6fA5tWDXnbT5U0tmLf3lD0PR3xjKtVFUEN2N9gV8x6TZ6xAoIlqMYIbpJDX9cap/JfA4tAjtVQlmNKLeNSRV7/CBd+zA+m26oL6WFHCc65tqcutAvR4zngmqavkH5yR95Ma397h5//Hb82+R+Rh097MDnE+V2B/j+hvhi88ys+dW7b424qigC7UuIWdRrL2H2sqFk1n4esTk3rttVo76SLFJYZZHGEYvysk2A7Ljzfriw1WWqTQ/9VyETR4fDWsLrtvy7pXNHt5Y166/7LJI/f+QTPtXZdc9dBvbJEe3+OV19Jh6wuPGdz57pJ9tZB8G6hxFGaobGDEyoOKQNSK9qf+YN500UdktKomjf1ZXbfeVi0YY4MU5+9GeqkKGcndJae95mGgMO4Cs5JJQLh4ZtNTKe1Kv7tOcgiTfwNI4gEDwfnIXZkc6lVWwx8NTD43/ctGCXGYZ4ybR+j/El9JGu87V3gFsjbhr18cUw1Hs0/7cz/eBCycZjLzuf071Yx8Kz1urz75c1kFm6y33/96dwal9jTirJexUerejS9c877efvk9igOb9FaUZbaMcvdfi/irwh3YxBNWbVTJSJeLeHQ4La7nPQtoOYigZ+3a6PhZ/Q6+LXEtc2F09i5cGIGUTfQctR///myxpHaPA0vFbM3wGu6om95ukX3nX/O5QLhSGmuTRxHW5sMXkgdCKaAmJZdDDr9/06aq9x4Pm8wYupHB2qSLrX0eRELrknA5WW+o//VIrAC7FfkOnZ0PMtpClcG7PlhQ+0EaKjutYga1jv8miOaxfqqkqExaJYiCm/IFgS0BqvGPXpqGRDF5w5Iw1T+6LZsVLIvNUYdm/ea+drpGX4ok1C8AAAAA=",
+      "exclusiveGroup": "bonde du bidet",
+      "thumbnailSource": "Schéma et échantillon de finition du tarif fabricant"
+    }
+  ]
+}

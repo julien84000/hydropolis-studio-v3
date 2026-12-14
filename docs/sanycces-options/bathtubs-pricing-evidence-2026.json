@@ -1,0 +1,877 @@
+{
+  "source": "BATHTUBS_E_2026.pdf",
+  "status": "Saisie des tableaux HT uniquement, non connectée à l’application; vérifier finitions/contraintes et options avant activation.",
+  "models": [
+    {
+      "model": "modern-bathtub",
+      "source": {
+        "pdf": "BATHTUBS_E_2026.pdf",
+        "page": 38,
+        "printedPages": [
+          74,
+          75
+        ]
+      },
+      "variants": [
+        {
+          "ref": "BN303170080WM",
+          "priceHT": 2860,
+          "size": "170 × 80 cm",
+          "mode": null,
+          "finish": "Blanc mat"
+        },
+        {
+          "ref": "BN303170080WMRAL",
+          "priceHT": 3812,
+          "size": "170 × 80 cm",
+          "mode": null,
+          "finish": "ColorMateria extérieur"
+        },
+        {
+          "ref": "BN303170080CMA",
+          "priceHT": 4505,
+          "size": "170 × 80 cm",
+          "mode": null,
+          "finish": "ColorMateria intégral"
+        }
+      ],
+      "details": "Accessoires p.38 : Mistral BABN001MA, Poniente BNACC208 ; personnalisation RAL/NCS."
+    },
+    {
+      "model": "bathtub_rondo",
+      "source": {
+        "pdf": "BATHTUBS_E_2026.pdf",
+        "page": 41,
+        "printedPages": [
+          80,
+          81
+        ]
+      },
+      "variants": [
+        {
+          "ref": "BN312150075WM",
+          "priceHT": 2695,
+          "size": "150 × 75 cm",
+          "mode": null,
+          "finish": "Blanc mat"
+        },
+        {
+          "ref": "BN312150075WG",
+          "priceHT": 2750,
+          "size": "150 × 75 cm",
+          "mode": null,
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN312150075WMRAL",
+          "priceHT": 3407,
+          "size": "150 × 75 cm",
+          "mode": null,
+          "finish": "ColorMateria ext. sur blanc mat"
+        },
+        {
+          "ref": "BN312150075WGRAL",
+          "priceHT": 3465,
+          "size": "150 × 75 cm",
+          "mode": null,
+          "finish": "ColorMateria ext. sur blanc brillant"
+        },
+        {
+          "ref": "BN312150075CMA",
+          "priceHT": 4158,
+          "size": "150 × 75 cm",
+          "mode": null,
+          "finish": "ColorMateria intégral"
+        },
+        {
+          "ref": "BN312170080WM",
+          "priceHT": 2750,
+          "size": "170 × 80 cm",
+          "mode": null,
+          "finish": "Blanc mat"
+        },
+        {
+          "ref": "BN312170080WG",
+          "priceHT": 3025,
+          "size": "170 × 80 cm",
+          "mode": null,
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN312170080WMRAL",
+          "priceHT": 3581,
+          "size": "170 × 80 cm",
+          "mode": null,
+          "finish": "ColorMateria ext. sur blanc mat"
+        },
+        {
+          "ref": "BN312170080WGRAL",
+          "priceHT": 3754,
+          "size": "170 × 80 cm",
+          "mode": null,
+          "finish": "ColorMateria ext. sur blanc brillant"
+        },
+        {
+          "ref": "BN312170080CMA",
+          "priceHT": 4447,
+          "size": "170 × 80 cm",
+          "mode": null,
+          "finish": "ColorMateria intégral"
+        }
+      ],
+      "details": "Accessoires p.41 : Mistral BABN001MA, Poniente BNACC208 ; personnalisation RAL/NCS."
+    },
+    {
+      "model": "trento",
+      "source": {
+        "pdf": "BATHTUBS_E_2026.pdf",
+        "page": 72,
+        "printedPages": [
+          142,
+          143
+        ]
+      },
+      "variants": [
+        {
+          "ref": "BN125150075WM",
+          "priceHT": 1705,
+          "size": "150 × 75 cm",
+          "mode": null,
+          "finish": "Blanc mat"
+        },
+        {
+          "ref": "BN125150075WG",
+          "priceHT": 1595,
+          "size": "150 × 75 cm",
+          "mode": null,
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN125150075WMRAL",
+          "priceHT": 2420,
+          "size": "150 × 75 cm",
+          "mode": null,
+          "finish": "ColorMateria ext. sur blanc mat"
+        },
+        {
+          "ref": "BN125150075WGRAL",
+          "priceHT": 2310,
+          "size": "150 × 75 cm",
+          "mode": null,
+          "finish": "ColorMateria ext. sur blanc brillant"
+        },
+        {
+          "ref": "BN125150075CMA",
+          "priceHT": 3190,
+          "size": "150 × 75 cm",
+          "mode": null,
+          "finish": "ColorMateria intégral"
+        },
+        {
+          "ref": "BN125170080WM",
+          "priceHT": 1870,
+          "size": "170 × 80 cm",
+          "mode": null,
+          "finish": "Blanc mat"
+        },
+        {
+          "ref": "BN125170080WG",
+          "priceHT": 1760,
+          "size": "170 × 80 cm",
+          "mode": null,
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN125170080WMRAL",
+          "priceHT": 2640,
+          "size": "170 × 80 cm",
+          "mode": null,
+          "finish": "ColorMateria ext. sur blanc mat"
+        },
+        {
+          "ref": "BN125170080WGRAL",
+          "priceHT": 2530,
+          "size": "170 × 80 cm",
+          "mode": null,
+          "finish": "ColorMateria ext. sur blanc brillant"
+        },
+        {
+          "ref": "BN125170080CMA",
+          "priceHT": 3300,
+          "size": "170 × 80 cm",
+          "mode": null,
+          "finish": "ColorMateria intégral"
+        }
+      ],
+      "details": "Accessoires p.72 : éclairage périmétrique (voir références/règles), Sanygrip SGBN001 191 €, Mistral BABN001MA, Poniente BNACC208."
+    },
+    {
+      "model": "cube",
+      "source": {
+        "pdf": "BATHTUBS_E_2026.pdf",
+        "page": 75,
+        "printedPages": [
+          148,
+          149
+        ]
+      },
+      "variants": [
+        {
+          "ref": "BN12116070",
+          "priceHT": 418,
+          "size": "160 × 70 cm",
+          "mode": "Sans hydromassage",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12117070",
+          "priceHT": 429,
+          "size": "170 × 70 cm",
+          "mode": "Sans hydromassage",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12117075",
+          "priceHT": 451,
+          "size": "170 × 75 cm",
+          "mode": "Sans hydromassage",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12117080",
+          "priceHT": 462,
+          "size": "170 × 80 cm",
+          "mode": "Sans hydromassage",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12118080",
+          "priceHT": 495,
+          "size": "180 × 80 cm",
+          "mode": "Sans hydromassage",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12118090",
+          "priceHT": 550,
+          "size": "180 × 90 cm",
+          "mode": "Sans hydromassage",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12119090",
+          "priceHT": 605,
+          "size": "190 × 90 cm",
+          "mode": "Sans hydromassage",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN121190120",
+          "priceHT": 1320,
+          "size": "190 × 120 cm",
+          "mode": "Sans hydromassage",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12116070B",
+          "priceHT": 1089,
+          "size": "160 × 70 cm",
+          "mode": "Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12117070B",
+          "priceHT": 1089,
+          "size": "170 × 70 cm",
+          "mode": "Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12117075B",
+          "priceHT": 1089,
+          "size": "170 × 75 cm",
+          "mode": "Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12117080B",
+          "priceHT": 1089,
+          "size": "170 × 80 cm",
+          "mode": "Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12118080B",
+          "priceHT": 1111,
+          "size": "180 × 80 cm",
+          "mode": "Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12118090B",
+          "priceHT": 1271,
+          "size": "180 × 90 cm",
+          "mode": "Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12119090B",
+          "priceHT": 1386,
+          "size": "190 × 90 cm",
+          "mode": "Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN121190120B",
+          "priceHT": 2096,
+          "size": "190 × 120 cm",
+          "mode": "Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12116070TT",
+          "priceHT": 1474,
+          "size": "160 × 70 cm",
+          "mode": "T Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12117070TT",
+          "priceHT": 1474,
+          "size": "170 × 70 cm",
+          "mode": "T Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12117075TT",
+          "priceHT": 1474,
+          "size": "170 × 75 cm",
+          "mode": "T Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12117080TT",
+          "priceHT": 1474,
+          "size": "170 × 80 cm",
+          "mode": "T Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12118080TT",
+          "priceHT": 1559,
+          "size": "180 × 80 cm",
+          "mode": "T Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12118090TT",
+          "priceHT": 1766,
+          "size": "180 × 90 cm",
+          "mode": "T Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12119090TT",
+          "priceHT": 1817,
+          "size": "190 × 90 cm",
+          "mode": "T Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN121190120TT",
+          "priceHT": 2477,
+          "size": "190 × 120 cm",
+          "mode": "T Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12116070BW",
+          "priceHT": 1694,
+          "size": "160 × 70 cm",
+          "mode": "B Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12117070BW",
+          "priceHT": 1694,
+          "size": "170 × 70 cm",
+          "mode": "B Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12117075BW",
+          "priceHT": 1694,
+          "size": "170 × 75 cm",
+          "mode": "B Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12117080BW",
+          "priceHT": 1694,
+          "size": "170 × 80 cm",
+          "mode": "B Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12118080BW",
+          "priceHT": 1825,
+          "size": "180 × 80 cm",
+          "mode": "B Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12118090BW",
+          "priceHT": 1998,
+          "size": "180 × 90 cm",
+          "mode": "B Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12119090BW",
+          "priceHT": 2236,
+          "size": "190 × 90 cm",
+          "mode": "B Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN121190120BW",
+          "priceHT": 2697,
+          "size": "190 × 120 cm",
+          "mode": "B Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12116070DS",
+          "priceHT": 2287,
+          "size": "160 × 70 cm",
+          "mode": "DS Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12117070DS",
+          "priceHT": 2287,
+          "size": "170 × 70 cm",
+          "mode": "DS Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12117075DS",
+          "priceHT": 2287,
+          "size": "170 × 75 cm",
+          "mode": "DS Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12117080DS",
+          "priceHT": 2287,
+          "size": "170 × 80 cm",
+          "mode": "DS Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12118080DS",
+          "priceHT": 2312,
+          "size": "180 × 80 cm",
+          "mode": "DS Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12118090DS",
+          "priceHT": 2505,
+          "size": "180 × 90 cm",
+          "mode": "DS Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12119090DS",
+          "priceHT": 2541,
+          "size": "190 × 90 cm",
+          "mode": "DS Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN121190120DS",
+          "priceHT": 4320,
+          "size": "190 × 120 cm",
+          "mode": "DS Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12116070E",
+          "priceHT": 4828,
+          "size": "160 × 70 cm",
+          "mode": "Elegance",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12117070E",
+          "priceHT": 4828,
+          "size": "170 × 70 cm",
+          "mode": "Elegance",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12117075E",
+          "priceHT": 4828,
+          "size": "170 × 75 cm",
+          "mode": "Elegance",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12117080E",
+          "priceHT": 4828,
+          "size": "170 × 80 cm",
+          "mode": "Elegance",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12118080E",
+          "priceHT": 4955,
+          "size": "180 × 80 cm",
+          "mode": "Elegance",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12118090E",
+          "priceHT": 5018,
+          "size": "180 × 90 cm",
+          "mode": "Elegance",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN12119090E",
+          "priceHT": 5057,
+          "size": "190 × 90 cm",
+          "mode": "Elegance",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN121190120E",
+          "priceHT": 6861,
+          "size": "190 × 120 cm",
+          "mode": "Elegance",
+          "finish": "Blanc brillant"
+        }
+      ],
+      "details": "Tablier acrylique spécifique 190 × 120 affiché à 1 035 € ; contrôler sa référence/compatibilité avant intégration. Options hydro : vérifier p.179, exclusions selon pack et dimension."
+    },
+    {
+      "model": "serena",
+      "source": {
+        "pdf": "BATHTUBS_E_2026.pdf",
+        "page": 77,
+        "printedPages": [
+          152,
+          153
+        ]
+      },
+      "variants": [
+        {
+          "ref": "BN11814070",
+          "priceHT": 307,
+          "size": "140 × 70 cm",
+          "mode": "Sans hydromassage",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11815070",
+          "priceHT": 311,
+          "size": "150 × 70 cm",
+          "mode": "Sans hydromassage",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11816070",
+          "priceHT": 315,
+          "size": "160 × 70 cm",
+          "mode": "Sans hydromassage",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11816075",
+          "priceHT": 321,
+          "size": "160 × 75 cm",
+          "mode": "Sans hydromassage",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11817070",
+          "priceHT": 317,
+          "size": "170 × 70 cm",
+          "mode": "Sans hydromassage",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11817075",
+          "priceHT": 339,
+          "size": "170 × 75 cm",
+          "mode": "Sans hydromassage",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11818080",
+          "priceHT": 382,
+          "size": "180 × 80 cm",
+          "mode": "Sans hydromassage",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11814070B",
+          "priceHT": 912,
+          "size": "140 × 70 cm",
+          "mode": "Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11815070B",
+          "priceHT": 912,
+          "size": "150 × 70 cm",
+          "mode": "Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11816070B",
+          "priceHT": 912,
+          "size": "160 × 70 cm",
+          "mode": "Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11816075B",
+          "priceHT": 953,
+          "size": "160 × 75 cm",
+          "mode": "Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11817070B",
+          "priceHT": 912,
+          "size": "170 × 70 cm",
+          "mode": "Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11817075B",
+          "priceHT": 953,
+          "size": "170 × 75 cm",
+          "mode": "Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11818080B",
+          "priceHT": 1011,
+          "size": "180 × 80 cm",
+          "mode": "Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11814070TT",
+          "priceHT": 1138,
+          "size": "140 × 70 cm",
+          "mode": "T Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11815070TT",
+          "priceHT": 1138,
+          "size": "150 × 70 cm",
+          "mode": "T Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11816070TT",
+          "priceHT": 1138,
+          "size": "160 × 70 cm",
+          "mode": "T Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11816075TT",
+          "priceHT": 1154,
+          "size": "160 × 75 cm",
+          "mode": "T Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11817070TT",
+          "priceHT": 1138,
+          "size": "170 × 70 cm",
+          "mode": "T Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11817075TT",
+          "priceHT": 1154,
+          "size": "170 × 75 cm",
+          "mode": "T Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11818080TT",
+          "priceHT": 1220,
+          "size": "180 × 80 cm",
+          "mode": "T Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11814070BW",
+          "priceHT": 1286,
+          "size": "140 × 70 cm",
+          "mode": "B Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11815070BW",
+          "priceHT": 1286,
+          "size": "150 × 70 cm",
+          "mode": "B Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11816070BW",
+          "priceHT": 1286,
+          "size": "160 × 70 cm",
+          "mode": "B Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11816075BW",
+          "priceHT": 1305,
+          "size": "160 × 75 cm",
+          "mode": "B Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11817070BW",
+          "priceHT": 1286,
+          "size": "170 × 70 cm",
+          "mode": "B Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11817075BW",
+          "priceHT": 1305,
+          "size": "170 × 75 cm",
+          "mode": "B Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11818080BW",
+          "priceHT": 1340,
+          "size": "180 × 80 cm",
+          "mode": "B Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11814070DS",
+          "priceHT": 1715,
+          "size": "140 × 70 cm",
+          "mode": "DS Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11815070DS",
+          "priceHT": 1715,
+          "size": "150 × 70 cm",
+          "mode": "DS Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11816070DS",
+          "priceHT": 1715,
+          "size": "160 × 70 cm",
+          "mode": "DS Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11816075DS",
+          "priceHT": 1842,
+          "size": "160 × 75 cm",
+          "mode": "DS Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11817070DS",
+          "priceHT": 1715,
+          "size": "170 × 70 cm",
+          "mode": "DS Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11817075DS",
+          "priceHT": 1842,
+          "size": "170 × 75 cm",
+          "mode": "DS Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11818080DS",
+          "priceHT": 2096,
+          "size": "180 × 80 cm",
+          "mode": "DS Confort",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11814070E",
+          "priceHT": 3328,
+          "size": "140 × 70 cm",
+          "mode": "Elegance",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11815070E",
+          "priceHT": 3328,
+          "size": "150 × 70 cm",
+          "mode": "Elegance",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11816070E",
+          "priceHT": 3328,
+          "size": "160 × 70 cm",
+          "mode": "Elegance",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11816075E",
+          "priceHT": 3449,
+          "size": "160 × 75 cm",
+          "mode": "Elegance",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11817070E",
+          "priceHT": 3328,
+          "size": "170 × 70 cm",
+          "mode": "Elegance",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11817075E",
+          "priceHT": 3449,
+          "size": "170 × 75 cm",
+          "mode": "Elegance",
+          "finish": "Blanc brillant"
+        },
+        {
+          "ref": "BN11818080E",
+          "priceHT": 3630,
+          "size": "180 × 80 cm",
+          "mode": "Elegance",
+          "finish": "Blanc brillant"
+        }
+      ],
+      "details": "Options Sanygrip/accessoires à contrôler par pack ; pas de tablier ou vidage présumé."
+    }
+  ],
+  "unmatched": [
+    {
+      "model": "bali",
+      "why": "nom non retrouvé dans le PDF fourni"
+    },
+    {
+      "model": "rust",
+      "why": "nom non retrouvé dans le PDF fourni"
+    }
+  ]
+}

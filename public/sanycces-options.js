@@ -1,7 +1,7 @@
 (function(root){
 "use strict";
-const rules={vasque:"Vasque",semiPiédestal:"Semi-piédestal",piedestal:"Piédestal",baignoire:"Baignoire",support:"Support",accessoire:"Accessoire"};
-const config=table=>table?.primaryGroup==="baignoire"?{primary:"baignoire",support:"support",category:"Bain"}:{primary:"vasque",support:table?.supportGroup==="piedestal"?"piedestal":"semiPiédestal",category:"Lavabo"};
+const rules={bidet:"Bidet",vasque:"Vasque",semiPiédestal:"Semi-piédestal",piedestal:"Piédestal",baignoire:"Baignoire",support:"Support",accessoire:"Accessoire"};
+const config=table=>table?.primaryGroup==="bidet"?{primary:"bidet",support:"support",category:"WC"}:table?.primaryGroup==="baignoire"?{primary:"baignoire",support:"support",category:"Bain"}:{primary:"vasque",support:table?.supportGroup==="piedestal"?"piedestal":"semiPiédestal",category:"Lavabo"};
 const formatHT=n=>n.toLocaleString("fr-FR",{style:"currency",currency:"EUR"})+" HT";
 function thumbnail(x){
   const value=typeof x==="string"?x:"";
@@ -12,7 +12,7 @@ function color(raw){
  return /^(?:RAL (?:[0-9]{4}|(?:DESIGN )?[0-9]{3} [0-9]{2} [0-9]{2})|NCS (?:S )?[0-9]{4}-(?:N|[YRGB](?:[0-9]{2}[YRGB])?))$/.test(value)?value:"";
 }
 function validateTable(model,table){
- if(!model||table?.modelId!==model.id||!Array.isArray(table.rows)||!/^(?:BASINS|BATHTUBS)_E_2026\.pdf$/.test(table.source?.document||"")||!Number.isInteger(table.source?.page)||table.source.page<1)return false;
+ if(!model||table?.modelId!==model.id||!Array.isArray(table.rows)||!/^(?:BASINS|BATHTUBS|SANITARY WARE )_E_2026\.pdf$/.test(table.source?.document||"")||!Number.isInteger(table.source?.page)||table.source.page<1)return false;
  const spec=config(table), seen=new Set(), pedestal=new Set(table.rows.filter(r=>r.group===spec.support).map(r=>r.reference));
  return table.rows.some(r=>r.group===spec.primary)&&table.rows.every(r=>{
   if(![spec.primary,spec.support,"accessoire"].includes(r.group)||!/^[-A-Z0-9]{3,30}$/.test(r.reference)||seen.has(r.reference)||!Number.isFinite(r.priceHT)||r.priceHT<=0||!thumbnail(r.thumbnail)||typeof r.label!=="string"||!r.label.trim())return false;
@@ -60,7 +60,7 @@ function composition(model,table,{basin="",pedestal="",accessories=[],colors={},
  });
 }
 function make(tag, label, cls){const e=document.createElement(tag);if(label)e.textContent=label;if(cls)e.className=cls;return e;}
-function mount(host,model,table,{canAdd,onAdd,baseFor,onError}){
+function mount(host,model,table,{canAdd,onAdd,baseFor,onError,onMainSelected}){
  if(!validateTable(model,table))return false;
  const box=make("section","","sanycces-option-box");
  const group=(title)=>{const g=make("fieldset","","sanycces-option-group");g.append(make("legend",title));box.append(g);return g;};
@@ -98,7 +98,7 @@ function mount(host,model,table,{canAdd,onAdd,baseFor,onError}){
    const img=make("img");img.src=thumbnail(row.thumbnail);img.alt="";img.width=85;img.height=68;img.loading="lazy";
    select.onchange=()=>{
     if(kind==="accessoire")pick.accessories=select.checked?[...pick.accessories,row.reference]:pick.accessories.filter(x=>x!==row.reference);
-    else pick[key]=row.reference;
+    else {pick[key]=row.reference;if(key==="basin")onMainSelected?.(row);}
     refresh();
    };
    tile.append(select,img,make("strong",row.label),make("small",row.reference),make("small",formatHT(row.priceHT)));

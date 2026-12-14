@@ -168,7 +168,8 @@
     "vistabella":"/sanycces-technical/vistabella.pdf",
     "mantua":"/sanycces-technical/mantua.pdf",
     "roma":"/sanycces-technical/roma.pdf",
-    "vortex-wall-mounted-toilet":"/sanycces-technical/franc-wcm50454.pdf"
+    "vortex-wall-mounted-toilet":"/sanycces-technical/franc-wcm50454.pdf",
+    "franc-wall-hung-bidet":"/sanycces-technical/franc-bdm50454.pdf"
   });
   function quoteRecord(models, modelId, ref) {
     const model=models.find(r=>r.id===modelId);
@@ -280,7 +281,7 @@
     if (!source) source=fetch("/sanycces-catalogue.json").then(r=>{if(!r.ok)throw Error("catalogue");return r.json();}).catch(error=>{source=null;throw error;});
     return source;
   }
-  const illustratedOptions={oasis:"/sanycces-options/oasis-bath-170-options.json","oasis-free-standing-semi-pedestal":"/sanycces-options/oasis-semitotem-options.json","oasis-free-standing-pedestal-for-basin":"/sanycces-options/oasis-totem-options.json",calma:"/sanycces-options/calma-options.json","duna-bathtub-freestanding-170":"/sanycces-options/duna-bath-options.json","duna-ofuro":"/sanycces-options/duna-ofuro-options.json","tempo-2":"/sanycces-options/tempo-basin-options.json","oasis-bathutb-freestanding-d130":"/sanycces-options/oasis-bath-130-options.json",tempo:"/sanycces-options/tempo-bath-options.json"};
+  const illustratedOptions={"franc-wall-hung-bidet":"/sanycces-options/franc-bidet-options.json",oasis:"/sanycces-options/oasis-bath-170-options.json","oasis-free-standing-semi-pedestal":"/sanycces-options/oasis-semitotem-options.json","oasis-free-standing-pedestal-for-basin":"/sanycces-options/oasis-totem-options.json",calma:"/sanycces-options/calma-options.json","duna-bathtub-freestanding-170":"/sanycces-options/duna-bath-options.json","duna-ofuro":"/sanycces-options/duna-ofuro-options.json","tempo-2":"/sanycces-options/tempo-basin-options.json","oasis-bathutb-freestanding-d130":"/sanycces-options/oasis-bath-130-options.json",tempo:"/sanycces-options/tempo-bath-options.json"};
   const optionLoads=new Map();
   function loadIllustratedOptions(modelId){
     const path=illustratedOptions[modelId];
@@ -436,7 +437,8 @@
             host.replaceChildren();
             const mounted=window.SanyccesOptions?.mount(host,r,table,{
               canAdd:typeof onAdd==="function",
-              baseFor:(id,ref)=>quoteRecord(models,id,ref),
+              onMainSelected:row=>showFinishPhoto(row.label),
+              baseFor:(id,ref)=>quoteRecord(models,id,ref)||(Object.hasOwn(verifiedTechnicalCopies,id)?{technicalSheetUrl:verifiedTechnicalCopies[id],technicalSheetLabel:"Fiche technique fabricant du modèle"}:null),
               onError:err=>{status.textContent=err.message||"Impossible d’ajouter la configuration.";},
               onAdd:async records=>{
                 if(typeof onAdd!=="function")return false;
