@@ -99,3 +99,7 @@ Même périmètre : 142 245 lignes, 29 marques. Champs présents et preuves docu
 ### Cas complémentaires Bette
 
 [Tests de recherche pose, textile, vidage et norme](audit-bette-recherche-cas-limites.md). Contrôles ponctuels, sans nouvelle couverture des variantes dans le registre.
+
+### Préparer la recherche guidée
+
+[Recette Groq et prochaines preuves par fabricant](audit-groq-recette-et-preuves.md). Les règles de recherche sont documentées ; leur exécution avec Groq n’est pas validée.
