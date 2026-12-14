@@ -79,3 +79,12 @@ Les fiches produit officielles identifient ces articles comme **boutons marche/a
 | [R96773](https://www.zucchettidesign.it/en/products/r96773) | Douche latérale | Commande d’un organe, pas corps générique |
 | [R96774](https://www.zucchettidesign.it/en/products/r96774) | Jet pulvérisé | Studio : Robinetterie ; commande de jet à distinguer |
 | [R96775](https://www.zucchettidesign.it/en/products/r96775) | Bec de baignoire | Commande d’un organe, pas corps générique |
+
+### Ordre de traitement des écarts
+
+Même périmètre : 142 245 lignes, 29 marques. Champs présents et preuves documentées ne se confondent pas.
+
+1. Avant de chiffrer, vérifier les **2 992 lignes Ritmonio** portant « composition à confirmer » ; les façades rapprochées ne prouvent pas le corps ni le nombre de sorties. Chez Zucchetti, distinguer les six lignes ZAL806 selon les deux corps publiés.
+2. Pour le carrelage, conserver la classe R à l'identifiant exact : Florim 2 246, Marazzi 2 152, CEDIT 160, 41zero42 8. Ne pas déduire une classe du format d'une autre variante. Cas test : Florim 775046, 60 × 120, 9 mm, Matte PTV R10, 2 pièces par boîte.
+3. Treemme : 11 770 rattachements de portée variable ; 378 champs techniques présents ne valent pas 378 documents ouverts. Les 36 303 rattachements Nicolazzi restent à la photo du modèle. Consulter les annexes dédiées pour les ressources des configurateurs, même lorsqu'un champ brut est vide.
+4. Pour la recherche, distinguer style déclaré, lecture du dessin et critères techniques stricts ; Ten Ten est le cas de non-régression à retenir.
