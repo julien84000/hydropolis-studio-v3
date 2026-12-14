@@ -240,7 +240,45 @@ function updateUserBox(){
   el.innerHTML=`<div class="user-box-main"><b>${esc(cloud.user.name)}</b><small>@${esc(cloud.user.username)}${cloud.user.role==="admin"?" · Admin":""}</small>${contact?`<small>${esc(contact)}</small>`:""}</div>
     <button class="tiny" id="logoutBtn">Déconnexion</button>`;
   $("#logoutBtn").onclick=()=>cloudLogout(true);
+  if(window.HydroIrsap&&cloud.user?.role==="admin"&&cloud.token){
+    const button=document.createElement("button");button.className="tiny";button.type="button";
+    button.textContent="Importer le tarif IRSAP";button.onclick=openIrsapTariffImport;el.append(button);
+  }
 }
+function openIrsapTariffImport(){
+  if(!cloud.token||cloud.user?.role!=="admin"||document.getElementById("irsapTariffImport"))return;
+  const auth=cloud.token,d=document.createElement("dialog");d.id="irsapTariffImport";d.className="irsap-dialog";d.setAttribute("aria-label","Importer le tarif IRSAP");
+  const title=document.createElement("h2");title.textContent="Importer le tarif IRSAP";
+  const hint=document.createElement("p");hint.textContent="Chargez le fichier préparé .gz. Un import valide remplace le tarif actif ; un fichier invalide le laisse intact.";
+  const file=document.createElement("input");file.type="file";file.accept=".gz,application/gzip";file.setAttribute("aria-label","Tarif IRSAP préparé");
+  const button=document.createElement("button");button.type="button";button.textContent="Importer et activer";button.className="btn primary";button.disabled=true;
+  const status=document.createElement("p");status.setAttribute("role","status");
+  const close=document.createElement("button");close.type="button";close.textContent="Fermer";close.onclick=()=>d.close();
+  const valid=()=>d.isConnected&&cloud.token===auth&&cloud.user?.role==="admin";
+  file.onchange=()=>{button.disabled=!file.files?.length;};
+  button.onclick=async()=>{
+    if(!valid()){d.close();return;}
+    const selected=file.files?.[0];
+    if(!selected||!selected.name.toLowerCase().endsWith(".gz")||selected.size<20||selected.size>3*1024*1024){
+      status.textContent="Sélectionnez un fichier .gz de moins de 3 Mo.";return;
+    }
+    button.disabled=close.disabled=file.disabled=true;
+    status.textContent="Validation et import du tarif IRSAP…";
+    try{
+      const payload=await authRequest("/api/irsap-catalogue",{method:"PUT",body:selected,headers:{"Content-Type":"application/gzip"}});
+      if(!valid())return;
+      if(payload?.ok!==true||!Number.isInteger(payload.count))throw new Error("Import non confirmé.");
+      status.textContent=payload.count.toLocaleString("fr-FR")+" références enregistrées. Le catalogue est disponible.";
+      irsapCatalogueAvailability={token:auth,ready:true,pending:null};renderBrandRail();
+      file.value="";
+    }catch(error){if(valid())status.textContent=error.message||"Import du tarif non confirmé.";}
+    finally{if(valid()){close.disabled=file.disabled=false;button.disabled=!file.files?.length;}}
+  };
+  d.addEventListener("close",()=>d.remove(),{once:true});
+  d.addEventListener("cancel",e=>{if(close.disabled)e.preventDefault();});
+  d.append(title,hint,file,button,close,status);document.body.append(d);d.showModal();
+}
+
 function updateCloudStatus(text=""){
   const el=$("#cloudProjectStatus");if(!el)return;
   if(text){el.textContent=text;return}
@@ -257,6 +295,7 @@ function offlineUserKey(){return "hydropolis-offline-user"}
 function offlineProjectListKey(){return cloud.user?.id?`hydropolis-project-list:${cloud.user.id}`:""}
 function cloudLogout(reload=true){
   document.getElementById("irsapPurchaseEstimate")?.remove();
+  document.getElementById("irsapTariffImport")?.close();
   cloud.token="";cloud.user=null;cloud.currentProjectId=null;cloud.currentProjectUpdatedAt=null;cloud.projects=[];
   cloudAssetTickets.clear();cloudAssetPending.clear();
   alpiConditions=null;
@@ -1918,6 +1957,7 @@ async function addIrsapToProject(p,roomId,projectId,auth){
     imageFinishMatch:quote.photoMatch==="exact-reference-and-finish"?"exact":"model-only",
     imageSource:quote.photoMatch==="exact-reference-and-finish"?"Photo fabricant, finition exacte":"Photo fabricant, finition illustrative",
     technicalSheetUrl:docs.find(x=>x.label==="Fiche technique")?.url||"",technicalSheetType:"pdf",
+    technicalSheetLabel:quote.technicalSheetScope==="family-orientation"?"Fiche fabricant : gamme et orientation":quote.technicalSheetScope==="variant-table"?"Fiche fabricant : tableau des variantes":"Fiche technique",
     installationGuideUrl:docs.find(x=>x.label==="Notice de pose")?.url||"",
     configuratorType:"irsap-fabdis"
   },roomId);
@@ -1947,10 +1987,23 @@ async function openIrsapCatalogue(){
   }});
 }
 
+let irsapCatalogueAvailability={token:"",ready:false,pending:null};
+function refreshIrsapCatalogueAvailability(){
+  if(!window.HydroIrsap||!cloud.token)return;
+  const token=cloud.token,prior=irsapCatalogueAvailability;
+  if(prior.token===token&&(prior.ready||prior.pending))return;
+  const current={token,ready:false,pending:null};
+  irsapCatalogueAvailability=current;
+  current.pending=apiFetch("/api/irsap-catalogue/status",{cache:"no-store"}).then(r=>{
+    if(current!==irsapCatalogueAvailability||cloud.token!==token)return;
+    current.ready=r?.ready===true;
+    renderBrandRail();
+  }).catch(()=>{}).finally(()=>{current.pending=null;});
+}
 function renderBrandRail(){
   const host=$("#brandRail");if(!host)return;
   const current=$("#manufacturerFilter")?.value||"";
-  const makers=[...new Set([...valuesFor("manufacturer"),...(window.HydroIrsap&&cloud.token?["IRSAP"]:[])])]
+  const makers=[...new Set([...valuesFor("manufacturer"),...(window.HydroIrsap&&cloud.token&&irsapCatalogueAvailability.token===cloud.token&&irsapCatalogueAvailability.ready?["IRSAP"]:[])])]
     .sort((a,b)=>String(a).localeCompare(String(b),"fr",{sensitivity:"base"}));
   host.innerHTML=["",...makers].map(m=>`<button type="button" class="brand-chip ${m===current?"active":""}" data-maker="${esc(m)}">${esc(m||"Toutes les marques")}<small>${m==="Sanycces"||m==="IRSAP"?"Configurateur":(m?CATALOG.filter(p=>p.manufacturer===m).length:CATALOG.length).toLocaleString("fr-FR")}</small></button>`).join("");
   $$(".brand-chip",host).forEach(btn=>btn.onclick=()=>{
@@ -5472,7 +5525,7 @@ function showView(v){
   $("#viewSubtitle").textContent=t[v][1];
   renderV11Overview(v);
 
-  if(v==="catalog")renderBrandRail();
+  if(v==="catalog"){renderBrandRail();refreshIrsapCatalogueAvailability();}
   if(v==="dashboard")renderDashboardEcosystem();
   if(v==="projects")renderProjectHub();
   if(v==="favorites")renderFavoritesView();

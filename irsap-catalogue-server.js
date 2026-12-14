@@ -45,7 +45,7 @@ function validate(bytes){
   const item={reference:r.reference,kind:r.kind,energy:r.energy,range:r.range,designation:r.designation,tariffDate:r.tariffDate,
    finish:{code:r.finishCode,label:r.finishLabel},powerW:r.powerW,powerBasis:r.powerBasis,price4:r.price4,eco4:r.eco4,status:r.status,
    photo:media(r.photo,'image'),photoMatch:r.photo&&r.photoMatch==='exact-reference-and-finish'?'exact-reference-and-finish':r.photo?'model-only':'missing',
-   technicalSheet:media(r.technicalSheet,'pdf'),installation:media(r.installation,'notice')};
+   technicalSheet:media(r.technicalSheet,'pdf'),technicalSheetScope:['family-orientation','variant-table'].includes(r.technicalSheetScope)?r.technicalSheetScope:'',installation:media(r.installation,'notice')};
   byRef.set(item.reference,item);const groupKey=item.kind+'|'+item.range;
   if(!byGroup.has(groupKey))byGroup.set(groupKey,[]);byGroup.get(groupKey).push(item);
  }
@@ -95,6 +95,19 @@ function install(app,{requireAuth,requireAdmin,pgPool,dataDir,production,getTerm
   const c=await load();if(!c)return res.status(404).json({error:'Tarif IRSAP non installé.'});
   return fn(req,res,c,clock());
  }catch{return res.status(503).json({error:'Catalogue IRSAP indisponible.'});}};}
+ app.get(route+'/status',async(_req,res)=>{
+  try{
+   if(pgPool){
+    const exists=await pgPool.query(`SELECT 1 FROM ${TABLE} WHERE singleton=true`);
+    return res.json({ready:exists.rows.length>0});
+   }
+   if(production)return res.json({ready:false});
+   await fs.access(local);return res.json({ready:true});
+  }catch(e){
+   if(['42P01','3F000','ENOENT'].includes(e?.code))return res.json({ready:false});
+   return res.status(503).json({error:'Disponibilité du catalogue IRSAP non vérifiée.'});
+  }
+ });
  app.get(route+'/groups',guarded((req,res,c)=>res.json({manufacturerEffective:c.manufacturerEffective,studioEffective:c.studioEffective,groups:[...c.byGroup.values()].map(xs=>({kind:xs[0].kind,range:xs[0].range,count:xs.length,energy:[...new Set(xs.map(x=>x.energy))]}))})));
  app.get(route+'/group',guarded((req,res,c,today)=>{
   if(!kinds.has(req.query.kind)||!small(req.query.range,94))return res.status(400).json({error:'Collection non reconnue.'});

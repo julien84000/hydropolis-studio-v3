@@ -79,7 +79,10 @@ function open({groups,loadRows,swatches={},onAdd}){
     const row=el('li',[r.reference,r.designation,energies[r.energy],r.powerW||r.power?(''+(r.powerW||r.power)+' W'+(r.powerBasis?' · '+r.powerBasis:'')):''].filter(Boolean).join(' · '));
     if(r.photo){const img=el('img');img.className='irsap-result-image';img.src=official(r.photo,'image');img.alt=r.photoMatch==='exact-reference-and-finish'?'Photo de la référence et de la finition':'Photo de modèle, finition illustrative';img.loading='lazy';row.append(img);}
     const documents=documentLinks(r);
-    for(const {url,label} of documents)row.append(link(url,label));
+    for(const {url,label} of documents){
+     const caption=label==='Fiche technique'&&r.technicalSheetScope==='family-orientation'?'Fiche technique de gamme (orientation)':label==='Fiche technique'&&r.technicalSheetScope==='variant-table'?'Fiche technique (tableau des variantes)':label;
+     row.append(link(url,caption));
+    }
     if(!documents.some(entry=>entry.label==='Fiche technique'))row.append(el('small','Fiche technique de cette référence à vérifier'));
     if(r.status==='price-verified'&&Number.isFinite(r.saleHT)&&r.saleHT>0){
      row.append(el('strong',euro(r.saleHT)+' HT'+(r.ecoHT>0?' · éco-contribution '+euro(r.ecoHT)+' HT à part':'')));
