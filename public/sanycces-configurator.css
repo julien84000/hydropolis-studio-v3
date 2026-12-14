@@ -116,3 +116,17 @@
 .sanycces-config .sanycces-info .sanycces-option-footer button.sanycces-option-cta:disabled {
  background:#dce4d9;color:#344c3c;border-color:#90a68e;opacity:1;cursor:not-allowed;
 }
+.sanycces-config .sanycces-swatch-block{min-width:0;margin:8px 0 14px}
+.sanycces-config .sanycces-swatch-block h4{margin:0 0 6px}
+.sanycces-config .sanycces-swatch-grid{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:5px}
+.sanycces-config .sanycces-info .sanycces-swatch{display:inline-flex;align-items:center;gap:8px;min-height:38px;border:1px solid #bec5b8;border-radius:20px;padding:4px 11px 4px 6px;background:#fcfcf7;color:#27382f;line-height:1.15;text-align:left}
+.sanycces-config .sanycces-info .sanycces-swatch[aria-pressed=true]{border-color:#31503e;box-shadow:0 0 0 1px #31503e;font-weight:720}
+.sanycces-config .sanycces-swatch-circle{display:block;width:23px;height:23px;border-radius:50%;border:1px solid #929c90;overflow:hidden;background:#efefe8;flex:none}
+.sanycces-config .sanycces-swatch-circle:empty:not([style]){display:none}
+.sanycces-config .sanycces-swatch-circle img{width:100%;height:100%;object-fit:cover;display:block}
+.sanycces-config .sanycces-tap-shelves{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(7px,1.3vw,16px);max-width:980px}
+.sanycces-config .sanycces-filters select{flex:0 1 11rem;width:auto;max-width:100%}
+@media (max-width:640px){
+ .sanycces-config .sanycces-tap-shelves{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .sanycces-config .sanycces-filters select{flex:1 1 43%;width:43%}
+}

@@ -5920,7 +5920,7 @@
       "collection": "Franc",
       "family": "WC et bidets",
       "manufacturerTitle": "Franc · Wall-hung toilet",
-      "source": "https://sanycces.es/en/product/vortex-wall-mounted-toilet/",
+      "source": "https://sanycces.es/fr/producto/franc_wc-suspendu-vortex/",
       "image": "https://sanycces.es/wp-content/uploads/2025/09/FRANC-WC-WM.png",
       "documents": [
         {
@@ -5936,6 +5936,84 @@
         "Blanc mat",
         "Noir mat",
         "Blanc brillant"
+      ],
+      "dimensions": "54 × 36 × 35 cm",
+      "installation": "WC suspendu · sortie horizontale",
+      "observations": [
+        "Pack Vortex avec abattant à fermeture amortie inclus."
+      ],
+      "choiceAxes": [
+        "Finition"
+      ],
+      "finishMedia": {
+        "Blanc brillant": {
+          "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_786.jpg",
+          "image": "https://sanycces.es/wp-content/uploads/2025/09/FRANC-WC-WG.png"
+        },
+        "Blanc mat": {
+          "swatch": "https://sanycces.es/wp-content/uploads/2026/06/SANYDUR_WHITE_MATT-2.jpg",
+          "image": "https://sanycces.es/wp-content/uploads/2025/09/FRANC-WC-WM.png"
+        },
+        "Noir mat": {
+          "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_789.jpg",
+          "image": "https://sanycces.es/wp-content/uploads/2025/09/FRANC-WC-BM.png"
+        }
+      },
+      "variants": [
+        {
+          "ref": "WCM50454WG",
+          "finish": "Blanc brillant",
+          "price": 455,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "SANITARY WARE _E_2026.pdf",
+            "page": 13,
+            "printedPages": [
+              24,
+              25
+            ]
+          }
+        },
+        {
+          "ref": "WCM50454WM",
+          "finish": "Blanc mat",
+          "price": 639,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "SANITARY WARE _E_2026.pdf",
+            "page": 13,
+            "printedPages": [
+              24,
+              25
+            ]
+          }
+        },
+        {
+          "ref": "WCM50454BM",
+          "finish": "Noir mat",
+          "price": 639,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Noir mat"
+          ],
+          "priceSource": {
+            "pdf": "SANITARY WARE _E_2026.pdf",
+            "page": 13,
+            "printedPages": [
+              24,
+              25
+            ]
+          }
+        }
       ]
     },
     {
