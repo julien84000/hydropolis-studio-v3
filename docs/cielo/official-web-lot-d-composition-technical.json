@@ -1,0 +1,613 @@
+{
+  "scope": "Official public manufacturer page and technical sheet evidence, not proof of finish or assembled compatibility.",
+  "photoAudit": {
+    "productPagesFetched": 89,
+    "newExactModelKeys": 27,
+    "skippedSideVariants": [
+      "Filo mirrored cabinet left/right versions",
+      "Arcadia Zip, Luc and Elio mirrored handed variants without an isolated official caption"
+    ],
+    "sameVisualDoesNotConfirm": [
+      "tap hole status",
+      "handedness",
+      "included accessories",
+      "finish",
+      "assembled product constituent"
+    ]
+  },
+  "technical": {
+    "docs": 16,
+    "distinctExactModelKeys": 66,
+    "publicTariffLines": 810,
+    "method": "Filename token and fully bounded exact code in manufacturer PDF extracted text, then exact reference+collection in tariff. Several article references may share a document. This does not assign photos to components or compatibility to any other codes.",
+    "excluded": [
+      {
+        "reference": "ITMS128DXESF",
+        "reason": "Present in the technical Sheet filename but absent from the returned printed text; no positive association."
+      },
+      {
+        "refs": [
+          "THMF175A4X",
+          "THMF1752ASF"
+        ],
+        "reason": "Manufacturer page wording differs from PDF and tariff spelling; do not silently alias."
+      }
+    ],
+    "documents": [
+      {
+        "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/ITMS128DXL-ITMS128DXE-ITMS128DXLSF-ITMS128DXESF-ITMS128SXL-ITMS128SXE-ITMS128SXLSF-ITMS128SXESF.pdf",
+        "pages": [
+          {
+            "id": 353,
+            "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/itaca+freestanding+washbasin+with+suspended+cabinet+128/353",
+            "collection": "Itaca",
+            "label": "Itaca freestanding washbasin with suspended cabinet 128"
+          }
+        ],
+        "exactCodeMatches": [
+          {
+            "collection": "Itaca",
+            "reference": "ITMS128SXL",
+            "lineCount": 17
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMS128SXE",
+            "lineCount": 5
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMS128SXLSF",
+            "lineCount": 17
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMS128SXESF",
+            "lineCount": 5
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMS128DXL",
+            "lineCount": 17
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMS128DXE",
+            "lineCount": 5
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMS128DXLSF",
+            "lineCount": 17
+          }
+        ],
+        "nonClaim": "No image or fit/compatibility assumption; code must be present in both heading/domain technical sheet PDF content and workbook."
+      },
+      {
+        "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/ITMTML40SXL-ITMTML40SXLSF-ITMTML40SXE-ITMTML40SXESF-ITMTML40DXL-ITMTML40DXLSF-ITMTML40DXE-ITMTML40DXESF.pdf",
+        "pages": [
+          {
+            "id": 383,
+            "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/floor+module+40+for+washbasin+housing+-+left+%7C%7C+tight/383",
+            "collection": "Itaca",
+            "label": "Floor module 40 for washbasin housing - left / tight"
+          }
+        ],
+        "exactCodeMatches": [
+          {
+            "collection": "Itaca",
+            "reference": "ITMTML40SXL",
+            "lineCount": 17
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMTML40SXE",
+            "lineCount": 5
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMTML40SXLSF",
+            "lineCount": 17
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMTML40SXESF",
+            "lineCount": 5
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMTML40DXL",
+            "lineCount": 17
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMTML40DXE",
+            "lineCount": 5
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMTML40DXLSF",
+            "lineCount": 17
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMTML40DXESF",
+            "lineCount": 5
+          }
+        ],
+        "nonClaim": "No image or fit/compatibility assumption; code must be present in both heading/domain technical sheet PDF content and workbook."
+      },
+      {
+        "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/ITLAO-ITCOLC-ITCOLP.pdf",
+        "pages": [
+          {
+            "id": 344,
+            "url": "https://www.ceramicacielo.it/en/products/washbasins/freestanding+washbasins/itaca+pedestal+washbasin/344",
+            "collection": "Itaca",
+            "label": "Itaca pedestal washbasin"
+          }
+        ],
+        "exactCodeMatches": [
+          {
+            "collection": "Itaca",
+            "reference": "ITLAO",
+            "lineCount": 25
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITCOLC",
+            "lineCount": 25
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITCOLP",
+            "lineCount": 25
+          }
+        ],
+        "nonClaim": "No image or fit/compatibility assumption; code must be present in both heading/domain technical sheet PDF content and workbook."
+      },
+      {
+        "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/OTLS_OTLSSF_OTCOL_OTPLSX_OTPLDX.pdf",
+        "pages": [
+          {
+            "id": 360,
+            "url": "https://www.ceramicacielo.it/en/products/washbasins/freestanding+washbasins/otis+single-hole+oval+suspended+washbasin+with+smooth+column/360",
+            "collection": "Otis",
+            "label": "Otis single-hole oval suspended washbasin with smooth column"
+          }
+        ],
+        "exactCodeMatches": [
+          {
+            "collection": "Otis",
+            "reference": "OTLS",
+            "lineCount": 25
+          },
+          {
+            "collection": "Otis",
+            "reference": "OTLSSF",
+            "lineCount": 25
+          },
+          {
+            "collection": "Otis",
+            "reference": "OTCOL",
+            "lineCount": 25
+          },
+          {
+            "collection": "Otis",
+            "reference": "OTPLDX",
+            "lineCount": 10
+          },
+          {
+            "collection": "Otis",
+            "reference": "OTPLSX",
+            "lineCount": 10
+          }
+        ],
+        "nonClaim": "No image or fit/compatibility assumption; code must be present in both heading/domain technical sheet PDF content and workbook."
+      },
+      {
+        "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/OTLS_OTLSSF_OTCOLD_OTPLSX_OTPLDX.pdf",
+        "pages": [
+          {
+            "id": 361,
+            "url": "https://www.ceramicacielo.it/en/products/washbasins/freestanding+washbasins/otis+single-hole+oval+suspended+washbasin+with+twin+column/361",
+            "collection": "Otis",
+            "label": "Otis single-hole oval suspended washbasin with twin column"
+          }
+        ],
+        "exactCodeMatches": [
+          {
+            "collection": "Otis",
+            "reference": "OTLS",
+            "lineCount": 25
+          },
+          {
+            "collection": "Otis",
+            "reference": "OTLSSF",
+            "lineCount": 25
+          },
+          {
+            "collection": "Otis",
+            "reference": "OTCOLD",
+            "lineCount": 25
+          },
+          {
+            "collection": "Otis",
+            "reference": "OTPLDX",
+            "lineCount": 10
+          },
+          {
+            "collection": "Otis",
+            "reference": "OTPLSX",
+            "lineCount": 10
+          }
+        ],
+        "nonClaim": "No image or fit/compatibility assumption; code must be present in both heading/domain technical sheet PDF content and workbook."
+      },
+      {
+        "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/ITMT90DXL-ITMT90DXE-ITMT90DXLSF-ITMT90DXESF-ITMT90SXL-ITMT90SXE-ITMT90SXLSF-ITMT90SXESF.pdf",
+        "pages": [
+          {
+            "id": 350,
+            "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/itaca+freestanding+washbasin+with+floor-standing+cabinet+90/350",
+            "collection": "Itaca",
+            "label": "Itaca freestanding washbasin with floor-standing cabinet 90"
+          }
+        ],
+        "exactCodeMatches": [
+          {
+            "collection": "Itaca",
+            "reference": "ITMT90SXL",
+            "lineCount": 17
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMT90SXE",
+            "lineCount": 5
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMT90SXLSF",
+            "lineCount": 17
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMT90SXESF",
+            "lineCount": 5
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMT90DXL",
+            "lineCount": 17
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMT90DXE",
+            "lineCount": 5
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMT90DXLSF",
+            "lineCount": 17
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMT90DXESF",
+            "lineCount": 5
+          }
+        ],
+        "nonClaim": "No image or fit/compatibility assumption; code must be present in both heading/domain technical sheet PDF content and workbook."
+      },
+      {
+        "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/ITMT128DXL-ITMT128DXE-ITMT128DXLSF-ITMT128DXESF-ITMT128SXL-ITMT128SXE-ITMT128SXLSF-ITMT128SXESF.pdf",
+        "pages": [
+          {
+            "id": 352,
+            "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/itaca+freestanding+washbasin+with+floor-standing+cabinet+128/352",
+            "collection": "Itaca",
+            "label": "Itaca freestanding washbasin with floor-standing cabinet 128"
+          }
+        ],
+        "exactCodeMatches": [
+          {
+            "collection": "Itaca",
+            "reference": "ITMT128SXL",
+            "lineCount": 17
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMT128SXE",
+            "lineCount": 5
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMT128SXLSF",
+            "lineCount": 17
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMT128SXESF",
+            "lineCount": 5
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMT128DXL",
+            "lineCount": 17
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMT128DXE",
+            "lineCount": 5
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMT128DXLSF",
+            "lineCount": 17
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMT128DXESF",
+            "lineCount": 5
+          }
+        ],
+        "nonClaim": "No image or fit/compatibility assumption; code must be present in both heading/domain technical sheet PDF content and workbook."
+      },
+      {
+        "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/ITMS90DXL-ITMS90DXE-ITMS90DXLSF-ITMS90DXESF-ITMS90SXL-ITMS90SXE-ITMS90SXLSF-ITMS90SXESF.pdf",
+        "pages": [
+          {
+            "id": 351,
+            "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/itaca+freestanding+washbasin+with+suspended+cabinet+90/351",
+            "collection": "Itaca",
+            "label": "Itaca freestanding washbasin with suspended cabinet 90"
+          }
+        ],
+        "exactCodeMatches": [
+          {
+            "collection": "Itaca",
+            "reference": "ITMS90SXL",
+            "lineCount": 17
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMS90SXE",
+            "lineCount": 5
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMS90SXLSF",
+            "lineCount": 17
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMS90SXESF",
+            "lineCount": 5
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMS90DXL",
+            "lineCount": 17
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMS90DXE",
+            "lineCount": 5
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMS90DXLSF",
+            "lineCount": 17
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMS90DXESF",
+            "lineCount": 5
+          }
+        ],
+        "nonClaim": "No image or fit/compatibility assumption; code must be present in both heading/domain technical sheet PDF content and workbook."
+      },
+      {
+        "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/ITMTCL-ITMTCLSF.pdf",
+        "pages": [
+          {
+            "id": 354,
+            "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/itaca+freestanding+washbasin+with+central+floor-standing+cabinet/354",
+            "collection": "Itaca",
+            "label": "Itaca freestanding washbasin with central floor-standing cabinet"
+          }
+        ],
+        "exactCodeMatches": [
+          {
+            "collection": "Itaca",
+            "reference": "ITMTCL",
+            "lineCount": 17
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMTCLSF",
+            "lineCount": 17
+          }
+        ],
+        "nonClaim": "No image or fit/compatibility assumption; code must be present in both heading/domain technical sheet PDF content and workbook."
+      },
+      {
+        "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/ITMTSSXL-ITMTSDXL-ITMTSLSF-ITMTSSXE-ITMTSDXE-ITMTSESF.pdf",
+        "pages": [
+          {
+            "id": 382,
+            "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/itaca+freestanding+washbasin+with+symmetrical+cabinet/382",
+            "collection": "Itaca",
+            "label": "Itaca freestanding washbasin with symmetrical cabinet"
+          }
+        ],
+        "exactCodeMatches": [
+          {
+            "collection": "Itaca",
+            "reference": "ITMTSSXL",
+            "lineCount": 17
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMTSSXE",
+            "lineCount": 5
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMTSDXL",
+            "lineCount": 17
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMTSDXE",
+            "lineCount": 5
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMTSLSF",
+            "lineCount": 17
+          },
+          {
+            "collection": "Itaca",
+            "reference": "ITMTSESF",
+            "lineCount": 5
+          }
+        ],
+        "nonClaim": "No image or fit/compatibility assumption; code must be present in both heading/domain technical sheet PDF content and workbook."
+      },
+      {
+        "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/THMF70.pdf",
+        "pages": [
+          {
+            "id": 287,
+            "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/theo+70/287",
+            "collection": "Theo",
+            "label": "Theo 70"
+          }
+        ],
+        "exactCodeMatches": [
+          {
+            "collection": "Theo",
+            "reference": "THMF70",
+            "lineCount": 8
+          }
+        ],
+        "nonClaim": "No image or fit/compatibility assumption; code must be present in both heading/domain technical sheet PDF content and workbook."
+      },
+      {
+        "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/THMF78.pdf",
+        "pages": [
+          {
+            "id": 288,
+            "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/theo+78/288",
+            "collection": "Theo",
+            "label": "Theo 78"
+          }
+        ],
+        "exactCodeMatches": [
+          {
+            "collection": "Theo",
+            "reference": "THMF78",
+            "lineCount": 8
+          }
+        ],
+        "nonClaim": "No image or fit/compatibility assumption; code must be present in both heading/domain technical sheet PDF content and workbook."
+      },
+      {
+        "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/THMF103-THMF103SF.pdf",
+        "pages": [
+          {
+            "id": 289,
+            "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/theo+103/289",
+            "collection": "Theo",
+            "label": "Theo 103"
+          }
+        ],
+        "exactCodeMatches": [
+          {
+            "collection": "Theo",
+            "reference": "THMF103",
+            "lineCount": 8
+          },
+          {
+            "collection": "Theo",
+            "reference": "THMF103SF",
+            "lineCount": 8
+          }
+        ],
+        "nonClaim": "No image or fit/compatibility assumption; code must be present in both heading/domain technical sheet PDF content and workbook."
+      },
+      {
+        "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/THMF175A4-THMF175A4SF.pdf",
+        "pages": [
+          {
+            "id": 290,
+            "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/theo+175+with+4+doors+and+an+open+compartment/290",
+            "collection": "Theo",
+            "label": "Theo 175 with 4 doors and an open compartment"
+          }
+        ],
+        "exactCodeMatches": [
+          {
+            "collection": "Theo",
+            "reference": "THMF175A4",
+            "lineCount": 8
+          },
+          {
+            "collection": "Theo",
+            "reference": "THMF175A4SF",
+            "lineCount": 8
+          }
+        ],
+        "nonClaim": "No image or fit/compatibility assumption; code must be present in both heading/domain technical sheet PDF content and workbook."
+      },
+      {
+        "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/THMF175A2-THMF175A2SF.pdf",
+        "pages": [
+          {
+            "id": 291,
+            "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/theo+175+with+2+doors+and+3+open+compartments/291",
+            "collection": "Theo",
+            "label": "Theo 175 with 2 doors and 3 open compartments"
+          }
+        ],
+        "exactCodeMatches": [
+          {
+            "collection": "Theo",
+            "reference": "THMF175A2",
+            "lineCount": 8
+          },
+          {
+            "collection": "Theo",
+            "reference": "THMF175A2SF",
+            "lineCount": 8
+          }
+        ],
+        "nonClaim": "No image or fit/compatibility assumption; code must be present in both heading/domain technical sheet PDF content and workbook."
+      },
+      {
+        "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/THMF175C2-THMF175C2SF.pdf",
+        "pages": [
+          {
+            "id": 292,
+            "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/theo+175+with+2+doors+and+an+open+compartment/292",
+            "collection": "Theo",
+            "label": "Theo 175 with 2 doors and an open compartment"
+          }
+        ],
+        "exactCodeMatches": [
+          {
+            "collection": "Theo",
+            "reference": "THMF175C2",
+            "lineCount": 8
+          },
+          {
+            "collection": "Theo",
+            "reference": "THMF175C2SF",
+            "lineCount": 8
+          }
+        ],
+        "nonClaim": "No image or fit/compatibility assumption; code must be present in both heading/domain technical sheet PDF content and workbook."
+      }
+    ]
+  }
+}
