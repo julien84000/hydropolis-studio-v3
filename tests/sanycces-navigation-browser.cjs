@@ -20,7 +20,7 @@ const read=(start,end)=>source.slice(source.indexOf(start),source.indexOf(end,so
   const c=p.locator('[data-maker="Sanycces"]');await c.click();
   assert.equal(await p.locator('#manufacturerFilter').inputValue(),'Sanycces');
   assert.equal(await p.evaluate(()=>window.selectedMaker),'Sanycces');
-  assert.match(await c.innerText(),/Configurateur/);
+  assert.match(await c.innerText(),/Catalogue/);
   console.log('Sanycces Chromium : marque visible même sans référence indexée, clic sélectionne le bon fabricant.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

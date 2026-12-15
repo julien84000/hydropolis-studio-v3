@@ -65,10 +65,13 @@ function validate(bytes){
   hash:crypto.createHash('sha256').update(bytes).digest('hex')};
 }
 function active(catalogue,r,today){return catalogue.studioEffective<=today&&r.status==='A'&&(r.tariffDate<=today||r.tariffDate===catalogue.manufacturerEffective);}
+const rangeCovers=new Map(require('./public/irsap-collection-covers.json').map(g=>[g.kind+'|'+g.name,g.cover]));
+function coverFor(r){return rangeCovers.get(r.kind+'|'+r.range)?.byEnergy?.[r.energy]?.image||'';}
 function sales(catalogue,r,today){
  const activeNow=active(catalogue,r,today);
  const {price4,eco4,status,...publicFields}=r;
- return {...publicFields,saleHT:activeNow?price4/10000:null,ecoHT:activeNow?eco4/10000:null,status:activeNow?'price-verified':'consultation-only'};
+ const groupPhoto=!r.photo?coverFor(r):'';
+ return {...publicFields,...(groupPhoto?{photo:groupPhoto,photoMatch:'model-only'}:{}),saleHT:activeNow?price4/10000:null,ecoHT:activeNow?eco4/10000:null,status:activeNow?'price-verified':'consultation-only'};
 }
 function adminCosts(catalogue,items,today,terms){
  if(!Array.isArray(items)||!items.length||items.length>200||!terms||!Number.isSafeInteger(terms.discountBasisPoints)||

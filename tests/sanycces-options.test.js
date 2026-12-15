@@ -132,3 +132,17 @@ test("Tempo vasque Ø40 : cordon et fermoir en option distincte, un seul cordon 
  assert.throws(()=>options.composition(m,tempo,{...p,accessories:["ACCLV010WM","ACCLV010WG"]}),/une seule option/);
  assert.throws(()=>options.composition(m,tempo,{...p,basin:"LV352D4090CMB"}),/Choisissez le modèle/);
 });
+
+test("Duna vasque : 24 lignes exactes, bonde incluse et accessoires de piédestal séparés",()=>{
+ const duna=require("../public/sanycces-options/duna-basin-options.json");
+ const m=require("../public/sanycces-catalogue.json").models.find(x=>x.id===duna.modelId);
+ assert.ok(options.validateTable(m,duna));
+ assert.equal(duna.rows.length,24);
+ const p={basin:"LV301D43WM",pedestal:"PILV301UWM",accessories:["ACLV40102CA","ACLV40101AN","SOLIDMEC","ACCLV018"]};
+ assert.deepEqual(options.composition(m,duna,p).map(x=>[x.reference,x.price]),[["LV301D43WM",435],["PILV301UWM",935],["ACLV40102CA",385],["ACLV40101AN",165],["SOLIDMEC",73],["ACCLV018",17]]);
+ assert.throws(()=>options.composition(m,duna,{...p,pedestal:""}),/pas compatible/);
+ assert.throws(()=>options.composition(m,duna,{...p,basin:"LV301D43CMA"}),/Précisez le RAL/);
+ assert.equal(options.composition(m,duna,{basin:"LV301D43CMA",colors:{LV301D43CMA:"RAL 9016"}})[0].price,825);
+ assert.match(duna.includedNote,/incluse/);
+ assert.throws(()=>options.composition(m,duna,{...p,accessories:["ACLV40102CA","ACLV40102MA"]}),/une seule option/);
+});

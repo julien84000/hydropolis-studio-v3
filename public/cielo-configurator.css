@@ -16,3 +16,17 @@
 @media(max-width:500px){.cielo-catalogue{padding:.8rem}.cielo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cielo-prices{margin:.5rem 0 1rem;padding:0;list-style:none;display:grid;gap:.45rem}
 .cielo-prices li{border:1px solid #e3dfd1;background:#fdfcf8;border-radius:6px;padding:.45rem .65rem}
+.cielo-finish-picker {display:grid;gap:.7rem}
+.cielo-finish-group {border:1px solid #d5d1c6;border-radius:8px;min-width:0;padding:.6rem .7rem .8rem;margin:0}
+.cielo-finish-group legend {font-size:inherit;font-weight:700;float:none;width:auto;margin:0;padding:0 .4rem}
+.cielo-finish-grid {display:flex;flex-wrap:wrap;gap:.45rem}
+.cielo-catalogue button.cielo-finish {display:flex;gap:.5rem;align-items:center;text-align:left;min-height:44px;padding:.4rem .65rem}
+.cielo-catalogue button.cielo-finish[aria-pressed=true] {background:#294c39;border-color:#294c39;color:white}
+.cielo-finish-dot {width:23px;height:23px;border:1px solid #777467;border-radius:50%;background:var(--swatch);flex:none}
+.cielo-finish-note {color:#50544a;margin:.45rem 0;font-size:.86rem}
+.cielo-catalogue .cielo-prices {display:flex;align-items:center;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap;background:#f0f3eb;border:1px solid #c8d1c3;border-radius:9px;padding:.75rem}
+.cielo-selected-price {font-weight:700;margin:0;min-width:0;overflow-wrap:anywhere}
+.cielo-catalogue button.cielo-add {background:#294c39;color:white;border:1px solid #294c39;font-weight:700;min-height:44px}
+.cielo-catalogue button.cielo-add:hover:not(:disabled) {background:#183529}
+.cielo-catalogue button.cielo-add:disabled {background:#dce4d9;color:#344c3c;border-color:#90a68e}
+@media(max-width:500px){.cielo-catalogue button.cielo-add {width:100%}}

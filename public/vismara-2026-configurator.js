@@ -1435,5 +1435,13 @@
   void attempt();
   return ov;
  }
- return {open,load,choosePricing,eligibleRecipes,catalogCompatible,key,totals,heightPrice,widthBands,widthSummary,searchWidthIndex,orderReference,rigidityOffer,handleOffers,towelRate,verifiedFinishRows};
+ // Shared generic wizard assets (not brand/model assembly diagrams).
+ function wizardPictogram(key){
+  if(key==='layout:walkin')return {url:BUILTIN_LAYOUT_EXAMPLES.walkin,columns:1,rows:1,id:0};
+  const id=BUILTIN_WIZARD_INDEX.tiles[key];
+  if(!/^(layout|opening):/.test(key)||!Number.isInteger(id))return null;
+  const {columns,rows}=BUILTIN_WIZARD_INDEX;
+  return {url:BUILTIN_WIZARD_IMAGE,columns,rows,id};
+ }
+ return {wizardPictogram,open,load,choosePricing,eligibleRecipes,catalogCompatible,key,totals,heightPrice,widthBands,widthSummary,searchWidthIndex,orderReference,rigidityOffer,handleOffers,towelRate,verifiedFinishRows};
 });

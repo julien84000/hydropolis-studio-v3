@@ -131,6 +131,16 @@
   return api;
  }
  const eur=cents=>Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(cents/100);
+ // Ceramic finishes from the manufacturer’s Le Terre (matt), Le Acque
+ // (glossy) and Essential Colors palettes. CSS chips are indicative.
+ const matteColors={TALCO:'#ebe9e1',POMICE:'#c3bbb0',BRINA:'#a8a6a2',BASALTO:'#5c5b57',LAVAGNA:'#484540',CEMENTO:'#75746a',FANGO:'#675749',CACAO:'#4b3931',ARENARIA:'#aaa094',AVENA:'#a08a70',LINO:'#d4c7b1',AGAVE:'#9a9d82',MUSCHIO:'#6e725e',POLVERE:'#85939a',CIPRIA:'#c7a6a2',CANAPA:'#cfbfa5','MATT WHITE':'#f9f8f2','MATT BLACK':'#292827','BLACK MATT':'#292827','NERO MATT':'#292827'};
+ const glossColors={'GLOSS WHITE':'#fff','GLOSSY WHITE':'#fff','GLOSS BLACK':'#211f20','GLOSSY BLACK':'#211f20',FUMO:'#4d4947',TALPA:'#6e6459',OLTREMARE:'#253747',SMERALDO:'#24504a',ALGA:'#48523a',CORALLO:'#7b303a',NINFEA:'#9d615f',ANEMONE:'#b28249'};
+ function finishChip(value){
+  const n=clean(value).toUpperCase();
+  if(Object.hasOwn(matteColors,n))return {group:'Mat',color:matteColors[n]};
+  if(Object.hasOwn(glossColors,n))return {group:'Brillant',color:glossColors[n]};
+  return {group:n&&n!=='N/A'&&n!=='N/C'?'Autres finitions':'Sans finition précisée',color:''};
+ }
  function quoteSelection(product,row,{onAdd,priceBasis,verifiedAddRefs=[]}={}){
   if(typeof onAdd!=='function'||priceBasis!=='HT'||!product?.tariffs?.includes(row)||
     row.pricingStatus!=='public-source'||!(verifiedAddRefs===true||verifiedAddRefs.includes(clean(row.reference)+'|'+norm(row.collection)))||!Number.isSafeInteger(row.publicPriceCents)||row.publicPriceCents<=0)return null;
@@ -183,17 +193,40 @@
      for(const u of product.docs){const doc=link(u,'Fiche technique · '+new URL(u).pathname.split('/').pop().replace(/\.pdf$/i,''),'pdf');if(doc)body.append(doc);}
      if(product.tariffs?.length){
       const label=el('h4','Tarif public Cielo'+(options.priceBasis==='HT'?' HT':'')+' · édition 2025');
-      const list=el('ul','','cielo-prices');
-      for(const row of product.tariffs){
-       const price=el('li',[row.reference,row.finishCode,row.finish,
-         row.pricingStatus==='needs-review'?'Combinaison à vérifier':eur(row.publicPriceCents)].filter(Boolean).join(' · '));
+      const picker=el('div','','cielo-finish-picker'), selection=el('div','','cielo-prices');
+      const summary=el('p',product.tariffs.length>1?'Choisissez une finition pour afficher la référence et le prix.':'','cielo-selected-price');
+      summary.setAttribute('aria-live','polite');selection.append(summary);
+      const buttons=[];
+      function select(row,btn){
+       buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+       summary.textContent=[row.reference,row.finishCode,row.finish,
+         row.pricingStatus==='needs-review'?'Combinaison à vérifier':eur(row.publicPriceCents)+(options.priceBasis==='HT'?' HT':'')].filter(Boolean).join(' · ');
+       selection.replaceChildren(summary);
        const picked=quoteSelection(product,row,options);
        if(picked){const add=el('button','Ajouter '+picked.reference+' au devis','cielo-add');add.type='button';
-        add.onclick=async()=>{add.disabled=true;try{if(!await options.onAdd(picked))throw Error('Article non ajouté.');d.close();}
-        catch(e){status.textContent=e?.message||'Article non ajouté.';add.disabled=false;}};price.append(add);}
-       list.append(price);
+        add.onclick=async()=>{add.disabled=true;buttons.forEach(b=>b.disabled=true);try{if(!await options.onAdd(picked))throw Error('Article non ajouté.');d.close();}
+        catch(e){status.textContent=e?.message||'Article non ajouté.';add.disabled=false;buttons.forEach(b=>b.disabled=false);}};selection.append(add);}
       }
-      body.append(label,list);
+      const bucket=new Map();
+      for(const row of product.tariffs){const chip=finishChip(row.finish);if(!bucket.has(chip.group))bucket.set(chip.group,[]);bucket.get(chip.group).push({row,chip});}
+      for(const groupName of ['Mat','Brillant','Autres finitions','Sans finition précisée']){
+       const items=bucket.get(groupName);if(!items)continue;
+       const section=el('fieldset','','cielo-finish-group');
+       section.append(el('legend',groupName));const choices=el('div','','cielo-finish-grid');
+       for(const {row,chip} of items){
+        const name=clean(row.finish)||'Standard', sku=[row.reference,row.finishCode].map(clean).filter(Boolean).join(' ');
+        const btn=el('button','','cielo-finish');btn.type='button';btn.setAttribute('aria-pressed','false');
+        btn.setAttribute('aria-label',name+' · '+sku);
+        if(chip.color){const mark=el('span','','cielo-finish-dot');mark.style.setProperty('--swatch',chip.color);mark.setAttribute('aria-hidden','true');btn.append(mark);}
+        btn.append(el('span',name));btn.onclick=()=>select(row,btn);
+        buttons.push(btn);choices.append(btn);
+        if(product.tariffs.length===1)select(row,btn);
+       }
+       section.append(choices);picker.append(section);
+      }
+      body.append(label,picker);
+      if(buttons.some(b=>b.querySelector('.cielo-finish-dot')))body.append(el('p','Teintes indicatives à l’écran.','cielo-finish-note'));
+      body.append(selection);
       status.textContent=options.priceBasis==='HT'&&typeof options.onAdd==='function'?'Seules les références et finitions dont le prix est vérifié sont ajoutables.':'Tarif public importé. La validation du devis reste désactivée.';
      }else status.textContent='Pas de prix rapproché pour ce modèle · consultation uniquement.';
      return;
@@ -275,5 +308,5 @@
   // User-confirmed public HT. Reject ambiguous rows and duplicate SKUs in quoteSelection.
   return open(data,cards,book,supplemental,{priceBasis:'HT',verifiedAddRefs:true,modelPhotos,onAdd});
  }
- return {open,openStudio,browseCatalogue,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection};
+ return {open,openStudio,browseCatalogue,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection,finishChip};
 });

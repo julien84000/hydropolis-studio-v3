@@ -32,3 +32,9 @@
 .tda-dialog .tda-error{background:#fef2ee;color:#7e2115;padding:.5rem;border-radius:.5rem}
 .tda-dialog .tda-verify{display:block;margin:.7rem 0}
 @media(max-width:620px){.tda-dialog{border-radius:11px}.tda-dialog .tda-stage{padding:.6rem}.tda-dialog .tda-card{padding:.25rem}.tda-dialog .tda-quote{flex-direction:column;align-items:flex-start}}
+
+/* Use the same dimensions and atlas framing as the Vismara wizard. */
+.tda-dialog .tda-pictogram{display:grid;place-items:center;aspect-ratio:156/142;width:min(100%,108px);background-repeat:no-repeat}
+.tda-dialog .tda-pictogram[data-tda-visual="vismara"] svg{visibility:hidden}
+.tda-dialog .tda-pictogram:not([data-tda-visual]) .tda-wall,.tda-dialog .tda-pictogram:not([data-tda-visual]) .tda-tub{stroke:#adadad;stroke-width:1.6}
+.tda-dialog .tda-pictogram:not([data-tda-visual]) .tda-glass{stroke:#7e9595;stroke-width:2.5}
