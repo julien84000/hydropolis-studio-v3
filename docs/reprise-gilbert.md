@@ -1,0 +1,22 @@
+# Reprise Gilbert · Hydropolis Studio
+
+## État réel
+- Production à l’ouverture de ce chantier : base du correctif catalogue #234, `31c6858202f4e6ee802f1bd595ee947eb5d8faba`. Toujours vérifier le commit Render réellement Live avant toute mise en ligne.
+- Brouillon [#236](https://github.com/julien84000/hydropolis-studio-v3/pull/236), branche `feat/catalogue-listes-cielo-irsap`, premier commit du correctif `69806fdeaccbace0467691bdcf8c4ef7cbb801c4`.
+- IRSAP : le clic sur le fabricant ouvrait directement le configurateur. Cielo : le résultat ne contenait que le bouton configurateur. Dans #236, les deux marques ouvrent des cartes catalogue normales, 32 références affichées par page, avec recherche, collection, catégorie, type et finition. Le configurateur reste un accès secondaire.
+- IRSAP : endpoint liste sous authentification, champs achat non retournés. Prix et éco-contribution séparés, revérifiés sur le serveur à l’ajout. Ne pas importer de nouveau tarif pour tester cette fonctionnalité en production.
+- Cielo : reprendre le pack public existant et ses preuves par SKU, chargé seulement à l’ouverture de la marque. 10 403 lignes tarifaires ajoutables et 13 ambiguës non chiffrables. Étiqueter les photos de modèle comme illustratives pour les finitions ; ne pas inventer les visuels manquants.
+- La PR IRSAP guidée [#235](https://github.com/julien84000/hydropolis-studio-v3/pull/235) est distincte. Préparer ensuite une réintégration par rebase/merge propre : elle touche aussi `irsap-catalogue-server.js`, ne pas écraser le point de terminaison de liste ni la migration privée des dimensions. Portage de #235 et import manuel exclus de ce brouillon.
+
+## Vérification à faire dans Work
+1. Ouvrir le dépôt `julien84000/hydropolis-studio-v3`, récupérer `main` et la branche existante, vérifier le diff de #236. Poursuivre cette branche, pas de réécriture ni nouveau dépôt. Ne pas mélanger les autres lots de marques.
+2. En local seulement, `npm ci`, `node --check public/app.js`, `node tests/cielo-irsap-normal-catalogue.cjs`. Puis lancer la validation générale `npm run build`.
+3. Sur un serveur de test et un projet fictif, ouvrir « Catalogue » et cliquer IRSAP, puis Ceramica Cielo : les listes doivent apparaître sans lancer de configurateur, avec 32 cartes, page suivante, filtres et retour à une autre marque. Test reproductible :
+   `IRSAP_PRIVATE_FIXTURE=/chemin/fichier-local-autorise.json.gz CHROMIUM_PATH=/chemin/chromium node tests/cielo-irsap-normal-browser.cjs`
+   Le test lance son propre serveur et sa base temporaire, utilise un compte fictif et ne contacte pas Render. Le fichier IRSAP doit être le paquet local autorisé par Julien, jamais envoyé sur GitHub ou ailleurs ; si le paquet n’est pas accessible à Work, tester la liste avec données de recette et indiquer la limite.
+4. Cas réels : IRSAP `SEG050F01A401NNN` doit s’ajouter au projet (2 963,15 € HT produit + 1,75 € HT éco distincte). Cielo `SHCOLAT40 LN` doit s’ajouter à 725 € HT, avec sa fiche et l’image du modèle, finition illustrative. Contrôler aucune remise achat ou donnée client dans les réponses/exports publics.
+5. Mesurer le délai entre le clic fabricant et les premières cartes sur une ouverture à froid, puis à chaud, mobile et bureau. Confirmer l’absence de rechargement du catalogue IRSAP entier dans le navigateur, la sélection par référence exacte et l’absence de régression des autres marques. Ne pas prétendre avoir testé les images à distance si le réseau était simulé.
+6. Si un correctif est nécessaire, le faire sur la branche existante ; noter exact SHA, commandes et résultats dans ce fichier et la PR. Laisser le brouillon non fusionné et ne rien déployer sans consigne explicite. Avant une publication autorisée, vérifier CI, conflits, version/cache et la version réellement en ligne.
+
+## Limites du lot
+La liste de chaque marque est accessible depuis son bouton, son filtre ou une recherche préfixée par le nom de la marque. L’indexation fédérée de chaque référence dans une recherche toutes marques n’est pas ajoutée dans #236. Pas de changement tarifaire, de contenu documentaire ou de migration de données. Le dépôt ne contient pas le tarif privé IRSAP.
