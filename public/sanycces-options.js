@@ -32,7 +32,7 @@ function composition(model,table,{basin="",pedestal="",accessories=[],colors={},
  if(table.supportRequired&&!foot)throw Error("Choisissez le socle ou les pieds obligatoires.");
  const parts=[main,...(foot?[foot]:[]),...accessories.map(x=>{
   const r=get(x,"accessoire");
-  if(!r||(r.requiresPedestalAnyOf&&!r.requiresPedestalAnyOf.includes(pedestal)))throw Error("Un accessoire n’est pas compatible avec le semi-piédestal choisi.");
+  if(!r||(r.requiresPedestalAnyOf&&!r.requiresPedestalAnyOf.includes(pedestal)))throw Error("Un accessoire n’est pas compatible avec le support choisi.");
   return r;
  })];
  if(accessories.includes("ACCLV018")&&accessories.includes("ACCLV003"))throw Error("Choisissez un seul siphon.");
@@ -114,6 +114,7 @@ function mount(host,model,table,{canAdd,onAdd,baseFor,onError}){
    controlRows.push([row,select,tile,hint,action]);
   }
  }
+ if(table.includedNote)box.append(make("p",table.includedNote,"sanycces-photo-note"));
  const colorsBox=make("div","","sanycces-custom-colors");
  const fields=new Map();
  for(const r of table.rows.filter(x=>x.requiredInput)){

@@ -233,14 +233,14 @@
         const row=el("div","","sanycces-row");
         row.append(el("span",priceText(x)));
         if(canQuote(product.id,x.ref)) {
-          const btn=el("button","Ajouter au devis");btn.type="button";btn.setAttribute("aria-label","Ajouter "+x.ref+" au devis");
+          const btn=el("button","Ajouter au devis","sanycces-add");btn.type="button";btn.setAttribute("aria-label","Ajouter "+x.ref+" au devis");
           btn.onclick=()=>requestQuote(product.id,x.ref,btn);row.append(btn);
         }
         details.append(row);
       });
     } else {
       const row=el("div","","sanycces-row"), selections=product.choiceAxes.map(()=>""), output=el("p","Choisissez les options pour voir la référence.");
-      output.setAttribute("aria-live","polite");const add=el("button","Ajouter au devis");add.type="button";add.hidden=true;
+      output.setAttribute("aria-live","polite");const add=el("button","Ajouter au devis","sanycces-add");add.type="button";add.hidden=true;
       details.append(row,output,add);
       const swatches=product.choiceAxes.length===1&&product.choiceAxes[0]==="Finition"
        ?finishSwatches({...product,finishes:[]},label=>{selections[0]=label;update();},true):null;
@@ -326,7 +326,7 @@
     if (!source) source=fetch("/sanycces-catalogue.json").then(r=>{if(!r.ok)throw Error("catalogue");return r.json();}).catch(error=>{source=null;throw error;});
     return source;
   }
-  const illustratedOptions={oasis:"/sanycces-options/oasis-bath-170-options.json","oasis-free-standing-semi-pedestal":"/sanycces-options/oasis-semitotem-options.json","oasis-free-standing-pedestal-for-basin":"/sanycces-options/oasis-totem-options.json",calma:"/sanycces-options/calma-options.json","duna-bathtub-freestanding-170":"/sanycces-options/duna-bath-options.json","duna-ofuro":"/sanycces-options/duna-ofuro-options.json","tempo-2":"/sanycces-options/tempo-basin-options.json"};
+  const illustratedOptions={"duna-basin":"/sanycces-options/duna-basin-options.json",oasis:"/sanycces-options/oasis-bath-170-options.json","oasis-free-standing-semi-pedestal":"/sanycces-options/oasis-semitotem-options.json","oasis-free-standing-pedestal-for-basin":"/sanycces-options/oasis-totem-options.json",calma:"/sanycces-options/calma-options.json","duna-bathtub-freestanding-170":"/sanycces-options/duna-bath-options.json","duna-ofuro":"/sanycces-options/duna-ofuro-options.json","tempo-2":"/sanycces-options/tempo-basin-options.json"};
   const optionLoads=new Map();
   function loadIllustratedOptions(modelId){
     const path=illustratedOptions[modelId];
@@ -504,7 +504,7 @@
           if(palette)info.append(palette.element);
           info.append(el("p","Tarif non vérifié · consultation uniquement"));
         }
-        for(const note of r.observations||[])info.append(el("p",note));
+        for(const note of r.observations||[])info.append(el("p",r.id==="duna-basin"?note.replace("Tarif vasque à rapprocher.","Prix publics HT issus du tarif BASINS 2026."):note));
         const links=el("div","","sanycces-links");addLink(links,r.source,"Fiche fabricant","product");
         addLink(links,r.officialConfigurator,"Configurer en 3D chez Sanycces","product");
         const docs=(r.documents||[]).filter(doc=>safeLink(doc.href,"documents"));
