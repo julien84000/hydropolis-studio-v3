@@ -37,7 +37,7 @@ assert.equal(estimate([item("Bette",{configuredBette:true,catalogUnitCents:10000
 
 assert.equal(estimate([item("Sanycces",{quantity:0})],rules,categories).status,"invalid");
 assert.equal(estimate(rows,null,categories).status,"not-configured");
-const cieloRule=readTerms(JSON.stringify({...config,suppliers:{"Ceramica Cielo":{type:"category",classes:{furniture:112200,ceramic:331100}}}}));
+const cieloRule=readTerms(JSON.stringify({...config,suppliers:{"Ceramica Cielo":{type:"category",classes:{furniture:112200,ceramic:331100,"solid-surface":224400}}}}));
 const cielo=loadCieloClasses();
 assert.ok(cielo.size>10000);
 assert.equal(cielo.get("TIMOCC TL|arcadia"),"furniture");
@@ -57,7 +57,9 @@ const examples=cieloClasses([
  {reference:"B",collection:"Test",customsCode:"94036090",designation:"frame and plywood cladding",pricingStatus:"public-source"},
  {reference:"C",collection:"Test",customsCode:"39221000",designation:"solid surface bathtub",pricingStatus:"public-source"}
 ]);
-assert.deepEqual([...examples.values()],[null,null,null]);
+assert.deepEqual([...examples.values()],[null,null,"solid-surface"]);
+assert.equal(estimate([item("Ceramica Cielo",{reference:"C",collection:"Test",catalogUnitCents:10000})],cieloRule,categories,examples).rows[0].unitCents,7756);
+assert.ok([...cielo.values()].filter(v=>v==="solid-surface").length>300);
 
 (async()=>{
  const app=express();app.use(express.json());

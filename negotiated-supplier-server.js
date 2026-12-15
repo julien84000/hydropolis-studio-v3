@@ -27,7 +27,7 @@ function readTerms(raw){
     if(!overrides.has(norm(name)==="hotbath"?"archie":"kos"))return null;
     r={type:"collection",discountPpm:rule.discountPpm,overrides};
    }else if(rule.type==="category"&&["bette","catalano","ceramica cielo"].includes(norm(name))&&keys(rule,"type","classes")&&object(rule.classes)){
-    const expected=norm(name)==="bette"?["bath","accessory"]:norm(name)==="ceramica cielo"?["furniture","ceramic"]:["sanitaryware","accessory","seat-cover"];
+    const expected=norm(name)==="bette"?["bath","accessory"]:norm(name)==="ceramica cielo"?["furniture","ceramic","solid-surface"]:["sanitaryware","accessory","seat-cover"];
     if(!keys(rule.classes,...expected)||!expected.every(k=>rate(rule.classes[k])))return null;
     r={type:"category",classes:new Map(expected.map(k=>[k,rule.classes[k]]))};
    }else return null;
@@ -65,7 +65,8 @@ function cieloClasses(tariffRows){
   const furnitureMaterial=/\b(?:lacquered|wooden|wood essence|plywood|laqu[eé]e?|bois)\b/.test(label);
   const cabinet=(type==="94036090"||!type&&furnitureMaterial)&&!mixed&&/\b(?:cabinet|vanity|meuble|floor module)\b/i.test(label)&&
    !/\b(?:top|mirror|hinge|frame|cladding|shelf|spare|support|kit|door for|vasque incluse)\b/i.test(label);
-  const cls=fixture?"ceramic":cabinet?"furniture":null;
+  const solidSurface=!mixed&&/\bsolid[\s-]+surface\b/i.test(label)&&(!type||/^(?:39221000|39229000|39249000)$/.test(type));
+  const cls=solidSurface?"solid-surface":fixture?"ceramic":cabinet?"furniture":null;
   const k=sku+"|"+norm(r.collection);
   out.set(k,out.has(k)&&out.get(k)!==cls?null:cls);
  }
