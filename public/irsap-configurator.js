@@ -34,7 +34,8 @@ function documentLinks(row){
 }
 const modeOrder=['electrique','eau-chaude','mixte','ventile'];
 const dimKey=r=>r.heightMm&&r.widthMm?r.heightMm+'x'+r.widthMm:'non-documentee';
-const dimensionLabel=r=>dimKey(r)==='non-documentee'?'Dimensions non documentées':r.heightMm+' × '+r.widthMm+' mm (H × l)';
+const mm=new Intl.NumberFormat('fr-FR',{useGrouping:false,maximumFractionDigits:20});
+const dimensionLabel=r=>dimKey(r)==='non-documentee'?'Dimensions non documentées':mm.format(r.heightMm)+' × '+mm.format(r.widthMm)+' mm (H × l)';
 const powerKey=r=>r.powerW?r.powerW+'|'+(r.powerBasis||''):'non-documentee';
 const powerLabel=r=>r.powerW?r.powerW+' W'+(r.powerBasis&&r.powerBasis!=='W'?' · '+r.powerBasis.replace(/^DT/,'ΔT ')+' °C':''):'Puissance non documentée';
 function choices(rows,key,label,sort){
