@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict');
+const {gzipSync}=require('node:zlib');
+const {validate}=require(process.env.IRSAP_SERVER_MODULE||'../irsap-catalogue-server');
+const pdf='https://www.irsap.com/resources/images/products/technical_documents/FR/STEP_E_ELETTRICO.pdf',note='https://www.irsap.com/fr/assistance/documento/48/7562/download';
+const row={reference:'SYN-E01',kind:'seche-serviettes',range:'Step',energy:'electrique',designation:'Synthetic',tariffDate:'2027-01-04',finishCode:'01',finishLabel:'Test',price4:100000,eco4:0,status:'A',unit:'EA',tariffUnitQuantity:1,powerW:250,powerBasis:null,technicalSheet:1,technicalSheetScope:'family-table',installation:2};
+const payload=(r=row,documents=[pdf,note])=>gzipSync(JSON.stringify({schema:'hydropolis-irsap-v1',studioEffective:'2026-01-01',manufacturerEffective:'2027-01-04',documents,rows:[r]}));
+const result=validate(payload()).byRef.get(row.reference);
+assert.deepEqual([result.technicalSheet,result.technicalSheetScope,result.installation],[pdf,'family-table',note]);
+assert.throws(()=>validate(payload({...row,technicalSheet:3})),/Indice/);
+assert.throws(()=>validate(payload({...row,technicalSheet:2})),/Média invalide/);
+assert.throws(()=>validate(payload(row,['https://example.com/doc.pdf',note])),/non autorisé/);
+const legacy=validate(payload({...row,technicalSheet:pdf,installation:note},[])).byRef.get(row.reference);
+assert.deepEqual([legacy.technicalSheet,legacy.installation],[pdf,note]);
+console.log('IRSAP : index compact borné, portée de gamme conservée, anciens imports pris en charge.');

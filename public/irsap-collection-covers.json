@@ -1,0 +1,119 @@
+[
+  {
+    "kind": "radiateurs",
+    "name": "Arpa 23",
+    "cover": {
+      "source": "https://www.irsap.com/fr/heat/radiateur/arpa23-vertical",
+      "image": "https://www.irsap.com/cache/images/a9564e3e5294759632469911896c4683/Arpa_23%23V%2326ELE%232020%23878%23%23%2309%23%23%23%2306.1200x1200.thumbnail.jpg",
+      "scope": "model-only"
+    }
+  },
+  {
+    "kind": "radiateurs",
+    "name": "Piano",
+    "cover": {
+      "source": "https://www.irsap.com/fr/heat/radiateur/piano-vertical",
+      "image": "https://www.irsap.com/cache/images/386ae964ca500e5a7039664b2fc1ccdc/Piano%23V%2312ELE%231820%23680%23%23%2302%23%23%23%2310.1200x1200.thumbnail.jpg",
+      "scope": "model-only"
+    }
+  },
+  {
+    "kind": "radiateurs",
+    "name": "Relax",
+    "cover": {
+      "source": "https://www.irsap.com/fr/heat/radiateur/relax-power",
+      "image": "https://www.irsap.com/cache/images/2df2eeb998c33eac094dc1948be540de/Relax_Power%23%23%231963%23653%23%23%239N%23%23%23%2313.1200x1200.thumbnail.jpg",
+      "scope": "model-only"
+    }
+  },
+  {
+    "kind": "radiateurs",
+    "name": "Sax",
+    "cover": {
+      "source": "https://www.irsap.com/fr/heat/radiateur/sax-vertical",
+      "image": "https://www.irsap.com/cache/images/fcbf0f465723e6e24b0155c9d9cc7ab9/Sax%23V%2318ELE%231800%23720%23%23%23K1%23%23%23%2310.1200x1200.thumbnail.jpg",
+      "scope": "model-only"
+    }
+  },
+  {
+    "kind": "radiateurs",
+    "name": "Tesi",
+    "cover": {
+      "source": "https://www.irsap.com/fr/heat/radiateur/tesi-2",
+      "image": "https://www.irsap.com/cache/images/9742516a074a9651e6ae7b611b47d672/Tesi_2%23%2312ELE%231800%23540%23%23%2318%23%23%23%2306.1200x1200.thumbnail.jpg",
+      "scope": "model-only"
+    }
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Ares",
+    "cover": {
+      "source": "https://www.irsap.com/fr/heat/radiateur/ares",
+      "image": "https://www.irsap.com/cache/images/01895a94cad1ff6a19bcebde3485a398/Ares%23%23%231462%23530%23%23%2301%23%23%23%2302.1200x1200.thumbnail.jpg",
+      "scope": "model-only"
+    }
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Kalimba",
+    "cover": {
+      "source": "https://www.irsap.com/fr/heat/radiateur/kalimba",
+      "image": "https://www.irsap.com/cache/images/bd9ab05f06cba208be323e345efa6c75/Kalimba%23%23%231784%23600%23%23%2310%23%23%23%2303.1200x1200.thumbnail.jpg",
+      "scope": "model-only"
+    }
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Net",
+    "cover": {
+      "source": "https://www.irsap.com/fr/heat/radiateur/net",
+      "image": "https://www.irsap.com/cache/images/cab4599c6aed0684fc406bc52ea03ba8/Net%23%23%231760%23500%23%23%2334%23%23%23%2306.1200x1200.thumbnail.jpg",
+      "scope": "model-only"
+    }
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Novo",
+    "cover": {
+      "source": "https://www.irsap.com/fr/heat/radiateur/novo",
+      "image": "https://www.irsap.com/cache/images/37cedc9b67dfb7c93fc90cfbc3410aef/Novo%23%23%231808%23600%23%23%231C%23%23%23%2308.1200x1200.thumbnail.jpg",
+      "scope": "model-only"
+    }
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Page",
+    "cover": {
+      "source": "https://www.irsap.com/fr/heat/radiateur/page",
+      "image": "https://www.irsap.com/cache/images/beda903a97fbf0655809589fc74a2b9e/Page%23%23%231770%23500%23%23%231C%23%23%23%2303.1200x1200.thumbnail.jpg",
+      "scope": "model-only"
+    }
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Quadre",
+    "cover": {
+      "source": "https://www.irsap.com/fr/heat/radiateur/quadre",
+      "image": "https://www.irsap.com/cache/images/16abddcfd916ae4d5c7774500b3a5225/Quadre%23%23%231517%23580%23%23%23J8%23%23%23%2302.1200x1200.thumbnail.jpg",
+      "scope": "model-only"
+    }
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Step",
+    "cover": {
+      "source": "https://www.irsap.com/fr/heat/radiateur/step-e",
+      "image": "https://www.irsap.com/cache/images/0f04e50b10c7f7b8fa6ce2234ce58a95/Step_E%23%23%231255%23500%23EL%23%23L6%23%23%23%2306.1200x1200.thumbnail.jpg",
+      "scope": "model-only"
+    }
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Xilo",
+    "cover": {
+      "source": "https://www.irsap.com/fr/heat/radiateur/xilo-mixte",
+      "image": "https://www.irsap.com/cache/images/d6d61e31ecf3b8e29a2b417a8b0ed2fd/Xilo_Misto%23%23%231520%23606%23MP%23%237D%23%23%23%2303.1200x1200.thumbnail.jpg",
+      "scope": "model-only"
+    }
+  }
+]

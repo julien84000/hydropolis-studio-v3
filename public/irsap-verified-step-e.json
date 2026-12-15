@@ -1,0 +1,39 @@
+{
+  "kind": "seche-serviettes",
+  "range": "Step",
+  "mode": "electrique",
+  "source": "https://www.irsap.com/fr/heat/radiateur/step-e",
+  "technicalSheet": "https://www.irsap.com/resources/images/products/technical_documents/FR/STEP_E_ELETTRICO.pdf",
+  "installationNoticeName": "FOISTR0714M",
+  "manufacturerDocumentationPage": "https://www.irsap.com/fr/assistance/notices/48",
+  "documentScope": "model-family-and-three-explicit-dimensions",
+  "documentBodyVerified": true,
+  "models": [
+    {
+      "heightMm": 775,
+      "widthMm": 500,
+      "depthMm": 107,
+      "powerW": 250
+    },
+    {
+      "heightMm": 1255,
+      "widthMm": 500,
+      "depthMm": 107,
+      "powerW": 450
+    },
+    {
+      "heightMm": 1735,
+      "widthMm": 500,
+      "depthMm": 107,
+      "powerW": 650
+    }
+  ],
+  "technicalSheetPages": 2,
+  "installationNotice": "https://www.irsap.com/fr/assistance/documento/48/7562/download",
+  "installationNoticePages": 2,
+  "installationNoticeFrenchPage": 2,
+  "pilotWireUserGuide": "https://www.irsap.com/fr/assistance/documento/48/7429/download",
+  "pilotWireUserGuidePages": 12,
+  "unverifiedOptionalRemoteNotice": "https://www.irsap.com/fr/assistance/documento/48/7424/download",
+  "dimensionNote": "La couverture de la fiche indique 1256 mm pour le témoin Gris Perle L6 ; le schéma p. 2 et la fiche Web indiquent la cote nominale de 1255 mm."
+}

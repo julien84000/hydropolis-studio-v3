@@ -1,0 +1,148 @@
+'use strict';
+const fs=require('node:fs/promises'),path=require('node:path'),crypto=require('node:crypto'),zlib=require('node:zlib');
+const MAX_ZIP=3*1024*1024,MAX_JSON=32*1024*1024;
+const TABLE='hydropolis_private.irsap_tariff';
+const schemaSql=`CREATE SCHEMA IF NOT EXISTS hydropolis_private;
+ REVOKE ALL ON SCHEMA hydropolis_private FROM PUBLIC;
+ CREATE TABLE IF NOT EXISTS ${TABLE} (
+ singleton boolean PRIMARY KEY DEFAULT true CHECK (singleton),
+ payload bytea NOT NULL, updated_at timestamptz NOT NULL DEFAULT now(), imported_by text NOT NULL
+ );
+ REVOKE ALL ON TABLE ${TABLE} FROM PUBLIC;
+ ALTER TABLE ${TABLE} ENABLE ROW LEVEL SECURITY;`;
+const kinds=new Set(['radiateurs','seche-serviettes']);
+const energies=new Set(['eau-chaude','electrique','mixte','ventile']);
+const sku=v=>typeof v==='string'&&/^[A-Z0-9._/-]{3,48}$/.test(v);
+function small(v,max=250){return typeof v==='string'&&v.length>0&&v.length<=max&&!/[<>\u0000-\u001f]/.test(v);}
+function date(v){if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;
+ const d=new Date(v+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===v;
+}
+const dayNow=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+function media(value,type){
+ if(!value)return '';
+ const u=new URL(value);
+ if(u.origin!=='https://www.irsap.com'||u.username||u.password||u.search||u.hash)throw Error('Média non autorisé.');
+ if(type==='notice'&&/^\/fr\/assistance\/documento\/48\/[1-9]\d{0,7}\/download$/.test(u.pathname))return u.href;
+ const generic=u.pathname.startsWith('/resources/')||u.pathname.startsWith('/cache/images/');
+ if(!generic||!((type==='pdf'||type==='notice')?/\.pdf$/i:/\.(?:png|webp|jpe?g)$/i).test(u.pathname))throw Error('Média invalide.');
+ return u.href;
+}
+function validate(bytes){
+ if(!Buffer.isBuffer(bytes)||bytes.length<20||bytes.length>MAX_ZIP)throw Error('Fichier IRSAP invalide.');
+ const bundle=JSON.parse(zlib.gunzipSync(bytes,{maxOutputLength:MAX_JSON}).toString('utf8'),(k,v)=>{
+  if(['__proto__','constructor','prototype'].includes(k))throw Error('Clé non autorisée.');
+  return v;
+ });
+ if(bundle.schema!=='hydropolis-irsap-v1'||!date(bundle.manufacturerEffective)||!date(bundle.studioEffective)||!Array.isArray(bundle.rows)||!bundle.rows.length||bundle.rows.length>60000||
+  Object.keys(bundle).some(k=>!['schema','manufacturerEffective','studioEffective','documents','rows'].includes(k)))throw Error('Structure du tarif invalide.');
+ const documents=bundle.documents??[];
+ if(!Array.isArray(documents)||documents.length>500||documents.some(url=>!small(url,1024)))throw Error('Index documentaire invalide.');
+ const documentUrl=(value,type)=>{
+  if(typeof value==='number'){
+   if(!Number.isSafeInteger(value)||value<1||value>documents.length)throw Error('Indice du document invalide.');
+   return media(documents[value-1],type);
+  }
+  return media(value,type);
+ };
+ const byRef=new Map(),byGroup=new Map();
+ for(const r of bundle.rows){
+  if(!sku(r.reference)||byRef.has(r.reference)||!kinds.has(r.kind)||!energies.has(r.energy)||!small(r.range,94)||!small(r.designation)||!date(r.tariffDate)||
+   !small(r.finishCode,12)||!small(r.finishLabel,94)||!Number.isSafeInteger(r.price4)||r.price4<=0||r.price4>10000000000||
+   !Number.isSafeInteger(r.eco4)||r.eco4<0||r.eco4>1000000||!['A','F'].includes(r.status)||r.tariffUnitQuantity!==1||r.unit!=='EA')throw Error('Référence ou prix invalide.');
+  if(r.powerW!==null&&(!Number.isSafeInteger(r.powerW)||r.powerW<1||r.powerW>100000))throw Error('Puissance invalide.');
+  if(r.powerBasis!==null&&!small(r.powerBasis,16))throw Error('Base de puissance invalide.');
+  const item={reference:r.reference,kind:r.kind,energy:r.energy,range:r.range,designation:r.designation,tariffDate:r.tariffDate,
+   finish:{code:r.finishCode,label:r.finishLabel},powerW:r.powerW,powerBasis:r.powerBasis,price4:r.price4,eco4:r.eco4,status:r.status,
+   photo:media(r.photo,'image'),photoMatch:r.photo&&r.photoMatch==='exact-reference-and-finish'?'exact-reference-and-finish':r.photo?'model-only':'missing',
+   technicalSheet:documentUrl(r.technicalSheet,'pdf'),technicalSheetScope:['family-orientation','family-table','variant-table'].includes(r.technicalSheetScope)?r.technicalSheetScope:'',installation:documentUrl(r.installation,'notice')};
+  byRef.set(item.reference,item);const groupKey=item.kind+'|'+item.range;
+  if(!byGroup.has(groupKey))byGroup.set(groupKey,[]);byGroup.get(groupKey).push(item);
+ }
+ return {studioEffective:bundle.studioEffective,manufacturerEffective:bundle.manufacturerEffective,byRef,byGroup,
+  hash:crypto.createHash('sha256').update(bytes).digest('hex')};
+}
+function active(catalogue,r,today){return catalogue.studioEffective<=today&&r.status==='A'&&(r.tariffDate<=today||r.tariffDate===catalogue.manufacturerEffective);}
+function sales(catalogue,r,today){
+ const activeNow=active(catalogue,r,today);
+ const {price4,eco4,status,...publicFields}=r;
+ return {...publicFields,saleHT:activeNow?price4/10000:null,ecoHT:activeNow?eco4/10000:null,status:activeNow?'price-verified':'consultation-only'};
+}
+function adminCosts(catalogue,items,today,terms){
+ if(!Array.isArray(items)||!items.length||items.length>200||!terms||!Number.isSafeInteger(terms.discountBasisPoints)||
+  terms.discountBasisPoints<0||terms.discountBasisPoints>10000||!Number.isSafeInteger(terms.francoNetCents)||terms.francoNetCents<=0||
+  !Number.isSafeInteger(terms.portCents)||terms.portCents<0)return null;
+ let total4=0n;
+ for(const {reference,quantity} of items){const p=catalogue.byRef.get(reference);if(!p||!active(catalogue,p,today)||!Number.isSafeInteger(quantity)||quantity<1||quantity>999)return null;
+  total4+=BigInt(p.price4)*BigInt(quantity);}
+ const net4xBP=total4*BigInt(10000-terms.discountBasisPoints);
+ const franco4xBP=BigInt(terms.francoNetCents)*1000000n;
+ const netCents=Number((net4xBP+500000n)/1000000n);
+ return {netHT:netCents/100,supplierFreightHT:net4xBP>=franco4xBP?0:terms.portCents/100};
+}
+function termsFromEnvironment(env=process.env){
+ const vars=[env.IRSAP_PURCHASE_DISCOUNT_BP,env.IRSAP_FRANCO_NET_CENTS,env.IRSAP_SUPPLIER_PORT_CENTS];
+ if(!vars.every(v=>typeof v==='string'&&/^(0|[1-9]\d{0,8})$/.test(v)))return null;
+ const [discountBasisPoints,francoNetCents,portCents]=vars.map(Number);
+ return {discountBasisPoints,francoNetCents,portCents};
+}
+function install(app,{requireAuth,requireAdmin,pgPool,dataDir,production,getTerms=termsFromEnvironment,clock=dayNow}){
+ const express=require('express');const route='/api/irsap-catalogue',local=path.join(dataDir,'irsap-tariff-private.gz');
+ let last=null;
+ const noStore=(req,res,next)=>{res.set({'Cache-Control':'private, no-store, max-age=0','Pragma':'no-cache','Surrogate-Control':'no-store','Vary':'Authorization'});next();};
+ app.use(route,noStore,requireAuth);
+ async function load(){
+  if(!pgPool&&production)throw Error('Stockage privé indisponible.');
+  let bytes;
+  if(pgPool){try{bytes=(await pgPool.query(`SELECT payload FROM ${TABLE} WHERE singleton=true`)).rows[0]?.payload;}
+   catch(e){if(!['42P01','3F000'].includes(e?.code))throw e;}}
+  else {try{bytes=await fs.readFile(local);}catch(e){if(e.code!=='ENOENT')throw e;}}
+  if(!bytes)return null;
+  if(!last||!last.bytes.equals(bytes))last={bytes,catalogue:validate(bytes)};
+  return last.catalogue;
+ }
+ function guarded(fn){return async(req,res)=>{try{
+  const c=await load();if(!c)return res.status(404).json({error:'Tarif IRSAP non installé.'});
+  return fn(req,res,c,clock());
+ }catch{return res.status(503).json({error:'Catalogue IRSAP indisponible.'});}};}
+ app.get(route+'/status',async(_req,res)=>{
+  try{
+   if(pgPool){
+    const exists=await pgPool.query(`SELECT 1 FROM ${TABLE} WHERE singleton=true`);
+    return res.json({ready:exists.rows.length>0});
+   }
+   if(production)return res.json({ready:false});
+   await fs.access(local);return res.json({ready:true});
+  }catch(e){
+   if(['42P01','3F000','ENOENT'].includes(e?.code))return res.json({ready:false});
+   return res.status(503).json({error:'Disponibilité du catalogue IRSAP non vérifiée.'});
+  }
+ });
+ app.get(route+'/groups',guarded((req,res,c)=>res.json({manufacturerEffective:c.manufacturerEffective,studioEffective:c.studioEffective,groups:[...c.byGroup.values()].map(xs=>({kind:xs[0].kind,range:xs[0].range,count:xs.length,energy:[...new Set(xs.map(x=>x.energy))]}))})));
+ app.get(route+'/group',guarded((req,res,c,today)=>{
+  if(!kinds.has(req.query.kind)||!small(req.query.range,94))return res.status(400).json({error:'Collection non reconnue.'});
+  const group=c.byGroup.get(req.query.kind+'|'+req.query.range);
+  if(!group)return res.status(404).json({error:'Collection introuvable.'});
+  return res.json({rows:group.map(r=>sales(c,r,today))});
+ }));
+ app.get(route+'/quote',guarded((req,res,c,today)=>{
+  if(!sku(req.query.reference))return res.status(400).json({error:'Référence invalide.'});
+  const p=c.byRef.get(req.query.reference);
+  if(!p||!active(c,p,today))return res.status(404).json({error:'Tarif de la référence non validé.'});
+  return res.json(sales(c,p,today));
+ }));
+ app.post(route+'/purchase',requireAdmin,guarded((req,res,c,today)=>{
+  const sums=adminCosts(c,req.body?.items,today,getTerms());
+  return sums?res.json(sums):res.status(400).json({error:'Calcul d’achat indisponible pour cette sélection.'});
+ }));
+ app.put(route,requireAdmin,express.raw({type:'application/gzip',limit:MAX_ZIP,inflate:false}),async(req,res)=>{
+  if(!pgPool&&production)return res.status(503).json({error:'Stockage persistant requis.'});
+  let c;try{c=validate(req.body);}catch{return res.status(400).json({error:'Import IRSAP invalide. Ancien tarif conservé.'});}
+  try{
+   if(pgPool){await pgPool.query(schemaSql);await pgPool.query(`INSERT INTO ${TABLE}(singleton,payload,imported_by) VALUES(true,$1,$2)
+    ON CONFLICT(singleton) DO UPDATE SET payload=EXCLUDED.payload,imported_by=EXCLUDED.imported_by,updated_at=now()`,[req.body,req.user.id]);}
+   else{await fs.mkdir(dataDir,{recursive:true});const tmp=local+'.'+crypto.randomUUID()+'.tmp';await fs.writeFile(tmp,req.body,{mode:0o600});await fs.rename(tmp,local);}
+   last={bytes:req.body,catalogue:c};return res.status(201).json({ok:true,count:c.byRef.size,hash:c.hash});
+  }catch{return res.status(503).json({error:'Import non enregistré. Ancien tarif conservé.'});}
+ });
+}
+module.exports={install,validate,active,sales,adminCosts};

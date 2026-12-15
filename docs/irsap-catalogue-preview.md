@@ -1,0 +1,6 @@
+# IRSAP — préparation
+- Deux entrées distinctes : radiateurs et sèche-serviettes. Affectation d'après la fonction du FAB-DIS, pas d'après la disponibilité d'un porte-serviettes en option.
+- Tarif FAB-DIS actif à partir de la date Studio autorisée (date fabricant conservée à titre de provenance). Vérifier montant HT exact par SKU, même variante, éco-contribution distincte. Les références en fin de vie sont visibles en consultation seulement.
+- Le serveur ne lit les tarifs qu'après authentification, importe uniquement en admin, stocke hors répertoire public et refuse le fallback fichier en production. L'export est à brancher avec l'éco-contribution non remisable. Les calculs d'achat nécessitent une configuration privée dédiée ; aucun chiffre d'achat ne fait partie du client.
+- Témoins : 17 pages produits officielles, 39 codes de pastilles numériques fabricant, Ares 710 W blanc standard exact au code. Les couvertures restent illustratives des modèles. Aucun nuancier universel imposé : seules les finitions tarifaires du modèle apparaissent.
+- Le FAB-DIS brut, la grille privée d'achat et le fichier de chargement prétraité ne font pas partie du dépôt. Tests HTTP synthétiques et test navigateur local hors production.

@@ -1,0 +1,17 @@
+[
+  {
+    "reference": "EIL053B01IR01NNN",
+    "range": "Ares",
+    "kind": "seche-serviettes",
+    "finishCode": "01",
+    "heightMm": 1462,
+    "widthMm": 530,
+    "powerW": 710,
+    "powerBasis": "DT50",
+    "image": "https://www.irsap.com/cache/images/01895a94cad1ff6a19bcebde3485a398/Ares%23%23%231462%23530%23%23%2301%23%23%23%2302.1200x1200.thumbnail.jpg",
+    "document": "https://www.irsap.com/resources/images/products/technical_documents/FR/ARES_ARES_CROMATO_ARES_MIXTE.pdf",
+    "documentPage": 1,
+    "evidence": "https://www.irsap.com/fr/heat/radiateur/ares",
+    "scope": "exact-reference-and-finish"
+  }
+]
