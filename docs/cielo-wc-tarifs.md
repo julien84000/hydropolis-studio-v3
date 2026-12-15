@@ -1,0 +1,7 @@
+# Cielo : raccordement des tarifs WC
+
+La galerie affichait des cartes officielles sans références, ainsi que Smile Pro/Enjoy Pro classés par le fabricant dans Smile/Enjoy mais tarifés dans des collections distinctes. Les codes sont rapprochés par produit fabricant et collection du tarif n°33, sans recherche approximative par nom. Catino est le même produit CAVSK dans I Catini et Milano: une carte accessible dans les deux collections.
+
+**35 modèles WC distincts** (36 entrées avant dédoublonnage Catino), 581 références/variantes chiffrables distinctes, dont 12 réservoirs et 569 variantes de cuvette. Aucun bidet ni abattant inclus dans ces comptes. Les variantes noires à SKU indépendant (p. ex. ITVSKN) gardent leur SKU; le tarif PDF n°33 imprimé p. 558 identifie aussi le suffixe N du SMVSRKP pour le noir brillant. Pas de déclinaison extrapolée. LGVA, absent de l'Excel, est chiffré uniquement en blanc brillant à 501 € HT d'après le tarif PDF n°33 p. 614 et la fiche officielle LGVA.
+
+Les deux monoblocs Smile affichent explicitement cuvette et réservoir séparés (SMVAS + SMCM blanc brillant uniquement, PDF p. 568; SMVMR + SMCMC, p. 574). La cuvette et le réservoir restent deux lignes distinctes. Les abattants sont vendus séparément; ils ne sont pas ajoutés automatiquement. Les cuvettes classiques conservent leurs variantes d'origine. Le catalogue général ne liste qu'une fois un même SKU qui figure dans plusieurs parcours.

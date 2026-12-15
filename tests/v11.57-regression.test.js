@@ -13,7 +13,7 @@ const indexSource=fs.readFileSync(path.join(__dirname,'..','public','index.html'
 const serverSource=fs.readFileSync(path.join(__dirname,'..','server.js'),'utf8');
 const gessiCatalog=JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(__dirname,'..','public','catalog_gessi.json.gz'))));
 
-test('Sira uses an official generic model image when the live product page is unavailable',async t=>{
+test('Sira uses an official generic model image for a pigment without an exact photo',async t=>{
   const resolver=new ManufacturerAssetResolver({
     request:async()=>{const error=new Error('simulated upstream failure');error.response={status:502};throw error;},
     assertPublic:async()=>{}
@@ -23,9 +23,9 @@ test('Sira uses an official generic model image when the live product page is un
   const model=siraModels.find(x=>x?.code&&x?.productUrl&&x?.image);
   assert.ok(model,'a Sira model with an official fallback image is required');
 
-  const result=await resolver.sira({modelCode:model.code,color:'OB'});
+  const result=await resolver.sira({modelCode:model.code,color:'ZZ'});
   assert.equal(result.finishMatch,'generic');
-  assert.equal(result.finishCode,'OB');
+  assert.equal(result.finishCode,'ZZ');
   assert.match(result.image,/^https:\/\/(?:www\.)?siraconcrete\.com\//i);
   assert.match(result.note,/pigment non garanti/i);
   assert.equal(result.images[0],result.image);

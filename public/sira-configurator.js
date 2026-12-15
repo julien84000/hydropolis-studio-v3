@@ -31,7 +31,7 @@ const HydroSiraConfigurator=(()=>{
         if(!r.ok)throw Error('Non disponible sur le site fabricant');
         media=data;
         const src=data.image&&HydroOfficialMedia.allowed(data.image,{manufacturer:'Sira Concrete'})?data.image:'';
-        $('.sira-preview').innerHTML=`${src?`<img referrerpolicy="no-referrer" src="${escape(src)}" alt="${escape(selected.name+' · '+tariff.colors[$('.sira-color').value])}">`:''}<div>${src?(data.finishMatch==='exact'?'Photo officielle · '+escape(tariff.colors[$('.sira-color').value]):'Visuel officiel générique · pigment non garanti'):'Non disponible sur le site fabricant'}${data.technicalSheetUrl?`<br><a target="_blank" rel="noopener" href="${escape(data.technicalSheetUrl)}">Fiche technique Sira ↗</a>`:''}</div>`;
+        $('.sira-preview').innerHTML=`${src?`<img referrerpolicy="no-referrer" src="${escape(src)}" alt="${escape(selected.name+' · '+(data.finishMatch==='exact'?tariff.colors[$('.sira-color').value]:'pigment non confirmé'))}">`:''}<div>${src?(data.finishMatch==='exact'?'Photo officielle · '+escape(tariff.colors[$('.sira-color').value]):'Visuel officiel générique · pigment non garanti'):'Non disponible sur le site fabricant'}${data.technicalSheetUrl?`<br><a target="_blank" rel="noopener" href="${escape(data.technicalSheetUrl)}">Fiche technique Sira ↗</a>`:''}</div>`;
         const im=$('.sira-preview img');if(im)im.onerror=()=>{if(seq!==sequence||!o.isConnected)return;$('.sira-preview').textContent='Aperçu indisponible · référence du visuel conservée';};
       }catch{if(seq===sequence&&o.isConnected)$('.sira-preview').textContent='Non disponible sur le site fabricant';}
       finally{if(seq===sequence&&o.isConnected)$('.sira-add').disabled=false;}

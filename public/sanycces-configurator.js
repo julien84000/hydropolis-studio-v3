@@ -133,6 +133,12 @@
     "blanc mat":"#f2f1e9","blanc brillant":"#fff","noir mat":"#242424","noir brillant":"#151515",
     "chrome":"#b9bdbe","inox brossé":"#a6aaa6","laiton brossé":"#ae8b55","or brossé":"#ad8e57","bronze brossé":"#846351"
   });
+  // Pool is made from brushed or Raw Metal stainless steel 316L. The NB
+  // finish's commercial name remains “Nickel brushed” in Sanycces documentation.
+  const poolSamples=Object.freeze({
+    "NB Inox brossé":"https://sanycces.es/wp-content/themes/sanycces/images/image_706.jpg",
+    "RM Raw Metal":"https://sanycces.es/wp-content/themes/sanycces/images/image_705.jpg"
+  });
   function exactFinishPhoto(model, finish){
     return safeLink(model.finishMedia?.[finish]?.image,"drawings");
   }
@@ -143,7 +149,7 @@
     block.append(el("h4","Finitions"),grid);
     const controls=[];
     for(const label of labels){
-      const manufacturer=safeLink(model.finishMedia?.[label]?.swatch,"drawings"),color=finishColors[label.toLocaleLowerCase("fr")];
+      const manufacturer=safeLink(model.finishMedia?.[label]?.swatch||(model.collection==="Pool"?poolSamples[label]:""),"drawings"),color=finishColors[label.toLocaleLowerCase("fr")];
       const item=el(selectable?"button":"span","","sanycces-swatch");
       if(selectable){item.type="button";item.setAttribute("aria-pressed","false");item.setAttribute("aria-label","Choisir "+label);}
       const sample=el("span","","sanycces-swatch-circle");sample.setAttribute("aria-hidden","true");
@@ -154,8 +160,8 @@
       item.append(sample,el("span",label));grid.append(item);controls.push([label,item]);
       if(selectable)item.onclick=()=>onSelect(label);
     }
-    block.append(el("small",model.finishMedia?"Pastilles fabricant.":"Teintes indicatives ; les pastilles ne sont pas des photos du produit.","sanycces-photo-note"));
-    return {element:block,select(label){for(const [name,btn] of controls)btn.setAttribute("aria-pressed",String(name===label));}};
+    block.append(el("small",model.collection==="Pool"&&labels.some(label=>Object.hasOwn(poolSamples,label))?"Pastilles fabricant · inox 316L. NB est appelé « Nickel brushed » par Sanycces.":model.finishMedia?"Pastilles fabricant.":"Teintes indicatives ; les pastilles ne sont pas des photos du produit.","sanycces-photo-note"));
+    return {element:block,select(label,available){for(const [name,btn] of controls){btn.setAttribute("aria-pressed",String(name===label));if(available&&btn.tagName==="BUTTON")btn.disabled=!available.includes(name);}}};
   }
   const verifiedTechnicalCopies=Object.freeze({
     "vortex-wall-mounted-toilet":"/sanycces-technical/franc-wcm50454.pdf"
@@ -242,8 +248,9 @@
       const row=el("div","","sanycces-row"), selections=product.choiceAxes.map(()=>""), output=el("p","Choisissez les options pour voir la référence.");
       output.setAttribute("aria-live","polite");const add=el("button","Ajouter au devis","sanycces-add");add.type="button";add.hidden=true;
       details.append(row,output,add);
-      const swatches=product.choiceAxes.length===1&&product.choiceAxes[0]==="Finition"
-       ?finishSwatches({...product,finishes:[]},label=>{selections[0]=label;update();},true):null;
+      const finishAxis=product.choiceAxes.indexOf("Finition");
+      const swatches=finishAxis>=0&&(product.choiceAxes.length===1||product.collection==="Pool")
+       ?finishSwatches({...product,finishes:[]},label=>{selections[finishAxis]=label;selections.fill("",finishAxis+1);update();},true):null;
       if(swatches)row.before(swatches.element);
       const selects=product.choiceAxes.map((axis,i)=>{
         const select=el("select");select.setAttribute("aria-label",axis);row.append(select);
@@ -287,7 +294,7 @@
           }
         }
         refreshPrice();
-        swatches?.select(chosen?.finish);
+        swatches?.select(chosen?.finish,product.collection==="Pool"?selects[finishAxis].disabled?[]:[...selects[finishAxis].options].map(option=>option.value):undefined);
         onFinish?.(chosen?.finish);
       }
       update();
