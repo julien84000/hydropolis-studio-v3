@@ -1,0 +1,24 @@
+{
+  "2525..01": {
+    "page": 379,
+    "collection": "Nuova Brenta",
+    "designation": "Mélangeur de douche apparent, sans flexible ni douchette",
+    "category": "Douche",
+    "family": "2525",
+    "handleCode": "01",
+    "externalHandleSelection": false,
+    "mime": "image/webp",
+    "staticAsset": "2525-01.webp"
+  },
+  "2625..60": {
+    "page": 379,
+    "collection": "Mac Kinley",
+    "designation": "Mélangeur de douche apparent, sans flexible ni douchette",
+    "category": "Douche",
+    "family": "2625",
+    "handleCode": "60",
+    "externalHandleSelection": false,
+    "mime": "image/webp",
+    "staticAsset": "2625-60.webp"
+  }
+}

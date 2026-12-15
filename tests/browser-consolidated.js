@@ -39,7 +39,14 @@ const check=(name,value)=>{assert(value,name);report.checks.push(name);};
       await route.fulfill({json:assets.selectSira(data,q)});
     });
     const started=Date.now();await page.goto(base,{waitUntil:'domcontentloaded'});
-    await page.waitForFunction(()=>typeof CATALOG!=='undefined'&&CATALOG.filter(x=>x.manufacturer==='Nicolazzi').length===36303,{timeout:60000});
+    await page.waitForFunction(()=>typeof CATALOG!=='undefined'&&CATALOG.filter(x=>x.manufacturer==='Nicolazzi').length===36373,{timeout:60000});
+    check('Nicolazzi : références distinctes 2525 et 2625 avec prix publics exacts',await page.evaluate(()=>{
+      const a=CATALOG.find(x=>x.reference==='2525CR01'&&x.manufacturer==='Nicolazzi');
+      const b=CATALOG.find(x=>x.reference==='2625BZ60'&&x.manufacturer==='Nicolazzi');
+      return a?.collection==='Nuova Brenta'&&catalogDisplayPrice(a)===245&&b?.collection==='Mac Kinley'&&catalogDisplayPrice(b)===312.5;
+    }));
+    const nicolazziVisual=await page.request.get(base+'/api/nicolazzi-pdf-asset?base=2525..01');
+    check('Nicolazzi : le visuel officiel du 2525 est livré',nicolazziVisual.ok()&&(await nicolazziVisual.body()).subarray(8,12).toString()==='WEBP');
     await page.waitForFunction(()=>CATALOG.some(x=>x.manufacturer==='Alpi'),{timeout:30000});
     await page.waitForFunction(()=>CATALOG.filter(x=>x.manufacturer==='Zucchetti').length===12053,{timeout:60000});
     await page.evaluate(()=>window.HydroSbordoniDocuments.open());
