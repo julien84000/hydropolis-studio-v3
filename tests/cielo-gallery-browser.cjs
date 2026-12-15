@@ -42,6 +42,7 @@ assert.equal(api.exactDoc('https://img.ceramicacielo.it/prodotti-pdf/SHBA.pdf','
   await page.getByRole('link',{name:'Fiche technique · SHCOLAT40'}).waitFor();
   assert.equal(await page.getByRole('link',{name:'Fiche technique · SHCOLAT40'}).getAttribute('href'),'https://img.ceramicacielo.it/prodotti-pdf/SHCOLAT40.pdf');
   assert.match(await page.getByRole('status').innerText(),/validation du devis reste désactivée/);
+  await page.getByRole('button',{name:'LINO · SHCOLAT40 LN',exact:true}).click();
   assert.match(await page.locator('.cielo-prices').innerText(),/SHCOLAT40 · LN · LINO · 725,00/);
   await page.getByRole('searchbox').clear();
   await page.getByRole('button',{name:'Par type de produit',exact:true}).click();
