@@ -24,3 +24,6 @@ La liste de chaque marque est accessible depuis son bouton, son filtre ou une re
 ## Vérifications faites avant passation
 - `node --check public/app.js` et `node tests/cielo-irsap-normal-catalogue.cjs` réussis sur le code exact du lot (pagination, recherche SKU, filtres, tarifs HT, aucune donnée d’achat).
 - Sur le vrai Studio isolé, le parcours bureau IRSAP a chargé les cartes, tourné la page, trouvé l’article exact et l’a ajouté au projet avec éco-contribution séparée. Le parcours Cielo a chargé sa liste et trouvé le SKU affiché à 725 € HT (sans centimes pour une somme entière). L’assertion du test a été corrigée en conséquence. La recette de bout en bout complète, y compris mobile, reste à reconfirmer sur le dernier état de la branche.
+
+## Reprise du 15 décembre
+Dernier push repris 020366d. Suite immédiate : recherche exacte toutes marques et reprise de #235. Aucun changement Render ni nouveau test à ce stade.
