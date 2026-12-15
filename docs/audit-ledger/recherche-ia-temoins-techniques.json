@@ -1,0 +1,103 @@
+{
+  "baseline": "cde59c9e7c9c76f3b72af6cef6e79d1ccb271a6c",
+  "cases": [
+    {
+      "id": "tile-macro-micro",
+      "query": "marbre très veiné 120 × 120 cm R10 plutôt vert",
+      "criteria": {
+        "widthMm": 1200,
+        "heightMm": 1200,
+        "slipGrade": "R10",
+        "effect": "marbre"
+      },
+      "exclude": [
+        {
+          "reference": "MMZW",
+          "reason": "terrazzo"
+        },
+        {
+          "reference": "MN01",
+          "reason": "terrazzo"
+        },
+        {
+          "reference": "GRME03R",
+          "reason": "extérieur au catalogue Studio observé, effet onyx"
+        }
+      ],
+      "source": "https://www.marazzi.it/collezioni/frammento/"
+    },
+    {
+      "id": "vismara-sk",
+      "query": "paroi fixe niche 100 x 200 cm verre satiné",
+      "criteria": {
+        "installation": "niche",
+        "widthMm": 1000,
+        "heightMm": 2000,
+        "glass": "08"
+      },
+      "candidate": {
+        "model": "SK",
+        "type": "Sur mesure",
+        "priceBand": "SK 98 … SK 117",
+        "profile": "21",
+        "pricePublicHT": 1763,
+        "pdfPage": 133,
+        "printedPage": 131,
+        "sideRequired": true
+      },
+      "exclude": [
+        {
+          "model": "MK",
+          "reason": "1000 mm absent des plages tarifaires"
+        },
+        {
+          "model": "SK",
+          "glass": "04",
+          "reason": "transparent"
+        },
+        {
+          "model": "SK",
+          "type": "Standard",
+          "range": "SK 98",
+          "reason": "ne pas appliquer le prix du transparent au satiné"
+        }
+      ],
+      "source": "https://www.vismaravetro.it/App_Assets/PDF/listini/2027/VISMARAVETRO_Tarif_2027_FR_rev1.1.pdf#page=133"
+    },
+    {
+      "id": "irsap-electric-750",
+      "query": "sèche-serviettes électrique 750 W",
+      "criteria": {
+        "kind": "seche-serviettes",
+        "mode": "electrique",
+        "powerW": 750,
+        "powerBasis": "electrique"
+      },
+      "manufacturerWitness": {
+        "reference": "JLM050V01A401NNN",
+        "range": "Jazz",
+        "heightMm": 1290,
+        "widthMm": 500,
+        "studioTariffVerified": false
+      },
+      "modelWitness": {
+        "range": "Jazz_S",
+        "heightMm": 1460,
+        "widthMm": 600,
+        "studioReferenceVerified": false
+      },
+      "exclude": [
+        {
+          "range": "Step E",
+          "powerW": 650,
+          "reason": "puissance différente"
+        },
+        {
+          "reference": "EIL053B01IR01NNN",
+          "reason": "710 W à DT50, pas électrique"
+        }
+      ],
+      "source": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Jazz_radiateur-seche-serviettes-asymetrique-electrique_IRSAP.pdf#page=2"
+    }
+  ]
+}
