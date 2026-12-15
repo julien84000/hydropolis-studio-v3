@@ -58,7 +58,35 @@
  const handLabel={DX:'droite (DX)',SX:'gauche (SX)'};
  const select=(name,label,opts,val='')=>`<label class="tda-field"><span>${esc(label)}</span><select data-select="${esc(name)}">
   <option value="">Choisir…</option>${opts.map(([k,t])=>`<option value="${esc(k)}"${String(val)===String(k)?' selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
- const svg=k=>`<svg viewBox="0 0 100 85" aria-hidden="true"><path class="tda-wall" d="${path[k]}"/><path class="tda-glass" d="${screen[k]}"/>${k==='baignoire'?'<rect x="10" y="24" width="79" height="48" rx="8" class="tda-tub"/>':''}</svg>`;
+ const layoutPicture={niche:'niche',angle:'angle',trois:'trois',mural:'walkin',baignoire:'baignoire1'};
+ const openingPicture={coulissante:'slide',battante:'swing',pliante:'fold',fixe:'none'};
+ function pictogramKey(layout,opening){
+  const group=layoutPicture[layout];
+  // Vismara has no matching plan for TDA's freestanding central panel.
+  if(!group)return '';
+  if(!opening)return 'layout:'+group;
+  if(group==='walkin')return opening==='fixe'?'layout:walkin':'';
+  return openingPicture[opening]?'opening:'+group+':'+openingPicture[opening]:'';
+ }
+ function icon(layout,opening){
+  const key=pictogramKey(layout,opening);
+  const localOpening={
+   battante:'M10 66H53M53 66L79 80',coulissante:'M10 66H59M43 69H78',
+   pliante:'M10 66H42L58 52L75 66',fixe:screen[layout]
+  };
+  const geometry=opening&&layout!=='central'&&layout!=='mural'?localOpening[opening]:screen[layout];
+  return `<span class="tda-pictogram" aria-hidden="true" data-tda-pictogram="${esc(key)}"><svg viewBox="0 0 100 85"><rect x="10" y="15" width="80" height="51" fill="#efefef"/><path class="tda-wall" d="${path[layout]}"/><path class="tda-glass" d="${geometry}"/>${layout==='baignoire'?'<rect x="10" y="24" width="79" height="48" rx="8" class="tda-tub"/>':''}</svg></span>`;
+ }
+ function paintPictogram(tile,source){
+  const art=source?.wizardPictogram?.(tile.dataset.tdaPictogram);
+  if(!art)return false;
+  const {url,columns,rows,id}=art;
+  tile.style.backgroundImage='url("'+url+'")';
+  tile.style.backgroundSize=columns*100+'% '+rows*100+'%';
+  tile.style.backgroundPosition=(columns>1?id%columns*100/(columns-1):0)+'% '+(rows>1?Math.floor(id/columns)*100/(rows-1):0)+'%';
+  tile.dataset.tdaVisual='vismara';
+  return true;
+ }
  let indexTask;
  const readJson=async url=>{
   const resp=await fetch(url);const data=await resp.json();if(!resp.ok)throw new Error(data.error||`HTTP ${resp.status}`);return data;
@@ -86,11 +114,11 @@
    const nav=['Installation','Ouverture','Dimensions','Collection','Modèle et tarif'].map((l,i)=>`<button type="button" data-action="back" data-key="${i}" ${i>step?'disabled':''} ${i===step?'aria-current="step"':''}>${i+1}. ${l}</button>`).join('');
    let body='';
    if(step===0){
-    body=`<h3 tabindex="-1">Quelle installation ?</h3><div class="tda-cards">${Object.entries(layouts).filter(([k])=>data.recipes.some(x=>x.layout===k)).map(([k,[name,label]])=>button('layout',k,name,svg(k)+`<small>${label}</small>`,'tda-card')).join('')}</div>
+    body=`<h3 tabindex="-1">Quelle installation ?</h3><div class="tda-cards">${Object.entries(layouts).filter(([k])=>data.recipes.some(x=>x.layout===k)).map(([k,[name,label]])=>button('layout',k,name,icon(k)+`<small>${label}</small>`,'tda-card')).join('')}</div>
     ${seed?.collection?`<p>Vous partez de <b>${esc(seed.collection)}</b>. Le choix final ne présentera que les collections compatibles avec vos mesures.</p>`:''}
     <details><summary>Connaître les limites du tarif</summary><p>Le parcours ne propose que les assemblages publiés par TDA et chiffrables dans le fichier fournisseur. Certaines options, dimensions spéciales et collections (par exemple 12GRADI) nécessitent une consultation fabricant.</p>${link('https://www.tda.it/fr/parois-de-douche/','Voir toutes les collections TDA')}</details>`;
    }else if(step===1){
-    const choices=find(data,{layout});body=`<h3 tabindex="-1">Quel type d’ouverture ?</h3><div class="tda-cards">${Object.entries(openings).filter(([k])=>choices.some(x=>x.opening===k)).map(([k,name])=>button('opening',k,name,svg(layout),'tda-card')).join('')}</div>`;
+    const choices=find(data,{layout});body=`<h3 tabindex="-1">Quel type d’ouverture ?</h3><div class="tda-cards">${Object.entries(openings).filter(([k])=>choices.some(x=>x.opening===k)).map(([k,name])=>button('opening',k,name,icon(layout,k),'tda-card')).join('')}</div>`;
    }else if(step===2){
     const bound=limits(data,find(data,{layout,opening}));
     body=`<h3 tabindex="-1">Dimensions de pose, en centimètres</h3><p>Renseignez les cotes finies de chaque élément. Les limites ci-dessous couvrent l’ensemble des modèles et peuvent comporter des écarts. La cote de passage ne se déduit pas de la largeur de pose.</p>
@@ -135,6 +163,7 @@
     }
    }
    main.innerHTML=`<nav class="tda-nav" aria-label="Étapes du configurateur TDA">${nav}</nav><div class="tda-stage">${body}${error?`<p class="tda-error" role="alert">${esc(error)}</p>`:''}</div>`;
+   main.querySelectorAll('[data-tda-pictogram]').forEach(tile=>paintPictogram(tile,globalThis.HydroVismara2026));
   }
   function listsForRef(){return variants.map(list=>list.filter(x=>x.profileCode===profile&&x.glassCode===glass))}
   function autoReferences(){refs=listsForRef().map(list=>unique(list.map(x=>x.reference)).length===1?list[0].reference:'')}
@@ -221,5 +250,5 @@
   });
   render();
  }
- return {available,find,limits,common,chosenRows,price,open};
+ return {available,find,limits,common,chosenRows,price,pictogramKey,paintPictogram,open};
 });
