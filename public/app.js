@@ -3369,7 +3369,7 @@ function addSanyccesToProject(p,roomId,projectId){
     throw new Error("Aucun tarif HT vérifié pour cette référence Sanycces.");
   if(group){
     const model=items[0].sanyccesComposition?.model;
-    const valid=!!model&&typeof window.SanyccesOptions?.thumbnail==="function"&&new Set(items.map(x=>x.reference)).size===items.length&&items.every((x,i)=>
+    const valid=window.SanyccesConfigurator?.validateSelection?.(items)||!!model&&typeof window.SanyccesOptions?.thumbnail==="function"&&new Set(items.map(x=>x.reference)).size===items.length&&items.every((x,i)=>
       x.sanyccesComposition?.model===model&&x.sanyccesComposition?.role===(i===0?"main":"option")&&
       !!window.SanyccesOptions.thumbnail(x.sanyccesComposition.thumbnail)&&x.sanyccesComposition.thumbnail===x.image);
     if(!valid)throw new Error("Configuration Sanycces incomplète. Aucun article ajouté.");
@@ -3382,7 +3382,7 @@ function addSanyccesToProject(p,roomId,projectId){
     if(!row)throw new Error("Une option Sanycces est introuvable. Aucun article ajouté.");
     records.push(row);
   }
-  if(group){
+  if(group&&items[0].sanyccesComposition){
     records.forEach((row,i)=>{
       const src=items[i].image;
       row.image=row.pdfImage=src;
