@@ -1,5 +1,5 @@
 {
-  "total": 140807,
+  "total": 140877,
   "chunks": [
     {
       "file": "catalog_whitebirk.json",
@@ -95,6 +95,11 @@
       "file": "catalog_nicolazzi.json.gz",
       "label": "Nicolazzi",
       "count": 36303
+    },
+    {
+      "file": "catalog_nicolazzi_douches_379.json",
+      "label": "Nicolazzi · douche p. 379",
+      "count": 70
     },
     {
       "file": "catalog_gessi.json.gz",

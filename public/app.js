@@ -1075,7 +1075,7 @@ function nicolazziLocalCatalogImage(p){
     source:"Catalogue PDF Nicolazzi 2024",
     finishMatch:"generic",
     note:`Visuel issu du catalogue PDF officiel Nicolazzi 2024${page?` · p.${page}`:""}. La finition est représentée par la pastille Hydropolis.`,
-    drawingUrl:src,
+    drawingUrl:p.technicalSheetUrl||src,
     drawingType:"image",
     drawingLabel:`Drawing technique · catalogue Nicolazzi 2024${page?` · p.${page}`:""}`,
     resolvedManufacturerUrl:"",
