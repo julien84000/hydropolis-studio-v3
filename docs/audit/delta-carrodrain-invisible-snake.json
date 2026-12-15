@@ -1,0 +1,462 @@
+{
+  "catalogueBlob": "bdad214ca14ef2fd4fdf5877af798e93392cebb6",
+  "method": "Join SKU, version, dimension and finish to page 1 of manufacturer's sheet, packaging and seal separately checked. No verified photos or stock.",
+  "sources": {
+    "invisiblequattro-low": "https://cdn.shopify.com/s/files/1/0400/4459/3315/files/Invisible_Quattro_100_LOW_Technical_Specifications_2025.pdf?v=1759237865",
+    "invisiblequattro-pro": "https://cdn.shopify.com/s/files/1/0400/4459/3315/files/Invisible_Quattro_100_PRO_Technical_Specifications_2025.pdf?v=1759237864",
+    "invisibledisco-low": "https://cdn.shopify.com/s/files/1/0400/4459/3315/files/Invisible_Disco_125_Technical_Specifications_2025.pdf?v=1759237864",
+    "invisibledisco-pro": "https://cdn.shopify.com/s/files/1/0400/4459/3315/files/Invisible_Disco_125_PRO_Specifications_2025.pdf?v=1759237864",
+    "liquidsnake-low": "https://cdn.shopify.com/s/files/1/0400/4459/3315/files/CD_Liquid700_Snake_LOW_Technical_Specifications_ENG_2025.pdf?v=1759414694",
+    "liquidsnake-pro": "https://cdn.shopify.com/s/files/1/0400/4459/3315/files/CD_Liquid700_Snake_PRO_Technical_Specifications_ENG_2025.pdf?v=1759414694"
+  },
+  "refs": [
+    {
+      "reference": "404803",
+      "model": "invisible-quattro-100",
+      "version": "LOW",
+      "length_mm": 100,
+      "finish": "À carreler",
+      "packaging": {
+        "length_mm": 420,
+        "width_mm": 230,
+        "height_mm": 110,
+        "weight_kg": 0.9
+      },
+      "source": "invisiblequattro-low",
+      "source_page": 1,
+      "source_sha256": "cdac9b89d3abf9efe7802807981cbfd84512246dc0179e1e69e34d59de13c3b9"
+    },
+    {
+      "reference": "404805",
+      "model": "invisible-quattro-100",
+      "version": "PRO",
+      "length_mm": 100,
+      "finish": "À carreler",
+      "packaging": {
+        "length_mm": 420,
+        "width_mm": 230,
+        "height_mm": 110,
+        "weight_kg": 1
+      },
+      "source": "invisiblequattro-pro",
+      "source_page": 1,
+      "source_sha256": "e9763cc30eb68f65108dbc87840c79470c5c0b5a1857438d62adb3dff17ead0d"
+    },
+    {
+      "reference": "405803",
+      "model": "invisible-disco-125",
+      "version": "LOW",
+      "length_mm": 125,
+      "finish": "À carreler",
+      "packaging": {
+        "length_mm": 420,
+        "width_mm": 230,
+        "height_mm": 110,
+        "weight_kg": 0.91
+      },
+      "source": "invisibledisco-low",
+      "source_page": 1,
+      "source_sha256": "6c96b87a1fa148e7154bfad856e132d74f3080a5250304ee0685567d31edfdb9"
+    },
+    {
+      "reference": "405805",
+      "model": "invisible-disco-125",
+      "version": "PRO",
+      "length_mm": 125,
+      "finish": "À carreler",
+      "packaging": {
+        "length_mm": 420,
+        "width_mm": 230,
+        "height_mm": 110,
+        "weight_kg": 1.01
+      },
+      "source": "invisibledisco-pro",
+      "source_page": 1,
+      "source_sha256": "e64c846c6e3e12fa00eb23bb8bd96e2342bf61ac357ea0ddcc21bca35c537ca5"
+    },
+    {
+      "reference": "200910",
+      "model": "liquid-snake",
+      "version": "LOW",
+      "length_mm": 700,
+      "finish": "BLACK powder coated",
+      "packaging": {
+        "length_mm": 835,
+        "width_mm": 235,
+        "height_mm": 90,
+        "weight_kg": 3.5
+      },
+      "source": "liquidsnake-low",
+      "source_page": 1,
+      "source_sha256": "e85542aa281ff7a9e11960fc8794df6507b1c5528aac8b2822f07fea0d786356"
+    },
+    {
+      "reference": "208910",
+      "model": "liquid-snake",
+      "version": "LOW",
+      "length_mm": 700,
+      "finish": "BRASS PVD",
+      "packaging": {
+        "length_mm": 835,
+        "width_mm": 235,
+        "height_mm": 90,
+        "weight_kg": 3.5
+      },
+      "source": "liquidsnake-low",
+      "source_page": 1,
+      "source_sha256": "e85542aa281ff7a9e11960fc8794df6507b1c5528aac8b2822f07fea0d786356"
+    },
+    {
+      "reference": "204910",
+      "model": "liquid-snake",
+      "version": "LOW",
+      "length_mm": 700,
+      "finish": "BRONZE PVD",
+      "packaging": {
+        "length_mm": 835,
+        "width_mm": 235,
+        "height_mm": 90,
+        "weight_kg": 3.5
+      },
+      "source": "liquidsnake-low",
+      "source_page": 1,
+      "source_sha256": "e85542aa281ff7a9e11960fc8794df6507b1c5528aac8b2822f07fea0d786356"
+    },
+    {
+      "reference": "207910",
+      "model": "liquid-snake",
+      "version": "LOW",
+      "length_mm": 700,
+      "finish": "CHAMPAGNE PVD",
+      "packaging": {
+        "length_mm": 835,
+        "width_mm": 235,
+        "height_mm": 90,
+        "weight_kg": 3.5
+      },
+      "source": "liquidsnake-low",
+      "source_page": 1,
+      "source_sha256": "e85542aa281ff7a9e11960fc8794df6507b1c5528aac8b2822f07fea0d786356"
+    },
+    {
+      "reference": "203910",
+      "model": "liquid-snake",
+      "version": "LOW",
+      "length_mm": 700,
+      "finish": "COPPER PVD",
+      "packaging": {
+        "length_mm": 835,
+        "width_mm": 235,
+        "height_mm": 90,
+        "weight_kg": 3.5
+      },
+      "source": "liquidsnake-low",
+      "source_page": 1,
+      "source_sha256": "e85542aa281ff7a9e11960fc8794df6507b1c5528aac8b2822f07fea0d786356"
+    },
+    {
+      "reference": "209910",
+      "model": "liquid-snake",
+      "version": "LOW",
+      "length_mm": 700,
+      "finish": "GINGER PVD",
+      "packaging": {
+        "length_mm": 835,
+        "width_mm": 235,
+        "height_mm": 90,
+        "weight_kg": 3.5
+      },
+      "source": "liquidsnake-low",
+      "source_page": 1,
+      "source_sha256": "e85542aa281ff7a9e11960fc8794df6507b1c5528aac8b2822f07fea0d786356"
+    },
+    {
+      "reference": "202910",
+      "model": "liquid-snake",
+      "version": "LOW",
+      "length_mm": 700,
+      "finish": "GOLD PVD",
+      "packaging": {
+        "length_mm": 835,
+        "width_mm": 235,
+        "height_mm": 90,
+        "weight_kg": 3.5
+      },
+      "source": "liquidsnake-low",
+      "source_page": 1,
+      "source_sha256": "e85542aa281ff7a9e11960fc8794df6507b1c5528aac8b2822f07fea0d786356"
+    },
+    {
+      "reference": "200900",
+      "model": "liquid-snake",
+      "version": "LOW",
+      "length_mm": 700,
+      "finish": "INOX stainless steel",
+      "packaging": {
+        "length_mm": 835,
+        "width_mm": 235,
+        "height_mm": 90,
+        "weight_kg": 3.5
+      },
+      "source": "liquidsnake-low",
+      "source_page": 1,
+      "source_sha256": "e85542aa281ff7a9e11960fc8794df6507b1c5528aac8b2822f07fea0d786356"
+    },
+    {
+      "reference": "205910",
+      "model": "liquid-snake",
+      "version": "LOW",
+      "length_mm": 700,
+      "finish": "SMOKE PVD",
+      "packaging": {
+        "length_mm": 835,
+        "width_mm": 235,
+        "height_mm": 90,
+        "weight_kg": 3.5
+      },
+      "source": "liquidsnake-low",
+      "source_page": 1,
+      "source_sha256": "e85542aa281ff7a9e11960fc8794df6507b1c5528aac8b2822f07fea0d786356"
+    },
+    {
+      "reference": "206910",
+      "model": "liquid-snake",
+      "version": "LOW",
+      "length_mm": 700,
+      "finish": "TITANIUM PVD",
+      "packaging": {
+        "length_mm": 835,
+        "width_mm": 235,
+        "height_mm": 90,
+        "weight_kg": 3.5
+      },
+      "source": "liquidsnake-low",
+      "source_page": 1,
+      "source_sha256": "e85542aa281ff7a9e11960fc8794df6507b1c5528aac8b2822f07fea0d786356"
+    },
+    {
+      "reference": "202900",
+      "model": "liquid-snake",
+      "version": "LOW",
+      "length_mm": 700,
+      "finish": "TUSCAN powder coated",
+      "packaging": {
+        "length_mm": 835,
+        "width_mm": 235,
+        "height_mm": 90,
+        "weight_kg": 3.5
+      },
+      "source": "liquidsnake-low",
+      "source_page": 1,
+      "source_sha256": "e85542aa281ff7a9e11960fc8794df6507b1c5528aac8b2822f07fea0d786356"
+    },
+    {
+      "reference": "201910",
+      "model": "liquid-snake",
+      "version": "LOW",
+      "length_mm": 700,
+      "finish": "WHITE powder coated",
+      "packaging": {
+        "length_mm": 835,
+        "width_mm": 235,
+        "height_mm": 90,
+        "weight_kg": 3.5
+      },
+      "source": "liquidsnake-low",
+      "source_page": 1,
+      "source_sha256": "e85542aa281ff7a9e11960fc8794df6507b1c5528aac8b2822f07fea0d786356"
+    },
+    {
+      "reference": "500910",
+      "model": "liquid-snake",
+      "version": "PRO",
+      "length_mm": 700,
+      "finish": "BLACK powder coated",
+      "packaging": {
+        "length_mm": 835,
+        "width_mm": 235,
+        "height_mm": 110,
+        "weight_kg": 3.75
+      },
+      "source": "liquidsnake-pro",
+      "source_page": 1,
+      "source_sha256": "ae1bfa59676807d5ec0c9c658c20fe38c3c0dc0019648a98c4e94dea2a140340"
+    },
+    {
+      "reference": "508910",
+      "model": "liquid-snake",
+      "version": "PRO",
+      "length_mm": 700,
+      "finish": "BRASS PVD",
+      "packaging": {
+        "length_mm": 835,
+        "width_mm": 235,
+        "height_mm": 110,
+        "weight_kg": 3.75
+      },
+      "source": "liquidsnake-pro",
+      "source_page": 1,
+      "source_sha256": "ae1bfa59676807d5ec0c9c658c20fe38c3c0dc0019648a98c4e94dea2a140340"
+    },
+    {
+      "reference": "504910",
+      "model": "liquid-snake",
+      "version": "PRO",
+      "length_mm": 700,
+      "finish": "BRONZE PVD",
+      "packaging": {
+        "length_mm": 835,
+        "width_mm": 235,
+        "height_mm": 110,
+        "weight_kg": 3.75
+      },
+      "source": "liquidsnake-pro",
+      "source_page": 1,
+      "source_sha256": "ae1bfa59676807d5ec0c9c658c20fe38c3c0dc0019648a98c4e94dea2a140340"
+    },
+    {
+      "reference": "507910",
+      "model": "liquid-snake",
+      "version": "PRO",
+      "length_mm": 700,
+      "finish": "CHAMPAGNE PVD",
+      "packaging": {
+        "length_mm": 835,
+        "width_mm": 235,
+        "height_mm": 110,
+        "weight_kg": 3.75
+      },
+      "source": "liquidsnake-pro",
+      "source_page": 1,
+      "source_sha256": "ae1bfa59676807d5ec0c9c658c20fe38c3c0dc0019648a98c4e94dea2a140340"
+    },
+    {
+      "reference": "503910",
+      "model": "liquid-snake",
+      "version": "PRO",
+      "length_mm": 700,
+      "finish": "COPPER PVD",
+      "packaging": {
+        "length_mm": 835,
+        "width_mm": 235,
+        "height_mm": 110,
+        "weight_kg": 3.75
+      },
+      "source": "liquidsnake-pro",
+      "source_page": 1,
+      "source_sha256": "ae1bfa59676807d5ec0c9c658c20fe38c3c0dc0019648a98c4e94dea2a140340"
+    },
+    {
+      "reference": "509910",
+      "model": "liquid-snake",
+      "version": "PRO",
+      "length_mm": 700,
+      "finish": "GINGER PVD",
+      "packaging": {
+        "length_mm": 835,
+        "width_mm": 235,
+        "height_mm": 110,
+        "weight_kg": 3.75
+      },
+      "source": "liquidsnake-pro",
+      "source_page": 1,
+      "source_sha256": "ae1bfa59676807d5ec0c9c658c20fe38c3c0dc0019648a98c4e94dea2a140340"
+    },
+    {
+      "reference": "502910",
+      "model": "liquid-snake",
+      "version": "PRO",
+      "length_mm": 700,
+      "finish": "GOLD PVD",
+      "packaging": {
+        "length_mm": 835,
+        "width_mm": 235,
+        "height_mm": 110,
+        "weight_kg": 3.75
+      },
+      "source": "liquidsnake-pro",
+      "source_page": 1,
+      "source_sha256": "ae1bfa59676807d5ec0c9c658c20fe38c3c0dc0019648a98c4e94dea2a140340"
+    },
+    {
+      "reference": "500900",
+      "model": "liquid-snake",
+      "version": "PRO",
+      "length_mm": 700,
+      "finish": "INOX stainless steel",
+      "packaging": {
+        "length_mm": 835,
+        "width_mm": 235,
+        "height_mm": 110,
+        "weight_kg": 3.75
+      },
+      "source": "liquidsnake-pro",
+      "source_page": 1,
+      "source_sha256": "ae1bfa59676807d5ec0c9c658c20fe38c3c0dc0019648a98c4e94dea2a140340"
+    },
+    {
+      "reference": "505910",
+      "model": "liquid-snake",
+      "version": "PRO",
+      "length_mm": 700,
+      "finish": "SMOKE PVD",
+      "packaging": {
+        "length_mm": 835,
+        "width_mm": 235,
+        "height_mm": 110,
+        "weight_kg": 3.75
+      },
+      "source": "liquidsnake-pro",
+      "source_page": 1,
+      "source_sha256": "ae1bfa59676807d5ec0c9c658c20fe38c3c0dc0019648a98c4e94dea2a140340"
+    },
+    {
+      "reference": "506910",
+      "model": "liquid-snake",
+      "version": "PRO",
+      "length_mm": 700,
+      "finish": "TITANIUM PVD",
+      "packaging": {
+        "length_mm": 835,
+        "width_mm": 235,
+        "height_mm": 110,
+        "weight_kg": 3.75
+      },
+      "source": "liquidsnake-pro",
+      "source_page": 1,
+      "source_sha256": "ae1bfa59676807d5ec0c9c658c20fe38c3c0dc0019648a98c4e94dea2a140340"
+    },
+    {
+      "reference": "502900",
+      "model": "liquid-snake",
+      "version": "PRO",
+      "length_mm": 700,
+      "finish": "TUSCAN powder coated",
+      "packaging": {
+        "length_mm": 835,
+        "width_mm": 235,
+        "height_mm": 110,
+        "weight_kg": 3.75
+      },
+      "source": "liquidsnake-pro",
+      "source_page": 1,
+      "source_sha256": "ae1bfa59676807d5ec0c9c658c20fe38c3c0dc0019648a98c4e94dea2a140340"
+    },
+    {
+      "reference": "501910",
+      "model": "liquid-snake",
+      "version": "PRO",
+      "length_mm": 700,
+      "finish": "WHITE powder coated",
+      "packaging": {
+        "length_mm": 835,
+        "width_mm": 235,
+        "height_mm": 110,
+        "weight_kg": 3.75
+      },
+      "source": "liquidsnake-pro",
+      "source_page": 1,
+      "source_sha256": "ae1bfa59676807d5ec0c9c658c20fe38c3c0dc0019648a98c4e94dea2a140340"
+    }
+  ]
+}
