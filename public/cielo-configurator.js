@@ -94,19 +94,63 @@
   const u=clean(s);
   return /^\/cielo-pdf-models\/[a-z0-9-]{2,30}\.webp$/.test(u)?u:'';
  }
+ // Cielo n°33: product-card ID -> exact price-list collection and base articles.
+ // Manufacturer's separate black SKU is not a second black colour added to the base tariff.
+ const wcCards={
+  13:['Le Giare','LGVS'],14:['Le Giare','LGVA'],54:['Enjoy','EJVSKR'],
+  112:['Smile','SMVASTR'],115:['Smile','SMVAS','SMCM'],116:['Smile','SMVMR','SMCMC'],
+  227:['Era','ERVSK'],228:['Era','ERVAK'],260:['I Catini','CAVSK'],
+  274:['Mare','MRVAK'],276:['Mare','MRVSK'],347:['Itaca','ITVAK','ITVAKN'],349:['Itaca','ITVSK','ITVSKN'],
+  362:['Otis','OTVSK','OTVSKN'],364:['Otis','OTVAK','OTVAKN'],
+  384:['Smile Pro','SMVSKP','SMVSKPN'],386:['Smile Pro','SMVAKP','SMVAKPN'],
+  391:['Smile Pro','SMVSRKP'],392:['Smile Pro','SMVARKP','SMVARKPN'],
+  394:['Enjoy Pro','EJVSKP','EJVSKPN'],396:['Enjoy Pro','EJVAKP','EJVAKPN'],398:['Enjoy Pro','EJVSRKP','EJVSRKPN']
+ };
+ const wcTechnicalRefs=new Set('LGVS LGVA EJVSKR SMVASTR SMVAS ERVSK ERVAK CAVSK MRVAK MRVSK ITVSK OTVSK OTVAK SMVSKP SMVAKP EJVSRKP EJVAKP'.split(' '));
+ const wcNote={
+  115:'Monobloc : la cuvette SMVAS et le réservoir SMCM sont tarifés séparément. Le montage monobloc est chiffré uniquement en blanc brillant. Abattant vendu séparément.',
+  116:'Monobloc Mini : la cuvette SMVMR et le réservoir SMCMC sont tarifés séparément. Pour les assortir, choisissez la même finition sur les deux composants. Abattant vendu séparément.'
+ };
+ function matchWcModels(api){
+  const legacy=api.rows.find(x=>x.id==='308'&&x.typeIds.includes(9)),catino=api.rows.find(x=>x.id==='260'&&x.typeIds.includes(9));
+  if(legacy&&catino){catino.collectionIds=[...new Set([...catino.collectionIds,...legacy.collectionIds])];api.rows=api.rows.filter(x=>x!==legacy);}
+  for(const p of api.rows){
+   const evidence=p.typeIds.some(x=>x===9||x===10||x===12)&&wcCards[p.id];if(!evidence)continue;
+   const [collection,...refs]=evidence;
+   p.refs=refs;p.tariffCollection=collection;
+   p.docs=[...new Set([...p.docs,...refs.filter(ref=>wcTechnicalRefs.has(ref)).map(ref=>'https://img.ceramicacielo.it/prodotti-pdf/'+ref+'.pdf')])];
+   if(wcNote[p.id])p.wcNote=wcNote[p.id];
+  }
+ }
  function joinPrices(api,book,modelPhotos=[]){
   const photos=new Map(modelPhotos.filter(r=>r.match==='model-only'&&cataloguePhotoPath(r.image)&&Number.isInteger(r.pdfPage)&&r.pdfPage>0)
     .map(r=>[clean(r.reference)+'|'+norm(r.collection),r]));
 
-  const remaining=pricingIndex(book);
+  matchWcModels(api);
+  const known=pricingIndex(book);
+  // Pricing PDF n°33, printed p.614: LGVA white, Excel line missing.
+  if(book?.edition==='2025 / n°33'&&known.has('LGVS|le giare')&&!known.has('LGVA|le giare'))known.set('LGVA|le giare',[{
+   reference:'LGVA',finishCode:null,finish:'GLOSS WHITE',collection:'Le Giare',designation:'WC à poser Le Giare',
+   publicPriceCents:50100,pricingStatus:'public-source',sourcePdfPage:614
+  }]);
+  const remaining=new Map(known);
   for(const p of api.rows){
    p.tariffs=[];
    for(const ref of p.refs){
     for(const c of api.collections.filter(c=>p.collectionIds.includes(c.id))){
      const k=ref+'|'+norm(c.label);
+     if(p.tariffCollection)continue;
      const exact=remaining.get(k);
      if(exact){p.tariffs.push(...exact);remaining.delete(k);}
     }
+   }
+  }
+  for(const p of api.rows.filter(p=>p.tariffCollection)){
+   for(const ref of p.refs){
+    const key=ref+'|'+norm(p.tariffCollection);
+    let tariff=known.get(key)||[];
+    if(p.id==='115')tariff=tariff.filter(r=>r.finish==='GLOSS WHITE');
+    if(tariff.length){p.tariffs.push(...tariff);remaining.delete(key);}
    }
   }
   for(const [k,tariffs] of remaining){
@@ -191,6 +235,7 @@
 
      const own=link(product.url,'Voir la fiche fabricant');if(own)body.append(own);
      for(const u of product.docs){const doc=link(u,'Fiche technique · '+new URL(u).pathname.split('/').pop().replace(/\.pdf$/i,''),'pdf');if(doc)body.append(doc);}
+     if(product.wcNote)body.append(el('p',product.wcNote,'cielo-finish-note'));
      if(product.tariffs?.length){
       const label=el('h4','Tarif public Cielo'+(options.priceBasis==='HT'?' HT':'')+' · édition 2025');
       const picker=el('div','','cielo-finish-picker'), selection=el('div','','cielo-prices');
@@ -218,7 +263,8 @@
         const btn=el('button','','cielo-finish');btn.type='button';btn.setAttribute('aria-pressed','false');
         btn.setAttribute('aria-label',name+' · '+sku);
         if(chip.color){const mark=el('span','','cielo-finish-dot');mark.style.setProperty('--swatch',chip.color);mark.setAttribute('aria-hidden','true');btn.append(mark);}
-        btn.append(el('span',name));btn.onclick=()=>select(row,btn);
+        const component=product.wcNote ? (row.reference.startsWith('SMCM')?'Réservoir':'Cuvette')+' · ' : '';
+        btn.append(el('span',component+name));btn.onclick=()=>select(row,btn);
         buttons.push(btn);choices.append(btn);
         if(product.tariffs.length===1)select(row,btn);
        }
@@ -280,7 +326,11 @@
    const [data,cards,book,supplemental,modelPhotos]=await loadStudioData();
    if(!browseIndex){
     const api=joinPrices(visualSeed(data,cards,supplemental),book,modelPhotos),options={priceBasis:'HT',verifiedAddRefs:true,onAdd(){}};
+    const seen=new Set();
     browseIndex=api.rows.flatMap(product=>product.tariffs.flatMap(row=>{
+     const key=[row.reference,row.finishCode,row.finish,row.collection].join('|');
+     if(seen.has(key))return [];
+     seen.add(key);
      const quote=quoteSelection(product,row,options);
      const image=official(product.image,'image')||cataloguePhotoPath(product.image);
      const doc=(product.docs||[]).map(u=>exactDoc(u,row.reference)).find(Boolean)||'';

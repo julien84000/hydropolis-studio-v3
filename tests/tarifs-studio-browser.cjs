@@ -62,7 +62,7 @@ const root=process.cwd();
    await san.locator('input[type=search]').fill('MEN006R18SSNB');
    await san.locator('.sanycces-product').first().click();
    await san.getByLabel('Version / dimension').selectOption('MEN006R18SS');
-   await san.getByLabel('Finition',{exact:true}).last().selectOption('NB Nickel brossé');
+   await san.getByLabel('Finition',{exact:true}).last().selectOption('NB Inox brossé');
    await san.getByText('Commande à gauche',{exact:false}).click();
    await san.getByRole('button',{name:'Ajouter au devis',exact:true}).click();
    await line('MEN006R18SSNB',251);await line('MEN000SS',206);

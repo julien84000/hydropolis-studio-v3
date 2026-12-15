@@ -21,12 +21,12 @@
         "Inox"
       ],
       "finishes": [
-        "NB Nickel brossé",
-        "RM Métal brut"
+        "NB Inox brossé",
+        "RM Raw Metal"
       ],
       "variants": [
-        {"ref":"MEX006SSNB","price":1118,"finish":"NB Nickel brossé","options":["MEX006SS","NB Nickel brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":66}},
-        {"ref":"MEX006SSRM","price":1455,"finish":"RM Métal brut","options":["MEX006SS","RM Métal brut"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":66}}
+        {"ref":"MEX006SSNB","price":1118,"finish":"NB Inox brossé","options":["MEX006SS","NB Inox brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":66}},
+        {"ref":"MEX006SSRM","price":1455,"finish":"RM Raw Metal","options":["MEX006SS","RM Raw Metal"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":66}}
       ],
       "choiceAxes": [
         "Version / dimension",
@@ -1993,7 +1993,63 @@
       ],
       "finishes": [
         "Blanc mat",
-        "Colormateria"
+        "ColorMateria extérieur sur blanc mat",
+        "ColorMateria intégral"
+      ],
+      "choiceAxes": [
+        "Finition"
+      ],
+      "dimensions": "170 × 80 cm",
+      "variants": [
+        {
+          "ref": "BN303170080WM",
+          "finish": "Blanc mat",
+          "price": 2860,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 38
+          }
+        },
+        {
+          "ref": "BN303170080WMRAL",
+          "finish": "ColorMateria extérieur sur blanc mat",
+          "price": 3812,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "ColorMateria extérieur sur blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 38
+          },
+          "ral": true
+        },
+        {
+          "ref": "BN303170080CMA",
+          "finish": "ColorMateria intégral",
+          "price": 4505,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "ColorMateria intégral"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 38
+          },
+          "ral": true
+        }
+      ],
+      "observations": [
+        "Bonde click-clack comprise dans le prix du modèle.",
+        "ColorMateria : préciser le code RAL ou NCS.",
+        "Options au tarif : plateau Mistral BABN001MA (385 € HT) et appui-tête Poniente BNACC208 (308 € HT)."
       ]
     },
     {
@@ -3326,12 +3382,12 @@
         "Inox"
       ],
       "finishes": [
-        "NB Nickel brossé",
-        "RM Métal brut"
+        "NB Inox brossé",
+        "RM Raw Metal"
       ],
       "variants": [
-        {"ref":"COTE006SSNB","price":930,"finish":"NB Nickel brossé","options":["COTE006SS","NB Nickel brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":72}},
-        {"ref":"COTE006SSRM","price":1308,"finish":"RM Métal brut","options":["COTE006SS","RM Métal brut"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":72}}
+        {"ref":"COTE006SSNB","price":930,"finish":"NB Inox brossé","options":["COTE006SS","NB Inox brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":72}},
+        {"ref":"COTE006SSRM","price":1308,"finish":"RM Raw Metal","options":["COTE006SS","RM Raw Metal"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":72}}
       ],
       "choiceAxes": [
         "Version / dimension",
@@ -3357,12 +3413,12 @@
         "Inox"
       ],
       "finishes": [
-        "NB Nickel brossé",
-        "RM Métal brut"
+        "NB Inox brossé",
+        "RM Raw Metal"
       ],
       "variants": [
-        {"ref":"COMO006SSNB","price":720,"finish":"NB Nickel brossé","options":["COMO006SS","NB Nickel brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":72}},
-        {"ref":"COMO006SSRM","price":1100,"finish":"RM Métal brut","options":["COMO006SS","RM Métal brut"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":72}}
+        {"ref":"COMO006SSNB","price":720,"finish":"NB Inox brossé","options":["COMO006SS","NB Inox brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":72}},
+        {"ref":"COMO006SSRM","price":1100,"finish":"RM Raw Metal","options":["COMO006SS","RM Raw Metal"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":72}}
       ],
       "choiceAxes": [
         "Version / dimension",
@@ -3522,12 +3578,12 @@
         "Inox"
       ],
       "finishes": [
-        "NB Nickel brossé",
-        "RM Métal brut"
+        "NB Inox brossé",
+        "RM Raw Metal"
       ],
       "variants": [
-        {"ref":"DUE006SSNB","price":2165,"finish":"NB Nickel brossé","options":["DUE006SS","NB Nickel brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":73}},
-        {"ref":"DUE006SSRM","price":2553,"finish":"RM Métal brut","options":["DUE006SS","RM Métal brut"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":73}}
+        {"ref":"DUE006SSNB","price":2165,"finish":"NB Inox brossé","options":["DUE006SS","NB Inox brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":73}},
+        {"ref":"DUE006SSRM","price":2553,"finish":"RM Raw Metal","options":["DUE006SS","RM Raw Metal"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":73}}
       ],
       "choiceAxes": [
         "Version / dimension",
@@ -3553,12 +3609,12 @@
         "Inox"
       ],
       "finishes": [
-        "NB Nickel brossé",
-        "RM Métal brut"
+        "NB Inox brossé",
+        "RM Raw Metal"
       ],
       "variants": [
-        {"ref":"ROT006SSNB","price":260,"finish":"NB Nickel brossé","options":["ROT006SS","NB Nickel brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":73}},
-        {"ref":"ROT006SSRM","price":323,"finish":"RM Métal brut","options":["ROT006SS","RM Métal brut"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":73}}
+        {"ref":"ROT006SSNB","price":260,"finish":"NB Inox brossé","options":["ROT006SS","NB Inox brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":73}},
+        {"ref":"ROT006SSRM","price":323,"finish":"RM Raw Metal","options":["ROT006SS","RM Raw Metal"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":73}}
       ],
       "choiceAxes": [
         "Version / dimension",
@@ -3584,12 +3640,12 @@
         "Inox"
       ],
       "finishes": [
-        "NB Nickel brossé",
-        "RM Métal brut"
+        "NB Inox brossé",
+        "RM Raw Metal"
       ],
       "variants": [
-        {"ref":"ROC006SSNB","price":329,"finish":"NB Nickel brossé","options":["ROC006SS","NB Nickel brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":73},"accessory":"RAC00012SS"},
-        {"ref":"ROC006SSRM","price":397,"finish":"RM Métal brut","options":["ROC006SS","RM Métal brut"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":73},"accessory":"RAC00012SS"}
+        {"ref":"ROC006SSNB","price":329,"finish":"NB Inox brossé","options":["ROC006SS","NB Inox brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":73},"accessory":"RAC00012SS"},
+        {"ref":"ROC006SSRM","price":397,"finish":"RM Raw Metal","options":["ROC006SS","RM Raw Metal"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":73},"accessory":"RAC00012SS"}
       ],
       "choiceAxes": [
         "Version / dimension",
@@ -4082,14 +4138,14 @@
         "Inox"
       ],
       "finishes": [
-        "NB Nickel brossé",
-        "RM Métal brut"
+        "NB Inox brossé",
+        "RM Raw Metal"
       ],
       "variants": [
-        {"ref":"TH2D066SSNB","price":644,"finish":"NB Nickel brossé","options":["TH2D066SS","NB Nickel brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":70},"body":"TH2000SS"},
-        {"ref":"TH2D066SSRM","price":919,"finish":"RM Métal brut","options":["TH2D066SS","RM Métal brut"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":70},"body":"TH2000SS"},
-        {"ref":"TH2D066SSNBK","price":1390,"finish":"NB Nickel brossé","options":["Kit · TH2D066SSK","NB Nickel brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":71}},
-        {"ref":"TH2D066SSRMK","price":1733,"finish":"RM Métal brut","options":["Kit · TH2D066SSK","RM Métal brut"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":71}}
+        {"ref":"TH2D066SSNB","price":644,"finish":"NB Inox brossé","options":["TH2D066SS","NB Inox brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":70},"body":"TH2000SS"},
+        {"ref":"TH2D066SSRM","price":919,"finish":"RM Raw Metal","options":["TH2D066SS","RM Raw Metal"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":70},"body":"TH2000SS"},
+        {"ref":"TH2D066SSNBK","price":1390,"finish":"NB Inox brossé","options":["Kit · TH2D066SSK","NB Inox brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":71}},
+        {"ref":"TH2D066SSRMK","price":1733,"finish":"RM Raw Metal","options":["Kit · TH2D066SSK","RM Raw Metal"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":71}}
       ],
       "choiceAxes": [
         "Version / dimension",
@@ -4115,14 +4171,14 @@
         "Inox"
       ],
       "finishes": [
-        "NB Nickel brossé",
-        "RM Métal brut"
+        "NB Inox brossé",
+        "RM Raw Metal"
       ],
       "variants": [
-        {"ref":"TH2D006SSNB","price":644,"finish":"NB Nickel brossé","options":["TH2D006SS","NB Nickel brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":70},"body":"TH2000SS"},
-        {"ref":"TH2D006SSRM","price":919,"finish":"RM Métal brut","options":["TH2D006SS","RM Métal brut"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":70},"body":"TH2000SS"},
-        {"ref":"TH2D006SSNBK","price":1390,"finish":"NB Nickel brossé","options":["Kit · TH2D006SSK","NB Nickel brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":71}},
-        {"ref":"TH2D006SSRMK","price":1733,"finish":"RM Métal brut","options":["Kit · TH2D006SSK","RM Métal brut"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":71}}
+        {"ref":"TH2D006SSNB","price":644,"finish":"NB Inox brossé","options":["TH2D006SS","NB Inox brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":70},"body":"TH2000SS"},
+        {"ref":"TH2D006SSRM","price":919,"finish":"RM Raw Metal","options":["TH2D006SS","RM Raw Metal"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":70},"body":"TH2000SS"},
+        {"ref":"TH2D006SSNBK","price":1390,"finish":"NB Inox brossé","options":["Kit · TH2D006SSK","NB Inox brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":71}},
+        {"ref":"TH2D006SSRMK","price":1733,"finish":"RM Raw Metal","options":["Kit · TH2D006SSK","RM Raw Metal"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":71}}
       ],
       "choiceAxes": [
         "Version / dimension",
@@ -4148,14 +4204,14 @@
         "Inox"
       ],
       "finishes": [
-        "NB Nickel brossé",
-        "RM Métal brut"
+        "NB Inox brossé",
+        "RM Raw Metal"
       ],
       "variants": [
-        {"ref":"MH2D066SSNB","price":639,"finish":"NB Nickel brossé","options":["MH2D066SS","NB Nickel brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":68},"body":"MH2000SS"},
-        {"ref":"MH2D066SSRM","price":908,"finish":"RM Métal brut","options":["MH2D066SS","RM Métal brut"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":68},"body":"MH2000SS"},
-        {"ref":"MH2D066SSNBK","price":1300,"finish":"NB Nickel brossé","options":["Kit · MH2D066SSK","NB Nickel brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":69}},
-        {"ref":"MH2D066SSRMK","price":1637,"finish":"RM Métal brut","options":["Kit · MH2D066SSK","RM Métal brut"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":69}}
+        {"ref":"MH2D066SSNB","price":639,"finish":"NB Inox brossé","options":["MH2D066SS","NB Inox brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":68},"body":"MH2000SS"},
+        {"ref":"MH2D066SSRM","price":908,"finish":"RM Raw Metal","options":["MH2D066SS","RM Raw Metal"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":68},"body":"MH2000SS"},
+        {"ref":"MH2D066SSNBK","price":1300,"finish":"NB Inox brossé","options":["Kit · MH2D066SSK","NB Inox brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":69}},
+        {"ref":"MH2D066SSRMK","price":1637,"finish":"RM Raw Metal","options":["Kit · MH2D066SSK","RM Raw Metal"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":69}}
       ],
       "choiceAxes": [
         "Version / dimension",
@@ -4181,14 +4237,14 @@
         "Inox"
       ],
       "finishes": [
-        "NB Nickel brossé",
-        "RM Métal brut"
+        "NB Inox brossé",
+        "RM Raw Metal"
       ],
       "variants": [
-        {"ref":"MH2D006SSNB","price":639,"finish":"NB Nickel brossé","options":["MH2D006SS","NB Nickel brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":68},"body":"MH2000SS"},
-        {"ref":"MH2D006SSRM","price":908,"finish":"RM Métal brut","options":["MH2D006SS","RM Métal brut"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":68},"body":"MH2000SS"},
-        {"ref":"MH2D006SSNBK","price":1300,"finish":"NB Nickel brossé","options":["Kit · MH2D006SSK","NB Nickel brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":69}},
-        {"ref":"MH2D006SSRMK","price":1637,"finish":"RM Métal brut","options":["Kit · MH2D006SSK","RM Métal brut"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":69}}
+        {"ref":"MH2D006SSNB","price":639,"finish":"NB Inox brossé","options":["MH2D006SS","NB Inox brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":68},"body":"MH2000SS"},
+        {"ref":"MH2D006SSRM","price":908,"finish":"RM Raw Metal","options":["MH2D006SS","RM Raw Metal"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":68},"body":"MH2000SS"},
+        {"ref":"MH2D006SSNBK","price":1300,"finish":"NB Inox brossé","options":["Kit · MH2D006SSK","NB Inox brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":69}},
+        {"ref":"MH2D006SSRMK","price":1637,"finish":"RM Raw Metal","options":["Kit · MH2D006SSK","RM Raw Metal"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":69}}
       ],
       "choiceAxes": [
         "Version / dimension",
@@ -4295,12 +4351,12 @@
         "Inox"
       ],
       "finishes": [
-        "NB Nickel brossé",
-        "RM Métal brut"
+        "NB Inox brossé",
+        "RM Raw Metal"
       ],
       "variants": [
-        {"ref":"BNCA006SSNB","price":167,"finish":"NB Nickel brossé","options":["BNCA006SS","NB Nickel brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":67},"accessory":"RAC00012SS"},
-        {"ref":"BNCA006SSRM","price":221,"finish":"RM Métal brut","options":["BNCA006SS","RM Métal brut"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":67},"accessory":"RAC00012SS"}
+        {"ref":"BNCA006SSNB","price":167,"finish":"NB Inox brossé","options":["BNCA006SS","NB Inox brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":67},"accessory":"RAC00012SS"},
+        {"ref":"BNCA006SSRM","price":221,"finish":"RM Raw Metal","options":["BNCA006SS","RM Raw Metal"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":67},"accessory":"RAC00012SS"}
       ],
       "choiceAxes": [
         "Version / dimension",
@@ -4365,14 +4421,14 @@
         "Inox"
       ],
       "finishes": [
-        "NB Nickel brossé",
-        "RM Métal brut"
+        "NB Inox brossé",
+        "RM Raw Metal"
       ],
       "variants": [
-        {"ref":"MEN006R18SSNB","price":165,"finish":"NB Nickel brossé","options":["MEN006R18SS","NB Nickel brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":65},"body":"MEN000SS","reverseHT":86},
-        {"ref":"MEN006R18SSRM","price":223,"finish":"RM Métal brut","options":["MEN006R18SS","RM Métal brut"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":65},"body":"MEN000SS","reverseHT":86},
-        {"ref":"MEN006R14SSNB","price":226,"finish":"NB Nickel brossé","options":["MEN006R14SS","NB Nickel brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":65},"body":"MEN000SS","reverseHT":86},
-        {"ref":"MEN006R14SSRM","price":287,"finish":"RM Métal brut","options":["MEN006R14SS","RM Métal brut"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":65},"body":"MEN000SS","reverseHT":86}
+        {"ref":"MEN006R18SSNB","price":165,"finish":"NB Inox brossé","options":["MEN006R18SS","NB Inox brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":65},"body":"MEN000SS","reverseHT":86},
+        {"ref":"MEN006R18SSRM","price":223,"finish":"RM Raw Metal","options":["MEN006R18SS","RM Raw Metal"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":65},"body":"MEN000SS","reverseHT":86},
+        {"ref":"MEN006R14SSNB","price":226,"finish":"NB Inox brossé","options":["MEN006R14SS","NB Inox brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":65},"body":"MEN000SS","reverseHT":86},
+        {"ref":"MEN006R14SSRM","price":287,"finish":"RM Raw Metal","options":["MEN006R14SS","RM Raw Metal"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":65},"body":"MEN000SS","reverseHT":86}
       ],
       "choiceAxes": [
         "Version / dimension",
@@ -4398,14 +4454,14 @@
         "Inox"
       ],
       "finishes": [
-        "NB Nickel brossé",
-        "RM Métal brut"
+        "NB Inox brossé",
+        "RM Raw Metal"
       ],
       "variants": [
-        {"ref":"MEN006S18SSNB","price":291,"finish":"NB Nickel brossé","options":["MEN006S18SS","NB Nickel brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":65},"body":"MEN000SS","reverseHT":86},
-        {"ref":"MEN006S18SSRM","price":381,"finish":"RM Métal brut","options":["MEN006S18SS","RM Métal brut"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":65},"body":"MEN000SS","reverseHT":86},
-        {"ref":"MEN006S14SSNB","price":389,"finish":"NB Nickel brossé","options":["MEN006S14SS","NB Nickel brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":65},"body":"MEN000SS","reverseHT":86},
-        {"ref":"MEN006S14SSRM","price":502,"finish":"RM Métal brut","options":["MEN006S14SS","RM Métal brut"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":65},"body":"MEN000SS","reverseHT":86}
+        {"ref":"MEN006S18SSNB","price":291,"finish":"NB Inox brossé","options":["MEN006S18SS","NB Inox brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":65},"body":"MEN000SS","reverseHT":86},
+        {"ref":"MEN006S18SSRM","price":381,"finish":"RM Raw Metal","options":["MEN006S18SS","RM Raw Metal"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":65},"body":"MEN000SS","reverseHT":86},
+        {"ref":"MEN006S14SSNB","price":389,"finish":"NB Inox brossé","options":["MEN006S14SS","NB Inox brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":65},"body":"MEN000SS","reverseHT":86},
+        {"ref":"MEN006S14SSRM","price":502,"finish":"RM Raw Metal","options":["MEN006S14SS","RM Raw Metal"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":65},"body":"MEN000SS","reverseHT":86}
       ],
       "choiceAxes": [
         "Version / dimension",
@@ -4643,12 +4699,12 @@
         "Inox"
       ],
       "finishes": [
-        "NB Nickel brossé",
-        "RM Métal brut"
+        "NB Inox brossé",
+        "RM Raw Metal"
       ],
       "variants": [
-        {"ref":"BNBB006SSNB","price":1030,"finish":"NB Nickel brossé","options":["BNBB006SS","NB Nickel brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":67}},
-        {"ref":"BNBB006SSRM","price":1398,"finish":"RM Métal brut","options":["BNBB006SS","RM Métal brut"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":67}}
+        {"ref":"BNBB006SSNB","price":1030,"finish":"NB Inox brossé","options":["BNBB006SS","NB Inox brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":67}},
+        {"ref":"BNBB006SSRM","price":1398,"finish":"RM Raw Metal","options":["BNBB006SS","RM Raw Metal"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":67}}
       ],
       "choiceAxes": [
         "Version / dimension",
@@ -4719,12 +4775,12 @@
         "Inox"
       ],
       "finishes": [
-        "NB Nickel brossé",
-        "RM Métal brut"
+        "NB Inox brossé",
+        "RM Raw Metal"
       ],
       "variants": [
-        {"ref":"MNO006SSNB","price":233,"finish":"NB Nickel brossé","options":["MNO006SS","NB Nickel brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":64}},
-        {"ref":"MNO006SSRM","price":285,"finish":"RM Métal brut","options":["MNO006SS","RM Métal brut"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":64}}
+        {"ref":"MNO006SSNB","price":233,"finish":"NB Inox brossé","options":["MNO006SS","NB Inox brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":64}},
+        {"ref":"MNO006SSRM","price":285,"finish":"RM Raw Metal","options":["MNO006SS","RM Raw Metal"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":64}}
       ],
       "choiceAxes": [
         "Version / dimension",
@@ -4750,12 +4806,12 @@
         "Inox"
       ],
       "finishes": [
-        "NB Nickel brossé",
-        "RM Métal brut"
+        "NB Inox brossé",
+        "RM Raw Metal"
       ],
       "variants": [
-        {"ref":"MOA006SSNB","price":329,"finish":"NB Nickel brossé","options":["MOA006SS","NB Nickel brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":64}},
-        {"ref":"MOA006SSRM","price":420,"finish":"RM Métal brut","options":["MOA006SS","RM Métal brut"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":64}}
+        {"ref":"MOA006SSNB","price":329,"finish":"NB Inox brossé","options":["MOA006SS","NB Inox brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":64}},
+        {"ref":"MOA006SSRM","price":420,"finish":"RM Raw Metal","options":["MOA006SS","RM Raw Metal"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":64}}
       ],
       "choiceAxes": [
         "Version / dimension",
@@ -4826,12 +4882,12 @@
         "Inox"
       ],
       "finishes": [
-        "NB Nickel brossé",
-        "RM Métal brut"
+        "NB Inox brossé",
+        "RM Raw Metal"
       ],
       "variants": [
-        {"ref":"BNEX006SSNB","price":1921,"finish":"NB Nickel brossé","options":["BNEX006SS","NB Nickel brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":66}},
-        {"ref":"BNEX006SSRM","price":2229,"finish":"RM Métal brut","options":["BNEX006SS","RM Métal brut"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":66}}
+        {"ref":"BNEX006SSNB","price":1921,"finish":"NB Inox brossé","options":["BNEX006SS","NB Inox brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":66}},
+        {"ref":"BNEX006SSRM","price":2229,"finish":"RM Raw Metal","options":["BNEX006SS","RM Raw Metal"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":66}}
       ],
       "choiceAxes": [
         "Version / dimension",
@@ -4902,12 +4958,12 @@
         "Inox"
       ],
       "finishes": [
-        "NB Nickel brossé",
-        "RM Métal brut"
+        "NB Inox brossé",
+        "RM Raw Metal"
       ],
       "variants": [
-        {"ref":"MBD006SSNB","price":256,"finish":"NB Nickel brossé","options":["MBD006SS","NB Nickel brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":64}},
-        {"ref":"MBD006SSRM","price":316,"finish":"RM Métal brut","options":["MBD006SS","RM Métal brut"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":64}}
+        {"ref":"MBD006SSNB","price":256,"finish":"NB Inox brossé","options":["MBD006SS","NB Inox brossé"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":64}},
+        {"ref":"MBD006SSRM","price":316,"finish":"RM Raw Metal","options":["MBD006SS","RM Raw Metal"],"currency":"EUR","taxBasis":"HT","priceSource":{"pdf":"FAUCETS_E_2026.pdf","page":64}}
       ],
       "choiceAxes": [
         "Version / dimension",
@@ -4978,8 +5034,8 @@
         "Inox"
       ],
       "finishes": [
-        "NB Nickel brossé",
-        "RM Métal brut"
+        "NB Inox brossé",
+        "RM Raw Metal"
       ]
     },
     {
@@ -5109,8 +5165,8 @@
         "Inox"
       ],
       "finishes": [
-        "NB Nickel brossé",
-        "RM Métal brut"
+        "NB Inox brossé",
+        "RM Raw Metal"
       ]
     },
     {
@@ -7389,8 +7445,178 @@
       ],
       "finishes": [
         "Blanc mat",
-        "Colormateria",
-        "Blanc brillant"
+        "Blanc brillant",
+        "ColorMateria extérieur sur blanc mat",
+        "ColorMateria extérieur sur blanc brillant",
+        "ColorMateria intégral"
+      ],
+      "choiceAxes": [
+        "Dimensions",
+        "Finition"
+      ],
+      "dimensions": "150 × 75 cm ou 170 × 80 cm",
+      "variants": [
+        {
+          "ref": "BN125150075WM",
+          "finish": "Blanc mat",
+          "price": 1705,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "150 × 75 cm",
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 72
+          }
+        },
+        {
+          "ref": "BN125150075WG",
+          "finish": "Blanc brillant",
+          "price": 1595,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "150 × 75 cm",
+            "Blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 72
+          }
+        },
+        {
+          "ref": "BN125150075WMRAL",
+          "finish": "ColorMateria extérieur sur blanc mat",
+          "price": 2420,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "150 × 75 cm",
+            "ColorMateria extérieur sur blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 72
+          },
+          "ral": true
+        },
+        {
+          "ref": "BN125150075WGRAL",
+          "finish": "ColorMateria extérieur sur blanc brillant",
+          "price": 2310,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "150 × 75 cm",
+            "ColorMateria extérieur sur blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 72
+          },
+          "ral": true
+        },
+        {
+          "ref": "BN125150075CMA",
+          "finish": "ColorMateria intégral",
+          "price": 3190,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "150 × 75 cm",
+            "ColorMateria intégral"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 72
+          },
+          "ral": true
+        },
+        {
+          "ref": "BN125170080WM",
+          "finish": "Blanc mat",
+          "price": 1870,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 80 cm",
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 72
+          }
+        },
+        {
+          "ref": "BN125170080WG",
+          "finish": "Blanc brillant",
+          "price": 1760,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 80 cm",
+            "Blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 72
+          }
+        },
+        {
+          "ref": "BN125170080WMRAL",
+          "finish": "ColorMateria extérieur sur blanc mat",
+          "price": 2640,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 80 cm",
+            "ColorMateria extérieur sur blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 72
+          },
+          "ral": true
+        },
+        {
+          "ref": "BN125170080WGRAL",
+          "finish": "ColorMateria extérieur sur blanc brillant",
+          "price": 2530,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 80 cm",
+            "ColorMateria extérieur sur blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 72
+          },
+          "ral": true
+        },
+        {
+          "ref": "BN125170080CMA",
+          "finish": "ColorMateria intégral",
+          "price": 3300,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 80 cm",
+            "ColorMateria intégral"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 72
+          },
+          "ral": true
+        }
+      ],
+      "observations": [
+        "Bonde click-clack comprise dans le prix du modèle.",
+        "ColorMateria : préciser le code RAL ou NCS.",
+        "Options au tarif : éclairage périmétral BNACC202 (387 € HT), antidérapant SGBN001 (191 € HT), plateau Mistral BABN001MA (385 € HT) et appui-tête Poniente BNACC208 (308 € HT)."
       ]
     },
     {
@@ -7413,8 +7639,178 @@
       ],
       "finishes": [
         "Blanc mat",
-        "Colormateria",
-        "Blanc brillant"
+        "Blanc brillant",
+        "ColorMateria extérieur sur blanc mat",
+        "ColorMateria extérieur sur blanc brillant",
+        "ColorMateria intégral"
+      ],
+      "choiceAxes": [
+        "Dimensions",
+        "Finition"
+      ],
+      "dimensions": "150 × 75 cm ou 170 × 80 cm",
+      "variants": [
+        {
+          "ref": "BN312150075WM",
+          "finish": "Blanc mat",
+          "price": 2695,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "150 × 75 cm",
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 41
+          }
+        },
+        {
+          "ref": "BN312150075WG",
+          "finish": "Blanc brillant",
+          "price": 2750,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "150 × 75 cm",
+            "Blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 41
+          }
+        },
+        {
+          "ref": "BN312150075WMRAL",
+          "finish": "ColorMateria extérieur sur blanc mat",
+          "price": 3407,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "150 × 75 cm",
+            "ColorMateria extérieur sur blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 41
+          },
+          "ral": true
+        },
+        {
+          "ref": "BN312150075WGRAL",
+          "finish": "ColorMateria extérieur sur blanc brillant",
+          "price": 3465,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "150 × 75 cm",
+            "ColorMateria extérieur sur blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 41
+          },
+          "ral": true
+        },
+        {
+          "ref": "BN312150075CMA",
+          "finish": "ColorMateria intégral",
+          "price": 4158,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "150 × 75 cm",
+            "ColorMateria intégral"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 41
+          },
+          "ral": true
+        },
+        {
+          "ref": "BN312170080WM",
+          "finish": "Blanc mat",
+          "price": 2750,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 80 cm",
+            "Blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 41
+          }
+        },
+        {
+          "ref": "BN312170080WG",
+          "finish": "Blanc brillant",
+          "price": 3025,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 80 cm",
+            "Blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 41
+          }
+        },
+        {
+          "ref": "BN312170080WMRAL",
+          "finish": "ColorMateria extérieur sur blanc mat",
+          "price": 3581,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 80 cm",
+            "ColorMateria extérieur sur blanc mat"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 41
+          },
+          "ral": true
+        },
+        {
+          "ref": "BN312170080WGRAL",
+          "finish": "ColorMateria extérieur sur blanc brillant",
+          "price": 3754,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 80 cm",
+            "ColorMateria extérieur sur blanc brillant"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 41
+          },
+          "ral": true
+        },
+        {
+          "ref": "BN312170080CMA",
+          "finish": "ColorMateria intégral",
+          "price": 4447,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 80 cm",
+            "ColorMateria intégral"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 41
+          },
+          "ral": true
+        }
+      ],
+      "observations": [
+        "Bonde click-clack comprise dans le prix du modèle.",
+        "ColorMateria : préciser le code RAL ou NCS.",
+        "Options au tarif : plateau Mistral BABN001MA (385 € HT) et appui-tête Poniente BNACC208 (308 € HT)."
       ]
     },
     {
@@ -8320,8 +8716,8 @@
         "Inox"
       ],
       "finishes": [
-        "NB Nickel brossé",
-        "RM Métal brut"
+        "NB Inox brossé",
+        "RM Raw Metal"
       ]
     },
     {
@@ -10181,6 +10577,647 @@
       ],
       "finishes": [
         "Blanc brillant"
+      ],
+      "choiceAxes": [
+        "Dimensions",
+        "Hydromassage"
+      ],
+      "dimensions": "140 × 70 / 150 × 70 / 160 × 70 / 160 × 75 / 170 × 70 / 170 × 75 / 180 × 80 cm",
+      "variants": [
+        {
+          "ref": "BN11814070",
+          "finish": "Blanc brillant",
+          "price": 307,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "140 × 70 cm",
+            "Sans hydromassage"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11815070",
+          "finish": "Blanc brillant",
+          "price": 311,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "150 × 70 cm",
+            "Sans hydromassage"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11816070",
+          "finish": "Blanc brillant",
+          "price": 315,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "160 × 70 cm",
+            "Sans hydromassage"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11816075",
+          "finish": "Blanc brillant",
+          "price": 321,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "160 × 75 cm",
+            "Sans hydromassage"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11817070",
+          "finish": "Blanc brillant",
+          "price": 317,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 70 cm",
+            "Sans hydromassage"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11817075",
+          "finish": "Blanc brillant",
+          "price": 339,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 75 cm",
+            "Sans hydromassage"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11818080",
+          "finish": "Blanc brillant",
+          "price": 382,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "180 × 80 cm",
+            "Sans hydromassage"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11814070B",
+          "finish": "Blanc brillant",
+          "price": 912,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "140 × 70 cm",
+            "Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11815070B",
+          "finish": "Blanc brillant",
+          "price": 912,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "150 × 70 cm",
+            "Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11816070B",
+          "finish": "Blanc brillant",
+          "price": 912,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "160 × 70 cm",
+            "Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11816075B",
+          "finish": "Blanc brillant",
+          "price": 953,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "160 × 75 cm",
+            "Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11817070B",
+          "finish": "Blanc brillant",
+          "price": 912,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 70 cm",
+            "Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11817075B",
+          "finish": "Blanc brillant",
+          "price": 953,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 75 cm",
+            "Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11818080B",
+          "finish": "Blanc brillant",
+          "price": 1011,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "180 × 80 cm",
+            "Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11814070TT",
+          "finish": "Blanc brillant",
+          "price": 1138,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "140 × 70 cm",
+            "T Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11815070TT",
+          "finish": "Blanc brillant",
+          "price": 1138,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "150 × 70 cm",
+            "T Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11816070TT",
+          "finish": "Blanc brillant",
+          "price": 1138,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "160 × 70 cm",
+            "T Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11816075TT",
+          "finish": "Blanc brillant",
+          "price": 1154,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "160 × 75 cm",
+            "T Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11817070TT",
+          "finish": "Blanc brillant",
+          "price": 1138,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 70 cm",
+            "T Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11817075TT",
+          "finish": "Blanc brillant",
+          "price": 1154,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 75 cm",
+            "T Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11818080TT",
+          "finish": "Blanc brillant",
+          "price": 1220,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "180 × 80 cm",
+            "T Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11814070BW",
+          "finish": "Blanc brillant",
+          "price": 1286,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "140 × 70 cm",
+            "B Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11815070BW",
+          "finish": "Blanc brillant",
+          "price": 1286,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "150 × 70 cm",
+            "B Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11816070BW",
+          "finish": "Blanc brillant",
+          "price": 1286,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "160 × 70 cm",
+            "B Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11816075BW",
+          "finish": "Blanc brillant",
+          "price": 1305,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "160 × 75 cm",
+            "B Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11817070BW",
+          "finish": "Blanc brillant",
+          "price": 1286,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 70 cm",
+            "B Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11817075BW",
+          "finish": "Blanc brillant",
+          "price": 1305,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 75 cm",
+            "B Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11818080BW",
+          "finish": "Blanc brillant",
+          "price": 1340,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "180 × 80 cm",
+            "B Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11814070DS",
+          "finish": "Blanc brillant",
+          "price": 1715,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "140 × 70 cm",
+            "DS Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11815070DS",
+          "finish": "Blanc brillant",
+          "price": 1715,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "150 × 70 cm",
+            "DS Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11816070DS",
+          "finish": "Blanc brillant",
+          "price": 1715,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "160 × 70 cm",
+            "DS Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11816075DS",
+          "finish": "Blanc brillant",
+          "price": 1842,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "160 × 75 cm",
+            "DS Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11817070DS",
+          "finish": "Blanc brillant",
+          "price": 1715,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 70 cm",
+            "DS Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11817075DS",
+          "finish": "Blanc brillant",
+          "price": 1842,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 75 cm",
+            "DS Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11818080DS",
+          "finish": "Blanc brillant",
+          "price": 2096,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "180 × 80 cm",
+            "DS Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11814070E",
+          "finish": "Blanc brillant",
+          "price": 3328,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "140 × 70 cm",
+            "Elegance"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11815070E",
+          "finish": "Blanc brillant",
+          "price": 3328,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "150 × 70 cm",
+            "Elegance"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11816070E",
+          "finish": "Blanc brillant",
+          "price": 3328,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "160 × 70 cm",
+            "Elegance"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11816075E",
+          "finish": "Blanc brillant",
+          "price": 3449,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "160 × 75 cm",
+            "Elegance"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11817070E",
+          "finish": "Blanc brillant",
+          "price": 3328,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 70 cm",
+            "Elegance"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11817075E",
+          "finish": "Blanc brillant",
+          "price": 3449,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 75 cm",
+            "Elegance"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        },
+        {
+          "ref": "BN11818080E",
+          "finish": "Blanc brillant",
+          "price": 3630,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "180 × 80 cm",
+            "Elegance"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 77
+          }
+        }
+      ],
+      "observations": [
+        "Les versions avec hydromassage sont des références distinctes du tarif et ne constituent pas une option à refacturer.",
+        "SH : hors hydromassage. Ne pas présumer que le vidage, les pieds ou le tablier sont inclus ; vérifier les accessoires de la finition choisie."
       ]
     },
     {
@@ -10400,6 +11437,9 @@
       ],
       "finishes": [
         "Blanc brillant"
+      ],
+      "observations": [
+        "Modèle fabricant visible, mais aucun barème de prix pour ce modèle dans BATHTUBS_E_2026. Tarif sur demande."
       ]
     },
     {
@@ -10472,6 +11512,738 @@
       ],
       "finishes": [
         "Blanc brillant"
+      ],
+      "choiceAxes": [
+        "Dimensions",
+        "Hydromassage"
+      ],
+      "dimensions": "160 × 70 / 170 × 70 / 170 × 75 / 170 × 80 / 180 × 80 / 180 × 90 / 190 × 90 / 190 × 120 cm",
+      "variants": [
+        {
+          "ref": "BN12116070",
+          "finish": "Blanc brillant",
+          "price": 418,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "160 × 70 cm",
+            "Sans hydromassage"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12117070",
+          "finish": "Blanc brillant",
+          "price": 429,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 70 cm",
+            "Sans hydromassage"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12117075",
+          "finish": "Blanc brillant",
+          "price": 451,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 75 cm",
+            "Sans hydromassage"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12117080",
+          "finish": "Blanc brillant",
+          "price": 462,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 80 cm",
+            "Sans hydromassage"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12118080",
+          "finish": "Blanc brillant",
+          "price": 495,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "180 × 80 cm",
+            "Sans hydromassage"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12118090",
+          "finish": "Blanc brillant",
+          "price": 550,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "180 × 90 cm",
+            "Sans hydromassage"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12119090",
+          "finish": "Blanc brillant",
+          "price": 605,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "190 × 90 cm",
+            "Sans hydromassage"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN121190120",
+          "finish": "Blanc brillant",
+          "price": 1320,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "190 × 120 cm",
+            "Sans hydromassage"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12116070B",
+          "finish": "Blanc brillant",
+          "price": 1089,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "160 × 70 cm",
+            "Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12117070B",
+          "finish": "Blanc brillant",
+          "price": 1089,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 70 cm",
+            "Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12117075B",
+          "finish": "Blanc brillant",
+          "price": 1089,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 75 cm",
+            "Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12117080B",
+          "finish": "Blanc brillant",
+          "price": 1089,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 80 cm",
+            "Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12118080B",
+          "finish": "Blanc brillant",
+          "price": 1111,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "180 × 80 cm",
+            "Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12118090B",
+          "finish": "Blanc brillant",
+          "price": 1271,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "180 × 90 cm",
+            "Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12119090B",
+          "finish": "Blanc brillant",
+          "price": 1386,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "190 × 90 cm",
+            "Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN121190120B",
+          "finish": "Blanc brillant",
+          "price": 2096,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "190 × 120 cm",
+            "Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12116070TT",
+          "finish": "Blanc brillant",
+          "price": 1474,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "160 × 70 cm",
+            "T Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12117070TT",
+          "finish": "Blanc brillant",
+          "price": 1474,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 70 cm",
+            "T Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12117075TT",
+          "finish": "Blanc brillant",
+          "price": 1474,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 75 cm",
+            "T Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12117080TT",
+          "finish": "Blanc brillant",
+          "price": 1474,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 80 cm",
+            "T Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12118080TT",
+          "finish": "Blanc brillant",
+          "price": 1559,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "180 × 80 cm",
+            "T Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12118090TT",
+          "finish": "Blanc brillant",
+          "price": 1766,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "180 × 90 cm",
+            "T Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12119090TT",
+          "finish": "Blanc brillant",
+          "price": 1817,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "190 × 90 cm",
+            "T Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN121190120TT",
+          "finish": "Blanc brillant",
+          "price": 2477,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "190 × 120 cm",
+            "T Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12116070BW",
+          "finish": "Blanc brillant",
+          "price": 1694,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "160 × 70 cm",
+            "B Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12117070BW",
+          "finish": "Blanc brillant",
+          "price": 1694,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 70 cm",
+            "B Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12117075BW",
+          "finish": "Blanc brillant",
+          "price": 1694,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 75 cm",
+            "B Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12117080BW",
+          "finish": "Blanc brillant",
+          "price": 1694,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 80 cm",
+            "B Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12118080BW",
+          "finish": "Blanc brillant",
+          "price": 1825,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "180 × 80 cm",
+            "B Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12118090BW",
+          "finish": "Blanc brillant",
+          "price": 1998,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "180 × 90 cm",
+            "B Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12119090BW",
+          "finish": "Blanc brillant",
+          "price": 2236,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "190 × 90 cm",
+            "B Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN121190120BW",
+          "finish": "Blanc brillant",
+          "price": 2697,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "190 × 120 cm",
+            "B Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12116070DS",
+          "finish": "Blanc brillant",
+          "price": 2287,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "160 × 70 cm",
+            "DS Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12117070DS",
+          "finish": "Blanc brillant",
+          "price": 2287,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 70 cm",
+            "DS Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12117075DS",
+          "finish": "Blanc brillant",
+          "price": 2287,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 75 cm",
+            "DS Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12117080DS",
+          "finish": "Blanc brillant",
+          "price": 2287,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 80 cm",
+            "DS Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12118080DS",
+          "finish": "Blanc brillant",
+          "price": 2312,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "180 × 80 cm",
+            "DS Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12118090DS",
+          "finish": "Blanc brillant",
+          "price": 2505,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "180 × 90 cm",
+            "DS Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12119090DS",
+          "finish": "Blanc brillant",
+          "price": 2541,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "190 × 90 cm",
+            "DS Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN121190120DS",
+          "finish": "Blanc brillant",
+          "price": 4320,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "190 × 120 cm",
+            "DS Confort"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12116070E",
+          "finish": "Blanc brillant",
+          "price": 4828,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "160 × 70 cm",
+            "Elegance"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12117070E",
+          "finish": "Blanc brillant",
+          "price": 4828,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 70 cm",
+            "Elegance"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12117075E",
+          "finish": "Blanc brillant",
+          "price": 4828,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 75 cm",
+            "Elegance"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12117080E",
+          "finish": "Blanc brillant",
+          "price": 4828,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "170 × 80 cm",
+            "Elegance"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12118080E",
+          "finish": "Blanc brillant",
+          "price": 4955,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "180 × 80 cm",
+            "Elegance"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12118090E",
+          "finish": "Blanc brillant",
+          "price": 5018,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "180 × 90 cm",
+            "Elegance"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN12119090E",
+          "finish": "Blanc brillant",
+          "price": 5057,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "190 × 90 cm",
+            "Elegance"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        },
+        {
+          "ref": "BN121190120E",
+          "finish": "Blanc brillant",
+          "price": 6861,
+          "currency": "EUR",
+          "taxBasis": "HT",
+          "options": [
+            "190 × 120 cm",
+            "Elegance"
+          ],
+          "priceSource": {
+            "pdf": "BATHTUBS_E_2026.pdf",
+            "page": 75
+          }
+        }
+      ],
+      "observations": [
+        "Les versions avec hydromassage sont des références distinctes du tarif et ne constituent pas une option à refacturer.",
+        "SH : hors hydromassage. Ne pas présumer que le vidage, les pieds ou le tablier sont inclus ; vérifier les accessoires de la finition choisie.",
+        "Tablier acrylique 190 × 120 cm : vérifier sa compatibilité avant de l’ajouter."
       ]
     },
     {
@@ -11229,6 +13001,9 @@
       "finishes": [
         "Colormateria",
         "Blanc mat"
+      ],
+      "observations": [
+        "Modèle fabricant visible, mais aucun barème de prix pour ce modèle dans BATHTUBS_E_2026. Tarif sur demande."
       ]
     },
     {
