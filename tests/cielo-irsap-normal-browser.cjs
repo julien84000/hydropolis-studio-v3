@@ -47,7 +47,7 @@ const root=process.cwd();
    await cards.first().waitFor();assert.equal(await page.locator('#cielo-configurator').count(),0);assert.equal(await cards.count(),32);
    await page.locator('#searchInput').fill('SHCOLAT40 LN');
    const ci=page.locator('[data-reference="SHCOLAT40 LN"]');await ci.waitFor();
-   assert.match(await ci.locator('.price-box').innerText(),/725,00/);
+   assert.match(await ci.locator('.price-box').innerText(),/725(?:,00)?\s*€ HT/);
    assert.equal(await ci.getByRole('link',{name:/Fiche technique/}).getAttribute('href'),'https://img.ceramicacielo.it/prodotti-pdf/SHCOLAT40.pdf');
    await ci.getByRole('button',{name:'Ajouter au projet'}).click();
    await page.waitForFunction(()=>state.selected.some(x=>x.reference==='SHCOLAT40 LN'&&x.price===725));
