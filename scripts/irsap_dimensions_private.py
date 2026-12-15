@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Private IRSAP metadata pack. Never commit the generated transport file."""
 import argparse, base64, collections, gzip, hashlib, json, os
-import brotli, openpyxl
+import subprocess, openpyxl
 
 parser=argparse.ArgumentParser()
 parser.add_argument("workbook")
@@ -28,7 +28,8 @@ for row in sheet:
 rows=[[sku,*next(iter(dims))] for sku,dims in sorted(measures.items()) if len(dims)==1]
 print(json.dumps({"matched":len(rows),"without_verified_dimensions":len(allowed)-len(rows),"conflicts":sum(len(x)>1 for x in measures.values())}))
 data=json.dumps({"edition":price["manufacturerEffective"],"rows":rows},separators=(",",":")).encode()
-encoded=base64.b64encode(brotli.compress(data,quality=9)).decode()
+compressed=subprocess.run(["node","-e","const z=require('node:zlib');process.stdout.write(z.brotliCompressSync(require('node:fs').readFileSync(0),{params:{[z.constants.BROTLI_PARAM_QUALITY]:9}}));"],input=data,capture_output=True,check=True).stdout
+encoded=base64.b64encode(compressed).decode()
 chunks=[encoded[i:i+24000] for i in range(0,len(encoded),24000)]
 assert 0<len(chunks)<=40
 env={"IRSAP_DIMENSIONS_SHA256":hashlib.sha256(encoded.encode()).hexdigest()}
