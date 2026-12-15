@@ -1,3 +1,8 @@
 # Reprise Gilbert · lot2-tarifs-publics
 Base main 31c6858202f4e6ee802f1bd595ee947eb5d8faba. Aucune modification Render. Dernier push vérifiable par git rev-parse origin/lot2-tarifs-publics.
-Initialisation docs/reprise-gilbert.md. PR à ouvrir, aucun test. Suite : vérifier les sept sources privées hors Git.
+
+[PR #237](https://github.com/julien84000/hydropolis-studio-v3/pull/237). Production V11.64.166 inchangée.
+node tests/compare-public-prices.cjs réussi (option VL1 T006, absence, conflit, tarif HT). node scripts/compare-public-prices.cjs donne les identifiants Sanycces manquants et les six clés ambiguës Cielo. Sources dans public/ : cielo-public-prices.json.gz (10416 lignes), sanycces-catalogue.json (176 variantes HT), sira_tariff_2024.json (77 lignes et options normalisées). Aucun prix modifié.
+Transfert privé visible, téléchargement refusé. Attendre pièces jointes autorisées hors Git : pricelist_25(1).xlsx, pricelist_25.pdf, FAUCETS_E_2026.pdf, SHOWER ENCLOSURES_E_2026.pdf, SHOWER TRAYS_E_2026_.pdf, T008_ Price List Sira 2027_ EN-FR_IT_v03.xlsx, Tarifa Sira 2027 - T008 (Novembre 26).pdf.
+Suite : contrôler les pages et la date T008. Produire par marque un JSON local {brand: Cielo, Sanycces ou Sira, rows: tableau de reference, finishCode, option, publicPriceCents, currency EUR, taxBasis HT, pricingStatus verified, page}. Passer son chemin à node scripts/compare-public-prices.cjs. Pour Sanycces vérifier le libellé de finition historique et la référence complète. Traiter les modèles sans référence à part. Aucun import automatique. Isoler côté serveur les règles commerciales Sira historiques avant toute publication. Tester les trois parcours sur projet jetable. Conserver les deux sections de passation lors de la fusion avec #236.
+Dernier commit avant ce point : 22b9bb423e2648d747101ca548bf7bca64c85966. Tête actualisée par git rev-parse origin/lot2-tarifs-publics.
