@@ -59,7 +59,10 @@ const examples=cieloClasses([
 ]);
 assert.deepEqual([...examples.values()],[null,null,"solid-surface"]);
 assert.equal(estimate([item("Ceramica Cielo",{reference:"C",collection:"Test",catalogUnitCents:10000})],cieloRule,categories,examples).rows[0].unitCents,7756);
-assert.ok([...cielo.values()].filter(v=>v==="solid-surface").length>300);
+assert.equal(cielo.get("CABATBZ BR|i catini"),"solid-surface");
+assert.equal(cielo.get("SWM10|siwa"),"solid-surface");
+assert.notEqual(cielo.get("LGBAT|le giare"),"solid-surface");
+assert.equal(estimate([item("Ceramica Cielo",{reference:"CABATBZ BR",collection:"I Catini",catalogUnitCents:10000})],cieloRule,categories,cielo).rows[0].unitCents,7756);
 
 (async()=>{
  const app=express();app.use(express.json());
