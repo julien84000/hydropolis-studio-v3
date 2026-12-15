@@ -105,6 +105,17 @@
   }
   function itemPrice(item){return Number(item?.totalPrice??item?.price??0)||0;}
 
+  // Listino Sbordoni EST 2023, pp. 18, 31, 46, 55. The 5033 has its own floor kit.
+  function fixingKit(collection,bowlRef){
+    const special=collection==="Neoclassica"&&bowlRef==="5033";
+    const reference=special?"SBKIT33/44":"SBKITWC";
+    const candidates=allRows().filter(row=>row.reference===reference);
+    const price=itemPrice(candidates[0]);
+    if(!Number.isFinite(price)||price<=0||candidates.some(x=>itemPrice(x)!==price))return null;
+    return {...candidates[0],collection,designation:"Jeu de fixations WC"+(special?" · Neoclassica 5033":""),
+      price,totalPrice:price,quantity:1};
+  }
+
   function open(p,roomId){
     const initialCollection=COLLECTIONS.includes(p?.collection)?p.collection:"Romana";
     const initialSystem=systemFor(initialCollection,p?.reference);
@@ -178,7 +189,8 @@
       const selectedSg=sg.find(g=>g.base===state.seatBase)||null;
       const seat=state.seatRef?byRef(state.collection,state.seatRef):null;
       const resultImg=model.wcImage({bowlRef:state.bowlRef,flush:state.flushId});
-      const total=[bowl,tank,mechanism,pipe,seat,...optionals].filter(Boolean).reduce((sum,x)=>sum+itemPrice(x),0);
+      const kit=fixingKit(state.collection,state.bowlRef);
+      const total=[bowl,kit,tank,mechanism,pipe,seat,...optionals].filter(Boolean).reduce((sum,x)=>sum+itemPrice(x),0);
 
       overlay.innerHTML=`<div class="recor-configurator" role="dialog" aria-modal="true" aria-labelledby="sbWcTitle">
         <div class="recor-config-head">
@@ -228,12 +240,16 @@
           ${selectedSg?`<div class="recor-choice-list" style="margin-top:8px">${selectedSg.items.map(x=>`<label class="recor-choice"><input type="radio" name="sbWcSeatRef" value="${esc(x.reference)}" ${x.reference===state.seatRef?"checked":""}><span class="recor-choice-main"><b>${esc(x.finish||x.finishCode||x.reference)}</b><small>${esc(x.reference)}</small></span><strong>${euro(itemPrice(x))} HT</strong></label>`).join("")}</div>`:""}
         </div>
 
+        <div class="recor-config-section sb-wc-fixings">
+          <b>Jeu de fixations obligatoire</b>
+          <span>${kit?esc(kit.reference)+" · "+euro(kit.price)+" HT · 1 par cuvette":"Tarif indisponible · ajout bloqué"}</span>
+        </div>
         <div class="recor-config-summary">
           ${resultImg?`<img src="${esc(resultImg)}" alt="${esc(bowl.reference)}" style="width:110px;height:90px;object-fit:contain;background:#fff;border-radius:12px;margin-right:12px">`:""}
-          <div><b>${euro(total)} HT</b><span>${esc(s?.label||"WC")} · ${esc(bowl?.reference||"")}${tank?` + ${esc(tank.reference)}`:""}${mechanism?` + ${esc(mechanism.reference)}`:""}${seat?` + ${esc(seat.reference)}`:""}</span></div>
+          <div><b>${kit?euro(total)+" HT":"Total à confirmer"}</b><span>${esc(s?.label||"WC")} · ${esc(bowl?.reference||"")}${tank?` + ${esc(tank.reference)}`:""}${mechanism?` + ${esc(mechanism.reference)}`:""}${seat?` + ${esc(seat.reference)}`:""}</span></div>
         </div>
         <p class="sbordoni-image-note">Composition de référence du catalogue. Le coloris d’abattant et la commande suivent les références sélectionnées.</p><div class="recor-config-error" aria-live="polite"></div>
-        <div class="recor-config-actions"><button type="button" class="btn ghost sb-wc-cancel">Annuler</button><button type="button" class="btn primary sb-wc-confirm">Ajouter le WC configuré</button></div>
+        <div class="recor-config-actions"><button type="button" class="btn ghost sb-wc-cancel">Annuler</button><button type="button" class="btn primary sb-wc-confirm" ${kit?"":"disabled"}>Ajouter le WC configuré</button></div>
       </div>`;
 
       overlay.querySelector(".sb-wc-close").onclick=close;
@@ -263,13 +279,17 @@
         const err=overlay.querySelector(".recor-config-error");
         try{
           const currentSystem=sys(),currentFlush=flush();
+          const currentKit=fixingKit(state.collection,state.bowlRef);
+          if(!kit||!currentKit||currentKit.reference!==kit.reference||currentKit.price!==kit.price)
+            throw new Error("Fixations indisponibles ou tarif modifié. Rouvrez la configuration WC.");
           const selected=[
             byRef(state.collection,state.bowlRef),
             currentFlush?.tank?byRef(state.collection,currentFlush.tank):null,
             state.mechRef?byRef(state.collection,state.mechRef):null,
             state.pipeRef?byRef(state.collection,state.pipeRef):null,
             ...[...state.optionalRefs].map(ref=>byRef(state.collection,ref)),
-            state.seatRef?byRef(state.collection,state.seatRef):null
+            state.seatRef?byRef(state.collection,state.seatRef):null,
+            currentKit
           ].filter(Boolean);
           if(!byRef(state.collection,state.bowlRef) || !byRef(state.collection,state.seatRef) ||
             (currentFlush && (!byRef(state.collection,currentFlush.tank)||!byRef(state.collection,state.mechRef))) ||
@@ -283,7 +303,8 @@
           const records=[main];
           for(const item of selected.slice(1)){
             const child=createSelectedProductRecord(item,targetRoomId,main.id);
-            if(!child)continue;
+            if(!child)throw new Error("Impossible de préparer la référence "+item.reference);
+            if(item===currentKit)Object.assign(child,{sbordoniRequiredFixing:true,quantity:1,quantityPerParent:1,price:item.price,totalPrice:item.price});
             child.hideFromDossier=true;
             child.sbordoniWCConfigurationAccessory=true;
             records.push(child);

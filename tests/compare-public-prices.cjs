@@ -1,0 +1,18 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {inventory,compare}=require('../scripts/compare-public-prices.cjs');
+const {Cielo,missingModels,Sira}=inventory();
+assert.equal(compare(Cielo,[]).review.length,6);
+assert.equal(missingModels.length,17);
+const option=Sira.find(x=>x.reference==='VL1');
+assert.ok(option.publicPriceCents>0);
+const checked={...option,pricingStatus:'verified',currency:'EUR',taxBasis:'HT',page:12};
+const status=(old,next,k)=>assert.equal(compare(old,next)[k].length,1);
+status([option],[checked],'unchanged');
+status([option],[{...checked,publicPriceCents:null}],'review');
+status([option],[checked,checked],'review');
+status([option],[{...checked,finishCode:'TEST'}],'added');
+status([option],[{...checked,publicPriceCents:option.publicPriceCents+1}],'corrected');
+status([option],[],'absent');
+status([],[{...checked,taxBasis:''}],'review');
+console.log('Comparaison exacte, option T006, doublons et absence de prix OK');

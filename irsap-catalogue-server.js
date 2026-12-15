@@ -12,6 +12,7 @@ const schemaSql=`CREATE SCHEMA IF NOT EXISTS hydropolis_private;
  ALTER TABLE ${TABLE} ENABLE ROW LEVEL SECURITY;`;
 const kinds=new Set(['radiateurs','seche-serviettes']);
 const energies=new Set(['eau-chaude','electrique','mixte','ventile']);
+const measurement=v=>typeof v==='number'&&Number.isFinite(v)&&v>0&&v<=10000;
 const sku=v=>typeof v==='string'&&/^[A-Z0-9._/-]{3,48}$/.test(v);
 function small(v,max=250){return typeof v==='string'&&v.length>0&&v.length<=max&&!/[<>\u0000-\u001f]/.test(v);}
 function date(v){if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;
@@ -51,7 +52,9 @@ function validate(bytes){
    !Number.isSafeInteger(r.eco4)||r.eco4<0||r.eco4>1000000||!['A','F'].includes(r.status)||r.tariffUnitQuantity!==1||r.unit!=='EA')throw Error('Référence ou prix invalide.');
   if(r.powerW!==null&&(!Number.isSafeInteger(r.powerW)||r.powerW<1||r.powerW>100000))throw Error('Puissance invalide.');
   if(r.powerBasis!==null&&!small(r.powerBasis,16))throw Error('Base de puissance invalide.');
-  const item={reference:r.reference,kind:r.kind,energy:r.energy,range:r.range,designation:r.designation,tariffDate:r.tariffDate,
+  const h=r.heightMm??null,w=r.widthMm??null;
+  if((h!==null||w!==null)&&(!measurement(h)||!measurement(w)))throw Error('Dimensions article invalides.');
+  const item={heightMm:h,widthMm:w,reference:r.reference,kind:r.kind,energy:r.energy,range:r.range,designation:r.designation,tariffDate:r.tariffDate,
    finish:{code:r.finishCode,label:r.finishLabel},powerW:r.powerW,powerBasis:r.powerBasis,price4:r.price4,eco4:r.eco4,status:r.status,
    photo:media(r.photo,'image'),photoMatch:r.photo&&r.photoMatch==='exact-reference-and-finish'?'exact-reference-and-finish':r.photo?'model-only':'missing',
    technicalSheet:documentUrl(r.technicalSheet,'pdf'),technicalSheetScope:['family-orientation','family-table','variant-table'].includes(r.technicalSheetScope)?r.technicalSheetScope:'',installation:documentUrl(r.installation,'notice')};
@@ -113,13 +116,86 @@ async function seedInitialCatalogue(pgPool,env=process.env){
   return added.rowCount===1?{status:'installed',count:c.byRef.size,groups:c.byGroup.size}:{status:'already-installed'};
  }catch(e){try{await client.query('ROLLBACK');}catch{}throw e;}finally{client.release();}
 }
+const catalogueFields=['collection','category','productType','finish'];
+const normCatalogue=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const catalogueCategory=r=>r.kind==='seche-serviettes'?'Sèche-serviettes':'Radiateurs';
+const catalogueEnergy={'eau-chaude':'Hydraulique',electrique:'Électrique',mixte:'Mixte',ventile:'Ventilé'};
+const browseIndexes=new WeakMap();
+function browseCatalogue(c,filters,today){
+ let entries=browseIndexes.get(c);
+ if(!entries){
+  entries=[...c.byRef.values()].map(row=>({row,collection:row.range,category:catalogueCategory(row),productType:catalogueEnergy[row.energy],finish:row.finish.label,
+   search:normCatalogue([row.reference,row.designation,row.range,row.finish.label,catalogueCategory(row),catalogueEnergy[row.energy],row.powerW,row.powerBasis].join(' '))}));
+  // Show verified photos first on general pages. Explicit SKU searches remain exact.
+  entries.sort((a,b)=>Number(!!b.row.photo)-Number(!!a.row.photo)||a.collection.localeCompare(b.collection,'fr')||a.row.reference.localeCompare(b.row.reference));
+  browseIndexes.set(c,entries);
+ }
+ const words=normCatalogue(filters.q).split(' ').filter(Boolean);
+ const base=filters.exact==='1'?entries.filter(x=>x.row.reference.toUpperCase()===filters.q.trim().toUpperCase()):words.length?entries.filter(row=>words.every(word=>row.search.includes(word))):entries;
+ const facets=Object.fromEntries(catalogueFields.map(field=>[field,new Set()]));
+ const found=[];
+ for(const item of base){
+  const failed=catalogueFields.filter(field=>filters[field]&&item[field]!==filters[field]);
+  if(!failed.length){found.push(item);for(const field of catalogueFields)if(item[field])facets[field].add(item[field]);}
+  else if(failed.length===1&&item[failed[0]])facets[failed[0]].add(item[failed[0]]);
+ }
+ const limit=32,last=Math.max(0,Math.ceil(found.length/limit)-1),page=Math.min(last,filters.page);
+ return {total:found.length,page,limit,facets:Object.fromEntries(catalogueFields.map(f=>[f,[...facets[f]]])),
+  rows:found.slice(page*limit,(page+1)*limit).map(x=>({...sales(c,x.row,today),collection:x.collection,category:x.category,productType:x.productType}))};
+}
+// Technical metadata is separate from the tariff and leaves quotes, documents and terms untouched.
+function mergeDimensions(bytes,metadata){
+ const base=validate(bytes);
+ if(metadata?.edition!==base.manufacturerEffective||!Array.isArray(metadata.rows)||!metadata.rows.length||metadata.rows.length>60000)throw Error('invalid-dimensions-edition');
+ const dimensions=new Map();
+ for(const x of metadata.rows){
+  if(!Array.isArray(x)||x.length!==3||!sku(x[0])||!base.byRef.has(x[0])||dimensions.has(x[0])||!measurement(x[1])||!measurement(x[2]))throw Error('invalid-dimensions-reference');
+  dimensions.set(x[0],[x[1],x[2]]);
+ }
+ const bundle=JSON.parse(zlib.gunzipSync(bytes,{maxOutputLength:MAX_JSON}));
+ let changed=0;
+ for(const r of bundle.rows){
+  const pair=dimensions.get(r.reference);
+  if(!pair)continue;
+  if(r.heightMm===pair[0]&&r.widthMm===pair[1])continue;
+  r.heightMm=pair[0];r.widthMm=pair[1];changed++;
+ }
+ if(!changed)return {bytes,count:dimensions.size,changed};
+ const next=zlib.gzipSync(JSON.stringify(bundle));
+ validate(next);
+ return {bytes:next,count:dimensions.size,changed};
+}
+async function seedDimensions(pgPool,env=process.env){
+ const sha=env.IRSAP_DIMENSIONS_SHA256;
+ if(!sha)return {status:'disabled'};
+ if(!pgPool||!/^[a-f0-9]{64}$/.test(sha))throw Error('invalid-dimensions-configuration');
+ const keys=Object.keys(env).filter(k=>/^IRSAP_DIMENSIONS_CHUNK_\d{2}$/.test(k)).sort();
+ if(!keys.length||keys.length>40||keys.some((k,i)=>k!=='IRSAP_DIMENSIONS_CHUNK_'+String(i).padStart(2,'0')))throw Error('invalid-dimensions-sequence');
+ const encoded=keys.map(k=>env[k]).join('');
+ if(encoded.length>1500000||crypto.createHash('sha256').update(encoded).digest('hex')!==sha)throw Error('invalid-dimensions-digest');
+ const raw=zlib.brotliDecompressSync(Buffer.from(encoded,'base64'),{maxOutputLength:6000000});
+ const metadata=JSON.parse(raw);
+ const {rows}=await pgPool.query('SELECT payload FROM '+TABLE+' WHERE singleton=true');
+ if(!rows[0]?.payload)throw Error('no-private-tariff');
+ const previous=rows[0].payload,result=mergeDimensions(previous,metadata);
+ if(!result.changed)return {status:'already-installed',count:result.count};
+ const patched=await pgPool.query('UPDATE '+TABLE+' SET payload=$1,updated_at=now() WHERE singleton=true AND payload=$2',[result.bytes,previous]);
+ return {status:patched.rowCount===1?'installed':'catalogue-changed',count:result.count};
+}
 function install(app,{requireAuth,requireAdmin,pgPool,dataDir,production,getTerms=termsFromEnvironment,clock=dayNow}){
  const express=require('express');const route='/api/irsap-catalogue',local=path.join(dataDir,'irsap-tariff-private.gz');
  let last=null;
- if(production&&process.env.IRSAP_SEED_2027_SHA256){
-  void seedInitialCatalogue(pgPool).then(result=>{
-   console.info('[irsap-seed]',result.status,result.count??'',result.groups??'');
-  }).catch(()=>{console.error('[irsap-seed] failed');});
+ if(production&&(process.env.IRSAP_SEED_2027_SHA256||process.env.IRSAP_DIMENSIONS_SHA256)){
+  void (async()=>{
+   if(process.env.IRSAP_SEED_2027_SHA256){
+    const result=await seedInitialCatalogue(pgPool);
+    console.info('[irsap-seed]',result.status,result.count??'',result.groups??'');
+   }
+   if(process.env.IRSAP_DIMENSIONS_SHA256){
+    const result=await seedDimensions(pgPool);
+    console.info('[irsap-dimensions]',result.status,result.count??'');
+   }
+  })().catch(()=>{console.error('[irsap-seed] failed');});
  }
  const noStore=(req,res,next)=>{res.set({'Cache-Control':'private, no-store, max-age=0','Pragma':'no-cache','Surrogate-Control':'no-store','Vary':'Authorization'});next();};
  app.use(route,noStore,requireAuth);
@@ -157,6 +233,18 @@ function install(app,{requireAuth,requireAdmin,pgPool,dataDir,production,getTerm
   if(!group)return res.status(404).json({error:'Collection introuvable.'});
   return res.json({rows:group.map(r=>sales(c,r,today))});
  }));
+ app.get(route+'/browse',guarded((req,res,c,today)=>{
+  const filters={exact:req.query.exact==='1'?'1':'0',q:'',collection:'',category:'',productType:'',finish:'',page:0};
+  for(const field of ['q',...catalogueFields])if(req.query[field]!==undefined){
+   if(typeof req.query[field]!=='string'||req.query[field].length>(field==='q'?160:94))return res.status(400).json({error:'Filtre IRSAP invalide.'});
+   filters[field]=req.query[field];
+  }
+  if(req.query.page!==undefined){
+   if(typeof req.query.page!=='string'||!/^\d{1,5}$/.test(req.query.page))return res.status(400).json({error:'Page IRSAP invalide.'});
+   filters.page=Number(req.query.page);
+  }
+  return res.json(browseCatalogue(c,filters,today));
+ }));
  app.get(route+'/quote',guarded((req,res,c,today)=>{
   if(!sku(req.query.reference))return res.status(400).json({error:'Référence invalide.'});
   const p=c.byRef.get(req.query.reference);
@@ -178,4 +266,4 @@ function install(app,{requireAuth,requireAdmin,pgPool,dataDir,production,getTerm
   }catch{return res.status(503).json({error:'Import non enregistré. Ancien tarif conservé.'});}
  });
 }
-module.exports={install,validate,active,sales,adminCosts,seedInitialCatalogue};
+module.exports={install,validate,active,sales,adminCosts,seedInitialCatalogue,browseCatalogue,mergeDimensions,seedDimensions};

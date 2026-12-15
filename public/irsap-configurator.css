@@ -11,3 +11,5 @@
 .irsap-color-chip{display:block;width:24px;height:24px;border:1px solid #777;border-radius:50%;flex:none}
 
 .irsap-result-image{display:block;width:90px;max-height:110px;object-fit:contain}
+
+.irsap-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:.75rem;margin:.75rem 0}.irsap-field{display:flex;flex-direction:column;gap:.3rem;min-width:0;font-weight:600}.irsap-field select{width:100%;min-width:0;font-weight:400}.irsap-swatch{font-size:.87rem!important}.irsap-details{display:grid;justify-items:start;gap:.55rem;border-top:1px solid #c9c4b8;padding-top:1rem}.irsap-details h3,.irsap-details p{margin:0}.irsap-details button{background:#454940;color:#fff}.irsap-details a{margin:.25rem 0}
