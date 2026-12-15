@@ -20,3 +20,7 @@
 
 ## Limites du lot
 La liste de chaque marque est accessible depuis son bouton, son filtre ou une recherche préfixée par le nom de la marque. L’indexation fédérée de chaque référence dans une recherche toutes marques n’est pas ajoutée dans #236. Pas de changement tarifaire, de contenu documentaire ou de migration de données. Le dépôt ne contient pas le tarif privé IRSAP.
+
+## Vérifications faites avant passation
+- `node --check public/app.js` et `node tests/cielo-irsap-normal-catalogue.cjs` réussis sur le code exact du lot (pagination, recherche SKU, filtres, tarifs HT, aucune donnée d’achat).
+- Sur le vrai Studio isolé, le parcours bureau IRSAP a chargé les cartes, tourné la page, trouvé l’article exact et l’a ajouté au projet avec éco-contribution séparée. Le parcours Cielo a chargé sa liste et trouvé le SKU affiché à 725 € HT (sans centimes pour une somme entière). L’assertion du test a été corrigée en conséquence. La recette de bout en bout complète, y compris mobile, reste à reconfirmer sur le dernier état de la branche.
