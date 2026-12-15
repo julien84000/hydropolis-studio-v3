@@ -113,6 +113,33 @@ async function seedInitialCatalogue(pgPool,env=process.env){
   return added.rowCount===1?{status:'installed',count:c.byRef.size,groups:c.byGroup.size}:{status:'already-installed'};
  }catch(e){try{await client.query('ROLLBACK');}catch{}throw e;}finally{client.release();}
 }
+const catalogueFields=['collection','category','productType','finish'];
+const normCatalogue=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const catalogueCategory=r=>r.kind==='seche-serviettes'?'Sèche-serviettes':'Radiateurs';
+const catalogueEnergy={'eau-chaude':'Hydraulique',electrique:'Électrique',mixte:'Mixte',ventile:'Ventilé'};
+const browseIndexes=new WeakMap();
+function browseCatalogue(c,filters,today){
+ let entries=browseIndexes.get(c);
+ if(!entries){
+  entries=[...c.byRef.values()].map(row=>({row,collection:row.range,category:catalogueCategory(row),productType:catalogueEnergy[row.energy],finish:row.finish.label,
+   search:normCatalogue([row.reference,row.designation,row.range,row.finish.label,catalogueCategory(row),catalogueEnergy[row.energy],row.powerW,row.powerBasis].join(' '))}));
+  // Show verified photos first on general pages. Explicit SKU searches remain exact.
+  entries.sort((a,b)=>Number(!!b.row.photo)-Number(!!a.row.photo)||a.collection.localeCompare(b.collection,'fr')||a.row.reference.localeCompare(b.row.reference));
+  browseIndexes.set(c,entries);
+ }
+ const words=normCatalogue(filters.q).split(' ').filter(Boolean);
+ const base=words.length?entries.filter(row=>words.every(word=>row.search.includes(word))):entries;
+ const facets=Object.fromEntries(catalogueFields.map(field=>[field,new Set()]));
+ const found=[];
+ for(const item of base){
+  const failed=catalogueFields.filter(field=>filters[field]&&item[field]!==filters[field]);
+  if(!failed.length){found.push(item);for(const field of catalogueFields)if(item[field])facets[field].add(item[field]);}
+  else if(failed.length===1&&item[failed[0]])facets[failed[0]].add(item[failed[0]]);
+ }
+ const limit=32,last=Math.max(0,Math.ceil(found.length/limit)-1),page=Math.min(last,filters.page);
+ return {total:found.length,page,limit,facets:Object.fromEntries(catalogueFields.map(f=>[f,[...facets[f]]])),
+  rows:found.slice(page*limit,(page+1)*limit).map(x=>({...sales(c,x.row,today),collection:x.collection,category:x.category,productType:x.productType}))};
+}
 function install(app,{requireAuth,requireAdmin,pgPool,dataDir,production,getTerms=termsFromEnvironment,clock=dayNow}){
  const express=require('express');const route='/api/irsap-catalogue',local=path.join(dataDir,'irsap-tariff-private.gz');
  let last=null;
@@ -157,6 +184,18 @@ function install(app,{requireAuth,requireAdmin,pgPool,dataDir,production,getTerm
   if(!group)return res.status(404).json({error:'Collection introuvable.'});
   return res.json({rows:group.map(r=>sales(c,r,today))});
  }));
+ app.get(route+'/browse',guarded((req,res,c,today)=>{
+  const filters={q:'',collection:'',category:'',productType:'',finish:'',page:0};
+  for(const field of ['q',...catalogueFields])if(req.query[field]!==undefined){
+   if(typeof req.query[field]!=='string'||req.query[field].length>(field==='q'?160:94))return res.status(400).json({error:'Filtre IRSAP invalide.'});
+   filters[field]=req.query[field];
+  }
+  if(req.query.page!==undefined){
+   if(typeof req.query.page!=='string'||!/^\d{1,5}$/.test(req.query.page))return res.status(400).json({error:'Page IRSAP invalide.'});
+   filters.page=Number(req.query.page);
+  }
+  return res.json(browseCatalogue(c,filters,today));
+ }));
  app.get(route+'/quote',guarded((req,res,c,today)=>{
   if(!sku(req.query.reference))return res.status(400).json({error:'Référence invalide.'});
   const p=c.byRef.get(req.query.reference);
@@ -178,4 +217,4 @@ function install(app,{requireAuth,requireAdmin,pgPool,dataDir,production,getTerm
   }catch{return res.status(503).json({error:'Import non enregistré. Ancien tarif conservé.'});}
  });
 }
-module.exports={install,validate,active,sales,adminCosts,seedInitialCatalogue};
+module.exports={install,validate,active,sales,adminCosts,seedInitialCatalogue,browseCatalogue};
