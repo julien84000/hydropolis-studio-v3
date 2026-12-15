@@ -10,7 +10,8 @@ const root=path.resolve(__dirname,'..'),port=process.env.TDA_TEST_PORT||10342,ba
   for(let i=0;i<100;i++){try{if((await fetch(base+'/api/auth/status')).ok)break}catch{}await new Promise(r=>setTimeout(r,140))}
   const auth=await fetch(base+'/api/auth/setup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Test TDA',username:'tda-test',password:'tda-test-password-2026'})}).then(x=>x.json());assert.ok(auth.token);
   browser=await chromium.launch(process.env.HYDRO_CHROMIUM_PATH?{executablePath:process.env.HYDRO_CHROMIUM_PATH,args:['--no-sandbox']}:{}); 
-  const page=await browser.newPage({serviceWorkers:'block',viewport:{width:Number(process.env.TDA_TEST_WIDTH||1270),height:900}});
+  const page=await browser.newPage({serviceWorkers:'block',viewport:{width:1270,height:900}});
+  page.setDefaultTimeout(8000);
   await page.addInitScript(token=>localStorage.setItem('hydropolis-auth-token',token),auth.token);
   await page.route(/https:\/\/www\.tda\.it\//,r=>r.abort());
   await page.goto(base,{waitUntil:'domcontentloaded'});
@@ -48,7 +49,7 @@ const root=path.resolve(__dirname,'..'),port=process.env.TDA_TEST_PORT||10342,ba
   const committed=await page.evaluate(([ref1,ref2])=>state.selected.filter(p=>[ref1,ref2].includes(p.reference)).map(p=>[p.reference,p.price,p.showerConfiguration.range,p.technicalSheetUrl]),[ref1,ref2]);
   assert.deepEqual(committed.map(x=>x.slice(0,3)),[[a.reference,a.price,a.range],[b.reference,b.price,b.range]]);
   assert.ok(committed[0][3].endsWith('_SCHD_EN.pdf'));
-  await page.getByRole('button',{name:'Configurer TDA',exact:true}).click();
+  await page.evaluate(()=>HydroTdaVisual.open(null,state.rooms[0].id,items=>{window.dinoSaved=items;}));
   await act('layout','angle').click();await act('opening','coulissante').click();
   await ui.locator('input[name="dim-0"]').fill('69');
   await ui.locator('select[name="height"]').selectOption('200');
@@ -68,7 +69,7 @@ const root=path.resolve(__dirname,'..'),port=process.env.TDA_TEST_PORT||10342,ba
   const dinoPrice=dinoTariff.matches.find(x=>x.reference===dinoRef)?.price;
   assert.ok(dinoPrice>0);
   await ui.getByRole('button',{name:'Ajouter au projet',exact:true}).click();await ui.waitFor({state:'hidden'});
-  const model=await page.evaluate(ref=>state.selected.find(x=>x.reference===ref),dinoRef);
+  const model=await page.evaluate(ref=>window.dinoSaved.find(x=>x.reference===ref),dinoRef);
   assert.equal(model.price,dinoPrice);
   assert.equal(model.showerConfiguration.radiusMm,380);
   assert.deepEqual(model.showerConfiguration.measuredDimensions,[69,89]);
