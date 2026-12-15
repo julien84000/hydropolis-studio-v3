@@ -13,7 +13,7 @@ const read=(start,end)=>source.slice(source.indexOf(start),source.indexOf(end,so
    const CATALOG=[{manufacturer:'Samo',reference:'ABC'}];
    const $=s=>document.querySelector(s), $$=(s,p=document)=>[...p.querySelectorAll(s)],esc=x=>x;
    const updateDependentFilters=()=>{},syncBrandRail=()=>{},renderCatalog=()=>{window.selectedMaker=$('#manufacturerFilter').value};
-   new Function('CATALOG','$','$$','esc','updateDependentFilters','syncBrandRail','renderCatalog',values+rail+sidebar+
+   new Function('CATALOG','$','$$','esc','updateDependentFilters','syncBrandRail','renderCatalog','const cloud={token:""},irsapCatalogueAvailability={ready:false};'+values+rail+sidebar+
      "for(const maker of valuesFor('manufacturer')) document.querySelector('#manufacturerFilter').append(new Option(maker,maker)); renderBrandRail();updateCatalogSidebar();")(CATALOG,$,$$,esc,updateDependentFilters,syncBrandRail,renderCatalog);
   },{values:read('function valuesFor(','function catalogueFieldMatches('),rail:read('function renderBrandRail(','function syncBrandRail('),sidebar:read('function updateCatalogSidebar(','function initFilters(')});
   assert.match(await p.locator('#manufacturerList').innerText(),/Sanycces/);

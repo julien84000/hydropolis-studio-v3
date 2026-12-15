@@ -45,3 +45,7 @@ Dernier commit avant ce point : b600fb29cc5b3e74917d4c4b775ffba8e56001b3. Tête 
 ## Recette automatisée
 GitHub Actions Release validation avait échoué sur le test du rail IRSAP, qui attendait encore Configurateur et omettait fillSelect. node tests/irsap-catalogue-rail.cjs et node --check tests/cielo-irsap-normal-browser.cjs OK. Ajout du workflow de recette catalogue Chromium en lecture seule et du scénario toutes marques sur données IRSAP synthétiques. Aucun changement Render. Suite : contrôler les résultats GitHub Actions pour ce commit.
 Dernier commit avant ce point : 4616148ab7091a3623ff5e9236db100a912e2f9f. Tête actualisée par git rev-parse origin/feat/catalogue-listes-cielo-irsap.
+
+## Validation générale
+La recette catalogue 49513766969 est verte en 390 et 1440 px, avec le serveur Studio isolé (IRSAP témoin). npm test et npm run build ont réussi. L’ancienne simulation tests/sanycces-navigation-browser.cjs ne fournissait pas la session désormais requise par valuesFor. Session déconnectée ajoutée au contexte du test, node --check OK. Aucune action Render. Vérifier la suite de Release validation.
+Dernier commit avant ce point : ef8ab5a3cd4d100eaeac59269801d2ca2649a877. Tête actualisée par git rev-parse origin/feat/catalogue-listes-cielo-irsap.
