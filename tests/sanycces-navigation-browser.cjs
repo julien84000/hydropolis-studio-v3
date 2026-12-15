@@ -8,7 +8,7 @@ const read=(start,end)=>source.slice(source.indexOf(start),source.indexOf(end,so
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});
  try{
   const p=await browser.newPage();p.setDefaultTimeout(5000);
-  await p.setContent('<div id="brandRail"></div><select id="manufacturerFilter"><option value="">Tous</option></select><input id="searchInput"><select id="collectionFilter"></select><select id="categoryFilter"></select><select id="finishFilter"></select><div id="manufacturerList"></div><div id="manufacturerCount"></div>');
+  await p.setContent('<div id="brandRail"></div><select id="manufacturerFilter"><option value="">Tous</option></select><input id="searchInput"><select id="collectionFilter"></select><select id="categoryFilter"></select><select id="typeFilter"></select><select id="finishFilter"></select><div id="manufacturerList"></div><div id="manufacturerCount"></div>');
   await p.evaluate(({values,rail,sidebar})=>{
    const CATALOG=[{manufacturer:'Samo',reference:'ABC'}];
    const $=s=>document.querySelector(s), $$=(s,p=document)=>[...p.querySelectorAll(s)],esc=x=>x;

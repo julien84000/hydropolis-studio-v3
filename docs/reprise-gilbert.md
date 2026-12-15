@@ -49,3 +49,6 @@ Dernier commit avant ce point : 4616148ab7091a3623ff5e9236db100a912e2f9f. Tête 
 ## Validation générale
 La recette catalogue 49513766969 est verte en 390 et 1440 px, avec le serveur Studio isolé (IRSAP témoin). npm test et npm run build ont réussi. L’ancienne simulation tests/sanycces-navigation-browser.cjs ne fournissait pas la session désormais requise par valuesFor. Session déconnectée ajoutée au contexte du test, node --check OK. Aucune action Render. Vérifier la suite de Release validation.
 Dernier commit avant ce point : ef8ab5a3cd4d100eaeac59269801d2ca2649a877. Tête actualisée par git rev-parse origin/feat/catalogue-listes-cielo-irsap.
+
+Recette catalogue Chromium 390 et 1440 réussie (49514421751). Validation générale bloquée au clic Sanycces, sélecteur typeFilter absent du DOM de test. Ajout du sélecteur dans tests/sanycces-navigation-browser.cjs, node --check OK. Relancer la validation complète. Render inchangé.
+Dernier commit avant ce point : 0c056436d5b359f4dd97c7289a587acdb6034afb. Tête actualisée par git rev-parse origin/feat/catalogue-listes-cielo-irsap.
