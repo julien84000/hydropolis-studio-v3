@@ -103,7 +103,7 @@ test('Core dashboard/catalogue helpers remain present after V11.57 refactor',()=
 
 test('Sira retains the selected pigment and official URL after preview failure',async()=>{
   const vm=require('node:vm');
-  const tariff=require('../public/sira_tariff_2024.json');
+  const tariff=require('../public/sira_tariff_2027.json');
   const product=tariff.products.find(p=>p.collection==='Bench Collection');
   const controls=new Map();
   const element=key=>{
@@ -117,7 +117,7 @@ test('Sira retains the selected pigment and official URL after preview failure',
   let resolvePhoto,records;
   const photo=new Promise(resolve=>{resolvePhoto=resolve;});
   const url='https://siraconcrete.com/wp-content/uploads/2024/09/23-OASIS-OB-1200x1499.jpg';
-  const context=vm.createContext({URLSearchParams,AbortSignal,document:{createElement:()=>overlay,body:{appendChild(){}}},esc:String,euro:String,
+  const context=vm.createContext({cloud:{currentProjectId:'test'},roomById:id=>id==='room',URLSearchParams,AbortSignal,document:{createElement:()=>overlay,body:{appendChild(){}}},esc:String,euro:String,
     fetch:async url=>({ok:true,json:()=>url.includes('sira_tariff')?tariff:url.includes('sira_models')?{models:siraModels}:photo}),
     HydroOfficialMedia:{VERSION:1,allowed:()=>true},createSelectedProductRecord:p=>({...p}),commitSelectedRecords:r=>{records=r;}});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../public/sira-configurator.js'),'utf8')+'\nglobalThis.configurator=HydroSiraConfigurator;',context);

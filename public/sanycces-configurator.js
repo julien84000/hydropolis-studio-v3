@@ -168,7 +168,7 @@
     const exact=exactFinishPhoto(model,v.finish);
     const image=exact||safeLink(model.image,"drawings");
     const doc=(label)=>model.documents?.find(d=>d.label===label&&safeLink(d.href,"documents"))?.href||"";
-    const category={"Baignoires":"Bain","Vasques":"Lavabo","WC et bidets":"WC","Accessoires":"Accessoires"}[model.family]||null;
+    const category={"Baignoires":"Bain","Vasques":"Lavabo","WC et bidets":"WC","Accessoires":"Accessoires","Robinetterie":"Robinetterie","Parois de douche":"Douche","Receveurs de douche":"Douche"}[model.family]||null;
     if(!category)return null;
     const options=(v.options||[]).filter(x=>x!==v.finish);
     const title=[model.title,...options,v.finish].filter(Boolean).join(" · ");
@@ -181,11 +181,51 @@
       ...(technical?{technicalSheetUrl:technical,technicalSheetLabel:"Fiche technique fabricant du modèle"}:{}),
       ...(drawing?{drawingUrl:drawing,drawingType:/\.png$/i.test(drawing)?"image":"",drawingLabel:"Plan coté fabricant du modèle"}:{})};
   }
+  // Keep the manufacturer's main reference and each priced accessory separate.
+  function quoteBundle(models,id,ref,selection={}){
+    const variant=models.find(m=>m.id===id)?.variants?.find(v=>v.ref===ref);
+    const main=quoteRecord(models,id,ref);
+    if(!main||!variant)return null;
+    const records=[main];
+    if(variant.ral){
+      const shade=String(selection.shade||'').trim().toUpperCase();
+      if(!/^(RAL [0-9]{4}|NCS (?:S )?\d{4}-(?:N|[YRGB](?:\d{2}[YRGB])?))$/.test(shade))return null;
+      main.designation+=' · '+shade;main.finish+=' · '+shade;
+    }
+    function append(code){
+      const matches=models.filter(m=>m.variants?.some(v=>v.ref===code));
+      const child=matches.length===1&&quoteRecord(models,matches[0].id,code);
+      if(!child)return false;
+      records.push(child);return true;
+    }
+    if(variant.body){
+      if(!append(variant.body))return null;
+      records[1].sanyccesRequiredBody=true;
+    }
+    if(selection.accessory&&(!variant.accessory||!append(variant.accessory)))return null;
+    for(const [key,label] of [['reverseHT','Commande à gauche'],['cutHT','Découpe sur mesure · plan à fournir']]){
+      if(!selection[key])continue;
+      if(!(variant[key]>0))return null;
+      main.designation+=' · '+label+' (+'+variant[key]+' € HT)';
+      main.sanyccesVariant[key]=variant[key];
+      main.price+=variant[key];main.totalPrice=main.price;
+    }
+    return records;
+  }
+  function validBundle(models,records){
+    if(!Array.isArray(records)||records.length<2)return false;
+    const main=records[0],x=main.sanyccesVariant;
+    if(!x)return false;
+    const expected=quoteBundle(models,x.model,main.reference,{
+      reverseHT:!!x.reverseHT,accessory:records.some(r=>r.reference==='RAC00012SS')
+    });
+    return expected?.length===records.length&&expected.every((r,i)=>r.reference===records[i].reference&&r.price===records[i].price);
+  }
   function priceText(x) {
     const print=Number.isFinite(x.price)?x.price.toLocaleString("fr-FR",{style:"currency",currency:"EUR"})+" HT":"Tarif non vérifié";
     return [x.ref,x.finish,print].filter(Boolean).join(" · ");
   }
-  function renderChoices(card, product, requestQuote, canQuote, onFinish) {
+  function renderChoices(card, product, requestQuote, canQuote, onFinish,models) {
     const details=el("details"), summary=el("summary",product.choiceAxes?.length?"Configurer ce modèle":"Références et finitions du tarif");
     details.append(summary);
     if(!product.choiceAxes?.length) {
@@ -210,6 +250,8 @@
         select.onchange=()=>{selections[i]=select.value;selections.fill("",i+1);update();};
         return select;
       });
+      const extras=el("div"),values={};
+      row.after(extras);
       function update(){
         selects.forEach((select,i)=>{
           const available=matchingVariants(product.variants,selections.slice(0,i));
@@ -219,9 +261,32 @@
         });
         const rows=matchingVariants(product.variants,selections);
         const chosen=selections.every(Boolean)&&rows.length===1?rows[0]:null;
-        output.textContent=chosen?priceText(chosen):"Choisissez les options pour voir la référence.";
-        add.hidden=!chosen||!canQuote(product.id,chosen.ref);
-        add.onclick=chosen?()=>requestQuote(product.id,chosen.ref,add):null;
+        extras.replaceChildren();
+        for(const key of Object.keys(values))delete values[key];
+        function refreshPrice(){
+          const bundle=chosen&&quoteBundle(models,product.id,chosen.ref,values);
+          const total=bundle?.reduce((sum,x)=>sum+x.price,0);
+          output.textContent=!chosen?"Choisissez les options pour voir la référence.":!bundle?"Référence ou option à confirmer":
+            priceText(chosen)+bundle.slice(1).map(x=>" + "+x.reference+" · "+x.price+" € HT").join("")+
+            (total!==chosen.price?" — Total "+total.toLocaleString("fr-FR")+" € HT":"");
+          add.hidden=!bundle||!canQuote(product.id,chosen.ref);
+          add.onclick=bundle?()=>requestQuote(product.id,chosen.ref,add,values):null;
+        }
+        if(chosen){
+          for(const [key,label] of [['reverseHT','Commande à gauche'],['cutHT','Découpe sur mesure · joindre le plan'],['accessory','Raccord inox']]){
+            if(!chosen[key])continue;
+            const input=el("input"),wrap=el("label");input.type="checkbox";
+            input.onchange=()=>{values[key]=input.checked;refreshPrice()};
+            wrap.append(input,document.createTextNode(label+(key==="accessory"?" · "+chosen[key]:" + "+chosen[key]+" € HT")));
+            extras.append(wrap);
+          }
+          if(chosen.ral){
+            const input=el("input");input.placeholder="RAL 1234 ou NCS S 0500-N";
+            input.setAttribute("aria-label","Couleur Colormateria");
+            input.oninput=()=>{values.shade=input.value;refreshPrice()};extras.append(input);
+          }
+        }
+        refreshPrice();
         swatches?.select(chosen?.finish);
         onFinish?.(chosen?.finish);
       }
@@ -256,6 +321,7 @@
       model.finishMedia={...model.finishMedia,...verified};
     }
   }
+  let loadedModels;
   function load() {
     if (!source) source=fetch("/sanycces-catalogue.json").then(r=>{if(!r.ok)throw Error("catalogue");return r.json();}).catch(error=>{source=null;throw error;});
     return source;
@@ -280,10 +346,11 @@
     d.addEventListener("close",()=>d.remove(),{once:true});document.body.append(d);d.showModal();
     try {
       const [{models},tapGroups,finishMedia]=await Promise.all([load(),loadTapGroups(),loadFinishMedia()]); if(!d.isConnected)return;
-      applyFinishMedia(models,finishMedia);
+      applyFinishMedia(models,finishMedia);loadedModels=models;
       const canQuote=(id,ref)=>typeof onAdd==="function"&&!!quoteRecord(models,id,ref);
-      async function requestQuote(id,ref,btn){
-        const record=quoteRecord(models,id,ref);
+      async function requestQuote(id,ref,btn,values){
+        const bundle=quoteBundle(models,id,ref,values);
+        const record=bundle?.length===1?bundle[0]:bundle;
         if(!record||typeof onAdd!=="function")return;
         btn.disabled=true;
         try {
@@ -429,7 +496,7 @@
           }).catch(()=>{
             if(host.isConnected)host.replaceChildren(el("p","Options illustrées indisponibles. Fermez puis rouvrez le configurateur."));
           });
-        } else if(r.variants?.length){ renderChoices(info,r,requestQuote,canQuote,showFinishPhoto);info.querySelector("details").open=true; }
+        } else if(r.variants?.length){ renderChoices(info,r,requestQuote,canQuote,showFinishPhoto,models);info.querySelector("details").open=true; }
         else{
           const hasPhotos=(r.finishes||[]).some(finish=>exactFinishPhoto(r,finish));
           let palette;
@@ -469,7 +536,7 @@
       chooseFamily(-1);close.focus({preventScroll:true});
     } catch { status.textContent="Le catalogue Sanycces n’a pas pu être chargé. Fermez puis rouvrez le configurateur."; }
   }
-  const api={open,filter,safeLink,matchingVariants,quoteRecord};
+  const api={open,filter,safeLink,matchingVariants,quoteRecord,quoteBundle,validBundle,validateSelection:records=>!!loadedModels&&validBundle(loadedModels,records)};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   if(root)root.SanyccesConfigurator=api;
 })(typeof window==="undefined"?null:window);
