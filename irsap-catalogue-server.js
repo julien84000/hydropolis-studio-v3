@@ -85,9 +85,42 @@ function termsFromEnvironment(env=process.env){
  const [discountBasisPoints,francoNetCents,portCents]=vars.map(Number);
  return {discountBasisPoints,francoNetCents,portCents};
 }
+// Initial hosted activation only. No new endpoint and no payload in source control.
+async function seedInitialCatalogue(pgPool,env=process.env){
+ const digest=env.IRSAP_SEED_2027_SHA256;
+ if(!digest)return {status:'disabled'};
+ if(!pgPool||!/^[a-f0-9]{64}$/.test(digest))throw Error('invalid-environment');
+ let rows;
+ try{rows=(await pgPool.query('SELECT 1 FROM '+TABLE+' WHERE singleton=true')).rows;}
+ catch(e){if(!['42P01','3F000'].includes(e?.code))throw e;}
+ if(rows?.length)return {status:'already-installed'};
+ const keys=Object.keys(env).filter(k=>/^IRSAP_SEED_2027_\d{2}$/.test(k)).sort();
+ if(keys.length!==28||keys.some((k,i)=>k!==('IRSAP_SEED_2027_'+String(i).padStart(2,'0'))))throw Error('invalid-sequence');
+ const encoded=keys.map(k=>env[k]).join('');
+ if(encoded.length!==665544||crypto.createHash('sha256').update(encoded).digest('hex')!==digest)throw Error('invalid-digest');
+ const fn=require('node:util').promisify;
+ const raw=await fn(zlib.brotliDecompress)(Buffer.from(encoded,'base64'),{maxOutputLength:MAX_JSON});
+ const gzip=await fn(zlib.gzip)(raw,{level:6});
+ const c=validate(gzip);
+ if(c.byRef.size!==47629||c.byGroup.size!==34||c.manufacturerEffective!=='2027-01-04'||c.studioEffective!=='2026-12-14')throw Error('invalid-catalogue');
+ const client=await pgPool.connect();
+ try{
+  await client.query('BEGIN');
+  await client.query('SELECT pg_advisory_xact_lock($1)',[20270104]);
+  await client.query(schemaSql);
+  const added=await client.query('INSERT INTO '+TABLE+' (singleton,payload,imported_by) VALUES(true,$1,$2) ON CONFLICT(singleton) DO NOTHING',[gzip,'render-deployment']);
+  await client.query('COMMIT');
+  return added.rowCount===1?{status:'installed',count:c.byRef.size,groups:c.byGroup.size}:{status:'already-installed'};
+ }catch(e){try{await client.query('ROLLBACK');}catch{}throw e;}finally{client.release();}
+}
 function install(app,{requireAuth,requireAdmin,pgPool,dataDir,production,getTerms=termsFromEnvironment,clock=dayNow}){
  const express=require('express');const route='/api/irsap-catalogue',local=path.join(dataDir,'irsap-tariff-private.gz');
  let last=null;
+ if(production&&process.env.IRSAP_SEED_2027_SHA256){
+  void seedInitialCatalogue(pgPool).then(result=>{
+   console.info('[irsap-seed]',result.status,result.count??'',result.groups??'');
+  }).catch(()=>{console.error('[irsap-seed] failed');});
+ }
  const noStore=(req,res,next)=>{res.set({'Cache-Control':'private, no-store, max-age=0','Pragma':'no-cache','Surrogate-Control':'no-store','Vary':'Authorization'});next();};
  app.use(route,noStore,requireAuth);
  async function load(){
@@ -145,4 +178,4 @@ function install(app,{requireAuth,requireAdmin,pgPool,dataDir,production,getTerm
   }catch{return res.status(503).json({error:'Import non enregistré. Ancien tarif conservé.'});}
  });
 }
-module.exports={install,validate,active,sales,adminCosts};
+module.exports={install,validate,active,sales,adminCosts,seedInitialCatalogue};
