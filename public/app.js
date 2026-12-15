@@ -1863,7 +1863,7 @@ function fillSelect(id,values,keepValue=true){
 }
 function valuesFor(key,manufacturer=""){
  const values=[...new Set(CATALOG.filter(p=>!manufacturer||p.manufacturer===manufacturer).map(p=>p[key]).filter(Boolean))];
- if(key==="manufacturer"&&!manufacturer&&!values.includes("Sanycces"))values.push("Sanycces");
+ if(key==="manufacturer"&&!manufacturer)for(const maker of ["Sanycces","Ceramica Cielo"])if(!values.includes(maker))values.push(maker);
  return values;
 }
 function catalogueFieldMatches(p,key,value){
@@ -1904,8 +1904,8 @@ function renderBrandRail(){
   const current=$("#manufacturerFilter")?.value||"";
   const makers=valuesFor("manufacturer")
     .sort((a,b)=>String(a).localeCompare(String(b),"fr",{sensitivity:"base"}));
-  host.innerHTML=["",...makers].map(m=>`<button type="button" class="brand-chip ${m===current?"active":""}" data-maker="${esc(m)}">${esc(m||"Toutes les marques")}<small>${m==="Sanycces"?"Configurateur":(m?CATALOG.filter(p=>p.manufacturer===m).length:CATALOG.length).toLocaleString("fr-FR")}</small></button>`).join("");
-  $$(".brand-chip",host).forEach(btn=>btn.onclick=()=>{
+  host.innerHTML=["",...makers].map(m=>`<button type="button" class="brand-chip ${m===current?"active":""}" data-maker="${esc(m)}">${esc(m||"Toutes les marques")}<small>${["Sanycces","Ceramica Cielo"].includes(m)?"Configurateur":(m?CATALOG.filter(p=>p.manufacturer===m).length:CATALOG.length).toLocaleString("fr-FR")}</small></button>`).join("");
+  $(".brand-chip",host).forEach(btn=>btn.onclick=()=>{
     const maker=btn.dataset.maker||"";
     $("#searchInput").value="";
     $("#manufacturerFilter").value=maker;
@@ -2317,6 +2317,10 @@ function renderCatalog(){
    const zero42Launcher=zero42Active?`<section class="galassia-launcher"><div><span class="eyebrow">41ZERO42 · CONFIGURATEUR VISUEL</span><h3>Explorer les collections 41zero42</h3><p>31 collections photographiées · formats, décors et conditionnement · tarif janvier 2027.</p></div><button type="button" class="zero42-open">Voir les collections</button></section>`:"";
    const sanyccesActive=fs.manufacturer==="Sanycces"||(!fs.manufacturer&&/^sanycces\b/i.test(String(q).trim()));
    if(sanyccesActive&&count)count.textContent="Catalogue fabricant Sanycces";
+   const cieloActive=fs.manufacturer==="Ceramica Cielo"||(!fs.manufacturer&&/^(?:ceramica\s+)?cielo\b/i.test(String(q).trim()));
+   if(cieloActive&&count)count.textContent="Catalogue fabricant Ceramica Cielo";
+   const cieloLauncher=cieloActive?'<section class="galassia-launcher"><div><span class="eyebrow">CERAMICA CIELO · CATALOGUE VISUEL</span><h3>Explorer les collections Cielo</h3><p>Par collection ou type de produit.</p></div><button type="button" class="cielo-open">Configurer Cielo</button></section>':"";
+
    const sanyccesLauncher=sanyccesActive?`<section class="galassia-launcher"><div><span class="eyebrow">SANYCCES · CONFIGURATEUR VISUEL</span><h3>Explorer les modèles Sanycces</h3><p>Par famille ou par collection · visuels, fiches et tarifs HT vérifiés.</p></div><button type="button" class="sanycces-open">Configurer Sanycces</button></section>`:"";
    const clouLauncher=(fs.manufacturer==='Clou'||(!fs.manufacturer&&/^clou\b/i.test(String(q).trim())))?'<section class="galassia-launcher"><div><span class="eyebrow">CLOU · TARIF 2027</span><h3>Explorer les familles Clou</h3></div><button type="button" class="clou-open">Configurer Clou</button></section>':"";
    const carrodrainLauncher=(/^Carrodrain$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^carrodrain\b/i.test(String(q).trim())))?`<section class="galassia-launcher"><div><span class="eyebrow">CARRODRAIN · CONFIGURATEUR</span><h3>Choisir un caniveau Carrodrain</h3><p>Famille → modèle → LOW/PRO → longueur → finition. Le corps et le siphon sont inclus dans le kit.</p></div><button type="button" class="carrodrain-open">Configurer Carrodrain</button></section>`:"";
@@ -2353,7 +2357,16 @@ function renderCatalog(){
      '<div><span class="eyebrow">RECOR · CATALOGUE 2026</span><h3>Configurer les baignoires Recor</h3>'+
      '<p>Famille → modèle → dimensions → pieds → couleur RAL ou matière → vidage. Photos et plans techniques officiels.</p></div>'+
      '<button class="btn primary recor-explorer-open" type="button">Explorer les collections Recor</button></section>':'';
-   results.innerHTML=sanyccesLauncher+clouLauncher+samoLauncher+carrodrainLauncher+fioraneseLauncher+wowLauncher+marazziLauncher+florimLauncher+zero42Launcher+treemmeLauncher+recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+alpiLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||(sanyccesActive?"":`<div class="empty">Aucun résultat.</div>`));
+   results.innerHTML=cieloLauncher+sanyccesLauncher+clouLauncher+samoLauncher+carrodrainLauncher+fioraneseLauncher+wowLauncher+marazziLauncher+florimLauncher+zero42Launcher+treemmeLauncher+recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+alpiLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||((sanyccesActive||cieloActive)?"":`<div class="empty">Aucun résultat.</div>`));
+   results.querySelector(".cielo-open")?.addEventListener("click",async ev=>{
+     const btn=ev.currentTarget,room=roomById(normalizedRoomId($("#targetRoom")?.value||"")),projectId=cloud.currentProjectId;
+     const app=window.HydroCieloConfigurator;
+     if(!app?.openStudio){toast("Configurateur Cielo indisponible.");return;}
+     btn.disabled=true;
+     try{await app.openStudio({onAdd:room?chosen=>addCieloToProject(chosen,room.id,projectId):undefined});}
+     catch(e){toast(e?.message||"Configurateur Cielo indisponible.");}
+     finally{btn.disabled=false;}
+   });
    results.querySelector(".sanycces-open")?.addEventListener("click",()=>{
      const room=roomById($("#targetRoom")?.value)||state.rooms[0];
      const projectId=cloud.currentProjectId;
@@ -2788,7 +2801,7 @@ function commitSelectedRecords(records,{showProject=false}={}){
     const isRitmonio=/^Ritmonio$/i.test(item.manufacturer||"");
     // A grouped Sbordoni result already owns its exact catalogue composition image.
     // Do not replace it with a generic manufacturer lookup.
-    if(item.configuratorType!=="tda-2026-tariff" && item.manufacturer!=="41zero42" && item.configuratorType!=="florim-2027" && item.configuratorType!=="marazzi-2027" && item.configuratorType!=="wowdesign-2026" && !item.recorConfiguration && !item.lefroyGuidedConfiguration && !item.lefroyGuidedChild && !item.lefroyOfficialTapImage && !item.sbordoniGrouped && !item.sbordoniWCConfiguration && !item.sbordoniWCConfigurationAccessory && !(item.siraConfiguration && item.image) && item.manufacturer!=="Whitebirk" && item.manufacturer!=="Sanycces" && item.manufacturer!=="Galassia" && !(item.manufacturer==="Vismaravetro" && item.image && item.imageFinishMatch==="collection-only") && !(item.manufacturer==="Hidrobox" && item.hidroboxConfiguration?.officialConfiguratorImage))enqueueSelectedImageSearch(item);
+    if(item.configuratorType!=="tda-2026-tariff" && item.manufacturer!=="41zero42" && item.configuratorType!=="florim-2027" && item.configuratorType!=="marazzi-2027" && item.configuratorType!=="wowdesign-2026" && !item.recorConfiguration && !item.lefroyGuidedConfiguration && !item.lefroyGuidedChild && !item.lefroyOfficialTapImage && !item.sbordoniGrouped && !item.sbordoniWCConfiguration && !item.sbordoniWCConfigurationAccessory && !(item.siraConfiguration && item.image) && item.manufacturer!=="Whitebirk" && item.manufacturer!=="Sanycces" && item.manufacturer!=="Ceramica Cielo" && item.manufacturer!=="Galassia" && !(item.manufacturer==="Vismaravetro" && item.image && item.imageFinishMatch==="collection-only") && !(item.manufacturer==="Hidrobox" && item.hidroboxConfiguration?.officialConfiguratorImage))enqueueSelectedImageSearch(item);
     if(isRitmonio && !item.technicalSheetUrl){
       fetchRitmonioDocuments(item).then(docs=>{
         if(docs?.technicalSheet?.url){saveState();renderRooms();}
@@ -3225,6 +3238,24 @@ function addNaxaniConfigured(p,roomId){
  }
  commitSelectedRecords(records,{showProject:true});
  return main.id;
+}
+
+function addCieloToProject(p,roomId,projectId){
+  if(cloud.loadingProject||cloud.currentProjectId!==projectId)throw Error("Le projet a changé. Rouvre Cielo depuis la bonne pièce.");
+  if(!roomById(roomId))throw Error("La pièce n’est plus disponible.");
+  if(p?.manufacturer!=="Ceramica Cielo"||p.configuratorType!=="cielo-2025"||p.pricingStatus!=="verified"||
+    !Number.isFinite(p.price)||p.price<=0||p.totalPrice!==p.price||p.quantity!==1)throw Error("Tarif HT Cielo non vérifié.");
+  const row=createSelectedProductRecord(p,roomId);
+  if(!row)throw Error("Impossible d’ajouter cet article Cielo.");
+  const src=p.image||"";
+  row.image=row.pdfImage=src;
+  row.images=row.pdfImages=src?[src]:[];
+  row.remoteImageUrl="";row.remoteImages=[];
+  row.imageFinishMatch=p.imageFinishMatch;row.imageSource=row.imageStatus=p.imageSource;
+  row.technicalSheetUrl=p.technicalSheetUrl||"";row.technicalSheetLabel=p.technicalSheetLabel||"";
+  const ids=commitSelectedRecords([row],{showProject:true});
+  if(ids.length===1)toast("Cielo "+row.reference+" ajouté au projet.");
+  return ids[0]||null;
 }
 
 function addSanyccesToProject(p,roomId,projectId){

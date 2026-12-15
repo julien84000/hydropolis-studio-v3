@@ -1,0 +1,22 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),zlib=require('node:zlib');
+const api=require('../public/cielo-configurator');
+const photos=require('../public/cielo-pdf-model-photos.json');
+const book=JSON.parse(zlib.gunzipSync(fs.readFileSync(require.resolve('../public/cielo-public-prices.json.gz'))));
+const supplement=require('../public/cielo-model-codes-extra.json');
+const d=api.joinPrices(api.visualSeed(require('../public/cielo-evidence-seed'),require('../public/cielo-cards-by-type'),supplement),book,photos);
+assert.equal(d.rows.reduce((n,x)=>n+x.tariffs.length,0),10416);
+const model=d.rows.find(x=>x.refs.includes('SHCOLAT40'));
+const item=model.tariffs.find(t=>t.finishCode==='LN');
+const options={priceBasis:'HT',verifiedAddRefs:['SHCOLAT40|shui comfort'],onAdd(){}};
+const payload=api.quoteSelection(model,item,options);
+assert.equal(payload.price,725);
+assert.equal(payload.reference,'SHCOLAT40 LN');
+assert.equal(payload.technicalSheetUrl,'https://img.ceramicacielo.it/prodotti-pdf/SHCOLAT40.pdf');
+assert.equal(payload.imageFinishMatch,'model-only');
+assert.equal(api.quoteSelection(model,item,{...options,priceBasis:'TTC'}),null);
+assert.equal(api.quoteSelection(model,item,{...options,verifiedAddRefs:[]}),null);
+for(const x of photos){assert.equal(x.match,'model-only');assert.ok(fs.existsSync(__dirname+'/../public'+x.image));}
+const ambiguous=d.rows.find(p=>p.tariffs.some(x=>x.pricingStatus==='needs-review'));
+assert.equal(api.quoteSelection(ambiguous,ambiguous.tariffs.find(x=>x.pricingStatus==='needs-review'),options),null);
+console.log('Catalogue Cielo : photos modèle vérifiées et ajout HT contrôlé par référence.');

@@ -1,0 +1,3139 @@
+{
+  "scope": "Public manufacturer pages from the 18-subtype index, not an exhaustive audit of the historic price list. No price data. URL assets not byte- or finish-validated.",
+  "representativeExcluded": [
+    {
+      "page": 350,
+      "reason": "One overview for left/right, material and tap-hole layouts. Do not copy its gallery as exact configuration."
+    },
+    {
+      "page": 383,
+      "reason": "Multiple placements and drilling variants. One shared gallery is not variant-level proof."
+    },
+    {
+      "page": 138,
+      "reason": "Cabinet, bowl, top and frame are separate tariff codes; do not bind an assembly photo to each component."
+    },
+    {
+      "page": 232,
+      "reason": "Vendor card listed as Era, while BAECO is in Le Bacinelle in the 2025 tariff. Different aggregation basis, leave source PDF model proof in place."
+    },
+    {
+      "page": 325,
+      "reason": "Whole Doppio mirror setup and separate catalogue components share one technical source. Use standalone model page where available."
+    }
+  ],
+  "lateEdition": "Current website contains showroom and later-edition families that do not exactly join the supplied edition-2025 workbook. No automatic import/archival inference.",
+  "checkedPages": 112,
+  "strictReviewedPages": 74,
+  "additions": {
+    "newKeys": 28,
+    "tariffLines": 455,
+    "photos": 69,
+    "technicalDocs": 28,
+    "collections": {
+      "Otis": 4,
+      "Theo": 10,
+      "Mare": 3,
+      "Era": 3,
+      "Itaca": 1,
+      "Le Giare": 3,
+      "I Catini": 4
+    }
+  },
+  "evidence": [
+    {
+      "pageId": 343,
+      "collection": "Itaca",
+      "label": "Itaca oval washbasin",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/itaca+oval+washbasin/343",
+      "officialLiteralCodes": [
+        "ITLAO"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ITLAO.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "ITLAO",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 359,
+      "collection": "Otis",
+      "label": "Otis oval washbasin with one hole",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/otis+oval+washbasin+with+one+hole/359",
+      "officialLiteralCodes": [
+        "OTLS",
+        "OTLSSF"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/OTLS_OTLSSF_OTPLSX_OTPLDX.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "OTLS",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "OTLSSF",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "OTPLDX",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "OTPLSX",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "added"
+    },
+    {
+      "pageId": 284,
+      "collection": "Theo",
+      "label": "Round washbasin",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/round+washbasin/284",
+      "officialLiteralCodes": [
+        "THLAT"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/THLAT.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "THLAT",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "added"
+    },
+    {
+      "pageId": 285,
+      "collection": "Theo",
+      "label": "Oval washbasin",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/oval+washbasin/285",
+      "officialLiteralCodes": [
+        "THLAO"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/THLAO.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "THLAO",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "added"
+    },
+    {
+      "pageId": 232,
+      "collection": "Era",
+      "label": "ECO on top bowl Ø62",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/eco+on+top+bowl+%C3%9862/232",
+      "officialLiteralCodes": [
+        "BAECO"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/BAECO.pdf"
+      ],
+      "exactTariffCandidates": [],
+      "galleryCount": 2,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 233,
+      "collection": "Era",
+      "label": "ECO on top bowl Ø58",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/eco+on+top+bowl+%C3%9858/233",
+      "officialLiteralCodes": [
+        "BAECO58"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/BAECO58.pdf"
+      ],
+      "exactTariffCandidates": [],
+      "galleryCount": 2,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 234,
+      "collection": "Era",
+      "label": "ERA on top bowl Ø45",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/era+on+top+bowl+%C3%9845/234",
+      "officialLiteralCodes": [
+        "BAERA"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/BAERA.pdf"
+      ],
+      "exactTariffCandidates": [],
+      "galleryCount": 2,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 235,
+      "collection": "Era",
+      "label": "ERA Small on top bowl Ø40",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/era+small+on+top+bowl+%C3%9840/235",
+      "officialLiteralCodes": [
+        "BAERA40"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/BAERA40.pdf"
+      ],
+      "exactTariffCandidates": [],
+      "galleryCount": 2,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 236,
+      "collection": "Era",
+      "label": "HANDY on top washbasin",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/handy+on+top+washbasin/236",
+      "officialLiteralCodes": [
+        "HALAT45"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/HALAT45.pdf"
+      ],
+      "exactTariffCandidates": [],
+      "galleryCount": 2,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 268,
+      "collection": "Mare",
+      "label": "Mare Round washbasin 45",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/mare+round+washbasin+45/268",
+      "officialLiteralCodes": [
+        "MRLAT"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/MRLAT.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "MRLAT",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 269,
+      "collection": "Mare",
+      "label": "Mare oval washbasin 60",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/mare+oval+washbasin+60/269",
+      "officialLiteralCodes": [
+        "MRLAO"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/MRLAO.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "MRLAO",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 270,
+      "collection": "Mare",
+      "label": "Mare rectangular washbasin 60",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/mare+rectangular+washbasin+60/270",
+      "officialLiteralCodes": [
+        "MRLAR"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/MRLAR.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "MRLAR",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 271,
+      "collection": "Mare",
+      "label": "Mare Ovale 50 with one hole washbasin",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/mare+ovale+50+with+one+hole+washbasin/271",
+      "officialLiteralCodes": [
+        "MRLS50"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/MRLS50.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "MRLS50",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "added"
+    },
+    {
+      "pageId": 272,
+      "collection": "Mare",
+      "label": "Mare Ovale 60 with one hole washbasin",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/mare+ovale+60+with+one+hole+washbasin/272",
+      "officialLiteralCodes": [
+        "MRLS60"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/MRLS60.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "MRLS60",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "added"
+    },
+    {
+      "pageId": 273,
+      "collection": "Mare",
+      "label": "Mare Ovale 70 with one hole washbasin",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/mare+ovale+70+with+one+hole+washbasin/273",
+      "officialLiteralCodes": [
+        "MRLS70"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/MRLS70.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "MRLS70",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "added"
+    },
+    {
+      "pageId": 231,
+      "collection": "Era",
+      "label": "Wall-hung washbasin 45",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/wall-hung+washbasin+45/231",
+      "officialLiteralCodes": [
+        "ERLA45"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ERLA45-ERPL45.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "ERLA45",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ERPL45",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "added"
+    },
+    {
+      "pageId": 237,
+      "collection": "Era",
+      "label": "Wall-hung washbasin 48",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/wall-hung+washbasin+48/237",
+      "officialLiteralCodes": [
+        "ERLA48"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ERLA48-ERST48-ERPLST.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "ERLA48",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ERPLST",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ERST48",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "added"
+    },
+    {
+      "pageId": 238,
+      "collection": "Era",
+      "label": "Wall-hung washbasin 60",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/wall-hung+washbasin+60/238",
+      "officialLiteralCodes": [
+        "ERLA60DX",
+        "ERLA60SX"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ERLA60SX-ERLA60DX-ERST60-ERPL.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "ERLA60DX",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ERLA60SX",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ERST60",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 239,
+      "collection": "Era",
+      "label": "Wall-hung washbasin 80",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/wall-hung+washbasin+80/239",
+      "officialLiteralCodes": [
+        "ERLA80DX"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ERLA80SX-ERLA80DX-ERST80-ERPL.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "ERLA80DX",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ERLA80SX",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ERST80",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 240,
+      "collection": "Era",
+      "label": "Wall-hung washbasin 100",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/wall-hung+washbasin+100/240",
+      "officialLiteralCodes": [
+        "ERLA100DX"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ERLA100SX-ERLA100DX-ERST100-ERPL.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "ERLA100DX",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ERLA100SX",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ERST100",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 241,
+      "collection": "Era",
+      "label": "Wall-hung washbasin 120",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/wall-hung+washbasin+120/241",
+      "officialLiteralCodes": [
+        "ERLA120"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ERLA120-ERST120-ERPLST.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "ERLA120",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ERPLST",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ERST120",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "added"
+    },
+    {
+      "pageId": 344,
+      "collection": "Itaca",
+      "label": "Itaca pedestal washbasin",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/freestanding+washbasins/itaca+pedestal+washbasin/344",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ITLAO-ITCOLC-ITCOLP.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "ITLAO",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITCOLC",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITCOLP",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 4,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 345,
+      "collection": "Itaca",
+      "label": "Itaca round freestanding washbasin",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/freestanding+washbasins/itaca+round+freestanding+washbasin/345",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ITFREEC-ITFREEP.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "ITFREEP",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITFREEC",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 360,
+      "collection": "Otis",
+      "label": "Otis single-hole oval suspended washbasin with smooth column",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/freestanding+washbasins/otis+single-hole+oval+suspended+washbasin+with+smooth+column/360",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/OTLS_OTLSSF_OTCOL_OTPLSX_OTPLDX.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "OTLS",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "OTLSSF",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "OTCOL",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "OTPLDX",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "OTPLSX",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 361,
+      "collection": "Otis",
+      "label": "Otis single-hole oval suspended washbasin with twin column",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/freestanding+washbasins/otis+single-hole+oval+suspended+washbasin+with+twin+column/361",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/OTLS_OTLSSF_OTCOLD_OTPLSX_OTPLDX.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "OTLS",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "OTLSSF",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "OTCOLD",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "OTPLDX",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "OTPLSX",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 5,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 350,
+      "collection": "Itaca",
+      "label": "Itaca freestanding washbasin with floor-standing cabinet 90",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/itaca+freestanding+washbasin+with+floor-standing+cabinet+90/350",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ITMT90DXL-ITMT90DXE-ITMT90DXLSF-ITMT90DXESF-ITMT90SXL-ITMT90SXE-ITMT90SXLSF-ITMT90SXESF.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "ITMT90SXL",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMT90SXE",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMT90SXLSF",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMT90SXESF",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMT90DXL",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMT90DXE",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMT90DXLSF",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMT90DXESF",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 352,
+      "collection": "Itaca",
+      "label": "Itaca freestanding washbasin with floor-standing cabinet 128",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/itaca+freestanding+washbasin+with+floor-standing+cabinet+128/352",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ITMT128DXL-ITMT128DXE-ITMT128DXLSF-ITMT128DXESF-ITMT128SXL-ITMT128SXE-ITMT128SXLSF-ITMT128SXESF.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "ITMT128SXL",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMT128SXE",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMT128SXLSF",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMT128SXESF",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMT128DXL",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMT128DXE",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMT128DXLSF",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMT128DXESF",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 4,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 351,
+      "collection": "Itaca",
+      "label": "Itaca freestanding washbasin with suspended cabinet 90",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/itaca+freestanding+washbasin+with+suspended+cabinet+90/351",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ITMS90DXL-ITMS90DXE-ITMS90DXLSF-ITMS90DXESF-ITMS90SXL-ITMS90SXE-ITMS90SXLSF-ITMS90SXESF.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "ITMS90SXL",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMS90SXE",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMS90SXLSF",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMS90SXESF",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMS90DXL",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMS90DXE",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMS90DXLSF",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMS90DXESF",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 1,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 353,
+      "collection": "Itaca",
+      "label": "Itaca freestanding washbasin with suspended cabinet 128",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/itaca+freestanding+washbasin+with+suspended+cabinet+128/353",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ITMS128DXL-ITMS128DXE-ITMS128DXLSF-ITMS128DXESF-ITMS128SXL-ITMS128SXE-ITMS128SXLSF-ITMS128SXESF.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "ITMS128SXL",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMS128SXE",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMS128SXLSF",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMS128SXESF",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMS128DXL",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMS128DXE",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMS128DXLSF",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMS128DXESF",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 1,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 354,
+      "collection": "Itaca",
+      "label": "Itaca freestanding washbasin with central floor-standing cabinet",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/itaca+freestanding+washbasin+with+central+floor-standing+cabinet/354",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ITMTCL-ITMTCLSF.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "ITMTCL",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMTCLSF",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 1,
+      "classified": "added"
+    },
+    {
+      "pageId": 382,
+      "collection": "Itaca",
+      "label": "Itaca freestanding washbasin with symmetrical cabinet",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/itaca+freestanding+washbasin+with+symmetrical+cabinet/382",
+      "officialLiteralCodes": [
+        "ITMTSSXL",
+        "ITMTSSXE",
+        "ITMTSDXL",
+        "ITMTSDXE",
+        "ITMTSLSF",
+        "ITMTSESF"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ITMTSSXL-ITMTSDXL-ITMTSLSF-ITMTSSXE-ITMTSDXE-ITMTSESF.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "ITMTSSXL",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMTSSXE",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMTSDXL",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMTSDXE",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMTSLSF",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMTSESF",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 1,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 383,
+      "collection": "Itaca",
+      "label": "Floor module 40 for washbasin housing - left / tight",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/floor+module+40+for+washbasin+housing+-+left+%7C%7C+tight/383",
+      "officialLiteralCodes": [
+        "ITMTML40SXL",
+        "ITMTML40SXE",
+        "ITMTML40SXLSF",
+        "ITMTML40SXESF",
+        "ITMTML40DXL",
+        "ITMTML40DXE",
+        "ITMTML40DXLSF",
+        "ITMTML40DXESF"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ITMTML40SXL-ITMTML40SXLSF-ITMTML40SXE-ITMTML40SXESF-ITMTML40DXL-ITMTML40DXLSF-ITMTML40DXE-ITMTML40DXESF.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "ITMTML40SXL",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMTML40SXE",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMTML40SXLSF",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMTML40SXESF",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMTML40DXL",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMTML40DXE",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMTML40DXLSF",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMTML40DXESF",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 1,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 286,
+      "collection": "Theo",
+      "label": "Theo Mini",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/theo+mini/286",
+      "officialLiteralCodes": [
+        "LPLAT",
+        "LPLATSF",
+        "LPLAQ",
+        "LPLAQSF",
+        "LPLAO",
+        "LPLAOSF",
+        "LPLAR",
+        "LPLARSF",
+        "MILAT",
+        "MILAQ",
+        "THMF55",
+        "THPL55"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/THMF55.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "THMF55",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "THPL55",
+          "literal": true,
+          "inTechnicalName": false
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "added"
+    },
+    {
+      "pageId": 287,
+      "collection": "Theo",
+      "label": "Theo 70",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/theo+70/287",
+      "officialLiteralCodes": [
+        "THLAT",
+        "THMF70",
+        "THMF70SF",
+        "THPL70"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/THMF70.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "THLAT",
+          "literal": true,
+          "inTechnicalName": false
+        },
+        {
+          "ref": "THMF70",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "THMF70SF",
+          "literal": true,
+          "inTechnicalName": false
+        },
+        {
+          "ref": "THPL70",
+          "literal": true,
+          "inTechnicalName": false
+        }
+      ],
+      "galleryCount": 4,
+      "classified": "added"
+    },
+    {
+      "pageId": 288,
+      "collection": "Theo",
+      "label": "Theo 78",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/theo+78/288",
+      "officialLiteralCodes": [
+        "THLAT",
+        "THMF78",
+        "THMF78SF",
+        "THPL",
+        "THGA"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/THMF78.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "THGA",
+          "literal": true,
+          "inTechnicalName": false
+        },
+        {
+          "ref": "THLAT",
+          "literal": true,
+          "inTechnicalName": false
+        },
+        {
+          "ref": "THMF78",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "THMF78SF",
+          "literal": true,
+          "inTechnicalName": false
+        },
+        {
+          "ref": "THPL",
+          "literal": true,
+          "inTechnicalName": false
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "added"
+    },
+    {
+      "pageId": 289,
+      "collection": "Theo",
+      "label": "Theo 103",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/theo+103/289",
+      "officialLiteralCodes": [
+        "THLAT",
+        "THLAO",
+        "THMF103",
+        "THMF103SF",
+        "THPL",
+        "THGA"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/THMF103-THMF103SF.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "THGA",
+          "literal": true,
+          "inTechnicalName": false
+        },
+        {
+          "ref": "THLAO",
+          "literal": true,
+          "inTechnicalName": false
+        },
+        {
+          "ref": "THLAT",
+          "literal": true,
+          "inTechnicalName": false
+        },
+        {
+          "ref": "THMF103",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "THMF103SF",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "THPL",
+          "literal": true,
+          "inTechnicalName": false
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "added"
+    },
+    {
+      "pageId": 290,
+      "collection": "Theo",
+      "label": "Theo 175 with 4 doors and an open compartment",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/theo+175+with+4+doors+and+an+open+compartment/290",
+      "officialLiteralCodes": [
+        "THLAT",
+        "THLAO",
+        "THMF175A4X",
+        "THMF175A4XSF",
+        "THPL",
+        "THGA"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/THMF175A4-THMF175A4SF.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "THGA",
+          "literal": true,
+          "inTechnicalName": false
+        },
+        {
+          "ref": "THLAO",
+          "literal": true,
+          "inTechnicalName": false
+        },
+        {
+          "ref": "THLAT",
+          "literal": true,
+          "inTechnicalName": false
+        },
+        {
+          "ref": "THMF175A4",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "THMF175A4SF",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "THPL",
+          "literal": true,
+          "inTechnicalName": false
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "added"
+    },
+    {
+      "pageId": 291,
+      "collection": "Theo",
+      "label": "Theo 175 with 2 doors and 3 open compartments",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/theo+175+with+2+doors+and+3+open+compartments/291",
+      "officialLiteralCodes": [
+        "THLAT",
+        "THLAO",
+        "THMF175A2",
+        "THMF1752ASF",
+        "THPL",
+        "THGA"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/THMF175A2-THMF175A2SF.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "THGA",
+          "literal": true,
+          "inTechnicalName": false
+        },
+        {
+          "ref": "THLAO",
+          "literal": true,
+          "inTechnicalName": false
+        },
+        {
+          "ref": "THLAT",
+          "literal": true,
+          "inTechnicalName": false
+        },
+        {
+          "ref": "THMF175A2",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "THMF175A2SF",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "THPL",
+          "literal": true,
+          "inTechnicalName": false
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "added"
+    },
+    {
+      "pageId": 292,
+      "collection": "Theo",
+      "label": "Theo 175 with 2 doors and an open compartment",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/theo+175+with+2+doors+and+an+open+compartment/292",
+      "officialLiteralCodes": [
+        "THLAT",
+        "THLAO",
+        "THMF175C2",
+        "THMF175C2SF",
+        "THPL",
+        "THGA"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/THMF175C2-THMF175C2SF.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "THGA",
+          "literal": true,
+          "inTechnicalName": false
+        },
+        {
+          "ref": "THLAO",
+          "literal": true,
+          "inTechnicalName": false
+        },
+        {
+          "ref": "THLAT",
+          "literal": true,
+          "inTechnicalName": false
+        },
+        {
+          "ref": "THMF175C2",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "THMF175C2SF",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "THPL",
+          "literal": true,
+          "inTechnicalName": false
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "added"
+    },
+    {
+      "pageId": 346,
+      "collection": "Itaca",
+      "label": "Itaca floor-standing bidet",
+      "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/itaca+floor-standing+bidet/346",
+      "officialLiteralCodes": [
+        "ITBI"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ITBI.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "ITBI",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 347,
+      "collection": "Itaca",
+      "label": "Itaca floor-standing wc - rimless",
+      "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/itaca+floor-standing+wc+-+rimless/347",
+      "officialLiteralCodes": [
+        "ITVAK"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ITVAK.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "ITVAK",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 364,
+      "collection": "Otis",
+      "label": "Otis back to wall wc - rimless",
+      "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/otis+back+to+wall+wc+-+rimless/364",
+      "officialLiteralCodes": [
+        "OTVAK"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/OTVAK.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "OTVAK",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 4,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 365,
+      "collection": "Otis",
+      "label": "Otis back to wall bidet",
+      "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/otis+back+to+wall+bidet/365",
+      "officialLiteralCodes": [
+        "OTBI"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/OTBI.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "OTBI",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 4,
+      "classified": "added"
+    },
+    {
+      "pageId": 229,
+      "collection": "Era",
+      "label": "Back to wall one hole bidet",
+      "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/back+to+wall+one+hole+bidet/229",
+      "officialLiteralCodes": [
+        "ERBI"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ERBI.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "ERBI",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 228,
+      "collection": "Era",
+      "label": "Back to wall Wc Era - rimless",
+      "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/back+to+wall+wc+era+-+rimless/228",
+      "officialLiteralCodes": [
+        "ERVAK"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ERVAK.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "ERVAK",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 274,
+      "collection": "Mare",
+      "label": "Mare back to wall wc - rimless",
+      "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/mare+back+to+wall+wc+-++rimless/274",
+      "officialLiteralCodes": [
+        "MRVAK"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/MRVAK.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "MRVAK",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 275,
+      "collection": "Mare",
+      "label": "Mare back to wall bidet",
+      "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/mare+back+to+wall+bidet/275",
+      "officialLiteralCodes": [
+        "MRBI"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/MRBI.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "MRBI",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 348,
+      "collection": "Itaca",
+      "label": "Itaca wall-hung bidet",
+      "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/itaca+wall-hung+bidet/348",
+      "officialLiteralCodes": [
+        "ITBS"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ITBS.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "ITBS",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 349,
+      "collection": "Itaca",
+      "label": "Itaca wall-hung - rimless",
+      "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/itaca+wall-hung+-+rimless/349",
+      "officialLiteralCodes": [
+        "ITVSK"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ITVSK.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "ITVSK",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 362,
+      "collection": "Otis",
+      "label": "Otis wall-hung - rimless",
+      "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/otis+wall-hung+-+rimless/362",
+      "officialLiteralCodes": [
+        "OTVSK"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/OTVSK.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "OTVSK",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 4,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 363,
+      "collection": "Otis",
+      "label": "Otis wall-hung bidet",
+      "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/otis+wall-hung+bidet/363",
+      "officialLiteralCodes": [
+        "OTBS"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/OTBS.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "OTBS",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 227,
+      "collection": "Era",
+      "label": "Wall-hung wc - rimless",
+      "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/wall-hung+wc+-+rimless/227",
+      "officialLiteralCodes": [
+        "ERVSK"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ERVSK.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "ERVSK",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 5,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 230,
+      "collection": "Era",
+      "label": "Wall-hung Era one hole bidet",
+      "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/wall-hung+era+one+hole+bidet/230",
+      "officialLiteralCodes": [
+        "ERBS"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ERBS.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "ERBS",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 4,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 276,
+      "collection": "Mare",
+      "label": "Mare wall-hung - rimless",
+      "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/mare+wall-hung+-+rimless/276",
+      "officialLiteralCodes": [
+        "MRVSK"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/MRVSK.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "MRVSK",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 277,
+      "collection": "Mare",
+      "label": "Mare wall-hung bidet",
+      "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/mare+wall-hung+bidet/277",
+      "officialLiteralCodes": [
+        "MRBS"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/MRBS.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "MRBS",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 244,
+      "collection": "Era",
+      "label": "Wall-hung Era urinal",
+      "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall-hung+urinals/wall-hung+era+urinal/244",
+      "officialLiteralCodes": [
+        "EROR"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/EROR.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "EROR",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 325,
+      "collection": "Theo",
+      "label": "Theo Doppio mirror",
+      "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/theo+doppio+mirror/325",
+      "officialLiteralCodes": [
+        "THSPDX"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/THSPCC.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "THSPCC",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "THSPDX",
+          "literal": true,
+          "inTechnicalName": false
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 311,
+      "collection": "Theo",
+      "label": "Theo right mirror",
+      "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/theo+right+mirror/311",
+      "officialLiteralCodes": [
+        "THSPDX"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/THSPDX.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "THSPDX",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 312,
+      "collection": "Theo",
+      "label": "Theo left mirror",
+      "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/theo+left+mirror/312",
+      "officialLiteralCodes": [
+        "THSPSX"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/THSPSX.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "THSPSX",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 313,
+      "collection": "Theo",
+      "label": "Theo rectangular mirror",
+      "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/theo+rectangular+mirror/313",
+      "officialLiteralCodes": [
+        "THSPR"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/THSPR.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "THSPR",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 310,
+      "collection": "Theo",
+      "label": "Mirror Theo 60",
+      "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/mirror+theo+60/310",
+      "officialLiteralCodes": [
+        "THSPT60"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/THSPT60.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "THSPT60",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "added"
+    },
+    {
+      "pageId": 355,
+      "collection": "Itaca",
+      "label": "Fitting for Itaca oval washbasin",
+      "url": "https://www.ceramicacielo.it/en/products/furnishings/towel+rails+and+accessories/fitting+for+itaca+oval+washbasin/355",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ITMLDX-ITMLDXSF-ITMLSX-ITMLSXSF.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "ITMLDX",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMLDXSF",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMLSX",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMLSXSF",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 1,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 356,
+      "collection": "Itaca",
+      "label": "Integrated fitting for Itaca floor-standing WC and bidet",
+      "url": "https://www.ceramicacielo.it/en/products/furnishings/towel+rails+and+accessories/integrated+fitting+for+itaca+floor-standing+wc+and+bidet/356",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ITMBWDX-ITMBWDXSF-ITMBWSX-ITMBSXSF.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "ITMBWDX",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMBWDXSF",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMBWSX",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMBSXSF",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 1,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 357,
+      "collection": "Itaca",
+      "label": "Fitting for Itaca floorstanding WC, with toilet roll holder",
+      "url": "https://www.ceramicacielo.it/en/products/furnishings/towel+rails+and+accessories/fitting+for+itaca+floorstanding+wc%2C+with+toilet+roll+holder/357",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ITMWSX-ITMWDX.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "ITMWDX",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMWSX",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 1,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 358,
+      "collection": "Itaca",
+      "label": "Fitting for Itaca floor-standing bidet, with tap hole and housing for dispenser",
+      "url": "https://www.ceramicacielo.it/en/products/furnishings/towel+rails+and+accessories/fitting+for+itaca+floor-standing+bidet%2C+with+tap+hole+and+housing+for+dispenser/358",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ITMBSX-ITMBSXSF-ITMBDX-ITMBDXSF.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "ITMBDX",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMBDXSF",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMBSX",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "ITMBSXSF",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 1,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 366,
+      "collection": "Otis",
+      "label": "Semicircular shelf",
+      "url": "https://www.ceramicacielo.it/en/products/furnishings/towel+rails+and+accessories/semicircular+shelf/366",
+      "officialLiteralCodes": [
+        "OTMS",
+        "OTMSE"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/OTMS_OTMSE.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "OTMS",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "OTMSE",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 1,
+      "classified": "added"
+    },
+    {
+      "pageId": 367,
+      "collection": "Otis",
+      "label": "Round shelf",
+      "url": "https://www.ceramicacielo.it/en/products/furnishings/towel+rails+and+accessories/round+shelf/367",
+      "officialLiteralCodes": [
+        "OTMT",
+        "OTMTE"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/OTMT_OTMTE.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "OTMT",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "OTMTE",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "added"
+    },
+    {
+      "pageId": 265,
+      "collection": "I Catini",
+      "label": "Round on top bowl Catino 45",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/round+on+top+bowl+catino+45/265",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/CALAT45.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "CALAT45",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 264,
+      "collection": "I Catini",
+      "label": "Oval on top bowl Catino 55",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/oval+on+top+bowl+catino+55/264",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/CALAO55.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "CALAO55",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 266,
+      "collection": "I Catini",
+      "label": "Oval on top bowl Catino 65",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/oval+on+top+bowl+catino+65/266",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/CALAO65.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "CALAO65",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 293,
+      "collection": "Les Petites",
+      "label": "Round washbasin with one hole",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/round+washbasin+with+one+hole/293",
+      "officialLiteralCodes": [
+        "LPLAT",
+        "LPLATSF"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/LPLAT.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "LPLAT",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "LPLATSF",
+          "literal": true,
+          "inTechnicalName": false
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 324,
+      "collection": "Les Petites",
+      "label": "Tino Mini on top bowl",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/tino+mini+on+top+bowl/324",
+      "officialLiteralCodes": [
+        "BATO30"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/BATO30.pdf"
+      ],
+      "exactTariffCandidates": [],
+      "galleryCount": 3,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 294,
+      "collection": "Les Petites",
+      "label": "Square washbasin with one hole",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/square+washbasin+with+one+hole/294",
+      "officialLiteralCodes": [
+        "LPLAQ",
+        "LPLAQSF"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/LPLAQ.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "LPLAQ",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "LPLAQSF",
+          "literal": true,
+          "inTechnicalName": false
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 295,
+      "collection": "Les Petites",
+      "label": "Oval washbasin with one hole",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/oval+washbasin+with+one+hole/295",
+      "officialLiteralCodes": [
+        "LPLAO",
+        "LPLAOSF"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/LPLAO-LPLAOSF.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "LPLAO",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "LPLAOSF",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 296,
+      "collection": "Les Petites",
+      "label": "Rectangular washbasin with one hole",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/rectangular+washbasin+with+one+hole/296",
+      "officialLiteralCodes": [
+        "LPLAR",
+        "LPLARSF"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/LPLAR-LPLARSF.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "LPLAR",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "LPLARSF",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 297,
+      "collection": "Les Petites",
+      "label": "Square 35 washbasin with one hole",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/square+35+washbasin+with+one+hole/297",
+      "officialLiteralCodes": [
+        "LPLAQ35",
+        "LPLAQ35SF"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/LPLAQ35-LPLAQ35SF.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "LPLAQ35",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "LPLAQ35SF",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 298,
+      "collection": "Les Petites",
+      "label": "Oval 46 washbasin with one hole",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/oval+46+washbasin+with+one+hole/298",
+      "officialLiteralCodes": [
+        "LPLAO46",
+        "LPLAO46SF"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/LPLAO46-LPLAO46SF.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "LPLAO46",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "LPLAO46SF",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 299,
+      "collection": "Les Petites",
+      "label": "Oval 60 washbasin with one hole",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/oval+60+washbasin+with+one+hole/299",
+      "officialLiteralCodes": [
+        "LPLAO60",
+        "LPLAO60SF"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/LPLAO60-LPLAO60SF.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "LPLAO60",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "LPLAO60SF",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 8,
+      "collection": "Le Giare",
+      "label": "On top washbasin 60",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/on+top+washbasin+60/8",
+      "officialLiteralCodes": [
+        "LGLA60"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/LGLA60.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "LGLA60",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 5,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 9,
+      "collection": "Le Giare",
+      "label": "Wall-hung washbasin 70",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/wall-hung+washbasin+70/9",
+      "officialLiteralCodes": [
+        "LGLS70",
+        "LGLS70SF",
+        "LGLS70TR",
+        "LGLS70TRSF"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/LGLS70.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "LGLS70",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "LGLS70SF",
+          "literal": true,
+          "inTechnicalName": false
+        },
+        {
+          "ref": "LGLS70TR",
+          "literal": true,
+          "inTechnicalName": false
+        },
+        {
+          "ref": "LGLS70TRSF",
+          "literal": true,
+          "inTechnicalName": false
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "added"
+    },
+    {
+      "pageId": 10,
+      "collection": "Le Giare",
+      "label": "Wall-hung washbasin 56",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/wall-hung+washbasin+56/10",
+      "officialLiteralCodes": [
+        "LGLS56",
+        "LGLS56SF",
+        "LGLS56TR",
+        "LGLS56TRSF"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/LGLS56.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "LGLS56",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "LGLS56TR",
+          "literal": true,
+          "inTechnicalName": false
+        },
+        {
+          "ref": "LGLS56SF",
+          "literal": true,
+          "inTechnicalName": false
+        },
+        {
+          "ref": "LGLS56TRSF",
+          "literal": true,
+          "inTechnicalName": false
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "added"
+    },
+    {
+      "pageId": 7,
+      "collection": "Le Giare",
+      "label": "Freestanding washbasin",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/freestanding+washbasins/freestanding+washbasin/7",
+      "officialLiteralCodes": [
+        "LGFREE"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/LGFREE.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "LGFREE",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "added"
+    },
+    {
+      "pageId": 307,
+      "collection": "I Catini",
+      "label": "Tiberio",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/tiberio/307",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/TIBERIO.pdf"
+      ],
+      "exactTariffCandidates": [],
+      "galleryCount": 5,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 419,
+      "collection": "I Catini",
+      "label": "Catino Rettangolare 80",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/catino+rettangolare+80/419",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/CALAR80_CALAR80SF_CASTR80_CAPIR80L_CAPIR80E_CAPIR80M_CACR80L_CACR80E.pdf"
+      ],
+      "exactTariffCandidates": [],
+      "galleryCount": 4,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 138,
+      "collection": "I Catini",
+      "label": "Catino Round",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/catino+round/138",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/CASTT-CAPIT-CAPITM-CALAT.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "CALAT",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "CAPIT",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "CAPITM",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "CASTT",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 6,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 139,
+      "collection": "I Catini",
+      "label": "Catino Ovale",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/catino+ovale/139",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/CASTO-CAPIO-CAPIOM-CALAOF-CACOL-CACOE-CALAO.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "CACOE",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "CACOL",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "CALAO",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "CALAOF",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "CAPIO",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "CAPIOM",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "CASTO",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 5,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 143,
+      "collection": "I Catini",
+      "label": "Catino Doppio with drawer",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/catino+doppio+with+drawer/143",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/CASTD-CAPIDL-CAPIDE-CAPIDM-CALAD-CACDL-CACDE.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "CACDE",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "CACDL",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "CALAD",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "CAPIDE",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "CAPIDL",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "CAPIDM",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "CASTD",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 146,
+      "collection": "I Catini",
+      "label": "Catino Rettangolare with shelf",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/catino+rettangolare+with+shelf/146",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/CASTD-CAPIDL-CAPIDE-CAPIDM-CALAR-CACDL-CACDE.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "CACDE",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "CACDL",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "CALAR",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "CAPIDE",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "CAPIDL",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "CAPIDM",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "CASTD",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 303,
+      "collection": "Les Petites",
+      "label": "Les Petites Ovale 46 with framework",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/les+petites+ovale+46+with+framework/303",
+      "officialLiteralCodes": [
+        "LPLAO46",
+        "LPLAO46SF",
+        "LPSTOR46",
+        "LPSTO46",
+        "LPPIO46"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/LPLAO46-LPLAO46SF-LPPIO46-LPSTO46-LPSTOR46.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "LPLAO46",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "LPLAO46SF",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "LPPIO46",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "LPSTO46",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "LPSTOR46",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 304,
+      "collection": "Les Petites",
+      "label": "Les Petites Ovale 60 with framework",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/les+petites+ovale+60+with+framework/304",
+      "officialLiteralCodes": [
+        "LPLAO60",
+        "LPLAO60SF",
+        "LPSTOR60",
+        "LPSTO60",
+        "LPPIO60"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/LPLAO60-LPLAO60SF-LPPIO60-LPSTO60-LPSTOR60.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "LPLAO60",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "LPLAO60SF",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "LPPIO60",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "LPSTO60",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "LPSTOR60",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 305,
+      "collection": "Les Petites",
+      "label": "Les Petites Quadrato 35 with framework",
+      "url": "https://www.ceramicacielo.it/en/products/washbasins/washbasins+with+cabinets%7C%7Cframeworks/les+petites+quadrato+35+with+framework/305",
+      "officialLiteralCodes": [
+        "LPLAQ35",
+        "LPLAQ35SF",
+        "LPSTQR35",
+        "LPSTQ35",
+        "LPPIQ35"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/LPLAQ35-LPLAQ35SF-LPPIQ35-LPSTQ35-LPSTQR35.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "LPLAQ35",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "LPLAQ35SF",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "LPPIQ35",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "LPSTQ35",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "LPSTQR35",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 4,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 14,
+      "collection": "Le Giare",
+      "label": "Wc",
+      "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/wc/14",
+      "officialLiteralCodes": [
+        "LGVA"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/LGVA.pdf"
+      ],
+      "exactTariffCandidates": [],
+      "galleryCount": 2,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 16,
+      "collection": "Le Giare",
+      "label": "Back to wall one hole bidet",
+      "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/floor+mounted+wc+%26+bidet/back+to+wall+one+hole+bidet/16",
+      "officialLiteralCodes": [
+        "LGBIREV"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/LGBIREV.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "LGBIREV",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 260,
+      "collection": "I Catini",
+      "label": "Catino wall-hung - rimless",
+      "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/catino+wall-hung+-+rimless/260",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/CAVSK.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "CAVSK",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 4,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 261,
+      "collection": "I Catini",
+      "label": "Wall-hung one hole bidet Catino",
+      "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/wall-hung+one+hole+bidet+catino/261",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/CABS.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "CABS",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 13,
+      "collection": "Le Giare",
+      "label": "Wall-hung wc",
+      "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/wall-hung+wc/13",
+      "officialLiteralCodes": [
+        "LGVS"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/LGVS.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "LGVS",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 18,
+      "collection": "Le Giare",
+      "label": "Wall-hung one hole bidet",
+      "url": "https://www.ceramicacielo.it/en/products/toilets+and+bidets/wall+hung+wc+%26+bidet/wall-hung+one+hole+bidet/18",
+      "officialLiteralCodes": [
+        "LGBSREV"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/LGBSREV.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "LGBSREV",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 267,
+      "collection": "I Catini",
+      "label": "Augusto Shower tray",
+      "url": "https://www.ceramicacielo.it/en/products/bathtubs+and+shower+trays/shower+trays/augusto+shower+tray/267",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/PDCA106-CAAS.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "CAAS",
+          "literal": false,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "PDCA106",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 262,
+      "collection": "I Catini",
+      "label": "Ofelia Solid Surface bathtub with framework",
+      "url": "https://www.ceramicacielo.it/en/products/bathtubs+and+shower+trays/bath+tubs/ofelia+solid+surface+bathtub+with+framework/262",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/OFELIA.pdf"
+      ],
+      "exactTariffCandidates": [],
+      "galleryCount": 3,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 378,
+      "collection": "I Catini",
+      "label": "Ofelia Solid Surface bathtub",
+      "url": "https://www.ceramicacielo.it/en/products/bathtubs+and+shower+trays/bath+tubs/ofelia+solid+surface+bathtub/378",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/CASBAT.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "CASBAT",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "added"
+    },
+    {
+      "pageId": 263,
+      "collection": "I Catini",
+      "label": "Ottavia Solid Surface bathtub with framework",
+      "url": "https://www.ceramicacielo.it/en/products/bathtubs+and+shower+trays/bath+tubs/ottavia+solid+surface+bathtub+with+framework/263",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/OTTAVIA.pdf"
+      ],
+      "exactTariffCandidates": [],
+      "galleryCount": 3,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 379,
+      "collection": "I Catini",
+      "label": "Ottavia Solid Surface bathtub",
+      "url": "https://www.ceramicacielo.it/en/products/bathtubs+and+shower+trays/bath+tubs/ottavia+solid+surface+bathtub/379",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/CABAT.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "CABAT",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "added"
+    },
+    {
+      "pageId": 188,
+      "collection": "I Catini",
+      "label": "Round Box mirror",
+      "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/round+box+mirror/188",
+      "officialLiteralCodes": [
+        "CASPCT"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/CASPCT.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "CASPCT",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 247,
+      "collection": "I Catini",
+      "label": "Round Box mirror 75",
+      "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/round+box+mirror+75/247",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/CASPCT75.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "CASPCT75",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "added"
+    },
+    {
+      "pageId": 189,
+      "collection": "I Catini",
+      "label": "Oval Box mirror",
+      "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/oval+box+mirror/189",
+      "officialLiteralCodes": [
+        "CASPCO"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/CASPCO.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "CASPCO",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 377,
+      "collection": "I Catini",
+      "label": "Oval Box mirror, left",
+      "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/oval+box+mirror%2C+left/377",
+      "officialLiteralCodes": [
+        "CASPCOSX"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/CASPCO.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "CASPCOSX",
+          "literal": true,
+          "inTechnicalName": false
+        },
+        {
+          "ref": "CASPCO",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 187,
+      "collection": "I Catini",
+      "label": "Round Mirror",
+      "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/round+mirror/187",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/CASPT.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "CASPT",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 5,
+      "classified": "added"
+    },
+    {
+      "pageId": 248,
+      "collection": "I Catini",
+      "label": "Round Mirror 75",
+      "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/round+mirror+75/248",
+      "officialLiteralCodes": [
+        "CASPT75"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/CASPT75.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "CASPT75",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 250,
+      "collection": "I Catini",
+      "label": "Round Mirror 60",
+      "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/round+mirror+60/250",
+      "officialLiteralCodes": [
+        "CASPT60"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/CASPT60.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "CASPT60",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 2,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 190,
+      "collection": "I Catini",
+      "label": "Oval mirror",
+      "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/oval+mirror/190",
+      "officialLiteralCodes": [],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/CASPO.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "CASPO",
+          "literal": false,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 5,
+      "classified": "already-covered"
+    },
+    {
+      "pageId": 278,
+      "collection": "I Catini",
+      "label": "Mirror ø60 with leather belt",
+      "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/mirror+%C3%B860+with+leather+belt/278",
+      "officialLiteralCodes": [
+        "SPMFC",
+        "SPCC58",
+        "SPCC78",
+        "SPCC108",
+        "SPBFC"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/SPMFC-SPBFC-SPCC58-SPCC78-SPCC108.pdf"
+      ],
+      "exactTariffCandidates": [
+        {
+          "ref": "SPBFC",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "SPCC108",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "SPCC58",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "SPCC78",
+          "literal": true,
+          "inTechnicalName": true
+        },
+        {
+          "ref": "SPMFC",
+          "literal": true,
+          "inTechnicalName": true
+        }
+      ],
+      "galleryCount": 3,
+      "classified": "manual-review"
+    },
+    {
+      "pageId": 213,
+      "collection": "Le Giare",
+      "label": "Le Giare mirror",
+      "url": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/le+giare+mirror/213",
+      "officialLiteralCodes": [
+        "LGSP"
+      ],
+      "technicalSheets": [
+        "https://img.ceramicacielo.it/prodotti-pdf/LGSP.pdf"
+      ],
+      "exactTariffCandidates": [],
+      "galleryCount": 2,
+      "classified": "manual-review"
+    }
+  ]
+}
