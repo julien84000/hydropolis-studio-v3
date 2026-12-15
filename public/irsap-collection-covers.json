@@ -1,11 +1,87 @@
 [
   {
     "kind": "radiateurs",
+    "name": "Arpa 12",
+    "cover": {
+      "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Arpa12_radiateur-decoratif-eau-chaude-chauffage-central-vertical-simple_IRSAP.jpg",
+      "scope": "model-only",
+      "source": "FAB-DIS France IRSAP 2027 · marketing",
+      "byEnergy": {
+        "eau-chaude": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Arpa12_radiateur-decoratif-eau-chaude-chauffage-central-vertical-simple_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        }
+      }
+    }
+  },
+  {
+    "kind": "radiateurs",
     "name": "Arpa 23",
     "cover": {
       "source": "https://www.irsap.com/fr/heat/radiateur/arpa23-vertical",
       "image": "https://www.irsap.com/cache/images/a9564e3e5294759632469911896c4683/Arpa_23%23V%2326ELE%232020%23878%23%23%2309%23%23%23%2306.1200x1200.thumbnail.jpg",
-      "scope": "model-only"
+      "scope": "model-only",
+      "byEnergy": {
+        "eau-chaude": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Arpa23_radiateur-decoratif-eau-chaude-chauffage-central-vertical-double_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        }
+      }
+    }
+  },
+  {
+    "kind": "radiateurs",
+    "name": "Dedalo",
+    "cover": {
+      "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Dedalo_radiateur-design-chauffage-central_IRSAP.jpg",
+      "scope": "model-only",
+      "source": "FAB-DIS France IRSAP 2027 · marketing",
+      "byEnergy": {
+        "eau-chaude": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Dedalo_radiateur-design-chauffage-central_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        },
+        "electrique": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Dedalo_radiateur-design-electrique_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        }
+      }
+    }
+  },
+  {
+    "kind": "radiateurs",
+    "name": "Ellipsis",
+    "cover": {
+      "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Ellipsis_radiateur-decoratif-eau-chaude-chauffage-central-vertical-double_IRSAP.jpg",
+      "scope": "model-only",
+      "source": "FAB-DIS France IRSAP 2027 · marketing",
+      "byEnergy": {
+        "eau-chaude": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Ellipsis_radiateur-decoratif-eau-chaude-chauffage-central-vertical-double_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        }
+      }
+    }
+  },
+  {
+    "kind": "radiateurs",
+    "name": "Origin",
+    "cover": {
+      "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Origin_radiateur-design-electrique-connecte_IRSAP.jpg",
+      "scope": "model-only",
+      "source": "FAB-DIS France IRSAP 2027 · marketing",
+      "byEnergy": {
+        "electrique": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Origin_radiateur-design-electrique-connecte_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        }
+      }
     }
   },
   {
@@ -14,7 +90,56 @@
     "cover": {
       "source": "https://www.irsap.com/fr/heat/radiateur/piano-vertical",
       "image": "https://www.irsap.com/cache/images/386ae964ca500e5a7039664b2fc1ccdc/Piano%23V%2312ELE%231820%23680%23%23%2302%23%23%23%2310.1200x1200.thumbnail.jpg",
-      "scope": "model-only"
+      "scope": "model-only",
+      "byEnergy": {
+        "eau-chaude": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Piano_radiateur-decoratif-eau-chaude-chauffage-central-vertical-double_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        },
+        "electrique": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Piano_radiateur-decoratif-electrique-connecte_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        }
+      }
+    }
+  },
+  {
+    "kind": "radiateurs",
+    "name": "Polygon",
+    "cover": {
+      "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Polygon-vertical_radiateur-design-electrique-connecte_IRSAP.jpg",
+      "scope": "model-only",
+      "source": "FAB-DIS France IRSAP 2027 · marketing",
+      "byEnergy": {
+        "electrique": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Polygon-vertical_radiateur-design-electrique-connecte_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        }
+      }
+    }
+  },
+  {
+    "kind": "radiateurs",
+    "name": "Quadraqua",
+    "cover": {
+      "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Quadraqua_radiateur-seche-serviettes-design_IRSAP.jpg",
+      "scope": "model-only",
+      "source": "FAB-DIS France IRSAP 2027 · marketing",
+      "byEnergy": {
+        "eau-chaude": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Quadraqua_radiateur-seche-serviettes-design_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        },
+        "electrique": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Quadraqua_radiateur-design-electrique_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        }
+      }
     }
   },
   {
@@ -23,7 +148,24 @@
     "cover": {
       "source": "https://www.irsap.com/fr/heat/radiateur/relax-power",
       "image": "https://www.irsap.com/cache/images/2df2eeb998c33eac094dc1948be540de/Relax_Power%23%23%231963%23653%23%23%239N%23%23%23%2313.1200x1200.thumbnail.jpg",
-      "scope": "model-only"
+      "scope": "model-only",
+      "byEnergy": {
+        "eau-chaude": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Relax-Renova_radiateur-decoratif-eau-chaude-chauffage-central_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        },
+        "electrique": {
+          "source": "https://www.irsap.com/fr/heat/radiateur/relax-electrique",
+          "image": "https://www.irsap.com/cache/images/60b635f30e0232e9040ee9df105a2574/Lista_Relax_Elettrico.1200x1200.thumbnail.jpg",
+          "scope": "model-only"
+        },
+        "ventile": {
+          "source": "https://www.irsap.com/fr/heat/radiateur/relax-style",
+          "image": "https://www.irsap.com/cache/images/79e3b7cb19d43685be29b3ba72c35824/Relax_Style%23%23%23653%23928%23%23%23J8%23%23%23%2301.1200x1200.thumbnail.jpg",
+          "scope": "model-only"
+        }
+      }
     }
   },
   {
@@ -32,7 +174,56 @@
     "cover": {
       "source": "https://www.irsap.com/fr/heat/radiateur/sax-vertical",
       "image": "https://www.irsap.com/cache/images/fcbf0f465723e6e24b0155c9d9cc7ab9/Sax%23V%2318ELE%231800%23720%23%23%23K1%23%23%23%2310.1200x1200.thumbnail.jpg",
-      "scope": "model-only"
+      "scope": "model-only",
+      "byEnergy": {
+        "eau-chaude": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Sax_radiateur-decoratif-eau-chaude-chauffage-central-vertical-simple_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        },
+        "electrique": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Sax_radiateur-decoratif-electrique-connecte_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        }
+      }
+    }
+  },
+  {
+    "kind": "radiateurs",
+    "name": "Sequenze",
+    "cover": {
+      "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Sequenze_radiateur-design-chauffage-central_IRSAP.jpg",
+      "scope": "model-only",
+      "source": "FAB-DIS France IRSAP 2027 · marketing",
+      "byEnergy": {
+        "eau-chaude": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Sequenze_radiateur-design-chauffage-central_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        },
+        "electrique": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Sequenze_radiateur-design-electrique_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        }
+      }
+    }
+  },
+  {
+    "kind": "radiateurs",
+    "name": "Step",
+    "cover": {
+      "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Step_radiateur-design-chauffage-central_vertical_IRSAP.jpg",
+      "scope": "model-only",
+      "source": "FAB-DIS France IRSAP 2027 · marketing",
+      "byEnergy": {
+        "eau-chaude": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Step_radiateur-design-chauffage-central_vertical_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        }
+      }
     }
   },
   {
@@ -41,7 +232,35 @@
     "cover": {
       "source": "https://www.irsap.com/fr/heat/radiateur/tesi-2",
       "image": "https://www.irsap.com/cache/images/9742516a074a9651e6ae7b611b47d672/Tesi_2%23%2312ELE%231800%23540%23%23%2318%23%23%23%2306.1200x1200.thumbnail.jpg",
-      "scope": "model-only"
+      "scope": "model-only",
+      "byEnergy": {
+        "eau-chaude": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Tesi3_radiateur-decoratif-eau-chaude-chauffage-central_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        },
+        "electrique": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Tesi_radiateur-decoratif-electrique-horizontal_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        }
+      }
+    }
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Arche",
+    "cover": {
+      "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Arche_radiateur-seche-serviettes-electrique_IRSAP.jpg",
+      "scope": "model-only",
+      "source": "FAB-DIS France IRSAP 2027 · marketing",
+      "byEnergy": {
+        "electrique": {
+          "source": "https://www.irsap.com/fr/heat/radiateur/arche-electrique",
+          "image": "https://www.irsap.com/cache/images/8326915bb5dbe70c3fcd3390e4e0f391/Arche_Elettrico%23%23%231868%23593%23EP%23%2301%23%23%23%2303.1200x1200.thumbnail.jpg",
+          "scope": "model-only"
+        }
+      }
     }
   },
   {
@@ -50,7 +269,172 @@
     "cover": {
       "source": "https://www.irsap.com/fr/heat/radiateur/ares",
       "image": "https://www.irsap.com/cache/images/01895a94cad1ff6a19bcebde3485a398/Ares%23%23%231462%23530%23%23%2301%23%23%23%2302.1200x1200.thumbnail.jpg",
-      "scope": "model-only"
+      "scope": "model-only",
+      "byEnergy": {
+        "eau-chaude": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Ares_radiateur-seche-serviettes-eau-chaude_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        },
+        "mixte": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Ares-mixte_radiateur-seche-serviette-mixte_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        }
+      }
+    }
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Arpa 12",
+    "cover": {
+      "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Arpa12_radiateur-seche-serviettes-decoratif-eau-chaude_IRSAP.jpg",
+      "scope": "model-only",
+      "source": "FAB-DIS France IRSAP 2027 · marketing",
+      "byEnergy": {
+        "eau-chaude": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Arpa12_radiateur-seche-serviettes-decoratif-eau-chaude_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        },
+        "electrique": {
+          "source": "https://www.irsap.com/fr/heat/radiateur/arpa-12-b-electrique",
+          "image": "https://www.irsap.com/cache/images/a7f603bcf151b1b7051edc312d343b7c/Arpa_12_B_Elettrico%23%23%231526%23500%23EP%23%2371%23%23%23%2302.1200x1200.thumbnail.jpg",
+          "scope": "model-only"
+        }
+      }
+    }
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Blues",
+    "cover": {
+      "source": "https://www.irsap.com/fr/heat/radiateur/blues",
+      "image": "https://www.irsap.com/cache/images/515fc6584f79ba0927075d420f2025a7/Blues%23%23%231400%23500%23%23%2350%23%23%23%2304.1200x1200.thumbnail.jpg",
+      "scope": "model-only",
+      "byEnergy": {
+        "eau-chaude": {
+          "source": "https://www.irsap.com/fr/heat/radiateur/blues",
+          "image": "https://www.irsap.com/cache/images/515fc6584f79ba0927075d420f2025a7/Blues%23%23%231400%23500%23%23%2350%23%23%23%2304.1200x1200.thumbnail.jpg",
+          "scope": "model-only"
+        }
+      }
+    }
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Ellipsis",
+    "cover": {
+      "source": "https://www.irsap.com/fr/heat/radiateur/ellipsis-b",
+      "image": "https://www.irsap.com/cache/images/5704dc5be73b50148ff472a71aeb9be4/Ellipsis_B%23%23%231620%23600%23%23%232D%23%23%23%2305.1200x1200.thumbnail.jpg",
+      "scope": "model-only",
+      "byEnergy": {
+        "eau-chaude": {
+          "source": "https://www.irsap.com/fr/heat/radiateur/ellipsis-b",
+          "image": "https://www.irsap.com/cache/images/5704dc5be73b50148ff472a71aeb9be4/Ellipsis_B%23%23%231620%23600%23%23%232D%23%23%23%2305.1200x1200.thumbnail.jpg",
+          "scope": "model-only"
+        },
+        "electrique": {
+          "source": "https://www.irsap.com/fr/heat/radiateur/ellipsis-electrique",
+          "image": "https://www.irsap.com/cache/images/3fab6fdd45e80d576ec95cc1c0a423be/Ellipsis_elettrico%23V%23%231620%23500%23EP%23%2301%23%23%23%2302.1200x1200.thumbnail.jpg",
+          "scope": "model-only"
+        }
+      }
+    }
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Fleche",
+    "cover": {
+      "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Fleche_radiateur-seche-serviettes-electrique_IRSAP.jpg",
+      "scope": "model-only",
+      "source": "FAB-DIS France IRSAP 2027 · marketing",
+      "byEnergy": {
+        "electrique": {
+          "source": "https://www.irsap.com/fr/heat/radiateur/fleche-ej-chrome-electrique",
+          "image": "https://www.irsap.com/cache/images/1178abc1e24f6408cb0029052ae17cb6/Fl%C3%A8che_Cromato_Elettrico%23%23%231658%23600%23EP%23%2350%23%23%23%2303.1200x1200.thumbnail.jpg",
+          "scope": "model-only"
+        }
+      }
+    }
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Funky_S",
+    "cover": {
+      "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Funky_S_radiateur-seche-serviettes-asymetrique-eau-chaude_IRSAP.jpg",
+      "scope": "model-only",
+      "source": "FAB-DIS France IRSAP 2027 · marketing",
+      "byEnergy": {
+        "eau-chaude": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Funky_S_radiateur-seche-serviettes-asymetrique-eau-chaude_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        },
+        "electrique": {
+          "source": "https://www.irsap.com/fr/heat/radiateur/funky-s-electrique",
+          "image": "https://www.irsap.com/cache/images/315b28f89489142474533445c957919b/Funky_S%23%23%231455%23500%23EP%23%2302%23%23%23%2313.1200x1200.thumbnail.jpg",
+          "scope": "model-only"
+        }
+      }
+    }
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Get Up",
+    "cover": {
+      "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Get-Up_radiateur-seche-serviettes-eau-chaude_IRSAP.jpg",
+      "scope": "model-only",
+      "source": "FAB-DIS France IRSAP 2027 · marketing",
+      "byEnergy": {
+        "eau-chaude": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Get-Up_radiateur-seche-serviettes-eau-chaude_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        },
+        "electrique": {
+          "source": "https://www.irsap.com/fr/heat/radiateur/get-up-electrique",
+          "image": "https://www.irsap.com/cache/images/b85f4fd5a4b497513fe3aa871c770f8d/Get_Up_Elettrico%23%23%231499%23550%23E%23%233P%23%23%23%2308.1200x1200.thumbnail.jpg",
+          "scope": "model-only"
+        }
+      }
+    }
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "It Is",
+    "cover": {
+      "source": "https://www.irsap.com/fr/heat/radiateur/it-is",
+      "image": "https://www.irsap.com/cache/images/9c4866df0a06e2954574d73c1b965c92/It_Is%23%23%231208%23500%23%23%2350%23%23%23%2303.1200x1200.thumbnail.jpg",
+      "scope": "model-only",
+      "byEnergy": {
+        "eau-chaude": {
+          "source": "https://www.irsap.com/fr/heat/radiateur/it-is",
+          "image": "https://www.irsap.com/cache/images/9c4866df0a06e2954574d73c1b965c92/It_Is%23%23%231208%23500%23%23%2350%23%23%23%2303.1200x1200.thumbnail.jpg",
+          "scope": "model-only"
+        }
+      }
+    }
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Jazz_S",
+    "cover": {
+      "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Jazz_S_radiateur-seche-serviettes-asymetrique-eau-chaude_IRSAP.jpg",
+      "scope": "model-only",
+      "source": "FAB-DIS France IRSAP 2027 · marketing",
+      "byEnergy": {
+        "eau-chaude": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Jazz_S_radiateur-seche-serviettes-asymetrique-eau-chaude_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        },
+        "electrique": {
+          "source": "https://www.irsap.com/fr/heat/radiateur/jazz-s-electrique",
+          "image": "https://www.irsap.com/cache/images/3757d566544f74df666c5cc72c5ea7dc/Jazz_S_elettrico%23%23%231260%23500%23EW%23%2301%23%23%23%2315.1200x1200.thumbnail.jpg",
+          "scope": "model-only"
+        }
+      }
     }
   },
   {
@@ -59,7 +443,40 @@
     "cover": {
       "source": "https://www.irsap.com/fr/heat/radiateur/kalimba",
       "image": "https://www.irsap.com/cache/images/bd9ab05f06cba208be323e345efa6c75/Kalimba%23%23%231784%23600%23%23%2310%23%23%23%2303.1200x1200.thumbnail.jpg",
-      "scope": "model-only"
+      "scope": "model-only",
+      "byEnergy": {
+        "eau-chaude": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Kalimba_radiateur-seche-serviettes-eau-chaude_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        },
+        "electrique": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Kalimba_radiateur-seche-serviettes-asymetrique-electrique_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        }
+      }
+    }
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Kart",
+    "cover": {
+      "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Kart_radiateur-seche-serviettes-eau-chaude_IRSAP.jpg",
+      "scope": "model-only",
+      "source": "FAB-DIS France IRSAP 2027 · marketing",
+      "byEnergy": {
+        "eau-chaude": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Kart_radiateur-seche-serviettes-eau-chaude_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        },
+        "electrique": {
+          "source": "https://www.irsap.com/fr/heat/radiateur/kart-electrique",
+          "image": "https://www.irsap.com/cache/images/75df332043c8eb2fc14b3028325c0510/Kart_elettrico%23V%23%231750%23500%23EP%23%231B%23%23%23%2301.1200x1200.thumbnail.jpg",
+          "scope": "model-only"
+        }
+      }
     }
   },
   {
@@ -68,7 +485,19 @@
     "cover": {
       "source": "https://www.irsap.com/fr/heat/radiateur/net",
       "image": "https://www.irsap.com/cache/images/cab4599c6aed0684fc406bc52ea03ba8/Net%23%23%231760%23500%23%23%2334%23%23%23%2306.1200x1200.thumbnail.jpg",
-      "scope": "model-only"
+      "scope": "model-only",
+      "byEnergy": {
+        "eau-chaude": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Net_radiateur-seche-serviettes-chauffage-central_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        },
+        "electrique": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Net_radiateur-seche-serviettes-electrique_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        }
+      }
     }
   },
   {
@@ -77,7 +506,14 @@
     "cover": {
       "source": "https://www.irsap.com/fr/heat/radiateur/novo",
       "image": "https://www.irsap.com/cache/images/37cedc9b67dfb7c93fc90cfbc3410aef/Novo%23%23%231808%23600%23%23%231C%23%23%23%2308.1200x1200.thumbnail.jpg",
-      "scope": "model-only"
+      "scope": "model-only",
+      "byEnergy": {
+        "eau-chaude": {
+          "source": "https://www.irsap.com/fr/heat/radiateur/novo",
+          "image": "https://www.irsap.com/cache/images/37cedc9b67dfb7c93fc90cfbc3410aef/Novo%23%23%231808%23600%23%23%231C%23%23%23%2308.1200x1200.thumbnail.jpg",
+          "scope": "model-only"
+        }
+      }
     }
   },
   {
@@ -86,7 +522,19 @@
     "cover": {
       "source": "https://www.irsap.com/fr/heat/radiateur/page",
       "image": "https://www.irsap.com/cache/images/beda903a97fbf0655809589fc74a2b9e/Page%23%23%231770%23500%23%23%231C%23%23%23%2303.1200x1200.thumbnail.jpg",
-      "scope": "model-only"
+      "scope": "model-only",
+      "byEnergy": {
+        "eau-chaude": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Page_radiateur-seche-serviettes-chauffage-central_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        },
+        "electrique": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Page_radiateur-seche-serviettes-electrique-sans-regulation_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        }
+      }
     }
   },
   {
@@ -95,7 +543,56 @@
     "cover": {
       "source": "https://www.irsap.com/fr/heat/radiateur/quadre",
       "image": "https://www.irsap.com/cache/images/16abddcfd916ae4d5c7774500b3a5225/Quadre%23%23%231517%23580%23%23%23J8%23%23%23%2302.1200x1200.thumbnail.jpg",
-      "scope": "model-only"
+      "scope": "model-only",
+      "byEnergy": {
+        "eau-chaude": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Quadre_radiateur-seche-serviettes-eau-chaude_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        },
+        "electrique": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Quadre_radiateur-seche-serviettes-electrique_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        }
+      }
+    }
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Rigo",
+    "cover": {
+      "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Rigo_radiateur-seche-serviettes-chauffage-central_IRSAP.jpg",
+      "scope": "model-only",
+      "source": "FAB-DIS France IRSAP 2027 · marketing",
+      "byEnergy": {
+        "eau-chaude": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Rigo_radiateur-seche-serviettes-chauffage-central_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        }
+      }
+    }
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Soul_S",
+    "cover": {
+      "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/SOUL_S_radiateur-seche-serviettes-asymetrique-eau-chaude_IRSAP.jpg",
+      "scope": "model-only",
+      "source": "FAB-DIS France IRSAP 2027 · marketing",
+      "byEnergy": {
+        "eau-chaude": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/SOUL_S_radiateur-seche-serviettes-asymetrique-eau-chaude_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        },
+        "electrique": {
+          "source": "https://www.irsap.com/fr/heat/radiateur/soul-s-electrique",
+          "image": "https://www.irsap.com/cache/images/d3dc63efd7f083efd0c00a23919771ef/Soul_S_Elettrico%23%23%231455%23500%23EP%23%238N%23%23%23%2312.1200x1200.thumbnail.jpg",
+          "scope": "model-only"
+        }
+      }
     }
   },
   {
@@ -104,7 +601,40 @@
     "cover": {
       "source": "https://www.irsap.com/fr/heat/radiateur/step-e",
       "image": "https://www.irsap.com/cache/images/0f04e50b10c7f7b8fa6ce2234ce58a95/Step_E%23%23%231255%23500%23EL%23%23L6%23%23%23%2306.1200x1200.thumbnail.jpg",
-      "scope": "model-only"
+      "scope": "model-only",
+      "byEnergy": {
+        "eau-chaude": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Step_radiateur-seche-serviettes-design-eau-chaude_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        },
+        "electrique": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Step_radiateur-design-electrique_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        }
+      }
+    }
+  },
+  {
+    "kind": "seche-serviettes",
+    "name": "Venus",
+    "cover": {
+      "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Venus_radiateur-seche-serviettes-eau-chaude_IRSAP.jpg",
+      "scope": "model-only",
+      "source": "FAB-DIS France IRSAP 2027 · marketing",
+      "byEnergy": {
+        "eau-chaude": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Venus_radiateur-seche-serviettes-eau-chaude_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        },
+        "mixte": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Venus_radiateur-seche-serviettes-mixte_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        }
+      }
     }
   },
   {
@@ -113,7 +643,19 @@
     "cover": {
       "source": "https://www.irsap.com/fr/heat/radiateur/xilo-mixte",
       "image": "https://www.irsap.com/cache/images/d6d61e31ecf3b8e29a2b417a8b0ed2fd/Xilo_Misto%23%23%231520%23606%23MP%23%237D%23%23%23%2303.1200x1200.thumbnail.jpg",
-      "scope": "model-only"
+      "scope": "model-only",
+      "byEnergy": {
+        "eau-chaude": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Xilo_radiateur-seche-serviettes-eau-chaude_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        },
+        "electrique": {
+          "image": "https://www.irsap.com/resources/non_indicizzati/FABDIS_France/Xilo_radiateur-seche-serviettes-electrique_IRSAP.jpg",
+          "scope": "model-only",
+          "source": "FAB-DIS France IRSAP 2027 · marketing"
+        }
+      }
     }
   }
 ]

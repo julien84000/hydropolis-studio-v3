@@ -57,8 +57,8 @@ function open({groups,loadRows,swatches={},onAdd}){
  }
  const options=(label,items,chosen,onchange)=>{const s=el('select');s.setAttribute('aria-label',label);
   for(const [id,n] of items){const o=el('option',n);o.value=id;s.append(o);}s.value=chosen;s.onchange=()=>onchange(s.value);const field=el('label','','irsap-field');field.append(el('span',label),s);return field;};
- const photo=(host,g)=>{const url=official(g.cover?.image,'image');if(!url){host.append(el('span','Visuel fabricant à vérifier'));return;}
-  const img=el('img');img.src=url;img.alt=g.name;img.loading='lazy';img.addEventListener('error',()=>img.replaceWith(el('span','Visuel fabricant à vérifier')),{once:true});host.append(img);};
+ const photo=(host,g)=>{const url=official(g.cover?.byEnergy?.[energy]?.image||g.cover?.image,'image');if(!url){host.append(el('span','Visuel fabricant à vérifier'));return;}
+  const img=el('img');img.src=url;img.alt='';img.title='Photo fabricant de la gamme · finition illustrative';img.loading='lazy';img.addEventListener('error',()=>img.replaceWith(el('span','Visuel fabricant à vérifier')),{once:true});host.append(img);};
  const link=(url,caption)=>{const l=el('a',caption);l.href=official(url);l.target='_blank';l.rel='noopener';return l;};
  const pills={};for(const [id,label] of Object.entries(families)){const b=el('button',label);b.type='button';b.onclick=()=>{kind=id;energy='';selected=null;reset();render();};nav.append(b);pills[id]=b;}
  async function render(){
