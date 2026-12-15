@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-15",
+  "status": "manufacturer-verified-audit-not-Groq-executed",
+  "cases": [
+    {
+      "id": "clou-lave-mains-percage",
+      "query": "lave-mains 38 cm en céramique blanc brillant, sans trou pour robinet",
+      "must": {
+        "type": "lave-mains",
+        "widthMm": 380,
+        "finish": "blanc brillant",
+        "tapHole": false
+      },
+      "expected": [
+        "CL/03.03131"
+      ],
+      "exclude": [
+        "CL/03.03130",
+        "CL/03.12231"
+      ],
+      "links": [
+        "https://clou.nl/fr/product/cl-03-03131/",
+        "https://clou.nl/fr/product/cl-03-03130/",
+        "https://clou.nl/en/product/cl-03-12231/"
+      ],
+      "gap": "Finish structuré vide sur les deux variantes blanches, et perçage présent dans le texte ; compléter par SKU exact et conserver bonde séparée."
+    },
+    {
+      "id": "whitebirk-timbre-office",
+      "query": "timbre d’office simple bac en céramique de 59,5 cm, sans trop-plein",
+      "must": {
+        "type": "évier timbre d’office",
+        "widthMm": 595,
+        "bowls": 1,
+        "overflow": false
+      },
+      "exclude": [
+        "WB-MELLOR",
+        "WB-BELFAST"
+      ],
+      "links": [
+        "https://www.whitebirksink.co/The-Classic-Collection/22-mellor.html",
+        "https://www.whitebirksink.co/The-Classic-Collection/23-belfast.html"
+      ],
+      "gap": "Mellor a un trop-plein rond ; Belfast un trop-plein latéral. WB-* sont des clés internes, jamais des références fabricant. Ne pas conclure 0 résultat sur tout Whitebirk."
+    },
+    {
+      "id": "wow-bits-mat-r10",
+      "query": "WOW Bits Celadon, petit format rectangulaire 3,7 × 11,6 cm, mat R10",
+      "must": {
+        "brand": "WOW Design",
+        "finish": "mat",
+        "formatMm": [
+          37,
+          116
+        ],
+        "slipClass": "R10"
+      },
+      "expected": [
+        "133013"
+      ],
+      "exclude": [
+        "133004",
+        "133031",
+        "138134"
+      ],
+      "links": [
+        "https://www.wowdesigneu.com/collection/bits/",
+        "https://www.wowdesigneu.com/wp-content/uploads/2025/10/BITS.pdf#page=14"
+      ],
+      "gap": "PDF p.28 R10 Classe 2 hors brillant ; ce n’est ni une garantie d’usage extérieur mouillé ni un classement pieds nus. Bordure pâte blanche distincte."
+    },
+    {
+      "id": "wow-nouvelle-vert-r10",
+      "query": "Nouvelle vert sauge, 3 × 16 cm, R10",
+      "must": {
+        "formatMm": [
+          30,
+          160
+        ],
+        "slipClass": "R10"
+      },
+      "preferences": [
+        "sauge"
+      ],
+      "exclude": [
+        "139381",
+        "139393"
+      ],
+      "links": [
+        "https://www.wowdesigneu.com/collection/nouvelle/",
+        "https://www.wowdesigneu.com/wp-content/uploads/2025/09/Catalogo-Nouvelle-baja.pdf#page=22"
+      ],
+      "gap": "les deux références Sage sont brillantes, sans R10 documenté. L’effet pierres précieuses est un vocabulaire esthétique, pas du marbre ni un usage sol."
+    }
+  ]
+}
