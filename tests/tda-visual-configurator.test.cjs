@@ -37,3 +37,15 @@ test('only common exact options; duplicates and missing prices never generate a 
  assert.equal(price(chosenRows(a,['B','wrong'])),null);
  assert.equal(price(chosenRows([[row('X','20',12),row('X','20',13)]],['X'])),null);
 });
+test('Dino R380 keeps only officially documented radius and requires both measured sides',()=>{
+ const api=require('../public/tda-visual-configurator.js');
+ const exact={layout:'angle',opening:'coulissante',dimensions:[69,89],height:200,radius:380};
+ const matches=api.find(data,exact);
+ assert.deepEqual(matches.map(r=>r.id),['Dino|angle|DN-GI38|']);
+ assert.ok(!api.find(data,{...exact,radius:550}).length);
+ assert.ok(!api.find(data,{...exact,dimensions:[69,91]}).length);
+ assert.equal(api.completeDimensions(matches[0],[69]),false);
+ assert.equal(api.completeDimensions(matches[0],[69,89]),true);
+ assert.equal(api.pictogramKey('angle','coulissante'),'opening:angle:slide');
+ assert.equal(api.pictogramKey('central','fixe'),'');
+});

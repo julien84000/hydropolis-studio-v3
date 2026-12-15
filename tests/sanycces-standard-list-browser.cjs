@@ -35,6 +35,7 @@ const data=require("../public/sanycces-catalogue.json");
    for(const [,file] of theme.matchAll(/<link rel="stylesheet" href="([^"]+\.css)[^"]*">/g)){
      if(!file.startsWith("http"))await p.addStyleTag({path:path.resolve(__dirname,"../public",file)});
    }
+   await p.waitForFunction(()=>getComputedStyle(document.querySelector("[data-open-scoped]")).backgroundColor==="rgb(41, 76, 57)");
    const styles=await p.getByRole("button",{name:"Configurer IRSAP"}).evaluate(el=>({bg:getComputedStyle(el).backgroundColor,fg:getComputedStyle(el).color,h:el.offsetHeight}));
    assert.equal(styles.bg,"rgb(41, 76, 57)");
    assert.equal(styles.fg,"rgb(255, 255, 255)");
