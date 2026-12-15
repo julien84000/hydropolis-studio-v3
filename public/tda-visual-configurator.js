@@ -20,6 +20,9 @@
  const fmt=n=>n==null?'':n.toLocaleString('fr-FR',{maximumFractionDigits:2});
  const maxAxes=r=>r.axes.reduce((a,b)=>a+b,0);
  const unique=a=>[...new Set(a)];
+ // R380 is explicit in the official DN-GI38 technical drawing. No radius is inferred from a model suffix.
+ const verifiedRadiusMm=r=>r.g==='Dino'&&r.codes.includes('DN-GI38')?380:null;
+ const completeDimensions=(r,d)=>Array.from({length:maxAxes(r)},(_,i)=>Number.isFinite(d[i])&&d[i]>0).every(Boolean);
  const href=s=>{try{const u=new URL(s);return u.protocol==='https:'&&u.hostname==='www.tda.it'&&!u.username&&!u.password?u.href:''}catch{return ''}};
  const image=(s,alt='',fallback='')=>href(s)?`<img src="${esc(href(s))}" alt="${esc(alt)}" loading="lazy" decoding="async" data-fallback="${esc(href(fallback))}">`:'';
  function available(data,recipe,dimensions=[],height=null){
@@ -30,9 +33,9 @@
     (height==null||r.h===height)&&r.range.every(([a,b],j)=>target[j]==null||(target[j]>=a&&target[j]<=b)));
   });
  }
- function find(data,{layout,opening,dimensions=[],height=null}={}){
+ function find(data,{layout,opening,dimensions=[],height=null,radius=null}={}){
   return data.recipes.filter(r=>(!layout||r.layout===layout)&&(!opening||r.opening===opening)&&
-   dimensions.slice(maxAxes(r)).every(n=>n==null)&&available(data,r,dimensions,height).every(a=>a.length));
+   (radius==null||verifiedRadiusMm(r)===radius)&&dimensions.slice(maxAxes(r)).every(n=>n==null)&&available(data,r,dimensions,height).every(a=>a.length));
  }
  function limits(data,rows){
   const axes=[],heights=[];
@@ -58,7 +61,35 @@
  const handLabel={DX:'droite (DX)',SX:'gauche (SX)'};
  const select=(name,label,opts,val='')=>`<label class="tda-field"><span>${esc(label)}</span><select data-select="${esc(name)}">
   <option value="">Choisir…</option>${opts.map(([k,t])=>`<option value="${esc(k)}"${String(val)===String(k)?' selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
- const svg=k=>`<svg viewBox="0 0 100 85" aria-hidden="true"><path class="tda-wall" d="${path[k]}"/><path class="tda-glass" d="${screen[k]}"/>${k==='baignoire'?'<rect x="10" y="24" width="79" height="48" rx="8" class="tda-tub"/>':''}</svg>`;
+ const layoutPicture={niche:'niche',angle:'angle',trois:'trois',mural:'walkin',baignoire:'baignoire1'};
+ const openingPicture={coulissante:'slide',battante:'swing',pliante:'fold',fixe:'none'};
+ function pictogramKey(layout,opening){
+  const group=layoutPicture[layout];
+  // Vismara has no matching plan for TDA's freestanding central panel.
+  if(!group)return '';
+  if(!opening)return 'layout:'+group;
+  if(group==='walkin')return opening==='fixe'?'layout:walkin':'';
+  return openingPicture[opening]?'opening:'+group+':'+openingPicture[opening]:'';
+ }
+ function icon(layout,opening){
+  const key=pictogramKey(layout,opening);
+  const localOpening={
+   battante:'M10 66H53M53 66L79 80',coulissante:'M10 66H59M43 69H78',
+   pliante:'M10 66H42L58 52L75 66',fixe:screen[layout]
+  };
+  const geometry=opening&&layout!=='central'&&layout!=='mural'?localOpening[opening]:screen[layout];
+  return `<span class="tda-pictogram" aria-hidden="true" data-tda-pictogram="${esc(key)}"><svg viewBox="0 0 100 85"><rect x="10" y="15" width="80" height="51" fill="#efefef"/><path class="tda-wall" d="${path[layout]}"/><path class="tda-glass" d="${geometry}"/>${layout==='baignoire'?'<rect x="10" y="24" width="79" height="48" rx="8" class="tda-tub"/>':''}</svg></span>`;
+ }
+ function paintPictogram(tile,source){
+  const art=source?.wizardPictogram?.(tile.dataset.tdaPictogram);
+  if(!art)return false;
+  const {url,columns,rows,id}=art;
+  tile.style.backgroundImage='url("'+url+'")';
+  tile.style.backgroundSize=columns*100+'% '+rows*100+'%';
+  tile.style.backgroundPosition=(columns>1?id%columns*100/(columns-1):0)+'% '+(rows>1?Math.floor(id/columns)*100/(rows-1):0)+'%';
+  tile.dataset.tdaVisual='vismara';
+  return true;
+ }
  let indexTask;
  const readJson=async url=>{
   const resp=await fetch(url);const data=await resp.json();if(!resp.ok)throw new Error(data.error||`HTTP ${resp.status}`);return data;
@@ -74,28 +105,30 @@
   let data;
   try{data=await getIndex()}catch(e){if(dialog.open)main.textContent='Catalogue TDA indisponible. '+e.message;return}
   if(!dialog.open)return;
-  let step=0,layout='',opening='',coll='',recipe=null,dimensions=[],height=null,picks=[],variants=[],profile='',glass='',refs=[],epoch=0,loading=false,error='',confirm=false;
+  let step=0,layout='',opening='',coll='',recipe=null,dimensions=[],height=null,radius=null,picks=[],variants=[],profile='',glass='',refs=[],epoch=0,loading=false,error='',confirm=false;
   const cache=new Map();
   function clearVariant(){epoch++;picks=[];variants=[];profile='';glass='';refs=[];error='';loading=false;confirm=false}
   const move=s=>{step=s;render();main.scrollTop=0;main.querySelector('h3')?.focus()};
   const button=(act,key,label,html='',className='')=>`<button type="button" class="${className}" data-action="${act}" data-key="${esc(key)}">${html}<strong>${esc(label)}</strong></button>`;
   const link=(u,t)=>href(u)?`<a href="${esc(href(u))}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`:'';
-  function filters(){return {layout,opening,dimensions,height}}
+  function filters(){return {layout,opening,dimensions,height,radius}}
   function visible(){return find(data,filters());}
   function render(){
    const nav=['Installation','Ouverture','Dimensions','Collection','Modèle et tarif'].map((l,i)=>`<button type="button" data-action="back" data-key="${i}" ${i>step?'disabled':''} ${i===step?'aria-current="step"':''}>${i+1}. ${l}</button>`).join('');
    let body='';
    if(step===0){
-    body=`<h3 tabindex="-1">Quelle installation ?</h3><div class="tda-cards">${Object.entries(layouts).filter(([k])=>data.recipes.some(x=>x.layout===k)).map(([k,[name,label]])=>button('layout',k,name,svg(k)+`<small>${label}</small>`,'tda-card')).join('')}</div>
+    body=`<h3 tabindex="-1">Quelle installation ?</h3><div class="tda-cards">${Object.entries(layouts).filter(([k])=>data.recipes.some(x=>x.layout===k)).map(([k,[name,label]])=>button('layout',k,name,icon(k)+`<small>${label}</small>`,'tda-card')).join('')}</div>
     ${seed?.collection?`<p>Vous partez de <b>${esc(seed.collection)}</b>. Le choix final ne présentera que les collections compatibles avec vos mesures.</p>`:''}
     <details><summary>Connaître les limites du tarif</summary><p>Le parcours ne propose que les assemblages publiés par TDA et chiffrables dans le fichier fournisseur. Certaines options, dimensions spéciales et collections (par exemple 12GRADI) nécessitent une consultation fabricant.</p>${link('https://www.tda.it/fr/parois-de-douche/','Voir toutes les collections TDA')}</details>`;
    }else if(step===1){
-    const choices=find(data,{layout});body=`<h3 tabindex="-1">Quel type d’ouverture ?</h3><div class="tda-cards">${Object.entries(openings).filter(([k])=>choices.some(x=>x.opening===k)).map(([k,name])=>button('opening',k,name,svg(layout),'tda-card')).join('')}</div>`;
+    const choices=find(data,{layout});body=`<h3 tabindex="-1">Quel type d’ouverture ?</h3><div class="tda-cards">${Object.entries(openings).filter(([k])=>choices.some(x=>x.opening===k)).map(([k,name])=>button('opening',k,name,icon(layout,k),'tda-card')).join('')}</div>`;
    }else if(step===2){
-    const bound=limits(data,find(data,{layout,opening}));
+    const availableRecipes=find(data,{layout,opening}),bound=limits(data,availableRecipes);
+    const radii=unique(availableRecipes.map(verifiedRadiusMm).filter(Number.isFinite));
     body=`<h3 tabindex="-1">Dimensions de pose, en centimètres</h3><p>Renseignez les cotes finies de chaque élément. Les limites ci-dessous couvrent l’ensemble des modèles et peuvent comporter des écarts. La cote de passage ne se déduit pas de la largeur de pose.</p>
     <form class="tda-dimensions"><div class="tda-fields">${bound.axes.map(([lo,hi],i)=>`<label class="tda-field"><span>${i===0?'Largeur élément 1':`Cote élément / côté ${i+1} (si nécessaire)`}</span><input name="dim-${i}" type="number" step="any" min="${lo}" max="${hi}" inputmode="decimal" ${i===0?'required':''} value="${esc(dimensions[i]??'')}"><small>${fmt(lo)} à ${fmt(hi)} cm</small></label>`).join('')}
-    ${bound.heights.length?`<label class="tda-field"><span>Hauteur souhaitée (facultative)</span><select name="height"><option value="">Toutes hauteurs du tarif</option>${bound.heights.map(h=>`<option value="${h}" ${h===height?'selected':''}>${fmt(h)} cm</option>`).join('')}</select><small>${fmt(bound.heights[0])} à ${fmt(bound.heights.at(-1))} cm</small></label>`:''}</div>
+    ${bound.heights.length?`<label class="tda-field"><span>Hauteur souhaitée (facultative)</span><select name="height"><option value="">Toutes hauteurs du tarif</option>${bound.heights.map(h=>`<option value="${h}" ${h===height?'selected':''}>${fmt(h)} cm</option>`).join('')}</select><small>${fmt(bound.heights[0])} à ${fmt(bound.heights.at(-1))} cm</small></label>`:''}
+    ${radii.length?`<label class="tda-field"><span>Rayon indiqué par TDA (facultatif)</span><select name="radius"><option value="">Tous modèles</option>${radii.map(r=>`<option value="${r}" ${r===radius?'selected':''}>R ${r} mm</option>`).join('')}</select><small>Ce filtre exclut les rayons non confirmés.</small></label>`:''}</div>
     <button class="btn primary" type="submit">Voir les collections compatibles</button></form>
     <p>Pour un passage utile, une hauteur spéciale ou des mesures hors plage, utilisez la fiche de relevé TDA plutôt qu’une estimation.</p>`;
    }else if(step===3){
@@ -135,6 +168,7 @@
     }
    }
    main.innerHTML=`<nav class="tda-nav" aria-label="Étapes du configurateur TDA">${nav}</nav><div class="tda-stage">${body}${error?`<p class="tda-error" role="alert">${esc(error)}</p>`:''}</div>`;
+   main.querySelectorAll('[data-tda-pictogram]').forEach(tile=>paintPictogram(tile,globalThis.HydroVismara2026));
   }
   function listsForRef(){return variants.map(list=>list.filter(x=>x.profileCode===profile&&x.glassCode===glass))}
   function autoReferences(){refs=listsForRef().map(list=>unique(list.map(x=>x.reference)).length===1?list[0].reference:'')}
@@ -173,7 +207,7 @@
    if(!e.target.matches('.tda-dimensions'))return;e.preventDefault();
    const form=new FormData(e.target);
    dimensions=[...form.entries()].filter(([k])=>k.startsWith('dim-')).map(([,v])=>num(v));
-   height=num(form.get('height'));coll='';recipe=null;clearVariant();move(3);
+   height=num(form.get('height'));radius=num(form.get('radius'));coll='';recipe=null;clearVariant();move(3);
   });
   main.addEventListener('change',e=>{
    const field=e.target.dataset.select;if(!field)return;
@@ -188,12 +222,13 @@
    const b=e.target.closest('button[data-action]');if(!b)return;
    const {action,key}=b.dataset;
    if(action==='back'){clearVariant();if(+key<4)recipe=null;move(+key)}
-   else if(action==='layout'){layout=key;opening='';dimensions=[];height=null;clearVariant();move(1)}
-   else if(action==='opening'){opening=key;dimensions=[];height=null;clearVariant();move(2)}
+   else if(action==='layout'){layout=key;opening='';dimensions=[];height=null;radius=null;clearVariant();move(1)}
+   else if(action==='opening'){opening=key;dimensions=[];height=null;radius=null;clearVariant();move(2)}
    else if(action==='collection'){coll=key;recipe=null;clearVariant();move(4)}
    else if(action==='recipe'){
     recipe=visible().find(r=>r.id===key&&r.g===coll);if(!recipe)return;
-    clearVariant();picks=available(data,recipe,dimensions,height).map(a=>a.length===1?0:undefined);void loadVariants();
+    clearVariant();if(!completeDimensions(recipe,dimensions)){error='Renseignez chacune des '+maxAxes(recipe)+' cotes de cet assemblage avant de le chiffrer.';recipe=null;render();return;}
+    picks=available(data,recipe,dimensions,height).map(a=>a.length===1?0:undefined);void loadVariants();
    }else if(action==='save'){
     const selected=chosenRows(listsForRef(),refs);
     if(price(selected)==null||!recipe||selected.length>1&&!confirm)return;
@@ -212,7 +247,7 @@
        pricingStatus:'verified-tda-2026-xlsx',pricingSource:'TDA France tarif parois 2026 · référence complète '+x.reference,
        configuratorType:'tda-2026-tariff',showerConfiguration:{manufacturer:'TDA',collection:recipe.g,model:x.model,baseReference:x.base,
         profile:x.profile,glass:x.glass,range:x.range,series:x.series,hand:base?.hand||null,height:base?.h??null,
-        installation:recipe.layout,opening:recipe.opening,assembly:recipe.codes,component:i+1,measuredDimensions:dimensions,officialAssembly:recipe.site}
+        installation:recipe.layout,opening:recipe.opening,radiusMm:verifiedRadiusMm(recipe),assembly:recipe.codes,component:i+1,measuredDimensions:dimensions,officialAssembly:recipe.site}
       };
      });
      save(chosen,roomId);dialog.close();
@@ -221,5 +256,5 @@
   });
   render();
  }
- return {available,find,limits,common,chosenRows,price,open};
+ return {available,find,limits,verifiedRadiusMm,completeDimensions,common,chosenRows,price,pictogramKey,paintPictogram,open};
 });

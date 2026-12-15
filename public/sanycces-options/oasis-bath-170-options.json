@@ -1,0 +1,275 @@
+{
+  "modelId": "oasis",
+  "primaryGroup": "baignoire",
+  "supportLabel": "Socle",
+  "source": {
+    "document": "BATHTUBS_E_2026.pdf",
+    "page": 19,
+    "printedPages": [
+      36,
+      37
+    ],
+    "publicLanding": "https://sanycces.es/en/product/oasis/"
+  },
+  "rows": [
+    {
+      "group": "baignoire",
+      "reference": "BN302170080WM",
+      "label": "Blanc mat",
+      "priceHT": 3795,
+      "thumbnail": "data:image/webp;base64,UklGRu4BAABXRUJQVlA4IOIBAAAQCwCdASowACEAPl0mj0UjoiEarAQAOAXEtIAJznIgnHOcEcW4QNIFMb/5P2q+zv8o/wn+19wT+S/2L/h8Dv+wAnrEMeDF+79VB3V30dwB+U2bw83TvAecT5xWbhrhQf4AAP7+wj59vwfZWkWz+PBPj/iQ+FJ1ufYP5bMucq9ofOXeGyQQEPrmafN7V/WkgDbeEMhn15GgnYTqOMEdXxy/4lv0RismGpEv5QqDYC34woO3+QD22+1tLEftFaPggH8nsP3PLfNjsbZiaSCfrL3MF52Ea+eso/8ulmBx2DRM8L9sAuYml9l+T76lbgll0j+JjG8/V7EKGd+PiPmsSNvaCfJfNX8ttpjHof2SMdhEPF8YNb/zz0mjfv4w/z7uytspGXwsUBN/b2/Z+/clx3TeOy+Qqa9HX2mMCAxuSASBoSVb4sugX/z1HL7T1AJC3k6cCWYmlZXFN4ILQh0NyvoFXHM7f63mHBLcSD6H8LKZ0TH4oTjfu7Di7W2wUGosmYsXZY8sgJk84FgIjBNOHGQJ3vjBJRpDCYQ0mcd/DuYSqrfkvyCmpfiqJLr67+bC4AXYEwaZ9/xEbkTQzhAlZ5pJ+feWQRttIGQIlDR7MkXP9pIb2hHfqgCOOtznN4NO4AAAAA==",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37"
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN302170080WMRAL",
+      "label": "ColorMateria extérieur",
+      "priceHT": 4851,
+      "thumbnail": "data:image/webp;base64,UklGRswBAABXRUJQVlA4IMABAABwCgCdASowACEAPl0mj0UjoiEarAQAOAXEtIAJ7BSA6jL5Xagphf0gezj5//6vuD/q9/veCA/YAT1iM6VBJ/5vYDlBg2I95CZqdW+JTFvpL+HAlEqhZH6X10aoAAD+/sI+fb8H2CGe6nZHFxJ/1YtJfSQhh/q9w+TN1Xz3imVC2k/PuVVn7q18fYvK6K6vAkSydZbs+tvWZRB2PZITskGKrqwKz1keeLE8w4vIY7Kn+A2nP/kmNqfKNfWh/LgU5TgdQG3ImqrEPTKO0CNd3ZfWZv+YX0ye9nCHYKIPu4dAfqMhhQQgzHo95K8K5w/0DlVyS1F+MV/yC847hp4uP7ah/Uk+cnQ52KFalwcDI9SvG/xMDZXou/c/TS8scIZYJij9Q2+vSUxXiB9bW7Vl3vim0n7IWu8QzvN3RvsU0MGoaTcHqYJP5/yKt8A/lbVpkZzXCrGKlqzTy0MBEfOb+OFBr3Zv618vie5wOQ+FIycA4K1FLUaR/BOYMoskwAF1G872M6mx9JyVqjh23vmxzJ8iwHem/smwIi/5sBHkPL6z8fx8UWFLa6G7uN6DHdLF14KW8X0dFJYD2WKXputlnAAA",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37",
+      "requiredInput": "RAL / NCS"
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN302170080WMRAB",
+      "label": "ColorMateria extérieur bicolore",
+      "priceHT": 5313,
+      "thumbnail": "data:image/webp;base64,UklGRsgBAABXRUJQVlA4ILwBAACQCgCdASowACEAPl0mj0UjoiEarAQAOAXEtIAJ6177+Br+5Y8C1BTEv+t9s3s4+h/+b7g38f/tH+63oAT1iL5GFBiAJ+Gon1JbhqKR1Sh0H7URKYK5FBazguRKVgAA/v7CPn29zckFjoBYP1aP/Xu4mV1bpYKqLGtS0rp7wSswbl21uKwfHRUb6faYqnOi9QjMLn20NumsHeNR/uHRgGL/cZ1P2po3iOm9Pe2Xuwi9OTi/0wZz1K29kpdJyRLunfbS1i14xo9tTxgPQCH0+H/7SUkfxlFUTiORgGf+7CdCS8GPRP/RbGNVPznN0fwira5/H4x/t/gjdjTvevzcxIvccdUaTbEfdPEoQsnwa/4l7nAHTifP0NPlgkPtW6ER9+7z8P3jzfnax/jTwDwpHNsRt9UizsOHW3/KUeQsb5+4f4fZrcNAwNBfkbazHGqDHGxm3BVTS5enmL5LM/1hUee5KW0Gz3En0bkoPzWlsjBVEQQ3gXKG/Tju5f9/zx+rJbw7dJulCXJIuCZ7Dx2e2UdTQDyFK9SmTH4PP+NA6wdiTdhwwLhBU2Zp42DAH0Y3apqsojYF5Tzlie5AAAA=",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37",
+      "requiredInput": "RAL / NCS",
+      "requiredSecondaryColor": true,
+      "includesPlinth": true
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN302170080CMA",
+      "label": "ColorMateria intégral",
+      "priceHT": 5717,
+      "thumbnail": "data:image/webp;base64,UklGRrQBAABXRUJQVlA4IKgBAADQCQCdASowACEAPl0mjkUjoiEarAQAOAXEtIAJ6vrgrQdCi1BTC/+d5RPo7/q+4R+sn++4GMTliMtNOHOJgAYw83fS9IzArPIC4bXmy6Lp1ddvPdKg/QAA/v7CPn7J118xIkSDKLp/j33qMOzVlXfYad7fO9j5flsXtugs/BLsp951uMgY3+lbch/f4Q9SmMETzvvwSrCC9483XmkvZiRgFtvyFyCHyeoi4tn+YTxd7yWKBl4b+YgB7IeE0yJw85/GUySPXXir3Q/SQzrznL1saYusSafGdKxtTiMQwz/8kS4GywoVc67tOo+3O1fFS/hYze13ndp6x17yqs/x27s6mOLd/guWm0G0eU36htOBfPTVMH6n59wq3STkEThEcHUGZQY7z8ezO3MLX98etgdBgBvKydiu8vwIxNXawlShF40BowHXHEyJCRvrVXO4S1HzZfdqh9ujxLfQS3wXBuk5iqQpb87kEp1Q3wPmqHxmSao8WDKbOanP1wXzhq8ADkhBHu/UwzZ4WoQKSUATHJb81ymei4qyq1XANTIT84jy+HRiiOoTgAAA",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37",
+      "requiredInput": "RAL / NCS"
+    },
+    {
+      "group": "baignoire",
+      "reference": "BN302170080CMB",
+      "label": "ColorMateria intégral bicolore",
+      "priceHT": 6295,
+      "thumbnail": "data:image/webp;base64,UklGRsABAABXRUJQVlA4ILQBAAAwCgCdASowACEAPmEmj0UkIiEaqqwAQAYEtIAJ7TrgrQfCD+3aYGkCmM/9XycfPP/T9wb9Zv98XNoXqMzfGs8yDjlleZlkrIqWULSWOLt1io/CRnDZHTeSs4AA/v8SQPfOeBv9Czqr8M6JqLxOE/4xfpotxRTxxS3yY5In9sGHx3yOoCu1+5KjRzbF19x/ba/wx0Tv+8YjIPLLAWGvWq9a5jy9EEQCraa5H7gr/VM5hevjC+W3/9IAcJprb71/1Q0oupNqcnNasJRU1fjTaOIrVXccIj0aR+ZLL/JU+Qjk+2mi38ZLCZ7QdiUX/cBCbw8LmOAjor+DBYnEKbe7xw5EK/8GtzC58yf3/RWPHkMWC0Hify6fnrbzuyyvWrw38yGyNVmDKQX5tZWXWcAgFMtU6AJ2ag8nBIp/jRlRQG3A/p8Nq6C2/ASpWrH8RC6/fbpp2aiOmi7Em6vdTc5m1K0I5PdNW5uIt7gizNtkT9UAysQcY/vF+SP+oCVvQGAHMAyN9s9zVxYYNomNcntDWlGH4PUFpq/PAQXsQZH0Ib20UbTwbdERKCjbT07enwT5PpAgAAAA",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37",
+      "requiredInput": "RAL / NCS",
+      "requiredSecondaryColor": true,
+      "includesPlinth": true
+    },
+    {
+      "group": "support",
+      "reference": "ZOBNA3000",
+      "label": "Chêne plissé",
+      "priceHT": 715,
+      "thumbnail": "data:image/webp;base64,UklGRn4BAABXRUJQVlA4IHIBAAAQCQCdASovAC8APmEqk0ekIiGhJzgIAIAMCWNdlZ/XtL+fAa3kMUZ4sKGUq7/bKu6V9QB+oHrwFtMhZtZCoUhFJTplMYHa8OYFtyWTARlS9AAA/vz3I1M7N3FZJmWFMGf4ks1MxN+KnoNo87vF/y+aKh5v0B6mT9qt+ulsXLF6aiozJ9wL2oh/hfLqdEvTL7DI8APT2I+Dox/mgQAQhhiBb+i4kMSablGStbWo/Ab8gYXkj9Vc9gynkzmRHHNbFQjUcEIFgfcPXbEQaITyrMEDcM/OnH+sL/Q4h+K9HOh44izPAXkdcSGC/pIfd5pRAfNSpAgEuMIbEqiZrvN/5Dy//IGkgUjE9p3mjkA2kW5CTVFL6vDGYALGUN59+RCYqX3Yzq/zkQCmWX6ITZtpimwgFzfKim/nV3B0eXYMXAqA/TY6Yc+KrDmmOWj4BI/IcX0I141G9MEjXjS9IpFieBFhesFJeJrwdi4it78m89MESAAA",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37"
+    },
+    {
+      "group": "support",
+      "reference": "ZOBNA4000",
+      "label": "Noyer américain",
+      "priceHT": 2189,
+      "thumbnail": "data:image/webp;base64,UklGRlIBAABXRUJQVlA4IEYBAABQCACdASovAC8APmEmjkUkIiEcaSQAQAYEs4BYkAKjBCBM4a8QG7/FkRF9Yjvse3FfwqNRctEGsCWzeUYWT86NzcxvlSz8+A0RTwAA/uvH0HCNlYZdeczS7Hc2m/tYCY9aUHOyvkDAQH96eboilXvkYINOE43qmx4rBrZKSFpg8v5krcBgWNnIby4yqHgj8Moe9vemb1LY+aZsroOywenWE6xQ0prqbDH0NK3JkiTfyh9K77cFcWNirYfrBq3FMlAeIpw7EJjtS+QmvSvDDekn5BTO8dVLdoQ4zS9RrbK6yhvR5bwWx1cspP0BkBwV5jF56bOzSp6xMt1KtzPzjJfwMj25VPzg9FQDbSIDVFuxXctdWFonR9feSEbae7n0i0wxefz3Y9ehwZY7HaPgb5oHn66QOtM7JPFAUlnaMKn6W6vEhsmAAA==",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37"
+    },
+    {
+      "group": "support",
+      "reference": "ZOBNA5001",
+      "label": "Luna",
+      "priceHT": 495,
+      "thumbnail": "data:image/webp;base64,UklGRvACAABXRUJQVlA4IOQCAAAQDACdASovAC8APmEokkakIiGhKrqoAIAMCWkA09+oKwF9d1gdwvsBlBA3eQEqCeEdBhmRfevSS83L1hfuB7Fn7CkRvqwYBi85pZaMlQliO7oPCdu54xOb1kpD/PPHOyj/IhAXvwQy9wAA/vtjIDTFQnKqo/BPXiwSRrO17/ohw7tgI6Z/w9lMWtQ+dlpoaTimkJZjPfSIXxDJIj385vN7NILHFCqslkrn6QsFfqK6E5CyyK2AB/8+ncD7TLkxismcmXA/+6uFr4WsBqpdLHcKknU6MjlifrmX/kfZ3buFEQupeYsJFAzDlUAFREcQQUqInCxRlnr5W8Xt7nOL5tQaRNl6e73ePFTJTuV4BzEEE+6oOHJwzf6mVt7T9JbciazCxh9TZ5X1+97WhqNyhp//eB4g7tkO6qcMrhzzQe5/yj1ZdbIDwMn6Wr5aR1XH/2VOO4/QVH9C4WNStHOXVRdEFYM0eCy7NX/pA31aAL9HG3DTA1ucqgOchGUuGx0Lxct2dwSj4R0ztmlxeSmnd7kb0X56gUZ8NNIEatwM7WiPLZYwBOcHsBrDWWx9W0ygy9zIZKtRxoE/uXFE9w0j3I2FMENquApTn2GBQpQIghkEiyc30Gs6sEu/kQGscZ+RtpgvJCnSRQew4/uSMJ5XEJin4RrsJ8kFF5xCv1zNbmNO3i2KVB+RhNXSGDz8IFXikQ8oCP9mtSsbaILKaXDPOIW5baySvk4Q/NZRoNwxLU4ivKVhRx4xwkzVXO4cSa/CCID8Tk/6/zJYt0zeo1Ke4lv0LzQlAxn4jleFmewoeApaFGChT8v0rPfMccJWUJ6ffSEX72lH3uUJGpLJcCgPUbI9Xy8GIItbGU/+VA8gXLjWkDyxJOBWSqWHQqb/yC3yAbjoD1HpUBDpD8ECZpE4WWXg/b7PWeGHQf9psKqtZZFezo1BFqNHizw+LsfAdGHccrmdi7156AXtnup56Yc19urgAQAAAA==",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37"
+    },
+    {
+      "group": "support",
+      "reference": "ZOBNA5002",
+      "label": "Tierra",
+      "priceHT": 495,
+      "thumbnail": "data:image/webp;base64,UklGRswBAABXRUJQVlA4IMABAAAQCgCdASovAC8APmEmkUWkIiGVWq6oQAYEs4BgA6Z+gCgAIsDpLqg2xZ2K9qKpwVpE427zpXGIoAuKDF+gCRwZubYj0l4epace7Fq/u2CJxETAgoctnnnqAAD++bqV9gkapZlepJ8Bh+TP5FxHyvhdx0d9ZE6obOGR0aDzd/lvtHIXMlfIkIU/Czj7rwdzHeD0fdkQGws1dgmp54wj2PGS6hfPRsCpFhkmOvFBEfm7vpwFcpPFReBlSOs6EGjI6KYzHXdesJqc5jt4Xb7InZ0Cw4LJFtPYHr2GsKHgL8mVQSHaO5YiDbd1RFpIn4KhKmyMs9sHCmdCak+D1AC8BFwDw0Py7WRcc79Y8qB9ZrMNsfbZN0ACdt1NS2phjfw0T0EU/fI19Wt22mgL8JV3uhFQ9fW7U8QqT1Rfx2veGVbfb4elF2OeqMwWIdBBBqAPaW0vZmh9lgr8/xAXdCMuYOtUVuPjNtYQ9usnRr2Y/b4RplG59OzrgLpchOy1F5b5vXuKBSbOjoY6N3FE1Ck9+ZpHYtSQZdSB9XAADYO8SdBTjxIgqRM8phMe3rMVjow2NXNrArPOeZPatO7WrHdDLAAA",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37"
+    },
+    {
+      "group": "support",
+      "reference": "ZOBNA5003",
+      "label": "Océano",
+      "priceHT": 495,
+      "thumbnail": "data:image/webp;base64,UklGRkQFAABXRUJQVlA4IDgFAAAwGgCdASovAC8APlEcikUjoaEcZAA4BQS0gGYgv/ssDltv9xgu036j4A96fz/lqYA7QPNG9Dv7H/QP248wfwD8O/qP2yfAN/C/6l3gHMA/gHqBevXzD+nfnJ/gvO//tPQD6Z/6joG/wHgDfOv9B7AH8r/nv+5/tHuf/r/+7/wH5N+xT5i/yP94/JP7A/7f/dP9R/a/aW9Z/7LexV+vv/sLdXi5h+HdsQY/YzKd5w5fCuAnt8KAYioJKFNmrn0jVQLHG5cw4NMaPVhCc2C9bnZi1sSna/RMS72qAAD+92+CasipgcVPINdTKsm/oJg/lerbiSvD0LLo9UZBu+8EBHg0GZ2S/aLopzCMtGnze6Tq9mluOH6+Z3PVN3fRaf/zB0VlqSCfQwdhWE+25BiutbKfHELwm5ndS0hU0p+/eN2SKCJt6ZVP7q0YPPY2wWswi1qQrHmYOLGeKbMLCBKtGvKR6LoCLyPpi2KRGcJirvFWpqUMoCf+NMnY5PHLYgEG+VfOJRSZVGIriQdQTBAHalO1QMQ2UbEfCXSP+owjLVtr54/HivvAhJpKaAXnpAClwXsuPmNvwWYMclnlSvHeKc/kK3Rluu1toHuLaSes2svF+Cn9VGNRwLGde99mZluJaFCK0V42K6b13tH7CNvvpldFxfARAGG3lgA5FMikfvmrfbHdM9DuYER8zMCMboG6QLPJCBzAwb7K66FAusOSSzVLnsnRFOV7fAOfj+Ikwp+s9HHnA7NknMGe9qdLkU8pTCIUXOntjCG2Nk1jE3JaReHa0UTDvwTqcR5QFqkPr2ujV6kTFg9MaIuZR6XCU+Yejq1cELJc/sj1jIRs5dbQExm+L6kermN28SWF3riDo4PO6oh7Xv+/aNeLam/tIW/6kF9cPLyWgi3Hk/8Vn3kt47aBU3GFyUsKKNCHVBPZ1YTeNt7mRnA+ZMU6XYCkMTOzjr6QprdpZcHJK2UNJ1gczhJH1sMPJDoFdRy9niniSBIAoTRsl+r8XNJcNCwkM4l8MbZ5PoPfkiYcYPwfO7vXa++ToHqnoTv0VfluIeei6ar8O5clpqtxn+XNKmrlKUIfcqIL4XqSi0P7H/h/F+6sHjsEvmZubU7arSE8D8z858kGYyerPJiCM7nV+9rGGefHYoNEZw1TpEfAD9e7Eyry4nta8pk6xN3eUEny7xl/ZGq2RXifZmOYDva0YpK52lrnmegK9fzipSBLhhI6Dv75IkQkUJCuFWUyALW8XVPqXtC5hIJuhdK4MNZlV1N4HNHn4w3hHDDHqCizRyNOLVhxg2RHx6XCylCzuFYnQNC9FA/hFWr5FJpQAwiurZBsxxEEQZwMUt6aH2KKVstgCgJ/Z44JoFjtPxEctfGCP5WQdd+RBH3V9BZXhvs9LPYuDNF3C9ygva0wG+X0YVg80xWpp9Z+K/tIFr/2i6Aym4nDEV5ZRr7jZSj88b7biYEEIgdmJMPvXYVsNN3jyD9ObUa4tS2sStIRsaHDX8dt5neaGvPlpzCSymMYUZe8FXbLS8slg6a1n8VemYyjlnLyKCILuZKzY7rcXon3xGVzZrJp1v9KgGptj8ny1tEdPsIs026N3UGnZZHGqgZWJVLP7M6juHO+s1CB+DFLTKqpHVWTjt23KMEvl+eF4MhMcnXyRvRV8rW7xcMgCVIXXbr1ztLOq3hrbkj4zF+Vp4OMTWZSZ4YJZ8MvrA1vHz/LdbFd+uQVZC/hD3D4EEi/F+acbn/SBlWIbBIP0MmfLKnVWop/CoMigNnCWaKOAAAA",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37"
+    },
+    {
+      "group": "support",
+      "reference": "ZOBNA64278",
+      "label": "Atelier Relief 64278",
+      "priceHT": 495,
+      "thumbnail": "data:image/webp;base64,UklGRmACAABXRUJQVlA4IFQCAADwCgCdASovAC8APmEkjUUkIiEcaSYAQAYEsoBib9QVgJkGcBsgrU5cGllamBUkDqjuob2gnBtRilsjgIin0nexdLNBeu2JdAHSzrJeUprs4O8Zr0E0oa4MeMgsKuFJPAAA/cfN7mr4mH4F9N3PovpVbq2ZBhFNOs5R0l3FO8hHWxXHX4u52LcFUbTBvId1Ooou3PTPfpWFP8F5z5G0LP7DCYJ1/qzjOP8cqWvm78pJPzTwmSPuAAOF2pGDRcAJxx1M1RsA4OMAGVcUv09dK5Kw2DJAUDkmVVv6E++kSOtVOWHQlXU+d//pvkb12/62H9mejvyNcOISam1kBjbMJ6NOQ8/2+rgwDMwHgKSDTBFSAk3v2Iq2cGAEJvzRnSqxMXm/r6vb16WzWERcC5M5Cq8252JEwLc5v12y4X11+Ps3zU13UEJ7NMxhbLxjMMMb+BgPbknKT42o/9lkfhergpC8hqoN5tNIHhnfJb8hCZtIJC3bKRjJG5UiFpCm1N9wSVdpbwC3pSCuKM3uNjWneuOF3L/YLAFEhDWGfMXiZHg98lr2c6nka9R8zp+zUcgv2TtQD758uoXH40RyKO6ERvcJzYXuj3eXJwOw7iEB+iUn5+nyRoN9SlarEcNVD4haB+8xZuefIrJDsuKJBxk5ZyArZmbNYTOD6LHv1EtTCICw4yvxG7hv3JV5XRu7255BmvLuIJSXhUMgZfRmArmmWKVz1We1ORBCZDINgES3HHHYEOmaX7OwzGj3HJ+A3o0JSFUSwQCerCzUi5enm02U17PUqnBAAA==",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37"
+    },
+    {
+      "group": "support",
+      "reference": "ZOBNA64277",
+      "label": "Atelier Relief 64277",
+      "priceHT": 495,
+      "thumbnail": "data:image/webp;base64,UklGRloDAABXRUJQVlA4IE4DAAAQDQCdASovAC8APmEmkEUkIiGY6zUAQAYEs4Bi59QVgJkwcBsgwGusKsJpAcb/eU+Veen0Es0D1n04vsd9GYM6vLuXxjQPplNz9SVdmtMPuu/mHVsr6mDmEws4N9BoFbJJgjAmVopvSuqGVvIIJwQbPADiWXGvx9EXHbqHGJ5IO7PeFWdWlWw+iz0nwtVj5tk4O81oC07/2kIOzxU0IgD02bdMEPsNUgX1MhOrhnBTt8IXPkHXA1vbn4MBV9JdLkN+9TMcGmnuBUFFogEFKHlG02UtPkaWQMof62SbR7WvmUSYCCB4ZQ1VOcHea/sYys6GcuQ2Ayy2TtofI8RdLB4cni05dEHAcy2bbMFLGQ1yHwbWEjYt1n5T3sTD/5cb9wgUwHFfjwakc4SaDWI0WXjU8ZWd3dmx0mLgeLX6jAn7rzC6JvefNLQ7fCVy0PIym2YgmToyp5ZznQacPdlsuOrseslEhMod1PM+xC5vOINgoDASfliSxr8rKkQB3uhri+sgqMkSoLzSHxs1lPELOOTCCUrbIdtbWqqpsDAkc4xw4aUMV4U6IXKLy0ePBrhcmlZDn0zNiw05E3BtFGkKMXiLB9AjXQbzoel7UPVuO1bQaplMdBFwr1Yh0wDIltPhvbzPem9QTpLgSKuV3OureuQRza8d8gDWgihulgi4iU3y6SU6uYE0AOVrnl6AZiPgsjZ7ZfN0KkdpM0XkBCzghs4kThAPtQHH/C6InYCA5CF1cKseUR/Lxb0S61/ZR/vWJP8CHKqSHrEC5uULDgtqaQeED4cXLM1vcMminHpvkvYSD0U2zl2dvIRhutk4+2deqNI4O+MbBFARyqbkmKyzR6XbBDxqZECZOpESVskAyNp0npeykQnSOuAA6ihoQForNXVPR/Zxo+u43slU4jAI6PQtdtu375+6AUdQ4lo7hvycaM7lRk4jhonmxe/BlIrca9gJXWjQdrpveoUMYAI1SMq9h6CgDUY8XId/hM0nIjOLwVaef0m891uOyqLzOo1H6aLBM4V2FsUJDZFOKUuxkOIZX8aqn8ANJfNwR9WWmiMkImAVUJVUvGj1Wq3EmVYp2lGqw5MGMVeNUqHrGa2wzYIrdUdmgUeqbT9JPgEgAAA=",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37"
+    },
+    {
+      "group": "support",
+      "reference": "ZOBNA63144",
+      "label": "Atelier Relief 63144",
+      "priceHT": 495,
+      "thumbnail": "data:image/webp;base64,UklGRsIDAABXRUJQVlA4ILYDAAAwDgCdASovAC8APmEoj0WkIqEVVgBABgSzgF8WgESAcYKwEyDOA2QVoOhTxAaRH5r0r38v4nfqX2Aujr+63pVCcs5HHDRUZN1Bp4J6EaRhasRnrYVAnhFuybPj1SRLWtAZnNdhsrFjTxJln8IeRGyDgPTe6ybhB/EwgAD+uFO8AZHV0iN3IIy1h+qj0ToTT1pnyly24giUYOBE+u2wZ2ZHpgRHExhNKHCvHdWA2L0ihaqn0tRxgVg53kYthIFunOjlmB+y9Mn2zG7Cs1/bt7s4nGRivj/CHRVyK4mjD16anBXxjKr/iPMPSXjzncaR0Ofii3jgERfwu+EnVW3FnctCBZdoHUxF4u6tS+j99xbSvb+2CkHrpUcOZW/uOxxtNLw4A5Ak4+/dIeo/VjJwZJc5E5g6kupPTSEwZF0LC9aNkj/i47LbRY93uEAJ0VgzJXHrwNwZgccPBYqmJyd4AsKOiL5UnCmCx33ggEMxFPV8V5TIg2Rw5a57CZA1p5c3+rzdaod8qy2EB4CclOTT3RLsOH3h1SJiE8yX4pM8uEgYe2yuNIQSsCs7KarSc9AGoEuaiXrAN+pJ4kL+nl5fo+fQcWKtZsUqZJiiEucrttIca764rLRlfybVSmhyYSIVy7yULpVrbt8h6zUDTn/lrAvrM1Bx1HjOIX4vXgYyABx+jNtp9/QQ4TkfG+dXs96eWWijbHcXWnUQAY8TcpcUTPK+DznGblnjwSwPXUgtiLvxEbT4+uHRD5Onp1v05SZpe9q3On+JLBjh3NRI5eFpXBR6hXKOgYwQBninS/hbfwZ3OwEERPpC+ayxWvUOQX5GSakHn3zWTwCR/rBjNYc8CNAE/FU97dZJhz7b/8CJqZYKcdjRlwbrCzqWmU4LuG1zwARnhVl1069zpgq4qQXozcgcpUv2PRiFBtGfgN4UoK8BIjlHN3CiK4TnXONEMeBogFd4d5398i6vn2nIFXDsYHtvzeU0funAemfbEI2TYIbWXEVx4F/t1sW7v/kSqZSg4pVxcyG9M8HKGSHiSSArjQS+v72Os8sfEVOZ5MNKCT8BnYW5O1ZS0MZen/n+bWSG8pitBXJA/8WO0xdqpvXvF2U1kOZYRQCBY9+Zbg/RG+2hgt1p6KyR3/oRl7x7Av+LjkT6NVviesuiCnSbiqHeHXhRtBGBQlFjI1FPmW6Xb4YFicdwy4oV6khD7ORMZzqQn/4ePHzhdIQvMlCuUrwnPD1S5EZP+hPP/uXoGlatn8MH1RMBHv74AA==",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37"
+    },
+    {
+      "group": "support",
+      "reference": "ZOBNA62147",
+      "label": "Atelier Relief 62147",
+      "priceHT": 495,
+      "thumbnail": "data:image/webp;base64,UklGRmYDAABXRUJQVlA4IFoDAADwDACdASovAC8APmEmj0UkIiEY6zUAQAYEsoBKgEaB0g1QgQJwEcCuApLLIEOvf4Pi1+tOnG9l3o3foAXq0+er/sfps76I1iIFKujY7a/M0Q+BE3iZYLE3CibAtPE58oq3er0jwci0FQjkDe2SxcpAAP4Jm7tfevi5ozOIB4h9waM7G03WTxLIC+q2rMyYJUmNI45wNqAokvqH4UBG0JMgsdjE7uyl8bw+PtvrTCZCM6L3BvKqLUys98Y93cpjFX/93cP9rx9+a8n7SocxpS8urwZ+en+XsbUb25eOjIzg57hav68kI5ohUZTwCi3Oo+Ikjpj27kcZbif9cl7HlsSKHXFGuQ8MKfryjol5lPZvt3bccIcwW27JN7nZAvgXiC2ZHbyGXpK7ERHXAW2TdkZCQDFGVbfaBjcbVYyqCqf9vfHoKhIHtfliPe/0HMxBf8slwQBfFTY/53v1AwVw9vu9HL4CgLdNRcw7j0/xkOFI7bxSVw9gcuePOm9fXGvOKF2Ap0seWGENakfeCpQ9xiuo4Wse0lXVxSgtxzZb+0S/GryS56wcTrXt7FznVvu4OyD8jUI/MaK+T2mfV9AcospEVhlrGBXZUTJczgo4smX8fOn1IW9YShLLNgorAtCx6NlIf2MtoMZihlQ/4oHN4tKutVj3XVyGMTpER9qUOWId1Ygor21DH8XQSgcrXPsc7IosO/3T+7lqgpUpG4ldH6ylL8TKfvN2bjGhLmrZ9aMf2rPBc+mIuPsH4pCBIU4mt8HHBRX9xhBtCCiPEwVgQRmdVbd98vHtQjv1NOnY0/Wj/QExuhwjHT1gJAaCmhQOpk/3UeIMIZXPnDPgjXHbtzMe+N6VfCRJLo3j1d1L/CVGeYXk12hp2w5PWlqQqEplpZNwOZ9YjYNovWlskWpUiCxAUqb/C+KIDUvfNOH8OVWq/mQ5k7zaSBy6g9ndTgT84V903x/nGg6/5w5jBwTtRGS1vqXbcg5hyYQgs028e+eCJGOir4ZMNwmzvxDW8q6+uC8/ZAjK79EWzfy4StJGRf/k7iJ2R3ckHF7CZ2fCIc4+XyFC8i+To58ttHtiog0CgZlug4L+aGn6Gh7UR77u8kNx3MDf0Liqh1vPRIHcxoXPia30wtkA5iMYRAA=",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37"
+    },
+    {
+      "group": "support",
+      "reference": "ZOBNA61303",
+      "label": "Atelier Relief 61303",
+      "priceHT": 495,
+      "thumbnail": "data:image/webp;base64,UklGRigDAABXRUJQVlA4IBwDAABwDACdASovAC8APmEqk0akIiGhJzgKSIAMCWkAyzOoKwFR67QkQJwEcC639QJUEMs8Yn8R/sfWD88r2S/sYTgepMk3IBpYGn9no7gHbc+6JKDl8Qyy1MIZTWFFTfobRqRtHomGKS/qDjnwFgAA/rhbj4g+BH9lcqfTwmEAU3cf3+XyHQiloVkNAPckbdkFmRPEoH12F3taoIdHsGAbip2lhZIeFbJjJTYs+Xh9iQFQE9de58NkFa74t4nuT9Kd4H4hPXjiG3pGj1j9L1UT1kFSc+ZjaRJ0gPogOASTrW2cfGWu2TfHHbymQvjfvDVm9lxzNoJWm4Cqkph1w+yMUO61b3yh2gVDVJO8XBAB7E3sVe53dzi5ETv3EfwZ/5n7v/5sz9AWcLQLjupHeC/+m8kHmw3tDo0+AFM2OtdehE7uFZjqZC5+EBa/SP8NeEe6drk92ZZ3L9etz9T5qr7qIIasMHoiRFC0afb4EkvjkuPHEPi05EVFD02FSSNjis1ZdG1qwWTa0mq4HsFg+UZhABMtPQjxgBhBJtNdEfD+r/di6ad9S1CLyXCZKeLcC31two1OhlXLCQhXv3JohmTA9iRh1iNO7lnDuNDKgpq9/o4ZLXWUTYjJHErmxwtuTOF3NxpSOVhlBWegwSRAoNfvZ9eWQm7jzi4X3jADc0krl2m6gvnZ3GuoQXUSf12XVq/F33P5Pk7uGcoZvgDU/+unKVtwxoqNVG8KomnMryvYOKlIWmuX4jsXCoU1exanl6Ky3RtK4Q3RqoWkOVLmqfoZcd7DhX2bYo/EPfePnUhEi85z7mcdwkVYNp5ptPMszwJf/axYERuDSoHiYphPUkd/qS+ZhqRPMpB2owdolo4z85KRFWcOlHIFEDHxiNlfCb0algPSB6apwGr6FelCz16vCNQZqlTM+qc0pqz6hHlM6aqc1btVy2uDb8o6xWrHmF209m9oY1tDMFeFGUJoC402JzPYmC7kH/YNe7+XwvBXsU/5bXh4pinhYvhDEvn/VootLziI/pPGqCnAs+Itc+akmVDHzBDLzTyP+XduAAAA",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37"
+    },
+    {
+      "group": "support",
+      "reference": "ZOBNA68313",
+      "label": "Atelier Relief 68313",
+      "priceHT": 495,
+      "thumbnail": "data:image/webp;base64,UklGRmwDAABXRUJQVlA4IGADAACwDQCdASovAC8APl0mkUUjoiIXHAZkOAXEtIAKMD627waoQIE4COBdYOoF366EO8G8o6BjNU9V+wT5W/sD9Hr9oyi7X3Q5+Y/pkgE9v3lR79bj8GnNxg8NBWoI5/qkGJJvUsRVy4w7wYJSO9ARUMCho3kPR6IAAP63m9if4PVPvxCs+swI+jjkAZM7NhGUeM9JVMgk7Oo8HuxPsGK13SVi6nqtlUXjv1ydL1GMn/mVqDQ/I7WQA7RdgUhd8GyNo4mDbEi/rjC9SiqOV1v9N6/gnCMYbPSUqcVtMDMM8V5355/TWpMy6UreakD0Yxtyz0DePMdEr+phyHLxE0tYBWMDcqjQ7R9D8mVjc8mfNbUyHTes3tBvcpGD5ep0g0BzQB23zbpiLUziHi8oNP0mjf9WfNt8HEjd0gelG0Q9DBC4ssjHFEjErJdK69frMDDCW5FEDZ5Pna12METpU0fY9gGD4DszzqtNYAOfDCZBXfKbPNhTmNj7uGdwb/BY/mVkVjnTFXm/PNDmn4aLgYqCScyRvm0fVvep1sOasrzH31j/B/+bBB25HEi8CxU/txab2SP40oiYIQQmlNbe/FENuoHJYalvxJ3sc6Jj8q9L01FdwsCwLnMUobsEFP96kNYClQzOZRotsJGIHKGZSHyrq9OuX4DE+aF36ZqFXuu+SQTXrszdwD8qqRth4Y4p10qjjSBrbiSsS/dMFHQtNu1EmTm3xqPn2B3/MQ03KX6de+vPfedViXeIp2UVpwMNnMHyURuCI1Oba7Bmv0d1BcdqTwlZFuPUKWgMJ06nNeckdZiTew4HH0zY8Wt7c/kIyCmlo/4TVdnsWhPaUsn77KWkkeSbkpNeD/b3V+nXfMaimFcRwce5vfBilejhnrpHciVLGmeLNhSTBLEAREkGnwW5220N3wB2n+B32WborBvyMhi1YKPo3TKkPmW5lNQjrS9ur7IOwHMbIQeVZRI4Z4i560SSOy2f6gtoDDJd+vzYg5udr7/vNpsc7A1a58XtmKQgXb8/3szD3Ms55loTbIfhroYpszhmJTauncCTKrSLby1ILmHNmrMMcD4MMntbvVj0uZcKEnRiBD+9bW6EFoiyzTyU89JR2Sh6yxvCcv3BfN3O67EXUwnGJrpfl7JJ4gAAAAA=",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37"
+    },
+    {
+      "group": "support",
+      "reference": "ZOBNA67138",
+      "label": "Atelier Relief 67138",
+      "priceHT": 495,
+      "thumbnail": "data:image/webp;base64,UklGRngBAABXRUJQVlA4IGwBAADwBwCdASovAC8APmEqkUWkIqGTnAbYQAYEsobk8rsGQbEdnUxjD+AIVGmuyLdmhoB0aMwRdW1laSEz9udvohtAk3XAqdMZjaAA4n/4Neyn3b/3X9N3PoxYtv0lhF3klREA2cUioTQUd1XCvyuP7oUvRNu1/5WZIEe14+/Qr5XR1Ihi4KxZzmOdCGk5Xn+YkkMuC4tymcpV1rRryLsO/+KytiWb/myHfU2YKhBq/X+mv6l65dv/MQtdjAwHsiFOFmQ7RjGFANmlGMDG5PQKwGJWA8NxGjCziS8fmAlW6gbidqKN4UiQ3KBADAEXYDe7lxjP0WAR/q/0DGp3Ru032dIu79d8ignv82cTvaDMB7ryT/PFfyn1WYnFG4qUSCTwZndwGLoLN5xRyfh/h5ymqffnFGOArGpZbm+DJflQiQJqv0jXlTHJVU5zEgNxt7AQzuh2MQGGqvIqQU32QZs+d/FNbCRBddw3X8RtkAAA",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37"
+    },
+    {
+      "group": "support",
+      "reference": "ZOBNA66271",
+      "label": "Atelier Relief 66271",
+      "priceHT": 495,
+      "thumbnail": "data:image/webp;base64,UklGRmICAABXRUJQVlA4IFYCAAAwDACdASovAC8APl0mjkUjoiEaqq1UOAXEs44Ae+ksBCBs0h6sdLdmcp2HEyKVbgzbx+/zvpbdSoMg8eXxLIE/+wTQV3gkXhba38EDW8jCuOfJhqfhlqvoEegx/vImCl9Ch9U03tqfs+gAAP3CF4F+9MLb79YFn8fvPejQ51l/8WOWPaqJjHgfLr+tm7OO4RqBmJAX+XtS73/sddl/lSX9FXI0UjP4nrYssi0ZdEoT0kktUV+4LJbCsRytq+bzJCmAg6aVlbTGoy2xGfMHrrbo9iAsUmGU3K+8RsLkeofV5QpZBmDp66kCf/jVv9TzUP9le1X9Y0BUcVPVYSjQcTXC6rarKRu7pPxYTnNl8P5fYDDQrvHXVsaIgzYGU6P7oG/IcN7jQT4D35+JHCRvK5n6p8IqxwhTz2ZcykYiBKgok41s7KTgGQCD+7VWH0Pxj8bA1JBjUcIpcV6qJabsouWTUIm/nPqYWgjM8aURHhmYtNW1JfUG1Kl2RgdmtOE1+Ty8S5OaOyGhbdQJxqVgsb18/WKALsVaii35UAlEqiDTAxCZ2ShD9m7fa830x6+lTsZxIXN3JTS4nBJ95UD5/PmxjfaGnQ4pV80sdTBnxCgItb/pHzciMSIvQ0SfW4DEuAN29NCqMQWpnbQ/lLKQmZFMCg/65mf1gFZyGTjOCRyqtgy3SNHonYD7ET5TuUDaLMKa7nYb97J/Vx6rinQP2kctlJlcuoNbosPLpTAqXniI20ZPWOb0KQ+ZqaQGDIjduKVEVi7QI5sR0L+pNGgUXvEjBhCKvQAA",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37"
+    },
+    {
+      "group": "support",
+      "reference": "ZOBNA66270",
+      "label": "Atelier Relief 66270",
+      "priceHT": 495,
+      "thumbnail": "data:image/webp;base64,UklGRugAAABXRUJQVlA4INwAAACwBQCdASovAC8APlkkjkUjoiEca2wAOAWEs4AAIdqob4b67j0aA+ea0zmwkqPUCyRXymfpLGAA/D9iezv21s6B+m7n0YsjT7AXU3U12WtnmXZkR2UUCP7UMDh/1aTSTc6aMu09HRrAEbLNVPrXPn+ZPuymH51/vWll6v/RP+mgAuTOgZUx6461DQyWJ1OhEjKaxVXKL3iCHs8JYGEW9T4GBeps4TupHEwNeMoO7vKqFFW8Q9a1/KbgNhGG1jsDOCgTZT8F6Jyf+TOGLB40dJcv6gBpHegPGPFJgAAA",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37"
+    },
+    {
+      "group": "support",
+      "reference": "ZOBNA64183",
+      "label": "Atelier Miettes 64183",
+      "priceHT": 495,
+      "thumbnail": "data:image/webp;base64,UklGRsoBAABXRUJQVlA4IL4BAADwCACdASovAC8APlkmjUUjoiEca2wAOAWEsoBlA9ZtiNm7V9PHCYhHZz6KcZdArRcUGWOia94QklS3+JRvC2kO14CDY+UjrUguG0sfOpmyAAD+nDIB+vdGWFDSb8ed11GhmaOOIxMAdb3A/AHnH9cbm19y/9nfl+2H0mL93VJSCy08MpAkvjTgWgC3101ZuFUICw5By1IbUaEwDSk/iD859RrWLF7pCY9VSkueTm9qPoqv/k+zArVkVIMQi8mLbcaF/J3Ireil3LbNa4bvs5Ki8lUR2i2kXbERNUmy8PiWRu5Ts25ywOYeiij778A0dKl6zH3kYbyRYUveIKxjNtP1EH4bI3rDNmGg8zQbqyNeO+23V+vLGS2MRa85SKQnpG3zoeVmNOaUSTQxOyOLyrsI8WNioJIopZap8kMSlSvcwm3oPVjRx6khlDpsKRlQqUGW+p1FP/cP/vJ8CedZ5fEhN2CmMuSjisR/eXz8BBvHNqdKErHBqkFRV8xxjJJnd+Gv3hWYOK8tmxlMgVjrQtqVO9H8amWXPnA6KwsKSXg1FX/c5SP0rVgIYNhIMk2dUjIidWP+C+gfbvVnkAAAAA==",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37"
+    },
+    {
+      "group": "support",
+      "reference": "ZOBNA62096",
+      "label": "Atelier Miettes 62096",
+      "priceHT": 495,
+      "thumbnail": "data:image/webp;base64,UklGRjYCAABXRUJQVlA4ICoCAAAwCwCdASovAC8APl0mjUUjoiEarAQAOAXEsYBmwNCc7JgE+V0j1ZbUU2u57zhlbLfN/GiDfDYY+h7hj+rYzaAZSfDLtM6WwAeHiWp24FvZrc3RSloxwDl5btBo9BRJJiDmoAD+4cG4O1ty3EDGaO0+kqCRJP/sLFgIByQvJaDY62rSf+Fa9aHsD11beKYMnR71n+kZtWrwNraa1X+KZYaUxXhPOiLQFAIWv3L1bsnTsg8U7VX8+KzlwPj2Z3Y1QMoMyqMD25U3Hi2YruOKyyxM/FBd1vE3ZE0LK5F3WwSKdrLPE/T5NAvFo83mkDgCHsKWfy+NVecDAK+QuPsDfneDzyCE4WzmGyYayNIA0ZDPfg3uu83mux2UdgLeXb4wpMiPzg0ZQFFht40srQqHLTLoIcG9TMSdYk8nUWn6skWLfTj6JCNGifWufF2thw1TmQ6/S4GiPGrifK0bUNtONtwAXYQICF3jecZ2p/bcV11XVMIugheDQFewCQuG+zpCmZ9UqCyFRjZ90PmmX0CaWc0cZzIZfDjotEkpyIXXCkWn4pSyFAti3dek5/mTP2KOPR/Fmx9D52k7XkZVOvSR2qyFzHtkARwDYAI39TvgSzvgOVLzXAT2wlZlGFPb672OF5K55FkY7YIil9EG1vKS73t3JUSK1w8KPLx8hvt93Z1UcypnKnY/JNsG7/ILCCHmXb7DVH4G1dp0MrFTc0rpDHtFICdsU2Vq9vcAAA==",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37"
+    },
+    {
+      "group": "support",
+      "reference": "ZOBNA60000",
+      "label": "Atelier Miettes 60000",
+      "priceHT": 495,
+      "thumbnail": "data:image/webp;base64,UklGRlICAABXRUJQVlA4IEYCAACwCgCdASovAC8APmEmj0UkIiEY6Z4AQAYEtIAKMDpBqhAgTiA4ocfKz28L+GIGH3uGT3T85jcO/f5LNg6SYImIaoBvVovyLbS/z73icrQ2UiLVgrTiQqcds5UkiBAAAP73b3X1eZpXiFhj5IvJ7HkS4ottIK78tsD8TJmMSU/xqRyj/8j832mWp8d5/hEoZ/uT9LNv/+VvOZfVwYgLsl6T/uQuB1FvtpnVC1fSBKaccugEGvoiG9jvbxYeM5ufg2cloqtDTNb2k/56jpnKu2LCYDKOVwG0+FksOnOuD79uj5xXEn7ADJosiA97G7CsxbqKEb3IrJ8+8k2XCYPbHv3JkSqbNyvoTaQ91PyPpsh5/xYVe5oK7hi04N4qZLMW+umcix9k9IpvXN/FtU2RNGC6OKXReqGL31zYsD1fOSeKLNX2oWfp8RLFOHwC4O01QawhUEZbH2QbJZXZSxr9sHgcgMajeQ9JvHLeeSyPB4SL5JFDJgb6MMexUENVWhtUzo3FB2qdnFKmX3DbYeW0GqqxKEvfEOPaKOtO778td4KS1uF7y1G5DnPklkczR2w5PbAGc8jzk64JX7uNx7uhiSkfnXMtxqK9MUEMClqTfQKeDesXXjjyzV6GfGhedQzjViY2XBMnhrIo1KtdGPO3Y4C/ApnwTKGvvAZGjupy9kZ2q6V3sIGOHc5PG1jLYpOhYK/YrHinxTXft4MRGe0H06GFC1AFLWkr3LznVrKkc+ClYVmHdO5zWNvgfO9wpTnmWTcfZ6KAAAA=",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37"
+    },
+    {
+      "group": "support",
+      "reference": "ZOBNA61008",
+      "label": "Atelier Miettes 61008",
+      "priceHT": 495,
+      "thumbnail": "data:image/webp;base64,UklGRvoBAABXRUJQVlA4IO4BAACQCgCdASovAC8APl0ijUUjoiEarqwAOAXEtIAKMDpPqvjgXZPLAiAMjJXG4I0s37Vmb28Dxr3kcVbt0dF4u8nvj6bEw0bCaN0HjjJ8V58YAmPliklNvaF8bh0tUPgA/sp3eyYB0AHaPr6incT857Sw/w5eIqXBeLzlpkyrOqNqXds5ae26mcbYAc2/0HxlcxDZCpGxH7IDv3QAupwhyIQ2sZUxiqeBK4eWE3SnBZNpP9rvIgt7jUmnNbo8AgUBI48DTcweKrOn8yeKOO6F+Qhfqf8S/X7x4xe4B8YpmmrNVMd1Ww72jwDa8Mbk6qmcnhJC2NoTkfUFwrYvb7GbgEJqeI/BMa79w7bczC1l0vyMfDlsJi+2kNtUm9WYUmD6ULVrQD952yrFxyc8vq4A1SZA/NU4P5tYvio1PWHyBxeMfTCVTyYtlXVhDvOY77I6/VuWch/BQTr/8eAoU706JmicvxHXasM/yfhD3HaVqILZqvaPHTu+m/i3HI1FKxUNbQUY9jfEncPhuEaDDHMLQx/nNfPR8Ib2UIMSOHvF9/H7fVUM3wrxuX32qZ36Miqa8G/PYTviNn6uYBpOUEyka53IoV1NtgtNsl3x9xiqb/ZbpZnIkO6SoBnB3gYtlghp54eL6wScV9TA6hOCVQAAAA==",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37"
+    },
+    {
+      "group": "support",
+      "reference": "ZOBNA60021",
+      "label": "Atelier Miettes 60021",
+      "priceHT": 495,
+      "thumbnail": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABwBQCdASovAC8APlEgjEUjoiEcZAA4BQS0gGgqGkLdG7OsrrWYkcjs8RKvcJuwaU84Gv24AP7CvuFv/g1/ozQjyyE3jCAdJRgOg7rCf/hv0k7iClUK37K//Fvb/1dR04Q0tWnWmYGCpfM6Kpj6Uo4O/Ch/634nzLes/629erd4m17pNRARigpQ6PFnapSEf+jj4GuRgYtkWFd+8AA=",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37"
+    },
+    {
+      "group": "support",
+      "reference": "ZOBNA67015",
+      "label": "Atelier Miettes 67015",
+      "priceHT": 495,
+      "thumbnail": "data:image/webp;base64,UklGRugBAABXRUJQVlA4INwBAADQCgCdASovAC8APlkki0UjoiEarq1UOAWEs4Bn09TvdhiXaVeBOzGV8EDZLGxHQyZudiieCaHrko+bFfGYnLTAtbJ5FXgCoo93kWJYrRIbgOS3UukRGq7m7nwvS+AntAD+t5RiMyEHbQn5TCXA7nTBtmtXvPBwtI0Mgs+EiyOsG7mD3YB0NPUJBb6J2GkPudfmX4XaPsOTURsKPOPGv5rd7YK3JVAECyYBcK3Hwb/ObrLK6mVSRZ9eCnmIR8JBSuIpkP5ogxzWBJVjWUIR1+m9+K/kJ2yyqjPGu/egtBx6n/DfJotGbeZMp1tmyuB2ugc/CurIZKiCDXoR/NmWfr8rIXlqUbsL/EvoVxxU+/0+dWKCUMT0clXAGtpA71ozeVXRdwpbSrRHFy4LhXhVnQGVEfi6pFG3LG8GYi4Q3ItAFOlMg+DO6h7IdwsYgkB1VWQlm9txrMGcIJMbw4HDaEbV6zHjWjQ+C+Gqk1L2E+KvWFtDFRWLCuX7pUITmi8g//Ng0jyn3G3QPxpUqNg9lPTopyzZtZu9ip5745fEu9aWOGjLvjA8TWRmKjSSp9SpqwGVzhoq+/Pema14tya/hOOyCcO07qiRAUdhkwKpJOgEcvGyCcJ+L2RRAVYYAA==",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37"
+    },
+    {
+      "group": "support",
+      "reference": "ZOBNA67017",
+      "label": "Atelier Miettes 67017",
+      "priceHT": 495,
+      "thumbnail": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAwBQCdASovAC8APlkmjUUjoqEcakwAOAWEsoBlPAeR9EC80M4E4xZjCDBTVXzMm4E7cAD+7S/jT//Br/PyHRM6RNf0wPwb8cEOiL118TH/9dWX/ux7nXA+6v7iYWq+FMuy6RzfUw+XeKcINhf7JY857j3Xrin8Osa3iaFASrO9iulb5hWi5ni7ZFnX3KmdH2zuYsk1Bpgro3w6aaAAAA==",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37"
+    },
+    {
+      "group": "support",
+      "reference": "ZOBNA66031",
+      "label": "Atelier Miettes 66031",
+      "priceHT": 495,
+      "thumbnail": "data:image/webp;base64,UklGRmQBAABXRUJQVlA4IFgBAADwCACdASovAC8APlkijkUjoiEarqwAOAWEs4BlLray0omDQRubOsfz8xBA1x7+9IvMpdJgYwQlw8sZgRE0X1j8imNE8BTsO2IT81yYhVNJSAD8JUb5h/tWMdpSRInbTtULKHci6vkyM+pX+dq2Ps++uLmyIgRNHtwOg99kUZUyqLZGv3cmxrZTBMQNsJJBfK/25rq9NNJXXog892p+/tk+qUrJDXQaaXMuqABIvK5rxLALoINDVCJdb+FlbgJilCsw8zVgsMH+kVLi11PEcCAOgZDMQ7ydA2kWsjbySn3WBP81j9w7r2I8t7u65dC0FTxijMWZnfqZWSAmfSW0cwzHCibakWU6TFv59dqiuKo5IBgMYllUyUxs3v7TyoQ4B/P8wR5aYrHpG3hAjtIU5sXRNCcCALML57STzg+F9vMJpc1SMHoKbr12g9dKLMaoo/J3rEusXpkMAA==",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37"
+    },
+    {
+      "group": "support",
+      "reference": "ZOBNA66006",
+      "label": "Atelier Miettes 66006",
+      "priceHT": 495,
+      "thumbnail": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAAAwBgCdASovAC8APlkmjUUjoiEca2wAOAWEsYBmSOieBJgMEAvgAB2a3EHWyv+9mQ+KOkiFtnLGCh+AAP7vr+il/+DX+dFj/iVHF3fbv8Yp769vP5YMLaPoV8rxZPT5Suf/sQ/f92Bfv69j5/4KsrEX5/4KIxaoyi7Cb0Y/lknr0mhTEu+/0or6n1vtHTjv4dY10u+C+okjX28nJioarnycmJP725Sl7Ab6hJWSWgV53GPk3uNYn1TqlDenHAAA",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37"
+    },
+    {
+      "group": "accessoire",
+      "reference": "BNACC208",
+      "label": "Repose-tête Poniente",
+      "priceHT": 308,
+      "thumbnail": "data:image/webp;base64,UklGRsABAABXRUJQVlA4ILQBAADwCgCdASo2ACEAPmEokkYkIiGhKrQMAIAMCWkAEKc5P6aD8gxgVgB8NuZj6V/4HuE/xT+f/7TsAehb+iZ6rDqRvCTf/fwwPz6JJoN92LeM9It9ow1rJEf59zeOEv/JEgAA/v8SCvXUmBBosTyA9eT/HY30c47fnz1Mq+I3gH/i9A5+eSJPlI3jUR7PEXd2+4mUD2KAqoO8BCRF6z/KlJ9rZekLmzQ+++tKkEq35HEZjPHUTvkck7/4/liRRTtuLaavFrxBja98Cond9zf0G4BJLIffVR4RVUX/CDQGh9XGAarlFrelb/NgHU09etopipcoMZMd4wDrEWIckPkp778TztSbxWQt0yPuv2n/6DdFI8dwxj/ohoEmlwEauv7PuWx5gBM//7YF/6vg+WpiNHbwEmT3LZ9f0T2dUU+YIv/x0SJ/zTFNTBoQlUcnHE1qknz1CvXadG8lyfhCXWqVfXUi7/gMXW34s7+27HzveXWP/vFfXKrpC3Uobz7mv9dtlwDqZ8oKAotXYK8BP2n/u2JWzNCJwRBy0OW4vFCKV8/Vf6WH10GTruUg3h++f+Ikv4AAAAAA",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37",
+      "exclusiveGroup": "accessoire Oasis"
+    },
+    {
+      "group": "accessoire",
+      "reference": "BA002BN302MA",
+      "label": "Plateau Gregal Ø 30 cm",
+      "priceHT": 347,
+      "thumbnail": "data:image/webp;base64,UklGRpQBAABXRUJQVlA4IIgBAAAQCgCdASo2ACEAPmEqkUWkIqGYDAQAQAYEtIAHPEsBlBGL7VHM18WX0P/2/cD/j/9o3yv9RA7NcVA658VhEVgXHIqdxEbdjGIMtYxAjBWV5q5WXQytUV5WGAD+/pO2TBc1eBAX5jri52jBE3FrgWgijJpmzir/q/BQfpofdiAgjM29TGjbHSu335UzT6f3zSQ6tTlXwTdxer9VOP2R/VdfxCpwi/kHhUiiD99bE02b2Hz5A6vfIU/Agmq8SXktRBj/CeEnt+FXOoZGyR5twitDdUBUyVQaOvCjUIrJfMc5b2s4EoRwi18CfGw9u8TaZb3F4skW/X7MVmJ7PM2G9HjFalKixbPjlUHQ0x3i755h4/0r1oS3oAUXIzUO+XCrZThLKdFsisThbwUabT4XdTJ/l5pHTzP3r7m7TE2ctrm54dfOJKSX/jXlN0ZUSZ6HIwtkPtIbZToSeS2ocOb9+uFyhwceWG+FXFNbClEI8797zAqcXm0n8+Byk/8zo9JkA+e08RbsAAAAAA==",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37",
+      "exclusiveGroup": "accessoire Oasis"
+    },
+    {
+      "group": "accessoire",
+      "reference": "BABN001MA",
+      "label": "Plateau Mistral 86 × 20 cm",
+      "priceHT": 385,
+      "thumbnail": "data:image/webp;base64,UklGRsIBAABXRUJQVlA4ILYBAACwCQCdASo2ACEAPmEskUYkIqGhKBVccIAMCWkAEgB9amAdgNYGKY/6/km+ePYF/WH0SeoR/VIUK6u79cf1g+0Liq/LdvfilpJ9YcpobR6LHaWbEdt4uAD+/sOVlTCeZs3TCNGUdf3BsAa9+VPJfpTu8pf1+Djwqw9SLZQY9hYJ20c6oDRlA/L5HF6KdpDcZhtU2FGKqO0r5aqunxv/iVdjIGrVswHRF3/M8OeukTVZRwnpJIDX2Efjo/GgczPPD702wlrbgmmosHBdqI4hgfvGvalQIdf1mpskSf2vxJyDOlZxZ3luGlZhGZA6gYIa7UiNcUU8eyIXzHnzsvWUn0fvlZP2HV8d8gWk3/IPT7BpnGfi9QGk/dp/4/gATQez/hf2V7KsJRITlj40mwePp2/rYv7Zoeg/XOO/4cz6B3o++qlIylTq4IsAiFbIx/g28wwQftjuWiSISm7znlE9h7AWBqG7ujpsUUgpSdTkvAIT/qCBFCxyvYFYaCVZQvlz58cb1nXQleWu7Lb+l0jERLgENMjq13/EMJPZ6S7Mntn/Gn/mXWrGd3lX/YT+bM5EGT9dOueAAAA=",
+      "thumbnailSource": "Tarif fabricant 2026 · folios 36–37",
+      "exclusiveGroup": "accessoire Oasis"
+    }
+  ]
+}

@@ -6,3 +6,25 @@
 #dashboardSpotlight .dashboard-heart {
   display: none !important;
 }
+
+/* The scoped brand launcher is a primary action, not a ghost control. */
+[data-scoped-manufacturer] button[data-open-scoped].btn.ghost {
+  background: #294c39 !important;
+  color: #fff !important;
+  border-color: #294c39 !important;
+  min-height: 44px;
+  font-weight: 720;
+}
+[data-scoped-manufacturer] button[data-open-scoped].btn.ghost:hover:not(:disabled) {
+  background: #1b3828 !important;
+}
+[data-scoped-manufacturer] button[data-open-scoped].btn.ghost:focus-visible {
+  outline: 2px solid #294c39;
+  outline-offset: 3px;
+}
+[data-scoped-manufacturer] button[data-open-scoped].btn.ghost:disabled {
+  background: #dce4d9 !important;
+  color: #344c3c !important;
+  border-color: #90a68e !important;
+  opacity: 1;
+}

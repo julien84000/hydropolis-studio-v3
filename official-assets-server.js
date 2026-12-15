@@ -149,11 +149,16 @@ class ManufacturerAssetResolver {
     const url=p.productUrl||p.siraConfiguration?.productUrl||p.manufacturerUrl;
     const model=siraModels.find(x=>x.productUrl===url||x.code===p.modelCode);
     if(!model)return empty('Sira Concrete',p);
+    // Finish photos verified from manufacturer variation data; do not make a
+    // separate upstream page request whenever a user changes a pigment.
+    const verified=require('./sira-verified-media.json')[model.code];
+    const known=verified&&selectSira(verified,p);
+    if(known?.finishMatch==='exact')return known;
     try{
       const data=await this.caches.sira.resolve(model.code,()=>this.pool(async()=>parseSiraPage(await this.read(model.productUrl,'sira'),model.productUrl)));
       return selectSira(data,p);
     }catch(e){
-      const fallback=fallbackSiraModel(model,p);
+      const fallback=known?.image?known:fallbackSiraModel(model,p);
       if(fallback.image)return fallback;
       throw e;
     }

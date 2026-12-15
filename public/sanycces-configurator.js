@@ -1,0 +1,621 @@
+(function (root) {
+  "use strict";
+  const allowed = { drawings: ["sanycces.es"], documents: ["sanycces.es","links.sanycces.es","drive.google.com"], product: ["sanycces.es"] };
+  function safeLink(raw, kind = "product") {
+    try { const u = new URL(raw); return u.protocol === "https:" && !u.username && !u.password && !u.port && allowed[kind]?.includes(u.hostname) ? u.href : ""; }
+    catch { return ""; }
+  }
+  const normalized = value => String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+  const familiesIndex=[
+    {label:"Accessoires de salle de bains",types:["Accessoires"],sample:"Duna · Gobelet"},
+    {label:"Baignoires",types:["Baignoires"],sample:"Duna · baignoire"},
+    {label:"Meubles",types:["Mobilier et assises"],sample:""},
+    {label:"Parois de douche",types:["Parois de douche"],sample:"Single"},
+    {label:"Receveurs",types:["Receveurs de douche"],sample:"Cover"},
+    {label:"Robinetteries",types:["Robinetterie"],sample:"Pool · Mitigeur de lavabo mural"},
+    {label:"Sanitaires",types:["WC et bidets","Bâtis-supports et accessoires WC"],sample:""},
+    {label:"Spas",types:["Spas"],sample:""},
+    {label:"Vasques",types:["Vasques","Plans de toilette"],sample:"Tempo · lavabo"}
+  ];
+  const familyCovers = {
+  "Accessoires de salle de bains": "https://sanycces.es/wp-content/uploads/2024/11/1FoX58-AihTg-qeqNvsmyL06Vs5WWbNJc.jpg",
+  "Baignoires": "https://sanycces.es/wp-content/uploads/2024/04/10BFJzeO0QYviUlgO2ZChdTZUAKVF7pwz.jpg",
+  "Meubles": "https://sanycces.es/wp-content/uploads/2024/04/13zNwvsPyiAgbSppNuaAzcvW2O7ini8nl.jpg",
+  "Parois de douche": "https://sanycces.es/wp-content/uploads/2024/11/SINGLE-RG-FUME.jpg",
+  "Receveurs": "https://sanycces.es/wp-content/uploads/2024/11/PLATO-COVER_HOLE.jpg",
+  "Robinetteries": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-MURAL.png",
+  "Sanitaires": "https://sanycces.es/wp-content/uploads/2024/05/18HLmoEUONADehRb06tuZBYGsUMDvDghw.jpg",
+  "Spas": "https://sanycces.es/wp-content/uploads/2017/02/MIKONOS_01.jpg",
+  "Vasques": "https://sanycces.es/wp-content/uploads/2024/04/12mjXWjrZPrmRYETNsW0BjOH1mAKLqyjD.jpg"
+};
+  const verifiedViews = {
+  "duna-bathtub-freestanding-170": [
+    "https://sanycces.es/wp-content/uploads/2024/04/10DNMoDCe22yZMtnnTBYZAIXdSxkv6CBu.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/04/10DgE3gIEmFm78vS3JfARXopRyjmmCdfS.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/04/10Bd9XvUi7wP1WiUtB7RAyZwBy5jEFFUN.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/04/10DWfkBT9oVMDABEuVy1eR7JmZaXERBQQ.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/04/10Cz-UwZNABm1GbBwfG0nR79CyN8drFFE.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/04/10CwhvVPy100brf2ZCIQIOWcqldZCLDxg.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/04/10CgoF865NJ1qtsb16tVKSqR-RGy5D29O.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/04/10CcHQuldOqeGl_Zj0v1TQ9QuYCwUOBET.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/04/10BKs-NxYaJ5zLtzQjczW7EdghDJ74EGb.jpg"
+  ],
+  "duna-basin": [
+    "https://sanycces.es/wp-content/uploads/2024/04/12cQ-MD9TVKKEysbhJkGu03227vf7yqub.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/04/12dBh0URQYbh_aHkxz6rV5zzD8LiCZscl.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/04/12ZuX88_b31EyXeVjkM_2x_HYHkU0ITPz.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/04/12Z3zU23bNhOkoy8j7cprc-YiRJ_4T_H8.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/04/12_Xv28qX9Ku3QWX13xDvWyTkdln-v9cz.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/04/12gQ_XoNXGRfq_0j4eMNnsJb-wco5SOBh.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/04/12emEZpygFS3Qw7InYXNHv9a0qX3n6gVN.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/04/12gcyI8PHenOXDb1lT7hk-x24Beo1awaV.jpg"
+  ],
+  "tempo-2": [
+    "https://sanycces.es/wp-content/uploads/2024/12/LV-TEMPO_3_Lavabo.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_TEMPO_1.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_TEMPO_5.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES_TEMPO_3.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/12/SANICCES_LAVABO_TEMPO_1.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/12/SANICCES_LAVABO_TEMPO_2.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/12/SANICCES_LAVABO_TEMPO_3.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/12/SANICCES_LAVABO_TEMPO_4.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/12/SANICCES_LAVABO_TEMPO_8.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/12/SANICCES_LAVABO_TEMPO_7.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/12/SANICCES_LAVABO_TEMPO_5.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/12/SANICCES_LAVABO_TEMPO_6.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/12/SANICCES_LAVABO_TEMPO_9.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/12/SANYCCES-LAVABO_TEMPO_3.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/12/SANYCCES-LAVABO_TEMPO.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/11/TEMPO_8.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/12/SANYCCES-LAVABO_TEMPO_2.jpg"
+  ],
+  "oasis-countertop-basin": [
+    "https://sanycces.es/wp-content/uploads/2024/10/1L8L3xMOME3e3RSihk3xJlavnUl4yVP32.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/10/1L7LP2d1R6dQ7ifSei05gTFAcbEH5R9nO.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/10/1L5b-i17313vTUogQnYU8m7Xdn_9kCUFA.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/10/1L7KULbK5QhtniWGLCXDtA7YU99bcH4kh.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/10/1L-m1wV3brmH31yxkf2ir9EoBU_AEV2TA.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/10/1LF-ErwvD04zV4UOl-GVgJ1Xc46zNq62c.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/10/1LLJYIpBGEjD_pEUy6eLIbu0GKQMcG2qi.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/10/1LLFiu1W40RFBUnVDwxiYVyarvNcGtS6L.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/10/1-aB8f_ax65Uedkv4BJW803ohBfuosMDV.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/10/1-WylgX8Ctw3VTjvZ82oJgiBNjm69B9qe.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/10/1-UEZVab0Rzmu6DyavoeeLt5ch-WDbAPw.jpg"
+  ],
+  "duna-ofuro": [
+    "https://sanycces.es/wp-content/uploads/2024/04/130vQ2st4ZdHiKmaE3cuK0ZalXJKND6vT.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/04/13-vAkNtMVKuW9VmMRc1S-U72Gt-qM8kN.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/04/10BSvk61SKP6j6635TBykMo0Jvtaw_DuL.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/04/133yQFbJf8xUJaKwV6t5O2wm0bVNzShCP.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/04/131Z95T6Fsietup-6NabSYJrsULvhaGaJ.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/04/1310dw_IZw2r0h5_3GwiCr3au3KBXS-4-.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/04/134D5MpxPQg0qrW1Bj8PCT5g1Ciz78wnF.jpg"
+  ],
+  "calma": [
+    "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-Calma-15.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-Calma-1.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-Calma-3.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-Calma-2.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-Calma-6.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-Calma-4.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-Calma-5.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-Calma-7.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/11/ASF-SANYCCES-Milano-2026-4-_SF_4806.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/11/ASF-SANYCCES-Milano-2026-4-_SF_4928.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/11/CALMA_3.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-Calma-11.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-Calma-14.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-Calma-8.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-Calma-9.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/11/CALMA_1.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/11/CALMA_2.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-Calma-10.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-Calma-13.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/11/CALMA_6.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/11/CALMA_4.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/11/CALMA_5.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/11/SANYCCES-Calma-12.jpg",
+    "https://sanycces.es/wp-content/uploads/2024/11/CALMA_7.jpg"
+  ]
+};
+  function galleryImages(model){
+    return [...new Set([model.image,...(verifiedViews[model.id]||[])].map(x=>safeLink(x,"drawings")).filter(Boolean))];
+  }
+  function filter(rows, query = "", family = "", collection = "", material = "", finish = "") {
+    const words = normalized(query).split(/\s+/).filter(Boolean);
+    return rows.filter(r => (!family || (Array.isArray(family)?family.includes(r.family):r.family===family)) && (!collection || r.collection === collection) && (!material || r.materials?.includes(material)) && (!finish || r.finishes?.includes(finish)) &&
+      words.every(w => normalized([r.title,r.family,r.collection,r.dimensions,...(r.materials||[]),...(r.finishes||[]),...(r.variants || []).map(x=>x.ref+" "+x.finish)].join(" ")).includes(w)));
+  }
+  function matchingVariants(rows, selections) {
+    return rows.filter(r=>selections.every((value,i)=>!value||r.options?.[i]===value));
+  }
+  const finishColors=Object.freeze({
+    "blanc mat":"#f2f1e9","blanc brillant":"#fff","noir mat":"#242424","noir brillant":"#151515",
+    "chrome":"#b9bdbe","inox brossé":"#a6aaa6","laiton brossé":"#ae8b55","or brossé":"#ad8e57","bronze brossé":"#846351"
+  });
+  // Pool is made from brushed or Raw Metal stainless steel 316L. The NB
+  // finish's commercial name remains “Nickel brushed” in Sanycces documentation.
+  const poolSamples=Object.freeze({
+    "NB Inox brossé":"https://sanycces.es/wp-content/themes/sanycces/images/image_706.jpg",
+    "RM Raw Metal":"https://sanycces.es/wp-content/themes/sanycces/images/image_705.jpg"
+  });
+  function exactFinishPhoto(model, finish){
+    return safeLink(model.finishMedia?.[finish]?.image,"drawings");
+  }
+  function finishSwatches(model,onSelect,selectable){
+    const labels=[...new Set([...(model.finishes||[]),...(model.variants||[]).map(v=>v.finish)].filter(Boolean))];
+    if(!labels.length)return null;
+    const block=el("section","","sanycces-swatch-block"), grid=el("div","","sanycces-swatch-grid");
+    block.append(el("h4","Finitions"),grid);
+    const controls=[];
+    for(const label of labels){
+      const manufacturer=safeLink(model.finishMedia?.[label]?.swatch||(model.collection==="Pool"?poolSamples[label]:""),"drawings"),color=finishColors[label.toLocaleLowerCase("fr")];
+      const item=el(selectable?"button":"span","","sanycces-swatch");
+      if(selectable){item.type="button";item.setAttribute("aria-pressed","false");item.setAttribute("aria-label","Choisir "+label);}
+      const sample=el("span","","sanycces-swatch-circle");sample.setAttribute("aria-hidden","true");
+      if(manufacturer){
+        const im=el("img");im.src=manufacturer;im.alt="";im.loading="lazy";sample.append(im);
+        im.addEventListener("error",()=>{im.remove();if(color)sample.style.backgroundColor=color;},{once:true});
+      }else if(color)sample.style.backgroundColor=color;
+      item.append(sample,el("span",label));grid.append(item);controls.push([label,item]);
+      if(selectable)item.onclick=()=>onSelect(label);
+    }
+    block.append(el("small",model.collection==="Pool"&&labels.some(label=>Object.hasOwn(poolSamples,label))?"Pastilles fabricant · inox 316L. NB est appelé « Nickel brushed » par Sanycces.":model.finishMedia?"Pastilles fabricant.":"Teintes indicatives ; les pastilles ne sont pas des photos du produit.","sanycces-photo-note"));
+    return {element:block,select(label,available){for(const [name,btn] of controls){btn.setAttribute("aria-pressed",String(name===label));if(available&&btn.tagName==="BUTTON")btn.disabled=!available.includes(name);}}};
+  }
+  const verifiedTechnicalCopies=Object.freeze({
+    "vortex-wall-mounted-toilet":"/sanycces-technical/franc-wcm50454.pdf"
+  });
+  function quoteRecord(models, modelId, ref) {
+    const model=models.find(r=>r.id===modelId);
+    const matches=model?.variants?.filter(v=>v.ref===ref&&v.taxBasis==="HT"&&v.currency==="EUR"&&v.priceSource?.page>0&&Number.isFinite(v.price)&&v.price>0)||[];
+    if(matches.length!==1)return null;
+    const v=matches[0];
+    const exact=exactFinishPhoto(model,v.finish);
+    const image=exact||safeLink(model.image,"drawings");
+    const doc=(label)=>model.documents?.find(d=>d.label===label&&safeLink(d.href,"documents"))?.href||"";
+    const category={"Baignoires":"Bain","Vasques":"Lavabo","WC et bidets":"WC","Accessoires":"Accessoires","Robinetterie":"Robinetterie","Parois de douche":"Douche","Receveurs de douche":"Douche"}[model.family]||null;
+    if(!category)return null;
+    const options=(v.options||[]).filter(x=>x!==v.finish);
+    const title=[model.title,...options,v.finish].filter(Boolean).join(" · ");
+    const drawing=doc("Plan coté"), technical=Object.hasOwn(verifiedTechnicalCopies,modelId)?verifiedTechnicalCopies[modelId]:doc("Fiche technique");
+    return {manufacturer:"Sanycces",reference:v.ref,collection:model.collection,category,productType:model.family,
+      designation:title, finish:v.finish,quantity:1,pricingUnit:"piece",price:v.price,totalPrice:v.price,
+      pricingStatus:"verified",configuratorType:"sanycces-2026",manufacturerUrl:safeLink(model.source),
+      image,images:image?[image]:[],imageSource:exact?"Photo fabricant de la finition choisie":image?"Photo fabricant du modèle · finition illustrative":"",
+      imageFinishMatch:exact?"exact":image?"model-only":"missing",sanyccesVariant:{model:model.id,options,priceSource:v.priceSource},
+      ...(technical?{technicalSheetUrl:technical,technicalSheetLabel:"Fiche technique fabricant du modèle"}:{}),
+      ...(drawing?{drawingUrl:drawing,drawingType:/\.png$/i.test(drawing)?"image":"",drawingLabel:"Plan coté fabricant du modèle"}:{})};
+  }
+  // Keep the manufacturer's main reference and each priced accessory separate.
+  function quoteBundle(models,id,ref,selection={}){
+    const variant=models.find(m=>m.id===id)?.variants?.find(v=>v.ref===ref);
+    const main=quoteRecord(models,id,ref);
+    if(!main||!variant)return null;
+    const records=[main];
+    if(variant.ral){
+      const shade=String(selection.shade||'').trim().toUpperCase();
+      if(!/^(RAL [0-9]{4}|NCS (?:S )?\d{4}-(?:N|[YRGB](?:\d{2}[YRGB])?))$/.test(shade))return null;
+      main.designation+=' · '+shade;main.finish+=' · '+shade;
+    }
+    function append(code){
+      const matches=models.filter(m=>m.variants?.some(v=>v.ref===code));
+      const child=matches.length===1&&quoteRecord(models,matches[0].id,code);
+      if(!child)return false;
+      records.push(child);return true;
+    }
+    if(variant.body){
+      if(!append(variant.body))return null;
+      records[1].sanyccesRequiredBody=true;
+    }
+    if(selection.accessory&&(!variant.accessory||!append(variant.accessory)))return null;
+    for(const [key,label] of [['reverseHT','Commande à gauche'],['cutHT','Découpe sur mesure · plan à fournir']]){
+      if(!selection[key])continue;
+      if(!(variant[key]>0))return null;
+      main.designation+=' · '+label+' (+'+variant[key]+' € HT)';
+      main.sanyccesVariant[key]=variant[key];
+      main.price+=variant[key];main.totalPrice=main.price;
+    }
+    return records;
+  }
+  function validBundle(models,records){
+    if(!Array.isArray(records)||records.length<2)return false;
+    const main=records[0],x=main.sanyccesVariant;
+    if(!x)return false;
+    const expected=quoteBundle(models,x.model,main.reference,{
+      reverseHT:!!x.reverseHT,accessory:records.some(r=>r.reference==='RAC00012SS')
+    });
+    return expected?.length===records.length&&expected.every((r,i)=>r.reference===records[i].reference&&r.price===records[i].price);
+  }
+  function priceText(x) {
+    const print=Number.isFinite(x.price)?x.price.toLocaleString("fr-FR",{style:"currency",currency:"EUR"})+" HT":"Tarif non vérifié";
+    return [x.ref,x.finish,print].filter(Boolean).join(" · ");
+  }
+  function renderChoices(card, product, requestQuote, canQuote, onFinish,models) {
+    const details=el("details"), summary=el("summary",product.choiceAxes?.length?"Configurer ce modèle":"Références et finitions du tarif");
+    details.append(summary);
+    if(!product.choiceAxes?.length) {
+      product.variants.forEach(x=>{
+        const row=el("div","","sanycces-row");
+        row.append(el("span",priceText(x)));
+        if(canQuote(product.id,x.ref)) {
+          const btn=el("button","Ajouter au devis","sanycces-add");btn.type="button";btn.setAttribute("aria-label","Ajouter "+x.ref+" au devis");
+          btn.onclick=()=>requestQuote(product.id,x.ref,btn);row.append(btn);
+        }
+        details.append(row);
+      });
+    } else {
+      const row=el("div","","sanycces-row"), selections=product.choiceAxes.map(()=>""), output=el("p","Choisissez les options pour voir la référence.");
+      output.setAttribute("aria-live","polite");const add=el("button","Ajouter au devis","sanycces-add");add.type="button";add.hidden=true;
+      details.append(row,output,add);
+      const finishAxis=product.choiceAxes.indexOf("Finition");
+      const swatches=finishAxis>=0&&(product.choiceAxes.length===1||product.collection==="Pool")
+       ?finishSwatches({...product,finishes:[]},label=>{selections[finishAxis]=label;selections.fill("",finishAxis+1);update();},true):null;
+      if(swatches)row.before(swatches.element);
+      const selects=product.choiceAxes.map((axis,i)=>{
+        const select=el("select");select.setAttribute("aria-label",axis);row.append(select);
+        select.onchange=()=>{selections[i]=select.value;selections.fill("",i+1);update();};
+        return select;
+      });
+      const extras=el("div"),values={};
+      row.after(extras);
+      function update(){
+        selects.forEach((select,i)=>{
+          const available=matchingVariants(product.variants,selections.slice(0,i));
+          select.replaceChildren(new Option(product.choiceAxes[i],""));
+          [...new Set(available.map(r=>r.options?.[i]).filter(Boolean))].forEach(value=>select.add(new Option(value,value)));
+          select.value=selections[i];select.disabled=i>0&&!selections[i-1];
+        });
+        const rows=matchingVariants(product.variants,selections);
+        const chosen=selections.every(Boolean)&&rows.length===1?rows[0]:null;
+        extras.replaceChildren();
+        for(const key of Object.keys(values))delete values[key];
+        function refreshPrice(){
+          const bundle=chosen&&quoteBundle(models,product.id,chosen.ref,values);
+          const total=bundle?.reduce((sum,x)=>sum+x.price,0);
+          output.textContent=!chosen?"Choisissez les options pour voir la référence.":!bundle?"Référence ou option à confirmer":
+            priceText(chosen)+bundle.slice(1).map(x=>" + "+x.reference+" · "+x.price+" € HT").join("")+
+            (total!==chosen.price?" — Total "+total.toLocaleString("fr-FR")+" € HT":"");
+          add.hidden=!bundle||!canQuote(product.id,chosen.ref);
+          add.onclick=bundle?()=>requestQuote(product.id,chosen.ref,add,values):null;
+        }
+        if(chosen){
+          for(const [key,label] of [['reverseHT','Commande à gauche'],['cutHT','Découpe sur mesure · joindre le plan'],['accessory','Raccord inox']]){
+            if(!chosen[key])continue;
+            const input=el("input"),wrap=el("label");input.type="checkbox";
+            input.onchange=()=>{values[key]=input.checked;refreshPrice()};
+            wrap.append(input,document.createTextNode(label+(key==="accessory"?" · "+chosen[key]:" + "+chosen[key]+" € HT")));
+            extras.append(wrap);
+          }
+          if(chosen.ral){
+            const input=el("input");input.placeholder="RAL 1234 ou NCS S 0500-N";
+            input.setAttribute("aria-label","Couleur Colormateria");
+            input.oninput=()=>{values.shade=input.value;refreshPrice()};extras.append(input);
+          }
+        }
+        refreshPrice();
+        swatches?.select(chosen?.finish,product.collection==="Pool"?selects[finishAxis].disabled?[]:[...selects[finishAxis].options].map(option=>option.value):undefined);
+        onFinish?.(chosen?.finish);
+      }
+      update();
+    }
+    card.append(details);
+  }
+  function el(tag, label, cls) { const e=document.createElement(tag); if (label) e.textContent=label; if (cls) e.className=cls; return e; }
+  function addLink(parent, url, label, kind) { const href=safeLink(url,kind); if (!href) return; const a=el("a",label); a.href=href; a.target="_blank"; a.rel="noopener noreferrer"; parent.append(a); }
+  let source,groupSource;
+  function loadTapGroups(){
+    if(!groupSource)groupSource=fetch("/sanycces-tap-groups.json").then(r=>r.ok?r.json():null).then(x=>{
+      if(!Array.isArray(x?.groups))return [];
+      return x.groups.filter(g=>typeof g.id==="string"&&typeof g.label==="string"&&safeLink(g.image,"drawings")&&Array.isArray(g.modelIds))
+       .map(g=>({...g,modelIds:new Set(g.modelIds)}));
+    }).catch(()=>{groupSource=null;return [];});
+    return groupSource;
+  }
+  let finishSource;
+  function loadFinishMedia(){
+    if(!finishSource)finishSource=fetch("/sanycces-finish-media.json").then(r=>r.ok?r.json():[]).then(rows=>Array.isArray(rows)?rows:[]).catch(()=>{finishSource=null;return [];});
+    return finishSource;
+  }
+  function applyFinishMedia(models,records){
+    const byId=new Map(records.filter(r=>safeLink(r.source)&&r.photos&&typeof r.photos==="object").map(r=>[r.modelId,r.photos]));
+    for(const model of models){
+      const record=byId.get(model.id);if(!record)continue;
+      const verified=Object.fromEntries((model.finishes||[]).flatMap(label=>{
+        const item=record[label],image=safeLink(item?.image,"drawings"),swatch=safeLink(item?.swatch,"drawings");
+        return image?[[label,{image,...(swatch?{swatch}:{})}]]:[];
+      }));
+      model.finishMedia={...model.finishMedia,...verified};
+    }
+  }
+  let loadedModels;
+  function load() {
+    if (!source) source=fetch("/sanycces-catalogue.json").then(r=>{if(!r.ok)throw Error("catalogue");return r.json();}).then(async payload=>{try{applyDunaCatalog(payload.models,await loadIllustratedOptions("duna-basin"));}catch{}return payload;}).catch(error=>{source=null;throw error;});
+    return source;
+  }
+  const dunaPedestals={"duna-pedestal-a-pared":"PILV301U","duna-free-standing-pedestal":"PILV301O"};
+  function dunaOptionTable(modelId,table){
+    const supportPrefix=dunaPedestals[modelId];
+    if(!supportPrefix||table?.modelId!=="duna-basin")return table;
+    const supportCodes=table.rows.filter(row=>row.group==="piedestal"&&row.reference.startsWith(supportPrefix)).map(row=>row.reference);
+    return {...table,modelId,supportRequired:true,dunaFixedSupport:true,rows:table.rows.flatMap(row=>{
+      if(row.group==="piedestal")return supportCodes.includes(row.reference)?[row]:[];
+      if(!row.requiresPedestalAnyOf)return [row];
+      const allowed=row.requiresPedestalAnyOf.filter(ref=>supportCodes.includes(ref));
+      return allowed.length?[{...row,requiresPedestalAnyOf:allowed}]:[];
+    })};
+  }
+  function applyDunaCatalog(models,table){
+    if(table?.modelId!=="duna-basin"||table.source?.document!=="BASINS_E_2026.pdf"||table.source.page!==55)return;
+    for(const model of models){
+      const onPedestal=dunaPedestals[model.id];
+      if(!onPedestal&&model.id!=="duna-basin")continue;
+      model.variants=table.rows.filter(r=>onPedestal?r.group==="piedestal"&&r.reference.startsWith(onPedestal):r.group==="vasque").map(r=>({
+        ref:r.reference,price:r.priceHT,finish:onPedestal?r.label.split(" · ").at(-1).replace(/^./,x=>x.toUpperCase()):r.label,
+        currency:"EUR",taxBasis:"HT",priceSource:{pdf:table.source.document,page:table.source.page,printedPages:table.source.printedPages},...(r.requiredInput?{ral:true}:{})
+      }));
+      if(onPedestal)model.title=model.id==="duna-pedestal-a-pared"?"Duna · vasque sur piédestal mural":"Duna · vasque sur piédestal autoportant";
+    }
+  }
+  const illustratedOptions={"duna-basin":"/sanycces-options/duna-basin-options.json","duna-pedestal-a-pared":"/sanycces-options/duna-basin-options.json","duna-free-standing-pedestal":"/sanycces-options/duna-basin-options.json",oasis:"/sanycces-options/oasis-bath-170-options.json","oasis-free-standing-semi-pedestal":"/sanycces-options/oasis-semitotem-options.json","oasis-free-standing-pedestal-for-basin":"/sanycces-options/oasis-totem-options.json",calma:"/sanycces-options/calma-options.json","duna-bathtub-freestanding-170":"/sanycces-options/duna-bath-options.json","duna-ofuro":"/sanycces-options/duna-ofuro-options.json","tempo-2":"/sanycces-options/tempo-basin-options.json"};
+  const optionLoads=new Map();
+  function loadIllustratedOptions(modelId){
+    const path=illustratedOptions[modelId];
+    if(!path)return Promise.resolve(null);
+    if(!optionLoads.has(path))optionLoads.set(path,fetch(path).then(resp=>{
+      if(!resp.ok)throw Error("Fichier indisponible");
+      return resp.json();
+    }).catch(error=>{optionLoads.delete(path);throw error;}));
+    return optionLoads.get(path);
+  }
+  let browseIndex;
+  function indexModels(models){
+    return models.map(model=>{
+      const category={"Baignoires":"Bain","Vasques":"Lavabo","WC et bidets":"WC","Parois de douche":"Douche","Receveurs de douche":"Douche"}[model.family]||model.family;
+      const base={modelId:model.id,designation:model.title,collection:model.collection,category,productType:model.family,
+        manufacturerUrl:safeLink(model.source),image:safeLink(model.image,"drawings"),
+        technicalSheetUrl:verifiedTechnicalCopies[model.id]||model.documents?.find(d=>d.label==="Fiche technique"&&safeLink(d.href,"documents"))?.href};
+      const refs=(model.variants||[]).map(v=>{
+        const priced=v.taxBasis==="HT"&&v.currency==="EUR"&&v.priceSource?.page>0&&Number.isFinite(v.price)&&v.price>0;
+        return {...base,reference:v.ref,finish:v.finish,image:exactFinishPhoto(model,v.finish)||base.image,imageFinishMatch:exactFinishPhoto(model,v.finish)?"exact":"model-only",
+          ...(priced?{price:v.price,pricingStatus:"verified"}:{})};
+      });
+      return {base,refs,finishes:model.finishes||[]};
+    });
+  }
+  function browseRows(index,filters={}){
+    const limit=32,normalize=x=>String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+    const q=normalize(filters.q),refKey=x=>normalize(x).replace(/\s+/g,"");
+    const keys=["collection","category","productType","finish"];
+    const facets=Object.fromEntries(keys.map(key=>[key,new Set()]));
+    const hits=[];
+    for(const {base,refs,finishes} of index){
+      const specific=q?refs.filter(r=>refKey(r.reference)===refKey(q)):[];
+      if(filters.exact==="1"&&!specific.length)continue;
+      if(q&&!specific.length&&!q.split(/\s+/).every(word=>normalize([base.designation,base.collection,base.productType,...finishes,...refs.map(r=>r.reference)].join(" ")).includes(word)))continue;
+      const choices=(specific.length?specific:refs).filter(r=>!filters.finish||r.finish===filters.finish);
+      const values={...base,finish:[...new Set([...finishes,...(specific.length?specific:refs).map(r=>r.finish)].filter(Boolean))]};
+      for(const key of keys){
+        if(keys.some(other=>other!==key&&filters[other]&&(other==="finish"?!values.finish.includes(filters[other]):values[other]!==filters[other])))continue;
+        for(const v of (key==="finish"?values.finish:[values[key]]))if(v)facets[key].add(v);
+      }
+      if(keys.some(key=>filters[key]&&(key==="finish"?!values.finish.includes(filters[key]):values[key]!==filters[key])))continue;
+      if(specific.length){hits.push(...choices);continue;}
+      const prices=choices.filter(r=>r.pricingStatus==="verified").map(r=>r.price);
+      hits.push({...base,reference:choices.length===1?choices[0].reference:"",...(prices.length?{price:prices.reduce((a,b)=>Math.min(a,b),Infinity),pricingStatus:"verified",fromPrice:choices.length>1}:{}),finish:filters.finish||""});
+    }
+    const page=Math.min(Math.max(0,Number.parseInt(filters.page)||0),Math.max(0,Math.ceil(hits.length/limit)-1));
+    return {rows:hits.slice(page*limit,(page+1)*limit),total:hits.length,page,limit,facets:Object.fromEntries(keys.map(k=>[k,[...facets[k]]]))};
+  }
+  async function browseCatalogue(filters){
+    if(!browseIndex){
+      browseIndex=Promise.all([load(),loadFinishMedia()]).then(([{models},media])=>{applyFinishMedia(models,media);return indexModels(models);}).catch(error=>{browseIndex=null;throw error;});
+    }
+    return browseRows(await browseIndex,filters);
+  }
+  async function open(query="", {roomName="",onAdd,modelId}={}) {
+    document.getElementById("sanycces-configurator")?.close();
+    const d=el("dialog","","sanycces-config");d.id="sanycces-configurator";d.setAttribute("aria-labelledby","sanycces-title");
+    const top=el("header","","sanycces-row"), title=el("h2","Sanycces"), close=el("button","Fermer");
+    title.id="sanycces-title";close.type="button";close.onclick=()=>d.close();top.append(title,close);
+    const status=el("p","Chargement des modèles…");status.setAttribute("aria-live","polite");d.append(top,status);if(roomName)d.append(el("p","Pièce de destination : "+roomName));
+    d.addEventListener("close",()=>d.remove(),{once:true});document.body.append(d);d.showModal();
+    try {
+      const [{models},tapGroups,finishMedia]=await Promise.all([load(),loadTapGroups(),loadFinishMedia()]); if(!d.isConnected)return;
+      applyFinishMedia(models,finishMedia);loadedModels=models;
+      const canQuote=(id,ref)=>typeof onAdd==="function"&&!!quoteRecord(models,id,ref);
+      async function requestQuote(id,ref,btn,values){
+        const bundle=quoteBundle(models,id,ref,values);
+        const record=bundle?.length===1?bundle[0]:bundle;
+        if(!record||typeof onAdd!=="function")return;
+        btn.disabled=true;
+        try {
+          if(!await onAdd(record))throw Error("L’article n’a pas été ajouté.");
+          d.close();
+        } catch(e) { status.textContent=e.message||"Impossible d’ajouter cet article.";btn.disabled=false; }
+      }
+      top.className="sanycces-header";
+      title.textContent="Catalogue Sanycces";
+      const grid=el("div","","sanycces-grid"), browse=el("section","","sanycces-browse");
+      const shelves=el("div","","sanycces-shelves"),subShelves=el("div","","sanycces-tap-shelves");
+      subShelves.setAttribute("role","group");subShelves.setAttribute("aria-label","Groupes de robinetterie");subShelves.hidden=true;
+      const browseTitle=el("h3","Choisir une famille");
+      const controls=el("div","","sanycces-filters"), search=el("input"), collections=el("select"), materials=el("select"), finishes=el("select");
+      let active=-1,tapGroup=null, limit=24, detail=null, returnFocus=null, browseScroll=0;
+      search.value=String(query).replace(/^sanycces\s*/i,"");search.type="search";search.placeholder="Modèle, référence ou finition";
+      search.setAttribute("aria-label","Rechercher un modèle Sanycces");collections.setAttribute("aria-label","Collection");
+      materials.setAttribute("aria-label","Matière");finishes.setAttribute("aria-label","Finition");
+      const all=el("button","Toutes les familles"), reset=el("button","Réinitialiser"), more=el("button","Voir plus de modèles"), count=el("p","","sanycces-count");
+      for(const btn of [all,reset,more])btn.type="button";
+      count.setAttribute("aria-live","polite");shelves.setAttribute("role","group");shelves.setAttribute("aria-label","Familles de produits");
+      const caption=el("div","","sanycces-catalogue-caption");caption.append(all,count);
+      controls.append(collections,materials,finishes,reset);
+      top.insertBefore(search,close);
+      browse.append(browseTitle,shelves,subShelves,controls,caption,grid,more);
+      d.append(browse);
+      function options(select, label, rows, key) {
+        const previous=select.value;select.replaceChildren(new Option(label,""));
+        [...new Set(rows.flatMap(r=>r[key]||[]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fr")).forEach(x=>select.add(new Option(x,x)));
+        if ([...select.options].some(o=>o.value===previous))select.value=previous;
+      }
+      function familyScope(){return active<0?"":familiesIndex[active].types;}
+      function isTapFamily(){return familiesIndex[active]?.label==="Robinetteries";}
+      function scopedModels(){return isTapFamily()&&tapGroup?models.filter(m=>tapGroup.modelIds.has(m.id)):models;}
+      function updateFilters() {
+        const scope=filter(scopedModels(),"",familyScope());
+        options(collections,"Toutes les collections",scope,"collection");
+        const selected=filter(scope,"","",collections.value);
+        options(materials,"Toutes les matières",selected,"materials");
+        options(finishes,"Toutes les finitions",filter(selected,"","","",materials.value),"finishes");
+      }
+      function visual(holder,url,alt="",priority=false){
+        holder.replaceChildren();
+        const src=safeLink(url,"drawings");
+        if(!src){holder.append(el("span","Visuel à confirmer","sanycces-no-image"));return;}
+        const img=el("img");img.src=src;img.alt=alt;img.loading=priority?"eager":"lazy";img.decoding="async";
+        img.classList.toggle("sanycces-cutout",/\.png(?:$|[?#])/i.test(src));
+        img.addEventListener("error",()=>{img.replaceWith(el("span","Visuel à confirmer","sanycces-no-image"));},{once:true});holder.append(img);
+      }
+      const buttons=familiesIndex.map((group,i)=>{
+        const rs=filter(models,"",group.types);
+        if(!rs.length)return null;
+        const btn=el("button","","sanycces-family");btn.type="button";btn.setAttribute("aria-pressed","false");
+        const holder=el("span","","sanycces-family-photo");
+        const sampled=(group.sample&&rs.find(r=>normalized(r.title).includes(normalized(group.sample))&&r.image))
+          ||rs.find(r=>safeLink(r.image,"drawings")&&r.variants?.length)||rs.find(r=>safeLink(r.image,"drawings"));
+        visual(holder,familyCovers[group.label]||sampled?.image);
+        btn.append(holder,el("span",group.label));btn.onclick=()=>chooseFamily(i);shelves.append(btn);
+        return btn;
+      });
+      const tapButtons=tapGroups.map(g=>{
+        const b=el("button","","sanycces-family");b.type="button";b.setAttribute("aria-pressed","false");
+        const holder=el("span","","sanycces-family-photo");visual(holder,g.image);
+        b.append(holder,el("span",g.label));
+        b.onclick=()=>{tapGroup=tapGroup===g?null:g;limit=24;updateGroupView();updateFilters();render();};
+        subShelves.append(b);return b;
+      });
+      function updateGroupView(){
+        const drill=isTapFamily()&&tapGroups.length>0;
+        shelves.hidden=drill;subShelves.hidden=!drill;
+        browseTitle.textContent=drill?"Robinetteries":"Choisir une famille";
+        tapButtons.forEach((b,k)=>b.setAttribute("aria-pressed",String(tapGroups[k]===tapGroup)));
+        all.setAttribute("aria-pressed",String(active<0));
+        all.textContent=drill?"← Toutes les familles":"Toutes les familles";
+      }
+      function chooseFamily(i){
+        active=i;tapGroup=null;limit=24;status.textContent="";
+        collections.value=materials.value=finishes.value="";
+        buttons.forEach((b,k)=>b?.setAttribute("aria-pressed",String(k===active)));
+        updateGroupView();updateFilters();render();
+      }
+      function removeDetail(){
+        detail?.remove();detail=null;browse.hidden=false;search.hidden=false;d.scrollTop=browseScroll;
+        if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});
+      }
+      function showProduct(r, origin){
+        detail?.remove();returnFocus=origin;browseScroll=d.scrollTop;browse.hidden=true;search.hidden=true;status.textContent="";
+        detail=el("section","","sanycces-detail");
+        const back=el("button","← Retour aux modèles","sanycces-back");back.type="button";back.onclick=removeDetail;
+        const columns=el("div","","sanycces-detail-columns"), gallery=el("div","","sanycces-detail-photos");
+        const pictures=galleryImages(r);
+        const focusPhoto=el("div","","sanycces-main-photo");
+        const thumbs=el("div","","sanycces-thumbs");
+        gallery.append(focusPhoto);
+        const thumbButtons=[];
+        const defaultPhotoNote="Photos du modèle. La finition affichée n’est pas nécessairement celle de la référence choisie.";
+        function selectPhoto(i){
+          visual(focusPhoto,pictures[i],r.title+(pictures.length>1?" · vue "+(i+1):""),true);
+          thumbButtons.forEach((b,n)=>b.setAttribute("aria-pressed",String(i===n)));
+        }
+        if(pictures.length>1){
+          pictures.forEach((url,i)=>{
+            const b=el("button","","sanycces-thumb");b.type="button";b.setAttribute("aria-label","Afficher la vue "+(i+1));
+            visual(b,url);b.onclick=()=>{selectPhoto(i);photoNote.textContent=defaultPhotoNote;};thumbs.append(b);thumbButtons.push(b);
+          });
+          gallery.append(thumbs);
+        }
+        selectPhoto(0);
+        const photoNote=el("small",defaultPhotoNote,"sanycces-photo-note");
+        gallery.append(photoNote);
+        function showFinishPhoto(finish){
+          const exact=exactFinishPhoto(r,finish);
+          if(exact){
+            visual(focusPhoto,exact,r.title+" · "+finish,true);
+            thumbButtons.forEach(b=>b.setAttribute("aria-pressed","false"));
+            photoNote.textContent="Photo fabricant · "+finish;
+          }else if(finish){
+            selectPhoto(0);
+            photoNote.textContent="Photo de cette finition non vérifiée · visuel du modèle à titre indicatif.";
+          }
+        }
+        const info=el("div","","sanycces-info");
+        info.append(el("p",[r.collection,r.family].filter(Boolean).join(" · "),"sanycces-eyebrow"),el("h3",r.title));
+        if(r.dimensions||r.installation)info.append(el("p",[r.dimensions,r.installation].filter(Boolean).join(" · ")));
+        if(r.finishes?.length)info.append(el("p","Finitions au catalogue : "+r.finishes.join(", ")));
+        if(illustratedOptions[r.id]){
+          const host=el("div"), indicator=el("p","Chargement des options illustrées…");host.append(indicator);info.append(host);
+          loadIllustratedOptions(r.id).then(table=>{
+            if(!host.isConnected)return;
+            host.replaceChildren();
+            const mounted=window.SanyccesOptions?.mount(host,r,dunaOptionTable(r.id,table),{
+              canAdd:typeof onAdd==="function",
+              baseFor:(id,ref)=>quoteRecord(models,dunaPedestals[id]&&/^LV/.test(ref)?"duna-basin":id,ref),
+              onError:err=>{status.textContent=err.message||"Impossible d’ajouter la configuration.";},
+              onAdd:async records=>{
+                if(typeof onAdd!=="function")return false;
+                const added=await onAdd(records);
+                if(added)d.close();
+                return added;
+              }
+            });
+            if(!mounted)throw Error("Options non vérifiées.");
+          }).catch(()=>{
+            if(host.isConnected)host.replaceChildren(el("p","Options illustrées indisponibles. Fermez puis rouvrez le configurateur."));
+          });
+        } else if(r.variants?.length){ renderChoices(info,r,requestQuote,canQuote,showFinishPhoto,models);info.querySelector("details").open=true; }
+        else{
+          const hasPhotos=(r.finishes||[]).some(finish=>exactFinishPhoto(r,finish));
+          let palette;
+          palette=finishSwatches(r,finish=>{palette.select(finish);showFinishPhoto(finish);},hasPhotos);
+          if(palette)info.append(palette.element);
+          info.append(el("p","Tarif non vérifié · consultation uniquement"));
+        }
+        for(const note of r.observations||[])info.append(el("p",(r.id==="duna-basin"||dunaPedestals[r.id])?note.replace("Tarif vasque à rapprocher.","Prix publics HT issus du tarif BASINS 2026."):note));
+        const links=el("div","","sanycces-links");addLink(links,r.source,"Fiche fabricant","product");
+        addLink(links,r.officialConfigurator,"Configurer en 3D chez Sanycces","product");
+        const docs=(r.documents||[]).filter(doc=>safeLink(doc.href,"documents"));
+        docs.forEach(doc=>addLink(links,doc.href,doc.label,"documents"));
+        if(!docs.length)links.append(el("small","Document technique non vérifié"));
+        info.append(links);columns.append(gallery,info);detail.append(back,columns);d.append(detail);d.scrollTop=0;back.focus({preventScroll:true});
+      }
+      function render(){
+        const list=filter(scopedModels(),search.value,familyScope(),collections.value,materials.value,finishes.value);
+        grid.replaceChildren();
+        count.textContent=list.length+" modèle"+(list.length!==1?"s":"");
+        if(!list.length)grid.append(el("p","Aucun modèle ne correspond à ces filtres."));
+        list.slice(0,limit).forEach(r=>{
+          const tile=el("button","","sanycces-product");tile.type="button";
+          const figure=el("span","","sanycces-product-photo");
+          visual(figure,r.image);
+          const title=el("strong",r.title), type=el("small",r.family);
+          const tax=r.variants?.some(v=>v.taxBasis==="HT"&&v.priceSource?.page>0)?"Tarifs HT disponibles":"Consultation uniquement";
+          tile.append(figure,title,type);if(r.dimensions)tile.append(el("small",r.dimensions));tile.append(el("small",tax,"sanycces-price-hint"));
+          tile.onclick=()=>showProduct(r,tile);grid.append(tile);
+        });
+        more.hidden=limit>=list.length;
+      }
+      all.onclick=()=>chooseFamily(-1);reset.onclick=()=>{search.value="";chooseFamily(-1);};
+      function refresh(){limit=24;updateFilters();render();}
+      collections.onchange=materials.onchange=refresh;finishes.onchange=search.oninput=()=>{limit=24;render();};
+      more.onclick=()=>{const former=limit;limit+=24;render();grid.querySelectorAll(".sanycces-product")[former]?.focus();};
+      d.addEventListener("cancel",e=>{if(detail){e.preventDefault();removeDetail();}});
+      chooseFamily(-1);
+      const target=modelId&&models.find(model=>model.id===modelId);
+      if(target)showProduct(target);
+      close.focus({preventScroll:true});
+    } catch { status.textContent="Le catalogue Sanycces n’a pas pu être chargé. Fermez puis rouvrez le configurateur."; }
+  }
+  const api={open,browseCatalogue,browseRows,indexModels,dunaOptionTable,applyDunaCatalog,filter,safeLink,matchingVariants,quoteRecord,quoteBundle,validBundle,validateSelection:records=>!!loadedModels&&validBundle(loadedModels,records)};
+  if(typeof module!=="undefined"&&module.exports)module.exports=api;
+  if(root)root.SanyccesConfigurator=api;
+})(typeof window==="undefined"?null:window);

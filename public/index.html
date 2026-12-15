@@ -21,7 +21,12 @@
 <link rel="stylesheet" href="florim-configurator.css?v=__APP_VERSION__">
 <link rel="stylesheet" href="treemme-configurator.css?v=__APP_VERSION__">
 <link rel="stylesheet" href="tda-visual-configurator.css?v=__APP_VERSION__">
+<link rel="stylesheet" href="samo-configurator.css?v=__APP_VERSION__">
 <link rel="stylesheet" href="workspace-navigation.css?v=__APP_VERSION__">
+<link rel="stylesheet" href="clou-configurator.css?v=__APP_VERSION__">
+<link rel="stylesheet" href="sanycces-configurator.css?v=__APP_VERSION__">
+<link rel="stylesheet" href="cielo-configurator.css?v=__APP_VERSION__">
+<link rel="stylesheet" href="irsap-configurator.css?v=__APP_VERSION__">
 </head>
 <body>
 
@@ -224,13 +229,13 @@
       <button class="btn ghost" id="newRoomQuick">+ Nouvelle pièce</button>
     </div>
     <section class="catalog-guided" aria-labelledby="guidedCatalogTitle">
-      <h3 id="guidedCatalogTitle">Trouver une robinetterie</h3>
+      <h3 id="guidedCatalogTitle">Trouver une robinetterie ou un carrelage</h3>
       <form id="catalogGuidedForm" class="catalog-guided-form">
         <label for="catalogGuidedInput" class="eyebrow">Décris ce que tu cherches</label>
         <div><input id="catalogGuidedInput" type="search" maxlength="220" placeholder="Un mitigeur mural rétro, doré mais pas brillant"><button class="btn primary" type="submit">Rechercher</button></div>
       <label><input id="catalogGuidedAi" type="checkbox"> Aide IA (Groq). Ne saisis aucune donnée client.</label>
       </form>
-      <p class="catalog-guided-note" id="catalogGuidedStatus" role="status">Exemples : « robinet lavabo noir mat », « mélangeur rétro laiton brossé ».</p>
+      <p class="catalog-guided-note" id="catalogGuidedStatus" role="status">Exemples : « robinet lavabo noir mat », « marbre vert 120 × 120 cm R10 ».</p>
       <div id="catalogGuidedFilters" class="catalog-guided-filters" hidden>
         <label>Style<select id="catalogGuidedStyle"><option value="">Tous les styles</option></select></label>
         <label>Teinte<select id="catalogGuidedTone"><option value="">Toutes les teintes</option></select></label>
@@ -449,6 +454,7 @@
 
 <script src="/runtime-config.js"></script>
 <script src="catalog-index.js?v=__APP_VERSION__"></script>
+<script src="catalog-guided-tiles.js?v=__APP_VERSION__"></script>
 <script src="catalog-guided.js?v=__APP_VERSION__"></script>
 <script src="rough-in.js?v=__APP_VERSION__"></script>
 <script src="official-media.js?v=__APP_VERSION__"></script>
@@ -535,6 +541,7 @@
 <script src="catalano-drawings.js?v=__APP_VERSION__"></script>
 <script src="supplier-freight.js?v=__APP_VERSION__"></script>
 <script src="tile-freight.js?v=__APP_VERSION__"></script>
+<script src="geodis-packing-preview.js?v=__APP_VERSION__"></script>
 <script src="vismara-official-photos.js?v=__APP_VERSION__"></script>
 <script src="vismara-2027-diagrams.js?v=__APP_VERSION__"></script>
 <script src="vismara-2027-pictograms.js?v=__APP_VERSION__"></script>
@@ -543,6 +550,7 @@
 <script src="vismara-2027-finishes.js?v=__APP_VERSION__"></script>
 <script src="vismara-2026-configurator.js?v=__APP_VERSION__"></script>
 <script src="tda-visual-configurator.js?v=__APP_VERSION__"></script>
+<script src="samo-configurator.js?v=__APP_VERSION__"></script>
 <script src="radaway-official-catalog.js?v=__APP_VERSION__"></script>
 <script src="radaway-extended-catalog.js?v=__APP_VERSION__"></script>
 <script src="radaway-hierarchy.js?v=__APP_VERSION__"></script>
@@ -562,6 +570,7 @@
 <script src="florim-configurator.js?v=__APP_VERSION__"></script>
 <script src="florim-packaging.js?v=__APP_VERSION__"></script>
 <script src="treemme-configurator.js?v=__APP_VERSION__"></script>
+<script src="clou-configurator.js?v=__APP_VERSION__"></script>
 <script src="app.js?v=__APP_VERSION__"></script>
 <script src="devis-hydropolis.js?v=__APP_VERSION__"></script>
 <script src="devis-hydropolis-ui.js?v=__APP_VERSION__"></script>
@@ -585,4 +594,8 @@
 <script defer src="coalbrook-pdf-photos.js?v=__APP_VERSION__"></script>
 <script defer src="coalbrook-furniture-official-media.js?v=__APP_VERSION__"></script>
 <script defer src="coalbrook-2026-configurator.js?v=__APP_VERSION__"></script>
+<script defer src="sanycces-options.js?v=__APP_VERSION__"></script>
+<script defer src="sanycces-configurator.js?v=__APP_VERSION__"></script>
+<script defer src="cielo-configurator.js?v=__APP_VERSION__"></script>
+<script defer src="irsap-configurator.js?v=__APP_VERSION__"></script>
 </body></html>

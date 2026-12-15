@@ -92,11 +92,11 @@
       }).join("")}</tbody></table>`;
   }
   function summary(f,last,report){
-    // Historical/explicit supplier carriage is billed. Negotiated purchase freight is internal only.
-    const freight=cents(f.shipping)+cents(f.supplierShippingManual)+cents(f.recorSupplierShipping);
+    // Only the delivery charged to the customer belongs on a client quote.
+    const freight=cents(f.shipping);
     const parts=[
       ...(cents(f.discountAmount)>0?[["REMISES INCLUSES", "−"+number(f.discountAmount)]]:[]),
-      ...(freight>0?[["PORT HT",number(freight/100)]]:[]),
+      ...(freight>0?[["LIVRAISON CLIENT HT",number(freight/100)]]:[]),
       ["TOTAL HT",number(f.net)],
       ["TOTAL TVA",number(f.vat)],
       ["NET À PAYER",number(f.ttc)+" EUR"]

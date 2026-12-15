@@ -1,0 +1,154 @@
+{
+  "pagesFetched": 87,
+  "newRows": 224,
+  "models": [
+    {
+      "id": 368,
+      "collection": "Kanto",
+      "manufacturerPage": "https://www.ceramicacielo.it/en/products/washbasins/wall-hung+washbasins/kanto+washbasin/368",
+      "reference": "KALS",
+      "exactPublicTariffRows": 25,
+      "galleryPhotoCount": 2,
+      "linkedStandaloneTechnicalCount": 0,
+      "printedCodeVerifiedPDF": [
+        "https://img.ceramicacielo.it/prodotti-pdf/KALS_KALSSF.pdf"
+      ],
+      "heldTechnicalLinks": []
+    },
+    {
+      "id": 329,
+      "collection": "Marcel",
+      "manufacturerPage": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/marcel+washbasin/329",
+      "reference": "MALA",
+      "exactPublicTariffRows": 25,
+      "galleryPhotoCount": 2,
+      "linkedStandaloneTechnicalCount": 0,
+      "printedCodeVerifiedPDF": [
+        "https://img.ceramicacielo.it/prodotti-pdf/MALA_MASTE_MACE.pdf"
+      ],
+      "heldTechnicalLinks": []
+    },
+    {
+      "id": 326,
+      "collection": "Plinio",
+      "manufacturerPage": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/plinio+85+washbasin/326",
+      "reference": "PNLA85",
+      "exactPublicTariffRows": 25,
+      "galleryPhotoCount": 2,
+      "linkedStandaloneTechnicalCount": 0,
+      "printedCodeVerifiedPDF": [
+        "https://img.ceramicacielo.it/prodotti-pdf/PNLA85-PNLA85SF-PNST85E-PNST85-PNP85L-PNP85E-PNC85L-PNC85E-PNSC10-PNSC.pdf"
+      ],
+      "heldTechnicalLinks": []
+    },
+    {
+      "id": 327,
+      "collection": "Plinio",
+      "manufacturerPage": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/plinio+115+washbasin/327",
+      "reference": "PNLA115",
+      "exactPublicTariffRows": 25,
+      "galleryPhotoCount": 2,
+      "linkedStandaloneTechnicalCount": 0,
+      "printedCodeVerifiedPDF": [
+        "https://img.ceramicacielo.it/prodotti-pdf/PNLA115-PNLA115SF-PNST115E-PNST115-PNP115L-PNP115E-PNC115L-PNC115E-PNSC10-PNSC.pdf"
+      ],
+      "heldTechnicalLinks": []
+    },
+    {
+      "id": 331,
+      "collection": "I Narcisi",
+      "manufacturerPage": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/narciso+doppio+washbasin/331",
+      "reference": "NALAD",
+      "exactPublicTariffRows": 25,
+      "galleryPhotoCount": 1,
+      "linkedStandaloneTechnicalCount": 0,
+      "printedCodeVerifiedPDF": [],
+      "heldTechnicalLinks": [
+        "https://img.ceramicacielo.it/prodotti-pdf/NALAD-NAPL-NASC-NASTD-NACL-NACE.pdf"
+      ]
+    },
+    {
+      "id": 300,
+      "collection": "Le Bacinelle",
+      "manufacturerPage": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/tino+mini+on+top+bowl/300",
+      "reference": "BATO30",
+      "exactPublicTariffRows": 25,
+      "galleryPhotoCount": 3,
+      "linkedStandaloneTechnicalCount": 1,
+      "printedCodeVerifiedPDF": [
+        "https://img.ceramicacielo.it/prodotti-pdf/BATO30.pdf"
+      ],
+      "heldTechnicalLinks": []
+    },
+    {
+      "id": 134,
+      "collection": "Le Bacinelle",
+      "manufacturerPage": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/handy+on+top+washbasin/134",
+      "reference": "HALAT45",
+      "exactPublicTariffRows": 25,
+      "galleryPhotoCount": 2,
+      "linkedStandaloneTechnicalCount": 1,
+      "printedCodeVerifiedPDF": [
+        "https://img.ceramicacielo.it/prodotti-pdf/HALAT45.pdf"
+      ],
+      "heldTechnicalLinks": []
+    },
+    {
+      "id": 135,
+      "collection": "Le Bacinelle",
+      "manufacturerPage": "https://www.ceramicacielo.it/en/products/washbasins/on-top+washbasins/tino+on+top+bowl+h19/135",
+      "reference": "BATO",
+      "exactPublicTariffRows": 25,
+      "galleryPhotoCount": 2,
+      "linkedStandaloneTechnicalCount": 1,
+      "printedCodeVerifiedPDF": [
+        "https://img.ceramicacielo.it/prodotti-pdf/BATO.pdf"
+      ],
+      "heldTechnicalLinks": []
+    },
+    {
+      "id": 258,
+      "collection": "Marcel",
+      "manufacturerPage": "https://www.ceramicacielo.it/en/products/mirrors/mirror+with+storage/marcel+mirror/258",
+      "reference": "MASPRE",
+      "exactPublicTariffRows": 2,
+      "galleryPhotoCount": 3,
+      "linkedStandaloneTechnicalCount": 1,
+      "printedCodeVerifiedPDF": [
+        "https://img.ceramicacielo.it/prodotti-pdf/MASPRE.pdf"
+      ],
+      "heldTechnicalLinks": []
+    },
+    {
+      "id": 400,
+      "collection": "Elle",
+      "manufacturerPage": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/elle+tonda+mirror/400",
+      "reference": "ELSPT",
+      "exactPublicTariffRows": 11,
+      "galleryPhotoCount": 2,
+      "linkedStandaloneTechnicalCount": 0,
+      "printedCodeVerifiedPDF": [],
+      "heldTechnicalLinks": [
+        "https://img.ceramicacielo.it/prodotti-pdf/ELLAT-ELLATSF-ELP50-ELSTT-ELSTTSP-ELPL-ELPM-ELSPT-ELM50.pdf"
+      ]
+    },
+    {
+      "id": 401,
+      "collection": "Elle",
+      "manufacturerPage": "https://www.ceramicacielo.it/en/products/mirrors/mirror+without+storage/elle+ovale+mirror/401",
+      "reference": "ELSPO",
+      "exactPublicTariffRows": 11,
+      "galleryPhotoCount": 2,
+      "linkedStandaloneTechnicalCount": 0,
+      "printedCodeVerifiedPDF": [],
+      "heldTechnicalLinks": []
+    }
+  ],
+  "limitations": [
+    "Model photographs illustrative only; official CDN URLs not fetched byte-for-byte, and finished combinations not assigned.",
+    "Plinio 140: page prints PNLA140 / PNLA140SF, while legacy technical filename and price list use PNLA / PNLASF; no alias silently inferred. Current collection displays Teseo/Enea among other 2026 families, not joined to 2025 by name.",
+    "Delfo Rettangolare page collection and price-list Delfo Piano in ceramica are not exact same labels here; no unverified join.",
+    "NALAD and ELSPT not confirmed in extracted PDF text even when filename contains the reference; PDFs held from app until verified. ELSPO differs from other IDs carried by its linked page sheet. 4 standalone fiches are displayed by existing exactDoc; 4 verified multi-reference PDF records retained as evidence but not passed as a standalone sheet by app.",
+    "Assembly cabinets, accessory bars and left/right extra components are kept separate from full-product photos."
+  ]
+}

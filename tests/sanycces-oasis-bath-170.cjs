@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict');
+const api=require('../public/sanycces-options');
+const model=require('../public/sanycces-catalogue.json').models.find(x=>x.id==='oasis');
+const table=require('../public/sanycces-options/oasis-bath-170-options.json');
+assert.equal(table.rows.filter(x=>x.group==='support').length,23);
+assert.equal(table.rows.filter(x=>x.group==='accessoire').length,3);
+assert.ok(api.validateTable(model,table));
+const chosen=api.composition(model,table,{basin:'BN302170080WM',pedestal:'ZOBNA3000',accessories:['BA002BN302MA']});
+assert.equal(chosen.reduce((s,x)=>s+x.price,0),4857);
+assert.equal(chosen.length,3);
+assert.ok(chosen[0].technicalSheetUrl);
+assert.throws(()=>api.composition(model,table,{basin:'BN302170080CMB',pedestal:'ZOBNA3000'}),/inclut/);
+assert.throws(()=>api.composition(model,table,{basin:'BN302170080CMB',colors:{BN302170080CMB:'RAL 9016'}}),/socle/);
+const duo=api.composition(model,table,{basin:'BN302170080CMB',colors:{BN302170080CMB:'RAL 9016'},secondaryColors:{BN302170080CMB:'NCS S 0500-N'}});
+assert.equal(duo.length,1);assert.equal(duo[0].price,6295);assert.match(duo[0].designation,/Baignoire RAL 9016 · socle NCS S 0500-N/);
+assert.throws(()=>api.composition(model,table,{basin:'BN302170080WM',accessories:['BA002BN302MA','BABN001MA']}),/une seule option/);
+console.log('Oasis 170 : 23 socles, trois accessoires, RAL/NCS bicolore, bonde et socle inclus non refacturés.');

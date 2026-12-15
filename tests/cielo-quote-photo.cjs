@@ -1,0 +1,32 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),zlib=require('node:zlib');
+const api=require('../public/cielo-configurator');
+const photos=require('../public/cielo-pdf-model-photos.json');
+const book=JSON.parse(zlib.gunzipSync(fs.readFileSync(require.resolve('../public/cielo-public-prices.json.gz'))));
+const supplement=require('../public/cielo-model-codes-extra.json');
+const d=api.joinPrices(api.visualSeed(require('../public/cielo-evidence-seed'),require('../public/cielo-cards-by-type'),supplement),book,photos);
+assert.equal(d.rows.reduce((n,x)=>n+x.tariffs.length,0),10417);
+const model=d.rows.find(x=>x.refs.includes('SHCOLAT40'));
+const item=model.tariffs.find(t=>t.finishCode==='LN');
+const options={priceBasis:'HT',verifiedAddRefs:['SHCOLAT40|shui comfort'],onAdd(){}};
+const payload=api.quoteSelection(model,item,options);
+assert.equal(payload.price,725);
+assert.equal(payload.reference,'SHCOLAT40 LN');
+assert.equal(payload.technicalSheetUrl,'https://img.ceramicacielo.it/prodotti-pdf/SHCOLAT40.pdf');
+assert.equal(payload.imageFinishMatch,'model-only');
+assert.equal(api.quoteSelection(model,item,{...options,priceBasis:'TTC'}),null);
+assert.equal(api.quoteSelection(model,item,{...options,verifiedAddRefs:[]}),null);
+for(const x of photos){assert.equal(x.match,'model-only');assert.ok(fs.existsSync(__dirname+'/../public'+x.image));}
+const ambiguous={...model,tariffs:[{...item,pricingStatus:'needs-review'}]};
+assert.equal(api.quoteSelection(ambiguous,ambiguous.tariffs[0],options),null);
+console.log('Catalogue Cielo : photos modèle vérifiées et ajout HT contrôlé par référence.');
+
+const productionOptions={priceBasis:'HT',verifiedAddRefs:true,onAdd(){}};
+const allQuotes=d.rows.flatMap(product=>product.tariffs.map(row=>api.quoteSelection(product,row,productionOptions)).filter(Boolean));
+assert.equal(allQuotes.length,10417);
+assert.equal(new Set(allQuotes.map(p=>p.reference)).size,10416);
+assert.ok(allQuotes.every(p=>!('purchasePrice' in p)&&!('purchaseDiscount' in p)));
+assert.equal(api.quoteSelection(ambiguous,ambiguous.tariffs.find(x=>x.pricingStatus==='needs-review'),productionOptions),null);
+const sample=allQuotes.find(p=>p.reference.startsWith('PD3N70100'));
+assert.ok(sample&&sample.category==='Receveur de douche'&&sample.imageFinishMatch==='model-only');
+console.log('Production Cielo : 10 416 références uniques ajoutables, montants non vérifiés bloqués ; pas de données achat.');

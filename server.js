@@ -10,7 +10,7 @@ const net = require("net");
 const { Pool } = require("pg");
 const { createCanvas, loadImage } = require("@napi-rs/canvas");
 
-function createApp({assets={}}={}){
+function createApp({assets={},groqPreview=false}={}){
 const app = express();
 const {MetadataCache}=require('./metadata-cache');
 const legacyCaches={};
@@ -452,7 +452,7 @@ async function storeDeleteUser(id){
 async function storeListProjects(userId){
   if(USE_POSTGRES){
     const q=await pgPool.query(
-      "SELECT * FROM hydropolis_projects WHERE user_id=$1 ORDER BY updated_at DESC",[userId]
+      "SELECT id, user_id, name, client, created_at, updated_at FROM hydropolis_projects WHERE user_id=$1 ORDER BY updated_at DESC",[userId]
     );
     return q.rows.map(mapPgProject);
   }
@@ -597,14 +597,22 @@ function requireAdmin(req,res,next){
   if(!req.user || req.user.role!=="admin")return res.status(403).json({error:"Administrateur requis"});
   next();
 }
-require("./catalog-interpret-server").install(app,{requireAuth});
+require("./catalog-interpret-server").install(app,{requireAuth,...(!groqPreview?{env:{HYDRO_CATALOG_GROQ:"0"}}:{})});
 require("./treemme-purchase-server").install(app,{requireAuth});
 require("./41zero42-price-server").install(app,{requireAuth});
 require("./41zero42-price-server").installPurchaseConditions(app,{requireAuth});
 require("./florim-price-server").install(app,{requireAuth});
 require("./marazzi-price-server").install(app,{requireAuth});
+require("./clou-purchase-server").install(app,{requireAuth,requireAdmin});
+require("./whitebirk-purchase-server").install(app,{requireAuth,requireAdmin});
+require("./negotiated-supplier-server").install(app,{requireAuth,requireAdmin});
+require("./geodis-client-freight").install(app,{requireAuth});
+require("./samo-purchase-server").install(app,{requireAuth,requireAdmin});
+require("./clou-media-server").install(app,{requireAuth,axios,limit:requestLimit(24,60*1000,"clou-media")});
+require("./wowdesign-price-server").install(app,{requireAuth});
 require("./tile-freight-server").install(app,{requireAuth});
 require("./alpi-private-server").install(app,{requireAuth,requireAdmin,pgPool,dataDir:HYDRO_DATA_DIR,production:process.env.NODE_ENV==="production" || !!process.env.RENDER});
+require("./irsap-catalogue-server").install(app,{requireAuth,requireAdmin,pgPool,dataDir:HYDRO_DATA_DIR,production:process.env.NODE_ENV==="production" || !!process.env.RENDER});
 function publicUser(u){
   return {
     id:u.id,name:u.name,username:u.username,role:u.role||"user",
@@ -1490,6 +1498,8 @@ async function resolveRecorProductUrl(reference,designation){
 
 const NICOLAZZI_PDF_ASSET_FILE=path.join(__dirname,"public","nicolazzi_pdf_assets.json.gz");
 const nicolazziPdfIndex=require('./public/nicolazzi_pdf_index.json');
+const nicolazziShower379Index=require('./public/nicolazzi_shower_379_index.json');
+Object.assign(nicolazziPdfIndex.models,nicolazziShower379Index);
 function loadNicolazziPdfAssets(){return nicolazziPdfIndex;}
 function nicolazziPdfAssetKey(reference="",catalogBase=""){
   const base=String(catalogBase||nicolazziRefBase(reference)||"").trim();
@@ -4157,7 +4167,7 @@ function isPrivateIp(ip){
 const REMOTE_HOST_SUFFIXES=[
   "zucchettidesign.it","zucchettikos.it","lefroybrooks.com","hotbath.it",
   "coalbrookuk.co.uk",
-  "www.rubinetterie3m.it","cdn.rubinetterie3m.it","www.41zero42.com","cdn.41zero42.com","florim-cdn.thron.com","www.marazzi.fr","www.marazzi.it",
+  "www.rubinetterie3m.it","cdn.rubinetterie3m.it","www.41zero42.com","cdn.41zero42.com","florim-cdn.thron.com","www.marazzi.fr","www.marazzi.it","www.wowdesigneu.com",
   // Coalbrook serves product photography and technical files from dedicated
   // image/file CDN hosts, not from coalbrookuk.co.uk itself. Keep the allowlist
   // deliberately narrow to Coalbrook-owned hostnames rather than all svdcdn.com.
@@ -4403,6 +4413,7 @@ app.get("/api/nicolazzi-pdf-asset",async(req,res)=>{
   const base=String(req.query?.base||"").trim(),model=nicolazziPdfIndex.models?.[base];
   if(!model)return res.status(404).send("Visuel Nicolazzi introuvable");
   res.set("Cache-Control","public, max-age=31536000, immutable").type(model.mime||"image/webp");
+  if(model.staticAsset)return res.sendFile(model.staticAsset,{root:path.join(__dirname,"public","nicolazzi","listino379")});
   try{await require('stream/promises').pipeline(require('./packed-assets').packedStream(NICOLAZZI_PDF_ASSET_FILE,['models',base],'image'),res);}
   catch(e){if(!res.headersSent&&!res.destroyed)res.status(500).end();}
 });

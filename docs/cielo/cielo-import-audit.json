@@ -1,0 +1,77 @@
+{
+  "summary": {
+    "sourceRows": 10417,
+    "baseReferences": 1070,
+    "rawKeys": 10409,
+    "collections": 38,
+    "rowsAfterDedup": 10416,
+    "quoteBlockedRows": 13,
+    "variantCodesMissing": 640
+  },
+  "ambiguous": [
+    {
+      "code": "ELLATSF",
+      "finishCode": null,
+      "status": "blocked-conflicting-options",
+      "rows": [
+        1165,
+        1190
+      ]
+    },
+    {
+      "code": "CALAO55",
+      "finishCode": null,
+      "status": "blocked-conflicting-options",
+      "rows": [
+        2429,
+        2430
+      ]
+    },
+    {
+      "code": "CASBATCM",
+      "finishCode": null,
+      "status": "blocked-conflicting-options",
+      "rows": [
+        2765,
+        2766,
+        2767
+      ]
+    },
+    {
+      "code": "PD3N80100",
+      "finishCode": "TW",
+      "status": "duplicate-same-reference",
+      "rows": [
+        3418,
+        3440
+      ]
+    },
+    {
+      "code": "SMVSRKP",
+      "finishCode": null,
+      "status": "blocked-conflicting-options",
+      "rows": [
+        7818,
+        7819
+      ]
+    },
+    {
+      "code": "ITVAK",
+      "finishCode": "NI",
+      "status": "blocked-conflicting-options",
+      "rows": [
+        8986,
+        8988
+      ]
+    },
+    {
+      "code": "ITVAK",
+      "finishCode": "AM",
+      "status": "blocked-conflicting-options",
+      "rows": [
+        8987,
+        8989
+      ]
+    }
+  ]
+}

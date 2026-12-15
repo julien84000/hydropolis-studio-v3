@@ -1,0 +1,30 @@
+'use strict';
+const assert=require('node:assert/strict'),zlib=require('node:zlib'),fs=require('node:fs'),path=require('node:path');
+const irsap=require('../irsap-catalogue-server');
+const rows=Array.from({length:72},(_,n)=>({reference:'QA'+String(n).padStart(3,'0'),kind:n<60?'radiateurs':'seche-serviettes',range:'QA',
+ energy:n%2?'eau-chaude':'electrique',designation:'IRSAP témoin',tariffDate:'2027-01-04',finishCode:'01',finishLabel:'Blanc',
+ price4:100000,eco4:2000,status:'A',tariffUnitQuantity:1,unit:'EA',powerW:500,powerBasis:n%2?'DT50':'W',photo:'',technicalSheet:'',installation:''}));
+const c=irsap.validate(zlib.gzipSync(JSON.stringify({schema:'hydropolis-irsap-v1',studioEffective:'2026-12-14',manufacturerEffective:'2027-01-04',rows})));
+const browse=(f={})=>irsap.browseCatalogue(c,{page:0,...f},'2026-12-15');
+const first=browse(),second=browse({page:1});assert.equal(first.total,72);assert.equal(first.rows.length,32);assert.notEqual(first.rows[0].reference,second.rows[0].reference);
+assert.equal(browse({q:'QA01',exact:'1'}).total,0);assert.equal(browse({q:'qa011',exact:'1'}).total,1);
+const exact=browse({q:'QA011'});assert.equal(exact.total,1);assert.equal(exact.rows[0].saleHT,10);assert.equal(exact.rows[0].ecoHT,.2);assert.ok(!('purchasePrice' in exact.rows[0])&&!('price4' in exact.rows[0]));
+assert.equal(browse({category:'Radiateurs',productType:'Hydraulique'}).total,30);
+assert.equal(browse({category:'Sèche-serviettes'}).total,12);
+(async()=>{
+ const root=path.resolve(__dirname,'../public');
+ const originalFetch=global.fetch;
+ try{
+  global.fetch=async p=>new Response(fs.readFileSync(path.join(root,p)),{status:200});
+  const cielo=require('../public/cielo-configurator');
+  const c=await cielo.browseCatalogue({});const ell=await cielo.browseCatalogue({q:'ELLATSF',exact:'1'});
+  assert.equal(ell.total,1);assert.equal(c.total,10416);assert.equal(c.rows.length,32);
+  assert.notEqual(c.rows[0].reference,(await cielo.browseCatalogue({page:1})).rows[0].reference);
+  const x=await cielo.browseCatalogue({q:'SHCOLAT40 LN'});
+  assert.equal((await cielo.browseCatalogue({q:'shcolat40 ln',exact:'1'})).total,1);assert.equal((await cielo.browseCatalogue({q:'SHCOLAT40 L',exact:'1'})).total,0);
+  const selected=x.rows.find(r=>r.reference==='SHCOLAT40 LN');assert.equal(selected.price,725);
+  assert.equal(selected.technicalSheetUrl,'https://img.ceramicacielo.it/prodotti-pdf/SHCOLAT40.pdf');
+  assert.equal(selected.imageFinishMatch,'model-only');
+ }finally{global.fetch=originalFetch;}
+ console.log('IRSAP et Cielo : pagination des listes normales, recherche par référence, filtres, tarifs HT et absence de champs achat.');
+})().catch(err=>{console.error(err);process.exitCode=1;});

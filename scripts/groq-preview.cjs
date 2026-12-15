@@ -71,7 +71,7 @@ async function start(){
  if(process.env.DATABASE_URL)throw Error('Le pilote refuse toute base de données externe.');
  process.env.HYDRO_DATA_DIR=fs.mkdtempSync(path.join(os.tmpdir(),'hydro-groq-preview-'));
  process.env.HYDRO_TOKEN_SECRET=crypto.randomBytes(48).toString('base64url');
- const hydro=require('../server').createApp();
+ const hydro=require('../server').createApp({groqPreview:true});
  await hydro.locals.initPersistentStore();
  const server=createPreview({hydro,password:process.env.GROQ_PREVIEW_PASSWORD,cookieSecret:crypto.randomBytes(48)});
  server.listen(process.env.PORT||10000,'0.0.0.0',()=>{console.log('Hydropolis Studio : service de test isolé démarré.');void checkProvider().catch(()=>console.info('[groq-preview-smoke] internal_error'));});

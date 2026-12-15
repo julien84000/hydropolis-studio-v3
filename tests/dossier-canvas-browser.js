@@ -41,13 +41,19 @@ const wait=(ms)=>new Promise(resolve=>setTimeout(resolve,ms));
   assert.match(await page.locator('#document .cover-page .v12-canvas-text').first().innerText(),/Proposition personnalisée/);
   const originalX=await page.evaluate(()=>state.project.dossierCanvas.pages.cover[0].x);
   const handle=page.locator('#document .cover-page .canvas-drag').first();
-  await handle.scrollIntoViewIfNeeded();
-  const box=await handle.boundingBox();assert.ok(box,'Missing drag handle');
-  await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
-  await page.mouse.down();
-  await page.mouse.move(box.x+box.width/2+70,box.y+box.height/2+18,{steps:5});
-  await page.mouse.up();
-  const movedX=await page.evaluate(()=>state.project.dossierCanvas.pages.cover[0].x);
+  // Catalogue hydration can rebuild the preview while this test changes the text.
+  // Reacquire the live handle, then require a real pointer drag to persist.
+  let movedX=originalX;
+  for(let attempt=0;attempt<5&&movedX===originalX;attempt++){
+   await handle.hover({timeout:15000});
+   const box=await handle.boundingBox();
+   if(!box)continue;
+   await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
+   await page.mouse.down();
+   await page.mouse.move(box.x+box.width/2+70,box.y+box.height/2+18,{steps:5});
+   await page.mouse.up();
+   movedX=await page.evaluate(()=>state.project.dossierCanvas.pages.cover[0].x);
+  }
   assert.ok(movedX>originalX,'Canvas drag must change saved relative coordinates: '+originalX+' -> '+movedX);
   await page.locator('#canvasDuplicate').click();
   assert.equal(await page.locator('#document .cover-page .v12-canvas-block.canvas-text').count(),2);

@@ -13,7 +13,7 @@ const indexSource=fs.readFileSync(path.join(__dirname,'..','public','index.html'
 const serverSource=fs.readFileSync(path.join(__dirname,'..','server.js'),'utf8');
 const gessiCatalog=JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(__dirname,'..','public','catalog_gessi.json.gz'))));
 
-test('Sira uses an official generic model image when the live product page is unavailable',async t=>{
+test('Sira uses an official generic model image for a pigment without an exact photo',async t=>{
   const resolver=new ManufacturerAssetResolver({
     request:async()=>{const error=new Error('simulated upstream failure');error.response={status:502};throw error;},
     assertPublic:async()=>{}
@@ -23,9 +23,9 @@ test('Sira uses an official generic model image when the live product page is un
   const model=siraModels.find(x=>x?.code&&x?.productUrl&&x?.image);
   assert.ok(model,'a Sira model with an official fallback image is required');
 
-  const result=await resolver.sira({modelCode:model.code,color:'OB'});
+  const result=await resolver.sira({modelCode:model.code,color:'ZZ'});
   assert.equal(result.finishMatch,'generic');
-  assert.equal(result.finishCode,'OB');
+  assert.equal(result.finishCode,'ZZ');
   assert.match(result.image,/^https:\/\/(?:www\.)?siraconcrete\.com\//i);
   assert.match(result.note,/pigment non garanti/i);
   assert.equal(result.images[0],result.image);
@@ -103,7 +103,7 @@ test('Core dashboard/catalogue helpers remain present after V11.57 refactor',()=
 
 test('Sira retains the selected pigment and official URL after preview failure',async()=>{
   const vm=require('node:vm');
-  const tariff=require('../public/sira_tariff_2024.json');
+  const tariff=require('../public/sira_tariff_2027.json');
   const product=tariff.products.find(p=>p.collection==='Bench Collection');
   const controls=new Map();
   const element=key=>{
@@ -117,7 +117,7 @@ test('Sira retains the selected pigment and official URL after preview failure',
   let resolvePhoto,records;
   const photo=new Promise(resolve=>{resolvePhoto=resolve;});
   const url='https://siraconcrete.com/wp-content/uploads/2024/09/23-OASIS-OB-1200x1499.jpg';
-  const context=vm.createContext({URLSearchParams,AbortSignal,document:{createElement:()=>overlay,body:{appendChild(){}}},esc:String,euro:String,
+  const context=vm.createContext({cloud:{currentProjectId:'test'},roomById:id=>id==='room',URLSearchParams,AbortSignal,document:{createElement:()=>overlay,body:{appendChild(){}}},esc:String,euro:String,
     fetch:async url=>({ok:true,json:()=>url.includes('sira_tariff')?tariff:url.includes('sira_models')?{models:siraModels}:photo}),
     HydroOfficialMedia:{VERSION:1,allowed:()=>true},createSelectedProductRecord:p=>({...p}),commitSelectedRecords:r=>{records=r;}});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../public/sira-configurator.js'),'utf8')+'\nglobalThis.configurator=HydroSiraConfigurator;',context);

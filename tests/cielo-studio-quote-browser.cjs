@@ -1,0 +1,85 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const root=path.resolve(__dirname,'..');
+const appPath=process.env.CIELO_STUDIO_APP||path.join(root,'public/app.js');
+const app=fs.readFileSync(appPath,'utf8');
+const add=app.slice(app.indexOf('function addCieloToProject('),app.indexOf('function addSanyccesToProject('));
+const create=app.slice(app.indexOf('function createSelectedProductRecord('),app.indexOf('function commitSelectedRecords('));
+assert.ok(add.includes('const row=createSelectedProductRecord(p,roomId)'));
+const pub=path.resolve(__dirname,'../public');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
+ try{
+ for(const width of [1440,390]){
+ const page=await browser.newPage({viewport:{width,height:900}});page.setDefaultTimeout(7500);
+ await page.route('**/*',r=>{
+  const u=new URL(r.request().url()), name=u.pathname.split('/').pop();
+  if(u.host==='studio.test'&&name.startsWith('cielo-')&&fs.existsSync(path.join(pub,name))){
+   return r.fulfill({contentType:name.endsWith('.gz')?'application/gzip':'application/json',body:fs.readFileSync(path.join(pub,name))});
+  }
+  if(u.host==='studio.test')return r.fulfill({contentType:'text/html',body:'<button id="open">Cielo</button>'});
+  return r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="#ddd"/></svg>'});
+ });
+ await page.goto('https://studio.test/');
+ await page.addStyleTag({path:path.join(pub,'cielo-configurator.css')});
+ await page.addScriptTag({path:path.join(pub,'cielo-configurator.js')});
+ await page.addScriptTag({content:`
+ const cloud={loadingProject:false,currentProjectId:'test'};
+ const roomById=id=>id==='demo'?{id,title:'Salle de bains test'}:null;
+ const normalizedRoomId=x=>x;
+ const cachedManufacturerImage=()=>null,recorEmbeddedVisual=()=>'';
+ const state={selected:[]};
+ const commitSelectedRecords=rs=>{state.selected.push(...rs);localStorage.setItem('test-project',JSON.stringify(state));return rs.map(r=>r.id);};
+ const toast=()=>{};
+ ${create}
+ ${add}
+ document.querySelector('#open').onclick=()=>HydroCieloConfigurator.openStudio({onAdd:async item=>addCieloToProject(item,'demo','test')});
+ `});
+ await page.locator('#open').click();
+ await page.getByRole('button',{name:'Shui Comfort',exact:true}).click();
+ await page.getByRole('searchbox').fill('SHCOLAT40');
+ await page.locator('.cielo-card').first().click();
+ await page.getByRole('button',{name:'LINO · SHCOLAT40 LN',exact:true}).click();
+ await page.getByRole('button',{name:'Ajouter SHCOLAT40 LN au devis',exact:true}).click();
+ await page.locator('#cielo-configurator').waitFor({state:'detached'});
+ const p=await page.evaluate(()=>JSON.parse(localStorage.getItem('test-project')).selected[0]);
+ assert.equal(p.reference,'SHCOLAT40 LN');assert.equal(p.finish,'LINO');assert.equal(p.price,725);
+ assert.equal(p.catalogTotalPrice,725);assert.equal(p.roomId,'demo');
+ assert.match(p.image,/^https:\/\/img\.ceramicacielo\.it\/prodotti\//);
+ assert.equal(p.imageFinishMatch,'model-only');
+ assert.equal(p.technicalSheetUrl,'https://img.ceramicacielo.it/prodotti-pdf/SHCOLAT40.pdf');
+ await page.locator('#open').click();
+ await page.getByRole('searchbox').fill('THLAT');
+ await page.locator('.cielo-card').first().click();
+ assert.equal(await page.locator('.cielo-add').count(),0);
+ await page.getByRole('group',{name:'Mat',exact:true}).getByRole('button',{name:'AGAVE · THLAT AG',exact:true}).click();
+ assert.match(await page.locator('.cielo-selected-price').innerText(),/738,00.*HT/);
+ await page.getByRole('group',{name:'Brillant',exact:true}).getByRole('button',{name:'GLOSS WHITE · THLAT',exact:true}).click();
+ assert.match(await page.locator('.cielo-selected-price').innerText(),/467,00.*HT/);
+ assert.equal(await page.locator('.cielo-add').count(),1);
+ assert.equal(await page.locator('.cielo-add').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(41, 76, 57)');
+ assert.equal(await page.locator('#cielo-configurator').evaluate(el=>el.scrollWidth>el.clientWidth+1),false);
+ await page.getByRole('button',{name:'Ajouter THLAT au devis',exact:true}).click();
+ await page.locator('#cielo-configurator').waitFor({state:'detached'});
+ assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('test-project')).selected.map(x=>[x.reference,x.price])),[['SHCOLAT40 LN',725],['THLAT',467]]);
+ await page.locator('#open').click();
+ await page.getByRole('button',{name:'Par type de produit',exact:true}).click();
+ await page.getByRole('button',{name:'Suspendus',exact:true}).click();
+ await page.locator('.cielo-card').filter({hasText:'Itaca wall-hung - rimless'}).click();
+ await page.getByRole('group',{name:'Brillant'}).getByRole('button',{name:'GLOSS BLACK · ITVSKN',exact:true}).click();
+ assert.match(await page.locator('.cielo-selected-price').innerText(),/ITVSKN · GLOSS BLACK · 707,00.*HT/);
+ await page.getByRole('button',{name:'Ajouter ITVSKN au devis',exact:true}).click();
+ await page.locator('#cielo-configurator').waitFor({state:'detached'});
+ assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('test-project')).selected.at(-1).reference),'ITVSKN');
+ await page.locator('#open').click();
+ await page.getByRole('searchbox').fill('LGVA');
+ await page.locator('.cielo-card').first().click();
+ assert.match(await page.locator('.cielo-selected-price').innerText(),/LGVA · GLOSS WHITE · 501,00.*HT/);
+ assert.equal(await page.locator('.cielo-finish').count(),1);
+ assert.equal(await page.locator('#cielo-configurator').evaluate(el=>el.scrollWidth>el.clientWidth+1),false);
+ await page.close();
+ }
+ console.log('Cielo : tarif compressé, ajout 725 € HT, finition LN, image modèle et fiche conservés sur projet test.');
+ }finally{await browser.close();}
+})().catch(err=>{console.error(err);process.exitCode=1;});

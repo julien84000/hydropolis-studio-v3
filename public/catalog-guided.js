@@ -13,7 +13,7 @@
   style:{Classique:/\b(classique|classic|croisillons?)\b/,Rétro:/\b(retro|vintage|art deco)\b/,'Contemporain doux':/\b(contemporain doux|contemporain|arrondi\w*)\b/,Minimaliste:/\b(minimaliste|minimal|epure\w*)\b/,Industriel:/\b(industriel\w*|industrial)\b/,Transitionnel:/\b(transitionnel\w*|transitional)\b/},
   detail:{Moleté:/\b(molet\w*|knurl\w*)\b/,Croisillon:/\b(croisillon\w*|crossbar|cross bar|crosshead)\b/,Rainuré:/\b(rainur\w*|cannel\w*|fluted|grooved)\b/}
  };
- const labels={usage:'Usage',installation:'Position',mounting:'Pose',type:'Type',tone:'Teinte',surface:'Aspect',style:'Style',detail:'Détail',holes:'Percements',outlets:'Sorties',budget:'Prix public HT max.',brand:'Marque'};
+ const labels={usage:'Usage',installation:'Position',mounting:'Pose',type:'Type',tone:'Teinte',surface:'Aspect',style:'Style',detail:'Détail',finishLabel:'Finition déclarée',holes:'Percements',outlets:'Sorties',budget:'Prix public HT max.',brand:'Marque'};
  const collections={
   'lefroy brooks':{classic:['Classique','Rétro'],'belle aire':['Classique','Rétro'],mackintosh:['Rétro'],fifth:['Rétro'],xo:['Minimaliste']},
   dornbracht:{madison:['Classique','Rétro'],tara:['Classique'],mem:['Minimaliste'],meta:['Minimaliste'],vaia:['Contemporain doux','Transitionnel']},
@@ -40,8 +40,10 @@
   for(const [key,re] of Object.entries(rules)){
    const v=values(q,re);if(v.length)f[key]=v;
   }
+  if(/\b(?:annees? (?:19)?30|art deco)\b/.test(q))f.style=['Rétro'];
+  if(/\b(?:laiton|brass)\s+(?:bross\w*|brushed)\b|\bbrushed brass\b/.test(q))f.finishLabel=['Laiton brossé'];
   if(/\b(pas|non|sans)\s+(trop\s+)?(brillant\w*|poli\w*)\b/.test(q))f.surface=['Brossé','Mat'];
-  if(/\b(pas|non|sans)\s+(trop\s+)?(encastr\w*|apparent\w*|noir\w*|chrome\w*|dor\w*|bross\w*|mat)\b/.test(q))return {filters:{},valid:false};
+  if(/\b(pas|non|sans)\s+(trop\s+)?(encastr\w*|apparent\w*|noir\w*|chrome\w*|dor\w*|bross\w*|mat|laiton|bronze|cuivre|nickel|inox)\b/.test(q))return {filters:{},valid:false};
   const b=q.match(/(?:moins de|jusqu a|max(?:imum)?|budget(?: de)?|sous)\s*(\d{1,5}(?:[.,]\d{1,2})?)\s*(?:€|eur\b|euros?\b)/);
   if(b&&Number(b[1].replace(',','.'))>0)f.budget=Number(b[1].replace(',','.'));
   const maker=brands.find(x=>(' '+q+' ').includes(' '+norm(x)+' '));if(maker)f.brand=[maker];
@@ -54,8 +56,23 @@
    if(v.length>1||p.test(q)||uncertain.test(q)||(!v.length&&new RegExp('\\b(?:'+marker[key]+')\\b').test(q)))return {filters:f,valid:false,unsupported:true};
    if(v.length)f[key]=v;
   }
+  if(!coveredVocabulary(raw))return {filters:f,valid:false,unsupported:true};
   return {filters:f,valid:!!Object.keys(f).length||/\brobinet\w*\b/.test(q)};
  }
+ // A Groq request accepts only catalogue vocabulary, not a customer's address,
+ // contact details, quote, a free-form instruction, or an account identifier.
+ function coveredVocabulary(raw){
+  if(typeof raw!=='string'||raw.length>220||/[\u0000-\u001f]|@|https?:|www\.|[\[\]{}<>]/i.test(raw))return false;
+  const normalized=norm(raw);
+  let q=normalized;
+  for(const name of brands)q=q.replace(new RegExp('(?:^|\\s)'+norm(name)+'(?=$|\\s)','g'),' ');
+  q=q.replace(/\b(?:annees? (?:19)?30|art deco)\b/g,' ')
+   .replace(/\b(?:[1-5]|un|une|deux|trois|quatre|cinq)\s*(?:trous?|percements?|sorties?|voies?)\b/g,' ')
+   .replace(/(?:moins de|jusqu a|max(?:imum)?|budget(?: de)?|sous)\s*\d{1,5}(?:[.,]\d{1,2})?\s*(?:€|eur\b|euros?\b)/g,' ');
+  const dictionary=/\b(?:je|veux|voudrais|cherche|recherche|souhaite|un|une|du|de|des|d|le|la|en|sur|pour|avec|et|style|finition|aspect|teinte|couleur|robinets?|robinetterie|mitigeurs?|melangeurs?|thermostatique|lavabo|vasque|bain|douche|cuisine|mural|murale|mur|encastre|encastree|apparent|apparente|plage|laiton|dore|doree|or|chrome|nickel|inox|bronze|cuivre|noir|noire|blanc|blanche|brosse|brossee|mat|mate|poli|polie|patine|patinee|industriel|industrielle|classique|retro|vintage|minimaliste|contemporain|doux|moletage|molete|rainure|croisillon|pas|sans|trop|mais|brillant|brillante|monotrou|transitionnel|transitionnelle|croisillons|rainure|cannelure)\b/g;
+  return !q.replace(dictionary,'').replace(/[\s.,;:!?ʼ'’«»()-]/g,'');
+ }
+ const canSend=raw=>coveredVocabulary(raw)&&parse(raw).valid;
  const cache=new WeakMap();
  function attrs(p){
   if(cache.has(p))return cache.get(p);
@@ -65,7 +82,7 @@
   const collection=norm(p.collection);
   if(!d||/^(accessoires|autres|vidage|wc|pieces detachees)/.test(cat)||/\b(incassi|built in parts|rough in parts|corps d encastrement)\b/.test(collection)||/^(corps d encastrement|encastre part|rough in|spare|cartouche|rallonge|garniture|replacement|cartridge)\b/.test(d)||!/\b(robinet\w*|mitigeur\w*|melangeur\w*|thermosta\w*|mixer\w*|faucet\w*|taps?)\b/.test(d)){cache.set(p,null);return null;}
   const term=norm(p.finish);
-  const style=collections[maker]?.[norm(p.collection)]||[];
+  const style=maker==='lefroy brooks'&&/^th\s*1044(?:[^0-9]|$)/.test(norm(p.reference))?['Industriel']:(collections[maker]?.[norm(p.collection)]||[]);
   const technicalCounts=Object.fromEntries(Object.keys(names).map(k=>{
     // Quantities referring to optional accessories or alternative configurations are not proof.
     const primary=norm([p.designation,p.originalDescription].filter(Boolean).join(' ')).split(/\b(?:compatible avec|compatible with|can be combined|abbinabile|a combiner|pour raccordement|suitable for)\b/)[0];
@@ -73,7 +90,8 @@
   }));
   const detail=values(d,rules.detail);
   if(maker==='coalbrook'&&collection==='bank'&&!detail.includes('Croisillon'))detail.push('Croisillon');
-  const result={...technicalCounts,detail,usage:values(cat||d,rules.usage),installation:values(d,rules.installation),mounting:values(d,rules.mounting),type:values(d,rules.type),tone:values(term,rules.tone),surface:values(term,rules.surface),style,brand:[p.manufacturer]};
+  const finishLabel=/\b(?:laiton|brass)\b/.test(term)&&/\b(?:bross\w*|brushed)\b/.test(term)?['Laiton brossé']:[];
+  const result={...technicalCounts,detail,finishLabel,usage:values(cat||d,rules.usage),installation:values(d,rules.installation),mounting:values(d,rules.mounting),type:values(d,rules.type),tone:values(term,rules.tone),surface:values(term,rules.surface),style,brand:[p.manufacturer]};
   cache.set(p,result);return result;
  }
  function matches(p,filters,priceFn){
@@ -83,7 +101,7 @@
    return Array.isArray(v)&&v.some(x=>a[k]?.includes(x));
   });
  }
- const choices={...Object.fromEntries(Object.entries(rules).map(([k,v])=>[k,Object.keys(v)])),...names,brand:brands};
+ const choices={...Object.fromEntries(Object.entries(rules).map(([k,v])=>[k,Object.keys(v)])),...names,finishLabel:['Laiton brossé'],brand:brands};
  function validateInterpretation(out){
   if(!out||typeof out!=='object'||Array.isArray(out)||Object.keys(out).length!==Object.keys(labels).length+1||!['ok','unsupported','unclear'].includes(out.status))return null;
   const filters={};
@@ -100,5 +118,5 @@
   }
   return {status:out.status,filters};
  }
- return {parse,matches,labels,choices,validateInterpretation};
+ return {parse,matches,labels,choices,validateInterpretation,canSend};
 });

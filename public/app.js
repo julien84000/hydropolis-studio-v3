@@ -240,7 +240,45 @@ function updateUserBox(){
   el.innerHTML=`<div class="user-box-main"><b>${esc(cloud.user.name)}</b><small>@${esc(cloud.user.username)}${cloud.user.role==="admin"?" · Admin":""}</small>${contact?`<small>${esc(contact)}</small>`:""}</div>
     <button class="tiny" id="logoutBtn">Déconnexion</button>`;
   $("#logoutBtn").onclick=()=>cloudLogout(true);
+  if(window.HydroIrsap&&cloud.user?.role==="admin"&&cloud.token){
+    const button=document.createElement("button");button.className="tiny";button.type="button";
+    button.textContent="Importer le tarif IRSAP";button.onclick=openIrsapTariffImport;el.append(button);
+  }
 }
+function openIrsapTariffImport(){
+  if(!cloud.token||cloud.user?.role!=="admin"||document.getElementById("irsapTariffImport"))return;
+  const auth=cloud.token,d=document.createElement("dialog");d.id="irsapTariffImport";d.className="irsap-dialog";d.setAttribute("aria-label","Importer le tarif IRSAP");
+  const title=document.createElement("h2");title.textContent="Importer le tarif IRSAP";
+  const hint=document.createElement("p");hint.textContent="Chargez le fichier préparé .gz. Un import valide remplace le tarif actif ; un fichier invalide le laisse intact.";
+  const file=document.createElement("input");file.type="file";file.accept=".gz,application/gzip";file.setAttribute("aria-label","Tarif IRSAP préparé");
+  const button=document.createElement("button");button.type="button";button.textContent="Importer et activer";button.className="btn primary";button.disabled=true;
+  const status=document.createElement("p");status.setAttribute("role","status");
+  const close=document.createElement("button");close.type="button";close.textContent="Fermer";close.onclick=()=>d.close();
+  const valid=()=>d.isConnected&&cloud.token===auth&&cloud.user?.role==="admin";
+  file.onchange=()=>{button.disabled=!file.files?.length;};
+  button.onclick=async()=>{
+    if(!valid()){d.close();return;}
+    const selected=file.files?.[0];
+    if(!selected||!selected.name.toLowerCase().endsWith(".gz")||selected.size<20||selected.size>3*1024*1024){
+      status.textContent="Sélectionnez un fichier .gz de moins de 3 Mo.";return;
+    }
+    button.disabled=close.disabled=file.disabled=true;
+    status.textContent="Validation et import du tarif IRSAP…";
+    try{
+      const payload=await authRequest("/api/irsap-catalogue",{method:"PUT",body:selected,headers:{"Content-Type":"application/gzip"}});
+      if(!valid())return;
+      if(payload?.ok!==true||!Number.isInteger(payload.count))throw new Error("Import non confirmé.");
+      status.textContent=payload.count.toLocaleString("fr-FR")+" références enregistrées. Le catalogue est disponible.";
+      irsapCatalogueAvailability={token:auth,ready:true,pending:null};renderBrandRail();
+      file.value="";
+    }catch(error){if(valid())status.textContent=error.message||"Import du tarif non confirmé.";}
+    finally{if(valid()){close.disabled=file.disabled=false;button.disabled=!file.files?.length;}}
+  };
+  d.addEventListener("close",()=>d.remove(),{once:true});
+  d.addEventListener("cancel",e=>{if(close.disabled)e.preventDefault();});
+  d.append(title,hint,file,button,close,status);document.body.append(d);d.showModal();
+}
+
 function updateCloudStatus(text=""){
   const el=$("#cloudProjectStatus");if(!el)return;
   if(text){el.textContent=text;return}
@@ -256,6 +294,8 @@ function markCloudDirty(){
 function offlineUserKey(){return "hydropolis-offline-user"}
 function offlineProjectListKey(){return cloud.user?.id?`hydropolis-project-list:${cloud.user.id}`:""}
 function cloudLogout(reload=true){
+  document.getElementById("irsapPurchaseEstimate")?.remove();
+  document.getElementById("irsapTariffImport")?.close();
   cloud.token="";cloud.user=null;cloud.currentProjectId=null;cloud.currentProjectUpdatedAt=null;cloud.projects=[];
   cloudAssetTickets.clear();cloudAssetPending.clear();
   alpiConditions=null;
@@ -301,7 +341,7 @@ async function checkAuth(){
 async function loadCloudProjects(){
   const cacheKey=offlineProjectListKey();
   try{
-    const data=await apiFetch("/api/projects");
+    const data=await authRequest("/api/projects");
     cloud.projects=data.projects||[];
     if(cacheKey)writeOptionalStorage(cacheKey,JSON.stringify(cloud.projects));
   }catch(e){
@@ -1035,7 +1075,7 @@ function nicolazziLocalCatalogImage(p){
     source:"Catalogue PDF Nicolazzi 2024",
     finishMatch:"generic",
     note:`Visuel issu du catalogue PDF officiel Nicolazzi 2024${page?` · p.${page}`:""}. La finition est représentée par la pastille Hydropolis.`,
-    drawingUrl:src,
+    drawingUrl:p.technicalSheetUrl||src,
     drawingType:"image",
     drawingLabel:`Drawing technique · catalogue Nicolazzi 2024${page?` · p.${page}`:""}`,
     resolvedManufacturerUrl:"",
@@ -1339,7 +1379,7 @@ function selectedImageNeedsForcedRefresh(p){
 function enqueueSelectedImageSearch(p,force=selectedImageNeedsForcedRefresh(p)){
   if(window.HydroDornbrachtTechnicalDocs?.get(p))return;
   if(p?.manufacturer==='Bette'&&p.collection==='Accessoires Bette')return;
-  if(p?.manufacturer==="Treemme")return;
+  if(p?.manufacturer==="Treemme"||p?.manufacturer==="Clou")return;
   if(p?.manufacturer==='Dornbracht'&&p.dornbrachtConfigured&&['exact','missing'].includes(p.imageFinishMatch))return;
   if(!p?.id||p.requiredRoughIn||p.customImage||selectedImageQueued.has(p.id))return;
   if(!force&&p.manufacturer==='Coalbrook'&&p.image&&p.coalbrookConfiguration?.compositionImage===p.image)return;
@@ -1862,7 +1902,9 @@ function fillSelect(id,values,keepValue=true){
  if(previous && values.includes(previous)) el.value=previous; else el.value="";
 }
 function valuesFor(key,manufacturer=""){
- return [...new Set(CATALOG.filter(p=>!manufacturer||p.manufacturer===manufacturer).map(p=>p[key]).filter(Boolean))];
+ const values=[...new Set(CATALOG.filter(p=>!manufacturer||p.manufacturer===manufacturer).map(p=>p[key]).filter(Boolean))];
+ if(key==="manufacturer"&&!manufacturer)for(const maker of ["Sanycces","Ceramica Cielo",...(cloud.token&&irsapCatalogueAvailability?.token===cloud.token&&irsapCatalogueAvailability.ready?["IRSAP"]:[])])if(!values.includes(maker))values.push(maker);
+ return values;
 }
 function catalogueFieldMatches(p,key,value){
   if(!value)return true;
@@ -1886,6 +1928,8 @@ function filterValues(key,scope={}){
 }
 function updateDependentFilters(resetCollection=false,resetCategory=false,resetFinish=false){
   const manufacturer=$("#manufacturerFilter")?.value||"";
+  if(["IRSAP","Ceramica Cielo"].includes(manufacturer))return;
+  for(const id of ["collectionFilter","categoryFilter","finishFilter"]){const el=$("#"+id);if(el)el.disabled=false;}
   fillSelect("collectionFilter",filterValues("collection",{manufacturer}),!resetCollection);
   const collection=$("#collectionFilter")?.value||"";
   fillSelect("categoryFilter",filterValues("category",{manufacturer,collection}),!resetCategory);
@@ -1897,18 +1941,80 @@ function updateDependentFilters(resetCollection=false,resetCategory=false,resetF
   const productType=typeEl?.value||"";
   fillSelect("finishFilter",filterValues("finish",{manufacturer,collection,category,productType}),!resetFinish);
 }
+async function addIrsapToProject(p,roomId,projectId,auth){
+  if(cloud.loadingProject||!projectId||cloud.currentProjectId!==projectId||cloud.token!==auth||!roomById(roomId))
+    throw new Error("Le projet ou la session a changé. Rouvrez IRSAP depuis la bonne pièce.");
+  const quote=await apiFetch("/api/irsap-catalogue/quote?"+new URLSearchParams({reference:p.reference}),{cache:"no-store"});
+  if(cloud.loadingProject||cloud.currentProjectId!==projectId||cloud.token!==auth||!roomById(roomId))
+    throw new Error("Le projet ou la session a changé. Aucun article ajouté.");
+  if(quote.reference!==p.reference||quote.status!=="price-verified"||!Number.isFinite(quote.saleHT)||quote.saleHT<=0||
+    !Number.isFinite(quote.ecoHT)||quote.ecoHT<0)throw new Error("Tarif HT de cette référence non vérifié.");
+  const photo=window.HydroIrsap.official(quote.photo,"image");
+  const docs=window.HydroIrsap.documentLinks(quote);
+  const record=createSelectedProductRecord({
+    manufacturer:"IRSAP",reference:quote.reference,collection:quote.range,designation:quote.designation,
+    category:quote.kind==="seche-serviettes"?"Sèche-serviettes":"Radiateurs",
+    finish:quote.finish?.label||"",quantity:1,pricingUnit:"piece",price:quote.saleHT,totalPrice:quote.saleHT,
+    irsapEcoHT:quote.ecoHT,image:photo,images:photo?[photo]:[],
+    imageFinishMatch:quote.photoMatch==="exact-reference-and-finish"?"exact":"model-only",
+    imageSource:quote.photoMatch==="exact-reference-and-finish"?"Photo fabricant, finition exacte":"Photo fabricant, finition illustrative",
+    technicalSheetUrl:docs.find(x=>x.label==="Fiche technique")?.url||"",technicalSheetType:"pdf",
+    technicalSheetLabel:quote.technicalSheetScope==="family-orientation"?"Fiche fabricant : gamme et orientation":quote.technicalSheetScope==="variant-table"?"Fiche fabricant : tableau des variantes":quote.technicalSheetScope==="family-table"?"Fiche fabricant : tableau de gamme":"Fiche technique",
+    installationGuideUrl:docs.find(x=>x.label==="Notice de pose")?.url||"",
+    configuratorType:"irsap-fabdis"
+  },roomId);
+  return !!commitSelectedRecords([record],{showProject:true})[0];
+}
+async function openIrsapCatalogue(){
+  if(!cloud.token)throw new Error("Connectez-vous pour ouvrir le catalogue IRSAP.");
+  if(document.querySelector("#irsap-configurator"))return;
+  const auth=cloud.token,projectId=cloud.currentProjectId,roomId=normalizedRoomId($("#targetRoom")?.value||"");
+  const readPublished=async(url,fallback)=>{try{const r=await fetch(url);return r.ok?await r.json():fallback;}catch{return fallback;}};
+  const [payload,covers,swatches]=await Promise.all([
+    apiFetch("/api/irsap-catalogue/groups",{cache:"no-store"}),
+    readPublished("/irsap-collection-covers.json",[]),
+    readPublished("/irsap-finish-samples.json",{})
+  ]);
+  if(!cloud.token||cloud.token!==auth||document.querySelector("#irsap-configurator"))return;
+  const images=new Map((Array.isArray(covers)?covers:[]).map(g=>[g.kind+"|"+g.name,g.cover]));
+  if(!Array.isArray(payload.groups))throw new Error("Catalogue IRSAP indisponible.");
+  const groups=payload.groups.filter(g=>g&&Array.isArray(g.energy)).map(g=>({kind:g.kind,name:g.range,supportedEnergy:g.energy,cover:images.get(g.kind+"|"+g.range)||null}));
+  window.HydroIrsap.open({groups,swatches,
+    onAdd:projectId&&roomById(roomId)?p=>addIrsapToProject(p,roomId,projectId,auth):undefined,
+    loadRows:async g=>{
+    if(cloud.token!==auth)throw new Error("Session IRSAP expirée.");
+    const result=await apiFetch("/api/irsap-catalogue/group?"+new URLSearchParams({kind:g.kind,range:g.name}),{cache:"no-store"});
+    if(cloud.token!==auth)throw new Error("Session IRSAP expirée.");
+    return result.rows;
+  }});
+}
+
+let irsapCatalogueAvailability={token:"",ready:false,pending:null};
+function refreshIrsapCatalogueAvailability(){
+  if(!window.HydroIrsap||!cloud.token)return;
+  const token=cloud.token,prior=irsapCatalogueAvailability;
+  if(prior.token===token&&(prior.ready||prior.pending))return;
+  const current={token,ready:false,pending:null};
+  irsapCatalogueAvailability=current;
+  current.pending=apiFetch("/api/irsap-catalogue/status",{cache:"no-store"}).then(r=>{
+    if(current!==irsapCatalogueAvailability||cloud.token!==token)return;
+    current.ready=r?.ready===true;
+    fillSelect("manufacturerFilter",valuesFor("manufacturer"));
+    renderBrandRail();
+  }).catch(()=>{}).finally(()=>{current.pending=null;});
+}
 function renderBrandRail(){
   const host=$("#brandRail");if(!host)return;
   const current=$("#manufacturerFilter")?.value||"";
-  const makers=[...new Set(CATALOG.map(p=>p.manufacturer).filter(Boolean))]
+  const makers=[...new Set([...valuesFor("manufacturer"),...(window.HydroIrsap&&cloud.token&&irsapCatalogueAvailability.token===cloud.token&&irsapCatalogueAvailability.ready?["IRSAP"]:[])])]
     .sort((a,b)=>String(a).localeCompare(String(b),"fr",{sensitivity:"base"}));
-  host.innerHTML=["",...makers].map(m=>`<button type="button" class="brand-chip ${m===current?"active":""}" data-maker="${esc(m)}">${esc(m||"Toutes les marques")}<small>${(m?CATALOG.filter(p=>p.manufacturer===m).length:CATALOG.length).toLocaleString("fr-FR")}</small></button>`).join("");
+  host.innerHTML=["",...makers].map(m=>`<button type="button" class="brand-chip ${m===current?"active":""}" data-maker="${esc(m)}">${esc(m||"Toutes les marques")}<small>${(["Sanycces","IRSAP","Ceramica Cielo"].includes(m)?"Catalogue":(m?CATALOG.filter(p=>p.manufacturer===m).length:CATALOG.length).toLocaleString("fr-FR"))}</small></button>`).join("");
   $$(".brand-chip",host).forEach(btn=>btn.onclick=()=>{
     const maker=btn.dataset.maker||"";
     leaveCatalogGuided();
     $("#searchInput").value="";
     $("#manufacturerFilter").value=maker;
-    $("#collectionFilter").value="";$("#categoryFilter").value="";$("#finishFilter").value="";
+    $("#collectionFilter").value="";$("#categoryFilter").value="";$("#typeFilter").value="";$("#finishFilter").value="";
     updateDependentFilters(true,true,true);syncBrandRail();renderCatalog();
   });
 }
@@ -1932,7 +2038,7 @@ function renderV11Overview(activeView=""){
   if($("#v11SalesKpi"))$("#v11SalesKpi").textContent=sales;
   if($("#v11TotalKpi"))$("#v11TotalKpi").textContent=`${euro(f.net)} HT`;
   if($("#v11DiscountKpi"))$("#v11DiscountKpi").textContent=f.discountRate?`− ${Number(f.discountRate).toLocaleString("fr-FR",{maximumFractionDigits:1})} %`:`0 %`;
-  if($("#v11MarginKpi"))$("#v11MarginKpi").textContent=f.productsNet&&!f.marazziMissingCosts?`${Number(f.marginOnSales).toLocaleString("fr-FR",{maximumFractionDigits:1})} % · ${euro(f.margin)}`:"—";
+  if($("#v11MarginKpi"))$("#v11MarginKpi").textContent=f.productsNet&&!f.purchaseCostsPending?`${Number(f.marginOnSales).toLocaleString("fr-FR",{maximumFractionDigits:1})} % · ${euro(f.margin)}`:"—";
   if($("#v11ProjectHeroName"))$("#v11ProjectHeroName").textContent=name;
   if($("#v11ProjectHeroMeta"))$("#v11ProjectHeroMeta").textContent=[client,location].filter(x=>x&&x!=="—").join(" · ")||"Projet Hydropolis";
 }
@@ -2175,7 +2281,7 @@ function registerOfflineSupport(){
 
 
 function updateCatalogSidebar(){
-  const makers=[...new Set(CATALOG.map(x=>x.manufacturer).filter(Boolean))]
+  const makers=valuesFor("manufacturer")
     .sort((a,b)=>String(a).localeCompare(String(b),"fr",{sensitivity:"base"}));
   const manufacturerCount=$("#manufacturerCount");
   const catalogCount=$("#catalogCount");
@@ -2261,20 +2367,154 @@ function launchAlpiConfigurator(initial,roomId){
     }).catch(error=>{console.error("[Alpi configurator]",error);alert("Alpi : "+(error.message||error));});
 }
 
-let catalogGuidedFilters=null, guidedRequest=null, guidedSource="local";
+const manufacturerGridState={signature:"",page:0,stamp:"",request:0,task:null,abort:null,token:""};
+const manufacturerGridFilters={collection:"collectionFilter",category:"categoryFilter",productType:"typeFilter",finish:"finishFilter"};
+function appendManufacturerCards(results,maker,rows,room,projectId,auth){
+  for(const r of rows){
+   const heat=maker==="IRSAP",sany=maker==="Sanycces";
+   const price=heat?r.saleHT:r.price,verified=(heat?r.status==="price-verified":r.pricingStatus==="verified")&&Number.isFinite(price)&&price>0;
+   const photo=heat?window.HydroIrsap.official(r.photo,"image"):r.image;
+   const links=heat?window.HydroIrsap.documentLinks(r):[...(r.technicalSheetUrl?[{url:r.technicalSheetUrl,label:"Fiche technique",external:true}]:[]),...(r.manufacturerUrl?[{url:r.manufacturerUrl,label:"Fiche fabricant",external:true}]:[])];
+   const exact=heat&&r.photoMatch==="exact-reference-and-finish"||sany&&r.imageFinishMatch==="exact";
+   const html=(photo?'<div class="catalog-thumb"><div class="product-visual-frame"><img class="catalog-cached-image" loading="lazy" decoding="async" alt="" src="'+esc(photo)+'"></div></div>':'<div class="catalog-thumb"><div class="photo-missing">Visuel à vérifier</div></div>')+
+    '<div><div class="r-top"><span class="ref">'+esc(r.reference)+'</span><span class="badge">'+esc(maker)+'</span><span class="badge">'+esc(r.collection)+'</span><span class="badge">'+esc(r.category)+'</span></div>'+
+    '<div class="designation">'+esc(r.designation)+'</div><div class="meta">'+esc((heat?r.finish?.label:r.finish)||"")+'</div>'+
+    (heat&&r.powerW?'<div class="meta">'+esc(window.HydroIrsap.powerLabel(r))+'</div>':'')+
+    '<div class="manufacturer-tools v11-resource-tools">'+links.map(({url,label})=>'<a class="source-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>').join("")+'</div>'+
+    (photo?'<div class="photo-status">'+(exact?'Photo de la finition exacte':'Photo du modèle · finition illustrative')+'</div>':'')+'</div>'+
+    '<div class="price-box"><small class="v11-price-label">Prix public</small><div class="price">'+(verified?(r.fromPrice?"Dès ":"")+euro(price)+' HT':sany?"Tarif à confirmer":"À confirmer")+'</div>'+
+    (heat&&verified&&r.ecoHT>0?'<div class="internal">Éco-contribution : '+euro(r.ecoHT)+' HT à part</div>':'')+
+    (sany?'<button class="btn primary add" type="button">Voir le modèle</button>':verified&&room&&(!heat||projectId)?'<button class="btn primary add" type="button">Ajouter au projet</button>':'')+'</div>';
+   const article=document.createElement("article");article.className="result v11-product-card";article.dataset.reference=r.reference;article.innerHTML=html;results.append(article);
+   const img=article.querySelector("img");if(img)img.onerror=()=>{img.parentElement.parentElement.innerHTML='<div class="photo-missing">Visuel à vérifier</div>';article.querySelector(".photo-status")?.remove();};
+   const add=article.querySelector(".add");if(add)add.onclick=async()=>{
+    add.disabled=true;
+    try{
+     if(heat)await addIrsapToProject(r,room.id,projectId,auth);
+     else if(sany)await window.SanyccesConfigurator.open("",{modelId:r.modelId,roomName:room?.title||"",onAdd:room?chosen=>addSanyccesToProject(chosen,room.id,projectId):undefined});
+     else addCieloToProject(r,room.id,projectId);
+    }catch(e){toast(e?.message||"Article non ajouté.");}
+    finally{add.disabled=false;}
+   };
+  }
+}
+
+let exactSearchTimer,exactController;
+function searchExactManufacturers(results,count,q,fs,total){
+ const session=cloud.token,projectId=cloud.currentProjectId;
+ const room=roomById(normalizedRoomId($("#targetRoom")?.value||""));
+ const filters={...fs,q,exact:"1",page:0};
+ const controller=exactController=new AbortController();
+ exactSearchTimer=setTimeout(async()=>{
+  const makers=["Ceramica Cielo"];
+  if(window.SanyccesConfigurator?.browseCatalogue)makers.push("Sanycces");
+  if(session&&window.HydroIrsap)makers.push("IRSAP");
+  const matches=await Promise.allSettled(makers.map(async maker=>maker==="IRSAP"
+   ?apiFetch("/api/irsap-catalogue/browse?"+new URLSearchParams(filters),{cache:"no-store",signal:controller.signal})
+   :maker==="Sanycces"?window.SanyccesConfigurator.browseCatalogue(filters):window.HydroCieloConfigurator.browseCatalogue(filters)));
+  if(controller.signal.aborted||session!==cloud.token||projectId!==cloud.currentProjectId)return;
+  const cards=document.createDocumentFragment();
+  matches.forEach((match,index)=>{
+   if(match.status==="fulfilled")appendManufacturerCards(cards,makers[index],match.value.rows,room,projectId,session);
+  });
+  const added=cards.childElementCount;
+  if(!added)return;
+  results.querySelector(":scope > .empty")?.remove();
+  results.prepend(cards);
+  if(count)count.textContent=(total+added).toLocaleString("fr-FR")+" résultat"+(total+added>1?"s":"");
+ },250);
+}
+function manufacturerGridPage(maker,search,results,count){
+ const session=cloud.token,auth=maker==="IRSAP"?session:"",stateView=manufacturerGridState;
+ if(stateView.token!==session){
+  stateView.abort?.abort();stateView.token=session;stateView.signature="";stateView.stamp="";stateView.task=null;
+ }
+ const prefix=maker==="IRSAP"?/^irsap\b[\s:–-]*/i:maker==="Sanycces"?/^sanycces\b[\s:–-]*/i:/^(?:ceramica\s+)?cielo\b[\s:–-]*/i;
+ const filters={q:search.trim().replace(prefix,"").slice(0,160)};
+ for(const [key,id] of Object.entries(manufacturerGridFilters))filters[key]=$("#"+id)?.value||"";
+ const signature=JSON.stringify([maker,filters]);
+ if(stateView.signature!==signature){stateView.signature=signature;stateView.page=0;}
+ const stamp=signature+"|"+stateView.page;
+ if(stateView.stamp===stamp&&results.querySelector("[data-scoped-manufacturer]"))return;
+ stateView.stamp=stamp;stateView.abort?.abort();
+ const request=++stateView.request,controller=new AbortController();stateView.abort=controller;
+ const room=roomById(normalizedRoomId($("#targetRoom")?.value||"")),projectId=cloud.currentProjectId;
+ const page=stateView.page;
+ let pagination=$("#catalogPagination");
+ if(!pagination){pagination=document.createElement("nav");pagination.id="catalogPagination";pagination.className="catalog-pagination";results.after(pagination);}
+ pagination.innerHTML="";
+ results.innerHTML='<section class="galassia-launcher" data-scoped-manufacturer><div><h3>'+esc(maker)+'</h3><p>Articles du catalogue · prix publics HT</p></div><button class="btn ghost" type="button" data-open-scoped>Configurer '+esc(maker==='Ceramica Cielo'?'Cielo':maker)+'</button></section><div class="empty" role="status" data-brand-loading>Chargement des articles…</div>';
+ if(count)count.textContent="Chargement…";
+ const opener=results.querySelector("[data-open-scoped]");
+ opener.onclick=async()=>{
+  opener.disabled=true;
+  try{
+   if(maker==="IRSAP")await openIrsapCatalogue();
+   else if(maker==="Sanycces")await window.SanyccesConfigurator.open("",{roomName:room?.title||"",onAdd:room?chosen=>addSanyccesToProject(chosen,room.id,projectId):undefined});
+   else await window.HydroCieloConfigurator.openStudio({onAdd:room?chosen=>addCieloToProject(chosen,room.id,projectId):undefined});
+  }catch(e){toast(e?.message||"Configurateur indisponible.");}
+  finally{opener.disabled=false;}
+ };
+ const loading=results.querySelector("[data-brand-loading]");
+ const relevant=()=>request===stateView.request&&loading.isConnected&&session===cloud.token;
+ stateView.task=Promise.resolve().then(()=>{
+  if(maker==="IRSAP")return apiFetch("/api/irsap-catalogue/browse?"+new URLSearchParams({...filters,page}),{cache:"no-store",signal:controller.signal});
+  if(maker==="Sanycces")return window.SanyccesConfigurator.browseCatalogue({...filters,page});
+  return window.HydroCieloConfigurator.browseCatalogue({...filters,page});
+ }).then(payload=>{
+  if(!relevant())return;
+  if(!Array.isArray(payload?.rows)||!Number.isInteger(payload.total)||!payload.limit)throw Error("Catalogue indisponible.");
+  stateView.page=payload.page;
+  stateView.stamp=signature+"|"+payload.page;
+  for(const [key,id] of Object.entries(manufacturerGridFilters)){
+   const additional=filters[key]?[filters[key]]:[];
+   const options=[...new Set([...(payload.facets?.[key]||[]),...additional])];
+   fillSelect(id,options);
+   const input=$("#"+id);if(input)input.disabled=!options.length;
+  }
+  if(count)count.textContent=payload.total.toLocaleString("fr-FR")+" résultat"+(payload.total>1?"s":"");
+  loading.remove();
+  appendManufacturerCards(results,maker,payload.rows,room,projectId,auth);
+  if(!payload.rows.length)results.insertAdjacentHTML("beforeend",'<div class="empty" role="status">Aucune référence avec ces critères.</div>');
+  const pages=Math.ceil(payload.total/payload.limit);
+  if(pages>1){
+   pagination.innerHTML='<button class="btn ghost" type="button" data-page="previous" '+(payload.page===0?'disabled':'')+'>Précédent</button><span>Page '+(payload.page+1)+' / '+pages+'</span><button class="btn ghost" type="button" data-page="next" '+(payload.page+1>=pages?'disabled':'')+'>Suivant</button>';
+   pagination.querySelectorAll("button").forEach(button=>button.onclick=()=>{
+    stateView.page=payload.page+(button.dataset.page==="next"?1:-1);renderCatalog();results.scrollIntoView({block:"start"});
+   });
+  }
+ }).catch(e=>{
+  if(!relevant()||e?.name==="AbortError")return;
+  stateView.stamp="";
+  if(count)count.textContent="Catalogue indisponible";
+  loading.textContent="Impossible de charger la liste du catalogue. ";
+  const retry=document.createElement("button");retry.type="button";retry.className="btn ghost";retry.textContent="Réessayer";retry.onclick=renderCatalog;loading.append(retry);
+ });
+}
+let catalogGuidedFilters=null, guidedRequest=null, guidedSource="local", guidedKind="tap", guidedPreferences={}, guidedTiles=null;
+let guidedTileEvidence;
+function tileEvidence(){
+ return guidedTileEvidence||=(async()=>{
+  const read=async file=>{try{const r=await fetch("/"+file);return r.ok?await r.json():{};}catch{return {};}};
+  const brands=["florim","marazzi","fioranese","wowdesign"], all=await Promise.all(brands.flatMap(b=>[read(b+"-slip-grades.json"),read(b+"-collections.json")]));
+  return {grades:Object.assign({},...all.filter((_,i)=>!(i%2))),manifests:{Florim:all[1],CEDIT:all[1],Marazzi:all[3],Fioranese:all[5],"WOW Design":all[7]}};
+ })();
+}
 function cancelGuidedRequest(){guidedRequest?.abort();guidedRequest=null;}
 let guidedLastRows=null, guidedLastLength=-1, guidedLastSignature="";
 function paintCatalogGuided(rows){
- const host=$("#catalogGuidedFilters"), api=window.HydroCatalogGuided;
+ const host=$("#catalogGuidedFilters"), api=guidedKind==="tile"?window.HydroCatalogGuidedTiles:window.HydroCatalogGuided;
  if(!host||!api)return;
  host.hidden=!catalogGuidedFilters;
  if(!catalogGuidedFilters)return;
  const status=$("#catalogGuidedStatus");
  status.textContent=!catalogReady?"Chargement des catalogues…":rows.length
    ? (guidedSource==="groq"?"Critères interprétés avec Groq":"Recherche locale")+" · résultats issus du catalogue."
-   : "Aucune référence ne correspond à tous les critères. Retire un filtre pour élargir.";
+   : (guidedSource==="groq"?"Critères interprétés avec Groq":"Recherche locale")+" · aucune référence ne correspond à tous les critères.";
+ if(guidedKind==="tile"&&rows.length&&(guidedPreferences.preferredTone||guidedPreferences.preferredVein))status.textContent+=" · Teinte et veinage à confirmer sur le visuel."
  for(const [k,id] of [["style","Style"],["tone","Tone"],["surface","Surface"]]){
    const select=$("#catalogGuided"+id), values=catalogGuidedFilters[k]||[];
+   select.closest("label").hidden=guidedKind==="tile";
    if(values.length>1){
      let multi=select.querySelector('option[data-combined]');
      if(!multi){multi=new Option("","__combined__");multi.dataset.combined="true";select.append(multi);}
@@ -2292,13 +2532,22 @@ function paintCatalogGuided(rows){
 function leaveCatalogGuided(){
  cancelGuidedRequest();
  if(!catalogGuidedFilters)return;
- catalogGuidedFilters=null;
+ catalogGuidedFilters=null;guidedKind="tap";guidedPreferences={};
  $("#catalogGuidedFilters").hidden=true;
- $("#catalogGuidedStatus").textContent="Exemples : « robinet lavabo noir mat », « mélangeur rétro laiton brossé ».";
+ $("#catalogGuidedStatus").textContent="Exemples : « robinet lavabo noir mat », « marbre vert 120 × 120 cm R10 ».";
 }
 function renderCatalog(){
- syncBrandRail();scheduleServerSearch();renderV11Overview();
+ clearTimeout(exactSearchTimer);exactController?.abort();
+ syncBrandRail();renderV11Overview();
  const results=$("#results"),count=$("#resultCount");if(!results)return;
+ const chosenMaker=$("#manufacturerFilter")?.value||"",typed=$("#searchInput")?.value||"";
+ const scopedMaker=["IRSAP","Ceramica Cielo","Sanycces"].includes(chosenMaker)?chosenMaker:!chosenMaker&&/^sanycces\b/i.test(typed.trim())?"Sanycces":!chosenMaker&&/^irsap\b/i.test(typed.trim())?"IRSAP":!chosenMaker&&/^(?:ceramica\s+)?cielo\b/i.test(typed.trim())?"Ceramica Cielo":"";
+ if(scopedMaker&&!catalogGuidedFilters){
+  for(const id of ["vismaraCatalogLauncher","tdaCatalogLauncher"]){const el=$("#"+id);if(el)el.hidden=true;}
+  manufacturerGridPage(scopedMaker,typed,results,count);return;
+ }
+ if(manufacturerGridState.stamp){manufacturerGridState.abort?.abort();manufacturerGridState.stamp="";manufacturerGridState.signature="";manufacturerGridState.request++;}
+ if(!catalogGuidedFilters)scheduleServerSearch();
  try{
    const q=catalogGuidedFilters?"":($("#searchInput")?.value||"");
    const fs=catalogGuidedFilters?{manufacturer:"",collection:"",category:"",productType:"",finish:""}:{manufacturer:$("#manufacturerFilter")?.value||"",collection:$("#collectionFilter")?.value||"",category:$("#categoryFilter")?.value||"",productType:$("#typeFilter")?.value||"",finish:$("#finishFilter")?.value||""};
@@ -2306,17 +2555,20 @@ function renderCatalog(){
    const local=catalogGuidedFilters?[]:catalogIndex.maker(fs.manufacturer).filter(p=>filterEntries.every(([k,v])=>catalogueFieldMatches(p,k,v))&&matches(p,q));
    const merged=new Map(local.map(p=>[productKey(p),p]));
    for(const p of (catalogGuidedFilters?[]:serverSearchRows)){if(matches(p,q)&&Object.entries(fs).every(([k,v])=>catalogueFieldMatches(p,k,v))){const key=productKey(p);if(!merged.has(key))merged.set(key,p)}}
-   const guidedSignature=JSON.stringify(catalogGuidedFilters);
+   const guidedSignature=JSON.stringify([guidedKind,catalogGuidedFilters,guidedPreferences]);
    let rows;
    if(catalogGuidedFilters){
-     if(guidedLastLength!==CATALOG.length||guidedLastSignature!==guidedSignature||!guidedLastRows){
-       guidedLastRows=CATALOG.filter(p=>window.HydroCatalogGuided.matches(p,catalogGuidedFilters,p=>p.manufacturer==="Treemme"&&p.internalReference?Number(p.price)+Number(p.internalPrice):catalogDisplayPrice(p)));
-       guidedLastLength=CATALOG.length;guidedLastSignature=guidedSignature;
-     }
-     rows=guidedLastRows;
+    if(guidedLastLength!==CATALOG.length||guidedLastSignature!==guidedSignature||!guidedLastRows){
+     const tile=window.HydroCatalogGuidedTiles;
+     guidedLastRows=guidedKind==="tile"
+      ? CATALOG.filter(p=>tile.matches(p,catalogGuidedFilters,guidedTiles)).sort((a,b)=>tile.score(b,guidedPreferences)-tile.score(a,guidedPreferences))
+      : CATALOG.filter(p=>window.HydroCatalogGuided.matches(p,catalogGuidedFilters,p=>p.manufacturer==="Treemme"&&p.internalReference?Number(p.price)+Number(p.internalPrice):catalogDisplayPrice(p)));
+     guidedLastLength=CATALOG.length;guidedLastSignature=guidedSignature;
+    }
+    rows=guidedLastRows;
    }else rows=[...merged.values()];
    paintCatalogGuided(rows);
-   if(count)count.textContent=`${rows.length} résultat${rows.length>1?"s":""}${serverSearchRows.length?" · multi-sources":""}`;
+   if(count)count.textContent=`${rows.length} résultat${rows.length>1?"s":""}${!catalogGuidedFilters&&serverSearchRows.length?" · multi-sources":""}`;
    const room=roomById($("#targetRoom")?.value)||state.rooms[0];
    const sbordoniActive=/^Sbordoni$/i.test(fs.manufacturer) || (!fs.manufacturer && /^sbordoni\b/i.test(String(q).trim()));
    const hidroboxActive=/^Hidrobox$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^hidrobox\b/i.test(String(q).trim()));
@@ -2333,6 +2585,7 @@ function renderCatalog(){
    const vismaraActive=/^Vismaravetro$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^vismara(?:vetro)?\b/i.test(String(q).trim()));
    const vismaraLauncher=$("#vismaraCatalogLauncher");
    if(vismaraLauncher)vismaraLauncher.hidden=!vismaraActive;
+   const samoLauncher=(fs.manufacturer==='Samo'||(!fs.manufacturer&&/^samo\b/i.test(String(q).trim())))?`<section class="galassia-launcher"><div><span class="eyebrow">SAMO · PAROIS DE DOUCHE</span><h3>Configurer une paroi Samo</h3><p>Implantation, ouverture, dimensions et finitions du tarif fabricant.</p></div><button type="button" data-samo-open>Configurer Samo</button></section>`:"";
    const tdaLauncher=$("#tdaCatalogLauncher");
    if(tdaLauncher)tdaLauncher.hidden=!(fs.manufacturer==="TDA"||(!fs.manufacturer&&/^tda\b/i.test(String(q).trim())));
    const radawayActive=/^Radaway$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^radaway\b/i.test(String(q).trim()));
@@ -2349,12 +2602,18 @@ function renderCatalog(){
    const alpiLauncher=alpiActive?`<section class="galassia-launcher alpi-launcher"><div><span class="eyebrow">ALPI · PRIX PUBLICS HT</span><h3>Configurer Alpi</h3><p>Collection → catégorie → modèle → finition → référence exacte. Le tarif reste consultable si les visuels fabricant ne sont pas disponibles.</p></div><button type="button" class="alpi-configurator-open">Configurer Alpi</button></section>`:"";
    const fioraneseActive=fs.manufacturer==='Fioranese'||(!fs.manufacturer&&/^fioranese\b/i.test(String(q).trim()));
    const fioraneseLauncher=fioraneseActive?`<section class="galassia-launcher"><div><span class="eyebrow">FIORANESE · CONFIGURATEUR VISUEL</span><h3>Explorer les collections Fioranese</h3><p>Par effet ou collection · prix publics du tarif janvier 2025.</p></div><button type="button" class="fioranese-open">Configurer Fioranese</button></section>`:"";
+   const wowActive=fs.manufacturer==='WOW Design'||(!fs.manufacturer&&/^wow(?:\s*design)?\b/i.test(String(q).trim()));
+   const wowLauncher=wowActive?`<section class="galassia-launcher"><div><span class="eyebrow">WOW DESIGN · TARIF 06/2026</span><h3>Explorer les collections WOW Design</h3><p>Par collection · format, épaisseur, finition et antidérapance.</p></div><button type="button" class="wowdesign-open">Configurer WOW Design</button></section>`:"";
    const marazziActive=fs.manufacturer==='Marazzi'||(!fs.manufacturer&&/^marazzi\b/i.test(String(q).trim()));
    const marazziLauncher=marazziActive?`<section class="galassia-launcher"><div><span class="eyebrow">MARAZZI · TARIF 2027</span><h3>Explorer les collections Marazzi</h3><p>Par effet ou par collection · commande par boîte.</p></div><button type="button" class="marazzi-open">Configurer Marazzi</button></section>`:"";
    const florimActive=isFlorimManufacturer(fs.manufacturer)||(!fs.manufacturer&&/^(florim|cedit)\b/i.test(String(q).trim()));
    const florimLauncher=florimActive?`<section class="galassia-launcher"><div><span class="eyebrow">FLORIM / CEDIT · CONFIGURATEUR VISUEL</span><h3>Explorer les collections Florim et CEDIT</h3><p>Par effet ou par collection · tarifs fabricant 2027.</p></div><button type="button" class="florim-open">Ouvrir le configurateur</button></section>`:"";
    const zero42Active=fs.manufacturer==="41zero42"||(!fs.manufacturer&&/^41zero42\b/i.test(String(q).trim()));
    const zero42Launcher=zero42Active?`<section class="galassia-launcher"><div><span class="eyebrow">41ZERO42 · CONFIGURATEUR VISUEL</span><h3>Explorer les collections 41zero42</h3><p>31 collections photographiées · formats, décors et conditionnement · tarif janvier 2027.</p></div><button type="button" class="zero42-open">Voir les collections</button></section>`:"";
+   const sanyccesActive=fs.manufacturer==="Sanycces"||(!fs.manufacturer&&/^sanycces\b/i.test(String(q).trim()));
+   if(sanyccesActive&&count)count.textContent="Catalogue fabricant Sanycces";
+   const sanyccesLauncher=sanyccesActive?`<section class="galassia-launcher"><div><span class="eyebrow">SANYCCES · CONFIGURATEUR VISUEL</span><h3>Explorer les modèles Sanycces</h3><p>Par famille ou par collection · visuels, fiches et tarifs HT vérifiés.</p></div><button type="button" class="sanycces-open">Configurer Sanycces</button></section>`:"";
+   const clouLauncher=(fs.manufacturer==='Clou'||(!fs.manufacturer&&/^clou\b/i.test(String(q).trim())))?'<section class="galassia-launcher"><div><span class="eyebrow">CLOU · TARIF 2027</span><h3>Explorer les familles Clou</h3></div><button type="button" class="clou-open">Configurer Clou</button></section>':"";
    const carrodrainLauncher=(/^Carrodrain$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^carrodrain\b/i.test(String(q).trim())))?`<section class="galassia-launcher"><div><span class="eyebrow">CARRODRAIN · CONFIGURATEUR</span><h3>Choisir un caniveau Carrodrain</h3><p>Famille → modèle → LOW/PRO → longueur → finition. Le corps et le siphon sont inclus dans le kit.</p></div><button type="button" class="carrodrain-open">Configurer Carrodrain</button></section>`:"";
    const treemmeActive=fs.manufacturer==="Treemme"||(!fs.manufacturer&&/^treemme\b/i.test(String(q).trim()));
    const treemmeLauncher=treemmeActive?`<section class="galassia-launcher treemme-launcher"><div><span class="eyebrow">TREEMME · CONFIGURATEUR</span><h3>Explorer les collections Treemme</h3><p>Catalogue général et sélection inox 2026. Vérifiez la finition, les options et les corps avant d’ajouter au devis.</p></div><button type="button" class="treemme-open">Configurer Treemme</button></section>`:"";
@@ -2378,7 +2637,7 @@ function renderCatalog(){
      // Hotbath SKU. Generic same-model photography is acceptable.
      const visualCandidate=p.manufacturer==="Hotbath"?(hotbathCard?.src||""):candidateVisual;
      const catalogVisual=brokenCatalogImages.has(visualCandidate)?"":visualCandidate;
-     return `<article class="result v11-product-card" data-key="${esc(key)}">${catalogThumbHtml(p,catalogVisual,finishLabel,favorite,cached)}<div><div class="r-top"><span class="ref">${esc(p.reference)}</span><span class="badge">${esc(p.manufacturer)}</span><span class="badge">${esc(p.collection)}</span><span class="badge">${esc(p.category)}</span></div><div class="designation">${esc(p.designation)}</div><div class="meta">${esc(p.finish||"")}</div>${roughInWarningHtml(p)}<div class="availability ${avail.cls}">${esc(avail.label)}</div><div class="manufacturer-tools v11-resource-tools"><button class="tiny lookup-photo" data-ref="${esc(p.reference)}" data-key="${esc(key)}">${cached||p.image?"Actualiser la photo":"Photo fabricant"}</button>${hotbathNeedsFinishFallback(p,cached)?`<button class="tiny hotbath-web-photo" data-ref="${esc(p.reference)}" data-key="${esc(key)}">Finition web</button>`:""}${p.manufacturerUrl?`<a class="source-link" target="_blank" rel="noopener" href="${esc(cached?.resolvedManufacturerUrl||p.manufacturerUrl)}">Fiche ↗</a>`:""}${(cached?.technicalSheetUrl||p.technicalSheetUrl)?`<a class="source-link" target="_blank" rel="noopener" href="${esc(cached?.technicalSheetUrl||p.technicalSheetUrl)}">Technique ↗</a>`:""}</div><div class="photo-status">${p.manufacturer==="Hotbath"?(hotbathCard?.src?`<b>${esc(hotbathCard.scope==="exact"?"Photo fabricant — finition exacte":"Photo générique du même modèle — finition illustrative")}</b>`:"Photo exacte ou générique du modèle indisponible"):(cached?`<b>${esc(imageBadge(cached,p))}</b>`:p.image?`<b>${esc(p.imageSource||"Visuel catalogue")}</b>`:`Source tarif : ${esc(p.source||"catalogue fabricant")}`)}</div>${/^Nicolazzi$/i.test(String(p.manufacturer||""))?`<div class="nicolazzi-options-slot">${nicolazziVisualOptionsHtml(p,cached)}</div>`:""}<div class="card-action-row"><button class="suggest-toggle" data-key="${esc(key)}">Alternatives</button><button class="compare-toggle ${compared?"active":""}" data-key="${esc(key)}">${compared?"✓ Comparé":"Comparer"}</button></div></div><div class="price-box"><small class="v11-price-label">Prix public</small><div class="price">${p.manufacturer==="Vismaravetro"?"Selon configuration":p.manufacturer==="Radaway"&&p.pricingStatus==="quote-required"?"À chiffrer":euro(price)+" HT"}</div>${p.internalReference?`<div class="internal">Ext. ${euro(p.price)} + ${esc(p.internalReference)} ${euro(p.internalPrice)}</div>`:`<div class="internal">${esc((p.manufacturer==="Alpi"&&p.alpiTariffStatus&&!p.alpiTariffStatus.startsWith("confirmed"))?"Ancien prix · à confirmer":p.sourceYear?`Tarif ${p.sourceYear}`:"Référence complète")}</div>`}${(window.HydroSbordoniConfigurator?.eligible?.(p)||window.HydroSbordoniWCConfigurator?.eligible?.(p)||window.HydroGalassiaConfigurator?.eligible?.(p)||(p.manufacturer==='Coalbrook'||p.manufacturer==='Vismaravetro')||window.HydroCatalanoConfigurator?.eligible?.(p)||window.HydroCatalanoConfigurator?.eligible?.(p)||window.HydroHidroboxConfigurator?.eligible?.(p)||window.HydroBetteConfigurator?.eligible?.(p)||window.HydroCarrodrainConfigurator?.eligible?.(p))?`<div class="internal recor-config-hint"><b>Configuration guidée</b> · choisissez la composition finale</div>`:isRecorBathRequiringFeet(p)?`<div class="internal recor-config-hint"><b>Pieds obligatoires</b> · choix à l’ajout</div>`:""}<button class="btn primary add" data-ref="${esc(p.reference)}" data-key="${esc(key)}" style="margin-top:9px" ${p.manufacturer==="Treemme"&&p.treemmeBodyNeedsReview?"disabled":""}>${(window.HydroSbordoniConfigurator?.eligible?.(p)||window.HydroSbordoniWCConfigurator?.eligible?.(p)||window.HydroHidroboxConfigurator?.eligible?.(p)||window.HydroBetteConfigurator?.eligible?.(p)||window.HydroCarrodrainConfigurator?.eligible?.(p)||p.manufacturer==='Dornbracht'||p.manufacturer==='Treemme'||p.manufacturer==='Radaway'||(p.manufacturer==='Coalbrook'||p.manufacturer==='Vismaravetro'))?"Configurer ce produit":isRecorBathRequiringFeet(p)?"Configurer + ajouter":"Ajouter au projet"}</button></div></article>`;
+     return `<article class="result v11-product-card" data-key="${esc(key)}">${catalogThumbHtml(p,catalogVisual,finishLabel,favorite,cached)}<div><div class="r-top"><span class="ref">${esc(p.reference)}</span><span class="badge">${esc(p.manufacturer)}</span><span class="badge">${esc(p.collection)}</span><span class="badge">${esc(p.category)}</span></div><div class="designation">${esc(p.designation)}</div><div class="meta">${esc(p.finish||"")}</div>${roughInWarningHtml(p)}<div class="availability ${avail.cls}">${esc(avail.label)}</div><div class="manufacturer-tools v11-resource-tools"><button class="tiny lookup-photo" data-ref="${esc(p.reference)}" data-key="${esc(key)}">${cached||p.image?"Actualiser la photo":"Photo fabricant"}</button>${hotbathNeedsFinishFallback(p,cached)?`<button class="tiny hotbath-web-photo" data-ref="${esc(p.reference)}" data-key="${esc(key)}">Finition web</button>`:""}${p.manufacturerUrl?`<a class="source-link" target="_blank" rel="noopener" href="${esc(cached?.resolvedManufacturerUrl||p.manufacturerUrl)}">Fiche ↗</a>`:""}${(cached?.technicalSheetUrl||p.technicalSheetUrl)?`<a class="source-link" target="_blank" rel="noopener" href="${esc(cached?.technicalSheetUrl||p.technicalSheetUrl)}">Technique ↗</a>`:""}</div><div class="photo-status">${p.manufacturer==="Hotbath"?(hotbathCard?.src?`<b>${esc(hotbathCard.scope==="exact"?"Photo fabricant — finition exacte":"Photo générique du même modèle — finition illustrative")}</b>`:"Photo exacte ou générique du modèle indisponible"):(cached?`<b>${esc(imageBadge(cached,p))}</b>`:p.image?`<b>${esc(p.imageSource||"Visuel catalogue")}</b>`:`Source tarif : ${esc(p.source||"catalogue fabricant")}`)}</div>${/^Nicolazzi$/i.test(String(p.manufacturer||""))?`<div class="nicolazzi-options-slot">${nicolazziVisualOptionsHtml(p,cached)}</div>`:""}<div class="card-action-row"><button class="suggest-toggle" data-key="${esc(key)}">Alternatives</button><button class="compare-toggle ${compared?"active":""}" data-key="${esc(key)}">${compared?"✓ Comparé":"Comparer"}</button></div></div><div class="price-box"><small class="v11-price-label">Prix public</small><div class="price">${(p.manufacturer==="Vismaravetro"||p.manufacturer==="Samo")?"Selon configuration":p.manufacturer==="Radaway"&&p.pricingStatus==="quote-required"?"À chiffrer":euro(price)+" HT"}</div>${p.internalReference?`<div class="internal">Ext. ${euro(p.price)} + ${esc(p.internalReference)} ${euro(p.internalPrice)}</div>`:`<div class="internal">${esc((p.manufacturer==="Alpi"&&p.alpiTariffStatus&&!p.alpiTariffStatus.startsWith("confirmed"))?"Ancien prix · à confirmer":p.sourceYear?`Tarif ${p.sourceYear}`:"Référence complète")}</div>`}${(window.HydroSbordoniConfigurator?.eligible?.(p)||window.HydroSbordoniWCConfigurator?.eligible?.(p)||window.HydroGalassiaConfigurator?.eligible?.(p)||(p.manufacturer==='Coalbrook'||p.manufacturer==='Vismaravetro')||window.HydroCatalanoConfigurator?.eligible?.(p)||window.HydroCatalanoConfigurator?.eligible?.(p)||window.HydroHidroboxConfigurator?.eligible?.(p)||window.HydroBetteConfigurator?.eligible?.(p)||window.HydroCarrodrainConfigurator?.eligible?.(p))?`<div class="internal recor-config-hint"><b>Configuration guidée</b> · choisissez la composition finale</div>`:isRecorBathRequiringFeet(p)?`<div class="internal recor-config-hint"><b>Pieds obligatoires</b> · choix à l’ajout</div>`:""}<button class="btn primary add" data-ref="${esc(p.reference)}" data-key="${esc(key)}" style="margin-top:9px" ${p.manufacturer==="Treemme"&&p.treemmeBodyNeedsReview?"disabled":""}>${(window.HydroSbordoniConfigurator?.eligible?.(p)||window.HydroSbordoniWCConfigurator?.eligible?.(p)||window.HydroHidroboxConfigurator?.eligible?.(p)||window.HydroBetteConfigurator?.eligible?.(p)||window.HydroCarrodrainConfigurator?.eligible?.(p)||p.manufacturer==='Dornbracht'||p.manufacturer==='Treemme'||p.manufacturer==='Radaway'||(p.manufacturer==='Coalbrook'||p.manufacturer==='Vismaravetro'||p.manufacturer==='Samo'))?"Configurer ce produit":isRecorBathRequiringFeet(p)?"Configurer + ajouter":"Ajouter au projet"}</button></div></article>`;
    }).join("");
    const manufacturerGuideActive=window.HydroManufacturerGuide?.isSupported?.(fs.manufacturer);
    const manufacturerGuideLauncher=manufacturerGuideActive?`<section class="manufacturer-guide-launcher">
@@ -2389,9 +2648,25 @@ function renderCatalog(){
      '<div><span class="eyebrow">RECOR · CATALOGUE 2026</span><h3>Configurer les baignoires Recor</h3>'+
      '<p>Famille → modèle → dimensions → pieds → couleur RAL ou matière → vidage. Photos et plans techniques officiels.</p></div>'+
      '<button class="btn primary recor-explorer-open" type="button">Explorer les collections Recor</button></section>':'';
-   results.innerHTML=carrodrainLauncher+fioraneseLauncher+marazziLauncher+florimLauncher+zero42Launcher+treemmeLauncher+recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+alpiLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||`<div class="empty">${catalogGuidedFilters&&!catalogReady?"Recherche disponible après chargement du catalogue.":"Aucun résultat."}</div>`);
+   results.innerHTML=sanyccesLauncher+clouLauncher+samoLauncher+carrodrainLauncher+fioraneseLauncher+wowLauncher+marazziLauncher+florimLauncher+zero42Launcher+treemmeLauncher+recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+alpiLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||(sanyccesActive?"":`<div class="empty">Aucun résultat.</div>`));
+   results.querySelector(".sanycces-open")?.addEventListener("click",()=>{
+     const room=roomById($("#targetRoom")?.value)||state.rooms[0];
+     const projectId=cloud.currentProjectId;
+     const app=window.SanyccesConfigurator;
+     if(!app?.open){toast("Configurateur Sanycces indisponible.");return;}
+     app.open(q,{roomName:room?.title||"",onAdd:room?chosen=>addSanyccesToProject(chosen,room.id,projectId):undefined});
+   });
+   results.querySelector(".clou-open")?.addEventListener("click",()=>{
+     const room=roomById($("#targetRoom")?.value)||state.rooms[0];
+     if(!room){toast("Crée une pièce avant d’ajouter un article Clou.");return;}
+     const projectId=cloud.currentProjectId;
+     window.HydroClouConfigurator?.open(catalogIndex.maker("Clou"),
+       p=>addClouToProject(p,room.id,projectId),
+       reference=>authRequest("/api/clou/media?ref="+encodeURIComponent(reference)),room.title);
+   });
    results.querySelector(".carrodrain-open")?.addEventListener("click",()=>window.HydroCarrodrainConfigurator?.open({manufacturer:"Carrodrain"},$("#targetRoom")?.value||state.rooms[0]?.id||"").catch(e=>toast(e.message)));
    results.querySelector(".fioranese-open")?.addEventListener("click",()=>launchFlorim(null,$("#targetRoom")?.value||state.rooms[0]?.id||"","Fioranese"));
+   results.querySelector(".wowdesign-open")?.addEventListener("click",()=>launchFlorim(null,$("#targetRoom")?.value||state.rooms[0]?.id||"","WOW Design"));
    results.querySelector(".marazzi-open")?.addEventListener("click",()=>launchFlorim(null,$("#targetRoom")?.value||state.rooms[0]?.id||"","Marazzi"));
    results.querySelector(".florim-open")?.addEventListener("click",()=>launchFlorim(null,$("#targetRoom")?.value||state.rooms[0]?.id||"",fs.manufacturer));
    results.querySelector(".zero42-open")?.addEventListener("click",()=>launchZero42(null,$("#targetRoom")?.value||state.rooms[0]?.id||""));
@@ -2481,6 +2756,8 @@ function renderCatalog(){
    if(!pagination){pagination=document.createElement('nav');pagination.id='catalogPagination';pagination.className='catalog-pagination';results.after(pagination);}
    pagination.innerHTML=rows.length>CATALOG_PAGE_SIZE?`<button class="btn ghost" data-page="previous" ${catalogPage===0?'disabled':''}>Précédent</button><span>Page ${catalogPage+1} / ${Math.ceil(rows.length/CATALOG_PAGE_SIZE)} · ${rows.length.toLocaleString('fr-FR')} articles</span><button class="btn ghost" data-page="next" ${(catalogPage+1)*CATALOG_PAGE_SIZE>=rows.length?'disabled':''}>Suivant</button>`:'';
    pagination.querySelectorAll('button').forEach(b=>b.onclick=()=>{catalogPage+=b.dataset.page==='next'?1:-1;renderCatalog();results.scrollIntoView({block:'start'});});
+   if(!fs.manufacturer&&catalogPage===0&&q.trim()&&q.trim().length<=160)
+    searchExactManufacturers(results,count,q.trim(),fs,rows.length);
    setupAutomaticCatalogImages(visibleRows);
    renderCompareDock();
  }catch(e){console.error("[renderCatalog]",e);if(count)count.textContent="Erreur d’affichage du catalogue";results.innerHTML=`<div class="empty"><b>Le catalogue n’a pas pu s’afficher.</b><br>${esc(e.message||"")}</div>`}
@@ -2781,7 +3058,7 @@ function createSelectedProductRecord(p,roomId,parentId=""){
     technicalSheetUrl:cached?.technicalSheetUrl||p.technicalSheetUrl||"",
     technicalSheetLabel:cached?.technicalSheetLabel||p.technicalSheetLabel||"Fiche technique",
     technicalSheetType:cached?.technicalSheetType||p.technicalSheetType||"",
-    technicalSheetPage:Number(cached?.technicalSheetPage||1),
+    technicalSheetPage:Number(cached?.technicalSheetPage||p.technicalSheetPage||1),
     installationGuideUrl:cached?.installationGuideUrl||p.installationGuideUrl||"",
     installationGuideLabel:cached?.installationGuideLabel||p.installationGuideLabel||"Notice d'installation",
     nicolazziSelectedHandle:/nicolazzi/i.test(p.manufacturer||"")?(cached?.selectedHandle||null):null,
@@ -2808,7 +3085,7 @@ function commitSelectedRecords(records,{showProject=false}={}){
     const isRitmonio=/^Ritmonio$/i.test(item.manufacturer||"");
     // A grouped Sbordoni result already owns its exact catalogue composition image.
     // Do not replace it with a generic manufacturer lookup.
-    if(item.configuratorType!=="tda-2026-tariff" && item.manufacturer!=="41zero42" && item.configuratorType!=="florim-2027" && item.configuratorType!=="marazzi-2027" && !item.recorConfiguration && !item.lefroyGuidedConfiguration && !item.lefroyGuidedChild && !item.lefroyOfficialTapImage && !item.sbordoniGrouped && !item.sbordoniWCConfiguration && !item.sbordoniWCConfigurationAccessory && !(item.siraConfiguration && item.image) && item.manufacturer!=="Galassia" && !(item.manufacturer==="Vismaravetro" && item.image && item.imageFinishMatch==="collection-only") && !(item.manufacturer==="Hidrobox" && item.hidroboxConfiguration?.officialConfiguratorImage))enqueueSelectedImageSearch(item);
+    if(item.configuratorType!=="tda-2026-tariff" && item.manufacturer!=="41zero42" && item.configuratorType!=="florim-2027" && item.configuratorType!=="marazzi-2027" && item.configuratorType!=="wowdesign-2026" && !item.recorConfiguration && !item.lefroyGuidedConfiguration && !item.lefroyGuidedChild && !item.lefroyOfficialTapImage && !item.sbordoniGrouped && !item.sbordoniWCConfiguration && !item.sbordoniWCConfigurationAccessory && !(item.siraConfiguration && item.image) && item.manufacturer!=="Whitebirk" && item.manufacturer!=="Sanycces" && item.manufacturer!=="Ceramica Cielo" && item.manufacturer!=="Galassia" && !(item.manufacturer==="Vismaravetro" && item.image && item.imageFinishMatch==="collection-only") && !(item.manufacturer==="Hidrobox" && item.hidroboxConfiguration?.officialConfiguratorImage))enqueueSelectedImageSearch(item);
     if(isRitmonio && !item.technicalSheetUrl){
       fetchRitmonioDocuments(item).then(docs=>{
         if(docs?.technicalSheet?.url){saveState();renderRooms();}
@@ -3247,6 +3524,73 @@ function addNaxaniConfigured(p,roomId){
  return main.id;
 }
 
+function addCieloToProject(p,roomId,projectId){
+  if(cloud.loadingProject||cloud.currentProjectId!==projectId)throw Error("Le projet a changé. Rouvre Cielo depuis la bonne pièce.");
+  if(!roomById(roomId))throw Error("La pièce n’est plus disponible.");
+  if(p?.manufacturer!=="Ceramica Cielo"||p.configuratorType!=="cielo-2025"||p.pricingStatus!=="verified"||
+    !Number.isFinite(p.price)||p.price<=0||p.totalPrice!==p.price||p.quantity!==1)throw Error("Tarif HT Cielo non vérifié.");
+  const row=createSelectedProductRecord(p,roomId);
+  if(!row)throw Error("Impossible d’ajouter cet article Cielo.");
+  const src=p.image||"";
+  row.image=row.pdfImage=src;
+  row.images=row.pdfImages=src?[src]:[];
+  row.remoteImageUrl="";row.remoteImages=[];
+  row.imageFinishMatch=p.imageFinishMatch;row.imageSource=row.imageStatus=p.imageSource;
+  row.technicalSheetUrl=p.technicalSheetUrl||"";row.technicalSheetLabel=p.technicalSheetLabel||"";
+  const ids=commitSelectedRecords([row],{showProject:true});
+  if(ids.length===1)toast("Cielo "+row.reference+" ajouté au projet.");
+  return ids[0]||null;
+}
+
+function addSanyccesToProject(p,roomId,projectId){
+  if(cloud.loadingProject||cloud.currentProjectId!==projectId)throw new Error("Le projet a changé. Rouvre le configurateur Sanycces depuis la bonne pièce.");
+  const room=roomById(roomId);
+  if(!room)throw new Error("La pièce n’est plus disponible. Choisis une autre pièce.");
+  const group=Array.isArray(p), items=group?p:[p];
+  if(!items.length||items.some(x=>x?.manufacturer!=="Sanycces"||x.configuratorType!=="sanycces-2026"||x.pricingStatus!=="verified"||!Number.isFinite(x.price)||x.price<=0||x.totalPrice!==x.price||x.quantity!==1))
+    throw new Error("Aucun tarif HT vérifié pour cette référence Sanycces.");
+  if(group){
+    const model=items[0].sanyccesComposition?.model;
+    const valid=window.SanyccesConfigurator?.validateSelection?.(items)||!!model&&typeof window.SanyccesOptions?.thumbnail==="function"&&new Set(items.map(x=>x.reference)).size===items.length&&items.every((x,i)=>
+      x.sanyccesComposition?.model===model&&x.sanyccesComposition?.role===(i===0?"main":"option")&&
+      !!window.SanyccesOptions.thumbnail(x.sanyccesComposition.thumbnail)&&x.sanyccesComposition.thumbnail===x.image);
+    if(!valid)throw new Error("Configuration Sanycces incomplète. Aucun article ajouté.");
+  }
+  const main=createSelectedProductRecord(items[0],roomId);
+  if(!main)throw new Error("L’article Sanycces n’a pas été ajouté.");
+  const records=[main];
+  for(const item of items.slice(1)){
+    const row=createSelectedProductRecord(item,roomId,main.id);
+    if(!row)throw new Error("Une option Sanycces est introuvable. Aucun article ajouté.");
+    if(item.sanyccesRequiredBody)Object.assign(row,{requiredRoughIn:true,quantityPerParent:1});
+    records.push(row);
+  }
+  if(group&&items[0].sanyccesComposition){
+    records.forEach((row,i)=>{
+      const src=items[i].image;
+      row.image=row.pdfImage=src;
+      row.images=row.pdfImages=[src];
+      row.remoteImageUrl="";row.remoteImages=[];
+      row.imageFinishMatch=items[i].imageFinishMatch;
+      row.imageSource=row.imageStatus=items[i].imageSource;
+    });
+  }
+  const ids=commitSelectedRecords(records,{showProject:true});
+  if(ids.length===records.length)toast((group?"Configuration Sanycces ("+records.length+" articles)":"Sanycces "+main.reference)+" ajouté à "+(room.title||"la pièce")+".");
+  return ids[0]||null;
+}
+
+function addClouToProject(p,roomId,projectId){
+  if(cloud.loadingProject||cloud.currentProjectId!==projectId)throw new Error("Le projet a changé. Rouvre le configurateur Clou depuis la bonne pièce.");
+  if(!roomById(roomId))throw new Error("La pièce n’est plus disponible. Choisis une autre pièce.");
+  const exact=catalogIndex.get("Clou|"+p?.reference);
+  if(!exact||exact.manufacturer!=="Clou"||!Number.isFinite(exact.price)||exact.price<=0)
+    throw new Error("Impossible de retrouver cette référence Clou avec son tarif.");
+  const record=createSelectedProductRecord(exact,roomId);
+  if(!record)throw new Error("L’article Clou n’a pas été ajouté.");
+  return commitSelectedRecords([record],{showProject:true})[0];
+}
+
 function addCatalogProduct(ref,roomId,key="",selectedCollection=""){
   const p=productFromCatalogSources(ref,key);
   if(!p){
@@ -3258,6 +3602,10 @@ function addCatalogProduct(ref,roomId,key="",selectedCollection=""){
   if(isSurfaceConfigurator(p.manufacturer)){launchFlorim(p,targetRoomId);return;}
   if(p.manufacturer==="41zero42"){launchZero42(p,targetRoomId);return;}
   if(p.manufacturer==="Treemme"){launchTreemmeConfigurator(p,targetRoomId);return;}
+  if(p.manufacturer==="Clou"){
+    try{return addClouToProject(p,targetRoomId,cloud.currentProjectId);}
+    catch(e){toast(e.message);return null;}
+  }
   if(p.manufacturer==='Recor'&&p.category==='Bain'){
    launchRecorGuidedConfigurator(p,targetRoomId);return;
   }
@@ -3314,17 +3662,17 @@ function addCatalogProduct(ref,roomId,key="",selectedCollection=""){
 }
 
 function isFlorimManufacturer(m){return m==="Florim"||m==="CEDIT";}
-function isSurfaceConfigurator(m){return m==="Marazzi"||m==="Fioranese"||isFlorimManufacturer(m);}
+function isSurfaceConfigurator(m){return m==="WOW Design"||m==="Marazzi"||m==="Fioranese"||isFlorimManufacturer(m);}
 function launchFlorim(seed,roomId,brand){
-  const isMarazzi=(seed?.manufacturer||brand)==='Marazzi',isFio=(seed?.manufacturer||brand)==='Fioranese';
+  const isMarazzi=(seed?.manufacturer||brand)==='Marazzi',isFio=(seed?.manufacturer||brand)==='Fioranese',isWow=(seed?.manufacturer||brand)==='WOW Design';
   if(!window.HydroFlorim?.open){toast("Configurateur de surfaces indisponible.");return;}
-  const surfaceRows=isFio?catalogIndex.maker("Fioranese").filter(p=>["sqm","piece"].includes(p.pricingUnit)):(isMarazzi?catalogIndex.maker("Marazzi"):[...catalogIndex.maker("Florim"),...catalogIndex.maker("CEDIT")]);
+  const surfaceRows=isWow?catalogIndex.maker("WOW Design"):isFio?catalogIndex.maker("Fioranese").filter(p=>["sqm","piece"].includes(p.pricingUnit)):(isMarazzi?catalogIndex.maker("Marazzi"):[...catalogIndex.maker("Florim"),...catalogIndex.maker("CEDIT")]);
   return window.HydroFlorim.open(surfaceRows,{
-    seed,brand:isMarazzi?"Marazzi":isFio?"Fioranese":(isFlorimManufacturer(brand)?brand:""),getPrices:async()=>{
+    seed,brand:isWow?"WOW Design":isMarazzi?"Marazzi":isFio?"Fioranese":(isFlorimManufacturer(brand)?brand:""),getPrices:async()=>{
       if(isFio)return {prices:Object.fromEntries(surfaceRows.filter(p=>Number(p.price)>0&&p.pricingStatus==="verified").map(p=>["Fioranese|"+p.reference,Math.round(Number(p.price)*100)]))};
       if(!cloud.token)return null;
-      const r=await fetch(isMarazzi?"/api/catalogue-prices/marazzi":"/api/catalogue-prices/florim",{headers:{Authorization:`Bearer ${cloud.token}`},cache:"no-store"});
-      const data=r.ok?await r.json():null;return data?.period==="2027"?data:null;
+      const r=await fetch(isWow?"/api/catalogue-prices/wowdesign":isMarazzi?"/api/catalogue-prices/marazzi":"/api/catalogue-prices/florim",{headers:{Authorization:`Bearer ${cloud.token}`},cache:"no-store"});
+      const data=r.ok?await r.json():null;return data?.period===(isWow?"2026-06":"2027")?data:null;
     },onAdd:(p,q,cents)=>{
       const exact=catalogIndex.get(p.manufacturer+"|"+p.reference);
       if(!exact||!window.HydroFlorim.quote(exact,q.requested,cents))return false;
@@ -3334,7 +3682,7 @@ function launchFlorim(seed,roomId,brand){
         imageFinishMatch:img?"exact":"missing",price:cents/100,totalPrice:cents/100,
         quantity:q.requested,...(isFio?{requestedSqm:q.requested}: {florimRequested:q.requested}),
         ...(q.safetyRequested>0?{tileSafetyRequested:q.safetyRequested}:{}),
-        pricingStatus:"verified",configuratorType:isMarazzi?"marazzi-2027":isFio?"fioranese-2025":"florim-2027"
+        pricingStatus:"verified",configuratorType:isWow?"wowdesign-2026":isMarazzi?"marazzi-2027":isFio?"fioranese-2025":"florim-2027"
       },roomId);
       if(!record)return false;
       commitSelectedRecords([record]);return true;
@@ -3432,6 +3780,7 @@ function roughInWarningHtml(p){
   return requirement&&!p.internalReference?`<div class="rough-in-warning">Corps requis : ${esc(requirement.reference)} · prix fournisseur à confirmer, non ajouté au total.</div>`:'';
 }
 function removeProduct(id){
+  if(state.selected.some(p=>p.id===id&&p.sbordoniRequiredFixing)){toast('Les fixations obligatoires sont liées à la cuvette.');return;}
   if(state.selected.find(p=>p.id===id)?.requiredRoughIn){toast('Ce corps obligatoire est lié au produit principal.');return;}
   state.selected=state.selected.filter(x=>x.id!==id && x.accessoryFor!==id);
   saveState();renderSelection();renderRooms();renderMarginDashboard();
@@ -3473,7 +3822,7 @@ function itemQuantity(p){return normalizedQuantity(p?.quantity);}
 function setProductQuantity(id,value){
   const p=(state.selected||[]).find(x=>x.id===id);
   if(!p)return false;
-  if(p.requiredRoughIn)return false;
+  if(p.requiredRoughIn||p.sbordoniRequiredFixing)return false;
   const q=normalizedQuantity(value);
   p.quantity=q;
   for(const child of (state.selected||[])){
@@ -3552,7 +3901,7 @@ function quoteTextOverride(obj,key,fallback=""){
 function quoteLineReference(p){return quoteTextOverride(p,"quoteReferenceOverride",p?.reference||"")}
 const tileQtyFormat=new Intl.NumberFormat("fr-FR",{maximumFractionDigits:4,useGrouping:false});
 function quoteTilePacking(p,ordered){
- if(p?.pricingUnit!=="sqm"||!["Florim","CEDIT","Marazzi","41zero42","Fioranese"].includes(p.manufacturer))return "";
+ if(p?.pricingUnit!=="sqm"||!["Florim","CEDIT","Marazzi","41zero42","Fioranese","WOW Design"].includes(p.manufacturer))return "";
  if(["Florim","CEDIT"].includes(p.manufacturer)&&p.florimPackKind!=="box")return "";
  const area=Number(p.manufacturer==="Marazzi"?p.marazziPackStep:(p.sqmPerBox||p.florimPackArea));
  if(!Number.isFinite(area)||area<=0||!Number.isFinite(ordered)||ordered<=0)return "";
@@ -3714,20 +4063,26 @@ function purchaseDiscountFor(p){
   if(Number.isFinite(explicit) && explicit>=0) return clampPercent(explicit);
   return supplierDiscountRate(p?.manufacturer);
 }
-function purchaseCostFor(p){
+function purchaseCostFor(p, privateCosts=null){
+  // Explicit manual prices remain authoritative; calculated legacy costs for
+  // guided products (e.g. Hidrobox) are not treated as exact supplier net.
+  if(p?.pricingStatus==="user-entered"&&Number.isFinite(p.purchasePrice)&&p.purchasePrice>=0)return p.purchasePrice;
+  if(privateCosts?.has(p?.id))return privateCosts.get(p.id);
+  if(["IRSAP","Sira Concrete","Sanycces","Ceramica Cielo"].includes(p?.manufacturer))return null;
   if(p?.manufacturer==="Marazzi")return marazziNet(p);
+  if(p?.manufacturer==="WOW Design")return null;
   const raw=p?.purchasePrice;
   const explicit=(raw===null||raw===undefined||raw==="")?NaN:Number(raw);
   if(Number.isFinite(explicit) && explicit>=0)return explicit;
   const baseCost=catalogPurchaseBase(p)*(1-purchaseDiscountFor(p)/100);
   return p?.manufacturer==="Treemme"?Math.round((baseCost+Number.EPSILON)*100)/100:baseCost;
 }
-function projectPurchaseCost(){
-  return (state.selected||[]).filter(isRealSelectedProduct).reduce((sum,p)=>sum+purchaseCostFor(p)*itemQuantity(p),0);
+function projectPurchaseCost(privateCosts=null){
+  return (state.selected||[]).filter(isRealSelectedProduct).reduce((sum,p)=>sum+purchaseCostFor(p,privateCosts)*itemQuantity(p),0);
 }
-function negotiatedSupplierFreight(){
-  const items=(state.selected||[]).filter(isRealSelectedProduct).map(p=>({
-    manufacturer:p.manufacturer,netPurchase:purchaseCostFor(p),quantity:itemQuantity(p),
+function negotiatedSupplierFreight(privateCosts=null){
+  const items=(state.selected||[]).filter(p=>isRealSelectedProduct(p)&&p?.manufacturer!=="IRSAP").map(p=>({
+    manufacturer:p.manufacturer,netPurchase:purchaseCostFor(p,privateCosts),quantity:itemQuantity(p),
     heightCm:Number(p.radawayConfiguration?.heightCm||0),
     fixedPanelWidthCm:Number(p.radawayConfiguration?.fixedPanelWidthCm||0),
     isFixedPanel:!!p.radawayConfiguration?.fixedPanel
@@ -3757,12 +4112,12 @@ function renderTileFreight(f){
  const format=n=>String(n||"").replace("x"," × ");
  const waiting=[!f.configured?"Barème interne non disponible":null,
   f.missing.length&&!f.knownOverride?f.missing.length+" référence(s) sans poids vérifié":null,
-  !f.hasPickups?"Nombre d’enlèvements par le transporteur à renseigner (0 si dépôt à Sassuolo)":null,
+  !f.hasPickups?"Nombre d’enlèvements invalide : saisir de 1 à 100 arrêts":null,
   f.unknownCrates.length&&!x.confirmCrates?f.unknownCrates.length+" référence(s) avec caisse ou format de transport à confirmer":null,
   f.gross>22000&&!f.fullTruck?"Plus de 22 t : confirmer camion complet ou préciser les expéditions":null,
   f.tarePending?"Poids documentaire : certains supports n’ont pas de tare connue. Remplacer par le brut réel avant la commande si nécessaire.":null].filter(Boolean);
  const checks=`<label class="z42-field">Poids brut confirmé (kg)<input data-tf="grossKg" type="number" min="0.001" max="50000" step="0.001" value="${esc(x.grossKg??"")}" placeholder="Poids calculé si laissé vide"></label>
- <label class="z42-field">Enlèvements par Gazzotti<input data-tf="pickups" type="number" min="0" max="100" step="1" value="${esc(x.pickups??"")}" placeholder="À renseigner"></label>
+ <label class="z42-field">Enlèvements par Gazzotti (1 inclus par défaut)<input data-tf="pickups" type="number" min="1" max="100" step="1" value="${esc(f.pickups??"")}" placeholder="1"></label>
  <label><input data-tf="fullTruck" type="checkbox" ${x.fullTruck?"checked":""}> Camion complet confirmé</label>
  <label><input data-tf="confirmCrates" type="checkbox" ${x.confirmCrates?"checked":""}> Saisir les caisses et suppléments confirmés</label>`;
  const crates=x.confirmCrates?`<div class="tile-freight-fields">${window.HydroTileFreight.formats.map(k=>`<label class="z42-field">Caisses ${format(k)} cm<input data-tf="crate:${k}" type="number" min="0" max="300" step="1" value="${esc(x.crates?.[k]??0)}"></label>`).join("")}
@@ -3771,7 +4126,7 @@ function renderTileFreight(f){
  section.innerHTML=`<h3>Port fournisseur carrelage</h3><p>Sassuolo → Le Pontet · Gazzotti · barème du 01/04/2026. Un seul envoi groupé pour le projet. Gasoil inclus. Coût interne, non ajouté au devis client.</p>
  <div class="tile-freight-fields">${checks}</div>${crates}
  <p><b>${f.gross===null?"Poids brut incomplet":kg(f.gross)} · ${f.total!==null?money(f.total)+" de port fournisseur":f.estimate!==null?money(f.estimate)+" estimés avant éléments à confirmer":"Port à confirmer"}</b></p>
- <p>Transport ${money(f.base)} · caisses et suppléments ${money(f.crates)} · enlèvements ${money(f.pickupCost)}</p>
+ <p>Transport ${money(f.base)} · caisses et suppléments ${money(f.crates)} · ${f.pickups??"—"} enlèvement(s) ${money(f.pickupCost)}</p>
  ${waiting.length?`<p role="status">${waiting.map(esc).join(" · ")}</p>`:""}
  <details><summary>Détail des poids et formats par référence</summary><div class="margin-table-wrap"><table class="margin-table"><thead><tr><th>Référence</th><th>Format carreau</th><th>Format caisse connu</th><th>Colis</th><th>Poids estimé</th></tr></thead><tbody>${trs}</tbody></table></div></details>`;
  section.onchange=event=>{
@@ -3785,46 +4140,63 @@ function renderTileFreight(f){
  };
  anchor.after(section);
 }
-function projectFinancials(){
+function irsapEcoUnit(p){
+  const v=p?.irsapEcoHT;
+  return p?.manufacturer==="IRSAP"&&typeof v==="number"&&Number.isFinite(v)&&v>0?v:0;
+}
+function irsapEcoQuoteRow(p,row){
+  const unit=irsapEcoUnit(p);
+  if(!unit)return [];
+  return [{...row,kind:"eco-contribution",reference:"",designation:"Éco-contribution (non remisable)",
+    manufacturer:"",finish:"",leadTime:"",packing:"",manual:false,discount:0,unit,netUnit:unit,
+    total:unit*row.qty,sourceIndex:null,sourceId:""}];
+}
+function projectFinancials({privateCosts=null}={}){
   const productList=selectedCatalogTotal();
   const manualList=selectedManualTotal();
   const packaging=florimPackaging();
-  const list=productList+manualList+packaging.total;
+  const ecoHT=(state.selected||[]).filter(isRealSelectedProduct).reduce((sum,p)=>sum+irsapEcoUnit(p)*itemQuantity(p),0);
+  const list=productList+manualList+packaging.total+ecoHT;
 
   const productsNet=(state.selected||[]).filter(isRealSelectedProduct)
     .reduce((sum,p)=>sum+quoteLineNetUnit(p)*itemQuantity(p),0);
   const manualNet=(state.rooms||[]).reduce((sum,r)=>
     sum+validManualItemsForRoom(r).reduce((s,m)=>s+manualQuoteNetUnit(m)*manualItemQuantity(m),0),0);
-  const netBeforeShipping=productsNet+manualNet+packaging.total;
+  const netBeforeShipping=productsNet+manualNet+packaging.total+ecoHT;
   const discountAmount=list-netBeforeShipping;
 
   const shipping=Math.max(0,Number(state.commercial?.shippingFee)||0);
   const recorSupplierShipping=recorAutomaticSupplierShipping();
   const supplierShippingManual=manualSupplierShipping();
-  const negotiatedFreight=negotiatedSupplierFreight();
+  const negotiatedFreight=negotiatedSupplierFreight(privateCosts);
   const tileTransport=tileFreight();
   const negotiatedSupplierShipping=negotiatedFreight.total+(tileTransport.total||0);
   const supplierShipping=supplierShippingManual+recorSupplierShipping+negotiatedSupplierShipping;
-  // Historical manual/Recor freight is expressly recharged. Newly negotiated
-  // supplier carriage is an internal purchasing cost, not an automatic client fee.
-  const net=netBeforeShipping+shipping+supplierShippingManual+recorSupplierShipping;
+  // Goods-in carriage belongs only to purchasing costs. Only the client
+  // delivery amount belongs in the commercial estimate and customer outputs.
+  const net=netBeforeShipping+shipping;
 
   const marazziMissingCosts=(state.selected||[]).filter(p=>isRealSelectedProduct(p)&&p?.manufacturer==="Marazzi"&&marazziNet(p)===null).length;
-  const purchaseProducts=projectPurchaseCost();
+  const wowCostPending=(state.selected||[]).some(p=>isRealSelectedProduct(p)&&p?.manufacturer==="WOW Design"&&purchaseCostFor(p,privateCosts)===null);
+  const irsapCostPending=(state.selected||[]).some(p=>isRealSelectedProduct(p)&&p?.manufacturer==="IRSAP");
+  const supplierCostPending=(state.selected||[]).some(p=>isRealSelectedProduct(p)&&["Sira Concrete","Sanycces","Ceramica Cielo"].includes(p.manufacturer)&&purchaseCostFor(p,privateCosts)===null);
+  const privateCostsPending=!!privateCosts&&[...privateCosts.values()].some(cost=>cost===null);
+  const purchaseCostsPending=!!marazziMissingCosts||wowCostPending||irsapCostPending||supplierCostPending||privateCostsPending;
+  const purchaseProducts=projectPurchaseCost(privateCosts);
   const purchase=purchaseProducts+shipping+supplierShipping+packaging.total;
 
-  const margin=productsNet-purchaseProducts-negotiatedSupplierShipping;
+  const margin=productsNet-purchaseProducts-supplierShipping;
   const marginOnSales=productsNet>0?margin/productsNet*100:0;
-  const purchaseBase=purchaseProducts+negotiatedSupplierShipping;
+  const purchaseBase=purchaseProducts+supplierShipping;
   const marginOnCost=purchaseBase>0?margin/purchaseBase*100:0;
 
   const vatRate=clampPercent(state.commercial?.vatRate??20);
   const vat=net*vatRate/100;
 
   return {
-    list,discountRate:clientDiscountRate(),discountAmount,
+    list,ecoHT,discountRate:clientDiscountRate(),discountAmount,
     productsNet,manualNet,shipping,supplierShipping,supplierShippingManual,recorSupplierShipping,negotiatedSupplierShipping,negotiatedFreight,tileTransport,net,
-    purchase,purchaseProducts,packaging,margin,marginOnSales,marginOnCost,marazziMissingCosts,
+    purchase,purchaseProducts,packaging,margin,marginOnSales,marginOnCost,marazziMissingCosts,wowCostPending,purchaseCostsPending,
     vatRate,vat,ttc:net+vat,catalogNet:productsNet
   };
 }
@@ -3879,6 +4251,7 @@ function quoteEditorRows(){
         unit:quoteLineUnit(p),discount:quoteLineDiscount(p),
         total:quoteLineNetUnit(p)*itemQuantity(p)
       });
+      roomRows.push(...irsapEcoQuoteRow(p,roomRows.at(-1)));
     });
     validManualItemsForRoom(room).forEach(m=>{
       const manualIndex=room.manual.indexOf(m);
@@ -3924,7 +4297,7 @@ function renderQuoteEditor(){
         bodyRows.push('<tr class="qe-space-group"><td colspan="8">'+esc(row.spaceLabel)+'</td></tr>');
         lastSpace=row.space;
       }
-      if(row.kind==="packaging"){
+      if(row.kind==="packaging"||row.kind==="eco-contribution"){
         bodyRows.push('<tr class="qe-product-row qe-packaging"><td>'+esc(row.reference)+'</td><td>'+esc(row.designation)+'<small class="qe-product-meta">Calculé selon la quantité commandée</small></td><td>—</td><td>'+row.qty+'</td><td>'+euro(row.unit)+'</td><td>—</td><td class="qe-total">'+euro(row.total)+'</td><td></td></tr>');
         continue;
       }
@@ -3984,6 +4357,131 @@ function renderQuoteEditor(){
   };
 }
 
+let clouEstimateMode="standard";
+let clouLastEstimate={key:"",promise:null};
+function renderClouPurchaseEstimate(){
+ const old=document.getElementById("clouPurchaseEstimate");
+ const items=(state.selected||[]).filter(p=>p?.manufacturer==="Clou"&&isRealSelectedProduct(p)).map(p=>({reference:p.reference,quantity:itemQuantity(p)}));
+ if(!items.length||cloud.user?.role!=="admin"||!cloud.token){old?.remove();clouLastEstimate={key:"",promise:null};clouEstimateMode="standard";return;}
+ const target=$("#marginByManufacturer");if(!target)return;
+ const box=document.createElement("section");box.id="clouPurchaseEstimate";box.className="margin-kpi";
+ const label=document.createElement("label");label.textContent="Clou · estimation achat réservée à l’administration ";
+ const mode=document.createElement("select");for(const [v,t] of [["standard","Standard"],["exposition","Exposition"]]){const opt=document.createElement("option");opt.value=v;opt.textContent=t;mode.append(opt);}mode.value=clouEstimateMode;label.append(mode);box.append(label);
+ const msg=document.createElement("p");msg.setAttribute("role","status");msg.textContent="Calcul sur les références et quantités sélectionnées…";box.append(msg);
+ if(old)old.replaceWith(box);else target.before(box);
+ mode.onchange=()=>{clouEstimateMode=mode.value;renderClouPurchaseEstimate();};
+ const key=JSON.stringify([cloud.token,cloud.currentProjectId,clouEstimateMode,items]);
+ if(clouLastEstimate.key!==key){clouLastEstimate={key,promise:authRequest("/api/clou/purchase-estimate",{method:"POST",body:JSON.stringify({items,mode:clouEstimateMode})}).catch(e=>({status:e?.status===503?"not-configured":"error"}))};}
+ clouLastEstimate.promise.then(r=>{if(!box.isConnected||clouLastEstimate.key!==key)return;
+ msg.textContent=r.status==="estimated"?"Achat Clou : "+euro(r.netPurchase)+" HT · port fournisseur estimé : "+euro(r.estimatedFreight)+" HT."
+ :r.status==="review"?"Achat Clou : "+euro(r.netPurchase)+" HT · cas de port à confirmer."
+ :r.status==="not-configured"?"Conditions privées Clou non activées."
+ :"Estimation Clou indisponible.";
+ });
+}
+let whitebirkLastEstimate={key:"",promise:null};
+function renderWhitebirkPurchaseEstimate(){
+ const old=document.getElementById("whitebirkPurchaseEstimate");
+ const items=(state.selected||[]).filter(p=>p?.manufacturer==="Whitebirk"&&isRealSelectedProduct(p)).map(p=>({reference:p.reference,quantity:itemQuantity(p)}));
+ if(!items.length||cloud.user?.role!=="admin"||!cloud.token){old?.remove();whitebirkLastEstimate={key:"",promise:null};return;}
+ const target=$("#marginByManufacturer");if(!target)return;
+ const box=document.createElement("section");box.id="whitebirkPurchaseEstimate";box.className="margin-kpi";
+ const label=document.createElement("strong");label.textContent="Whitebirk · coût d’achat réservé à l’administration";box.append(label);
+ const msg=document.createElement("p");msg.setAttribute("role","status");msg.textContent="Calcul sur les références du projet…";box.append(msg);
+ if(old)old.replaceWith(box);else target.before(box);
+ const key=JSON.stringify([cloud.token,cloud.currentProjectId,items]);
+ if(whitebirkLastEstimate.key!==key){whitebirkLastEstimate={key,promise:authRequest("/api/whitebirk/purchase-estimate",{method:"POST",body:JSON.stringify({items})}).catch(e=>({status:e?.status===503?"not-configured":"error"}))};}
+ whitebirkLastEstimate.promise.then(r=>{if(!box.isConnected||whitebirkLastEstimate.key!==key)return;
+ msg.textContent=r.status==="estimated"?"Achat Whitebirk : "+euro(r.netPurchase)+" HT · hors port et frais d’import."
+ :r.status==="missing"?"Coût fournisseur à confirmer : "+r.references.join(", ")+"."
+ :r.status==="not-configured"?"Tarif d’achat Whitebirk non activé sur ce service."
+ :"Estimation Whitebirk indisponible.";
+ });
+}
+function renderIrsapPurchaseEstimate(){
+  document.getElementById("irsapPurchaseEstimate")?.remove();
+  const products=()=> (state.selected||[]).filter(p=>p?.manufacturer==="IRSAP"&&isRealSelectedProduct(p));
+  const rows=products(),auth=cloud.token,project=cloud.currentProjectId,host=$("#marginKpis");
+  if(!rows.length||!auth||!project||cloud.user?.role!=="admin"||!host)return;
+  const signature=xs=>JSON.stringify(xs.map(p=>[p.reference,itemQuantity(p),quoteLineNetUnit(p)]));
+  const box=document.createElement("section");box.id="irsapPurchaseEstimate";box.className="margin-kpi";
+  const label=document.createElement("strong");label.textContent="IRSAP · marge interne";
+  const button=document.createElement("button");button.type="button";button.className="btn";button.textContent="Calculer le coût et le port IRSAP";
+  const status=document.createElement("p");status.setAttribute("role","status");
+  box.append(label,button,status);host.insertAdjacentElement("afterend",box);
+  button.onclick=async()=>{
+    if(cloud.token!==auth||cloud.currentProjectId!==project||cloud.user?.role!=="admin"||!box.isConnected){box.remove();return;}
+    const current=products(),key=signature(current);
+    status.textContent="Calcul sur les références et quantités du projet…";button.disabled=true;
+    const valid=()=>box.isConnected&&cloud.token===auth&&cloud.currentProjectId===project&&cloud.user?.role==="admin"&&signature(products())===key;
+    try{
+      const data=await authRequest("/api/irsap-catalogue/purchase",{method:"POST",cache:"no-store",body:JSON.stringify({items:current.map(p=>({reference:p.reference,quantity:itemQuantity(p)}))})});
+      if(!valid()){box.remove();return;}
+      if(!Number.isFinite(data.netHT)||data.netHT<0||!Number.isFinite(data.supplierFreightHT)||data.supplierFreightHT<0)throw new Error("Calcul indisponible.");
+      const merchandise=current.reduce((sum,p)=>sum+quoteLineNetUnit(p)*itemQuantity(p),0);
+      status.textContent="Achat net : "+euro(data.netHT)+" HT · Port fournisseur : "+euro(data.supplierFreightHT)+" HT · Marge IRSAP : "+euro(merchandise-data.netHT-data.supplierFreightHT)+" HT (hors éco-contribution et livraison client).";
+    }catch{if(valid())status.textContent="Coût et port IRSAP non disponibles pour cette sélection. Aucun montant estimé.";}
+    finally{if(valid())button.disabled=false;}
+  };
+}
+// Private estimates live for the current authenticated project and its exact
+// merchandise signature only. Never assign them into state or customer exports.
+let negotiatedPrivateSnapshot=null;
+function negotiatedPrivateInput(){
+ if(!cloud.token||!cloud.currentProjectId||cloud.user?.role!=="admin")return null;
+ const products=(state.selected||[]).filter(isRealSelectedProduct);
+ if(!products.length||products.length>400||new Set(products.map(p=>p.id)).size!==products.length||products.some(p=>!p.id))return null;
+ const items=products.map(p=>({
+  manufacturer:String(p.manufacturer||"").trim()||"Non renseigné",
+  reference:String(p.reference||""),collection:String(p.hotbathSelectedCollection||p.collection||""),
+  category:String(p.category||""),betteAccessory:p.betteAccessory===true,
+  configuredBette:p.configuratorType==="bette-configured",
+  catalogUnitCents:Math.round(catalogPurchaseBase(p)*100),quantity:itemQuantity(p)
+ }));
+ return {items,products,token:cloud.token,project:cloud.currentProjectId,
+  signature:JSON.stringify([cloud.currentProjectId,products.map(p=>p.id),items])};
+}
+function activeNegotiatedPrivateCosts(input=negotiatedPrivateInput()){
+ const s=negotiatedPrivateSnapshot;
+ if(!input||!s||s.token!==input.token||s.signature!==input.signature){
+  if(s)negotiatedPrivateSnapshot=null;
+  return null;
+ }
+ return s.costs;
+}
+function renderNegotiatedPrivateEstimate(input,privateCosts){
+ $("#negotiatedPrivateEstimate")?.remove();
+ const host=$("#marginKpis");
+ if(!input||!host)return;
+ const box=document.createElement("section");box.id="negotiatedPrivateEstimate";box.className="margin-kpi";
+ const label=document.createElement("strong");label.textContent="Conditions fournisseurs privées";
+ const button=document.createElement("button");button.type="button";button.className="btn";button.textContent="Calculer les coûts négociés";
+ const status=document.createElement("p");status.setAttribute("role","status");
+ status.textContent=privateCosts?.size?"Coûts actualisés pour cette sélection. Aucun changement dans le devis.":
+  "Réservé aux administrateurs. Le projet et les prix client ne changent pas.";
+ box.append(label,button,status);host.insertAdjacentElement("afterend",box);
+ button.onclick=async()=>{
+  const valid=()=>{const current=negotiatedPrivateInput();return box.isConnected&&current?.token===input.token&&current.signature===input.signature;};
+  if(!valid())return;
+  button.disabled=true;status.textContent="Calcul en cours…";
+  try{
+   const data=await authRequest("/api/supplier-purchase/estimate",{method:"POST",cache:"no-store",body:JSON.stringify({items:input.items})});
+   if(!valid())return;
+   if(data?.status!=="ok"||!Array.isArray(data.rows)||data.rows.length!==input.products.length)throw Error("Calcul invalide.");
+   const costs=new Map();
+   for(const [i,row] of data.rows.entries()){
+    if(row?.index!==i||!["estimated","pending","not-managed"].includes(row?.status))throw Error("Calcul invalide.");
+    if(row.status==="estimated"&&(!Number.isSafeInteger(row.unitCents)||row.unitCents<0))throw Error("Coût invalide.");
+    const product=input.products[i];
+    if(row.status!=="not-managed"&&!(product.pricingStatus==="user-entered"&&Number.isFinite(product.purchasePrice)&&product.purchasePrice>=0))costs.set(product.id,row.status==="estimated"?row.unitCents/100:null);
+   }
+   if(!costs.size){status.textContent="Pas de conditions privées configurées pour cette sélection.";return;}
+   negotiatedPrivateSnapshot={token:input.token,signature:input.signature,costs};
+   renderMarginDashboard();
+  }catch{if(valid())status.textContent="Conditions fournisseurs indisponibles pour cette sélection.";}
+  finally{if(valid())button.disabled=false;}
+ };
+}
 function renderMarginDashboard(){
   const root=$("#view-margin"); if(!root)return;
   const cd=$("#clientDiscount"), vat=$("#quoteVatRate"), ship=$("#shippingFee"), supplierShip=$("#supplierShippingFee");
@@ -4002,7 +4500,7 @@ function renderMarginDashboard(){
   const makers=commercialManufacturers();
   const supplierHost=$("#supplierDiscounts");
   if(supplierHost){
-    supplierHost.innerHTML=makers.length?makers.map(m=>m==="Marazzi"?`<div class="supplier-discount-row"><span><b>Marazzi</b><small>Prix net fournisseur par référence · tarif 2027</small></span><span class="supplier-rate">Net HT</span></div>`:`
+    supplierHost.innerHTML=makers.length?makers.map(m=>m==="IRSAP"?'<div class="supplier-discount-row"><span><b>IRSAP</b><small>Coût et port calculés par commande · réservé à l’administration</small></span></div>':m==="WOW Design"?`<div class="supplier-discount-row"><span><b>WOW Design</b><small>Conditions d’achat et port fournisseur à confirmer</small></span><span class="supplier-rate">À confirmer</span></div>`:m==="Whitebirk"?`<div class="supplier-discount-row"><span><b>Whitebirk</b><small>Coût HT par référence · administration</small></span><span class="supplier-rate">Tarif séparé</span></div>`:m==="Marazzi"?`<div class="supplier-discount-row"><span><b>Marazzi</b><small>Prix net fournisseur par référence · tarif 2027</small></span><span class="supplier-rate">Net HT</span></div>`:`
       <label class="supplier-discount-row">
         <span><b>${m}</b><small>${m==="Hotbath"?"Remise achat fournisseur · Archie 55 %":m==="Recor"?"Prix net fabricant · public ×2,6":m==="Dornbracht"?"45 % puis 10 % (50,5 % équivalents)":"Remise achat fournisseur"}</small></span>
         <span class="supplier-rate"><input class="supplier-discount-input" data-maker="${m}" type="number" min="0" max="100" step="0.1" value="${supplierDiscountRate(m)}"><em>%</em></span>
@@ -4022,23 +4520,33 @@ function renderMarginDashboard(){
       saveState();renderMarginDashboard();
     };
   }
-  const f=projectFinancials();
+  const privateInput=negotiatedPrivateInput(),privateCosts=activeNegotiatedPrivateCosts(privateInput);
+  const f=projectFinancials({privateCosts});
   const k=$("#marginKpis");
+  const purchaseSeparate=makers.some(m=>["Clou","Whitebirk","Samo","Sanycces"].includes(m)&&state.selected.some(p=>isRealSelectedProduct(p)&&p.manufacturer===m&&(!privateCosts?.has(p.id)||privateCosts.get(p.id)===null)));
   if(k) k.innerHTML=`
     <div class="margin-kpi"><span>Tarif public projet</span><strong>${euro(f.list)} HT</strong></div>
     <div class="margin-kpi"><span>Vente produits après remises</span><strong>${euro(f.productsNet)} HT</strong><small>Remise globale + éventuelles remises article</small></div>
-    <div class="margin-kpi"><span>Frais de port facturés</span><strong>${euro(f.shipping)} HT</strong><small>Ajoutés au devis</small></div>
+    <div class="margin-kpi"><span>Livraison client facturée</span><strong>${euro(f.shipping)} HT</strong><small>Ajoutés au devis</small></div>
     <div class="margin-kpi"><span>Port fournisseur</span><strong>${euro(f.supplierShipping)} HT</strong><small>${f.negotiatedSupplierShipping?`${euro(f.negotiatedSupplierShipping)} HT de port négocié déduit de la marge · `:""}${f.recorSupplierShipping?`${euro(f.recorSupplierShipping)} HT Recor · `:""}port manuel séparé</small></div>
-    <div class="margin-kpi"><span>Coût d'achat produits</span><strong>${f.marazziMissingCosts?"Non calculé":euro(f.purchaseProducts)+" HT"}</strong></div>
-    <div class="margin-kpi highlight"><span>Marge brute après port fournisseur automatique</span><strong>${f.marazziMissingCosts?"Non calculée":euro(f.margin)+" HT"}</strong>${f.marazziMissingCosts?"":`<small>Taux de marque ${f.marginOnSales.toLocaleString("fr-FR",{maximumFractionDigits:1})}% · taux de marge ${f.marginOnCost.toLocaleString("fr-FR",{maximumFractionDigits:1})}%</small>`}</div>`;
+    <div class="margin-kpi"><span>Coût d'achat produits</span><strong>${(f.purchaseCostsPending||purchaseSeparate)?"Non calculé ici":euro(f.purchaseProducts)+" HT"}</strong></div>
+    <div class="margin-kpi highlight"><span>Marge brute après port fournisseur</span><strong>${(f.purchaseCostsPending||purchaseSeparate)?"Non calculée ici":euro(f.margin)+" HT"}</strong>${(f.purchaseCostsPending||purchaseSeparate)?"":`<small>Taux de marque ${f.marginOnSales.toLocaleString("fr-FR",{maximumFractionDigits:1})}% · taux de marge ${f.marginOnCost.toLocaleString("fr-FR",{maximumFractionDigits:1})}%</small>`}</div>`;
 
   renderTileFreight(f.tileTransport);
+  renderNegotiatedPrivateEstimate(privateInput,privateCosts);
+  renderClouPurchaseEstimate();
+  renderWhitebirkPurchaseEstimate();
+  renderIrsapPurchaseEstimate();
   const warn=$("#marginWarning");
   if(warn){
-    const missing=makers.filter(m=>m!=="Marazzi"&&supplierDiscountRate(m)===0);
+    const missing=makers.filter(m=>m!=="Clou"&&m!=="Marazzi"&&m!=="Whitebirk"&&m!=="IRSAP"&&m!=="WOW Design"&&supplierDiscountRate(m)===0);
     const radawayPending=(state.selected||[]).filter(p=>p?.manufacturer==='Radaway'&&p.radawayPendingQuote).length;
     warn.innerHTML=(missing.length?`<b>À compléter :</b> remise fournisseur non renseignée pour ${missing.join(", ")}. `:"")+
       (f.negotiatedFreight.naxaniFreightPending?`<b>Port Naxani à confirmer :</b> le mémo indique simultanément « franco 1 000 € » et « si &gt; 1 000 € : 55 €/65 € ». Le miroir seul est indiqué à 75 €. Aucun port Naxani automatique calculé. `:""); 
+    if(makers.includes("Clou"))warn.innerHTML+="<b>Clou :</b> l’estimation d’achat et de port Clou est séparée ; elle n’est pas incluse dans les totaux de marge ci-dessus. ";
+    if(makers.includes("Whitebirk"))warn.innerHTML+="<b>Whitebirk :</b> coûts d’achat consultables séparément par l’administration ; marge globale non calculée. ";
+    if(privateCosts&&[...privateCosts.values()].some(v=>v===null))warn.innerHTML+="<b>Conditions fournisseurs :</b> certaines catégories sont à confirmer. ";
+    if(f.wowCostPending)warn.innerHTML+='<b>WOW Design :</b> conditions d’achat à confirmer, port en sus. Marge non calculée. ';
     if(f.marazziMissingCosts)warn.innerHTML+='<b>Marazzi :</b> prix net fournisseur indisponible pour certaines références ; marge non calculée. ';
     if(makers.includes("Treemme")&&treemmePurchaseTerms?.token!==cloud.token&&state.commercial?.supplierDiscounts?.Treemme==null)warn.innerHTML+="<b>Treemme :</b> remise d’achat non renseignée ; marge à vérifier. ";
     if(makers.includes("Alpi")&&!alpiConditions)warn.innerHTML+="<b>Alpi :</b> conditions d’achat non activées ; le transport fournisseur n’est pas calculé. ";
@@ -4054,12 +4562,13 @@ function renderMarginDashboard(){
       const qty=ps.reduce((s,p)=>s+itemQuantity(p),0);
       const list=ps.reduce((s,p)=>s+quoteLineUnit(p)*itemQuantity(p),0);
       const sale=ps.reduce((s,p)=>s+quoteLineNetUnit(p)*itemQuantity(p),0);
-      const cost=ps.reduce((s,p)=>s+purchaseCostFor(p)*itemQuantity(p),0);
+      const cost=ps.reduce((s,p)=>s+purchaseCostFor(p,privateCosts)*itemQuantity(p),0);
       const carrier=f.negotiatedFreight.byManufacturer?.[m]?.freightHT||0;
       const mg=sale-cost-carrier;
       const tm=sale?mg/sale*100:0;
-      const pending=m==="Marazzi"&&ps.some(p=>marazziNet(p)===null);
-      const purchaseLabel=m==="Marazzi"?"Net par référence":isFlorimManufacturer(m)&&new Set(ps.map(purchaseDiscountFor)).size>1?[...new Set(ps.map(purchaseDiscountFor))].sort((a,b)=>a-b).map(r=>r+" %").join(" / "):isFlorimManufacturer(m)?(ps[0]?purchaseDiscountFor(ps[0]):supplierDiscountRate(m))+" %":m==="Hotbath"?`${supplierDiscountRate(m).toLocaleString("fr-FR",{maximumFractionDigits:1})}% · Archie 55%`:m==="Recor"?"Net fourni · coeff. public 2,6":`${supplierDiscountRate(m).toLocaleString("fr-FR",{maximumFractionDigits:1})}%`;
+      const handled=ps.length>0&&ps.every(p=>privateCosts?.has(p.id));
+      const pending=handled?ps.some(p=>privateCosts.get(p.id)===null):m==="Clou"||m==="Whitebirk"||m==="IRSAP"||m==="WOW Design"||m==="Samo"||m==="Sanycces"||m==="Sira Concrete"||m==="Ceramica Cielo"||(m==="Marazzi"&&ps.some(p=>marazziNet(p)===null));
+      const purchaseLabel=handled?"Conditions privées":(m==="Clou"||m==="Whitebirk"||m==="IRSAP")?"Estimation privée séparée":["WOW Design","Samo","Sanycces","Sira Concrete","Ceramica Cielo"].includes(m)?"À confirmer":m==="Marazzi"?"Net par référence":isFlorimManufacturer(m)&&new Set(ps.map(purchaseDiscountFor)).size>1?[...new Set(ps.map(purchaseDiscountFor))].sort((a,b)=>a-b).map(r=>r+" %").join(" / "):isFlorimManufacturer(m)?(ps[0]?purchaseDiscountFor(ps[0]):supplierDiscountRate(m))+" %":m==="Hotbath"?`${supplierDiscountRate(m).toLocaleString("fr-FR",{maximumFractionDigits:1})}% · Archie 55%`:m==="Recor"?"Net fourni · coeff. public 2,6":`${supplierDiscountRate(m).toLocaleString("fr-FR",{maximumFractionDigits:1})}%`;
       return `<tr><td>${m}</td><td>${qty}</td><td>${euro(list)}</td><td>${purchaseLabel}</td><td>${pending?"—":euro(cost+carrier)}</td><td>${euro(sale)}</td><td class="${mg<0?"negative":""}">${pending?"—":`${euro(mg)} <small>${tm.toLocaleString("fr-FR",{maximumFractionDigits:1})}%</small>`}</td></tr>`;
     }).join("");
     detail.innerHTML=makers.length?`<div class="margin-table-wrap"><table class="margin-table"><thead><tr><th>Fabricant</th><th>Qté</th><th>Tarif HT</th><th>Remise achat</th><th>Coût HT</th><th>Vente nette HT</th><th>Marge brute</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="margin-empty">Aucun produit sélectionné.</div>`;
@@ -4072,7 +4581,147 @@ function renderMarginDashboard(){
 
   renderQuoteEditor();
 }
+function bindGeodisClientFreight(){
+  const shipping=document.getElementById('shippingFee');
+  if(!shipping||document.getElementById('geodisFreight'))return;
+  const trigger=document.createElement('button');
+  trigger.type='button';
+  trigger.className='btn';
+  trigger.textContent='Calculer les frais de livraison via Geodis';
+  trigger.setAttribute('aria-controls','geodisFreight');
+  trigger.setAttribute('aria-expanded','false');
+  const panel=document.createElement('section');
+  panel.id='geodisFreight';
+  panel.hidden=true;
+  panel.innerHTML=`
+    <p>Entrepôt → client. Ne modifie pas le port fournisseur.</p>
+    <details data-k="projectPacking"><summary>Poids connu d’après les articles du projet</summary><p data-k="projectKnown"></p><ul data-k="projectMissing"></ul></details>
+    <div class="fields two">
+      <label>Destinataire <select data-k="type"><option value="">Choisir</option><option value="particulier">Particulier / résidentiel</option><option value="pro">Professionnel</option></select></label>
+      <label>Département de livraison <input data-k="department" placeholder="84, 13, 2A…" maxlength="2"></label>
+    </div>
+    <p>Dimensions hors tout et poids brut par colis ou palette.</p>
+    <div data-k="rows"></div>
+    <p data-k="packingTotals" role="status"></p>
+    <button type="button" class="btn" data-k="add">Ajouter un emballage</button>
+    <label><input type="checkbox" data-k="packed"> Emballage adapté et suffisamment protecteur</label>
+    <label data-k="eligibility" hidden><input type="checkbox" data-k="eligible"> Contenu éligible en résidentiel (sans vitrerie ni autres exclusions)</label>
+    <label data-k="palletSafety" hidden><input type="checkbox" data-k="palletSafe"> Palettes préhensibles au transpalette, sans débord</label>
+    <button type="button" class="btn" data-k="estimate">Estimer</button>
+    <p data-k="status" role="status"></p>
+    <div data-k="confirm" hidden>
+      <label>Carburant et autres frais confirmés par Geodis, en € HT
+        <input data-k="extras" type="number" min="0" max="1000000" step="0.01" placeholder="Saisir le total confirmé">
+      </label>
+      <label><input type="checkbox" data-k="verified"> J’ai vérifié tous les suppléments applicables</label>
+      <button type="button" class="btn" data-k="apply" disabled>Reporter sur le devis</button>
+    </div>`;
+  shipping.closest('label').after(trigger,panel);
+  const el=k=>panel.querySelector('[data-k="'+k+'"]');
+  const currentContext=()=>String(cloud.user?.id||'')+':'+String(cloud.currentProjectId||'')+':'+String(state.project?.name||'');
+  let estimate=null,serial=0,formProject=null;
+  const numFR=n=>Number(n).toLocaleString('fr-FR',{maximumFractionDigits:4});
+  const readPackages=()=>[...el('rows').children].map(row=>Object.fromEntries([...row.querySelectorAll('[data-f]')].map(f=>[f.dataset.f,f.tagName==='SELECT'?f.value:f.valueAsNumber])));
+  function refreshPacking(){
+    const helper=window.HydroGeodisPacking;
+    if(!helper)return;
+    const projectRows=(state.selected||[]).filter(isRealSelectedProduct);
+    const known=helper.fromProject(projectRows,tileFreightIndex,itemQuantity);
+    el('projectKnown').textContent=known.covered
+      ?numFR(known.grossCartons)+' kg de cartons documentés ('+known.cartons+' cartons, hors palettes et protections finales). '+known.missing.length+' ligne(s) sans poids emballé confirmé.'
+      :'Aucun poids de carton documenté dans la sélection. Le poids complet et le volume ne sont pas déduits des dimensions produits.';
+    const list=el('projectMissing');list.replaceChildren();
+    for(const entry of known.missing.slice(0,20)){
+      const item=document.createElement('li');
+      item.textContent=[entry.maker,entry.ref||entry.label].filter(Boolean).join(' · ');
+      list.append(item);
+    }
+    if(known.missing.length>20){const more=document.createElement('li');more.textContent='Et '+(known.missing.length-20)+' autre(s) ligne(s).';list.append(more);}
+    const totals=helper.fromPackages(readPackages());
+    const warning=totals.weightComplete&&known.covered&&totals.weightKg<known.grossCartons?' · poids inférieur aux cartons connus du projet : vérifier s’il s’agit d’un envoi partiel.':'';
+    el('packingTotals').textContent='Emballages saisis : '+(totals.weightComplete?numFR(totals.weightKg)+' kg bruts':'poids incomplet')+' · '+(totals.volumeComplete?numFR(totals.volumeM3)+' m³':'volume incomplet')+warning;
+  }
+  function refreshFields(){
+    el('eligibility').hidden=el('type').value!=='particulier';
+    el('palletSafety').hidden=![...el('rows').querySelectorAll('select')].some(s=>s.value==='palette');
+  }
+  function invalidate(){
+    serial+=1;estimate=null;el('confirm').hidden=true;el('extras').value='';el('verified').checked=false;
+    el('apply').disabled=true;el('status').textContent='';el('estimate').disabled=false;
+    refreshFields();
+    if(!panel.hidden)refreshPacking();
+  }
+  function add(){
+    const row=document.createElement('div');
+    if(el('rows').children.length>=50)return;
+    row.className='fields two';
+    row.innerHTML=`<label>Type <select data-f="kind"><option value="colis">Colis</option><option value="palette">Palette</option></select></label>
+      <label>Quantité <input data-f="qty" type="number" min="1" step="1" value="1"></label>
+      <label>Poids brut (kg) <input data-f="weightKg" type="number" min="0.01" step="0.01"></label>
+      <label>Longueur (cm) <input data-f="lengthCm" type="number" min="0.1" step="0.1"></label>
+      <label>Largeur (cm) <input data-f="widthCm" type="number" min="0.1" step="0.1"></label>
+      <label>Hauteur (cm) <input data-f="heightCm" type="number" min="0.1" step="0.1"></label>
+      <button type="button" class="btn">Retirer cet emballage</button>`;
+    row.querySelector('button').onclick=()=>{row.remove();invalidate();};
+    el('rows').append(row);invalidate();
+  }
+  function confirmed(){
+    const x=el('extras');
+    return estimate&&estimate.context===currentContext()&&el('verified').checked&&x.value!==''&&x.checkValidity()&&Number.isFinite(x.valueAsNumber);
+  }
+  function refreshButton(){
+    const good=confirmed();el('apply').disabled=!good;
+    el('apply').textContent=good?'Reporter '+euro((estimate.amountCents+Math.round(el('extras').valueAsNumber*100))/100)+' HT sur le devis':'Reporter sur le devis';
+  }
+  panel.addEventListener('input',e=>el('confirm').contains(e.target)?refreshButton():invalidate());
+  trigger.onclick=()=>{
+    panel.hidden=!panel.hidden;
+    trigger.setAttribute('aria-expanded',String(!panel.hidden));
+    if(panel.hidden)invalidate();else{
+      if(formProject!==state.project)resetPackingForm();
+      refreshPacking();el('type').focus();
+    }
+  };
+  function resetPackingForm(){
+    formProject=state.project;
+    for(const k of ['type','department'])el(k).value='';
+    for(const k of ['packed','eligible','palletSafe'])el(k).checked=false;
+    el('rows').replaceChildren();add();
+  }
+  el('add').onclick=add;
+  el('estimate').onclick=async()=>{
+    if(formProject!==state.project){resetPackingForm();el('status').textContent='Le projet a changé. Vérifiez le destinataire et les emballages.';return;}
+    invalidate();
+    const id=serial,context=currentContext(),project=state.project;
+    const packages=readPackages();
+    const body={type:el('type').value,department:el('department').value,packedSafely:el('packed').checked,residentialEligible:el('eligible').checked,palletSafe:el('palletSafe').checked,packages};
+    el('status').textContent='Calcul en cours…';
+    el('estimate').disabled=true;
+    try{
+      const data=await apiFetch('/api/geodis/customer-freight',{method:'POST',body:JSON.stringify(body)});
+      if(id!==serial||context!==currentContext()||state.project!==project)return;
+      estimate={...data,context,project};
+      el('status').textContent=euro(data.amountCents/100)+' HT de base · '+data.billableKg+' kg taxables. '+data.caveat;
+      el('confirm').hidden=false;
+    }catch(error){
+      if(id===serial&&context===currentContext())el('status').textContent=error.message||'Estimation Geodis indisponible.';
+    }finally{
+      if(id===serial)el('estimate').disabled=false;
+    }
+  };
+  el('apply').onclick=()=>{
+    if(!confirmed()||state.project!==estimate.project){invalidate();return;}
+    const amount=(estimate.amountCents+Math.round(el('extras').valueAsNumber*100))/100;
+    shipping.value=amount;
+    shipping.dispatchEvent(new Event('input',{bubbles:true}));
+    invalidate();
+    el('status').textContent=euro(amount)+' HT reportés dans le port client du devis.';
+  };
+  add();
+}
+
 function bindCommercial(){
+  bindGeodisClientFreight();
   const cd=$("#clientDiscount"), vat=$("#quoteVatRate"), ship=$("#shippingFee"), supplierShip=$("#supplierShippingFee");
   if(cd) cd.oninput=()=>{state.commercial.clientDiscount=clampPercent(cd.value);saveState();renderMarginDashboard();};
   if(vat) vat.oninput=()=>{state.commercial.vatRate=clampPercent(vat.value);saveState();renderMarginDashboard();};
@@ -4110,6 +4759,7 @@ function quoteRows(){
         manufacturer:p.manufacturer||"",qty,unit,packing:quoteTilePacking(p,qty),netUnit:unit*(1-discount/100),
         freight:0,leadTime:quoteLineLeadTime(p),manual:false,discount,sourceIndex,sourceId:p.id||""
       });
+      roomRows.push(...irsapEcoQuoteRow(p,roomRows.at(-1)));
     });
     validManualItemsForRoom(room).forEach((m,manualIndex)=>{
       const qty=manualItemQuantity(m);
@@ -4228,8 +4878,7 @@ function quotePages(startNo){
       ${last?`<div class="quote-totals">
         <div><span>Sous-total tarif HT</span><b>${euro(f.list)}</b></div>
         ${f.discountAmount>0.005?`<div class="quote-discount"><span>Total remises commerciales</span><b>− ${euro(f.discountAmount)}</b></div>`:""}
-        ${f.shipping>0?`<div><span>Frais de port HT</span><b>${euro(f.shipping)}</b></div>`:""}
-        ${f.supplierShipping>0?`<div><span>Port fournisseur HT</span><b>${euro(f.supplierShipping)}</b></div>`:""}
+        ${f.shipping>0?`<div><span>Livraison client HT</span><b>${euro(f.shipping)}</b></div>`:""}
         <div class="quote-total-ht"><span>Total HT</span><b>${euro(f.net)}</b></div>
         <div><span>TVA ${f.vatRate.toLocaleString("fr-FR",{maximumFractionDigits:1})}%</span><b>${euro(f.vat)}</b></div>
         <div class="quote-grand-total"><span>GRAND TOTAL TTC</span><b>${euro(f.ttc)}</b></div>
@@ -4453,13 +5102,29 @@ function finishSwatchBadgeHtml(p){
   if(!info)return "";
   return `<div class="finish-swatch-badge" title="${esc(info.label)}"><span class="finish-swatch-dot" style="background:${esc(info.background)}">${info.swatchUrl?`<img src="${esc(info.swatchUrl)}" alt="${esc(info.label)}" onerror="this.remove()">`:""}</span><span class="finish-swatch-code">${esc(info.code)}</span></div>`;
 }
+function clouProjectPhoto(p){
+  if(p?.manufacturer!=="Clou"||p.customImage||p.customImageAsset?.file)return "";
+  const catalogue=productFromCatalogSources(p.reference,"Clou|"+p.reference);
+  const known=catalogue?.manufacturer==="Clou"&&catalogue.reference===p.reference?catalogue.image:"";
+  return known||p.imageFinishMatch==="exact"?window.HydroClouConfigurator?.photoUrl(p.reference)||"":"";
+}
+function clouImageFallback(p){
+  const exact=productFromCatalogSources(p.reference,"Clou|"+p.reference);
+  for(const src of [exact?.manufacturer==="Clou"&&exact.reference===p.reference?exact.image:"",p.imageFinishMatch==="exact"?p.image:""]){
+    if(/^https:\/\/clou\.nl\/wp-content\/uploads\//i.test(src||""))return src;
+  }
+  return "";
+}
 function productImageFrameHtml(src,p,alt="",imgClass=""){
   const cls=String(imgClass||"").trim();
   const classAttr=cls?` class="${esc(cls)}"`:"";
   const fallback=p?.manufacturer==="Alpi"&&!p.customImage?window.HydroAlpiProjectVisual?.fallbackUrl(src):"";
   const backupAttr=fallback?` data-alpi-photo-backup="${esc(fallback)}" onerror="if(this.dataset.alpiPhotoBackup){var next=this.dataset.alpiPhotoBackup;delete this.dataset.alpiPhotoBackup;this.src=next;}"`:"";
+  const clouImage=src.startsWith("/api/clou/photo?")&&p?.manufacturer==="Clou";
+  const clouBackup=clouImage?clouImageFallback(p):"";
+  const clouAttrs=clouImage?` data-clou-photo-backup="${esc(clouBackup)}" onerror="if(this.dataset.clouPhotoBackup){var next=this.dataset.clouPhotoBackup;delete this.dataset.clouPhotoBackup;this.src=next;}else{var note=document.createElement('span');note.className='photo-missing';note.textContent='Photo fabricant indisponible';this.replaceWith(note);}"`:"";
   return `<div class="product-visual-frame">
-    <img src="${esc(src)}"${backupAttr} alt="${esc(alt||p?.designation||p?.reference||"")}"${classAttr} referrerpolicy="no-referrer" decoding="async"${cls.includes("catalog")?' loading="lazy"':''}>
+    <img src="${esc(src)}"${backupAttr}${clouAttrs} alt="${esc(alt||p?.designation||p?.reference||"")}"${classAttr} referrerpolicy="no-referrer" decoding="async"${cls.includes("catalog")?' loading="lazy"':''}>
     ${p?.manufacturer==="Treemme"?"":finishSwatchBadgeHtml(p)}
   </div>`;
 }
@@ -4468,7 +5133,7 @@ function catalogThumbHtml(p,catalogVisual,finishLabel,favorite,img=null){
 }
 function roomProductImageHtml(p){
 
-  const src=window.HydroAlpiProjectVisual?.view(p)?.src||p.image;
+  const src=clouProjectPhoto(p)||window.HydroAlpiProjectVisual?.view(p)?.src||p.image;
   const treemme=window.HydroTreemmeMedia;
   const toggle=p.manufacturer==="Treemme"&&!p.customImage&&!p.customImageAsset?.file&&treemme?.simulationUrl(treemmeExactCatalogueProduct(p));
   return `<label data-id="${p.id}">${src?productImageFrameHtml(src,p,p.designation,"room-live-image"):"＋ Photo"}${nicolazziHandlePreviewHtml(p,{selectedHandle:p.nicolazziSelectedHandle})}<input class="prod-file" type="file" accept="image/*" hidden></label>${toggle?`<button type="button" class="btn ghost treemme-room-simulation" data-id="${esc(p.id)}">${p.treemmeVisualMode==="simulation"?"Retirer la simulation":"Simuler la finition"}</button>`:""}`;
@@ -5143,6 +5808,7 @@ function showView(v){
   $("#viewSubtitle").textContent=t[v][1];
   renderV11Overview(v);
 
+  if(v==="catalog"){renderBrandRail();refreshIrsapCatalogueAvailability();}
   if(v==="dashboard")renderDashboardEcosystem();
   if(v==="projects")renderProjectHub();
   if(v==="favorites")renderFavoritesView();
@@ -5327,6 +5993,7 @@ function treemmeExactCatalogueProduct(p){
   return catalogIndex.maker("Treemme").find(c=>c.reference===p.reference);
 }
 function productVisuals(p){
+  const clou=clouProjectPhoto(p);if(clou)return [clou];
   if(p.manufacturer==="Treemme"){
     const src=window.HydroTreemmeMedia?.projectImage(p,treemmeExactCatalogueProduct(p))?.src;
     return src?[src]:[];
@@ -5477,8 +6144,12 @@ function boardItemHtml(p,idx,originLabel=""){
 
 
 function catalanoClientGalleryPages(r,p,startNo){
-  if(!/catalano/i.test(p?.manufacturer||""))return {html:"",nextNo:startNo};
-  const imgs=productVisuals(p);
+  const whitebirk=p?.manufacturer==="Whitebirk";
+  if(!whitebirk&&!/catalano/i.test(p?.manufacturer||""))return {html:"",nextNo:startNo};
+  const all=productVisuals(p);
+  const scene=whitebirk?all.find(src=>/^\/assets\/whitebirk\/[a-z0-9-]+-ambiance\.webp$/.test(src)):null;
+  const imgs=whitebirk?(scene?[all.find(src=>src!==scene),scene].filter(Boolean):[]):all;
+  const brand=whitebirk?"Whitebirk":"Catalano";
   if(imgs.length<=1)return {html:"",nextNo:startNo};
   const perPage=6;
   let html="", no=startNo;
@@ -5488,16 +6159,16 @@ function catalanoClientGalleryPages(r,p,startNo){
     const pageCount=Math.ceil(imgs.length/perPage);
     html+=`<section class="page editorial-page catalano-gallery-page" data-parallax-page>
       <div class="page-ambient page-ambient-a" data-parallax-layer="0.04"></div>
-      <div class="board-head"><div><div class="section-kicker">${esc(r.title)} · CATALANO</div><h2>Galerie fabricant</h2></div><div class="editorial-brand">Hydropolis</div></div>
+      <div class="board-head"><div><div class="section-kicker">${esc(r.title)} · ${brand.toUpperCase()}</div><h2>Galerie fabricant</h2></div><div class="editorial-brand">Hydropolis</div></div>
       <div class="catalano-gallery-meta">
-        <div><b>${esc(p.designation||"Produit Catalano")}</b>${p.finish?`<span>${esc(p.finish)}</span>`:""}</div>
+        <div><b>${esc(p.designation||brand)}</b>${p.finish?`<span>${esc(p.finish)}</span>`:""}</div>
         ${state.showSupplierReferences!==false&&p.reference?`<div class="catalano-gallery-ref">Réf. ${esc(p.reference)}</div>`:""}
       </div>
       <div class="catalano-client-gallery count-${chunk.length}">
-        ${chunk.map((src,i)=>`<figure><img src="${esc(src)}" alt="${esc(p.designation||"Catalano")} · vue ${offset+i+1}" loading="eager"><figcaption>Vue ${offset+i+1}</figcaption></figure>`).join("")}
+        ${chunk.map((src,i)=>`<figure><img src="${esc(src)}" alt="${esc(p.designation||brand)} · vue ${offset+i+1}" loading="eager"><figcaption>${whitebirk?(src===scene?"Mise en situation":"Photo produit"):"Vue "+(offset+i+1)}</figcaption></figure>`).join("")}
       </div>
-      <div class="catalano-gallery-note">Images issues en priorité de la fiche produit officielle Catalano. Les vues d’ambiance peuvent présenter une autre finition que la référence sélectionnée.</div>
-      <div class="page-no">${no++}</div><div class="editorial-footer"><span>Maison Hydropolis</span><span>Catalano · Galerie ${pageIndex}/${pageCount}</span></div>
+      <div class="catalano-gallery-note">${whitebirk?"Visuels du catalogue Whitebirk Hydropolis. La robinetterie et les accessoires de la mise en scène ne sont pas inclus sauf mention contraire.":"Images issues en priorité de la fiche produit officielle Catalano. Les vues d’ambiance peuvent présenter une autre finition que la référence sélectionnée."}</div>
+      <div class="page-no">${no++}</div><div class="editorial-footer"><span>Maison Hydropolis</span><span>${brand} · Galerie ${pageIndex}/${pageCount}</span></div>
     </section>`;
   }
   return {html,nextNo:no};
@@ -6271,7 +6942,7 @@ function downloadBlob(blob,name){const a=document.createElement("a");a.href=URL.
 function exportExcel(){
   const xmlEsc=v=>String(v??"").replace(/[&<>]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[ch]));
   const rows=quoteRows().map(row=>{
-    const product=row.manual?null:((Number.isInteger(row.sourceIndex)?(state.selected||[])[row.sourceIndex]:null) || (state.selected||[]).find(p=>p.manufacturer===row.manufacturer&&p.reference===row.reference&&String(p.finish||"")===String(row.finish||"")));
+    const product=row.manual||row.kind==="eco-contribution"?null:((Number.isInteger(row.sourceIndex)?(state.selected||[])[row.sourceIndex]:null) || (state.selected||[]).find(p=>p.manufacturer===row.manufacturer&&p.reference===row.reference&&String(p.finish||"")===String(row.finish||"")));
     const purchaseUnit=row.packaging?row.unit:product?(purchaseCostFor(product)??""):"";
     const totalNet=Number(row.netUnit||0)*Number(row.qty||1);
     const totalPurchase=(row.packaging||product)&&purchaseUnit!==""?Number(purchaseUnit)*Number(row.qty||1):"";
@@ -6284,7 +6955,7 @@ function exportExcel(){
   const cell=(v,num=false)=>`<Cell><Data ss:Type="${num&&v!==""?"Number":"String"}">${xmlEsc(v)}</Data></Cell>`;
   const body=[headers,...rows].map((r,i)=>`<Row>${r.map((v,j)=>cell(v,i>0&&numeric.has(j))).join("")}</Row>`).join("");
   const f=projectFinancials();
-  const summary=[["Synthèse","Valeur"],["Tarif public produits HT",f.list],["Port fournisseur HT",f.supplierShipping],["dont port Recor automatique HT",f.recorSupplierShipping],["Vente HT",f.net],["Coût achat HT",f.marazziMissingCosts?"":f.purchase],["Marge brute produits HT",f.marazziMissingCosts?"":f.margin],["Taux de marque %",f.marazziMissingCosts?"":f.marginOnSales],["TVA %",f.vatRate],["Total TTC",f.ttc]];
+  const summary=[["Synthèse","Valeur"],["Tarif public produits HT",f.list],[(state.selected||[]).some(p=>p?.manufacturer==="IRSAP"&&isRealSelectedProduct(p))?"Port fournisseur HT (hors IRSAP)":"Port fournisseur HT",f.supplierShipping],["dont port Recor automatique HT",f.recorSupplierShipping],["Vente HT",f.net],["Coût achat HT",f.purchaseCostsPending?"":f.purchase],["Marge brute produits HT",f.purchaseCostsPending?"":f.margin],["Taux de marque %",f.purchaseCostsPending?"":f.marginOnSales],["TVA %",f.vatRate],["Total TTC",f.ttc]];
   const summaryXml=summary.map((r,i)=>`<Row>${r.map((v,j)=>cell(v,i>0&&j===1)).join("")}</Row>`).join("");
   const xml=`<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Sélection"><Table>${body}</Table></Worksheet><Worksheet ss:Name="Synthèse"><Table>${summaryXml}</Table></Worksheet></Workbook>`;
   downloadBlob(new Blob([xml],{type:"application/vnd.ms-excel;charset=utf-8"}),`Hydropolis_${(state.project.name||"Projet").replace(/[^a-z0-9_-]+/gi,"_")}.xls`);toast("Export Excel enrichi généré");
@@ -6304,7 +6975,7 @@ function refreshCatalogUiAfterChunk(){
   renderCatalog();
 }
 
-async function loadSupplierCatalogs(){
+async function loadSupplierCatalogs({repairProject=true}={}){
   const countEl=$("#resultCount");
   const catalogCount=$("#catalogCount");
 
@@ -6419,8 +7090,10 @@ async function loadSupplierCatalogs(){
   }
 
   catalogReady=failed===0;serverSearchRows=[];serverSearchSeq++;clearTimeout(serverSearchTimer);
-  harmonizeSavedCatalogProducts();
-  if(reconcileProjectRoughIns().changed)saveState();
+  if(repairProject){
+    harmonizeSavedCatalogProducts();
+    if(reconcileProjectRoughIns().changed)saveState();
+  }
   refreshCatalogUiAfterChunk();
   renderSelection();
   renderRooms();
@@ -6532,26 +7205,44 @@ async function startHydropolisWorkspace(){
   if(cloud.started)return;
   cloud.started=true;
 
-  await loadCloudProjects();
-
-  const last=readOptionalStorage("hydropolis-last-project");
-  const existing=cloud.projects.find(p=>p.id===last) || cloud.projects[0] || null;
-
-  if(existing){
-    await openCloudProject(existing.id);
-    showView("dashboard");
-  }else{
-    loadState();
-    await hydrateCustomAssets();
-    harmonizeSavedCatalogProducts();
-    initFilters();renderRoomSelect();bindProject();bindCommercial();
-    renderSelection();renderRooms();renderCatalog();
-    showView("dashboard");
-  }
-
-  const resultCount=$("#resultCount"),catalogCount=$("#catalogCount");
+  // Catalogue display must not depend on reopening one cloud project.
+  const workspaceToken=cloud.token;
+  const catalogTask=loadSupplierCatalogs({repairProject:false}).catch(error=>{
+    console.error("[Hydropolis catalogue]",error);
+    const count=$("#catalogCount");
+    if(count)count.textContent="Catalogue non chargé complètement. Réessayez en rechargeant la page.";
+    return 0;
+  });
+  const resultCount=$("#resultCount");
   if(resultCount)resultCount.textContent=`${CATALOG.length} références · chargement des autres marques…`;
   updateCatalogSidebar();
+  void refreshIrsapCatalogueAvailability();
+
+  let projectInitialized=false;
+  try{
+    await loadCloudProjects();
+  
+    const last=readOptionalStorage("hydropolis-last-project");
+    const existing=cloud.projects.find(p=>p.id===last) || cloud.projects[0] || null;
+  
+    if(existing){
+      await openCloudProject(existing.id);
+      showView("dashboard");
+    }else{
+      loadState();
+      await hydrateCustomAssets();
+      harmonizeSavedCatalogProducts();
+      initFilters();renderRoomSelect();bindProject();bindCommercial();
+      renderSelection();renderRooms();renderCatalog();
+      showView("dashboard");
+    }
+    projectInitialized=true;
+  }catch(error){
+    if(cloud.token!==workspaceToken)return;
+    console.warn("[Hydropolis projets]",error);
+    updateCloudStatus("Projets non chargés. Le catalogue reste accessible.");
+  }
+  if(cloud.token!==workspaceToken)return;
 
   const session=cloud.token;
   const loadTerms=session?authRequest("/api/purchase-conditions/alpi").then(data=>{
@@ -6577,12 +7268,14 @@ async function startHydropolisWorkspace(){
     fetch("/tile-freight-logistics.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null)
   ]).then(([terms,index])=>{if(cloud.token!==session)return;if(terms.status==="fulfilled")tileFreightTerms={token:session,data:terms.value};if(index.status==="fulfilled")tileFreightIndex=index.value;}):Promise.resolve();
   const loadCatalogAndTreemmeMedia=async()=>{
-    const [_,media]=await Promise.all([loadSupplierCatalogs(),window.HydroTreemmeMedia?.load()]);
+    const [_,media]=await Promise.all([catalogTask,window.HydroTreemmeMedia?.load()]);
     if(media){window.HydroTreemmeMedia.hydrate(catalogIndex.maker("Treemme"),media);treemmeCatalogMediaReady=true;}
   };
   const loadFlorimPackaging=session?fetch("/florim-packaging-index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(index=>{if(cloud.token===session)florimPackagingIndex=index;}).catch(()=>{}):Promise.resolve();
   await Promise.all([loadCatalogAndTreemmeMedia(),loadTerms,loadTreemmeTerms,loadZero42Terms,loadFlorimTerms,loadFlorimPackaging,loadMarazziTerms,loadTileTransport]);renderMarginDashboard();
+  if(!projectInitialized||cloud.token!==workspaceToken)return;
   harmonizeSavedCatalogProducts();
+  if(catalogReady&&reconcileProjectRoughIns().changed)saveState();
   await refreshLegacyRecorBathImages();
   await refreshLegacyRitmonioTechnicalSheets();
   await refreshLegacyNicolazziV1131Images();
@@ -6613,8 +7306,16 @@ if(guidedAPI){
    event.preventDefault();
    cancelGuidedRequest();
    const query=$("#catalogGuidedInput").value.trim();
-   let parsed=guidedAPI.parse(query), source="local";
-   if(query&&$("#catalogGuidedAi").checked&&navigator.onLine!==false&&!parsed.unsupported){
+   let tile=window.HydroCatalogGuidedTiles?.parse(query);
+   let parsed=tile?(tile.valid?tile:{valid:false,unsupported:true}):guidedAPI.parse(query), source="local";
+   if(tile&&parsed.valid){
+    const request=new AbortController();guidedRequest=request;
+    $("#catalogGuidedStatus").textContent="Vérification des formats et classements du catalogue…";
+    guidedTiles=await tileEvidence();
+    if(guidedRequest!==request)return;
+    guidedRequest=null;
+   }
+   if(!tile&&query&&guidedAPI.canSend(query)&&$("#catalogGuidedAi").checked&&navigator.onLine!==false&&!parsed.unsupported){
      const request=new AbortController();
      guidedRequest=request;
      const timeout=setTimeout(()=>request.abort(),2600);
@@ -6637,6 +7338,8 @@ if(guidedAPI){
    }
    if(!parsed.valid){
      leaveCatalogGuided();renderCatalog();
+     $("#results").innerHTML='<div class="empty">Recherche à préciser. Aucun produit n’a été sélectionné.</div>';
+     $("#resultCount").textContent="Recherche à préciser";
      $("#catalogGuidedStatus").textContent=parsed.unsupported?"Un critère ne peut pas être vérifié ici. Vérifie les dimensions, les sorties et les options dans le configurateur.":"Pour l’instant, décris une robinetterie : par exemple « robinet lavabo noir mat ».";
      return;
    }
@@ -6644,7 +7347,7 @@ if(guidedAPI){
    ["manufacturerFilter","collectionFilter","categoryFilter","typeFilter","finishFilter"].forEach(id=>$("#"+id).value="");
    updateDependentFilters(true,true,true);
    clearTimeout(serverSearchTimer);
-   guidedSource=source;
+   guidedSource=source;guidedKind=tile?"tile":"tap";guidedPreferences=tile?{preferredTone:tile.preferredTone,preferredVein:tile.preferredVein}:{};
    catalogGuidedFilters=parsed.filters;
    renderCatalog();
  });
@@ -6668,6 +7371,7 @@ $("#manufacturerFilter").addEventListener("change",()=>{
   $("#collectionFilter").value="";
   $("#categoryFilter").value="";
   $("#finishFilter").value="";
+  $("#typeFilter").value="";
   updateDependentFilters(true,true,true);
   renderBrandRail();
   renderCatalog();
@@ -6675,6 +7379,7 @@ $("#manufacturerFilter").addEventListener("change",()=>{
 $("#collectionFilter").addEventListener("change",()=>{
   $("#searchInput").value="";
   $("#categoryFilter").value="";
+  $("#typeFilter").value="";
   $("#finishFilter").value="";
   updateDependentFilters(false,true,true);
   renderCatalog();
@@ -6682,6 +7387,7 @@ $("#collectionFilter").addEventListener("change",()=>{
 $("#categoryFilter").addEventListener("change",()=>{
   $("#searchInput").value="";
   $("#finishFilter").value="";
+  $("#typeFilter").value="";
   updateDependentFilters(false,false,true);
   renderCatalog();
 });
@@ -8290,7 +8996,7 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
   try{
     state.commercial=state.commercial||{};
     state.commercial.supplierDiscounts=state.commercial.supplierDiscounts||{};
-    for(const maker of ["Sira Concrete","TDA","Vismaravetro"]){
+    for(const maker of ["TDA","Vismaravetro"]){
       state.commercial.supplierDiscounts[maker]=50;
     }
     saveState();
@@ -8315,7 +9021,7 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
   }
 
   function decorateCards53(){
-    document.querySelectorAll("#results .result[data-key]").forEach(card=>{const p=productFromCompareKey(card.dataset.key||"");if(!p||(!isShower53(p)&&!isSira53(p)))return;const price=card.querySelector(".price-box .price"),internal=card.querySelector(".price-box .internal"),add=card.querySelector("button.add");if(price)price.textContent="Configurer";if(internal)internal.textContent=isSira53(p)?"Tarif 2024/25 · modèles et pigments · remise achat 50 %":"Configuration fabricant · tarif 2026 à renseigner si non résolu";if(add)add.textContent="Configurer + ajouter";if(isSira53(p)&&automaticImageEligible(p)){try{enqueueAutomaticImage(p)}catch{}}});
+    document.querySelectorAll("#results .result[data-key]").forEach(card=>{const p=productFromCompareKey(card.dataset.key||"");if(!p||(!isShower53(p)&&!isSira53(p)))return;const price=card.querySelector(".price-box .price"),internal=card.querySelector(".price-box .internal"),add=card.querySelector("button.add");if(price)price.textContent="Configurer";if(internal)internal.textContent=isSira53(p)?"Tarif 2027 T008 · modèles et pigments":"Configuration fabricant · tarif 2026 à renseigner si non résolu";if(add)add.textContent="Configurer + ajouter";if(isSira53(p)&&automaticImageEligible(p)){try{enqueueAutomaticImage(p)}catch{}}});
   }
   renderCatalog=function(){baseRenderCatalog53();decorateCards53()};
 
@@ -8340,7 +9046,7 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
 /* Hydropolis Studio V11.54 - supplier discount guard + UI integrity */
 (()=>{
   'use strict';
-  const MAKERS=['Sira Concrete','TDA','Vismaravetro'];
+  const MAKERS=['TDA','Vismaravetro'];
   function enforce(){
     try{
       if(!window.state)return;
@@ -8350,7 +9056,7 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
       if(typeof saveProject==='function')saveProject();
     }catch(e){console.warn('[V11.54 discount guard]',e)}
   }
-  window.HydropolisV1154={version:'11.54.0',supplierDiscounts:{'Sira Concrete':50,TDA:50,Vismaravetro:50},enforce};
+  window.HydropolisV1154={version:'11.54.0',supplierDiscounts:{TDA:50,Vismaravetro:50},enforce};
   queueMicrotask(enforce);
 })();
 
@@ -8588,7 +9294,7 @@ window.addEventListener("hydro-hotbath-media-ready",()=>{
 
 ;(() => {
   const baseQuantity=itemQuantity, baseSet=setProductQuantity, baseRender=renderQuoteEditor, baseEnhance=enhanceProductQuantities;
-  const isLine=p=>p?.configuratorType==="florim-2027"||p?.configuratorType==="marazzi-2027";
+  const isLine=p=>p?.configuratorType==="florim-2027"||p?.configuratorType==="marazzi-2027"||p?.configuratorType==="wowdesign-2026";
   const calc=(p,v)=>window.HydroFlorim?.quote(p,v,1);
   itemQuantity=p=>isLine(p)?(calc(p,p.florimRequested??p.quantity)?.quantity??baseQuantity(p)):baseQuantity(p);
   setProductQuantity=(id,value)=>{
@@ -8629,4 +9335,30 @@ window.addEventListener("hydro-hotbath-media-ready",()=>{
       label.title='Emballage ajouté automatiquement au devis, sans remise';box.after(label);
     }
   });};
+})();
+
+
+/* Samo: dedicated configurator; placeholder catalogue rows never become quotes. */
+(()=>{
+ function launch(p,roomId){
+  if(!window.HydroSamo?.open){alert('Configurateur Samo non chargé.');return;}
+  return window.HydroSamo.open(choice=>{
+   const rows=Array.isArray(choice)?choice:[choice];
+   if(!rows.length||rows.length>3||rows.some(x=>x?.manufacturer!=='Samo'||!x.reference||!Number.isFinite(x.price)||x.price<=0))throw new Error('Référence ou prix Samo non vérifié.');
+   const records=rows.map(x=>{
+    const selected=createSelectedProductRecord(x,normalizedRoomId(roomId));
+    if(!selected)throw new Error('Impossible de préparer la ligne Samo.');
+    const visuals=x.image?[x.image]:[];
+    return Object.assign(selected,x,{catalogPrice:x.price,catalogTotalPrice:x.price,pdfImage:x.image||'',images:visuals,pdfImages:visuals});
+   });
+   commitSelectedRecords(records,{showProject:true});
+  },p?.collection||'').catch(e=>alert('Samo : '+e.message));
+ }
+ document.addEventListener('click',e=>{if(e.target.closest('[data-samo-open]'))launch(null,$('#targetRoom')?.value||state.rooms[0]?.id||'');});
+ const previous=addCatalogProduct;
+ addCatalogProduct=function(ref,roomId,key='',...args){
+  const p=productFromCatalogSources(ref,key);
+  if(p?.manufacturer==='Samo')return launch(p,roomId);
+  return previous(ref,roomId,key,...args);
+ };
 })();

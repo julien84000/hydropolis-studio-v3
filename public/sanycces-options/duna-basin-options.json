@@ -1,0 +1,269 @@
+{
+  "modelId": "duna-basin",
+  "supportGroup": "piedestal",
+  "supportLabel": "Piédestal",
+  "includedNote": "Bonde click-clack assortie incluse. L’étagère et le porte-serviettes se montent à gauche ou à droite. Les vignettes sont des illustrations du fabricant.",
+  "source": {
+    "document": "BASINS_E_2026.pdf",
+    "page": 55,
+    "printedPages": [
+      108,
+      109
+    ],
+    "publicLanding": "https://sanycces.es/en/product/duna-basin/"
+  },
+  "rows": [
+    {
+      "group": "vasque",
+      "reference": "LV401D43CA",
+      "label": "Marbre de Carrare",
+      "priceHT": 1760,
+      "thumbnail": "data:image/webp;base64,UklGRmIDAABXRUJQVlA4IFYDAACwEgCdASpNAEIAPlUoj0WjoqETOzYAOAVEtIBqDlVtST4U+8JPDS8/2VuAwdvuA+LL+88pvzX/yvcH/kf9B/2n9v7N/7O+xx+qRt1+AX9f325B3EUVYkGGBESrvwFPCe+Vv/d+4GkO8VRHU3TZxqdlcGpgIPhZ/M68rg1jVOfHkLxAbvb84jb2rkFS0HSwW7X27x/fNztE0SMi7DJLAAD+/RC/aXYt//b/Kmzr9N99nLjnK6o/QcUct7bEmFu0NwmluYqzPw22uj/KER+GWZxfGXGQXEtAs90mYrh0OmjZ6BystFFL5Q1HCWqMP6DuNHeJhWlv2vOC0BvF0jbEixZZudgXCdfDn9Ih/yyeesKKDQvwlNYD/vsv/wa5cmMZiNDJ5thM3ivDz4JS5InPmtomAxtQ0KyZ9tT/xOQkSnCLN1YumX+XnDiXsTGxTqhgFS0w9vTxf/aukAt6pxh8I39Wt2tYyqTYh8118MR/U1QqPYhZ6m7xO66kMq9jDlJ49azbvYLefEo0MfdEGE6JrnJSCXt4ajanjXYTSwmhFx52E8SNVuty3+ltZcsGoUKycTVQz5Shi8QTmYKk4C0aRprZ+ytTaBRRbjlpd6pOGvIMnQtBrT2KLfASRfjlGgmzkrHBtWfjspCDlC+IbVTrTfAvsdvWxoTO74UXfF8vWL0zGUZKGtzCwU0Dnogkh7ZTza+PX9OAeN4HxsmCQzCLE/mUp6usZd4O/6P3/dnpXviSwheEP695C5LSQJ5MYFegOzIzFlcKwlbWBPDi78HbCznEQv4UdpYf77VCW3yytXmkT413gYrerfY9kMTfj9mVZYeZXejfWPbdDj6wOtk54bAxEAsFqAjhEilBWgDfio055NqMxUWBreKuE4eHML7w/Bu8p2/2dbshSuWBa1/hxkXzpN1gFQncfs33sdd1RPu3aam2lABmUMadWtMygy1xPNuPGie8gqFQyYDfY+AhMLH9GjzlUEtXM0rK7zOfKUksV1nqZTiWMVBoR9/kroZC3lI5oNDtI5C2MSI2G5o2MlX3zJ+7nCxiOWxg57CRREj82cV6liEuuluW+C1WKSGhSCHXc+D2W3KRtcQ3Qxu7Qfn/3+hSUpv/52Bp8vc1ixbA5tToAAAAAA=="
+    },
+    {
+      "group": "vasque",
+      "reference": "LV401D43MA",
+      "label": "Marbre Marquina",
+      "priceHT": 1760,
+      "thumbnail": "data:image/webp;base64,UklGRmoDAABXRUJQVlA4IF4DAACwEgCdASpNAEIAPlUoj0YjoqEhJTgMMHAKiWcA0rSq3wX/RcMcrG45/T+JnSiTNvG59K/8/3BP5N/Uv9//au0t+1XsZ/rgaZBQUFgjBBzMJiJy66MINzVL1lkn/bhtW9upLVllpSW8ukqvR64zVJprExxZknMrs7GiHYODA6ucCFj21yGoPK56dha9Cn4ReFC3dLNBm6LT3B/1awqQwAD+/RC/aXYt//b/Jr2LWEjXRBASnKJey6EnGl9ASZ+qjRsIHYtGCPnSlObR6VA102Bff/OAP6coAZ9q8jef3skDVjmpmslJohU/sYYQfCpmiBvZ7T77WbuNREHzjkSafp77PXSSQclRkOZ/lMvugrLaLPjSCAr/t6i7jSJVruj7bC+WR5Hh5XYW5VJsC0cyPva2JGneny891ekT+2kntDuuBSmqJCYBYNqQPnjzdrb6U+z12xXOUp5KpFT7SFrbXJU+fqjS8TDB+xm2an6oWDVkYuvu1e99dGikkxtxJJGP922X8zisY1DzArO2STSZTmZO+QztWpzECBR63y4hHWaF4Plx7tNMcOb3ivvhhV7isJ0mXO99LArHf+NEzK89I7qHwu9kxxzZEFwX5gKVx2kGlCVYK3EUDu0BlJnpLIdCY+efP/ei8OPwgIsWny7G1V0nZUm+tRUnUwfFasKFYeDr+9fWr7cQJ2P5P80nmFi2UwX4V2fqbj8wwT8DNPt+8ySZuQ9xjgbV++KaSeHSIjIy6A2UeJuovjpPAisZBCY+gzOmZoZnXl1zVtp/P+KnX/+HU2nkzoq81afHi3XQKOP0NlbOJ/MCtgJVDbE5eZQIVmYsO8yPs1tMl8fLAg5+Pf/YVtcb805Cb0+anVvxX3LOXbmwdW+nJQuyBTw5RcdqhfGCfMFBImOHIO/+NwQv87cUL/6sTD0vAqeqFlmmaHiCkXtn39tA7gY7tdR3Uf2OJ5uIC9sm+1P0GzGDNeMxPAU1/o+xeHCLq0uYkH4f0NpVqKIDiq+A+9FjYpzmNYkx3tX1zGA+pAUyWQBfbxM2MWYeFO0ipVMuwopkJanp6fMwJceTMjy+EIU55dSfw35VsWdGViGXCd/tE2wjqibnx38XqdUv/pNgZgRmNUj3XRskyh8iBgnshtvJTwKAAAAA"
+    },
+    {
+      "group": "vasque",
+      "reference": "LV401D43PG",
+      "label": "Pierre Pietra Grey",
+      "priceHT": 1760,
+      "thumbnail": "data:image/webp;base64,UklGRuICAABXRUJQVlA4INYCAADwEACdASpNAEIAPlUmj0WjoiETOzYAOAVEtIBoaHxvC66xOOeIzSNTJ/+z5U/p3/qe4P/Jf6//yuvf6Dv6wG3X4Bf1/fbpdO43Lgd60YzM6PgjenRhv0z2NzTJro7G2aGyqsRtVRrq8uJ8U1yUFswiAH2vAL3jEJpqzkV7/PGVgGtq+aTfjCd9vFiDF/qbnQAA/v0Qv2l2Lf/2/yHdzAui8CJxrj+0uOhrOT+gqd8yTX07ViNGNXCL9K83VrfuAfrBAAwGTjbP1M6xMvKk5NcTWuJONFoxYGeEEk7KVi7X93brT/wvymlh8SsK23mcnzyaqsKO4IqEW8sCDzn2Yy/KtazNqkdnOiE7XHZrN/cvqH4TnMxaW37hkD+a18Z2dWwbPQGe8sLYEjZ/+MrUPsNcfB+Q/asukTcvr8wq3tDs0eguik8C9/Sf+VbxB8EClS9JD/t5XujrP/enZ2SedhlS3f0BL82njYvHlAHeksXwguAQRzw9Ozu1ixwzJQELoseyJ93ElR/dS+CnhiTH26o+Gvq5b9ulZK+v/pbV6vxmtO+sb4jS8OfY9c+Mfk8uUZ1gK/b8MEzUGq943dmp7K2GZNuty1ZvNbIH/8jUCvkLfplRM5XUV8ON6iN2wDQWsgGI49mkD/isGeBOAurPZtqsr1B2P/v3IX7dAo5+2sR7SsifGys2I9tFCpxNeXtvqOjp6L9a9NI10FWee1YUs3Xtcb7CSKDb2hpb5OJRw5CuJQ8/z1eFWEiYoP7d8nBusTu0xxfX+q6ma9NsG/hsjb+3MyZ9+rZmCdHu4cvkJKGMK+2w5rZ3XOwTXtBJ1tVfYjjzathedaBRLMH3WgUkcNz0Ap36TZqR524+kD/toMrvQSD68n7YvK+JOWslEkAOk+vO+hk04So1lkYQvr8LaqXowGIns/b1DsyQ6jITukHQsI8QaxXpbmW9s4QCG0yMjxh8IAAAAAA="
+    },
+    {
+      "group": "vasque",
+      "reference": "LV301D43WM",
+      "label": "Blanc mat",
+      "priceHT": 435,
+      "thumbnail": "data:image/webp;base64,UklGRoIDAABXRUJQVlA4IHYDAAAwFACdASpNAEIAPlUkj0WjoiETOzZkOAVEtIBoS0HbdFsAu5m62j9P8k27Zcf/nn+K+zO6uY8fVB/h/97/c/Nf+X/3f/l+4H/Jv6N/tfzg/t3zAexX0Hv1TPPxhZG73uR2XTVBmnutOeJPRAlKUny1Eiy6Uv503onCeX7svDchlW5zuco0E8nn4R68PSsTH1Z94GokWxYYnlIxFVkwVZ77aJ5Au2rFwmzgAAD+/RC/aXYt//b/IRJM+Q993zGtDyo3zLHXX/5W/o+/RUFj+QJ49APlfQxDYeXEcdQNPtUiOP60qv3zky/dcbzbrops6+yqZWMyBdG3oPJ5ilwsBj8vInblf+U1W9mafEu7zG/ReQlBOAmhLBkdFvJfUfPtj7wPpaTu2VOtTZfyTZYwGjMHxIPtzwhKVbhD8ucg+pI4DxABG9Qz6hxrDjZvwFt5Jzv+ME7SCpH+botcnJFDzgDfHz3wIusNl/6Ra80mXJT3xtjeD8ubTn43I43THuzlCKZGevAY6G3QQ8a+0hPRwD3TXNZTqRxNXjS6AG3hvmV7al9MGM7xt6lsXiDXwMiB95eFI7EZ//0k90kG2NKD76Y/qSOqagNtq+oo8TEoH28D//OcQeBHVlzZJvanxD6uWo3/RzNYyvy6r9/1C8xr40O0oegX4p/VzgTpxMhbvp7EhsBrx+tyqacLDlsC4T03oJcQKqXNMd9hBWUap3nn/1mZq88HtPmcF5HN8EcSg8zMXBLaExviY1rd/N/vrK0lfTBZ7kIY2o32Y8KOvePS9IinTDm8eGT2XyhftcX6a7XvRQjK9jo+w/jWGbwmQYIV68L6Os25WzaUlSyHIZkfyLODNUpDf/v5KbqtHCJKUQcYbJRTO+vi6V3OmBO22mOWeAae16/JLQP6BRPGU9rmL/83H8GIKVx9olErxnlPxXAVKFX2CY65KWjHr/iTMwhFSUGhCI7/GS9BIJhckQSd+KWT2zN54k+X6fEvhl44PgDHCO4N4FNSG7ATdXPH95LRWr/np+i6bC8VqQJKlFOetv67GzwX0+12Gjs23XChKlZbaq4/2iciVPE5gsNPLwPe/kIRFaLSO+xBj11YbvJlhKXAEZyfWabtzfFzt2ar/2WB1fWQGF2PPY6Hycc41oIo+lFXZ2QddSJtxJCt4GnpmovLj6AAAAAA"
+    },
+    {
+      "group": "vasque",
+      "reference": "LV301D43WMRAL",
+      "label": "ColorMateria extérieur",
+      "priceHT": 759,
+      "thumbnail": "data:image/webp;base64,UklGRmAEAABXRUJQVlA4IFQEAACwFwCdASpNAGAAPlUoj0YjoqEhJXM8eHAKiWcAyryq/pz2jYwed2G27dvEHvBHJv5t/teMrjD75mN39S/Xf/xPK586/8r3BP5F/PP9v/bvyF+bH1v/sP7F/6vnPpUuMDw+4DJ7sKUYVtrRmcMcVzR0wQRREJsJ1TkgVJPIpwjOJOcVPF2fcST7PrswDrhPsydvbAJbDZpixaBBqTzQpST0TGW4yV1cXqVk7+jI3gvHrxOCG6gPTk52LGLIPzq9/zqZbHjmcAAA/v0Qv2l2Lf/2/xF7rOy597k1A3Kq0hXw/bdDJ3Ph7/lydAbiIuMmOw21xnjr7gPMjvrC5JTOZcxU9zuyabfEtjeD6VrS05wTngH0WuUV4U4e8aWw/rNsusu/YRX7Kt35uhrI61s28xqULtWFJfGKcSkYKU6T+o4n9bJv9/13BEbMnrTh345ioCOrXdjTChWeKoEjrsqcNDuowd6ejojNFavLytADckutP5ksfPMhx86veTJrLe6tLQKOWHM33BKTGO47JDNxFVpDxJ6OVgG3SCQ8ZOmVDYY35GYQKjIgg0azmd4TCvk5joqx9NpaBD1XFIbRyjt+WsBzJcWpQSF9suy/kKMcfbx2JbcDWLJjy/73H+Q89xhJfIE3DoOCbwu/nB5/9ze6hWIqozY9FETTBbjTU0xBBTXORIZoWth34oeLLtqcwzteRdB6Zn2otkmzCs1o3y/JvMJmwunDm5ySGxhoRmelnQs2ezOwk3UPyRXCCSd7viKNdGnlZXapvTFe744XFAvwerTJkbmPWdkk8bI9uFvGGrH+CAcB01QvD66EQ9Fsrfon1ZxdUC+kl5dmKx5df/4PPOjIH5t0sfg/9sivdD8DrKpfNcPZ3RnJfdi5n/9Gbe+Op74w2BdbNDGit9jpkqk1J4bFEt+HW1oKOkS+L8FKAdViFPsDEvflUwIBNNgpowOwPzxFPKVf6yCMpuHrwnqe1x4fngqLAhqKYs6p4lEgAyZqZNNSemFthIhrsYbZ8JsC+aoAaj0LvtL0q94sybGLR3UntiqFZ/R/OkFB5vQE+2zDnj8hRUe6KqWU5h7vMdd6bHtIR+0lu+8/VKGuCRhGYMPZQP0A5B6MgtDj+xLoXpBwhzm6mxRTGMj4rTZEbRjFKck0fBsss0vuP+RVtzcWnd09n76bOalsaGVb0GmwmrUgY877vB6VaZm+qAarWEgWbqBFkbnsn94FjSTQUnuU0Sy0qamZJRFPIJjPAQWjjSF4kybNfEEDCfSSudurEgUaDvQ5aK/NxPDFcgVr3D4isyib0qneyg1bRitZVtEqnP3FO3j92vWiIALw1obu/dv3N4sYQy/WKPU0m/gMSVOuB/wtCdaOqpTOwAM60KGApCXRJ8Az/9oSrMBThf7HgeSD/UrGEXRbI/Tg6EaD1xDPai1t/uHZ//E9K+zTxmqidIZHYCicJOk6ffs1P2UTlbFp5DAhpgAA",
+      "requiredInput": "RAL / NCS"
+    },
+    {
+      "group": "vasque",
+      "reference": "LV301D43CMA",
+      "label": "ColorMateria intégral",
+      "priceHT": 825,
+      "thumbnail": "data:image/webp;base64,UklGRgIEAABXRUJQVlA4IPYDAABwFQCdASpNAGAAPlUmjkUjoiEUTAZcOAVEs4BlIlWjiU9+YRPN7tRkD/VcY+lumQ/9/ys/Sf/K9wL+W/2D/a9hn9gPZA/YtBvCgoONLKWNm73G5AbFfpKFW18AgWbEX+ELyyex0EP2vGdzaCoM/qOQjGkNn7K/7eNa8ivGtqdS1Gfy0ULlwZus0kJM1tnjEOjqbiFdR1Pcc+02iswDriBdnW5COm9ne3eD31va69czGot8AQAA/v0Qv6t60//72rBomeHPgZvFKEQ0rZD/x4tYIKazw1mQryYeVLYuL2wYxWG+c77jBF1NXL7nvyJlO3td9Y5MIntvGItA399bugiV8OCD7NZ9L9s2DTGsMjv/vA9VuDygK7ti9nMlorN+KsDqeHHSgByGUECxHwvJ5MasjOfLVGGjHkyOzCm+EWAxzWnl3syAc7x2b6BCLixyPhQHI2ZoOahvqtofoPWaoP+aqNg0J1Q0tSn0GS5hEytUWvCCB0kCIEm97Sqo9IicZ1sfwxmml/Dk+d8Yq7Az6gzghNZ2tVGEDFf7qmdz1fiRlmn4P//ibrgNShHekaold4zd0dKLMcIqmB+lcAHPWiEB+I6/+wsyh4eFh/s1U9FjHOTfElxtfl1VEV9qStuoJieM3XMWgG3WPDMdgu0mGhOUCxEVwUbWToLSTzgl29l9Ym+N7rt6wwuSVwDjdzvMQWbjTW+RQLbdQiznCBNr5a9pc2bb4zoUP6ILbvOfpwNuArqooOwNwGtvUfWdlYdQb6bvMDd7Z/42OshijzpQd4HOOdqjDp7ezyoCV73DNzbcTxykMM2zFUyG+IP6PWSI32EBHyuhmZ9IUyaVr5gRJPPMc0G4R3hUvAw4LDy49gTgNqTc6AONomqOkgA2S+8ThI6d3N96HmGnmh+HkmYI7nnQJDLuwGzAG0fquoa8iVJqeVpQyaTePCu/13bX/P7ozvgcpeMvZ354sv6H7A0wdDIJBF4l+eUahI+MnHD4W2zTHjwfIKt8ThGGCqxk29E8C/mP981O1yzSSZ7P30wQCHNrdmjNwgiwEF0TddZODsZsgpWyHZM1b6F97/w24gpX1NThBg+2g4jfPim2wGW+EOICQkw4xeyW2Jr4gp48/H2iDerJrNFx3zJhx+XFxptJ1k2tADoASfscd6Bc0IU0Q0W2i5gbBOsKk9TjEz1iWkk3fzmAIfI8KUIwdCE+4moZ352OrGxPrWfZeTtxJr+TrhE6Mb8a3G87wALy2Gx1tg//7rxTaaPAqGze+Vw/8Sm/PW/ItCj9JAh6TzJ45EMXSvZ/av/nicWIL5oU2Wkg3NY8hctN40nuxPcO6zepEcqIRLDjjZEUAAA=",
+      "requiredInput": "RAL / NCS"
+    },
+    {
+      "group": "piedestal",
+      "reference": "PILV301OWM",
+      "label": "Piédestal autoportant · blanc mat",
+      "priceHT": 935,
+      "thumbnail": "data:image/webp;base64,UklGRpwEAABXRUJQVlA4IJAEAAAwGQCdASpyAE8APlUmkEUjoiGU2q20OAVEtIigAjX73f+Z5Y4+2/U8KPu8yWbuhyH+Zf5nRsOM3jY/yP5M/1X4oP63+9/kp7aPnf/h/4r8afsE/kX8//2v9r/v3b8/bv2IP07NzzKaA9Q6JnGa71KWKKC8DaezZphaVBEqOcreVfUYfGr/HOZen/bqsJLuPQJ/MNBPKjuSx+P+Y9wL3xk705kk984BdH+kGXb46E96LitQMQWVW1fyS2snoKtpzQgKZ1YiAHPkPkIKpD6SLGG8dAAA/v8SDm52/Ml++t6y9LTGFboySjhm0ZmCx7AO5QzYK3xGAoKSZEpCIqsr2pXqLgyf+UpD2PX8yR0wWyKTDmdZH10xrOyomTe5NUiyTBXs8gFe0+GU+0k2kKGnHNEDLXZV1b+U9NdMIxB0rIbkj8NYAMvsIxo7gcAN9I/id++2NL0unVoaPyXUvLv1jusU8wxB7ggD7SS2uGvw9b+YoaBmMzfQyPPDMq4JT0i4HY5qaebUqEw430nGhjPHHD6KGHl4yL+MXxSJXLmS362YK4YSdXW10lxtH3U6tkd6bF8jaP2dpP9MXNzQDaAq1lfiYU/0K1qjfMy7i5/EvoZTI2iikRSjJ2gD/IFpIYYBSDTooL/TtfbjNY/1XZ3qetFULFGJituNHGLUfRR4uuH2In9Dof//Jo8S+XbXr/wuBKO34bSx+8J4jWICTy5kgC9Sp7tXWs2JQFyGlQJ4BgRcwOcLTV+Z8CWSIHiZazE5ayPhr8SHhF3oasrWyDJeNE5fLzFB+5VB7gHa8DJWxJKbSu8cQVz5oZFZTSbLTjUoxuEYjxZuN4ewv+RqF1SowClsTz4kFai+nZRjclWY1vD7lvc3LAwXe5gHlbH939Mhf/+tiE/P/+eGd8IuaU/6cgn7sD4l1OHfgHGk3iE0TtxNc0yT9odZDhbpPi1fGxOt+LM60OQSU89meNWjuG/ZT0Rub7tWZ0pSq+RsYJ3gVnIo1uAeoAu9Z88ds4jadQS9qoWv7+PxwzC+pdl/YXZ8EWMV+LJVAWjW7AASnBmq17Faa4mlHG+3Zow5WNRDowW+GBH51lSscrB+1cWiK6dxR6KKFJBuBhrOYKBqYLz1Si7vngLYaHLGtiAGwqiFw9K0/BmfF7hzJ31/C4cUWH/moHed6WqRrvNZFJX+yZWRMcKCT49TWvn9nMx3EcBFOhq/08tmd6W9Ln3Fz/RXb8U4Af6IB7pxwYyJVHZtb0in7Dq9mfhXoooyebf57KuB7apfIr8bVyjGLZNYu4Wr9ZjBsQelclK1hhCoB/NgnjSkiG1X0iQKqBvPoo6zuDU6329lqcI0ZfAR1/66lL9IDfOWzvqyO4t9mhn2j2fzI9aRd8ghbTi5piwMkgu40698aWKpEn+w5xcrwg2ctCVet1sCEn3H+TB9H/kBaxEJ1xiOL4VIscF4I302VBLhwEeAOHMHpoMNolRh7GA0Pz/cZKZQL2YARbE7vFcV49HjA6IbHk40nqUIivDyzVvInNQlplbh0gq/xJSgrWMGHuHzu1NcAAAA"
+    },
+    {
+      "group": "piedestal",
+      "reference": "PILV301OCMA",
+      "label": "Piédestal autoportant · ColorMateria",
+      "priceHT": 1430,
+      "thumbnail": "data:image/webp;base64,UklGRjYDAABXRUJQVlA4ICoDAACwEwCdASphAE8APlUkj0WjoaEUmZ3AOAVEs4igAjTTwCnjWWXfpOFsRf5T8o9SH40yMn+zfbd8eP+T5jPnn/ce4F/HP6H/rP6v+OXfc9DP9UDYIkyiV+34KT4GigafGR9Q7nJxP0Lm3MNjoPXqGb/AG3tfVXDselbElFOasmO4JEiDqcZaRGHfLLsR6OyLhIAsfw4HCSd9TN3D2tPp6tQUWFIy6dxAAP7/tt7ZG9+CF7833nllgT2vzkV8JLTVJMIw1RZAZhuyaeuWADcrcl3o4BZcpCiRPsmX/kFVJ4l+ZI6YKoICUajt989VPVTxg5y7ePSmT0ic7zSQgQ/2VfRFF1YerQxrBTsLyrvEhsZRSfNlXcXNZE/UsZ+T16iVJnJsakwK6v6JJ/0wsHGgbooBRRXTzh43h+D1rnbGR9PxmAnNZAeu755KotcpkwMUdBpnGJCfXoMuM6wbnPfBl85iJo4Wojv5N4NZpG/MnmlfLCWb1/xi+KOuu1IP7VeD7NgaaoaiM5vA36kbizzXGBCTqtQnV+80SXhIltS0G2a9XYq7B71FWz2IOO5f1wyM/oqSiExVXC+sD2uD1p6IitNNnd45qpaIIJJ3E7+gXkUaAc0lErCJYIAhEgw0O0QRvze/Wv33k6sI/aqpcG8Rpdn3hly2rf335DvxPd57NcO9nkxuPFfWL9uqpwD734G1sf2JrCJQLlQzpIo2h98jfZMz/3XLGZIPLfJ8RM5IPObbJ6PAVgUNvMoO10rws/YK47QG+53ccYk+r7rbftdVwIiuYWUFywYya4pZntd+fCxawVyIXA3it/urbHvDnldt45tBqEwnsCeozfSKnSZc/zvIOFn1L2IgEYnxR1uNv/CEtfaIOaXhPV39wjnHxBgIMR93F/7yQ8SKiSKpXBzh/EH5KFXm8RMSoAu9VTs78WaUIw4sVqo+I6zDzl3ENCPEkDhsgYUoKSqXp3/l7kkJSyj/ElfZ4xf9hTchjiCX2qAIm6bXTz5qH02d3URThNm7tb3Q3kvD8hxnX0hCuFKQjzOZlrx0HwW+ECt+DJVoWl6ByJNHqz68ZkAAAAA=",
+      "requiredInput": "RAL / NCS"
+    },
+    {
+      "group": "piedestal",
+      "reference": "PILV301ORB",
+      "label": "Piédestal autoportant · chêne",
+      "priceHT": 1980,
+      "thumbnail": "data:image/webp;base64,UklGRrICAABXRUJQVlA4IKYCAADQEgCdASp4AE8APlUmkEYjoiGhKBGq8HAKiWcA1sGgJZdp4k8l/yv4zfAZ/b/o7+wHvg+hv+T7gn8Z/oH+46UD2Lf1JL0/gQY2AMle+ViTaQZRIwafmKEnqxUIAcscl4p9okGf3vHtTV7S8e7bJ6WGvv+4Y89b3HOWktTV1fRIVutfJKJAEQx/QlwQVrYNriCaxVFUMv20jiszUz8dGoAA/v+kkLgd30SF0lN91thKYfoB/W5Kpx3TEMUuFQpdgdlX00KUkJKYx8NciYTG1g5dpJ8cw0cQX8S/v1/Gs/3GC7TuTWRTFZAeZ+DRXiC4AlW+aFPLN+ZE6HN4PK4uncrkbSke+tzNgRm5ifBkzQ0nIZWOfj9N/v/XPaWbEczxYSoGl6xs4B/1z2Sl1x8ddwtPP4mW44fDX4ejbuMXlM0iAkbrB/SezC2j8Yh+TRSRN+AXa0uwv51OR6Thl3qG7H26XSlf8YvijNhq15ta7zOUq82Tta5T0yVZg5a2SsjBosJlBxuLNl7ZwFNJfAz8Tid+pnwrnJ9enEnBNdfwE5QbU/FMG9DiByDuZcxMJkPyL1r+abBiw/hD+o9QYXy9MZp4JbFYNDsmpMmpMmJxFyJDWopy3OdMMIylZjiH3ghqBMH4rdYg/GVFRNwoShJVM8mEedYJoYRq1iCBbFoVq3pUICs6rVyS36DguQf25tCFIIzHpp2aSl0Bhv6sJUBbUs3c5Tl5loGKcLPX8EngNGgNJ3+YpzUFbmuCDXlGXGWuh47P/0M2Hrjub3L5QCDeQTT/FKTsxF/z9W8jYE3qiYe3U+25TAWalO9gUQsgxoMapBQrejYHS5x1UBO/LbeJxMIu14pxl9OerWRDoXG73vw2gexCQXUCTFk893+b9ATuxGT1DuAAAAA="
+    },
+    {
+      "group": "piedestal",
+      "reference": "PILV301UWM",
+      "label": "Piédestal adossé au mur · blanc mat",
+      "priceHT": 935,
+      "thumbnail": "data:image/webp;base64,UklGRq4EAABXRUJQVlA4IKIEAADQGQCdASpyAE8APlUkkEUjoiGVmt2IOAVEtIigAjX9xz2z/5HlW5PdGH+f4QdqX/F72Nxv+h/6C2ZY/P9z9oHxTf2v5h/7D2xfPH+4/u/wB/yb+gf67+u+0B7JfQe/Uo5zW4Uzjl9liUS+z2guEQrbExaZQZEtMwQpOMeeSmPVoA95/Hcf2kv8b/K7lKx3M9Sw3+XtLpny2m63uRI1cJpsBBxAVnngCkvVL1rj6kWyChjhvJnHDzdWj7oE5WZI0WjaESZIqALTaoGIuYS174oUDlciRUzwAAD+93CIVbdIjdIovM1hWuPoiRLca5hjgkNsyGtoMKhPTzagzapUyddVOP7mDzDBqVZQwQRfmnMNwvdNEFqbZA4l6qg4yvmP5mEs2BEBv+nOnLChJFo+l8PIBbf6oJWeA4pqlD9rMcGC2NYFH19KE2xjur9OiP3rUo265cJvUbvGKG6FPRDqPxhJ1cT7ViM+KSEClGu6X5hCJwJNdHfT+5HYuJkUOTvtTFvDlGAE7mC22Ld+mmBMFhjn7x74qjsknGHMTQqb0HeO/+3/GUKgUn/fHgu8kFFdPNsVBEmrpg9FkzDlZqfY3jFuMa52K+Ice/Nud3Iw/P8c0sDw0SCSTNxVrxM1bXQ5Hg6QQZkWv31l538X9cI83nADlNwqFzlQfjkkB6yMkS9vsjjBkW8ONUYu+ZKob4+g/clRpH9a//lxhuIEXBRlHJKV8Qi8Zz+vlmO8g2UxFB43e2N7EVRufMYYQMEWXtRVtPMWByqvZN38xgeCa78s2XoVob9yrYwxPnteey6dOtF4+ERX/sFbomeHc/6Gwd/yO/q5Cph4cuh3OsRwcx2jGTyEES9NrrdKEBsQ4/V7Gt1RJeTagjic1Sy+0bcHlXE9HBJqR10zZ/xXLsTFTH32bjPcC5VVQ3H2bD//118hx47QVVLXNggz/EuiNHqpkzxKgGPUk1T+/5LRc9mAH+qYez5JRqX+UgulmiVF1bxBTTj8ZVV393qG5s8F/Fe4QpQ4nBn1O/g1NO61/FFmPJq3VHux7Moy736+MYfMpoG2gbwzh07AkNPye89tNlI2XMC3vduMtNHEg9jteZx2mMLgH8KEdeDk51UUuMy8bm0n8+fVr1FsxjYyLBa1cF7Frk8yXOcMfLica8oH5MR2eJvutlzwbB2zJ+JKaC0lL8AdnuDjaAdrq5U/eXx48iZf8f8j7hOSGkEv7rQWfFTfM+Vs02MZg7ku4Qk3Js6/MRrF01dOZUJuW4hxyiBdp7rbx9IwAyIqGPVoGDAqAP0N2BbOP+tnJIZ9na1fmsXlCEAaqoPhTCuIPc66JqfeNvgS+RsfkPmsBpVX0iadW5Y22sZVQa2vmo08iFKonIQEfa56G41oVjMHlex+ZZEzgg4WSFKvnWzW72wZ7IfDqJKi6SxdoZy3/vDlAxsHL6IEuF1DI/9H7NbmRQlnH3qmOhhp8doOxahATg0vzjdBjhKlACevDXsW5m809ukRR5Rp7FTlWS/M4gFVevuCtpTBWRFqb37WS3oTfJn1q4FDb9vXwcZbWJa9wqh+/9Mcn3ndgIMkQmjNAAAA"
+    },
+    {
+      "group": "piedestal",
+      "reference": "PILV301UCMA",
+      "label": "Piédestal adossé au mur · ColorMateria",
+      "priceHT": 1430,
+      "thumbnail": "data:image/webp;base64,UklGRkQDAABXRUJQVlA4IDgDAABQEwCdASphAE8APlUokEYjoqGhI7QMIHAKiWcAI8AX0O/bKnB9MKP7QPkSzs/OX+29wD+V/0f/Resz5wHsV/rMUgAWS8pXIPpDZXGayxg/mMW0mEtJf2VxgQRx2hapwFZ0Z6KBmxJcdDmBoYE15KJwBNccfYWip/TsOzj5FTjXgIyZ8ulfzZeF5DuXPwAqfSu+LSGasMtrJxEFFIrtM7dgiVbAAP7/Eg5udv2bRuj87XZFxcnubhexl+HtarhOGzrlKiGcLs1wArdER7LkjbpRhz81wdFCUsXMSQIH08NGs0UuG7VXJY0mVupcNR/t0Li7VSov3x6ctr62hIzXw+0H3/uQmDRp1dwGeKoZiKckxlKsNwjFfGx9BgNwztJ+ut5bem3fm5S4DVLrb5faH1mQhoXU/Q3qrhGZj/4snjLt58fCHBJGZ8xFjv9lrdC0nvsPWHoUZSJ3z3CPjEbs8242ZQvKz9e8BQAr0vv5WL1o0Et2z68f5szU1Mf5lpuNOtAb/rfgvDeBlvihanB1mvH49R8acEcdcD5eL/ccWZB323ux2/pkWppOHO4FmZXjwwFNvuQ05DFpGRSK9y4D4qrhfW02auF+uIH4pXMHGx8biopgD+5iAIHwPkYtxG4ENkVzK/mNs7+P5l97Fxd5pP3oXCb9bd9I6nJh3aBOYZf5AEmAO2uflC2umdPMAYPiSn2yHW/S6NcnslqPIGiwS3JPu7k5N1f7UTy6OeTKh/HPEZRN5wwp/ZNYMS9zynIe9crWvFOEPtv80c/VmrmiDvFRNawkI9hVBLwVfl01SrCvpG3mvJldsQSjsFu2vz2UO/ZkP5vEJ+S61/BRbq8fOAKb1NbBqpj9xbWx/5na9vPtbytCZnXiCw6iWsxEY+avh/uHjVbdKALDfPFH8VgV8cs3us+7r9p5/l6LTwCt1UPM9anrtAqBlvnZ0pdUbhcgJkey6eXfWFUmT3UrZ3vGGZjGTfJ2W6+Xvo4tTCCLruVYadtbuwA3yYrhvBIjwnuQLQJq9hyTcbcWP+2mZvsytYJUeQJLeP3tt7ZNDTzrb0JT9Hhf8dExbsA+qh1zRiytCkLfce1JVzAAAA==",
+      "requiredInput": "RAL / NCS"
+    },
+    {
+      "group": "piedestal",
+      "reference": "PILV301URB",
+      "label": "Piédestal adossé au mur · chêne",
+      "priceHT": 1980,
+      "thumbnail": "data:image/webp;base64,UklGRuQCAABXRUJQVlA4INgCAAAwEwCdASp4AE8APlUmj0UjoiEU2gYAOAVEs4ZYALYA01SgJZGp4viZKKtFkzXyc/PP+39wL9Uf916mfUH/qgfZ6pNLFZiDEC62RIg4FgJQChh2yi1ZT8AEJdQTLylPpbs4lOTo5NNl9Fyu11TdsxVlRM5G3Gy80jeuRttbBe/IroAs8hZc7M1GzSC0Wk71gE9Hb2dSzYWldnowLthsQJ+qmgAA/v1WwvPTrPhvPh4+u/7f+hYKXN/n3ulzia67+/3REuPGA2d/hoLsspJWEmqEqRogejCJI4CpQ8wPAIn7/GdjQcAaU7yO8XApyin/IoZHekl8HESrqL9r8UK/gertIZj+/uF53gTU7OjmZ8B4f/sgx7P+ntI0FQZvjvYuEB0mBN6m21rpwTgXLf39qc/viDcy187zgwGovEy69ff9v19hG7Pu85sxkT/4TZ8AMsabOViooEIp5mb9z/spU6cfDH2UDIvtWrB44cq28/aArdWzro56DHu7ZYv/eur+kIjMP5/iL1VN3gY1mJtWyb4SgOkvBeIABcmp6ejFeZOBHNeI6EWlF1n0wgn8/nyCguH4xq99cGfwDa+JxK/IBzaCeovqlYUJNc7fhFwo3GcwWehXNN7A3BBgkKCLYwVivOxc0r8GeoML4s1OfbgYpovgT+rrUALoG6AIowtswkQeB6Dt0IBgrS7UnRrFgzRNwgLMLLzciTGaQmqdkhNY66oaNp/p5ptX3IzdtKbeQYLPSepj6sVOMWyf5KiOtDyt3Munl0IZ3QMJYso3hmQ9xGVYyXCmIWB8SHeUkqJuoaraKMCe64iYRjfZTPISD7YpU12HnoDxqga3Z2Zz4/zxVAgOU6WejFIkt/yL64DfSjLmF1DcpgYbEdI5Asm93Tm2O+bsjskWfurhaWf//DJ3W6d0/i0emzw6VdUEqe+GiT5EClutkBBN3T0B+vZ9rbjWV7HBClq7jYAAAA=="
+    },
+    {
+      "group": "accessoire",
+      "reference": "ACLV40102CA",
+      "label": "Étagère Duna · marbre de Carrare",
+      "priceHT": 385,
+      "thumbnail": "data:image/webp;base64,UklGRlwCAABXRUJQVlA4IFACAACwDwCdASqHACgAPlUokUajoqGhI5qpqHAKiWkA1Bj2Uwlmz3j6+Uf9z/aPgC/if88/0nXJ9BX9ehj2sutpK7KNGVh+12ZkpaHIa0CiSOb5oYpHmhJhLqYs3RsxO8zkd9Ll41Bsb1Vp+pxihSNiVptzXu7NIGnOP17MIZZfJv5ifEaa7jKWUAD+/uwQ/ye1JY78Vj4LVdA9BqaDBX5Kfq7fcWdfmWXzsX1RtaiM/oA0OrEhrXOAsQtT8q056rc7zGzQHSoiCgjfligVbyYxDYfSxLW8BoMKQdyBsnOatfmagZQMKQKyyE00PWo+3F6VvSvNnTg0R19gdy3VgCKmjs+bHOhy8K31ZuSk4wcryYYYnvJddkCA0ZR2N4d1W9aaKLv1L+v9yzuGj5v0//74WI6f17iR7Fftm3fJGfx3BpAeQjlc0EI0Yv4ZlL/kivXpZteeZfd6Q62SWsPrGEc/sOhIqYis0DOlHS8UrYRY+i0K8nwRQ24Mfnb3Vd0EaG38dMKl3NeCS2VhEFIPpvQhAPljM5CPR+aE3aRUSYYIbVb7zIFElV7suwrDSUENS68s5engKY9mX87u+82Bwhn20rrPDAC435k8kmc9oa8gnIiYjw1IW140NsLc5i9a8x3lrgBlYRPIGJRgEYxqcUIbHQpAn4nmXbuBvydVf313EnohyLy6XFbK0nupWXzbhZHItjZjGwimfVP7EYCbBu8/75rQpt1BurfUnP2F/J0FMEuJ4tn3LHlqek5208COKNX7lHitQM87zKMXF+x/oAAAAAAA",
+      "requiresPedestalAnyOf": [
+        "PILV301OWM",
+        "PILV301OCMA",
+        "PILV301ORB",
+        "PILV301UWM",
+        "PILV301UCMA",
+        "PILV301URB"
+      ],
+      "exclusiveGroup": "étagère"
+    },
+    {
+      "group": "accessoire",
+      "reference": "ACLV40102MA",
+      "label": "Étagère Duna · marbre Marquina",
+      "priceHT": 385,
+      "thumbnail": "data:image/webp;base64,UklGRsICAABXRUJQVlA4ILYCAADwEACdASqHACgAPlUmkEWjoiGRzVYoOAVEtIBqSiHc1RMJv8jblZmn/K/onoM+XP9x/dfgC/j39B/0/Xj9BX9eiptcvYKiK6avY0vtOL+XClYGC/sw+eLHxlp7otS6umXnoMOCZnKGk4gSghN3VG5r2iNiTTNqyi2jZXkZf9e/JHezj954lQ/y8LJ0jFPrNYAA/vu4POy820sKUeFj1t79RJ2mPz9jGf6yx1Y4DyEGMLuyVZUSugDZLJWIhl8MwhJvaByMHFx4+jI/ZXd0t0gxTG+nw7UTsp/JvwLw/fkUdZZLtppq1gwkV1kHjI2DtecOw5Y9yB0eHvqIAVIRY1yEeafyIFAbkIY0El7ZOPnWGMI/MT6QTBiP+hRl8Na4iUpfA5zWWDq/k4+eJdBtYn40xyVgLwP6sZ56FV+Ta7t5xTMH4nOEj1x5Xuhu10ZiNtGJO3of0IgwPcN80rbP98LEdOKsJixCptifzdj3PwaQQqk5pFk54g41ITU2iZ2UbHFXmA7pcnxr/MO1lSu2kR7A0NjqF49br9J5GMFk3+qmbtwSCZInM86J3OBEp/81g2veZocLQaoEreGRGMKT/rDUD/4XhHsOns16zvap8Pfwrp1rfrfY/qQFYgDIaCJ5vBUVmgf62khveOrwi69ZskAG/4iv86+jJQ04diBiskbTdr8SDhG9PTOw5jNvr2RIG6tdarQGO284iXh1kaqptoMVqu33aSov4O6ER2aZUYwH435+jyVrkwo3KCgHrZa4f+81KKEYLzNeC4Eq0BslPe0xeCne2tNHGDq2RSqeM55psIuqDxsI+I7VrmSe1G6lufh6uuBh1Hry86oB9GEi6+NZXjqt8ySzFJGjhDpxiPkGYDa+9vOL6sxd7SI78GgRF+GGKvuMPCyGIAn+JBQZ66jGfjzAAAAA",
+      "requiresPedestalAnyOf": [
+        "PILV301OWM",
+        "PILV301OCMA",
+        "PILV301ORB",
+        "PILV301UWM",
+        "PILV301UCMA",
+        "PILV301URB"
+      ],
+      "exclusiveGroup": "étagère"
+    },
+    {
+      "group": "accessoire",
+      "reference": "ACLV40102PG",
+      "label": "Étagère Duna · pierre Pietra Grey",
+      "priceHT": 385,
+      "thumbnail": "data:image/webp;base64,UklGRnACAABXRUJQVlA4IGQCAADQDwCdASqHACgAPlUmkEWjoiWRzVZUWAVEtIBpsnpcwZjF/8lOFv1H87/y1/tv7d8AH8b/nf+n64HoPfr0WRAK5GVr5NklYgHh09eCjkMukN6aZBhVkbQ7YlF4r8CRnAWP7Xmr1HR4RnO5iv0NUUnumeBTN2f5+VWfMfegY/7uT7x6JGrVmEAA/v8SDhfOFrVKTxhnZ/4kip92VvNHFFYeXmnCWdv9T+sTHOlFMfQBfOhgBh2WufXmze4SZXf9UNXhIntYuesfLPW76j2zafMz7fz/Hv914ii/DxYXoskKQpPifJBShmnAkvaqwT9rGytgANG5umLWJ3iTS09ncPkXutBRv/yrkAXpAXRWWZPD5DfRV8nHztvPyqgi5oM97LOp9Ptq4XNT4p1axTcWf/E4W4euPK9z1tSho5xGmhV9r/QhAS7Mxcp7O/+8TwdOF4ScY/7+c/0Gb4rwaQIqkrQgatyF51y+Ybgx3iCX1/GXry1z7wtai1lBgh6cXO2lJmZ32oN/41BceG9Z1YpJ8EabEadu/bnyB4rf/K1m2AnFoA+KU1lp3exkprwFnx++0zUHQ+smSSeQ8wP8TqR1UJ8X/EZdRISXLBfMhbZOa8Sj7Ff43zS04REkT0TGY2Mm/7pdP/vBdx0vFtZuMn+W6lFAlocaYtkbvYx1jMVqNm1ZzpU57kzDqPZeHOgeZl9tu2Wc/g6oS+dJbcw2Qt6F9c3LzjyodKJ+hmo5WnIdYMx0FFu9xQw2NFZoycMjhmSLkwXyH5k40KyJNxUorcObPLVlpiu/rCwCA+c9XBRghXXYAAAAAAA=",
+      "requiresPedestalAnyOf": [
+        "PILV301OWM",
+        "PILV301OCMA",
+        "PILV301ORB",
+        "PILV301UWM",
+        "PILV301UCMA",
+        "PILV301URB"
+      ],
+      "exclusiveGroup": "étagère"
+    },
+    {
+      "group": "accessoire",
+      "reference": "ACLV40101AN",
+      "label": "Porte-serviettes Duna · anthracite",
+      "priceHT": 165,
+      "thumbnail": "data:image/webp;base64,UklGRhgCAABXRUJQVlA4IAwCAABQDgCdASqIACsAPlUokEWjoqGRxig4BUS0gGnSVUcy5pH/lNIAxz3+w+4D2xfL3+j9wD+VfzH/Z/1/8cuQM/T00MCgoMuhETo9DoKGtNsbLi5qYph0QHdNWZ5/9LHhzm98Ue8bpQhjsk0VVzg6q+JxKKAiwNI8DVexxgAA/v0n3JTx/BXRLEt0svNrN2n4Qp7smAzyV7H/dAHWV/0xuvbemmaP6Es3IVZwOuGq38qn/w+cXJ/eBUybaAr5yJr/yzBChWa6hT2+35Dv6+//y3/7MxANi6nf6z1/ORegTnF37BAlPHGYYXtlQvrzmCaxzB7iF53Rqk48jfiPLmJT0Hb3u6Eh7/cA5tRbY9PxectD9B6RJikgPxvq3nTYrjN4/0J+FtKXGe/DQ1FRqsrBLsGd8JdNRscJQl7bl3yxfSTPQV4P2+fcvQLrxvqB+DCRNUBgtWe1P3/oAYVPV7hzWmld7DW4m9tvG50q8TP+vopG6AXhWORKZv9jI1vSpIJ53KVpmvIO6I8vEOd/nlrUP+/tMYuP92AHoS25KAG+9pFbpQrUWt/fWxzLYngM/t2LjcuZtTcc7dJIpsSjg+q7KUdHsInmt18wNf75E/1sOWyvCMhYCTpESEcFl3GJ0DKGwEP63giEuSJFePA0Jmi/1ZLbNc01r9Za3XzOT9EIzDTs5CSjrL4K/EQ1wYQAAA==",
+      "requiresPedestalAnyOf": [
+        "PILV301OWM",
+        "PILV301OCMA",
+        "PILV301ORB",
+        "PILV301UWM",
+        "PILV301UCMA",
+        "PILV301URB"
+      ],
+      "exclusiveGroup": "porte-serviettes"
+    },
+    {
+      "group": "accessoire",
+      "reference": "ACLV40101GR",
+      "label": "Porte-serviettes Duna · gris",
+      "priceHT": 275,
+      "thumbnail": "data:image/webp;base64,UklGRgoCAABXRUJQVlA4IP4BAADwDACdASqIACsAPlUokUYjoqGhI4pQcAqJaQDTopzfqBjwJpPogGPBf1/lK+U/9z/UPgA/j383/2fAGfp6RC1S4wibJNU13Qtvof4X/b4f0QHdOOHf/i7MIjj3yoihzLAlolFnw8dJG3iXT5DQeJ1QAP781CvEV/wV0Px9tfWsf2j8yS+YFx/omPZhbuV/6EOxrrcKeQJ++AbBi9bqDEAxodVaTw+UyesDw01fzPYzuazVd6DnWVGNsqp0xFkQ/8fz9/5wfJf/qV2a1BbP9ZK/Km+VPnF390yMx/Ohb/zLvwNEjDl7Yo8wqV3RugL9jMHLmd0z228cGwXvwf+3N36ieOKGDfnJ2/QpCyJGoJUUnLS497sjCw3eRuuegI6Qezr0b23puyw5TllHdS8pPkdVbw2wW1GE8Z+7j00hp78MCXPgwgn5roqHrn7EKV+F60HPnDNjEyc7IfCAW56Il1Yypa5lPyY0x/EDhhBp6k4PeAV/vwZWXI+MalhcEXp74dpiaADWGj/rO8rAwluX0R4teTkGQEO7sQ+WEojMOn/b10tn1w0kzrUhr/WDWMy535cvw4t6+U7gaxbHf+UwzcTNufhyfHFMP8+iS2JMoNWvDYgOZl6JeqjAQxSiy1UiKK8C4aCfrX6y1uwXTIyNjvQIx6m8EFb9UaskUS+iQAA=",
+      "requiresPedestalAnyOf": [
+        "PILV301OWM",
+        "PILV301OCMA",
+        "PILV301ORB",
+        "PILV301UWM",
+        "PILV301UCMA",
+        "PILV301URB"
+      ],
+      "exclusiveGroup": "porte-serviettes"
+    },
+    {
+      "group": "accessoire",
+      "reference": "ACLV40101VS",
+      "label": "Porte-serviettes Duna · vert sauge",
+      "priceHT": 275,
+      "thumbnail": "data:image/webp;base64,UklGRhYCAABXRUJQVlA4IAoCAAAwDgCdASqIACsAPlUokEWjoqGRxdQ4BUS0gGl4VXtQ+umaR6Ifjp/935TfmL/Ve4B/J/5p/tP7H+N3IGfp6XEBQUGXFS9pb4bmgFx1d3xZnVya5OiA7pqzPP/pY8Oc3vij3jdKEMdeeXoO/oiFUTzIZwotkyvCLbVskAD+/SfclPH8Fcl6Cb0t+y8WHJIvW65COfmEzr/1Ab08b+PkFX3ujB3ojLPa8AwpIwvv2T1KVkmg3qXzd0MV3hIfSrGEcefdZeTh+v94Xlv/2Z6I8qkP/1mv+lj9PRUUd0epNsdswZvXPMP4caGJ3559y0J5e0tQ9w7nvaG904sCDAIMJkX/9vlpuWnnGFCkHv+hF8Vzhm2HyT7n9bGpAj1nE/C2svvoMCa0HykVAk7Xar68gHMLur6473YyFVow0AYgj6dluyFmzjfUD8GHPdehKC690/x9k9aX+h7/NaadnvCbBUku8iN4loj0d9F4kinmA+eE0irv+Z0U+Qg7bTvEEUhJ3Qj0oaGX78fWMDS2WGVNnX/3YgngmqInAe+EiSrtLiBI1vnavWtR2kftpqAVMKDNEHt0ja9n5zW5PXBvuMBegTX+4Pf+3K/8JCoLeCaZ3QbINnU1lGu/mBTFVPH+pbitzoCGfdJRlHxC2xnNMjRXgXDQT9a/WHdcTaBeBCMwy2pUMB1apY33CPnSAAA=",
+      "requiresPedestalAnyOf": [
+        "PILV301OWM",
+        "PILV301OCMA",
+        "PILV301ORB",
+        "PILV301UWM",
+        "PILV301UCMA",
+        "PILV301URB"
+      ],
+      "exclusiveGroup": "porte-serviettes"
+    },
+    {
+      "group": "accessoire",
+      "reference": "ACLV40101AZ",
+      "label": "Porte-serviettes Duna · bleu acier",
+      "priceHT": 275,
+      "thumbnail": "data:image/webp;base64,UklGRkACAABXRUJQVlA4IDQCAABwDgCdASqIACsAPlUokEWjoqGRxig4BUSzgGn5ossZ9iH1tTSPRAMcu/t/KP8wf6b3AP5N/M/9t/Yfxu5Az9RjQwKCgy6EROj0Ogoa02xsuLmpgLNr4A2OxN//c9ahtPoeKCFZuEwJeJ33lUA8bkGn3ReTApEbopYND8AAAP79J9yU8fwV0TCJhPnTq0QlkXimpRSoy6Pdv+6Bmsr/oPeSKVJsWvr4SFhCZjhf48HBN5Ze3eMByR4skgPsQHmW39Td95r/c/CBvYGBFHBQFUdUDWa/AGioGJi3CFabLw5v1/t9sX/+zOOLokaH+s//zkXoE6Bd+vr0JlPtrw6d5E/DhP/lfVPulXfXcGdmZQc96qPumedaL+OsoZ//t61NUx6SE4EQN34EhO9RV5LjkBOu07Ba7aG/+6fH1T22OP8jy9RNrSaOWXjDcBruPOoHhfy2aVN40ZVH/hei1zd3tcC7HgwkSEKW/RXop928A8pVzJdFs5X3h/ZzVOqzwG5CO1PMPY+r0sJ9/zweP1h/zNnHxb2q5O2/soEIHzYUcHx3Xj6xgc/Mt5JM6/+7AbSuP+EMb667EaIdSyuqOA7njKrmeP+2moBSPjs29c0VkwGgzdLc15wOdk/wzYy6ke/5pX/rUBC9xKTwI2FbdbDXDkb/WJ8PoHxwMZ268bOMtaNWsGpjTYb0aBUHAxv9kXeK4lk3P/Et1lE8yvELQT9a/We1Sp1aHhjXE8mHZeuJBnA/oTMbAAA=",
+      "requiresPedestalAnyOf": [
+        "PILV301OWM",
+        "PILV301OCMA",
+        "PILV301ORB",
+        "PILV301UWM",
+        "PILV301UCMA",
+        "PILV301URB"
+      ],
+      "exclusiveGroup": "porte-serviettes"
+    },
+    {
+      "group": "accessoire",
+      "reference": "ACLV40101TE",
+      "label": "Porte-serviettes Duna · terracotta",
+      "priceHT": 275,
+      "thumbnail": "data:image/webp;base64,UklGRkoCAABXRUJQVlA4ID4CAACQDgCdASqIACsAPlUij0WjoaEVWq3EOAVEs4CDAM/foBSOMqBjxJo3ohuO8/znk4/Gv7T/vv7R8AH8o/m3+1/rXCGfp6gzpPVLyYwMNotGAuSpGucHZZZDhs72P/YPiknfzngBAJM9YC0q5DrmuC+IMhmLDf7fpwjx9daYQAD+/WjFWd3+CuN0WJ16DUdJ5f8PsL5Ngwt//P89HP8TvfVBaApqRVYq2gf+5yw0IoLzcLzC4uQDtPYGAOzG1LOuuZu4Z3XYlFVj1JBRyWExCTAh2gD9+GDjwG2jtl9G/r6VoKjCOIXYX/EtQvYhmj9d8AX9oeSSK9/9mhEs8YW/9qQfd9+9qzi7+9oozd83Wv8U7eHB4jSzsr5WhrruChyO13Nob3TckzzZghJhi/9vzprMf7H4pr1BP4EkAVDE5RJA7YgDUnBYe13LZ0MAEd2FAofGZkkjRvUQU6jQ481geGcB/VuE8VULo+nbrhXZLac9q/BhidNf5l1Lx7C50wtphsbjikp/3hefbBzl8sBCMwtLx3juR//hTMryHMtBH7/mSIrofEbQBxcUnmdrx9QuQDpAGKw4f91/kDlg0X9LIULFKk80N/AX1wYPkg9j+3T/7xlh1RMJjARTpy+VODLzg6PQX35yoq4lrWE/8pyl12RZDqYERwzeipxMDN1lvbwz1OsTeHNImZzqmCk694TVwpNZDU0ulgcG8mRoh8pNu3aOVtBQU5nzVujH1VGcMUzx43pmH1br3BmfkwVuwQAA",
+      "requiresPedestalAnyOf": [
+        "PILV301OWM",
+        "PILV301OCMA",
+        "PILV301ORB",
+        "PILV301UWM",
+        "PILV301UCMA",
+        "PILV301URB"
+      ],
+      "exclusiveGroup": "porte-serviettes"
+    },
+    {
+      "group": "accessoire",
+      "reference": "SOLIDMEC",
+      "label": "Perçage pour robinet",
+      "priceHT": 73,
+      "thumbnail": "data:image/webp;base64,UklGRqgBAABXRUJQVlA4IJwBAABwCwCdASo8ADQAPlUij0UjoaEXCk1UOAVEtIAFgBfAcEvz7s4b0F7An6ieir1Gf6gEQRJls1YZgZ4L7y9zKw9rJUmW50vVHn4ln06CNs+Gx3zcFsz+YZ7lvav8dfnMyq5/pifAAP7+7BFpt9szIxKsby3OizQsQ85oXt1/8LwzWbmjRXK8PAIYRN+l5esf1R9SAwvapaCQybtr4DsKFCb/z5Q+NlHbNnPCqww2LnPZ7nt9L9o77JSDk/986OkB/wQXpO7PiXxePH9UtgkkTGJson7x7Qz968VotZcxmxr3QchrmC8Zf9ZQ57IR7WmzhAKLf8MShCdUMDA1JRff/kG6eRKiq/Dy3/sbfsEdCuU7H7DBYxlqOh/ozX3oVYbUEdvuuT6m50NCH/NhvwhTriUr/GIpK9yykt2xrn55sEGJ/5fq7pi2Hgwuv7ZBZQ+4q04f/dYPHYxgCeCicDcHQzBDmboIWHcJV08eOy5jtjMWMQGGiJ1Va8UP441I0f+OJxqH/kOjWgAzINolHA0Pr7xlZK4XifzekOW8XAAA",
+      "requiresPedestalAnyOf": [
+        "PILV301OWM",
+        "PILV301OCMA",
+        "PILV301ORB",
+        "PILV301UWM",
+        "PILV301UCMA",
+        "PILV301URB"
+      ]
+    },
+    {
+      "group": "accessoire",
+      "reference": "ACCLV018",
+      "label": "Siphon vertical 1¼″",
+      "priceHT": 17,
+      "thumbnail": "data:image/webp;base64,UklGRk4BAABXRUJQVlA4IEIBAABwCQCdASorADYAPlUmkkWjoiGUDVRwOAVEtIAJxAeUB6V+e35f/y/uAfxj+i/63gGP1NJSUDCykBuqPdlbMgz6jSY0lMQxoF+W0S4VtAoh0MiIzQAA/vyAurO7/BX3NGv1/+mPRA/6JKnDUzAaz9punvP0WTefC25gz6t2KgLBGeFkUMZ1ak1gVhAn5y7r+sQuW+c14Rh8Vy9Fx4Tp5DTJ5p+Y0dwnf9YLBc1ox/G0H3+GT/ezxqs+Vv4NJhSE5VdaWXOvfKSPoALeAAVIsr6ucQXN0P+89ntRo3MBmbRJfCa1iahWr5vmrEgs8CFo6Mr2pH/qu07Jks35/58C3Oo2b//PnXv+g0Gf2WwPJPCM39UNCoV/MiI9Bn9rUa/Lfn6XLq6jLrfxN1e/9+enP1Z67+YsOg4Vt/rDR45beWBuZkAA"
+    },
+    {
+      "group": "accessoire",
+      "reference": "ACCLV019",
+      "label": "Tube flexible 32 mm",
+      "priceHT": 9,
+      "thumbnail": "data:image/webp;base64,UklGRjQBAABXRUJQVlA4ICgBAACQCQCdASouADkAPlUkkUWjoiGVXASAOAVEtIBqK7wGKm6JzqAP8R6V+bb429gP9Q/9V1gP1A9iAvL4YWTE03ic83DpgSathUPvcsntikT4RxspbN0AAP781CvEV/wV1sbP+CXFEPwhPZ5T4kwuoiCDno0LKy8mi5RSSuxuIpOYEh/bVkeCJDt6X4X9PH98VWBx8rSztAd22s9z9XKt3n5nuPThCEqqP/5J6hWBDasF4+/XyO3YY3JYe+SKz1cYywuoVPtRfigvTsgJLK6XS9WnMzB5lJbPS2vNcVwWTIw61BEkn96kHjObcZZ4ei9ciM6uSuNg0OH4/et62lI6f4cvffTMqlcP9i++Vtwp9AlToLgk87TvV720Ji6B7o7fCgjF288KTAAAAA=="
+    },
+    {
+      "group": "accessoire",
+      "reference": "ACCLV003",
+      "label": "Siphon flexible PP",
+      "priceHT": 22,
+      "thumbnail": "data:image/webp;base64,UklGRqgBAABXRUJQVlA4IJwBAACQCgCdASo+ADUAPlUokEYjoqGhKBQJWHAKiWkA1bz0rCgf4D7gPh8zRfQHsDfq/1E/RAKTA0ivN1Hg6Ubt+yN3t+U0ym10/6ufyuPeCPAgNmIvJGqrNUvOW8OZUAAA/v0n3JTx/BXioMn9/rG//65xv/0TpRJUP3+piG/4mPfsP4jf//xL0gqHjWCgT2No87J2S1uwJzysIz+Wg8Sdm/Q0Kn7/9/CmdGv+5geeMyayqodjWGeEEQYWXctfbhLLmPZB13I3iO3vMiNoeg38vfOD1dARfzfKeUZPSDkcr+wHXgm5h3FFbqrUMTSgHfGsvBNsP/ErDFdhcY9M4rA5wOb/Y0cAFsTTUf7RisB5w4wDMpL6NH+WOOvtjknGEgMIOyk+BcTt79myd7T+FJ6iQGOmDUSbOcdrdPO0H+cj3zpapiw2ETP7bzp3vzcKf9OJRY5NRWb5tknBBUZ2gLT+tAxzRHpsSGdIcTqf/3DY9gaFr3iHskcxpTiyoEradnU5SyG8hzOHXfSmDP186HZmo3BigU5NGjJKKWv2OAAA"
+    }
+  ]
+}

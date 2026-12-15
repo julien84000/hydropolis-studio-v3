@@ -1,6 +1,46 @@
 {
-  "total": 138431,
+  "total": 140877,
   "chunks": [
+    {
+      "file": "catalog_whitebirk.json",
+      "label": "Whitebirk · Tarif public Hydropolis 2026",
+      "count": 25
+    },
+    {
+      "file": "catalog_samo_web.json",
+      "label": "Samo · Parois de douche",
+      "count": 5
+    },
+    {
+      "file": "catalog_wowdesign.json",
+      "label": "WOW Design · Juin 2026",
+      "count": 1241
+    },
+    {
+      "file": "clou/catalog-5.json",
+      "label": "Clou · Tarif public 2027 (5/5)",
+      "count": 205
+    },
+    {
+      "file": "clou/catalog-4.json",
+      "label": "Clou · Tarif public 2027 (4/5)",
+      "count": 225
+    },
+    {
+      "file": "clou/catalog-3.json",
+      "label": "Clou · Tarif public 2027 (3/5)",
+      "count": 225
+    },
+    {
+      "file": "clou/catalog-2.json",
+      "label": "Clou · Tarif public 2027 (2/5)",
+      "count": 225
+    },
+    {
+      "file": "clou/catalog-1.json",
+      "label": "Clou · Tarif public 2027 (1/5)",
+      "count": 225
+    },
     {
       "file": "catalog_41zero42.json",
       "label": "41zero42 · Janvier 2027",
@@ -55,6 +95,11 @@
       "file": "catalog_nicolazzi.json.gz",
       "label": "Nicolazzi",
       "count": 36303
+    },
+    {
+      "file": "catalog_nicolazzi_douches_379.json",
+      "label": "Nicolazzi · douche p. 379",
+      "count": 70
     },
     {
       "file": "catalog_gessi.json.gz",

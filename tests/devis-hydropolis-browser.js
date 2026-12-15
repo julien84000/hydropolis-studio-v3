@@ -52,7 +52,12 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
       const actual=await popup.locator('.sheet').allTextContents();
       assert.ok(actual[0].includes('0000012345')&&actual[0].includes('HYD-0'));
       assert.ok(actual.some(x=>x.includes('FORFAIT DE POSE')));
-      assert.ok(actual.at(-1).includes('6642,00 EUR'),'Totals must reconcile with canonical project totals: '+actual.at(-1));
+      assert.ok(actual.at(-1).includes('6636,00 EUR'),'Client total = (25 × 2 × 108 + 100 + 30) × 1.20, excluding supplier freight: '+actual.at(-1));
+      assert.ok(actual.at(-1).includes('LIVRAISON CLIENT HT'));
+      assert.doesNotMatch(actual.at(-1),/PORT FOURNISSEUR/i);
+      const finance=await page.evaluate(()=>projectFinancials());
+      assert.equal(finance.supplierShipping,5);
+      assert.equal(finance.net,5530);
       assert.ok(actual.some(x=>x.includes('Devis valable un mois.')));
       const layout=await popup.evaluate(()=>[...document.querySelectorAll('.sheet')].map(p=>({
         width:p.offsetWidth,logo:p.querySelector('.brand img')?.naturalWidth,

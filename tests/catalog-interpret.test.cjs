@@ -39,7 +39,7 @@ test('only authenticated product text is transmitted with strict schema; no proj
   const success=await post({query});
   assert.equal(success.headers.get('cache-control'),'no-store');
   assert.deepEqual(await success.json(),{source:'groq',status:'ok',filters:{tone:['Doré'],surface:['Brossé']}});
-  for(const query of ['contact@example.com','robinet 19 cm','0612345678']){
+  for(const query of ['contact@example.com','robinet 19 cm','0612345678','mitigeur pour Jean Dupont 15 rue du Moulin','carrelage 120 × 120 R10']){
    assert.deepEqual(await (await post({query})).json(),{source:'local'});
   }
   assert.equal(calls,1);
@@ -60,7 +60,8 @@ test('disabled, exhausted, timed out and malformed responses fall back safely',a
   return goodResponse();
  },async post=>{
   for(let i=0;i<3;i++)assert.deepEqual(await (await post(q)).json(),{source:'local'});
-  assert.deepEqual(await (await post({query:'mitigeur lavabo avec éclairage intégré'})).json(),{source:'groq',status:'unsupported',filters:{}});
+  assert.deepEqual(await (await post({query:'mitigeur lavabo avec éclairage intégré'})).json(),{source:'local'});
+  assert.deepEqual(await (await post(q)).json(),{source:'local'});
   for(let i=0;i<2;i++)assert.equal((await (await post(q)).json()).source,'groq');
   assert.deepEqual(await (await post(q)).json(),{source:'local'});
   assert.equal(calls,6);
@@ -74,6 +75,6 @@ test('false rejection of basic brass request does not block; unknown constraints
   const withHoles=await post({query:'je veux un mitigeur style industriel 3 trous en laiton'});
   assert.deepEqual(await withHoles.json(),{source:'local'});
   const specific=await post({query:'je veux un mitigeur style industriel en laiton avec éclairage intégré'});
-  assert.deepEqual(await specific.json(),{source:'groq',status:'unsupported',filters:{}});
+  assert.deepEqual(await specific.json(),{source:'local'});
  });
 });

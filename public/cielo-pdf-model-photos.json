@@ -1,0 +1,2267 @@
+[
+  {
+    "reference": "ITVSK",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/itvsk.webp",
+    "pdfPage": 99,
+    "printedPage": 98,
+    "match": "model-only"
+  },
+  {
+    "reference": "ITBS",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/itbs.webp",
+    "pdfPage": 100,
+    "printedPage": 99,
+    "match": "model-only"
+  },
+  {
+    "reference": "ITVAK",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/itvak.webp",
+    "pdfPage": 101,
+    "printedPage": 100,
+    "match": "model-only"
+  },
+  {
+    "reference": "ITBI",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/itbi.webp",
+    "pdfPage": 102,
+    "printedPage": 101,
+    "match": "model-only"
+  },
+  {
+    "reference": "CALAO55",
+    "collection": "I Catini",
+    "image": "/cielo-pdf-models/calao55.webp",
+    "pdfPage": 155,
+    "printedPage": 154,
+    "match": "model-only"
+  },
+  {
+    "reference": "OTVSK",
+    "collection": "Otis",
+    "image": "/cielo-pdf-models/otvsk.webp",
+    "pdfPage": 57,
+    "printedPage": 56,
+    "match": "model-only",
+    "pdfXref": 395,
+    "pdfBbox": [
+      33.35,
+      84.49,
+      209.77,
+      196.83
+    ]
+  },
+  {
+    "reference": "OTBS",
+    "collection": "Otis",
+    "image": "/cielo-pdf-models/otbs.webp",
+    "pdfPage": 58,
+    "printedPage": 57,
+    "match": "model-only",
+    "pdfXref": 399,
+    "pdfBbox": [
+      33.47,
+      84.49,
+      209.89,
+      196.83
+    ]
+  },
+  {
+    "reference": "OTVAK",
+    "collection": "Otis",
+    "image": "/cielo-pdf-models/otvak.webp",
+    "pdfPage": 59,
+    "printedPage": 58,
+    "match": "model-only",
+    "pdfXref": 403,
+    "pdfBbox": [
+      33.35,
+      84.49,
+      209.77,
+      196.83
+    ]
+  },
+  {
+    "reference": "RSE5",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/rse5.webp",
+    "pdfPage": 61,
+    "printedPage": 60,
+    "match": "model-only",
+    "pdfXref": 413,
+    "pdfBbox": [
+      45.05,
+      226.27,
+      96.73,
+      256.65
+    ]
+  },
+  {
+    "reference": "CSTR27",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/cstr27.webp",
+    "pdfPage": 61,
+    "printedPage": 60,
+    "match": "model-only",
+    "pdfXref": 411,
+    "pdfBbox": [
+      35.21,
+      436.03,
+      97.93,
+      499.35
+    ]
+  },
+  {
+    "reference": "CSB27",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/csb27.webp",
+    "pdfPage": 61,
+    "printedPage": 60,
+    "match": "model-only",
+    "pdfXref": 3773,
+    "pdfBbox": [
+      37.79,
+      517.99,
+      98.35,
+      578.55
+    ]
+  },
+  {
+    "reference": "CSR9027",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/csr9027.webp",
+    "pdfPage": 61,
+    "printedPage": 60,
+    "match": "model-only",
+    "pdfXref": 3775,
+    "pdfBbox": [
+      36.23,
+      610.81,
+      89.35,
+      663.87
+    ]
+  },
+  {
+    "reference": "ITFI",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/itfi.webp",
+    "pdfPage": 79,
+    "printedPage": 78,
+    "match": "model-only",
+    "pdfXref": 481,
+    "pdfBbox": [
+      22.67,
+      609.55,
+      71.71,
+      644.67
+    ]
+  },
+  {
+    "reference": "ITFREEP",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/itfreep.webp",
+    "pdfPage": 83,
+    "printedPage": 82,
+    "match": "model-only",
+    "pdfXref": 498,
+    "pdfBbox": [
+      36.47,
+      164.17,
+      94.81,
+      256.11
+    ]
+  },
+  {
+    "reference": "RSE4",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/rse4.webp",
+    "pdfPage": 105,
+    "printedPage": 104,
+    "match": "model-only",
+    "pdfXref": 583,
+    "pdfBbox": [
+      42.59,
+      365.59,
+      91.09,
+      408.81
+    ]
+  },
+  {
+    "reference": "BATA",
+    "collection": "Le Bacinelle",
+    "image": "/cielo-pdf-models/bata.webp",
+    "pdfPage": 156,
+    "printedPage": 155,
+    "match": "model-only",
+    "pdfXref": 3799,
+    "pdfBbox": [
+      35.93,
+      227.47,
+      100.87,
+      271.47
+    ]
+  },
+  {
+    "reference": "THSPDX",
+    "collection": "Theo",
+    "image": "/cielo-pdf-models/thspdx.webp",
+    "pdfPage": 233,
+    "printedPage": 232,
+    "match": "model-only",
+    "pdfXref": 1085,
+    "pdfBbox": [
+      32.63,
+      136.21,
+      150.37,
+      248.49
+    ]
+  },
+  {
+    "reference": "THSPSX",
+    "collection": "Theo",
+    "image": "/cielo-pdf-models/thspsx.webp",
+    "pdfPage": 233,
+    "printedPage": 232,
+    "match": "model-only",
+    "pdfXref": 1086,
+    "pdfBbox": [
+      32.63,
+      257.23,
+      150.37,
+      369.69
+    ]
+  },
+  {
+    "reference": "THSPR",
+    "collection": "Theo",
+    "image": "/cielo-pdf-models/thspr.webp",
+    "pdfPage": 233,
+    "printedPage": 232,
+    "match": "model-only",
+    "pdfXref": 1083,
+    "pdfBbox": [
+      32.57,
+      378.37,
+      150.25,
+      490.77
+    ]
+  },
+  {
+    "reference": "CALAT45",
+    "collection": "I Catini",
+    "image": "/cielo-pdf-models/calat45.webp",
+    "pdfPage": 281,
+    "printedPage": 280,
+    "match": "model-only",
+    "pdfXref": 1338,
+    "pdfBbox": [
+      33.29,
+      169.69,
+      105.91,
+      212.37
+    ]
+  },
+  {
+    "reference": "CALAO65",
+    "collection": "I Catini",
+    "image": "/cielo-pdf-models/calao65.webp",
+    "pdfPage": 281,
+    "printedPage": 280,
+    "match": "model-only",
+    "pdfXref": 1340,
+    "pdfBbox": [
+      33.29,
+      441.73,
+      105.91,
+      484.35
+    ]
+  },
+  {
+    "reference": "CAVSK",
+    "collection": "I Catini",
+    "image": "/cielo-pdf-models/cavsk.webp",
+    "pdfPage": 283,
+    "printedPage": 282,
+    "match": "model-only",
+    "pdfXref": 1347,
+    "pdfBbox": [
+      33.29,
+      81.67,
+      209.83,
+      193.95
+    ]
+  },
+  {
+    "reference": "CABS",
+    "collection": "I Catini",
+    "image": "/cielo-pdf-models/cabs.webp",
+    "pdfPage": 284,
+    "printedPage": 283,
+    "match": "model-only",
+    "pdfXref": 1351,
+    "pdfBbox": [
+      32.93,
+      81.67,
+      209.47,
+      193.95
+    ]
+  },
+  {
+    "reference": "PDCA106",
+    "collection": "I Catini",
+    "image": "/cielo-pdf-models/pdca106.webp",
+    "pdfPage": 291,
+    "printedPage": 290,
+    "match": "model-only",
+    "pdfXref": 1379,
+    "pdfBbox": [
+      32.69,
+      96.61,
+      128.35,
+      181.29
+    ]
+  },
+  {
+    "reference": "CASPO",
+    "collection": "I Catini",
+    "image": "/cielo-pdf-models/caspo.webp",
+    "pdfPage": 307,
+    "printedPage": 306,
+    "match": "model-only",
+    "pdfXref": 1441,
+    "pdfBbox": [
+      33.53,
+      294.13,
+      192.91,
+      389.55
+    ]
+  },
+  {
+    "reference": "FEBAT",
+    "collection": "Arcadia",
+    "image": "/cielo-pdf-models/febat.webp",
+    "pdfPage": 449,
+    "printedPage": 448,
+    "match": "model-only",
+    "pdfXref": 2010,
+    "pdfBbox": [
+      29.69,
+      128.17,
+      130.69,
+      212.61
+    ]
+  },
+  {
+    "reference": "DABAT",
+    "collection": "Arcadia",
+    "image": "/cielo-pdf-models/dabat.webp",
+    "pdfPage": 450,
+    "printedPage": 449,
+    "match": "model-only",
+    "pdfXref": 2014,
+    "pdfBbox": [
+      28.97,
+      124.87,
+      141.49,
+      201.15
+    ]
+  },
+  {
+    "reference": "SPZIPGSXC",
+    "collection": "Arcadia",
+    "image": "/cielo-pdf-models/spzipgsxc.webp",
+    "pdfPage": 451,
+    "printedPage": 450,
+    "match": "model-only",
+    "pdfXref": 2020,
+    "pdfBbox": [
+      33.59,
+      438.67,
+      80.17,
+      527.49
+    ]
+  },
+  {
+    "reference": "SPALX",
+    "collection": "Arcadia",
+    "image": "/cielo-pdf-models/spalx.webp",
+    "pdfPage": 451,
+    "printedPage": 450,
+    "match": "model-only",
+    "pdfXref": 2022,
+    "pdfBbox": [
+      33.59,
+      537.73,
+      80.17,
+      626.55
+    ]
+  },
+  {
+    "reference": "SPLUQLSX",
+    "collection": "Arcadia",
+    "image": "/cielo-pdf-models/spluqlsx.webp",
+    "pdfPage": 452,
+    "printedPage": 451,
+    "match": "model-only",
+    "pdfXref": 2030,
+    "pdfBbox": [
+      33.71,
+      173.35,
+      80.29,
+      218.01
+    ]
+  },
+  {
+    "reference": "SPELSCL",
+    "collection": "Arcadia",
+    "image": "/cielo-pdf-models/spelscl.webp",
+    "pdfPage": 453,
+    "printedPage": 452,
+    "match": "model-only",
+    "pdfXref": 2040,
+    "pdfBbox": [
+      27.71,
+      486.79,
+      74.23,
+      575.55
+    ]
+  },
+  {
+    "reference": "SPSB",
+    "collection": "Arcadia",
+    "image": "/cielo-pdf-models/spsb.webp",
+    "pdfPage": 454,
+    "printedPage": 453,
+    "match": "model-only",
+    "pdfXref": 2046,
+    "pdfBbox": [
+      24.29,
+      254.83,
+      82.51,
+      306.87
+    ]
+  },
+  {
+    "reference": "SPPAN",
+    "collection": "Arcadia",
+    "image": "/cielo-pdf-models/sppan.webp",
+    "pdfPage": 455,
+    "printedPage": 454,
+    "match": "model-only",
+    "pdfXref": 2055,
+    "pdfBbox": [
+      40.43,
+      144.01,
+      103.09,
+      256.77
+    ]
+  },
+  {
+    "reference": "ACDIM",
+    "collection": "Accessori",
+    "image": "/cielo-pdf-models/acdim.webp",
+    "pdfPage": 486,
+    "printedPage": 485,
+    "match": "model-only",
+    "pdfXref": 2225,
+    "pdfBbox": [
+      40.79,
+      157.27,
+      88.99,
+      221.55
+    ]
+  },
+  {
+    "reference": "MRLAR",
+    "collection": "Mare",
+    "image": "/cielo-pdf-models/mrlar.webp",
+    "pdfPage": 499,
+    "printedPage": 498,
+    "match": "model-only",
+    "pdfXref": 2322,
+    "pdfBbox": [
+      31.97,
+      150.91,
+      125.47,
+      203.01
+    ]
+  },
+  {
+    "reference": "SIF90",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/sif90.webp",
+    "pdfPage": 291,
+    "printedPage": 290,
+    "match": "model-only",
+    "pdfXref": 3853,
+    "pdfBbox": [
+      33.11,
+      274.09,
+      68.11,
+      306.45
+    ]
+  },
+  {
+    "reference": "SIF90CE",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/sif90ce.webp",
+    "pdfPage": 291,
+    "printedPage": 290,
+    "match": "model-only",
+    "pdfXref": 3851,
+    "pdfBbox": [
+      31.61,
+      385.03,
+      66.97,
+      420.39
+    ]
+  },
+  {
+    "reference": "CAAS",
+    "collection": "I Catini",
+    "image": "/cielo-pdf-models/caas.webp",
+    "pdfPage": 292,
+    "printedPage": 291,
+    "match": "model-only",
+    "pdfXref": 3854,
+    "pdfBbox": [
+      38.57,
+      132.01,
+      134.23,
+      173.55
+    ]
+  },
+  {
+    "reference": "SPELCL",
+    "collection": "Arcadia",
+    "image": "/cielo-pdf-models/spelcl.webp",
+    "pdfPage": 453,
+    "printedPage": 452,
+    "match": "model-only",
+    "pdfXref": 2037,
+    "pdfBbox": [
+      27.71,
+      112.81,
+      74.23,
+      201.57
+    ]
+  },
+  {
+    "reference": "SPSTB",
+    "collection": "Arcadia",
+    "image": "/cielo-pdf-models/spstb.webp",
+    "pdfPage": 454,
+    "printedPage": 453,
+    "match": "model-only",
+    "pdfXref": 2045,
+    "pdfBbox": [
+      31.01,
+      349.57,
+      77.53,
+      417.75
+    ]
+  },
+  {
+    "reference": "SPEOL",
+    "collection": "Arcadia",
+    "image": "/cielo-pdf-models/speol.webp",
+    "pdfPage": 454,
+    "printedPage": 453,
+    "match": "model-only",
+    "pdfXref": 2047,
+    "pdfBbox": [
+      31.19,
+      442.09,
+      77.53,
+      510.39
+    ]
+  },
+  {
+    "reference": "SPEOBL",
+    "collection": "Arcadia",
+    "image": "/cielo-pdf-models/speobl.webp",
+    "pdfPage": 454,
+    "printedPage": 453,
+    "match": "model-only",
+    "pdfXref": 2048,
+    "pdfBbox": [
+      31.19,
+      529.27,
+      77.53,
+      597.57
+    ]
+  },
+  {
+    "reference": "SPEOML",
+    "collection": "Arcadia",
+    "image": "/cielo-pdf-models/speoml.webp",
+    "pdfPage": 454,
+    "printedPage": 453,
+    "match": "model-only",
+    "pdfXref": 2049,
+    "pdfBbox": [
+      31.01,
+      621.97,
+      77.77,
+      690.27
+    ]
+  },
+  {
+    "reference": "SPPANL",
+    "collection": "Arcadia",
+    "image": "/cielo-pdf-models/sppanl.webp",
+    "pdfPage": 455,
+    "printedPage": 454,
+    "match": "model-only",
+    "pdfXref": 2054,
+    "pdfBbox": [
+      40.43,
+      437.53,
+      103.09,
+      550.29
+    ]
+  },
+  {
+    "reference": "ACBIM",
+    "collection": "Accessori",
+    "image": "/cielo-pdf-models/acbim.webp",
+    "pdfPage": 486,
+    "printedPage": 485,
+    "match": "model-only",
+    "pdfXref": 2226,
+    "pdfBbox": [
+      40.97,
+      266.65,
+      88.93,
+      330.93
+    ]
+  },
+  {
+    "reference": "ACGA1",
+    "collection": "Accessori",
+    "image": "/cielo-pdf-models/acga1.webp",
+    "pdfPage": 486,
+    "printedPage": 485,
+    "match": "model-only",
+    "pdfXref": 2227,
+    "pdfBbox": [
+      40.97,
+      395.29,
+      88.93,
+      453.81
+    ]
+  },
+  {
+    "reference": "ACGA2",
+    "collection": "Accessori",
+    "image": "/cielo-pdf-models/acga2.webp",
+    "pdfPage": 486,
+    "printedPage": 485,
+    "match": "model-only",
+    "pdfXref": 2228,
+    "pdfBbox": [
+      40.97,
+      513.67,
+      88.93,
+      572.19
+    ]
+  },
+  {
+    "reference": "ACPA",
+    "collection": "Accessori",
+    "image": "/cielo-pdf-models/acpa.webp",
+    "pdfPage": 486,
+    "printedPage": 485,
+    "match": "model-only",
+    "pdfXref": 2229,
+    "pdfBbox": [
+      40.79,
+      628.15,
+      89.11,
+      686.85
+    ]
+  },
+  {
+    "reference": "ACBRA",
+    "collection": "Accessori",
+    "image": "/cielo-pdf-models/acbra.webp",
+    "pdfPage": 487,
+    "printedPage": 486,
+    "match": "model-only",
+    "pdfXref": 2233,
+    "pdfBbox": [
+      26.63,
+      157.27,
+      86.11,
+      183.45
+    ]
+  },
+  {
+    "reference": "MRLAO",
+    "collection": "Mare",
+    "image": "/cielo-pdf-models/mrlao.webp",
+    "pdfPage": 499,
+    "printedPage": 498,
+    "match": "model-only",
+    "pdfXref": 2323,
+    "pdfBbox": [
+      31.31,
+      314.65,
+      124.75,
+      366.75
+    ]
+  },
+  {
+    "reference": "MRLAT",
+    "collection": "Mare",
+    "image": "/cielo-pdf-models/mrlat.webp",
+    "pdfPage": 499,
+    "printedPage": 498,
+    "match": "model-only",
+    "pdfXref": 2324,
+    "pdfBbox": [
+      21.17,
+      478.21,
+      114.67,
+      530.31
+    ]
+  },
+  {
+    "reference": "MRVSK",
+    "collection": "Mare",
+    "image": "/cielo-pdf-models/mrvsk.webp",
+    "pdfPage": 503,
+    "printedPage": 502,
+    "match": "model-only",
+    "pdfXref": 2340,
+    "pdfBbox": [
+      27.95,
+      115.57,
+      87.97,
+      173.37
+    ]
+  },
+  {
+    "reference": "CPVMRT",
+    "collection": "Mare",
+    "image": "/cielo-pdf-models/cpvmrt.webp",
+    "pdfPage": 503,
+    "printedPage": 502,
+    "match": "model-only",
+    "pdfXref": 2341,
+    "pdfBbox": [
+      24.29,
+      268.87,
+      84.19,
+      303.21
+    ]
+  },
+  {
+    "reference": "MRBS",
+    "collection": "Mare",
+    "image": "/cielo-pdf-models/mrbs.webp",
+    "pdfPage": 504,
+    "printedPage": 503,
+    "match": "model-only",
+    "pdfXref": 2346,
+    "pdfBbox": [
+      35.57,
+      115.57,
+      95.65,
+      173.37
+    ]
+  },
+  {
+    "reference": "MRVAK",
+    "collection": "Mare",
+    "image": "/cielo-pdf-models/mrvak.webp",
+    "pdfPage": 505,
+    "printedPage": 504,
+    "match": "model-only",
+    "pdfXref": 2352,
+    "pdfBbox": [
+      28.37,
+      134.95,
+      88.27,
+      216.87
+    ]
+  },
+  {
+    "reference": "CPVMRTF",
+    "collection": "Mare",
+    "image": "/cielo-pdf-models/cpvmrtf.webp",
+    "pdfPage": 505,
+    "printedPage": 504,
+    "match": "model-only",
+    "pdfXref": 2354,
+    "pdfBbox": [
+      29.75,
+      439.39,
+      89.65,
+      491.91
+    ]
+  },
+  {
+    "reference": "MRBI",
+    "collection": "Mare",
+    "image": "/cielo-pdf-models/mrbi.webp",
+    "pdfPage": 506,
+    "printedPage": 505,
+    "match": "model-only",
+    "pdfXref": 2358,
+    "pdfBbox": [
+      33.65,
+      125.23,
+      93.73,
+      207.09
+    ]
+  },
+  {
+    "reference": "BAECO",
+    "collection": "Le Bacinelle",
+    "image": "/cielo-pdf-models/baeco.webp",
+    "pdfPage": 517,
+    "printedPage": 516,
+    "match": "model-only",
+    "pdfXref": 2406,
+    "pdfBbox": [
+      29.03,
+      128.41,
+      114.49,
+      181.89
+    ]
+  },
+  {
+    "reference": "BAECO58",
+    "collection": "Le Bacinelle",
+    "image": "/cielo-pdf-models/baeco58.webp",
+    "pdfPage": 517,
+    "printedPage": 516,
+    "match": "model-only",
+    "pdfXref": 2407,
+    "pdfBbox": [
+      26.39,
+      260.41,
+      111.91,
+      313.89
+    ]
+  },
+  {
+    "reference": "BAERA",
+    "collection": "Le Bacinelle",
+    "image": "/cielo-pdf-models/baera.webp",
+    "pdfPage": 517,
+    "printedPage": 516,
+    "match": "model-only",
+    "pdfXref": 2409,
+    "pdfBbox": [
+      19.31,
+      375.73,
+      104.83,
+      429.21
+    ]
+  },
+  {
+    "reference": "BAERA40",
+    "collection": "Le Bacinelle",
+    "image": "/cielo-pdf-models/baera40.webp",
+    "pdfPage": 517,
+    "printedPage": 516,
+    "match": "model-only",
+    "pdfXref": 2408,
+    "pdfBbox": [
+      17.93,
+      501.01,
+      103.39,
+      545.61
+    ]
+  },
+  {
+    "reference": "ERVSK",
+    "collection": "Era",
+    "image": "/cielo-pdf-models/ervsk.webp",
+    "pdfPage": 521,
+    "printedPage": 520,
+    "match": "model-only",
+    "pdfXref": 2423,
+    "pdfBbox": [
+      16.31,
+      111.49,
+      101.65,
+      172.95
+    ]
+  },
+  {
+    "reference": "CPVERT",
+    "collection": "Era",
+    "image": "/cielo-pdf-models/cpvert.webp",
+    "pdfPage": 521,
+    "printedPage": 520,
+    "match": "model-only",
+    "pdfXref": 3873,
+    "pdfBbox": [
+      22.97,
+      271.03,
+      90.37,
+      309.33
+    ]
+  },
+  {
+    "reference": "CPVERTF",
+    "collection": "Era",
+    "image": "/cielo-pdf-models/cpvertf.webp",
+    "pdfPage": 521,
+    "printedPage": 520,
+    "match": "model-only",
+    "pdfXref": 2424,
+    "pdfBbox": [
+      20.99,
+      385.39,
+      88.39,
+      429.63
+    ]
+  },
+  {
+    "reference": "ERBS",
+    "collection": "Era",
+    "image": "/cielo-pdf-models/erbs.webp",
+    "pdfPage": 522,
+    "printedPage": 521,
+    "match": "model-only",
+    "pdfXref": 2428,
+    "pdfBbox": [
+      18.95,
+      94.21,
+      104.35,
+      155.73
+    ]
+  },
+  {
+    "reference": "ERVAK",
+    "collection": "Era",
+    "image": "/cielo-pdf-models/ervak.webp",
+    "pdfPage": 523,
+    "printedPage": 522,
+    "match": "model-only",
+    "pdfXref": 2432,
+    "pdfBbox": [
+      34.67,
+      129.01,
+      120.07,
+      190.53
+    ]
+  },
+  {
+    "reference": "ERBI",
+    "collection": "Era",
+    "image": "/cielo-pdf-models/erbi.webp",
+    "pdfPage": 524,
+    "printedPage": 523,
+    "match": "model-only",
+    "pdfXref": 2437,
+    "pdfBbox": [
+      32.15,
+      129.73,
+      117.55,
+      191.25
+    ]
+  },
+  {
+    "reference": "EROR",
+    "collection": "Era",
+    "image": "/cielo-pdf-models/eror.webp",
+    "pdfPage": 525,
+    "printedPage": 524,
+    "match": "model-only",
+    "pdfXref": 3876,
+    "pdfBbox": [
+      34.49,
+      119.77,
+      120.07,
+      204.57
+    ]
+  },
+  {
+    "reference": "CPVSHCOTF",
+    "collection": "Shui Comfort",
+    "image": "/cielo-pdf-models/cpvshcotf.webp",
+    "pdfPage": 541,
+    "printedPage": 540,
+    "match": "model-only",
+    "pdfXref": 2506,
+    "pdfBbox": [
+      31.01,
+      340.81,
+      81.61,
+      393.33
+    ]
+  },
+  {
+    "reference": "CSR90",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/csr90.webp",
+    "pdfPage": 543,
+    "printedPage": 542,
+    "match": "model-only",
+    "pdfXref": 3882,
+    "pdfBbox": [
+      30.83,
+      234.85,
+      78.49,
+      285.15
+    ]
+  },
+  {
+    "reference": "CSTR",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/cstr.webp",
+    "pdfPage": 543,
+    "printedPage": 542,
+    "match": "model-only",
+    "pdfXref": 3881,
+    "pdfBbox": [
+      30.29,
+      346.51,
+      76.57,
+      401.07
+    ]
+  },
+  {
+    "reference": "SMVSKP",
+    "collection": "Smile Pro",
+    "image": "/cielo-pdf-models/smvskp.webp",
+    "pdfPage": 555,
+    "printedPage": 554,
+    "match": "model-only",
+    "pdfXref": 3884,
+    "pdfBbox": [
+      19.31,
+      137.89,
+      84.13,
+      194.85
+    ]
+  },
+  {
+    "reference": "SMBSRP",
+    "collection": "Smile Pro",
+    "image": "/cielo-pdf-models/smbsrp.webp",
+    "pdfPage": 560,
+    "printedPage": 559,
+    "match": "model-only",
+    "pdfXref": 3894,
+    "pdfBbox": [
+      30.17,
+      134.29,
+      95.11,
+      184.65
+    ]
+  },
+  {
+    "reference": "SMVASTR",
+    "collection": "Smile",
+    "image": "/cielo-pdf-models/smvastr.webp",
+    "pdfPage": 567,
+    "printedPage": 566,
+    "match": "model-only",
+    "pdfXref": 2597,
+    "pdfBbox": [
+      35.93,
+      88.45,
+      89.17,
+      145.65
+    ]
+  },
+  {
+    "reference": "CPVSMNEWF",
+    "collection": "Smile",
+    "image": "/cielo-pdf-models/cpvsmnewf.webp",
+    "pdfPage": 569,
+    "printedPage": 568,
+    "match": "model-only",
+    "pdfXref": 3898,
+    "pdfBbox": [
+      31.37,
+      578.59,
+      99.97,
+      642.87
+    ]
+  },
+  {
+    "reference": "SMVMR",
+    "collection": "Smile",
+    "image": "/cielo-pdf-models/smvmr.webp",
+    "pdfPage": 575,
+    "printedPage": 574,
+    "match": "model-only",
+    "pdfXref": 2632,
+    "pdfBbox": [
+      36.83,
+      134.71,
+      101.77,
+      229.71
+    ]
+  },
+  {
+    "reference": "EJLASPT",
+    "collection": "Enjoy",
+    "image": "/cielo-pdf-models/ejlaspt.webp",
+    "pdfPage": 587,
+    "printedPage": 586,
+    "match": "model-only",
+    "pdfXref": 2674,
+    "pdfBbox": [
+      35.63,
+      115.45,
+      76.87,
+      153.99
+    ]
+  },
+  {
+    "reference": "EJLASPO",
+    "collection": "Enjoy",
+    "image": "/cielo-pdf-models/ejlaspo.webp",
+    "pdfPage": 587,
+    "printedPage": 586,
+    "match": "model-only",
+    "pdfXref": 2675,
+    "pdfBbox": [
+      35.57,
+      203.77,
+      122.23,
+      247.29
+    ]
+  },
+  {
+    "reference": "EJLASIT",
+    "collection": "Enjoy",
+    "image": "/cielo-pdf-models/ejlasit.webp",
+    "pdfPage": 587,
+    "printedPage": 586,
+    "match": "model-only",
+    "pdfXref": 2678,
+    "pdfBbox": [
+      31.61,
+      465.61,
+      101.17,
+      513.57
+    ]
+  },
+  {
+    "reference": "EJLASIQ",
+    "collection": "Enjoy",
+    "image": "/cielo-pdf-models/ejlasiq.webp",
+    "pdfPage": 587,
+    "printedPage": 586,
+    "match": "model-only",
+    "pdfXref": 2679,
+    "pdfBbox": [
+      31.61,
+      559.45,
+      101.17,
+      607.41
+    ]
+  },
+  {
+    "reference": "EJVSKR",
+    "collection": "Enjoy",
+    "image": "/cielo-pdf-models/ejvskr.webp",
+    "pdfPage": 595,
+    "printedPage": 594,
+    "match": "model-only",
+    "pdfXref": 3905,
+    "pdfBbox": [
+      34.49,
+      79.45,
+      95.53,
+      138.75
+    ]
+  },
+  {
+    "reference": "EJBS",
+    "collection": "Enjoy",
+    "image": "/cielo-pdf-models/ejbs.webp",
+    "pdfPage": 598,
+    "printedPage": 597,
+    "match": "model-only",
+    "pdfXref": 3904,
+    "pdfBbox": [
+      34.19,
+      102.07,
+      95.17,
+      161.37
+    ]
+  },
+  {
+    "reference": "LGLA60",
+    "collection": "Le Giare",
+    "image": "/cielo-pdf-models/lgla60.webp",
+    "pdfPage": 611,
+    "printedPage": 610,
+    "match": "model-only",
+    "pdfXref": 2762,
+    "pdfBbox": [
+      27.83,
+      130.03,
+      125.53,
+      187.41
+    ]
+  },
+  {
+    "reference": "LGVS",
+    "collection": "Le Giare",
+    "image": "/cielo-pdf-models/lgvs.webp",
+    "pdfPage": 613,
+    "printedPage": 612,
+    "match": "model-only",
+    "pdfXref": 2770,
+    "pdfBbox": [
+      28.67,
+      101.95,
+      90.19,
+      155.43
+    ]
+  },
+  {
+    "reference": "CPVLGTF",
+    "collection": "Le Giare",
+    "image": "/cielo-pdf-models/cpvlgtf.webp",
+    "pdfPage": 613,
+    "printedPage": 612,
+    "match": "model-only",
+    "pdfXref": 3910,
+    "pdfBbox": [
+      32.99,
+      374.41,
+      88.27,
+      430.95
+    ]
+  },
+  {
+    "reference": "LGBSREV",
+    "collection": "Le Giare",
+    "image": "/cielo-pdf-models/lgbsrev.webp",
+    "pdfPage": 614,
+    "printedPage": 613,
+    "match": "model-only",
+    "pdfXref": 2775,
+    "pdfBbox": [
+      33.89,
+      123.37,
+      95.41,
+      182.91
+    ]
+  },
+  {
+    "reference": "LGBIREV",
+    "collection": "Le Giare",
+    "image": "/cielo-pdf-models/lgbirev.webp",
+    "pdfPage": 616,
+    "printedPage": 615,
+    "match": "model-only",
+    "pdfXref": 2783,
+    "pdfBbox": [
+      33.71,
+      139.39,
+      95.47,
+      207.69
+    ]
+  },
+  {
+    "reference": "SIF903N",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/sif903n.webp",
+    "pdfPage": 626,
+    "printedPage": 625,
+    "match": "model-only",
+    "pdfXref": 3913,
+    "pdfBbox": [
+      33.35,
+      377.89,
+      72.01,
+      408.27
+    ]
+  },
+  {
+    "reference": "COPM3N",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/copm3n.webp",
+    "pdfPage": 626,
+    "printedPage": 625,
+    "match": "model-only",
+    "pdfXref": 3912,
+    "pdfBbox": [
+      31.43,
+      480.79,
+      70.57,
+      503.43
+    ]
+  },
+  {
+    "reference": "PDCI690",
+    "collection": "Sessanta",
+    "image": "/cielo-pdf-models/pdci690.webp",
+    "pdfPage": 635,
+    "printedPage": 634,
+    "match": "model-only",
+    "pdfXref": 2867,
+    "pdfBbox": [
+      21.77,
+      144.49,
+      87.13,
+      180.57
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD6.pdf"
+  },
+  {
+    "reference": "ORBLM",
+    "collection": "Orinatoi",
+    "image": "/cielo-pdf-models/orblm.webp",
+    "pdfPage": 654,
+    "printedPage": 653,
+    "match": "model-only",
+    "pdfXref": 2957,
+    "pdfBbox": [
+      33.65,
+      134.77,
+      95.05,
+      193.71
+    ]
+  },
+  {
+    "reference": "SHFRSI",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/shfrsi.webp",
+    "pdfPage": 661,
+    "printedPage": 660,
+    "match": "model-only",
+    "pdfXref": 3780,
+    "pdfBbox": [
+      33.58,
+      88.85,
+      69.42,
+      175.59
+    ]
+  },
+  {
+    "reference": "PD3N7090",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n7090.webp",
+    "pdfPage": 625,
+    "printedPage": 624,
+    "match": "model-only",
+    "pdfXref": 2818,
+    "pdfBbox": [
+      32.45,
+      152.83,
+      107.83,
+      186.75
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD3N70100",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n70100.webp",
+    "pdfPage": 625,
+    "printedPage": 624,
+    "match": "model-only",
+    "pdfXref": 2819,
+    "pdfBbox": [
+      33.11,
+      273.79,
+      108.55,
+      309.45
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD3N70120",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n70120.webp",
+    "pdfPage": 625,
+    "printedPage": 624,
+    "match": "model-only",
+    "pdfXref": 2820,
+    "pdfBbox": [
+      32.75,
+      393.79,
+      122.71,
+      433.65
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD3N70140",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n70140.webp",
+    "pdfPage": 626,
+    "printedPage": 625,
+    "match": "model-only",
+    "pdfXref": 2824,
+    "pdfBbox": [
+      32.45,
+      134.41,
+      125.95,
+      180.45
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD3N70170",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n70170.webp",
+    "pdfPage": 626,
+    "printedPage": 625,
+    "match": "model-only",
+    "pdfXref": 2825,
+    "pdfBbox": [
+      30.65,
+      256.81,
+      134.53,
+      305.49
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD3N80100",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n80100.webp",
+    "pdfPage": 627,
+    "printedPage": 626,
+    "match": "model-only",
+    "pdfXref": 2829,
+    "pdfBbox": [
+      33.11,
+      176.23,
+      108.55,
+      217.23
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD3N80120",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n80120.webp",
+    "pdfPage": 627,
+    "printedPage": 626,
+    "match": "model-only",
+    "pdfXref": 2830,
+    "pdfBbox": [
+      33.83,
+      326.23,
+      125.59,
+      367.29
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD3N80140",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n80140.webp",
+    "pdfPage": 627,
+    "printedPage": 626,
+    "match": "model-only",
+    "pdfXref": 2831,
+    "pdfBbox": [
+      32.81,
+      452.05,
+      128.41,
+      504.93
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD3N80160",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n80160.webp",
+    "pdfPage": 628,
+    "printedPage": 627,
+    "match": "model-only",
+    "pdfXref": 2835,
+    "pdfBbox": [
+      34.07,
+      167.95,
+      137.95,
+      220.83
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD3N80180",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n80180.webp",
+    "pdfPage": 628,
+    "printedPage": 627,
+    "match": "model-only",
+    "pdfXref": 2836,
+    "pdfBbox": [
+      30.89,
+      297.07,
+      135.85,
+      349.59
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD3N90100",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n90100.webp",
+    "pdfPage": 629,
+    "printedPage": 628,
+    "match": "model-only",
+    "pdfXref": 2841,
+    "pdfBbox": [
+      33.23,
+      140.89,
+      108.85,
+      182.01
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD3N90120",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n90120.webp",
+    "pdfPage": 629,
+    "printedPage": 628,
+    "match": "model-only",
+    "pdfXref": 2840,
+    "pdfBbox": [
+      32.69,
+      254.41,
+      126.49,
+      295.41
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD3N90140",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n90140.webp",
+    "pdfPage": 629,
+    "printedPage": 628,
+    "match": "model-only",
+    "pdfXref": 2842,
+    "pdfBbox": [
+      33.77,
+      363.67,
+      129.37,
+      410.31
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD3N90160",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n90160.webp",
+    "pdfPage": 629,
+    "printedPage": 628,
+    "match": "model-only",
+    "pdfXref": 2843,
+    "pdfBbox": [
+      33.65,
+      473.35,
+      134.59,
+      525.93
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD3N90180",
+    "collection": "Infinito New",
+    "image": "/cielo-pdf-models/pd3n90180.webp",
+    "pdfPage": 630,
+    "printedPage": 629,
+    "match": "model-only",
+    "pdfXref": 2847,
+    "pdfBbox": [
+      33.23,
+      130.93,
+      139.15,
+      183.63
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf"
+  },
+  {
+    "reference": "PD68080",
+    "collection": "Sessanta",
+    "image": "/cielo-pdf-models/pd68080.webp",
+    "pdfPage": 635,
+    "printedPage": 634,
+    "match": "model-only",
+    "pdfXref": 2868,
+    "pdfBbox": [
+      22.01,
+      228.01,
+      87.37,
+      264.21
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD6.pdf"
+  },
+  {
+    "reference": "PD69090",
+    "collection": "Sessanta",
+    "image": "/cielo-pdf-models/pd69090.webp",
+    "pdfPage": 635,
+    "printedPage": 634,
+    "match": "model-only",
+    "pdfXref": 2869,
+    "pdfBbox": [
+      18.05,
+      306.61,
+      90.55,
+      345.87
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD6.pdf"
+  },
+  {
+    "reference": "PD67290",
+    "collection": "Sessanta",
+    "image": "/cielo-pdf-models/pd67290.webp",
+    "pdfPage": 635,
+    "printedPage": 634,
+    "match": "model-only",
+    "pdfXref": 2870,
+    "pdfBbox": [
+      18.05,
+      387.61,
+      90.55,
+      426.87
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD6.pdf"
+  },
+  {
+    "reference": "PD670100",
+    "collection": "Sessanta",
+    "image": "/cielo-pdf-models/pd670100.webp",
+    "pdfPage": 635,
+    "printedPage": 634,
+    "match": "model-only",
+    "pdfXref": 2871,
+    "pdfBbox": [
+      18.05,
+      463.69,
+      90.55,
+      503.01
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD6.pdf"
+  },
+  {
+    "reference": "PD680100",
+    "collection": "Sessanta",
+    "image": "/cielo-pdf-models/pd680100.webp",
+    "pdfPage": 635,
+    "printedPage": 634,
+    "match": "model-only",
+    "pdfXref": 2872,
+    "pdfBbox": [
+      18.05,
+      539.47,
+      90.55,
+      578.73
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD6.pdf"
+  },
+  {
+    "reference": "PD670120",
+    "collection": "Sessanta",
+    "image": "/cielo-pdf-models/pd670120.webp",
+    "pdfPage": 636,
+    "printedPage": 635,
+    "match": "model-only",
+    "pdfXref": 2879,
+    "pdfBbox": [
+      25.85,
+      147.61,
+      98.35,
+      183.69
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD6.pdf"
+  },
+  {
+    "reference": "PD680120",
+    "collection": "Sessanta",
+    "image": "/cielo-pdf-models/pd680120.webp",
+    "pdfPage": 636,
+    "printedPage": 635,
+    "match": "model-only",
+    "pdfXref": 2880,
+    "pdfBbox": [
+      25.79,
+      225.79,
+      98.41,
+      262.05
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD6.pdf"
+  },
+  {
+    "reference": "PD670140",
+    "collection": "Sessanta",
+    "image": "/cielo-pdf-models/pd670140.webp",
+    "pdfPage": 636,
+    "printedPage": 635,
+    "match": "model-only",
+    "pdfXref": 2881,
+    "pdfBbox": [
+      25.79,
+      304.45,
+      98.41,
+      340.71
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD6.pdf"
+  },
+  {
+    "reference": "PD680140",
+    "collection": "Sessanta",
+    "image": "/cielo-pdf-models/pd680140.webp",
+    "pdfPage": 636,
+    "printedPage": 635,
+    "match": "model-only",
+    "pdfXref": 2882,
+    "pdfBbox": [
+      25.79,
+      385.57,
+      98.41,
+      421.83
+    ],
+    "typeId": 17,
+    "technicalSheet": "https://img.ceramicacielo.it/prodotti-pdf/PD6.pdf"
+  },
+  {
+    "reference": "PAA",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/paa.webp",
+    "pdfPage": 57,
+    "printedPage": 56,
+    "match": "model-only",
+    "pdfXref": 3766,
+    "pdfBbox": [
+      33.59,
+      514.27,
+      69.49,
+      554.79
+    ]
+  },
+  {
+    "reference": "508",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/508.webp",
+    "pdfPage": 57,
+    "printedPage": 56,
+    "match": "model-only",
+    "pdfXref": 3765,
+    "pdfBbox": [
+      27.59,
+      603.25,
+      63.91,
+      647.07
+    ]
+  },
+  {
+    "reference": "RSE2",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/rse2.webp",
+    "pdfPage": 61,
+    "printedPage": 60,
+    "match": "model-only",
+    "pdfXref": 3774,
+    "pdfBbox": [
+      47.45,
+      367.57,
+      87.49,
+      413.79
+    ]
+  },
+  {
+    "reference": "CRR",
+    "collection": "Otis",
+    "image": "/cielo-pdf-models/crr.webp",
+    "pdfPage": 61,
+    "printedPage": 60,
+    "match": "model-only",
+    "pdfXref": 3772,
+    "pdfBbox": [
+      21.17,
+      694.15,
+      114.73,
+      741.45
+    ]
+  },
+  {
+    "reference": "PROTIB",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/protib.webp",
+    "pdfPage": 79,
+    "printedPage": 78,
+    "match": "model-only",
+    "pdfXref": 3776,
+    "pdfBbox": [
+      28.97,
+      681.97,
+      68.41,
+      708.21
+    ]
+  },
+  {
+    "reference": "ITPILFREENM",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/itpilfreenm.webp",
+    "pdfPage": 84,
+    "printedPage": 83,
+    "match": "model-only",
+    "pdfXref": 3781,
+    "pdfBbox": [
+      41.21,
+      194.29,
+      84.73,
+      230.85
+    ]
+  },
+  {
+    "reference": "RSEN",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/rsen.webp",
+    "pdfPage": 105,
+    "printedPage": 104,
+    "match": "model-only",
+    "pdfXref": 3787,
+    "pdfBbox": [
+      45.65,
+      168.07,
+      85.81,
+      184.17
+    ]
+  },
+  {
+    "reference": "SISP",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/sisp.webp",
+    "pdfPage": 200,
+    "printedPage": 199,
+    "match": "model-only",
+    "pdfXref": 3820,
+    "pdfBbox": [
+      33.83,
+      545.59,
+      80.83,
+      565.77
+    ]
+  },
+  {
+    "reference": "SIFN",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/sifn.webp",
+    "pdfPage": 200,
+    "printedPage": 199,
+    "match": "model-only",
+    "pdfXref": 3819,
+    "pdfBbox": [
+      33.71,
+      572.53,
+      80.77,
+      592.71
+    ]
+  },
+  {
+    "reference": "SIFCM",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/sifcm.webp",
+    "pdfPage": 200,
+    "printedPage": 199,
+    "match": "model-only",
+    "pdfXref": 3816,
+    "pdfBbox": [
+      33.83,
+      600.61,
+      80.83,
+      620.85
+    ]
+  },
+  {
+    "reference": "SIFBR",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/sifbr.webp",
+    "pdfPage": 200,
+    "printedPage": 199,
+    "match": "model-only",
+    "pdfXref": 3818,
+    "pdfBbox": [
+      34.49,
+      630.37,
+      81.55,
+      650.55
+    ]
+  },
+  {
+    "reference": "COPCE",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/copce.webp",
+    "pdfPage": 291,
+    "printedPage": 290,
+    "match": "model-only",
+    "pdfXref": 3852,
+    "pdfBbox": [
+      33.65,
+      504.43,
+      64.27,
+      521.73
+    ]
+  },
+  {
+    "reference": "SIFTIB",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/siftib.webp",
+    "pdfPage": 442,
+    "printedPage": 441,
+    "match": "model-only",
+    "pdfXref": 1985,
+    "pdfBbox": [
+      35.81,
+      454.99,
+      76.81,
+      480.99
+    ]
+  },
+  {
+    "reference": "SHBA",
+    "collection": "Shui",
+    "image": "/cielo-pdf-models/shba.webp",
+    "pdfPage": 469,
+    "printedPage": 468,
+    "match": "model-only",
+    "pdfXref": 2154,
+    "pdfBbox": [
+      23.03,
+      110.17,
+      96.91,
+      155.91
+    ]
+  },
+  {
+    "reference": "SHBA40",
+    "collection": "Shui",
+    "image": "/cielo-pdf-models/shba40.webp",
+    "pdfPage": 469,
+    "printedPage": 468,
+    "match": "model-only",
+    "pdfXref": 2155,
+    "pdfBbox": [
+      20.27,
+      232.87,
+      94.15,
+      278.91
+    ]
+  },
+  {
+    "reference": "SHBA45",
+    "collection": "Shui",
+    "image": "/cielo-pdf-models/shba45.webp",
+    "pdfPage": 469,
+    "printedPage": 468,
+    "match": "model-only",
+    "pdfXref": 2156,
+    "pdfBbox": [
+      28.07,
+      347.95,
+      101.95,
+      393.75
+    ]
+  },
+  {
+    "reference": "ACPSSAZ",
+    "collection": "Accessori",
+    "image": "/cielo-pdf-models/acpssaz.webp",
+    "pdfPage": 487,
+    "printedPage": 486,
+    "match": "model-only",
+    "pdfXref": 2234,
+    "pdfBbox": [
+      26.63,
+      259.69,
+      72.19,
+      387.75
+    ]
+  },
+  {
+    "reference": "CSB",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/csb.webp",
+    "pdfPage": 505,
+    "printedPage": 504,
+    "match": "model-only",
+    "pdfXref": 2350,
+    "pdfBbox": [
+      38.21,
+      570.31,
+      61.63,
+      607.95
+    ]
+  },
+  {
+    "reference": "CPVSHCOT",
+    "collection": "Shui Comfort",
+    "image": "/cielo-pdf-models/cpvshcot.webp",
+    "pdfPage": 541,
+    "printedPage": 540,
+    "match": "model-only",
+    "pdfXref": 2507,
+    "pdfBbox": [
+      29.87,
+      255.01,
+      91.81,
+      290.97
+    ]
+  },
+  {
+    "reference": "RPB",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/rpb.webp",
+    "pdfPage": 543,
+    "printedPage": 542,
+    "match": "model-only",
+    "pdfXref": 3880,
+    "pdfBbox": [
+      30.41,
+      488.29,
+      90.13,
+      524.49
+    ]
+  },
+  {
+    "reference": "RSE",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/rse.webp",
+    "pdfPage": 543,
+    "printedPage": 542,
+    "match": "model-only",
+    "pdfXref": 3879,
+    "pdfBbox": [
+      32.15,
+      591.91,
+      84.79,
+      614.19
+    ]
+  },
+  {
+    "reference": "CPVSM",
+    "collection": "Smile",
+    "image": "/cielo-pdf-models/cpvsm.webp",
+    "pdfPage": 569,
+    "printedPage": 568,
+    "match": "model-only",
+    "pdfXref": 3899,
+    "pdfBbox": [
+      29.93,
+      378.25,
+      95.65,
+      405.39
+    ]
+  },
+  {
+    "reference": "SHMECX",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/shmecx.webp",
+    "pdfPage": 570,
+    "printedPage": 569,
+    "match": "model-only",
+    "pdfXref": 2611,
+    "pdfBbox": [
+      29.27,
+      122.23,
+      60.61,
+      170.01
+    ]
+  },
+  {
+    "reference": "CPVEJTF",
+    "collection": "Enjoy",
+    "image": "/cielo-pdf-models/cpvejtf.webp",
+    "pdfPage": 595,
+    "printedPage": 594,
+    "match": "model-only",
+    "pdfXref": 3909,
+    "pdfBbox": [
+      35.81,
+      282.13,
+      83.71,
+      319.41
+    ]
+  },
+  {
+    "reference": "CPVEJT",
+    "collection": "Enjoy",
+    "image": "/cielo-pdf-models/cpvejt.webp",
+    "pdfPage": 599,
+    "printedPage": 598,
+    "match": "model-only",
+    "pdfXref": 2717,
+    "pdfBbox": [
+      35.57,
+      254.11,
+      94.75,
+      275.49
+    ]
+  },
+  {
+    "reference": "CPVEJNEWF",
+    "collection": "Enjoy",
+    "image": "/cielo-pdf-models/cpvejnewf.webp",
+    "pdfPage": 599,
+    "printedPage": 598,
+    "match": "model-only",
+    "pdfXref": 2718,
+    "pdfBbox": [
+      34.61,
+      418.03,
+      83.23,
+      464.55
+    ]
+  },
+  {
+    "reference": "SIFR",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/sifr.webp",
+    "pdfPage": 607,
+    "printedPage": 606,
+    "match": "model-only",
+    "pdfXref": 2747,
+    "pdfBbox": [
+      34.19,
+      260.11,
+      78.01,
+      293.01
+    ]
+  },
+  {
+    "reference": "CPVLGT",
+    "collection": "Le Giare",
+    "image": "/cielo-pdf-models/cpvlgt.webp",
+    "pdfPage": 613,
+    "printedPage": 612,
+    "match": "model-only",
+    "pdfXref": 3911,
+    "pdfBbox": [
+      33.59,
+      262.21,
+      87.61,
+      293.61
+    ]
+  },
+  {
+    "reference": "CSBST",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/csbst.webp",
+    "pdfPage": 662,
+    "printedPage": 661,
+    "match": "model-only",
+    "pdfXref": 2995,
+    "pdfBbox": [
+      36,
+      408.01,
+      79.41,
+      450.21
+    ]
+  },
+  {
+    "reference": "REAN",
+    "collection": "Itaca",
+    "image": "/cielo-pdf-models/rean.webp",
+    "pdfPage": 662,
+    "printedPage": 661,
+    "match": "model-only",
+    "pdfXref": 2997,
+    "pdfBbox": [
+      40.01,
+      668.77,
+      76.09,
+      686.85
+    ]
+  },
+  {
+    "reference": "FISP",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/fisp.webp",
+    "pdfPage": 664,
+    "printedPage": 663,
+    "match": "model-only",
+    "pdfXref": 3009,
+    "pdfBbox": [
+      34.01,
+      197.29,
+      90.07,
+      232.53
+    ]
+  },
+  {
+    "reference": "52L",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/52l.webp",
+    "pdfPage": 664,
+    "printedPage": 663,
+    "match": "model-only",
+    "pdfXref": 3010,
+    "pdfBbox": [
+      33.72,
+      310.81,
+      92.29,
+      363.09
+    ]
+  },
+  {
+    "reference": "CIBELEL",
+    "collection": "Arcadia",
+    "image": "/cielo-pdf-models/cibelel.webp",
+    "pdfPage": 673,
+    "printedPage": 672,
+    "match": "model-only",
+    "pdfXref": 3042,
+    "pdfBbox": [
+      32.69,
+      331.99,
+      159.85,
+      416.43
+    ]
+  },
+  {
+    "reference": "SMMEC",
+    "collection": "Ricambi e accessori",
+    "image": "/cielo-pdf-models/smmec.webp",
+    "pdfPage": 687,
+    "printedPage": 686,
+    "match": "model-only",
+    "pdfXref": 3115,
+    "pdfBbox": [
+      28.01,
+      449.59,
+      66.49,
+      498.03
+    ]
+  }
+]

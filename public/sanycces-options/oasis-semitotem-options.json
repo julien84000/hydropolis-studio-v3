@@ -1,0 +1,273 @@
+{
+  "modelId": "oasis-free-standing-semi-pedestal",
+  "source": {
+    "document": "BASINS_E_2026.pdf",
+    "page": 53,
+    "printedPages": [
+      104,
+      105
+    ],
+    "publicLanding": "https://sanycces.es/fr/catalogues/"
+  },
+  "rows": [
+    {
+      "group": "vasque",
+      "reference": "LV402434335CA",
+      "label": "Marbre de Carrare",
+      "priceHT": 4070,
+      "thumbnail": "data:image/webp;base64,UklGRkgCAABXRUJQVlA4IDwCAADwDACdASpEAC4APlUikESjoiIWbAXEOAVEs4Bow1CX1y47Mav/SW0HEB51nzX57vm7/P+4H/J/6L/rOBv/TtIggy75CLuVAWpGGsBVSiGRVkpq/nqy0AyFCOgJ2bdoqClvvxEv6RTf8TS/itGrDDIAAP77hEvGE0khd6bD5fah/fe7fr52H9EY5elZle6Yg3tv9VcxhWF8PQLuBQP0wNhGdZ5q/zgsJuNRgo6kpsl5v7AU/oyjf/9BluM830U9IyJsuFDqq5Nfjwz2sqfZVxwikH7k927HDxuaXk83mSlHCb3XZ8YJUAB1+X4/Ynd7g82xWAn2voj2+PesRmjG7r6aidEp096oYyMjUhkV0y8Xdte4XRywcibchDH56v6p5/1CxYR8v6rJ4Ydr8T5KQn1A3w81M96derc6xfa7xAa+blSalOcd0j9sXH5BzfD0oF+3LKfXv/dgokbl8ATtIcCMI8acgLuvZrr8bCzW1QMqYOQFzJgfb/zabzpSwPoAxqjmwOcgtHDeGRoVh53OIUf63yM0WjnlD93bd9PTsuMt54Iu62/U9fFimAe41vRGU/fBSQ+IVW5JAv2zLibP+Hvps9eh/Xs2R872FJGkBq97YX244PdXN89MKyKZYLuxkFH/MZ1hQWF+SiP3WdmlklasnFmisQRbaeraeyg+gX5pPprUtW/yhPaEJhvcREysefsB/aD0PlvzQ5RitR4pOwMSe+27Go1LhZC/bLyTiGKMsah+cNqAL6Y3PUAAAA=="
+    },
+    {
+      "group": "vasque",
+      "reference": "LV402434335MA",
+      "label": "Marbre Marquina",
+      "priceHT": 4070,
+      "thumbnail": "data:image/webp;base64,UklGRmYCAABXRUJQVlA4IFoCAABQDACdASpEAC4APlUij0SjoiGXe22AOAVEs4BqGsBmKuToGgw90yv/d+WX59/53uC/yH+jf8PgQ/2HSuHv6M9GZXi/6xtBsyNGnOaf3kwUAV6njDF+4Uj6mtnMV/FvzTOGWXvBPAVKPNm0gAD+/AZz4wmkkSrP1tEwc7Qmqd/3zNnzG/vpdREth3j4Al1nvvBSPZj4L/bi9xI0vuaK1ZCqaRrn/7X7gEelAwVXm+0f/p9NlgOd50ukk7WMpGy/+P5Hj/09a+HwqLJJ4qcLXTl6MpEHI2N4JrpikDxKV2UOIgz18c1rdQklXas/AFMPoHLljmifAu14Sgt3UeFtzOJQk8edwk3ls3MWxAusSLnTMI8N2iqzLKhsNmWYU9dQh858ht6i1vNV6Lb/xXEX2XgciJQ5tRyGLMPggvX1LXECvxx0BtuDqcxipdcpxfX//rE2//sBcZ2jUW4XTlaDQHZH2nRuB+EvvL/HHczY/+dfglJ1ZChNC6gebnMKf/tuqmCyOP4jU+l9K9++51Dhr1f98Cf96vBBuEOKflImKSPGEO6vp34b1gh8lTGrFcJDrZ6Ded3S6w1GtX3P+HnrXZMrDMfZ48Tofrj/PhG84SXkfzBXokR7qKuWralsZZ9A/23KMS7j37fJlgYViN7KOdRAdLvDupVqq8JsWs4tfR+GwKo9edupwjaeV+GaZPUHSSjtqS3Nsyza0NLtdxWVw+o0YB4k+/YVYz0PQTQmQ+2/8ltH3MlVkZWKs+bUteCoKM5BTN/5hak7fPqN+XtzSVlo8BmMA32dvGKgAA=="
+    },
+    {
+      "group": "vasque",
+      "reference": "LV402434335PG",
+      "label": "Pierre Pietra Grey",
+      "priceHT": 4070,
+      "thumbnail": "data:image/webp;base64,UklGRuwBAABXRUJQVlA4IOABAADQCgCdASpEAC4APlUij0QjoiGZmqysOAVEtIBopHs8wZBO8lN/k+Vn5h/5XuD/q1vnn67J/X25RkUQ387kZw4Ztd/c0qRBD67zjUZD1HQIcKZpt5p5MdbqFphto+mWoAD+/AZz0l0uMAnSYIt3uyzvKMGEI94yLadqraEja108U5FF6axUj5Or7OeCXVp7jJUrC9vVdbfhpsjF867xNMVP1OhUG1nUjjp+P+Rbn/49z7lt9bXJahL+Zkhycodldm0Au9yJkpsOwdYyVTvYAzQeKFeBmivIAoqDy+V70NRmLL8GAph/K0s6ldPcjEd3UJJSHqqCprzGcrD3ttKmj37892ZEQ3djJqzn6r/sqWTe19b3h63043ytTsRqV6u3gzPJX/p3D/8T897v9fPEbwngfgz9egrjKqqgm/IF5EI7b2VLHIXki+NnoeldFPfA5jp39bZz7W0hexc0lnvO+5YEWQYsUVCSVbi5NbTIz6kHiA7yVy2K1nh9Stgh+ZdMVMPwu5MooijrMWOimJHX5+uDIpOKU/gw9/WhTAXJjZzP52xNBGW7zczKnBSoEC6YAJvl1+lKVodLQsnVjh57sfN/gxAzEZGbeG4u6EEunJ3QpZa6ON5ng06cPwADcUgAAAA="
+    },
+    {
+      "group": "vasque",
+      "reference": "LV302434335WM",
+      "label": "Blanc mat",
+      "priceHT": 770,
+      "thumbnail": "data:image/webp;base64,UklGRlACAABXRUJQVlA4IEQCAACwDACdASpEAC4APlUokEUjoqGSLAZ0OAVEtIBps7cfPLrBNu3kLyEH6T/j7ZBMG/5HlN+bv9L9r32BfyL+pf6rgOP1VPoKXex2t1YWiUQ4Tq3I8SdZ2ny/Bw3gJEzlGXU/SplO52YS5/vWm+2CmAD++4RL2GEwPieOP3oMBnq4nVR5Xp9MFrjJtiW1uKCcySj4RfowON1PorFQ7f93GpjDmYsqwpzvBxjETzsfP6cKpZjCA+qFHDV+f4mDtjn8W189rmdgxaRTV1HVtIenzXU2Sk7/He9+RjOM+8yjrRvlnfWYXtWsVBNGxLqIzhEnRR18woiUVjf34V9OhdxaHtLLi3xQcgLKCH5pbvVDq5fhiFNpPDoobF1gyV2YP/gfJy5Wc6TsannDvaLQPJIGfALKV8ANbfzbp/4VIJYdur+sCtZUSJf/xPv8iQEsIULeDpEPKbL4ePt8vyRq/4/6elii87QWMGb3HsQbXYDeWmG6FhxPGv1kI5G3MjKaZe5UX8OroLE+b0ixAaPyDwNazWM34KJnTLxE7whOdj+DRH8kqI+VeD8ZB3Wye+WyuCh1w1A6WoUJZoqcKsci4uyBwj4S6GfGNJKf3hK/fu5WRflVTZpvqOJgE77b0eEecDO4Qxre5ckzEVsSVZp2ZvWaO0G+kuX5nbAMfBJufUaAVWg0z71Ai8JqCEt1IZkFKrUkKt//ycAeN4YD8vlqaqXkOj3yEyALs42G/A+ZqfagZ3Pa6U2RQNGkJcrSYF7y15l5suWVQeAA"
+    },
+    {
+      "group": "vasque",
+      "reference": "LV302434335WMRAL",
+      "label": "ColorMateria extérieur",
+      "priceHT": 1078,
+      "thumbnail": "data:image/webp;base64,UklGRjYCAABXRUJQVlA4ICoCAACQDACdASpEAC4APlUikESjoiGVWzYAOAVEs4BpWAQR4vILPnfEBpAsTHncf5P3Ae0H58/5/uD/yj+if6X81eMi/U1GWoaJ1/zqqhgzvvqgvaYNZ2nwSmEgYWY8Q846aW5uNiSsO1Qu0VaBz5QAAP77hEvSXS4wZ1cOUko1MUVfnW2BJcdlKab0LaVhjAZCrJ0Dahtxca+9QhX/zUYUlCM4XeUhnyrc/cyK/6v0u8QNjhtsOz9L7BdQfEtmxsJMkOfZ38I2QTSGCZ90/4kQOhJdrhu+H5Am9jtK8Pg2tRE6orNwB8P80GGXMzlP6ZCcWheEZhi65J9uskRPWz0Jg4ew0XYYM1t9fRFTxb4iSaXWhREv6hKj2o2f/U28Vnh5QtVO6c9U+hz76udpCjukJhXOvgqFQvelbkoIC4UbwD8LQgf/hLfQwiD+c/6uN7XDubIhPT45n6ec7//LGXgK4uTBj6ZZ6/Ad5ayDNAY0xbl+bwzNnJp0JXoH/BFG7geVUUG/ArHscNQnhbEuWmMBtZw/x00Y36/H8YCNJnNMt51L93+8KGnW+R2ucYqvnYCpOwtp5PKf5tq8RZkr60t5J1u5uWTAFXUgkWqPFXG+qjwbTP9CV+pijeHM+fYHI6QEebnj6lsUhC4ut666V0cFS9eWxkRqLeRv7XGgXnzhJLFhKhqrfMhQGareJ+PhAZeulYRwKFtFU4MQd+i9yMihBHNqd/cHjyqmTQAAAA==",
+      "requiredInput": "RAL / NCS"
+    },
+    {
+      "group": "vasque",
+      "reference": "LV302434335CMA",
+      "label": "ColorMateria intégral",
+      "priceHT": 1320,
+      "thumbnail": "data:image/webp;base64,UklGRgwCAABXRUJQVlA4IAACAAAwCwCdASpEAC4APlUij0SjoiGZmcysOAVEtIBpHNgSgMlriq94Mc6/nP+h5R/oX/n+4R+ovV09En9VU/poLF9m34t/pu17A2WlPkcRv62d2YS1F8wD6ZZ96sKZw/4ufoeAAAD+/AZz2GEwPee+DC4dokED1WlcCLrxBKsZk57L8Jr2HKBhcH4Z4JVEBMhT82G3SjaMoHEvqQoVz7cSRX3X/8K+14RLmPm3WJfFn3DqujNYL+ylFo//05XbaBQW6wM53Fw8xUGlTQtvUC/C/fd4tM8tEBofzkCTSUHHZLnJC1Sil5htJWuoQiTS9IEHdNxwCGZsQ4n4+53qunjh4MOJl5l0cP+JKnYGf57OkhcTP1IchqOdgodVccvFAB2x+NeQ4mmps9RzSL/K/x/CY8EdVgToVxa4/8mb0OpICLYTChLQCIiwlOmdUcghYe7uJJKVzHfBBF9axMVL0xPfdRAPj8UBYmkDW7zfRC+247MI2fYx5SKkdpGDfXoPesbx1EU594s9nvfG9xqFq9E0Sc9eKtCjCWbjkEE/KpNS4lGWmQ8nSWgOCXwU67R72pCyTlNgdv6+51HBkzt9eJhbFtRG8oUchrhnMBoQbn4oFfyMC9y2czp144XM+S1z4Nti07IVM/wpt7cPK3dtpBpP9y3/XqPfaTnn0TrxNa6SP3cAAA==",
+      "requiredInput": "RAL / NCS"
+    },
+    {
+      "group": "semiPiédestal",
+      "reference": "SPILV3000",
+      "label": "Chêne plissé",
+      "priceHT": 1980,
+      "thumbnail": "data:image/webp;base64,UklGRhwCAABXRUJQVlA4IBACAACQCgCdASpFAC4APlUmkEYjoiGhKJQKMHAKiWUAVWXlG2aVNAIfcOngSlr/8bzf/On/C9Tb/U8AB+tZk3mGv5RJ4nD7dnnJyyvnd1VtgaKyMIeTCJY4Fb+P+6lnAcgA/vuES/pLpcdBt8z7siaupA5tA/cJcGvaW4Wruf7utc+21nQ/vFZL1xyW687XHwNt7uwO3z06AH3KafUTt8//FitqdYvOHyx/jXnoMgfhTGWPtRfX0S5AX3j8RQ3yd2stvLgMQrQeWTv3hn4WZJe8pWypvDqPjI/V2H43ClqLT8R2pN3lfHi4DThkuDJeebpHNuGNH+NWQAFbWERKwy+HrCn52An3X0w3gchnc50bdAsa2b48r+33vp3pXG98P+ZOcmQKTDWS39n+fvL/2xmiB9NX6r4+UPIvW5ELNdhDpcHmhgsTbvnBk1PYyGgSQSibl37n96IOqF3xY/LHAgjS3YdktmKZNjbLNodPz5sPLEgBYkDqBTGHE3BKNBpXKdIYYZ4KM1G42GESjV4gdlV85mSMxJ/Abj3hxS36VqtZvukYPc2PlWijtWUa9CftvaN9dX2rrasBfsXZSWXmFRB/ZmzWEm2gpZebcjLAQAXPBvUKcBsMAUDE8ZhtKC/r+48ezPdaddJam2ZF7/bKKB/jASrGtly31oZlYqXmqWH2GggnstsAfIuT/41DYeep58DMAAA="
+    },
+    {
+      "group": "semiPiédestal",
+      "reference": "SPILV4000",
+      "label": "Noyer américain",
+      "priceHT": 2750,
+      "thumbnail": "data:image/webp;base64,UklGRsIBAABXRUJQVlA4ILYBAABwCQCdASpFAC4APlUkkEYjoiGhKJQKMHAKiWcA0/kgePeUB+sc4U8hP0L6Fm+UfsYZN5hr+Ghqaw9MgvJg6Ce863xTIGgzpXEzk20oCC6iGXeezyAA/vuES9hhMEMhqBk6kKEvC8diSAfVYqvs/rPZ3mB0CNFxpgNUPIp+OS7Hq82vO/TLefaaVpSgj/Lof9jQKfWxcavusN9BMl57+iZFb3yIE3rstnww8rgrRXkkz3WTzI7Vpri/dTmf+sKX8BQRkK09GUd90XD4jmsdonliob4iXRL9t6lGQf1XmGQWttmTf+ufmMLsg+mOpTq8Ey9Lis9gcaYQTI2F0PBSpzMTBn1lKLr9KGv2vrgb/8EV9W5yh9X+v4SnbHX/qCCitYMlg0moIjEDqjt4+SPGx1ZWVq4I8y6o4xZwCnRNx5q2rabSBOeO9597J2xOyh36UcYMoUe8zaNy9I/BhQMosg5Gt4/fnKFaWkMTvtHObX0h6+OqRZWZRLa4K48UrMIvy/tiDKjg/C8r15i6DSqmnt6uOBslfnl7HaimzLsFW1+T8wULLnsYm11XwJZlQE1NYsljYbSgAAA="
+    },
+    {
+      "group": "semiPiédestal",
+      "reference": "SPILVWM",
+      "label": "Blanc mat",
+      "priceHT": 1045,
+      "thumbnail": "data:image/webp;base64,UklGRpwBAABXRUJQVlA4IJABAABQCQCdASpFAC4APlUmkEYjoiGhJFgLEHAKiWkA09xwCmizFvGz87ewF/JP6f/vuAA/WYtACaJv7nexy+rLhWmSyHgaHirXet54GCoFR577/6Q7gAD++4RL2GEwQxDW42nx6sf0Qbj9sTTgbrQ5d1xZxgw1PGx9MGY/F38kxtJeMHSYk5sNc/1NkIpuXlI5unf6Y90lZjvImJDujPzqFcyw2OI68yqhKs8+CvazhwWET+IVrU4I0/r5a9Lq+bPeJhRvQWtCKYadwj+2mB9/XWYqv3DhWKc2/QOMYNP0IBkGANdIfH0hJzpO1IUz6QIEpqvcCwUAfrcsY1cdfVXeIOpICRT9sNP+umxrfafIu/iv3QpbLaSnIuft+juJ/wJRGVxrLCPK5On6bXhGAQEUr0zUNkxPO1r89MSiHOp5cO5T9pOGosFrZ5CWJwMOVuS8D9B/7TSlpPiwsSavG7G1QWKKPksHPAH5gO7xX2iORLfjm3frrhKf5VbQzLS+m3XJCldDv/qNFPy6Zo5E9BuOzwAA"
+    },
+    {
+      "group": "semiPiédestal",
+      "reference": "SPILVCMA",
+      "label": "ColorMateria",
+      "priceHT": 1540,
+      "thumbnail": "data:image/webp;base64,UklGRmgBAABXRUJQVlA4IFwBAADQCACdASpFAC4APlUokUYjoqGhJFgLEHAKiWkA0nQIHYDWBi++b56a9F3fGv1yLQAkfSxrXLsC8BWLu8PeYwjMFl2xQWd+zExmVfVPdICAAP76+pfGE0koIReD/Gr74VOS1SPno2r8pR2w8vPuohcNe8o2SfH9LktYHbiO0rU+PnqM7E6tqv7glD70LwPOWMuk2Y/xg+/BieqjYnmYfv8xFvkrHZPDT8KfXOQHB97yxPRGeZhBp13v9JqsfYc0k3G1B+/rv2/xsnqE+5IL2LovJ+myDhB0x84duw4OKSPIFw/vNP5+6jenpzi0UmlVxPAeI58qB8/8Dr1vjWrgcq9qLsF6oAH4A3rxXgTriHh/dUa0FynCwaA8QtAMR915Th5gpudyXawr2trg3bQTti3cw7bTzQHEIAkfKI0qS/txee1/eRW3vWRMsLTFl+PKd+S/i5hE21mX+AAAAAA=",
+      "requiredInput": "RAL / NCS"
+    },
+    {
+      "group": "semiPiédestal",
+      "reference": "SPILV5001",
+      "label": "Luna",
+      "priceHT": 1595,
+      "thumbnail": "data:image/webp;base64,UklGRgQCAABXRUJQVlA4IPgBAAAQCwCdASpBAC4APlUmkEUjoiGWbVRwOAVEtIBqK3gaoO5Lbg+2P1qpWiBn6n/+l5WdQf9Tv9R2APRE/V03biRB8H1m80ARRD9Nhsg1Dn8vGJuYHH26yrfZl4pcbE+v3w3IAP77hEve5aKHzY20yH5E5lcy0rEULPo1F+3Tn/8t+DImBUm8ukqk//HPi9/Ch0bf/7eo5Zm6uVY3+dmbAwX8WEnxsPSN4v958GKeIm7Basz9VGj5q4/okTTlz9ypLbRVdU8CGTiVBaYsRYeMkhn4fC7u40tGyUV4Xf0AwAUdFXLaPb8fIbSzGYGw3czVQrHtlp/M0bYCMcJAuRL8F+ZdV1SPR2hhv9kR3/wDe++xCIgx5v/vNYt2nUFnhT9EVB5SAI7WMwQusNAVPeFW/OHBMA0HDbBrcbjWMNkUUHkPQulW77fMiqjC4FDu43IKByCREvLQXRNvlVZhlfutOqYXRvOCotz60/qPupurFCwCDT/qrMETP/uqxW8hUT1SSbJd+nxvSJk78HVWoX3zGf0x7lRphxzXncDggahRG8uI67VkeX9dxfLBY0RpHKqZqSYPB5UIgHRKRgGFC37n4BLV356T5aDOVoyqMJhJm0IpurTRy1P7Z2EJ5rDDaF/HNHL3fSS0pzh26lV27d8v9l6PX2CXtQYgAAA="
+    },
+    {
+      "group": "semiPiédestal",
+      "reference": "SPILV5002",
+      "label": "Tierra",
+      "priceHT": 1595,
+      "thumbnail": "data:image/webp;base64,UklGRgICAABXRUJQVlA4IPYBAACQCwCdASpBAC4APlUmkUWjoiGUTAUYOAVEs4Bp3mCkx1KCqA+V/9ytgWABzZvpD2AP5F/Rv+D0s3sS/qqZLbjmITMcCjd+b43dUJSM1/eEWQMCeAz1BeMpwpxEi+lPDVJ833c8AAD++vqX0l0uNm6Fmjsqa7Ixcb92tTfohTt/6N+/fjQ+f4nWTV1/+5/Una3Gk/9Y5VCrGqEYaO+qcoq+caa0RbCCvj2IksMWXOVUdls1FaC1XZXDIcu4vA9sXuRHWwNBo9+06V6l3rvJSnS41UzuYPrdPJdDh/tEo6Bd3Ph9bTe0Cs4TtAosG5FzXSQEtJ/zJF96emH9h82mGB9KlJIIL8r9M1dhXiskASmryIKv0ODU9OuTcfqXGh+vbRcOiVhBCos05hXwXzjgJK2gHi2mIn1EHfODZcAqTfez+I7Wimr3gk2DSh6/TFZJxiHomWNz9H1ANuRuhgKoZmCih1LaM32aGBpRXrIa/jg7QICd2L7ho54qKQVn1vJnPGQssDkieGpN7Wl0Vub7lEecn/FJmC7a3Z762du2p5pP75RONiGxOqpLnHdmkhqhUbYkVopcCGkkOe7HaUBOJnR+GbVpJkUEDrsegaGQeiUwpkD2GN5f8ya5XMu+/EEFga5S+umePpQX84SPMv3K9T7Tm6y4AAAA"
+    },
+    {
+      "group": "semiPiédestal",
+      "reference": "SPILV5003",
+      "label": "Océano",
+      "priceHT": 1595,
+      "thumbnail": "data:image/webp;base64,UklGRrgCAABXRUJQVlA4IKwCAADwDwCdASpBAC4APlUmjkUjoiEWbVRwOAVEtIBoD3gfE54cjBkd74NwB2BUt3gy7y7UCjzvy/wBus/8r6Ov+V/NvVz/x/7R+Nfsm+d/+f/ePgJ/WX/l+r16y/2W9kb9IDd65DWoA5L9kRBYOf6pr4wEVe2plGLbU5YzBZm7X3ZfkfZGSBzz8KwAAP78BnPGE0llZoPjp/wucVQ3b4+orXaMYdUQfuh41S/t4Pr3sD5mSSYyvnvH1VZzxnS7owzRG/pfQblbz0hXd1HQ21Kqc/LYvWOqfim/5PbwE6d0onGvwY+WsZT4c3YgAl7f7q7PWs1z8CPei+8hxKOyPHI6+fLzLVCAFeN/yA34KA87RPp2fkhZDgOfGkQR62We/BY9WWtxkfaRMJLsPezrimittZ4e74cgFCbU4UM3zYkxriBlWq38YiqA72bmIVBhzKoqNH+T/BFY6towgr3nPUe/G2S5N9nQu1q6frGZAB34oQHnG7iZnJ1gdP+mfYnws98Add9gfZdZTSxlDb/JNWW/P1JF8um6f5quHVM1gAhozddeTBtEFv8U5ZY81nWCR2Zgdqee9ORUo1du6RkJ6PC/TCWDvZIPybfyWh0gGmLTLbamjdFRRyibWVZX2lobGdOb7ZNxA25MJaK8fRgZTeVVxaiZkwVcoTrur6b4W4HnxZH8gzm6UAeaLgk8M4c6ElV1oE/I7eHA1fa7MOPaQD1zOS8oQn1bY/IO8yXEAufRIoCLnaGqR0rwEXsRsRG2oSk9wbh0MiF629w6h4YW7ZT6lLkfnXG1PBiqorUvxQz5xfoymIqoHq7BDJnIvvBSw4X8A4JC3/DBbSNnggCJGC+IsyC0gPhstlbGZBGNOzABkgYMIklKEdfT3xEa0/k0ibvUUuj4zAiejGqoBKgBwAA="
+    },
+    {
+      "group": "semiPiédestal",
+      "reference": "SPILV64278",
+      "label": "Atelier Relief 64278",
+      "priceHT": 1595,
+      "thumbnail": "data:image/webp;base64,UklGRvgBAABXRUJQVlA4IOwBAABwCgCdASo3AC8APlUkkEUjoiGVWgWAOAVEsoBpqgBk3RAGs06BWgrzTID3f6gH6ef6ngM/1APv62hqHFNxBzb0hW7YdtJHS3W7+IhwfcXEE/MYMUIZLjjXw2XcAAD++4RL0dn9w3S+rbrYBg6IVYq9mKi1H2bn8B0TB2mu7W/tTeZfJWAMvu6gH0wXxq3LDwtd4t3+cvvIw/dx7cu2LiiGI0z6rmog2125FAzhiGUGktXd/4v9y/wCbd6BmFGqF70xb1+EictZnj/TH/DTUQPaD0Y2+vcGLKZnwWfrAebvEsLE3wQSVpgZjdG14n/1LP+YrOg3pPagUD2M7Y3anxPBNYinUc43r8Tja9ZyYDk/2m6/uOWxcms4q24qYnGzMfQUvfmjZe2T+FShkC73ny2H8zFdUTJLk3kcK8n7X0aR03+6XM2Qq6nC51rKq1bDg5sOTqd3tu0JW3y8JSnXO3uHkvTpQwDfY2AnzYfsHQ77FBuVekqoech9o6aQhcHN9oOseo0ylEYhPeGPZDjdHONi8q+ctrnc2fY4w19YoTP7Xun4ABiCL8oBtFotrbxAVGQYzGLAGd3HPEuscyE5VieMZhKZB0IXjSFRnycN6Nv9JQ1WOlKr5v/i0sERv0uP2QMq32515aUK7vQAAAA="
+    },
+    {
+      "group": "semiPiédestal",
+      "reference": "SPILV64277",
+      "label": "Atelier Relief 64277",
+      "priceHT": 1595,
+      "thumbnail": "data:image/webp;base64,UklGRi4CAABXRUJQVlA4ICICAAAQCwCdASo3AC8APlUoj0WjoqEUCq3EOAVEs4BnW3i6rloFaDobcQHAweAMYDzO6gH5Yesh61fRu/Ws7bd1jLAewOIOnB7eHtr5LVmuCULGBxhHjFNvFCTTmnE2rUhbXOwAAP78BnPGE0knXh0Zbwf5Vk3Zb5bjaAZ7GNKD+ByKZF3V48B4nr73gPqtT+40xBpQvFLfDww5Q07Xru0/y07lfpHyLn8AUP/qOCFaoEeUCBea36V6zshK1Tu3C+2z3nifYRRcckca8/y14GP99e1yoxM43Ahn2b23/y7bp20dTvcWpGf5fSxvL1uW8DqUJy+v/KG+msmDLXDP6QB1bXV5u9/zrOc/IOT1ryO4kobjm1jxOfFQ9h7VveESb68aevkcdX95h8534T4XjIsKzgkGBtYqmqtNmUt0u2DfNfOBOf8ZEsGLrvIMDtMHd+7IwYSoVjFbKo2f5vIEqVLOHCklc9da3gVpAOI+S+1TvlSHsKPBU6ZQFI0ARbRwb53FamAP3xwSZuY7fRUBdhEipx0wi8sjFHhwFaWMbKL0cy33gpHwPYAEcWGf/mPTHC1kIPbQ+5+1Hg3ECmbgwMygyBxXjp5F1nAj8RHHdg9oB0l4vr1zMq2qPU00qt8rJekHZDrIpb+g/P2JNjRtLF0cdK3+VaTlx6RrZQuBuj7CYnl8KNX7y5mKPicC8cke40QWkjcTzVPsbyCuv/uaAun+oGAAAAA="
+    },
+    {
+      "group": "semiPiédestal",
+      "reference": "SPILV63144",
+      "label": "Atelier Relief 63144",
+      "priceHT": 1595,
+      "thumbnail": "data:image/webp;base64,UklGRmACAABXRUJQVlA4IFQCAAAwCwCdASo3AC8APlUoj0WjoqEUCq3EOAVEs4BpVMZXR1kFUCOBXAUjDkWGeeLjUA/V3/gdh30N/2MMpYcoLgzSqKKZYOcJnDA3Y94piiRWBwBMTfdK9XJ88p+ZBSNfXGW5gAD+/qsmfYV1PqWywZ8ntRmtlelr2hv1Xx5QDc5b/Kw50MwaBfwZuPRY0wydWPDwQYioubV3u/sUL8QwQObAzTrHDS4AVVjdynhN4DqliqoLVzX7CNzJHQK3teXY5Eqq/Gyen/BDPMbjd52RH3FMq0UCFTEpbILzbTKy9ESY2ezJ0YSeUrLm/D89nJ/8MkMN4//Dr3cWX6guFniWXyuLRr3ojfDG025fwb+//PCk/gtUVsyT1r7zsBsgD4pw0izjzIapp5/9yV3lsomGfzdVBB5nwuDpAr8ZBGq1CCPPYQgQ+QWg4Z8O6xFtVag0HNVVlOY/mrhLXxj+rnQZP3GLx0js1c0NvvKT2uq994ZFbJPyzmOX06a3yikpK9Nx6hJTyJTW4JRyb2tpkWBrkANT477P1cRgmS5ooFpptjJ0VEFcm9Bowi8oeRGdFA0YXcTFDW84XY36QP2Sr5MP1weLi25Zhp2VsgCi9GS6LMc0T5eOcrqcIV0XZPLPK5Dc+Iq22uCeXTDn3yM87yvaBZYDP/D4XcR7sFWiDLkXzTfDCKYCIq6eONJWNTB05HxVP+nf1qYaQTds6JsBLD8cl8U4oX4O1n3CDGFiOIl+GMvpfP/wGKpqjccIfzds80kqoKZ/2c8sFyt8+qFKa+EeThfiEAAAAA=="
+    },
+    {
+      "group": "semiPiédestal",
+      "reference": "SPILV62147",
+      "label": "Atelier Relief 62147",
+      "priceHT": 1595,
+      "thumbnail": "data:image/webp;base64,UklGRnwCAABXRUJQVlA4IHACAAAwDACdASo3AC8APlUkjkSjoiEUBqg4BUSygGlmmzwB2AygaY3+Q8AaLz0Fczv057A36tf7T1iPWN+2HsefrseLXechU4iK5xNfUTaLjm1HaYJaLsm5rE64FwUbyj118FJLOIOlZ7IZQwcAAP7+qyi6RtaNLnMvUT1VZSiGm66HZeZ8Q/0l0uZslXQJq0yWkOb7D1xx1QTELp3/mT+P2oSsC/GL5gL0v9yPHfsFWxwE/PJXzoo35vnevhRwksFtvXP13wsPFxS0va6Nj5RsGJb+NXczlydR8ETTx+nTKz3jGYd+neijgLgP83ww1+ZqgonkCZIPxy8cQqtzdsYNw954+CNOvBFgMy94i46uAq8cHEHa0hVOsc4iveBVuFbECJ1/8ZxwgfeCAlQG7yDigdxxI/FE/Q9RNmFLx4AMj+Hi6vhxTcsXWmaz8usJvTyyWBWnr7+ezF5vyEfsz/LsA3RWsy/jBZjFhhu6iZS7qFjM2Ogwe2E1QP2hhpv3H7N8XjKaAg4Ps4l201xwlpRfpqdG/vzV7GbsYNfUcypYbtS9riO7iUMJ4gusxXsSIO2Loxq8yDrPHqoXayNe3o45uZYBtIpDgF3Q8ms7018M9sh+xMBEfeJzC/3U3kaZDHvbfZL7bpBkOVhtYCM5Td5Yerhtq2wKx3CXRv8OrrobsXv6+aYp7RqsM5XkNijDfqA9VdnUY3Zt2wvugee182uXrmtPQT8XpOVzp3YupyQ+l1X5oQc1PQkrL8/52h8vO3nS0eERWPJb8pXvyZqWCwfda7p+xFDa9eaLStCQIKm9ZubPsgac4Bl6r7ZUa9HlIM3AAAA="
+    },
+    {
+      "group": "semiPiédestal",
+      "reference": "SPILV61303",
+      "label": "Atelier Relief 61303",
+      "priceHT": 1595,
+      "thumbnail": "data:image/webp;base64,UklGRj4CAABXRUJQVlA4IDICAAAwDACdASo3AC8APlUkjkUjoiEUDVaoOAVEtIBpO3k6oNoFa/LA4IDwdjK/+L5NfqT2CP1c9Hn1e/sB7FH6Xni18gybWr1XEoe6oat12yg54csjXpKpb+o2OyK7lK1M5uBWzf4OSsr/0pAAAP7+qykvBGPTe8fTv52HU1A3sF9ucLzaRowCf/GE0krlcHLs8245pFggaIVjS/uT12fTs4jp+UPK3tLaVpDoOZ508HiljOLowqsLHAqyG5borGEvHDXbUyJ3rlrWqbxhHvE4KP8ldflefTnkUx++Iqg2GuSAI3TFuEYyHL0y0BX2lBqf3TP5aXN+SJvLw1pro9DSthGKF9XA9n/KfR9cqF2PUaImvtfIxaQcxp3E3fB9eD6kWXo97g33NhB7zGVCGCVf1n4WvWE+nDcdX/Mp6ATay1zGBX1g2IkajeJGuNUaBErRjMuPsmS8QdWWNeKD80W8hFlZdeTExP2l2vFaN/8cWH+pCRjfRidyMMR5LJxQH1whuYsaIBBbScFkGQKaUpI5M6zu9kLdn5iXJ/CicKWCWV5LxhAJVpvOhJS2fCYyeTfS+J6QlpFuxxOA1bf/rchsy9h2rgvGJnHVNHZKimjijlvDjG8ih6elUYAFRUmEkaI9ezk8PED+70yaK0zTLop9ZOb8FKxpjMPWiYMC9cNoKseZ4n1uPleOdQhBXFElJPy1C+T1FpMGzWClLO/eFcCtW/0GBVJz/eebJWRV1Ou4Hvzn/AAA"
+    },
+    {
+      "group": "semiPiédestal",
+      "reference": "SPILV68313",
+      "label": "Atelier Relief 68313",
+      "priceHT": 1595,
+      "thumbnail": "data:image/webp;base64,UklGRo4CAABXRUJQVlA4IIICAADQDACdASo3AC8APlUoj0WjoqEStZg4BUSzhtvCpClCQMAQVoMsDjE/yHgDGLc2P0/7Av6v/8D1gPWX+y3sJ/rstzXyAcco4olQyHNMf/npVgMTfyEkAbcmMzBnmFKesUQFtSrHEqOE39yp+pRGjXAA/v9BOiXHbkbvjTitJqq36/hz6DhFE99FutoF/nVCeQ+Mli0X4NJq+9TK8xWOtwffY37wWH96MxY2L+zA05UY45P/VNOZyCFjtNp6NWg+PsxeP8SzU+/ivWScz/bvipKxgRmaPH+r0LyDsvFQVIiKLRQsZQyl1419vN7pAaTDXYK3nuu8z+6LLlhFGzbsOFJMS0MIUzl3ZQCmqAAOD7y5vvxZw3kqlLeWDTb8BOubqjEvK4tyOhWuQfrZNCQCh/ePzK/vCPEw9Y8Ec89CsDPMknG5HaOMKegl+vfga9sC4ntumzQEef3Gb+l1tygP5z8yXHw5a//f5aDgauOID6Io+AgNgINXHk/rehB99wuXAf0HNPGGsOBdOFEoK+BTxllbgnoqXivfYgkv2bK7IdyxIqOe0dgrRSnhdLkamSvRxqNSZUjwqO/U85FWsuZoldp2lYQjJlgYpGBkjacwPuAH1PlL1CnqwcmTLF/7M2Ccye2pJ1ET8vFd/djvR/eEjbuEg9jIoC7J+AKdTBw6HnCr7aTm/wCK6CKekpDxIOpv9621cSDviwaJ5fSHd/dCrmQOoBZWi9nhs6/xFn5/I6HpC+UEb22DqjkorvcHKyawcoa4uXr6y/vRXzbrn0yNm7N6zaFGlmvdUUDdPCzq7S0ulppCdyffTH2qdF+pzI8/77NzdakPbyULxfWDB7hd879BWAA="
+    },
+    {
+      "group": "semiPiédestal",
+      "reference": "SPILV67138",
+      "label": "Atelier Relief 67138",
+      "priceHT": 1595,
+      "thumbnail": "data:image/webp;base64,UklGRjACAABXRUJQVlA4ICQCAADwCwCdASo3AC8APlUokEajoqGhIqrocAqJYwDElDhFNC3jUDQGQBfGP8zbLJl/ju1Bf47/R/9vwMn7GKxzcjcg8bqQo1YILtUNEDP7bWT+qQPryPcCLVKmIimW83JZv1UMTqHjfKt9AAD+/tdiZbI+J/K0kkVONv6Vo0dth+deqilmxRrSj4vNLpvju2PCzuWxd/CFt3+BN87AuuL0Kzfb8XQBzfWe/wmy8j7J47Tjc/pfC8I/p7fQ55hoGDJbooWuVme0MROKV9A3Rht+mXkyzWvrusN/4H9+kGJk8h8hPCqXphBToPjdsvQru8SaU8eb585N2+4BM70xdQL6R2W24SnrsyjQMKoVkv/4KXKtawv5Hi5xX/DSwO8Xh/iX8tWT/568+PncoITkMZf/t3EkA/uCsLxogmLGP/44mO35/xN4lQnSNYeZ0AU1E2fevxj5l8YxoLLQpkZFH+n+1RSaaIKGZ6Z3+w+lIUlvoVnZrCtjtb+MORh+II8+CAG0UAphVx9t/8fS5BhT35mELTDY9c/VEXMUT43LZMpnEcYyB7NS7tZorRjzPgvW2CFq1ogftAKHZh1D1D19GrvKAa0tRq+3TwxRllhY0xAQByJgNdgfu6oiIRdYINCaYxlh0N737TqA9MWhZ5NnCWmc/bpgjn35wzRlptRxE8W3fQMgp8+nW8O87PPTLPQauQse5E9YAyODnBho1Hx2eXDvvkc6PgAAAA=="
+    },
+    {
+      "group": "semiPiédestal",
+      "reference": "SPILV66271",
+      "label": "Atelier Relief 66271",
+      "priceHT": 1595,
+      "thumbnail": "data:image/webp;base64,UklGRkoCAABXRUJQVlA4ID4CAACQDACdASo3AC8APlUqkkajoiGhIqi4cAqJZQDCFsHXKAcaOwGVUW18YHFd3vl+X05/0/Vc/03Xg/YD2Gv1VRpCgWnv6Zv2iGsRtbP/4MnslDPdqHeQnC4uJnaZiYG9MRuXMH9sSYjdFPsuWeQAAP7+12ahx4VbTnykGSPgnQeM1afpWup/nv//v+n5X9j+9DWlNlxGFK/GBHCJy5NIc65/xduSnjGh1G2RkpSc+zRInmPfxWrnfAcBP/nW2EAEiIP50fpwfnhpvhUb0LZeOv8oKM5Udkf6OSy2OpgUT3m+0j5vzH0Vp0bijeUOaHbTBPXLSzwy6lGNFqLVtYnWnu+UuJ4gqzbQrs0PCbEijri6V3KBJLEvScVanyl6nJHwcvQaE20DGst1lSOkgE84bYbmGHB3WXOc/gvgbWUVi+A6RjVecaF4D9hbvU6DawKmHQSqJzTwSNVlG3tMETK0IvW5zgEugzJ6AC274oJnTh++8kSxbgLmKC0hJ5UcbYd5kgc8OFIi50sADczlc+Qd6l5mKGgB0lusEfg7eSE+KE312Eo7Q9NRJmGSv/wXhemBkjxCP64AUUHUTcuDl30yk78S5X7SflY6+6jVWBbGR/6bsfW5mLycZly2izVXc0oSY7wsI7B1TT1FAAXhZgAk8BIg6kDqg4QWiArl6+6ert7095Y4Fmm2m5L4RIpjB1BAT3fgAQHpnd0oZ0FUJa4Ta/+N/4jvF4NqEETHZ5iRaiB1mLsq4rwv2kVw4SBdEgAA"
+    },
+    {
+      "group": "semiPiédestal",
+      "reference": "SPILV66270",
+      "label": "Atelier Relief 66270",
+      "priceHT": 1595,
+      "thumbnail": "data:image/webp;base64,UklGRsgBAABXRUJQVlA4ILwBAABwCgCdASo3AC8APlUoj0ajoqEhIq0QcAqJZwDNBFaFAP1rtpTM37KewB+pf+p4Br9OSy5t37ZwM181v/5+Orc2VOouIygjLu9oQ8Em3mf8YZcPTrYv1/2R4Gx+QAD+/qspFHUKYZ3fd/j3EdoKPjno/cniWi+Ec8DP+9xDI+PA2L4vF96n6ZKbOVHfaGxlDjx8dJ/iO9/eIMpV/NZufCj2fqJWS4YdpL+eXta+uT/HXqHpHyQVfMMaa27XYIFOGN05jd+OKoiWN8O19727cItK44o73YHKFAprb7YcMGpz1B2gquPKemmt4/dtNk0Bntq7JsOW1A/F8EwCpcsz/EhE3YgYL7+JXAjtjPAS/cHcofJEYg9LhVSO0a7bN/1HDoTGKgS8BPRs6SbRHnZow+9CZkym/5zKQmHPzIjVgRwmOafY2PLCyMcwbt6CkiJxjL5vqI6BrzPIp6sB0cnG+QhQjjT3oiGT/n1BQolgoDiCfNyNI3t638W6pMXLapBuVLpwI8hV3n7iG3vgkcUmaawZTVCRbV0O5Mu/NHwu1mRNTunGnSj+pBHDdw141tzAHlWSiGwFVkEppmGBAAA="
+    },
+    {
+      "group": "semiPiédestal",
+      "reference": "SPILV64183",
+      "label": "Atelier Miettes 64183",
+      "priceHT": 1595,
+      "thumbnail": "data:image/webp;base64,UklGRuABAABXRUJQVlA4INQBAACQCQCdASo3AC8APlUkkEUjoiGWqZ0kOAVEsoBKgOyBFoBHwG9T6R9DjfXf1JQg8pdQVCr6NMvOHCukFIA5DcH1gxR13Jk8jIYUMR8lObmIBxFUzUQAAP77mF4O6yGgfpNVvo1GEpcAfXVZQ0AF7scHT8bU2JEQqfKmu/JUD0Alh/d8CX/uzM1sIr3u9xBI2SQazbWbSAbrU9v322dnMvpWIcXWcvjsrDZwKtk1Sri1hyNgMaJg4GR043ALoxtFoCALZ1xlmj511ZojgVBicOw6GsZl/5T6N3//i+694f6ucfKD4xs7+OQB6+IOg/GSgCymsfcD8y6lh6N/+8tVTX/70bO9rEsaMju7s7VbvzqcTOR6BhEwzQEAPUM1Uw7fMlsOPvWl4kQkg9Hogy9ny2pOr9QFN8A3gDGKwbpURkOkX1ijtClZ8OUiloW0VhNkYGHPUPwUsDokBrF+FbKzSTav1bIVSqvUPSrVYi2Fve/vBkzqty5Nlz5quHmwk32EeF5vPm7L0+aBoh7e8rrX241G9EHbxQfw4toA0ezAn+fVPk/NDAox7TusDEBIoX2oEt5227ef1iOBIaW9LZZb/I6DeJA/98xd9ZZw3LPFat7QBdPAAAA="
+    },
+    {
+      "group": "semiPiédestal",
+      "reference": "SPILV62096",
+      "label": "Atelier Miettes 62096",
+      "priceHT": 1595,
+      "thumbnail": "data:image/webp;base64,UklGRggCAABXRUJQVlA4IPwBAACQCwCdASo3AC8APlUijkUjoiEYCqysOAVEsYBosL/7ndvKs0vtPGYG46EdrZktPNn9JewL+qu+x/rAipYdcnsGglsl8+e+skdcCPsMCbDgHIcL576AlB4F8zW5KhXsnMKmnqRXAAD+/CSZsIshoH6TVewwmB+uIyrT2ADk6EWlX82Rp5NefLhrf9pDPv/KL4j9eOodkc222W8oZSIl1qp+AzV2e/dW8z32dLtgWNfoiiA8XYnQLIl0esbWK/P4WufTtft/ndJrx5EVXfl43D5hJYV+cUc/4KsOPgyvOktkbZhU+8HWIKBhXRf8qUP7UlND7zZBqy5Oy44evox/B6jG8Plq53hP+J+z92yqAfzSfF+U0dy7HAo6gTEgIIGZwCXGPGlBbh16QDwcA5iIWmiqLj5vUBze3+vlgnQVmLWig2syKPBdYYf+VcZudNFEHu6TFQ4IF0DxEFYyqpwNAs4HPLn2Gs6bCdpSQ/WHSlNbuOqetdLQD6D/1/VYC0YrDtwylXt3xk0GZnwd5DdlpjULi2nmf/U7IW7Vc7kYKPz+0pP+2kTKA/DSNa61XJdYn4J+c63Ou9T7fCWmAsaxHyZtT9DT2n+n2OZQRPaHePbakLaEUgEJO/IupOhc4t/3p8lXgvIFAt9MB4wVaqTHhtB4Ex3EWSuy4a6UAAAA"
+    },
+    {
+      "group": "semiPiédestal",
+      "reference": "SPILV60000",
+      "label": "Atelier Miettes 60000",
+      "priceHT": 1595,
+      "thumbnail": "data:image/webp;base64,UklGRuwBAABXRUJQVlA4IOABAADwCgCdASo3AC8APlUmkEWjoiGUCq3EOAVEtIBpOtd4x63+WZpSpK/zVe5Pqk/6LgOf1uMpYdS0l5TMr9IYhhdRQf8JZSrcBVwbQGnUsR+h8MRjVpoEUWim+gAm9he52AAA/v59kVtVIEnmGvqMf2GEv3ZZwrX1y9CLYDI6iHkv+MEaRZz3NXMpZOT1s+a/ci/g/l94RuFzH8fJOYzkp0l//luMcrd25pzQpqcpQCi8/evhEdf3yCJ/R+afT8g3v8SsMPuQ11N1h9LoxVhPndmciA2Ke6qxNy2fXQ5JH/QIz4V0TcdK0546TzYniHnWynGxfXvS58onan+ypDnvfzz/9HBCiP0C7MHJWygPmGWq/j8mPAP9p/+Kki64k0nv+Z7DG9NGFIrxwqPnajkqxBwcNWlFjdVgnHrGDbFhIm1Bxq5WLCr1KETnkPjy0qfDsDrva/D1mjqU1E7QO/5AamZCJwKritiJP/Z7CrdTHwjHoeCQx+BrKGCm1jCXzxs8bJ2e+iefBX0cGu0sV7rf90DiSQ/+a2JAGmczTy+Y3rP8f/Ks+xTHMQkyf9OKFqt7M27JxxevuaJSp6Yon+cBJLXmNXgPPUWs+nN//7V/Ta5JwKbKGR7E2s4jqR8YICQAAAA="
+    },
+    {
+      "group": "semiPiédestal",
+      "reference": "SPILV61008",
+      "label": "Atelier Miettes 61008",
+      "priceHT": 1595,
+      "thumbnail": "data:image/webp;base64,UklGRvgBAABXRUJQVlA4IOwBAABQCgCdASo3AC8APlUkj0UjoiEUCq6oOAVEtIAHRusBlMWALV2zp+U/uC/yL+rb41+nJ4tSpfL90B/vEgQj0RjhcrEpX8//rbucINdzMpSooFK7m+NoPcLp3yAAAP7+xMRQJqCstQNCNe2M521NhKD/a+md+vl2wv/vctFGG97164hefMhXGxhInKk1T/YOldtpkdr9NsVc7sBneCCfQk+U0mrurMqSWWHbtjMCYoP7ZGIFqGIpCh2NsBuUNGS1H2dxF8oO6be3odH6cbc/seL8BMsVmaJhM13I0NImHp+qzfkibYdwIbwmMp/NBsGGSJhV0AHhFgfbdu3LsNNiHDotY6xCiN+BpfahvP2zqIqB9favbBfj7iN+SWnFUiXBz1gBzHQXcUkX1Sqxh4UVtVFoYJ6Pd2kcIibOejEPibC3twg31+ahAEwy75hn+4ARuGZj7WyAcujqxyM2LsOk0zWzP75rP8OgVfh74mtCGPMNcArJdUPxnYvTf/DiO9rmA68XjySfTvohKuggRdYz1Y3ITccI6gyf6b2nfwJlNB3FxlfBIhSYIdQOaSqsNPFca5MqXGzW47V5zTjfFxP1maRHclFTJ31Y3Clxw1yjaSKMegv6blAhYmpYGfHXLXOy7h5fW8nlL1T6xvFwAAA="
+    },
+    {
+      "group": "semiPiédestal",
+      "reference": "SPILV60021",
+      "label": "Atelier Miettes 60021",
+      "priceHT": 1595,
+      "thumbnail": "data:image/webp;base64,UklGRp4BAABXRUJQVlA4IJIBAACQCQCdASo3AC8APlUmkEWjoiGRVog4BUSzgGcdaq7UEzj+yH/G9wX+Nf0XfN/2jLLms6fBe3iaJIlFfD47OP8Kp4yW75DNBV0GL5EKO5Ic9HEuFRoAAP7+fcdjwQV47ZQuj5pbM8L8KP3lkY3PX3vctEV0AWI1aLO8xAf/Ewsu8JJxjx4+37J7+uT0rYiSUo2m2pRvn+lHhLclblWfiOOB0Dxgi99TLU+8weHlPhyZ5/25Bk2grPZY8B7HtPsw+qp6oMpNfP7XcTaqgMgM4UcKXK9+gusf1UD4ufBiTuztlB7VShUO4JyN7zlgcfuaR/GRHQdZf/nv31rsw1MPF4WyMZdwqhs9ZXgIWiKbgQl+wQbIXEdd0CpAGi10Fg7FMh73lpPP7HdlMXSL6pR1mDHSSlQAokqbxfPY6gd4Yy6M4gMMHs02WPsF3Wyn2+VYdgIhwdITJJKR6VfHfLNDdldoPoW702CoX1UmVCijXhryaPFhPDqMmKcRHZwDVpdgiVMREyp+UJHLkF4fkkzAgZ1QAAA="
+    },
+    {
+      "group": "semiPiédestal",
+      "reference": "SPILV67015",
+      "label": "Atelier Miettes 67015",
+      "priceHT": 1595,
+      "thumbnail": "data:image/webp;base64,UklGRhwCAABXRUJQVlA4IBACAABwCwCdASo3AC8APlUkj0WjoiESvAZkOAVEs4BoJiaTgVoMtPSR4QHMk0GP6r1SfRJ/U0yWpo3kV0o5cMz/SsosGK+zhWe4jrf0JBhIF/81+2elBI84CKgwRSOk5PyEe/6SZ8KAAP7+xMGQKtSsTogn1Coe3ty9P+SDDSfQP0ZA8MYaX2RRWeHgGq99jKKdpHrT4pR+fGZM3qnu9wUov/ht9oWR17/+RpzG/s/dFoaZqdQEXTVVPEnfYT4qleNaF/DKf9IaoCD620f9/jLVcG3GfnbiEqJIu8OFoX2RKF9ULfF9pIf7LFsTjMuvVaU0PXcPx7DVMyKASYg+AL/bor9LKnw2G+7xN03VPYkjBtXrnY9pEG42vYB8xn/I9hNL4g73a5bCtGMzKiF16vnW0Z8U+t0zIwNy9JegHUZkPchCQZCE4lmhAxDMAr/yx6zPDv+rLszRfDE1OIOvCXt+HbGbz1fHG2OKlnVjb4pAAQz2M4H/zWmrpPXwSRrbLg/kBejXSjyexu34LZSiI9ESitB0hgmq6BPfq9S/6L5AWfiUWxpH3R5RlAzt2q9C7i9hB3FzCr0APZ1x2u0lZFA0nw+rRPHBv/mcqsxtYyd8fPxBpkVRMAMWwt4UaNRVb1/XPuYT23mKYDEHwX8met/a/3uBjipS0N8bj/9ML00H/jAK4grI+CDTwbwQPPFvzQqUAAA="
+    },
+    {
+      "group": "semiPiédestal",
+      "reference": "SPILV67017",
+      "label": "Atelier Miettes 67017",
+      "priceHT": 1595,
+      "thumbnail": "data:image/webp;base64,UklGRsYBAABXRUJQVlA4ILoBAADwCQCdASo3AC8APlUmj0YjoiEhIq3IcAqJZQDFrZP4vLAO7mMAZ8tQX9RP9h1q/QA/Tkxq9rdRAK2JblQiwWaDUPps0Pb/FjSEYYBfwGj4YGa+LGMzhnAwAP7+xPgYDqXHLwrG2x1tF32Vv6091/vXvgd15X9mnF+rgM4PsMJgJi6qgwiIYhO7vSd1+Zrd/LXM7bjorZu98uyLZzkj9di1TPbImmTk81NSs6hy3yR5lm1XjH0wNu1QCBvZIE1+hM7EDVs7q0SCq5QhW6/kNvW5zICXHuV3dMhbcPQzf12JwQTGdeMl2syHGRX8S5zwdmC1iMsfjYHEA4/YP+Qz2vx3919Vt+98/l/+0EP/mM//uFj+AA7MAlWKqeJsZZEvTW824Fl4k9e2qzrS4xUbY6fWSMWr3l2fJWewaRjkXCNp1X1x2QNj9VDLJqBqELCHY0BfO4nslUNZqQU/1ioPRl87CVsdwvkPfHfG8EPRrQdWe+pUHCqxwnphm9p6mlTD2kA66ZKTbr7QtpOat9t35/cJNvVLiY3sKh1ljQUjIY7fjFnE/gSCHUnUaHqwvxbPeAPNuODhz33QkwAA"
+    },
+    {
+      "group": "semiPiédestal",
+      "reference": "SPILV66031",
+      "label": "Atelier Miettes 66031",
+      "priceHT": 1595,
+      "thumbnail": "data:image/webp;base64,UklGRvYBAABXRUJQVlA4IOoBAACwCgCdASo3AC8APlUij0WjoaESvAbMOAVEs4Bh0i/3tOZr5NvpD0Rf9x+n3EgfrkbnKD7pJRFupO146TE32CzXP7/dMR33ibU1Cin/+heFygVD1KF/v4Ivq+pD/aCAAP7+xPiYEz2M6jJJmyqf3OAv9U5zrPqN++mfSU32/pf/XSrz7sU/MUOgA6d83xPTXYlH9YS+vGz6KuP3hTfmsmz/ouBdL5stP/FXVmV+ovdI6pn4JtGdDS7H8qMIkv/5r5DKTS0R9WnHkvJMka7j7eQYNwWq8EzteTmhgBV9jz5hzQ2355g3ub6Vf2kXYIAE8I1hSCyA+qFacGSviKrc7SeQ+xq/Pc/xfG2cLnZrS80CnG5FQl9Og1NWLjXUf1fGY1nUJrhyPBIUe3+aZXo1sf8nkKym93w+MKZ4+jvj7cbIKNG9EDWWvE52TO67WLQzB0GVQi3MvZhdUzSrXfwngfA9LOyoJnQx/CiROhiToDQfnJP3AlHk4deHm9B/Jnpx7nIf4ziU2CgIp0dqPIEH74iUvtqR+gmqiTr/5kcWsd4Kfz86a6t0pT6PO1mBV+qeR9sNyxB6iz4Gb9rIRMqyTAe9LLikOLojvb4zmmA6zwuNPa8Nlo7Js4iO/3HNj9/Q2AoPUfZMs6IENAAA"
+    },
+    {
+      "group": "semiPiédestal",
+      "reference": "SPILV66006",
+      "label": "Atelier Miettes 66006",
+      "priceHT": 1595,
+      "thumbnail": "data:image/webp;base64,UklGRtwBAABXRUJQVlA4INABAABwCgCdASo3AC8APlUkj0WjoiERVuQ4BUSgDHoChvq9EzksjfmTQYeKZj5GMyv/Y8Bz+txjV7W6hMKH4HoZ7S+/M9uLilMTZSSHSgwAw+9QQLMBYKDgzmJdZqiKAAD+/sTBMCZPNBzL9t6ZmOZfGul7rY+a+N9fvWFN3pxPBOHTXP9o2XnCW5XzvKm3Y2H79Ywx/O3roOdR+xCJu9Xz+AQVP7sIw931RdiNAU83WU7IrhzwILxf3X2UX/e8BBp/PboKQaN7RZu3v7A3GJ7IWM/nKXhIV6B1Hkzf3NIHEDQZZtxWtqkHUHIG9OTuvbfkimJ5B2cXJSwn7Se5pjep+NaDTTj6z1b22V+P//A4fXEq8chx/wdHbytx7b55r26BZ1IPJxoaz+QfQJZpl9bAhGHdLZckT04OUkch/inYH6jh1+KAsqcUXzkcoUXIdzpXHr/+X8Lt4NdT7+eZX0Ivp//xVRrixFAuf1vZG/1ll5/tixDKPMpiOQWiiSqmgNVIwBaBX08iCl1cOFBhPmNSGGGtgRyn1w+pd8zq/qDbmeefyGw3oGwA6Dh5wpSw0Ea+HVOXHXu3ZjR3QBgl+J4me+f1T49v8VlmB4zyyQQAh0AAAA=="
+    },
+    {
+      "group": "accessoire",
+      "reference": "SOLIDMEC",
+      "label": "Perçage pour drainage",
+      "priceHT": 73,
+      "thumbnail": "data:image/webp;base64,UklGRjwBAABXRUJQVlA4IDABAAAQCACdASojACIAPlUgjkQjoiGY6zUAOAVEtIADsAc5jzcM0/0B7A/8f/om6gBsMD/gj4WOl+ywMG/4dMO2xPgPrXjJMLrEBiQAAP7+7XcnLNTjDV7LWwfxmZLNZNO/c80k5AV5P+OpPELD9dqf/k2V/Jbf38MHUdr7Z4hfLO6yEf1jkJcrh/Q4+6drPTfeGZd/Nf4Vm7sXTslv6tHeBh870v/+VKdc3I5HFz/8NY3/hOBqTv6j/qSEj6LVNX1kw68rc6VsdFPLHmk/Nvwp74wAGsVfXLPWscRbsqQcdmNs1yOB7+bWqi8wqFycmbygUYw/PlFz+llDQMNb8Orm6GY57M8dEZnEuNuT+ydY+s/nze6/fMun65u9HxZqgUUr7cnD/fN4LCPR7FmDBpJAAAAA",
+      "requiresPedestalAnyOf": [
+        "SPILVWM",
+        "SPILVCMA"
+      ]
+    },
+    {
+      "group": "accessoire",
+      "reference": "LV302ACC01",
+      "label": "Plateau en liège",
+      "priceHT": 55,
+      "thumbnail": "data:image/webp;base64,UklGRggCAABXRUJQVlA4IPwBAAAQDACdASojACIAPlUqkUYjoqGhJzgJIHAKiWkAFeAaAe5B+Ff85i394MVA/tf555nfx/+v/833Av4z/Rv83+Z/cz/UD2Sf0NUKw7M/xrXR6DaagYTIfcn5Ev3NzN5V54iogvPU5ZtE2AAA/v6KJYTRl/deqLux+wdcbJL4r0pbpQmnkhu17+Olzfx6KGQvdoOfP9pVv5/HHp6KzuV7/8xfnUpq5g78+PL17+yn/B2s90F+VWmXGOI2R4zgIIUrlMX/BRznd1FePs+OT8WKZwVPuXzymHE3U2XsQqrb3F8Max8VQy6+uNp3bKCMVkaTnJYHQrETuUz33wetaaxG3p38T61eK6yLzVgLmoah6l8/U9LmpzET8SmOdRV97Km3wXLvpH9NLGrjOSdRn8NHFiw5f+Ob8nhFni6HkLl/DJPfH/mR36fWm8o4eiIfwd9gOOPOfyuiosfhMdBJlNoozlielSpbYWd+9UBsuYD6c2zFfJ1cBaLxVJ9FMTl8V1brQ58W0o6yPG8KIj1Fjeq6jl/XjweTR5tdQamu+Ix3Q2k8+zN+IZfC5fQX6DqxqGwCS5Q5Jy4/opwGJMI41J+HbaVBh5jpwUD5+vr2kTipLB9+lO2daZQHZEbg2SYT8AnsGomdrhMFhS2tz8b8AP//C/f7YCSflYMPQOiAAAAA"
+    },
+    {
+      "group": "accessoire",
+      "reference": "ACCLV018",
+      "label": "Siphon vertical 1¼″",
+      "priceHT": 17,
+      "thumbnail": "data:image/webp;base64,UklGRmwBAABXRUJQVlA4IGABAAAQCgCdASojACIAPlEejEQjoaEeOgQAOAUEtIAJw0xVr8jNRm01X7M/hJ/h/JH8uf6H3B/1a/1/X0/YD0M0KsYmy6Fg9VY9LJUYo8JI6xasy0nJbbzmU0VwAAD+/3Z5jtyUPh6VK9rSv4HzYgDd/OTgohZ/T1nGHRasoLOSlDTyi8Xsej2+euGm6z5jzoWkSz3ulVB9JtBDsQHBUYX87Nn1e2oi+/H7cRCD//2AeOUX9aSnNS0xfitqDhNSX85ZEsC4pT6YyLjoM+Ib3PS+PMeNGKPZ42Q265G99SakG5NXci8S6mA/vVCEfdFLr8sdUnMrT4//5bDj8fomGfLWr//baedJ/4bEOLB3ZwVphLM5cr/VGRd2Jl5ZX+iyPSGTWYfz9rcRJ2TwvKYwB22cebqj+kQyfntf1+1hhGybEa8KP/8JofY8OXDe+p+Hw8u6t7gzN+39pJAAvw4CZongAAAA"
+    },
+    {
+      "group": "accessoire",
+      "reference": "ACCLV019",
+      "label": "Tube flexible 32 mm",
+      "priceHT": 9,
+      "thumbnail": "data:image/webp;base64,UklGRvgAAABXRUJQVlA4IOwAAAAwBgCdASojACIAPk0ejEQioaEeOgQAKATEtIADpQKZu9N/PX+52/gdX7zAcPeDxeiQoG4ktFeX4eyAAP7/dnn5rvOPn/hrRwUQFtKKqgWk3se3H2CYWV3/y5tQTRYuPh/eQmEr12Pb0mQhhM5aqUG6y/t8pMIu8UPHnNKx+xQ95nome2wlcflLEmf9hvP6UuYrU6qm/lxBFjW//22n/XX4/8N2YSvEtp2tf/vTib/iR9XKySGa3iyZJGrvNzRfstxXyFeuciPVci3prsb1Ie/PLGyg4P+kkKdQlWIZFfTSiX/1gbvwEs1/OgAAAA=="
+    },
+    {
+      "group": "accessoire",
+      "reference": "ACCLV003",
+      "label": "Siphon flexible PP",
+      "priceHT": 22,
+      "thumbnail": "data:image/webp;base64,UklGRnYBAABXRUJQVlA4IGoBAADQCACdASojACIAPlUikEUjoiGXGgWYOAVEtIAGdZ+8rmLzWfOf/I9wn9UN9N/W4hVf4RUnQRlJ+jw5SpL2UDQpCuMdNqKgxgD+YKoWnLwAAP7/MmL42FueAXIvY7TzyOAm4pchtv+8oCxTx6Fs+8KfTjzILCBJiyHgac7+MtnO///AsP/qu/xVhzc6npy/lH/7GqMdPcBGbZ0mjodV59fzwZsWOOe/iIyKov8vqkiez//t+bjPFXz9un2NURv+5SKlZqhz84epPSzg1G6/KYU0Bijp3OwONDrd+f+s1hOgw492tU+asXSgzOWvpQkPKhlUG0YVaNRSLdQvegUu1awnYeW652swicXEj3hvFb/pj//VPl/90FKdBbfm6Drm7azvk18b3hiGJOrAjVCnnyCZm7vTVFx7r/t6Muc/S7ubNR3CuOdIshEUiW2exab4tfyZZWG+iq/7qgUpAm3GhbKR90j0Na0FMAAAAA=="
+    }
+  ]
+}

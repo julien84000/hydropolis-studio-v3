@@ -1,0 +1,7 @@
+# Cielo — galerie et préparation tarifaire
+
+Deux entrées sur les mêmes modèles : 39 collections et 18 types rangés dans les six familles du menu fabricant. 308 pages produit distinctes, 336 cartes de type, photos de modèle du site. Les 20 pages Shui Comfort disposent de codes et liens techniques rapprochés. Ce ne sont ni 308 références tarifaires ni 308 rendus de finition. Les pastilles `/finiture/` ne remplacent pas une photo de produit. La recette Chromium vérifie le changement de mode, la recherche par code dans la collection, le PDF exact `SHCOLAT40` et l’absence de débordement à 390 px.
+
+Aucun prix saisi ni ajout au devis dans ce brouillon. Le fichier public XLSX de l’édition fournie doit être ouvert comme source de référence, en gardant les zéros significatifs, la version, l’unité et les variantes. Un même code à plusieurs prix, une finition indécidable ou un visuel de collection n’autorise pas une vente chiffrée automatique : séparer les anomalies et les rattachements vérifiés. Comparer les lignes et les visuels des pages tarif PDF, y compris pièces et accessoires, sans remplacer une variation de finition par une image d’apparence proche. Ne pas publier sans cette vérification.
+
+Les conditions d’achat sont internes au serveur (variables privées, route admin). Aucun fichier client, contact, mémo ou remise dans ce dépôt public de travail. Ne pas appliquer de coût si la catégorie de remise est incertaine ; ne pas présumer la base du franco ni l’interprétation du régime exposition.
