@@ -341,7 +341,7 @@ async function checkAuth(){
 async function loadCloudProjects(){
   const cacheKey=offlineProjectListKey();
   try{
-    const data=await apiFetch("/api/projects");
+    const data=await authRequest("/api/projects");
     cloud.projects=data.projects||[];
     if(cacheKey)writeOptionalStorage(cacheKey,JSON.stringify(cloud.projects));
   }catch(e){
@@ -6723,7 +6723,7 @@ function refreshCatalogUiAfterChunk(){
   renderCatalog();
 }
 
-async function loadSupplierCatalogs(){
+async function loadSupplierCatalogs({repairProject=true}={}){
   const countEl=$("#resultCount");
   const catalogCount=$("#catalogCount");
 
@@ -6838,8 +6838,10 @@ async function loadSupplierCatalogs(){
   }
 
   catalogReady=failed===0;serverSearchRows=[];serverSearchSeq++;clearTimeout(serverSearchTimer);
-  harmonizeSavedCatalogProducts();
-  if(reconcileProjectRoughIns().changed)saveState();
+  if(repairProject){
+    harmonizeSavedCatalogProducts();
+    if(reconcileProjectRoughIns().changed)saveState();
+  }
   refreshCatalogUiAfterChunk();
   renderSelection();
   renderRooms();
@@ -6951,26 +6953,44 @@ async function startHydropolisWorkspace(){
   if(cloud.started)return;
   cloud.started=true;
 
-  await loadCloudProjects();
-
-  const last=readOptionalStorage("hydropolis-last-project");
-  const existing=cloud.projects.find(p=>p.id===last) || cloud.projects[0] || null;
-
-  if(existing){
-    await openCloudProject(existing.id);
-    showView("dashboard");
-  }else{
-    loadState();
-    await hydrateCustomAssets();
-    harmonizeSavedCatalogProducts();
-    initFilters();renderRoomSelect();bindProject();bindCommercial();
-    renderSelection();renderRooms();renderCatalog();
-    showView("dashboard");
-  }
-
-  const resultCount=$("#resultCount"),catalogCount=$("#catalogCount");
+  // Catalogue display must not depend on reopening one cloud project.
+  const workspaceToken=cloud.token;
+  const catalogTask=loadSupplierCatalogs({repairProject:false}).catch(error=>{
+    console.error("[Hydropolis catalogue]",error);
+    const count=$("#catalogCount");
+    if(count)count.textContent="Catalogue non chargé complètement. Réessayez en rechargeant la page.";
+    return 0;
+  });
+  const resultCount=$("#resultCount");
   if(resultCount)resultCount.textContent=`${CATALOG.length} références · chargement des autres marques…`;
   updateCatalogSidebar();
+  void refreshIrsapCatalogueAvailability();
+
+  let projectInitialized=false;
+  try{
+    await loadCloudProjects();
+  
+    const last=readOptionalStorage("hydropolis-last-project");
+    const existing=cloud.projects.find(p=>p.id===last) || cloud.projects[0] || null;
+  
+    if(existing){
+      await openCloudProject(existing.id);
+      showView("dashboard");
+    }else{
+      loadState();
+      await hydrateCustomAssets();
+      harmonizeSavedCatalogProducts();
+      initFilters();renderRoomSelect();bindProject();bindCommercial();
+      renderSelection();renderRooms();renderCatalog();
+      showView("dashboard");
+    }
+    projectInitialized=true;
+  }catch(error){
+    if(cloud.token!==workspaceToken)return;
+    console.warn("[Hydropolis projets]",error);
+    updateCloudStatus("Projets non chargés. Le catalogue reste accessible.");
+  }
+  if(cloud.token!==workspaceToken)return;
 
   const session=cloud.token;
   const loadTerms=session?authRequest("/api/purchase-conditions/alpi").then(data=>{
@@ -6996,12 +7016,14 @@ async function startHydropolisWorkspace(){
     fetch("/tile-freight-logistics.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null)
   ]).then(([terms,index])=>{if(cloud.token!==session)return;if(terms.status==="fulfilled")tileFreightTerms={token:session,data:terms.value};if(index.status==="fulfilled")tileFreightIndex=index.value;}):Promise.resolve();
   const loadCatalogAndTreemmeMedia=async()=>{
-    const [_,media]=await Promise.all([loadSupplierCatalogs(),window.HydroTreemmeMedia?.load()]);
+    const [_,media]=await Promise.all([catalogTask,window.HydroTreemmeMedia?.load()]);
     if(media){window.HydroTreemmeMedia.hydrate(catalogIndex.maker("Treemme"),media);treemmeCatalogMediaReady=true;}
   };
   const loadFlorimPackaging=session?fetch("/florim-packaging-index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(index=>{if(cloud.token===session)florimPackagingIndex=index;}).catch(()=>{}):Promise.resolve();
   await Promise.all([loadCatalogAndTreemmeMedia(),loadTerms,loadTreemmeTerms,loadZero42Terms,loadFlorimTerms,loadFlorimPackaging,loadMarazziTerms,loadTileTransport]);renderMarginDashboard();
+  if(!projectInitialized||cloud.token!==workspaceToken)return;
   harmonizeSavedCatalogProducts();
+  if(catalogReady&&reconcileProjectRoughIns().changed)saveState();
   await refreshLegacyRecorBathImages();
   await refreshLegacyRitmonioTechnicalSheets();
   await refreshLegacyNicolazziV1131Images();
