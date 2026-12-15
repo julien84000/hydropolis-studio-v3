@@ -1496,6 +1496,8 @@ async function resolveRecorProductUrl(reference,designation){
 
 const NICOLAZZI_PDF_ASSET_FILE=path.join(__dirname,"public","nicolazzi_pdf_assets.json.gz");
 const nicolazziPdfIndex=require('./public/nicolazzi_pdf_index.json');
+const nicolazziShower379Index=require('./public/nicolazzi_shower_379_index.json');
+Object.assign(nicolazziPdfIndex.models,nicolazziShower379Index);
 function loadNicolazziPdfAssets(){return nicolazziPdfIndex;}
 function nicolazziPdfAssetKey(reference="",catalogBase=""){
   const base=String(catalogBase||nicolazziRefBase(reference)||"").trim();
@@ -4409,6 +4411,7 @@ app.get("/api/nicolazzi-pdf-asset",async(req,res)=>{
   const base=String(req.query?.base||"").trim(),model=nicolazziPdfIndex.models?.[base];
   if(!model)return res.status(404).send("Visuel Nicolazzi introuvable");
   res.set("Cache-Control","public, max-age=31536000, immutable").type(model.mime||"image/webp");
+  if(model.staticAsset)return res.sendFile(model.staticAsset,{root:path.join(__dirname,"public","nicolazzi","listino379")});
   try{await require('stream/promises').pipeline(require('./packed-assets').packedStream(NICOLAZZI_PDF_ASSET_FILE,['models',base],'image'),res);}
   catch(e){if(!res.headersSent&&!res.destroyed)res.status(500).end();}
 });

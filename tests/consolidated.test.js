@@ -15,11 +15,29 @@ const rawCatalog=()=>{
 };
 test('les fabricants et les parents configurables sont conservés',()=>{
   const rows=rawCatalog(),counts={};for(const p of rows)counts[p.manufacturer]=(counts[p.manufacturer]||0)+1;
-  assert.deepEqual(counts,{"41zero42":461,Florim:5889,CEDIT:521,Marazzi:6159,Amphora:171,Coalbrook:1513,Clou:1105,Alpi:4646,Catalano:1430,Nicolazzi:36303,Hotbath:2554,'Lefroy Brooks':3397,Gessi:16211,Ritmonio:16082,Recor:196,Fioranese:1156,Resigres:38,Vismaravetro:18,TDA:20,'Sira Concrete':5,Zucchetti:12053,Dornbracht:8996,Sbordoni:5216,Galassia:1090,Treemme:14306,Whitebirk:25,Samo:5,'WOW Design':1241});
-  assert.equal(rows.length,140807);
+  assert.deepEqual(counts,{"41zero42":461,Florim:5889,CEDIT:521,Marazzi:6159,Amphora:171,Coalbrook:1513,Clou:1105,Alpi:4646,Catalano:1430,Nicolazzi:36373,Hotbath:2554,'Lefroy Brooks':3397,Gessi:16211,Ritmonio:16082,Recor:196,Fioranese:1156,Resigres:38,Vismaravetro:18,TDA:20,'Sira Concrete':5,Zucchetti:12053,Dornbracht:8996,Sbordoni:5216,Galassia:1090,Treemme:14306,Whitebirk:25,Samo:5,'WOW Design':1241});
+  assert.equal(rows.length,140877);
   const tariff=require('../public/sira_tariff_2024.json');assert.equal(models.length,26);assert.equal(tariff.products.length,22);assert.equal(Object.keys(tariff.arctic).length,4);
   assert.equal(new Set(models.map(x=>x.collection)).size,5);
 });
+test('Nicolazzi p. 379 : deux corps de douche distincts, prix exacts et plan associé',()=>{
+  const rows=require('../public/catalog_nicolazzi_douches_379.json');
+  const index=require('../public/nicolazzi_shower_379_index.json');
+  const media=path.join(root,'public','nicolazzi','listino379');
+  assert.equal(rows.length,70);
+  assert.equal(new Set(rows.map(r=>r.reference)).size,70);
+  assert.equal(rows.filter(r=>r.base==='2525..01').length,35);
+  assert.equal(rows.filter(r=>r.base==='2625..60').length,35);
+  for(const [ref,collection,price] of [['2525CR01','Nuova Brenta',245],['2525BZ01','Nuova Brenta',312.5],['2525RG01','Nuova Brenta',443.75],['2625CR60','Mac Kinley',245],['2625BZ60','Mac Kinley',312.5],['2625RG60','Mac Kinley',443.75]]){
+    const row=rows.find(r=>r.reference===ref);
+    assert.deepEqual([row.collection,row.price,row.totalPrice,row.vat,row.catalogPage],[collection,price,price,'HT',379]);
+    assert(fs.existsSync(path.join(media,index[row.base].staticAsset)));
+    assert(fs.existsSync(path.join(root,'public',row.technicalSheetUrl)));
+  }
+  assert(rows.every(r=>!('purchaseDiscount' in r)&&!('purchasePrice' in r)));
+  assert(!rows.some(r=>/^2525.+60$|^2625.+01$/.test(r.reference)));
+});
+
 test('Sbordoni : tarif 2023, six chunks et visuels PDF isolés',()=>{
   const manifest=require('../public/catalog_manifest.json');
   const chunks=manifest.chunks.filter(x=>/^Sbordoni 2023 /.test(x.label||''));
