@@ -1,0 +1,18 @@
+"use strict";
+const assert=require("node:assert/strict");
+const covers=require("../public/irsap-collection-covers.json");
+const {official}=require("../public/irsap-configurator");
+const {sales}=require("../irsap-catalogue-server");
+const series=covers.find(x=>x.name==="Soul_S");
+assert.equal(covers.length,34);
+assert.equal(covers.reduce((sum,g)=>sum+Object.keys(g.cover.byEnergy).length,0),57);
+assert.ok(covers.every(g=>Object.values(g.cover.byEnergy).every(x=>x.scope==="model-only"&&official(x.image,"image"))));
+const example={kind:"seche-serviettes",range:"Soul_S",energy:"electrique",photoMatch:"missing",photo:"",tariffDate:"2027-01-04",price4:10000,status:"A"};
+const c={studioEffective:"2027-01-04",manufacturerEffective:"2027-01-04"};
+const salesRow=sales(c,example,"2027-01-04");
+assert.equal(salesRow.photo,series.cover.byEnergy.electrique.image);assert.equal(salesRow.photoMatch,"model-only");
+assert.equal(salesRow.saleHT,1);
+const userExact={...example,photo:"verified.jpg",photoMatch:"exact-reference-and-finish"};
+assert.equal(sales(c,userExact,"2027-01-04").photo,"verified.jpg");
+assert.equal(sales(c,{...example,kind:"radiateurs"},"2027-01-04").photo,"");
+console.log("IRSAP : 34 gammes / 57 combinaisons illustrées ; la photo de finition exacte garde la priorité.");
