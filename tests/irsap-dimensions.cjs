@@ -1,0 +1,21 @@
+'use strict';
+const assert=require('node:assert/strict'),zlib=require('node:zlib');
+const {mergeDimensions,validate,sales}=require('../irsap-catalogue-server');
+const {dimKey,powerLabel,powerKey}=require('../public/irsap-configurator');
+const row={reference:'QA001',kind:'radiateurs',energy:'eau-chaude',range:'QA',designation:'Radiateur test',tariffDate:'2027-01-04',
+ finishCode:'01',finishLabel:'Blanc',price4:1234567,eco4:10101,status:'A',tariffUnitQuantity:1,unit:'EA',powerW:500,powerBasis:'DT50',photo:'',technicalSheet:1,installation:''};
+const pack={schema:'hydropolis-irsap-v1',manufacturerEffective:'2027-01-04',studioEffective:'2026-12-14',rows:[row],documents:['https://www.irsap.com/resources/images/qa.pdf']};
+const zip=zlib.gzipSync(JSON.stringify(pack));
+const metadata={edition:pack.manufacturerEffective,rows:[['QA001',1333,500]]};
+const out=mergeDimensions(zip,metadata);
+assert.equal(out.changed,1);
+assert.deepEqual(JSON.parse(zlib.gunzipSync(out.bytes)),{...pack,rows:[{...row,heightMm:1333,widthMm:500}]});
+assert.equal(mergeDimensions(out.bytes,metadata).changed,0);
+for(const x of [{...metadata,edition:'2026-01-01'},{...metadata,rows:[['UNKNOWN',1,1]]},{...metadata,rows:[['QA001',-1,2]]},{...metadata,rows:[...metadata.rows,...metadata.rows]}])assert.throws(()=>mergeDimensions(zip,x));
+const c=validate(out.bytes), v=sales(c,c.byRef.get('QA001'),'2027-01-04');
+assert.equal(v.saleHT,123.4567);assert.equal(v.ecoHT,1.0101);assert.equal(v.technicalSheet,pack.documents[0]);
+assert.ok(!('purchaseDiscount' in v)&&!('price4' in v));
+assert.equal(dimKey(v),'1333x500');assert.equal(powerKey(v),'500|DT50');assert.equal(powerLabel(v),'500 W · ΔT 50 °C');
+assert.equal(powerLabel({...v,powerBasis:'W'}),'500 W');
+assert.equal(dimKey({}),'non-documentee');
+console.log('Dimensions ARTICLE, quote HT et éco inchangés, installation répétée sans réécriture, refus des entrées incohérentes.');
