@@ -1,0 +1,5 @@
+# Itaca, I Catini, Les Petites — rapprochement des pages actives
+
+54 pages existantes lues sur ceramicacielo.it. 20 contiennent des codes explicitement précédés de « art. » dans le bloc produit. Les 37 codes distincts lus donnent 36 correspondances strictes code + collection dans le tarif, pour 636 lignes. Ne pas traiter les 34 autres pages comme vérifiées : plusieurs renvoient à un configurateur sans afficher un code dans le descriptif. Certains modèles sont des compositions. Photos du bloc produit illustratives uniquement, sans attribution de finition. Onze pages fournissent un lien PDF littéralement identique au code, à vérifier séparément quand la portée de la fiche est incertaine.
+
+Exemple : Itaca ovale annonce ITLAO et ITLAOTR, cette dernière avec trop-plein. La fiche liée ITLAO ne doit pas être présentée comme une fiche exacte d’ITLAOTR. Le prototype garde les deux codes, les associations tarifaires distinctes et le document exact. Test Chromium ordinateur/mobile et intégrité des 10 416 lignes du tarif vérifiés ; pas de mise en ligne.
