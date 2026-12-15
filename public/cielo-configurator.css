@@ -30,3 +30,9 @@
 .cielo-catalogue button.cielo-add:hover:not(:disabled) {background:#183529}
 .cielo-catalogue button.cielo-add:disabled {background:#dce4d9;color:#344c3c;border-color:#90a68e}
 @media(max-width:500px){.cielo-catalogue button.cielo-add {width:100%}}
+.cielo-wc-options{flex:1 0 100%;min-width:0;border-top:1px solid #c8d1c3;padding-top:.7rem}
+.cielo-wc-options p{margin:0 0 .45rem}
+.cielo-wc-options label{display:flex;flex-direction:column;gap:.35rem;font-weight:650}
+.cielo-wc-options select{display:block;width:100%;max-width:100%;min-width:0;border:1px solid #c9c4b8;border-radius:8px;padding:.65rem;background:#fff;color:#272620;font:inherit;}
+.cielo-wc-options .cielo-wc-total{font-weight:700;margin-top:.65rem}
+.cielo-wc-options .cielo-wc-total:empty{display:none}

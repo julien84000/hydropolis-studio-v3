@@ -30,9 +30,9 @@ const pub=path.resolve(__dirname,'../public');
  const normalizedRoomId=x=>x;
  const cachedManufacturerImage=()=>null,recorEmbeddedVisual=()=>'';
  const state={selected:[]};
- const commitSelectedRecords=rs=>{state.selected.push(...rs);localStorage.setItem('test-project',JSON.stringify(state));return rs.map(r=>r.id);};
+ const commitSelectedRecords=rs=>{window.lastCommitSize=rs.length;state.selected.push(...rs);localStorage.setItem('test-project',JSON.stringify(state));return rs.map(r=>r.id);};
  const toast=()=>{};
- ${create}
+ ${create.replace('function createSelectedProductRecord(p,roomId,parentId=""){','function createSelectedProductRecord(p,roomId,parentId=""){if(window.rejectSeat&&p.productType==="Abattant WC")return null;')}
  ${add}
  document.querySelector('#open').onclick=()=>HydroCieloConfigurator.openStudio({onAdd:async item=>addCieloToProject(item,'demo','test')});
  `});
@@ -78,6 +78,34 @@ const pub=path.resolve(__dirname,'../public');
  assert.match(await page.locator('.cielo-selected-price').innerText(),/LGVA · GLOSS WHITE · 501,00.*HT/);
  assert.equal(await page.locator('.cielo-finish').count(),1);
  assert.equal(await page.locator('#cielo-configurator').evaluate(el=>el.scrollWidth>el.clientWidth+1),false);
+ await page.getByRole('button',{name:'Fermer',exact:true}).click();
+ await page.locator('#open').click();
+ await page.getByRole('searchbox').fill('ITVAK');
+ await page.locator('.cielo-card').first().click();
+ await page.getByRole('button',{name:'AVENA · ITVAK AV',exact:true}).click();
+ assert.match(await page.locator('.cielo-wc-options').innerText(),/CSB27 inclus.*silicone/);
+ assert.equal(await page.getByRole('option',{name:/CPVITT AV/}).count(),0);
+ await page.getByRole('combobox',{name:'Abattant assorti'}).selectOption('0');
+ assert.match(await page.locator('.cielo-wc-options .cielo-wc-total').innerText(),/1.?123,00.*HT/);
+ await page.getByRole('button',{name:'AGAVE · ITVAK AG',exact:true}).click();
+ assert.equal(await page.getByRole('combobox',{name:'Abattant assorti'}).inputValue(),'');
+ assert.equal(await page.getByRole('option',{name:/CPVITTF AG/}).count(),1);
+ await page.getByRole('button',{name:'AVENA · ITVAK AV',exact:true}).click();
+ await page.getByRole('combobox',{name:'Abattant assorti'}).selectOption('0');
+ const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('test-project')).selected.length);
+ await page.evaluate(()=>{window.rejectSeat=true;});
+ await page.getByRole('button',{name:'Ajouter cuvette et abattant au devis',exact:true}).click();
+ await page.getByRole('status').filter({hasText:'Aucun article ajouté'}).waitFor();
+ assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('test-project')).selected.length),before);
+ await page.evaluate(()=>{window.rejectSeat=false;});
+ await page.getByRole('button',{name:'Ajouter cuvette et abattant au devis',exact:true}).click();
+ await page.locator('#cielo-configurator').waitFor({state:'detached'});
+ const [bowl,seat]=await page.evaluate(()=>JSON.parse(localStorage.getItem('test-project')).selected.slice(-2));
+ assert.deepEqual([[bowl.reference,bowl.price],[seat.reference,seat.price]],[['ITVAK AV',797],['CPVITTF AV',326]]);
+ assert.equal(seat.accessoryFor,bowl.id);
+ assert.equal(seat.image,'');
+ assert.equal(await page.evaluate(()=>window.lastCommitSize),2);
+ assert.ok(await page.evaluate(()=>!JSON.parse(localStorage.getItem('test-project')).selected.some(x=>x.reference==='508')));
  await page.close();
  }
  console.log('Cielo : tarif compressé, ajout 725 € HT, finition LN, image modèle et fiche conservés sur projet test.');

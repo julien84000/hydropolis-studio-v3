@@ -65,6 +65,13 @@
   [8986,['ITVAK','NI','NINFEA','NI']],[8987,['ITVAK','AM','ANEMONE','AM']],
   [8988,['ITVAK','NI','FUMO','FU']],[8989,['ITVAK','AM','TALPA','TP']]
  ]);
+ const paletteCorrections=new Map([
+  [8912,['ITVSK','AG','ARENARIA','AGAVE']],[8933,['CPVITTF','AG','ARENARIA','AGAVE']],
+  [8953,['ITBS','AG','ARENARIA','AGAVE']],[8973,['ITVAK','AG','ARENARIA','AGAVE']],
+  [8993,['ITBI','AG','ARENARIA','AGAVE']],
+  [2356,['CALAD','AG','AVENA','AGAVE']],[2381,['CALADSF','AG','AVENA','AGAVE']],
+  [2705,['CAPIO','AN','AVENA','ARENARIA']]
+ ]);
  function reviewedRows(book){
   if(book.edition!=='2025 / n°33')return book.rows;
   const rows=new Map(book.rows.map(r=>[r.workbookRow,r]));
@@ -74,6 +81,10 @@
    duplicate.ean==='8052462088258'&&original.ean===duplicate.ean&&original.publicPriceCents===duplicate.publicPriceCents;
   return book.rows.flatMap(r=>{
    if(samePomice&&r===duplicate)return [];
+   // Correct only the rows confirmed by Itaca and I Catini palettes n°33.
+   const paletteFix=paletteCorrections.get(r.workbookRow);
+   if(paletteFix&&r.reference===paletteFix[0]&&r.finishCode===paletteFix[1]&&r.finish===paletteFix[2])
+    return [{...r,finish:paletteFix[3]}];
    const rule=reviewed.get(r.workbookRow);
    if(!rule||r.pricingStatus!=='needs-review'||r.reference!==rule[0]||clean(r.finishCode)!==rule[1]||r.finish!==rule[2])return [r];
    return [{...r,finishCode:rule[3]||null,pricingStatus:'public-source'}];
@@ -122,6 +133,69 @@
    if(wcNote[p.id])p.wcNote=wcNote[p.id];
   }
  }
+ // The adjacent seat entries on the same manufacturer tariff pages are
+ // compatible and sold separately. No inferred family-wide matches.
+ const wcSeats=[
+  ['Otis',['OTVSK','OTVAK'],['CPVOTT','CPVOTTF'],[56,58]],
+  ['Itaca',['ITVSK','ITVAK'],['CPVITT','CPVITTF'],[98,100]],
+  ['I Catini',['CAVSK'],['CPVCAT','CPVCATF'],[282]],
+  ['Mare',['MRVSK','MRVAK'],['CPVMRT','CPVMRTF'],[502,504]],
+  ['Era',['ERVSK','ERVAK'],['CPVERT','CPVERTF'],[520,522]],
+  ['Shui Comfort',['SHCOVSK','SHCOVAKTR'],['CPVSHCOT','CPVSHCOTF'],[538,540]],
+  ['Smile Pro',['SMVSKP','SMVAKP','SMVSRKP','SMVARKP'],['CPVEJSMPF'],[554,556,558,560]],
+  ['Smile',['SMVSNWK','SMVSNW','SMVASK','SMVAS','SMVASTR','SMVSRK','SMVSR','SMVASR','SMVAPR','SMVMR'],['CPVSM','CPVSMF','CPVSMNEWF'],[562,562,564,564,566,570,570,572,572,575]],
+  ['Smile Pro',['EJVSKP','EJVSRKP','EJVAKP'],['CPVEJSMPF'],[588,590,592]],
+  ['Enjoy',['EJVSKR','EJVSK','EJVS','EJVA'],['CPVEJT','CPVEJTF','CPVEJNEWF'],[594,596,596,598]],
+  ['Le Giare',['LGVS','LGVA'],['CPVLGT','CPVLGTF'],[612,614]]
+ ];
+ const includedFixing=new Set(['OTVSK','ITVSK','CAVSK','MRVSK','ERVSK','SHCOVSK','SMVSKP','SMVSRKP','SMVSNWK','SMVSNW','SMVSRK','SMVSR','EJVSKP','EJVSRKP','EJVSKR','EJVSK','EJVS','LGVS']);
+ const seatByBowl=new Map(wcSeats.flatMap(([collection,bowls,seats,pages])=>bowls.map((bowl,i)=>[bowl,{bowl,collection,seats,pdfPage:pages[i]}])));
+ // Exact suffixes listed in the starred palette on the same PDF price page.
+ const seatPdfVariants={
+  'SHCOVSK|CPVSHCOTF|LN':['LINO',35600],
+  'SHCOVAKTR|CPVSHCOTF|LN':['LINO',35600],
+  'LGVS|CPVLGTF|AG':['AGAVE',32600],
+  'SMVMR|CPVSMF|AG':['AGAVE',32600],
+  'SMVMR|CPVSMNEWF|AG':['AGAVE',32600]
+ };
+ const authorizedWc=new WeakSet();
+ function accessoryRule(row){
+  const key=clean(row?.reference);
+  return seatByBowl.get(key)||(key.endsWith('N')&&row.finish==='GLOSS BLACK'?seatByBowl.get(key.slice(0,-1)):null);
+ }
+ function wcOptions(product,row,prices){
+  if(!product?.typeIds?.some(n=>[9,10,12].includes(n))||!product.tariffs?.includes(row)||row.pricingStatus!=='public-source')return null;
+  const rule=accessoryRule(row);if(!rule)return null;
+  const seedCode=clean(row.finishCode);
+  const black=row.finish==='GLOSS BLACK'&&(seedCode==='N'||row.reference===rule.bowl+'N');
+  const suffix=black?'N':seedCode;
+  const fixation=includedFixing.has(rule.bowl)?'Fixations incluses. Le kit 508 n’est pas à ajouter au devis.':
+   rule.bowl==='ITVAK'?'Coude CSB27 inclus. Fixation périphérique au silicone selon la notice fabricant, sans kit de WC suspendu.':'';
+  // Printed page 588 says matt, Excel says gloss for the same Enjoy Pro black SKU.
+  const rows=black&&rule.bowl==='EJVSKP'?[]:rule.seats.flatMap(base=>{
+   const families=suffix==='N'?[base+'N',base]:[base];
+   const exact=families.flatMap(ref=>(prices.get(ref+'|'+norm(rule.collection))||[]).filter(r=>{
+    const code=clean(r.finishCode)||(ref===base+'N'?'N':'');
+    return code===suffix&&clean(r.finish).toUpperCase()===clean(row.finish).toUpperCase()&&r.pricingStatus==='public-source'&&Number.isSafeInteger(r.publicPriceCents)&&r.publicPriceCents>0;
+   }));
+   const pdf=seatPdfVariants[rule.bowl+'|'+base+'|'+suffix];
+   // A conflicting or ambiguously labelled Excel row must not be bypassed.
+   const baseRows=prices.get(base+'|'+norm(rule.collection))||[];
+   if(!exact.length&&pdf&&pdf[0]===clean(row.finish).toUpperCase()&&baseRows.some(r=>r.finish==='GLOSS WHITE')&&
+     !baseRows.some(r=>clean(r.finishCode)===suffix))
+    exact.push({reference:base,finishCode:suffix,finish:pdf[0],collection:rule.collection,publicPriceCents:pdf[1]});
+   if(exact.length!==1)return [];
+   const r=exact[0],name=base==='CPVEJSMPF'?'ReSeat à fermeture ralentie':base.endsWith('NEWF')?'Slim à fermeture ralentie':base.endsWith('F')?'Fermeture ralentie':'Fermeture standard';
+   return [{manufacturer:'Ceramica Cielo',reference:[r.reference,r.finishCode].map(clean).filter(Boolean).join(' '),collection:r.collection,
+     category:'Accessoires',productType:'Abattant WC',designation:'Abattant '+name+' · '+r.finish,finish:r.finish,quantity:1,pricingUnit:'piece',
+     price:r.publicPriceCents/100,totalPrice:r.publicPriceCents/100,pricingStatus:'verified',configuratorType:'cielo-2025'}];
+  });
+  return {fixation,seats:rows,pdfPage:rule.pdfPage};
+ }
+ function withWcSeat(picked,seat){
+  const item=Object.freeze({...picked,cieloSeat:Object.freeze({...seat})});authorizedWc.add(item);return item;
+ }
+ function isVerifiedWcComposition(item){return !!item&&authorizedWc.has(item);}
  function joinPrices(api,book,modelPhotos=[]){
   const photos=new Map(modelPhotos.filter(r=>r.match==='model-only'&&cataloguePhotoPath(r.image)&&Number.isInteger(r.pdfPage)&&r.pdfPage>0)
     .map(r=>[clean(r.reference)+'|'+norm(r.collection),r]));
@@ -202,6 +276,7 @@
  function open(data,cardsByType,book,supplemental,options={}){
 
   document.querySelector('#cielo-configurator')?.close();
+  const prices=pricingIndex(book);
   const api=joinPrices(visualSeed(data,cardsByType,supplemental),book,options.modelPhotos||[]),d=el('dialog','','cielo-catalogue');d.id='cielo-configurator';d.setAttribute('aria-labelledby','cielo-title');
   const top=el('header','','cielo-header'),title=el('h2','Catalogue Ceramica Cielo'),close=el('button','Fermer');title.id='cielo-title';
   close.type='button';close.onclick=()=>d.close();top.append(title,close);d.append(top);
@@ -248,9 +323,34 @@
          row.pricingStatus==='needs-review'?'Combinaison à vérifier':eur(row.publicPriceCents)+(options.priceBasis==='HT'?' HT':'')].filter(Boolean).join(' · ');
        selection.replaceChildren(summary);
        const picked=quoteSelection(product,row,options);
-       if(picked){const add=el('button','Ajouter '+picked.reference+' au devis','cielo-add');add.type='button';
-        add.onclick=async()=>{add.disabled=true;buttons.forEach(b=>b.disabled=true);try{if(!await options.onAdd(picked))throw Error('Article non ajouté.');d.close();}
-        catch(e){status.textContent=e?.message||'Article non ajouté.';add.disabled=false;buttons.forEach(b=>b.disabled=false);}};selection.append(add);}
+       if(picked){
+        const accessory=wcOptions(product,row,prices),add=el('button','Ajouter '+picked.reference+' au devis','cielo-add');
+        const total=el('p','','cielo-wc-total');
+        total.setAttribute('aria-live','polite');add.type='button';
+        let seatPicker;
+        if(accessory){
+         const cell=el('div','','cielo-wc-options');
+         if(accessory.fixation)cell.append(el('p',accessory.fixation));
+         if(accessory.seats.length){
+          const label=el('label','Abattant assorti (vendu séparément)');
+          seatPicker=el('select');seatPicker.setAttribute('aria-label','Abattant assorti');
+          seatPicker.add(new Option('Sans abattant', ''));
+          accessory.seats.forEach((seat,i)=>seatPicker.add(new Option(seat.designation+' · '+seat.reference+' · '+eur(seat.price*100)+' HT',String(i))));
+          label.append(seatPicker);cell.append(label,total);
+         }else cell.append(el('p','Aucun abattant assorti chiffrable dans cette finition.'));
+         selection.append(cell);
+        }
+        const selectedSeat=()=>seatPicker?.value?accessory.seats[Number(seatPicker.value)]:null;
+        if(seatPicker)seatPicker.onchange=()=>{
+         const seat=selectedSeat();
+         total.textContent=seat?'Total cuvette + abattant : '+eur(Math.round(picked.price*100)+Math.round(seat.price*100))+' HT':'';
+         add.textContent=seat?'Ajouter cuvette et abattant au devis':'Ajouter '+picked.reference+' au devis';
+        };
+        add.onclick=async()=>{const seat=selectedSeat();add.disabled=true;buttons.forEach(b=>b.disabled=true);if(seatPicker)seatPicker.disabled=true;
+         try{if(!await options.onAdd(seat?withWcSeat(picked,seat):picked))throw Error('Article non ajouté.');d.close();}
+         catch(e){status.textContent=e?.message||'Article non ajouté.';add.disabled=false;buttons.forEach(b=>b.disabled=false);if(seatPicker)seatPicker.disabled=false;}};
+        selection.append(add);
+       }
       }
       const bucket=new Map();
       for(const row of product.tariffs){const chip=finishChip(row.finish);if(!bucket.has(chip.group))bucket.set(chip.group,[]);bucket.get(chip.group).push({row,chip});}
@@ -358,5 +458,5 @@
   // User-confirmed public HT. Reject ambiguous rows and duplicate SKUs in quoteSelection.
   return open(data,cards,book,supplemental,{priceBasis:'HT',verifiedAddRefs:true,modelPhotos,onAdd});
  }
- return {open,openStudio,browseCatalogue,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection,finishChip};
+ return {open,openStudio,browseCatalogue,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection,finishChip,wcOptions,isVerifiedWcComposition};
 });
