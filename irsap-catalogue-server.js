@@ -131,7 +131,7 @@ function browseCatalogue(c,filters,today){
   browseIndexes.set(c,entries);
  }
  const words=normCatalogue(filters.q).split(' ').filter(Boolean);
- const base=words.length?entries.filter(row=>words.every(word=>row.search.includes(word))):entries;
+ const base=filters.exact==='1'?entries.filter(x=>x.row.reference.toUpperCase()===filters.q.trim().toUpperCase()):words.length?entries.filter(row=>words.every(word=>row.search.includes(word))):entries;
  const facets=Object.fromEntries(catalogueFields.map(field=>[field,new Set()]));
  const found=[];
  for(const item of base){
@@ -234,7 +234,7 @@ function install(app,{requireAuth,requireAdmin,pgPool,dataDir,production,getTerm
   return res.json({rows:group.map(r=>sales(c,r,today))});
  }));
  app.get(route+'/browse',guarded((req,res,c,today)=>{
-  const filters={q:'',collection:'',category:'',productType:'',finish:'',page:0};
+  const filters={exact:req.query.exact==='1'?'1':'0',q:'',collection:'',category:'',productType:'',finish:'',page:0};
   for(const field of ['q',...catalogueFields])if(req.query[field]!==undefined){
    if(typeof req.query[field]!=='string'||req.query[field].length>(field==='q'?160:94))return res.status(400).json({error:'Filtre IRSAP invalide.'});
    filters[field]=req.query[field];

@@ -29,3 +29,6 @@ La liste de chaque marque est accessible depuis son bouton, son filtre ou une re
 Production observée V11.64.166. Aucun changement Render. Fusion des deux blocs concurrents du serveur, maintien de #234 et de la pagination. Fichiers repris de #235 : irsap-catalogue-server.js, public/irsap-configurator.css, public/irsap-configurator.js, scripts/irsap_dimensions_private.py, tests/irsap-dimensions.cjs, tests/irsap-guided-browser.cjs.
 Tests réussis : node tests/irsap-dimensions.cjs, node tests/cielo-irsap-normal-catalogue.cjs et node --check sur public/app.js et public/irsap-configurator.js. Aucune migration lancée. Suite : mutualiser les cartes pour la recherche exacte toutes marques.
 Dernier commit avant ce point : 36e08001796837d41b8363956f051e7e056a002a. Tête actualisée par git rev-parse origin/feat/catalogue-listes-cielo-irsap.
+
+Recherche exacte toutes marques dans public/app.js, public/cielo-configurator.js et irsap-catalogue-server.js. Cartes partagées, annulation des requêtes périmées. node --check public/app.js et node tests/cielo-irsap-normal-catalogue.cjs passent avec cas exacts et partiels. Suite : recette isolée sur les deux largeurs. Aucun changement Render.
+Dernier commit avant ce point : bb70f15fdb2609e0e8e627b8c7ecd54bd5671cc9. Tête actualisée par git rev-parse origin/feat/catalogue-listes-cielo-irsap.

@@ -2368,6 +2368,59 @@ function launchAlpiConfigurator(initial,roomId){
 
 const manufacturerGridState={signature:"",page:0,stamp:"",request:0,task:null,abort:null,token:""};
 const manufacturerGridFilters={collection:"collectionFilter",category:"categoryFilter",productType:"typeFilter",finish:"finishFilter"};
+function appendManufacturerCards(results,maker,rows,room,projectId,auth){
+  for(const r of rows){
+   const heat=maker==="IRSAP";
+   const price=heat?r.saleHT:r.price,verified=(heat?r.status==="price-verified":r.pricingStatus==="verified")&&Number.isFinite(price)&&price>0;
+   const photo=heat?window.HydroIrsap.official(r.photo,"image"):r.image;
+   const links=heat?window.HydroIrsap.documentLinks(r):[...(r.technicalSheetUrl?[{url:r.technicalSheetUrl,label:"Fiche technique",external:true}]:[]),...(r.manufacturerUrl?[{url:r.manufacturerUrl,label:"Fiche fabricant",external:true}]:[])];
+   const exact=heat&&r.photoMatch==="exact-reference-and-finish";
+   const html=(photo?'<div class="catalog-thumb"><div class="product-visual-frame"><img class="catalog-cached-image" loading="lazy" decoding="async" alt="" src="'+esc(photo)+'"></div></div>':'<div class="catalog-thumb"><div class="photo-missing">Visuel à vérifier</div></div>')+
+    '<div><div class="r-top"><span class="ref">'+esc(r.reference)+'</span><span class="badge">'+esc(maker)+'</span><span class="badge">'+esc(r.collection)+'</span><span class="badge">'+esc(r.category)+'</span></div>'+
+    '<div class="designation">'+esc(r.designation)+'</div><div class="meta">'+esc((heat?r.finish?.label:r.finish)||"")+'</div>'+
+    (heat&&r.powerW?'<div class="meta">'+esc(String(r.powerW)+" W"+(r.powerBasis&&r.powerBasis!=="W"?" · "+r.powerBasis.replace(/^DT/,"ΔT"):""))+'</div>':'')+
+    '<div class="manufacturer-tools v11-resource-tools">'+links.map(({url,label})=>'<a class="source-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>').join("")+'</div>'+
+    (photo?'<div class="photo-status">'+(exact?'Photo de la finition exacte':'Photo du modèle · finition illustrative')+'</div>':'')+'</div>'+
+    '<div class="price-box"><small class="v11-price-label">Prix public</small><div class="price">'+(verified?euro(price)+' HT':"À confirmer")+'</div>'+
+    (heat&&verified&&r.ecoHT>0?'<div class="internal">Éco-contribution : '+euro(r.ecoHT)+' HT à part</div>':'')+
+    (verified&&room&&(!heat||projectId)?'<button class="btn primary add" type="button">Ajouter au projet</button>':'')+'</div>';
+   const article=document.createElement("article");article.className="result v11-product-card";article.dataset.reference=r.reference;article.innerHTML=html;results.append(article);
+   const img=article.querySelector("img");if(img)img.onerror=()=>{img.parentElement.parentElement.innerHTML='<div class="photo-missing">Visuel à vérifier</div>';article.querySelector(".photo-status")?.remove();};
+   const add=article.querySelector(".add");if(add)add.onclick=async()=>{
+    add.disabled=true;
+    try{
+     if(heat)await addIrsapToProject(r,room.id,projectId,auth);
+     else addCieloToProject(r,room.id,projectId);
+    }catch(e){toast(e?.message||"Article non ajouté.");}
+    finally{add.disabled=false;}
+   };
+  }
+}
+
+let exactSearchTimer,exactController;
+function searchExactManufacturers(results,count,q,fs,total){
+ const session=cloud.token,projectId=cloud.currentProjectId;
+ const room=roomById(normalizedRoomId($("#targetRoom")?.value||""));
+ const filters={...fs,q,exact:"1",page:0};
+ const controller=exactController=new AbortController();
+ exactSearchTimer=setTimeout(async()=>{
+  const makers=["Ceramica Cielo"];
+  if(session&&window.HydroIrsap)makers.push("IRSAP");
+  const matches=await Promise.allSettled(makers.map(async maker=>maker==="IRSAP"
+   ?apiFetch("/api/irsap-catalogue/browse?"+new URLSearchParams(filters),{cache:"no-store",signal:controller.signal})
+   :window.HydroCieloConfigurator.browseCatalogue(filters)));
+  if(controller.signal.aborted||session!==cloud.token||projectId!==cloud.currentProjectId)return;
+  const cards=document.createDocumentFragment();
+  matches.forEach((match,index)=>{
+   if(match.status==="fulfilled")appendManufacturerCards(cards,makers[index],match.value.rows,room,projectId,session);
+  });
+  const added=cards.childElementCount;
+  if(!added)return;
+  results.querySelector(":scope > .empty")?.remove();
+  results.prepend(cards);
+  if(count)count.textContent=(total+added).toLocaleString("fr-FR")+" résultat"+(total+added>1?"s":"");
+ },250);
+}
 function manufacturerGridPage(maker,search,results,count){
  const session=cloud.token,auth=maker==="IRSAP"?session:"",stateView=manufacturerGridState;
  if(stateView.token!==session){
@@ -2416,32 +2469,7 @@ function manufacturerGridPage(maker,search,results,count){
   }
   if(count)count.textContent=payload.total.toLocaleString("fr-FR")+" résultat"+(payload.total>1?"s":"");
   loading.remove();
-  for(const r of payload.rows){
-   const heat=maker==="IRSAP";
-   const price=heat?r.saleHT:r.price,verified=(heat?r.status==="price-verified":r.pricingStatus==="verified")&&Number.isFinite(price)&&price>0;
-   const photo=heat?window.HydroIrsap.official(r.photo,"image"):r.image;
-   const links=heat?window.HydroIrsap.documentLinks(r):[...(r.technicalSheetUrl?[{url:r.technicalSheetUrl,label:"Fiche technique",external:true}]:[]),...(r.manufacturerUrl?[{url:r.manufacturerUrl,label:"Fiche fabricant",external:true}]:[])];
-   const exact=heat&&r.photoMatch==="exact-reference-and-finish";
-   const html=(photo?'<div class="catalog-thumb"><div class="product-visual-frame"><img class="catalog-cached-image" loading="lazy" decoding="async" alt="" src="'+esc(photo)+'"></div></div>':'<div class="catalog-thumb"><div class="photo-missing">Visuel à vérifier</div></div>')+
-    '<div><div class="r-top"><span class="ref">'+esc(r.reference)+'</span><span class="badge">'+esc(maker)+'</span><span class="badge">'+esc(r.collection)+'</span><span class="badge">'+esc(r.category)+'</span></div>'+
-    '<div class="designation">'+esc(r.designation)+'</div><div class="meta">'+esc((heat?r.finish?.label:r.finish)||"")+'</div>'+
-    (heat&&r.powerW?'<div class="meta">'+esc(String(r.powerW)+" W"+(r.powerBasis&&r.powerBasis!=="W"?" · "+r.powerBasis:""))+'</div>':'')+
-    '<div class="manufacturer-tools v11-resource-tools">'+links.map(({url,label})=>'<a class="source-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>').join("")+'</div>'+
-    (photo?'<div class="photo-status">'+(exact?'Photo de la finition exacte':'Photo du modèle · finition illustrative')+'</div>':'')+'</div>'+
-    '<div class="price-box"><small class="v11-price-label">Prix public</small><div class="price">'+(verified?euro(price)+' HT':"À confirmer")+'</div>'+
-    (heat&&verified&&r.ecoHT>0?'<div class="internal">Éco-contribution : '+euro(r.ecoHT)+' HT à part</div>':'')+
-    (verified&&room&&(!heat||projectId)?'<button class="btn primary add" type="button">Ajouter au projet</button>':'')+'</div>';
-   const article=document.createElement("article");article.className="result v11-product-card";article.dataset.reference=r.reference;article.innerHTML=html;results.append(article);
-   const img=article.querySelector("img");if(img)img.onerror=()=>{img.parentElement.parentElement.innerHTML='<div class="photo-missing">Visuel à vérifier</div>';article.querySelector(".photo-status")?.remove();};
-   const add=article.querySelector(".add");if(add)add.onclick=async()=>{
-    add.disabled=true;
-    try{
-     if(heat)await addIrsapToProject(r,room.id,projectId,auth);
-     else addCieloToProject(r,room.id,projectId);
-    }catch(e){toast(e?.message||"Article non ajouté.");}
-    finally{add.disabled=false;}
-   };
-  }
+  appendManufacturerCards(results,maker,payload.rows,room,projectId,auth);
   if(!payload.rows.length)results.insertAdjacentHTML("beforeend",'<div class="empty" role="status">Aucune référence avec ces critères.</div>');
   const pages=Math.ceil(payload.total/payload.limit);
   if(pages>1){
@@ -2459,6 +2487,7 @@ function manufacturerGridPage(maker,search,results,count){
  });
 }
 function renderCatalog(){
+ clearTimeout(exactSearchTimer);exactController?.abort();
  syncBrandRail();renderV11Overview();
  const results=$("#results"),count=$("#resultCount");if(!results)return;
  const chosenMaker=$("#manufacturerFilter")?.value||"",typed=$("#searchInput")?.value||"";
@@ -2665,6 +2694,8 @@ function renderCatalog(){
    if(!pagination){pagination=document.createElement('nav');pagination.id='catalogPagination';pagination.className='catalog-pagination';results.after(pagination);}
    pagination.innerHTML=rows.length>CATALOG_PAGE_SIZE?`<button class="btn ghost" data-page="previous" ${catalogPage===0?'disabled':''}>Précédent</button><span>Page ${catalogPage+1} / ${Math.ceil(rows.length/CATALOG_PAGE_SIZE)} · ${rows.length.toLocaleString('fr-FR')} articles</span><button class="btn ghost" data-page="next" ${(catalogPage+1)*CATALOG_PAGE_SIZE>=rows.length?'disabled':''}>Suivant</button>`:'';
    pagination.querySelectorAll('button').forEach(b=>b.onclick=()=>{catalogPage+=b.dataset.page==='next'?1:-1;renderCatalog();results.scrollIntoView({block:'start'});});
+   if(!fs.manufacturer&&catalogPage===0&&q.trim()&&q.trim().length<=160)
+    searchExactManufacturers(results,count,q.trim(),fs,rows.length);
    setupAutomaticCatalogImages(visibleRows);
    renderCompareDock();
  }catch(e){console.error("[renderCatalog]",e);if(count)count.textContent="Erreur d’affichage du catalogue";results.innerHTML=`<div class="empty"><b>Le catalogue n’a pas pu s’afficher.</b><br>${esc(e.message||"")}</div>`}

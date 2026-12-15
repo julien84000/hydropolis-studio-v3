@@ -228,7 +228,7 @@
   }
   const terms=searchNorm(filters.q).split(' ').filter(Boolean),facets=Object.fromEntries(browseFields.map(f=>[f,new Set()])),found=[];
   for(const row of browseIndex){
-   if(!terms.every(q=>row.search.includes(q)))continue;
+   if(filters.exact==='1' ? row.reference.toUpperCase()!==filters.q.trim().toUpperCase() : !terms.every(q=>row.search.includes(q)))continue;
    const failed=browseFields.filter(f=>filters[f]&&row[f]!==filters[f]);
    if(!failed.length){found.push(row);for(const f of browseFields)if(row[f])facets[f].add(row[f]);}
    else if(failed.length===1&&row[failed[0]])facets[failed[0]].add(row[failed[0]]);

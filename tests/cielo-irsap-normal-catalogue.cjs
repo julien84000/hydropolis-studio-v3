@@ -7,6 +7,7 @@ const rows=Array.from({length:72},(_,n)=>({reference:'QA'+String(n).padStart(3,'
 const c=irsap.validate(zlib.gzipSync(JSON.stringify({schema:'hydropolis-irsap-v1',studioEffective:'2026-12-14',manufacturerEffective:'2027-01-04',rows})));
 const browse=(f={})=>irsap.browseCatalogue(c,{page:0,...f},'2026-12-15');
 const first=browse(),second=browse({page:1});assert.equal(first.total,72);assert.equal(first.rows.length,32);assert.notEqual(first.rows[0].reference,second.rows[0].reference);
+assert.equal(browse({q:'QA01',exact:'1'}).total,0);assert.equal(browse({q:'qa011',exact:'1'}).total,1);
 const exact=browse({q:'QA011'});assert.equal(exact.total,1);assert.equal(exact.rows[0].saleHT,10);assert.equal(exact.rows[0].ecoHT,.2);assert.ok(!('purchasePrice' in exact.rows[0])&&!('price4' in exact.rows[0]));
 assert.equal(browse({category:'Radiateurs',productType:'Hydraulique'}).total,30);
 assert.equal(browse({category:'Sèche-serviettes'}).total,12);
@@ -19,6 +20,7 @@ assert.equal(browse({category:'Sèche-serviettes'}).total,12);
   const c=await cielo.browseCatalogue({});assert.equal(c.total,10416);assert.equal(c.rows.length,32);
   assert.notEqual(c.rows[0].reference,(await cielo.browseCatalogue({page:1})).rows[0].reference);
   const x=await cielo.browseCatalogue({q:'SHCOLAT40 LN'});
+  assert.equal((await cielo.browseCatalogue({q:'shcolat40 ln',exact:'1'})).total,1);assert.equal((await cielo.browseCatalogue({q:'SHCOLAT40 L',exact:'1'})).total,0);
   const selected=x.rows.find(r=>r.reference==='SHCOLAT40 LN');assert.equal(selected.price,725);
   assert.equal(selected.technicalSheetUrl,'https://img.ceramicacielo.it/prodotti-pdf/SHCOLAT40.pdf');
   assert.equal(selected.imageFinishMatch,'model-only');
