@@ -452,7 +452,7 @@ async function storeDeleteUser(id){
 async function storeListProjects(userId){
   if(USE_POSTGRES){
     const q=await pgPool.query(
-      "SELECT * FROM hydropolis_projects WHERE user_id=$1 ORDER BY updated_at DESC",[userId]
+      "SELECT id, user_id, name, client, created_at, updated_at FROM hydropolis_projects WHERE user_id=$1 ORDER BY updated_at DESC",[userId]
     );
     return q.rows.map(mapPgProject);
   }
