@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-15",
+  "status": "manufacturer-evidence-audit-not-deployed",
+  "cases": [
+    {
+      "id": "lefroy-ten-ten-industrial",
+      "query": "Mélangeur bain-douche industriel avec commandes à volant",
+      "expectedManufacturerModel": "TH 1044",
+      "expected": {
+        "catalogueStyle": "industriel",
+        "styleEvidence": "manufacturer-declared",
+        "periodInspiration": "années 1920",
+        "installation": "sur colonnettes"
+      },
+      "caution": "Ne pas présumer percement, finition ou présence en démo.",
+      "sources": [
+        "https://uk.lefroybrooks.com/news/ten-ten-our-new-industrial-1920-range",
+        "https://uk.lefroybrooks.com/ten-ten-bath-shower-mixers/th-1044"
+      ]
+    },
+    {
+      "id": "dornbracht-tara-three-holes",
+      "query": "Mélangeur de lavabo 3 trous sur plage, laiton brossé, avec vidage",
+      "expectedManufacturerVariant": "20713892-28",
+      "expected": {
+        "type": "mélangeur",
+        "holes": 3,
+        "installation": "sur plage",
+        "finish": "Laiton brossé (Or 23cts)",
+        "wasteIncluded": true,
+        "requiresOverflow": true
+      },
+      "rejectForStrict": {
+        "installation": "murale",
+        "type": "mitigeur monocommande",
+        "finishVariant": "20713892-39 (Dark Brass brossé PVD, distinct)"
+      },
+      "declaredCollectionStyle": [
+        "classique",
+        "vintage"
+      ],
+      "sources": [
+        "https://www.dornbracht.com/fr-fr/produits/20713892-28",
+        "https://www.dornbracht.com/fr-fr/produits/20713892-39",
+        "https://www.dornbracht.com/fr-fr/series-de-design/series-salles-de-bains/tara"
+      ]
+    },
+    {
+      "id": "alpi-london-three-holes",
+      "query": "Mélangeur lavabo mural 3 trous rétro chromé avec corps compatible",
+      "expectedManufacturerVariant": "LO E892 CR",
+      "expected": {
+        "type": "mélangeur",
+        "holes": 3,
+        "installation": "murale encastrée",
+        "finish": "chromé",
+        "body": "INC1 892",
+        "style": "rétro"
+      },
+      "styleEvidence": "Interprétation fondée sur le cadrage historique du fabricant, sans décennie attribuée",
+      "excluded": [
+        "LO EL876 CR (monocommande)",
+        "LO ELV869D CR (douche à trois sorties)",
+        "INC1 L876 (corps monocommande)"
+      ],
+      "internalEvidence": {
+        "path": "public/alpi-2026-rough-in.json",
+        "pdfPage": 25
+      },
+      "sources": [
+        "https://alpirubinetterie.com/fr/collezioni/london/"
+      ]
+    },
+    {
+      "id": "bette-silhouette-placement",
+      "query": "Baignoire ovale en îlot BetteLux Oval Silhouette",
+      "expectedManufacturerBaseModel": [
+        "3465",
+        "3466",
+        "3467"
+      ],
+      "excludeForIsland": [
+        "3415",
+        "3416",
+        "3417"
+      ],
+      "excludedFamily": "BetteLux Oval I Silhouette (version murale)",
+      "style": "minimaliste comme appréciation visuelle : tablier uni et contour ovale sans ornement",
+      "internalEvidence": {
+        "path": "public/bette-official-navigation.js",
+        "models": [
+          "11785",
+          "11771"
+        ]
+      },
+      "unknown": [
+        "couleur par référence",
+        "vidage compatible par finition"
+      ],
+      "sources": [
+        "https://www.my-bette.com/fr/produit/baignoires/bettelux-oval-silhouette",
+        "https://www.my-bette.com/fr/produit/baignoires/bettelux-oval-i-silhouette",
+        "https://www.my-bette.com/fr/produits/baignoires/baignoires-ilot"
+      ]
+    }
+  ]
+}
