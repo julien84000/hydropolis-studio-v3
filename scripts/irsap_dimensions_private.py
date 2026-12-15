@@ -23,8 +23,8 @@ for row in sheet:
     if sku not in allowed or get("LTYP")!="ARTICLE" or get("HAUTU")!="MMT" or get("LARGU")!="MMT":
         continue
     h,l=get("HAUT"),get("LARG")
-    if all(type(x) in (int,float) and 0<x<=10000 and round(x,2)==x for x in (h,l)):
-        measures[sku].add((h,l))
+    if all(type(x) in (int,float) and 0<x<=10000 and abs(round(x,2)-x)<1e-8 for x in (h,l)):
+        measures[sku].add((round(h,2),round(l,2)))
 rows=[[sku,*next(iter(dims))] for sku,dims in sorted(measures.items()) if len(dims)==1]
 print(json.dumps({"matched":len(rows),"without_verified_dimensions":len(allowed)-len(rows),"conflicts":sum(len(x)>1 for x in measures.values())}))
 data=json.dumps({"edition":price["manufacturerEffective"],"rows":rows},separators=(",",":")).encode()
