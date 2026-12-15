@@ -12,7 +12,7 @@ assert.deepEqual(documentLinks({installation:'https://www.irsap.com/fr/assistanc
 const range='Série test / A + B',row={reference:'SYN-A'},cloud={token:'dummy-auth'},host={innerHTML:''},buttons=[{dataset:{maker:'IRSAP'}}], requests=[];
 let open, ready=false;
 const ctx={
- URLSearchParams,normalizedRoomId:()=>'',roomById:()=>null,document:{querySelector:()=>null},cloud,CATALOG:[],esc:v=>v,valuesFor:()=>['Clou'],
+ URLSearchParams,normalizedRoomId:()=>'',roomById:()=>null,document:{querySelector:()=>null},cloud,CATALOG:[],esc:v=>v,fillSelect:(id)=>assert.equal(id,"manufacturerFilter"),valuesFor:()=>['Clou'],
  $:sel=>sel==='#brandRail'?host:{value:''},$$:()=>buttons,toast:msg=>{throw Error(msg)},
  window:{HydroIrsap:{open:o=>{open=o;}}},
  fetch:async()=>({ok:true,json:async()=>[]}),apiFetch:async(url,opt)=>{
@@ -29,7 +29,7 @@ vm.createContext(ctx);vm.runInContext(read,ctx);
  ctx.refreshIrsapCatalogueAvailability();await new Promise(setImmediate);
  assert.doesNotMatch(host.innerHTML,/data-maker="IRSAP"/);
  ready=true;ctx.refreshIrsapCatalogueAvailability();await new Promise(setImmediate);
- assert.match(host.innerHTML,/data-maker="IRSAP">IRSAP<small>Configurateur/);
+ assert.match(host.innerHTML,/data-maker="IRSAP">IRSAP<small>Catalogue/);
  assert.doesNotMatch(host.innerHTML,/99/);
  await ctx.openIrsapCatalogue();
  assert.equal(open.groups[0].name,range);

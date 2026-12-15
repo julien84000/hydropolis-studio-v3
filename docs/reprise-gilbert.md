@@ -41,3 +41,7 @@ Dernier commit avant ce point : 84918e352c42cef25c6f88dec9c9c16fd8680702. Tête 
 ## Compatibilité #237
 Fusion locale sans conflit de public/app.js et public/cielo-configurator.js. Tests node tests/cielo-irsap-normal-catalogue.cjs et node tests/exact-brand-project.cjs réussis seuls puis combinés avec #237. ELLATSF débloqué à 646 € après correction, cas non chiffré testé séparément. node --check tests/exact-brand-cards.cjs réussi. Aucun changement Render. Suite : lancer la recette Chromium ci-dessus dans un environnement équipé, puis réunir les deux journaux docs/reprise-gilbert.md.
 Dernier commit avant ce point : b600fb29cc5b3e74917d4c4b775ffba8e56001b3. Tête actualisée par git rev-parse origin/feat/catalogue-listes-cielo-irsap.
+
+## Recette automatisée
+GitHub Actions Release validation avait échoué sur le test du rail IRSAP, qui attendait encore Configurateur et omettait fillSelect. node tests/irsap-catalogue-rail.cjs et node --check tests/cielo-irsap-normal-browser.cjs OK. Ajout du workflow de recette catalogue Chromium en lecture seule et du scénario toutes marques sur données IRSAP synthétiques. Aucun changement Render. Suite : contrôler les résultats GitHub Actions pour ce commit.
+Dernier commit avant ce point : 4616148ab7091a3623ff5e9236db100a912e2f9f. Tête actualisée par git rev-parse origin/feat/catalogue-listes-cielo-irsap.
