@@ -3471,6 +3471,8 @@ function addCieloToProject(p,roomId,projectId){
   if(!roomById(roomId))throw Error("La pièce n’est plus disponible.");
   if(p?.manufacturer!=="Ceramica Cielo"||p.configuratorType!=="cielo-2025"||p.pricingStatus!=="verified"||
     !Number.isFinite(p.price)||p.price<=0||p.totalPrice!==p.price||p.quantity!==1)throw Error("Tarif HT Cielo non vérifié.");
+  if(p.cieloSeat&&!window.HydroCieloConfigurator?.isVerifiedWcComposition?.(p))
+    throw Error("Abattant Cielo non vérifié. Aucun article ajouté.");
   const row=createSelectedProductRecord(p,roomId);
   if(!row)throw Error("Impossible d’ajouter cet article Cielo.");
   const src=p.image||"";
@@ -3479,8 +3481,16 @@ function addCieloToProject(p,roomId,projectId){
   row.remoteImageUrl="";row.remoteImages=[];
   row.imageFinishMatch=p.imageFinishMatch;row.imageSource=row.imageStatus=p.imageSource;
   row.technicalSheetUrl=p.technicalSheetUrl||"";row.technicalSheetLabel=p.technicalSheetLabel||"";
-  const ids=commitSelectedRecords([row],{showProject:true});
-  if(ids.length===1)toast("Cielo "+row.reference+" ajouté au projet.");
+  const records=[row];
+  if(p.cieloSeat){
+    const seat=createSelectedProductRecord(p.cieloSeat,roomId,row.id);
+    if(!seat)throw Error("Abattant Cielo indisponible. Aucun article ajouté.");
+    Object.assign(seat,{quantityPerParent:1,image:"",pdfImage:"",images:[],pdfImages:[],
+      remoteImageUrl:"",remoteImages:[],imageFinishMatch:"missing",imageSource:"",imageStatus:""});
+    records.push(seat);
+  }
+  const ids=commitSelectedRecords(records,{showProject:true});
+  if(ids.length===records.length)toast("Cielo "+row.reference+(p.cieloSeat?" et son abattant ajoutés au projet.":" ajouté au projet."));
   return ids[0]||null;
 }
 
