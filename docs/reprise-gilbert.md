@@ -25,5 +25,7 @@ La liste de chaque marque est accessible depuis son bouton, son filtre ou une re
 - `node --check public/app.js` et `node tests/cielo-irsap-normal-catalogue.cjs` réussis sur le code exact du lot (pagination, recherche SKU, filtres, tarifs HT, aucune donnée d’achat).
 - Sur le vrai Studio isolé, le parcours bureau IRSAP a chargé les cartes, tourné la page, trouvé l’article exact et l’a ajouté au projet avec éco-contribution séparée. Le parcours Cielo a chargé sa liste et trouvé le SKU affiché à 725 € HT (sans centimes pour une somme entière). L’assertion du test a été corrigée en conséquence. La recette de bout en bout complète, y compris mobile, reste à reconfirmer sur le dernier état de la branche.
 
-## Reprise du 15 décembre
-Dernier push repris 020366d. Suite immédiate : recherche exacte toutes marques et reprise de #235. Aucun changement Render ni nouveau test à ce stade.
+## Intégration de #235 sur #236
+Production observée V11.64.166. Aucun changement Render. Fusion des deux blocs concurrents du serveur, maintien de #234 et de la pagination. Fichiers repris de #235 : irsap-catalogue-server.js, public/irsap-configurator.css, public/irsap-configurator.js, scripts/irsap_dimensions_private.py, tests/irsap-dimensions.cjs, tests/irsap-guided-browser.cjs.
+Tests réussis : node tests/irsap-dimensions.cjs, node tests/cielo-irsap-normal-catalogue.cjs et node --check sur public/app.js et public/irsap-configurator.js. Aucune migration lancée. Suite : mutualiser les cartes pour la recherche exacte toutes marques.
+Dernier commit avant ce point : 36e08001796837d41b8363956f051e7e056a002a. Tête actualisée par git rev-parse origin/feat/catalogue-listes-cielo-irsap.
