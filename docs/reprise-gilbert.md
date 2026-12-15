@@ -19,3 +19,7 @@ Dernier commit avant ce point : 66d9b6aea1455051767a9af4c00c554e6414e8d2. Tête 
 ## Cielo
 pricelist_25(1)(1).xlsx comparé au pack par ligne (10 416 montants identiques, ligne 3418 doublon exact de 3440). PDF pricelist_25(1).pdf pages fichier 101,155,289–290,341–342,559. 12 clés rétablies, 0 montant modifié. ELLATSF Pomice ligne 1190 déjà présente en PM ligne 1181, même EAN. Corrections uniquement pour cette édition. node tests/cielo-33-review.cjs réussi sur les 13 cas avec refus des doublons. Aucune action Render. Suite : tester avec #236, adapter les tests historiques du nombre de lignes et du cas ELLATSF puis traiter les variantes Sanycces.
 Dernier commit avant ce point : 07a58717068e6e9240947841774ffc0ca2aefe1e. Tête actualisée par git rev-parse origin/lot2-tarifs-publics.
+
+## Sira · nouvelle consigne d’application immédiate
+Le configurateur de cette branche utilise désormais le T008 sans temporisation. Aucun déploiement Render, aucune réécriture de projet. La date officielle précise reste inconnue. public/sira-configurator.js et public/sira_tariff_2027.json, retrait des conditions Sira codées en dur dans public/app.js et public/sira_tariff_2024.json. node --check des deux JS et node tests/sira-t008-live.cjs réussis sur 5 544 configurations, 25 compléments disponibles. AR1 120 + 2 SP1 + bonde VL1 = 2 070 € HT. Suite : recette du devis isolé et options Sanycces.
+Dernier commit avant ce point : 2d7cbbc10ee40f391989f9b2425c320340d47754. Tête actualisée par git rev-parse origin/lot2-tarifs-publics.

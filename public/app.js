@@ -8669,7 +8669,7 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
   try{
     state.commercial=state.commercial||{};
     state.commercial.supplierDiscounts=state.commercial.supplierDiscounts||{};
-    for(const maker of ["Sira Concrete","TDA","Vismaravetro"]){
+    for(const maker of ["TDA","Vismaravetro"]){
       state.commercial.supplierDiscounts[maker]=50;
     }
     saveState();
@@ -8694,7 +8694,7 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
   }
 
   function decorateCards53(){
-    document.querySelectorAll("#results .result[data-key]").forEach(card=>{const p=productFromCompareKey(card.dataset.key||"");if(!p||(!isShower53(p)&&!isSira53(p)))return;const price=card.querySelector(".price-box .price"),internal=card.querySelector(".price-box .internal"),add=card.querySelector("button.add");if(price)price.textContent="Configurer";if(internal)internal.textContent=isSira53(p)?"Tarif 2024/25 · modèles et pigments · remise achat 50 %":"Configuration fabricant · tarif 2026 à renseigner si non résolu";if(add)add.textContent="Configurer + ajouter";if(isSira53(p)&&automaticImageEligible(p)){try{enqueueAutomaticImage(p)}catch{}}});
+    document.querySelectorAll("#results .result[data-key]").forEach(card=>{const p=productFromCompareKey(card.dataset.key||"");if(!p||(!isShower53(p)&&!isSira53(p)))return;const price=card.querySelector(".price-box .price"),internal=card.querySelector(".price-box .internal"),add=card.querySelector("button.add");if(price)price.textContent="Configurer";if(internal)internal.textContent=isSira53(p)?"Tarif 2027 T008 · modèles et pigments":"Configuration fabricant · tarif 2026 à renseigner si non résolu";if(add)add.textContent="Configurer + ajouter";if(isSira53(p)&&automaticImageEligible(p)){try{enqueueAutomaticImage(p)}catch{}}});
   }
   renderCatalog=function(){baseRenderCatalog53();decorateCards53()};
 
@@ -8719,7 +8719,7 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
 /* Hydropolis Studio V11.54 - supplier discount guard + UI integrity */
 (()=>{
   'use strict';
-  const MAKERS=['Sira Concrete','TDA','Vismaravetro'];
+  const MAKERS=['TDA','Vismaravetro'];
   function enforce(){
     try{
       if(!window.state)return;
@@ -8729,7 +8729,7 @@ $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));
       if(typeof saveProject==='function')saveProject();
     }catch(e){console.warn('[V11.54 discount guard]',e)}
   }
-  window.HydropolisV1154={version:'11.54.0',supplierDiscounts:{'Sira Concrete':50,TDA:50,Vismaravetro:50},enforce};
+  window.HydropolisV1154={version:'11.54.0',supplierDiscounts:{TDA:50,Vismaravetro:50},enforce};
   queueMicrotask(enforce);
 })();
 
