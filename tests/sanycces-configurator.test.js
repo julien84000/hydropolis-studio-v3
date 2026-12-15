@@ -86,3 +86,13 @@ test("BASINS 2026: 72 variantes exactes HT et choix de dimensions et de côté",
  }
  assert.equal(quoteRecord(models,"tempo-2","LV352D4090WMRAL"),null);
 });
+
+test("standard list contains all models, paginates and resolves exact verified references",()=>{
+ const cfg=require("../public/sanycces-configurator.js"),{models}=catalogue;
+ const index=cfg.indexModels(models),first=cfg.browseRows(index),next=cfg.browseRows(index,{page:1});
+ assert.equal(first.total,models.length);assert.equal(first.rows.length,32);assert.notEqual(first.rows[0].modelId,next.rows[0].modelId);
+ const exact=cfg.browseRows(index,{q:"LV301D43WM",exact:"1"});
+ assert.equal(exact.total,1);assert.equal(exact.rows[0].price,435);
+ assert.equal(cfg.browseRows(index,{q:"LV301D43WM",exact:"1",finish:"Inconnue"}).total,0);
+ assert.ok(cfg.browseRows(index,{q:"Duna"}).rows.some(x=>x.modelId==="duna-step"&&x.price===undefined));
+});

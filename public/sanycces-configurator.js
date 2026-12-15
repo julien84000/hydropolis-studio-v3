@@ -337,7 +337,52 @@
     }).catch(error=>{optionLoads.delete(path);throw error;}));
     return optionLoads.get(path);
   }
-  async function open(query="", {roomName="",onAdd}={}) {
+  let browseIndex;
+  function indexModels(models){
+    return models.map(model=>{
+      const category={"Baignoires":"Bain","Vasques":"Lavabo","WC et bidets":"WC","Parois de douche":"Douche","Receveurs de douche":"Douche"}[model.family]||model.family;
+      const base={modelId:model.id,designation:model.title,collection:model.collection,category,productType:model.family,
+        manufacturerUrl:safeLink(model.source),image:safeLink(model.image,"drawings"),
+        technicalSheetUrl:verifiedTechnicalCopies[model.id]||model.documents?.find(d=>d.label==="Fiche technique"&&safeLink(d.href,"documents"))?.href};
+      const refs=(model.variants||[]).map(v=>{
+        const priced=v.taxBasis==="HT"&&v.currency==="EUR"&&v.priceSource?.page>0&&Number.isFinite(v.price)&&v.price>0;
+        return {...base,reference:v.ref,finish:v.finish,image:exactFinishPhoto(model,v.finish)||base.image,imageFinishMatch:exactFinishPhoto(model,v.finish)?"exact":"model-only",
+          ...(priced?{price:v.price,pricingStatus:"verified"}:{})};
+      });
+      return {base,refs,finishes:model.finishes||[]};
+    });
+  }
+  function browseRows(index,filters={}){
+    const limit=32,normalize=x=>String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+    const q=normalize(filters.q),refKey=x=>normalize(x).replace(/\s+/g,"");
+    const keys=["collection","category","productType","finish"];
+    const facets=Object.fromEntries(keys.map(key=>[key,new Set()]));
+    const hits=[];
+    for(const {base,refs,finishes} of index){
+      const specific=q?refs.filter(r=>refKey(r.reference)===refKey(q)):[];
+      if(filters.exact==="1"&&!specific.length)continue;
+      if(q&&!specific.length&&!q.split(/\s+/).every(word=>normalize([base.designation,base.collection,base.productType,...finishes,...refs.map(r=>r.reference)].join(" ")).includes(word)))continue;
+      const choices=(specific.length?specific:refs).filter(r=>!filters.finish||r.finish===filters.finish);
+      const values={...base,finish:[...new Set([...finishes,...(specific.length?specific:refs).map(r=>r.finish)].filter(Boolean))]};
+      for(const key of keys){
+        if(keys.some(other=>other!==key&&filters[other]&&(other==="finish"?!values.finish.includes(filters[other]):values[other]!==filters[other])))continue;
+        for(const v of (key==="finish"?values.finish:[values[key]]))if(v)facets[key].add(v);
+      }
+      if(keys.some(key=>filters[key]&&(key==="finish"?!values.finish.includes(filters[key]):values[key]!==filters[key])))continue;
+      if(specific.length){hits.push(...choices);continue;}
+      const prices=choices.filter(r=>r.pricingStatus==="verified").map(r=>r.price);
+      hits.push({...base,reference:choices.length===1?choices[0].reference:"",...(prices.length?{price:prices.reduce((a,b)=>Math.min(a,b),Infinity),pricingStatus:"verified",fromPrice:choices.length>1}:{}),finish:filters.finish||""});
+    }
+    const page=Math.min(Math.max(0,Number.parseInt(filters.page)||0),Math.max(0,Math.ceil(hits.length/limit)-1));
+    return {rows:hits.slice(page*limit,(page+1)*limit),total:hits.length,page,limit,facets:Object.fromEntries(keys.map(k=>[k,[...facets[k]]]))};
+  }
+  async function browseCatalogue(filters){
+    if(!browseIndex){
+      browseIndex=Promise.all([load(),loadFinishMedia()]).then(([{models},media])=>{applyFinishMedia(models,media);return indexModels(models);}).catch(error=>{browseIndex=null;throw error;});
+    }
+    return browseRows(await browseIndex,filters);
+  }
+  async function open(query="", {roomName="",onAdd,modelId}={}) {
     document.getElementById("sanycces-configurator")?.close();
     const d=el("dialog","","sanycces-config");d.id="sanycces-configurator";d.setAttribute("aria-labelledby","sanycces-title");
     const top=el("header","","sanycces-row"), title=el("h2","Sanycces"), close=el("button","Fermer");
@@ -533,10 +578,13 @@
       collections.onchange=materials.onchange=refresh;finishes.onchange=search.oninput=()=>{limit=24;render();};
       more.onclick=()=>{const former=limit;limit+=24;render();grid.querySelectorAll(".sanycces-product")[former]?.focus();};
       d.addEventListener("cancel",e=>{if(detail){e.preventDefault();removeDetail();}});
-      chooseFamily(-1);close.focus({preventScroll:true});
+      chooseFamily(-1);
+      const target=modelId&&models.find(model=>model.id===modelId);
+      if(target)showProduct(target);
+      close.focus({preventScroll:true});
     } catch { status.textContent="Le catalogue Sanycces n’a pas pu être chargé. Fermez puis rouvrez le configurateur."; }
   }
-  const api={open,filter,safeLink,matchingVariants,quoteRecord,quoteBundle,validBundle,validateSelection:records=>!!loadedModels&&validBundle(loadedModels,records)};
+  const api={open,browseCatalogue,browseRows,indexModels,filter,safeLink,matchingVariants,quoteRecord,quoteBundle,validBundle,validateSelection:records=>!!loadedModels&&validBundle(loadedModels,records)};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   if(root)root.SanyccesConfigurator=api;
 })(typeof window==="undefined"?null:window);

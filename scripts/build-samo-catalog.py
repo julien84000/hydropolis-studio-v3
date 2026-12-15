@@ -38,6 +38,8 @@ def cents(src):
     return int(amount)
 def cm_mm(src):
     return int(Decimal(src.replace(',','.'))*10)
+public=Path(__file__).resolve().parents[1]/'public'
+catalogue_photos=json.loads((public/'samo-collection-media/index.json').read_text())
 out = []
 for number, row in source('B01_COMMERCE'):
     ref, key, family = (row[k] for k in ('REFCIALE','MKT1','GAMME'))
@@ -61,6 +63,8 @@ for number, row in source('B01_COMMERCE'):
             opening='Pivotante' # primary commercial designation, not family key
         item.update(layout=layout,opening=opening,height=cm_mm(h),lo=cm_mm(lo),hi=cm_mm(hi or lo),glassMm=int(glass_mm),hand='Réversible',
                     profile=profile.strip(),glass=glass.strip().replace('Trasparent','Transparent'))
+    if role=='product' and family in {'POLARIS POP','PLAYA BH'} and not item['photos'] and key in catalogue_photos:
+        item['photos']=[catalogue_photos[key]]
     out.append(item)
 assert len(out)==meta['NRB01']==len({r['ref'] for r in out})
 public=Path(__file__).resolve().parents[1]/'public'

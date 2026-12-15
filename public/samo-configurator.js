@@ -102,7 +102,19 @@ async function open(save,initialCollection=''){
  function opts(key,label,values,selected){
   return '<label>'+esc(label)+'<select data-key="'+key+'">'+(key==='height'&&values.length===1?'':'<option value="">Choisir…</option>')+values.map(([id,n])=>'<option value="'+esc(id)+'" '+(id===selected?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label>';
  }
+ function vismaraPictogram(layout,key){
+  const atlas=window.HydroVismaraPictograms;
+  if(!atlas)return '';
+  const shape={niche:'niche',angle:'angle',bain:'baignoire1',arrondi:'arrondi',peninsula:'trois'}[layout];
+  // Saloon, pivotant et battant avec fixe ont une cinématique/configuration distincte.
+  const motion={Coulissante:'slide',Battante:'swing',Pliante:'fold',Fixe:'none'}[key];
+  const id=atlas.tiles[key?(shape&&motion?'opening:'+shape+':'+motion:''):'layout:'+shape];
+  if(id==null)return '';
+  const x=id%atlas.columns*100/(atlas.columns-1),y=Math.floor(id/atlas.columns)*100/(atlas.rows-1);
+  return '<span class="samo-vismara-pictogram" aria-hidden="true" style="background-size:'+atlas.columns*100+'% '+atlas.rows*100+'%;background-position:'+x+'% '+y+'%"></span>';
+ }
  function schematic(type,key){
+  const vismara=vismaraPictogram(type,key);if(vismara)return vismara;
   const paths={
    niche:'M18 11v56M102 11v56',angle:'M18 67V12h84',walkin:'M18 67V12h84',
    bain:'M19 11v55h82V11M30 50h60v16H30z',arrondi:'M18 67V12h84',
@@ -112,19 +124,23 @@ async function open(save,initialCollection=''){
   let glass=({niche:'M19 54h82',angle:'M19 65h82V13',walkin:'M25 54h53',bain:'M24 42h73',arrondi:'M19 65h28q55 0 55-52',peninsula:'M24 14v46h72V14'})[type]||'M19 54h82';
   let motion='';
   if(key==='Coulissante'){glass='M24 55h51m-24 6h45';motion='M42 37h37m-7-6 7 6-7 6';}
-  else if(/Battante|Pivotante/.test(key||'')){glass='M19 54h24m0 0 34-32m2 32h22';motion='M75 26q14 11 8 24';}
-  else if(key==='Pliante'||key==='Saloon'){glass='M19 54h18l15-22 8 22 17-22 13 22h12';}
+  else if(key==='Battante avec fixe'){glass='M19 54h22m4 0 39-31';motion='M84 23q15 10 16 26';}
+  else if(key==='Pivotante'){glass='M28 66l65-35';motion='M48 44q-3 15 13 18m10-26q14 1 17 13';}
+  else if(key==='Saloon'){glass='M22 54l30-25m46 25L68 29';motion='M53 29q9 8 6 22m8-22q-9 8-6 22';}
+  else if(key==='Pliante'){glass='M19 54h18l15-22 8 22 17-22 13 22h12';}
   else if(key==='Fixe'){glass='M22 54h61';}
   return '<svg viewBox="0 0 120 78" aria-hidden="true" focusable="false"><path class="samo-wall" d="'+walls+'"/><path class="samo-glass" d="'+glass+'"/>'+(motion?'<path class="samo-motion" d="'+motion+'"/>':'')+'</svg>';
  }
  function cards(key,title,values,selected){
   if(!values.length)return '';
   return '<fieldset class="samo-choice"><legend>'+esc(title)+'</legend><div class="samo-cards">'+values.map(([id,n])=>{
-   const cover=key==='collection'?data.rows.find(x=>x.collection===id&&x.role==='product'&&x.layout===layout&&x.opening===opening&&x.photos[0])?.photos[0]?.url:'';
+   const photos=key==='collection'?data.rows.filter(x=>x.collection===id&&x.role==='product'&&x.photos[0]):[];
+   const match=photos.find(x=>x.layout===layout&&x.opening===opening);
+   const cover=(match||photos[0])?.photos[0]?.url||'';
    const isLayout=key==='layout',extra=isLayout&&id==='arrondi'?'<small>Sur étude</small>':'';
    return '<button type="button" class="samo-card" data-choice="'+key+'" data-value="'+esc(id)+'" aria-pressed="'+(id===selected)+'">'
     +(cover?'<img loading="lazy" src="'+esc(cover)+'" alt="">':schematic(isLayout?id:layout,key==='opening'?id:''))
-    +'<strong>'+esc(n)+'</strong>'+extra+'</button>';
+    +'<strong>'+esc(n)+'</strong>'+(cover&&!match?'<small>Photo de la collection</small>':'')+extra+'</button>';
   }).join('')+'</div></fieldset>';
  }
  function angleView(valid){

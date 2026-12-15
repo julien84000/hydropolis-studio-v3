@@ -7,7 +7,7 @@ test('completeness and clear separation of spare parts, accessories, and main pr
  assert.equal(rows.length,587);
  assert.equal(new Set(rows.map(x=>x.ref)).size,587);
  assert.deepEqual(Object.fromEntries(['product','spare','accessory'].map(r=>[r,rows.filter(x=>x.role===r).length])),{product:394,spare:171,accessory:22});
- assert.equal(rows.filter(x=>x.role==='product'&&x.photos.length).length,154);
+ assert.equal(rows.filter(x=>x.role==='product'&&x.photos.length).length,320);
  assert.equal(rows.filter(x=>x.role==='product'&&x.notices.length).length,336);
 });
 test('real shared range endpoints, no extrapolation into the width gap or different height',()=>{

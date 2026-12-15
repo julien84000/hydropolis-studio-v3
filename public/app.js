@@ -2008,7 +2008,7 @@ function renderBrandRail(){
   const current=$("#manufacturerFilter")?.value||"";
   const makers=[...new Set([...valuesFor("manufacturer"),...(window.HydroIrsap&&cloud.token&&irsapCatalogueAvailability.token===cloud.token&&irsapCatalogueAvailability.ready?["IRSAP"]:[])])]
     .sort((a,b)=>String(a).localeCompare(String(b),"fr",{sensitivity:"base"}));
-  host.innerHTML=["",...makers].map(m=>`<button type="button" class="brand-chip ${m===current?"active":""}" data-maker="${esc(m)}">${esc(m||"Toutes les marques")}<small>${m==="Sanycces"?"Configurateur":(["IRSAP","Ceramica Cielo"].includes(m)?"Catalogue":(m?CATALOG.filter(p=>p.manufacturer===m).length:CATALOG.length).toLocaleString("fr-FR"))}</small></button>`).join("");
+  host.innerHTML=["",...makers].map(m=>`<button type="button" class="brand-chip ${m===current?"active":""}" data-maker="${esc(m)}">${esc(m||"Toutes les marques")}<small>${(["Sanycces","IRSAP","Ceramica Cielo"].includes(m)?"Catalogue":(m?CATALOG.filter(p=>p.manufacturer===m).length:CATALOG.length).toLocaleString("fr-FR"))}</small></button>`).join("");
   $$(".brand-chip",host).forEach(btn=>btn.onclick=()=>{
     const maker=btn.dataset.maker||"";
     $("#searchInput").value="";
@@ -2370,26 +2370,27 @@ const manufacturerGridState={signature:"",page:0,stamp:"",request:0,task:null,ab
 const manufacturerGridFilters={collection:"collectionFilter",category:"categoryFilter",productType:"typeFilter",finish:"finishFilter"};
 function appendManufacturerCards(results,maker,rows,room,projectId,auth){
   for(const r of rows){
-   const heat=maker==="IRSAP";
+   const heat=maker==="IRSAP",sany=maker==="Sanycces";
    const price=heat?r.saleHT:r.price,verified=(heat?r.status==="price-verified":r.pricingStatus==="verified")&&Number.isFinite(price)&&price>0;
    const photo=heat?window.HydroIrsap.official(r.photo,"image"):r.image;
    const links=heat?window.HydroIrsap.documentLinks(r):[...(r.technicalSheetUrl?[{url:r.technicalSheetUrl,label:"Fiche technique",external:true}]:[]),...(r.manufacturerUrl?[{url:r.manufacturerUrl,label:"Fiche fabricant",external:true}]:[])];
-   const exact=heat&&r.photoMatch==="exact-reference-and-finish";
+   const exact=heat&&r.photoMatch==="exact-reference-and-finish"||sany&&r.imageFinishMatch==="exact";
    const html=(photo?'<div class="catalog-thumb"><div class="product-visual-frame"><img class="catalog-cached-image" loading="lazy" decoding="async" alt="" src="'+esc(photo)+'"></div></div>':'<div class="catalog-thumb"><div class="photo-missing">Visuel à vérifier</div></div>')+
     '<div><div class="r-top"><span class="ref">'+esc(r.reference)+'</span><span class="badge">'+esc(maker)+'</span><span class="badge">'+esc(r.collection)+'</span><span class="badge">'+esc(r.category)+'</span></div>'+
     '<div class="designation">'+esc(r.designation)+'</div><div class="meta">'+esc((heat?r.finish?.label:r.finish)||"")+'</div>'+
     (heat&&r.powerW?'<div class="meta">'+esc(window.HydroIrsap.powerLabel(r))+'</div>':'')+
     '<div class="manufacturer-tools v11-resource-tools">'+links.map(({url,label})=>'<a class="source-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>').join("")+'</div>'+
     (photo?'<div class="photo-status">'+(exact?'Photo de la finition exacte':'Photo du modèle · finition illustrative')+'</div>':'')+'</div>'+
-    '<div class="price-box"><small class="v11-price-label">Prix public</small><div class="price">'+(verified?euro(price)+' HT':"À confirmer")+'</div>'+
+    '<div class="price-box"><small class="v11-price-label">Prix public</small><div class="price">'+(verified?(r.fromPrice?"Dès ":"")+euro(price)+' HT':sany?"Tarif à confirmer":"À confirmer")+'</div>'+
     (heat&&verified&&r.ecoHT>0?'<div class="internal">Éco-contribution : '+euro(r.ecoHT)+' HT à part</div>':'')+
-    (verified&&room&&(!heat||projectId)?'<button class="btn primary add" type="button">Ajouter au projet</button>':'')+'</div>';
+    (sany?'<button class="btn primary add" type="button">Voir le modèle</button>':verified&&room&&(!heat||projectId)?'<button class="btn primary add" type="button">Ajouter au projet</button>':'')+'</div>';
    const article=document.createElement("article");article.className="result v11-product-card";article.dataset.reference=r.reference;article.innerHTML=html;results.append(article);
    const img=article.querySelector("img");if(img)img.onerror=()=>{img.parentElement.parentElement.innerHTML='<div class="photo-missing">Visuel à vérifier</div>';article.querySelector(".photo-status")?.remove();};
    const add=article.querySelector(".add");if(add)add.onclick=async()=>{
     add.disabled=true;
     try{
      if(heat)await addIrsapToProject(r,room.id,projectId,auth);
+     else if(sany)await window.SanyccesConfigurator.open("",{modelId:r.modelId,roomName:room?.title||"",onAdd:room?chosen=>addSanyccesToProject(chosen,room.id,projectId):undefined});
      else addCieloToProject(r,room.id,projectId);
     }catch(e){toast(e?.message||"Article non ajouté.");}
     finally{add.disabled=false;}
@@ -2405,10 +2406,11 @@ function searchExactManufacturers(results,count,q,fs,total){
  const controller=exactController=new AbortController();
  exactSearchTimer=setTimeout(async()=>{
   const makers=["Ceramica Cielo"];
+  if(window.SanyccesConfigurator?.browseCatalogue)makers.push("Sanycces");
   if(session&&window.HydroIrsap)makers.push("IRSAP");
   const matches=await Promise.allSettled(makers.map(async maker=>maker==="IRSAP"
    ?apiFetch("/api/irsap-catalogue/browse?"+new URLSearchParams(filters),{cache:"no-store",signal:controller.signal})
-   :window.HydroCieloConfigurator.browseCatalogue(filters)));
+   :maker==="Sanycces"?window.SanyccesConfigurator.browseCatalogue(filters):window.HydroCieloConfigurator.browseCatalogue(filters)));
   if(controller.signal.aborted||session!==cloud.token||projectId!==cloud.currentProjectId)return;
   const cards=document.createDocumentFragment();
   matches.forEach((match,index)=>{
@@ -2426,7 +2428,7 @@ function manufacturerGridPage(maker,search,results,count){
  if(stateView.token!==session){
   stateView.abort?.abort();stateView.token=session;stateView.signature="";stateView.stamp="";stateView.task=null;
  }
- const prefix=maker==="IRSAP"?/^irsap\b[\s:–-]*/i:/^(?:ceramica\s+)?cielo\b[\s:–-]*/i;
+ const prefix=maker==="IRSAP"?/^irsap\b[\s:–-]*/i:maker==="Sanycces"?/^sanycces\b[\s:–-]*/i:/^(?:ceramica\s+)?cielo\b[\s:–-]*/i;
  const filters={q:search.trim().replace(prefix,"").slice(0,160)};
  for(const [key,id] of Object.entries(manufacturerGridFilters))filters[key]=$("#"+id)?.value||"";
  const signature=JSON.stringify([maker,filters]);
@@ -2440,13 +2442,14 @@ function manufacturerGridPage(maker,search,results,count){
  let pagination=$("#catalogPagination");
  if(!pagination){pagination=document.createElement("nav");pagination.id="catalogPagination";pagination.className="catalog-pagination";results.after(pagination);}
  pagination.innerHTML="";
- results.innerHTML='<section class="galassia-launcher" data-scoped-manufacturer><div><h3>'+esc(maker)+'</h3><p>Articles du catalogue · prix publics HT</p></div><button class="btn ghost" type="button" data-open-scoped>Configurer '+esc(maker==='IRSAP'?'IRSAP':'Cielo')+'</button></section><div class="empty" role="status" data-brand-loading>Chargement des articles…</div>';
+ results.innerHTML='<section class="galassia-launcher" data-scoped-manufacturer><div><h3>'+esc(maker)+'</h3><p>Articles du catalogue · prix publics HT</p></div><button class="btn ghost" type="button" data-open-scoped>Configurer '+esc(maker==='Ceramica Cielo'?'Cielo':maker)+'</button></section><div class="empty" role="status" data-brand-loading>Chargement des articles…</div>';
  if(count)count.textContent="Chargement…";
  const opener=results.querySelector("[data-open-scoped]");
  opener.onclick=async()=>{
   opener.disabled=true;
   try{
    if(maker==="IRSAP")await openIrsapCatalogue();
+   else if(maker==="Sanycces")await window.SanyccesConfigurator.open("",{roomName:room?.title||"",onAdd:room?chosen=>addSanyccesToProject(chosen,room.id,projectId):undefined});
    else await window.HydroCieloConfigurator.openStudio({onAdd:room?chosen=>addCieloToProject(chosen,room.id,projectId):undefined});
   }catch(e){toast(e?.message||"Configurateur indisponible.");}
   finally{opener.disabled=false;}
@@ -2455,6 +2458,7 @@ function manufacturerGridPage(maker,search,results,count){
  const relevant=()=>request===stateView.request&&loading.isConnected&&session===cloud.token;
  stateView.task=Promise.resolve().then(()=>{
   if(maker==="IRSAP")return apiFetch("/api/irsap-catalogue/browse?"+new URLSearchParams({...filters,page}),{cache:"no-store",signal:controller.signal});
+  if(maker==="Sanycces")return window.SanyccesConfigurator.browseCatalogue({...filters,page});
   return window.HydroCieloConfigurator.browseCatalogue({...filters,page});
  }).then(payload=>{
   if(!relevant())return;
@@ -2491,7 +2495,7 @@ function renderCatalog(){
  syncBrandRail();renderV11Overview();
  const results=$("#results"),count=$("#resultCount");if(!results)return;
  const chosenMaker=$("#manufacturerFilter")?.value||"",typed=$("#searchInput")?.value||"";
- const scopedMaker=["IRSAP","Ceramica Cielo"].includes(chosenMaker)?chosenMaker:!chosenMaker&&/^irsap\b/i.test(typed.trim())?"IRSAP":!chosenMaker&&/^(?:ceramica\s+)?cielo\b/i.test(typed.trim())?"Ceramica Cielo":"";
+ const scopedMaker=["IRSAP","Ceramica Cielo","Sanycces"].includes(chosenMaker)?chosenMaker:!chosenMaker&&/^sanycces\b/i.test(typed.trim())?"Sanycces":!chosenMaker&&/^irsap\b/i.test(typed.trim())?"IRSAP":!chosenMaker&&/^(?:ceramica\s+)?cielo\b/i.test(typed.trim())?"Ceramica Cielo":"";
  if(scopedMaker){
   for(const id of ["vismaraCatalogLauncher","tdaCatalogLauncher"]){const el=$("#"+id);if(el)el.hidden=true;}
   manufacturerGridPage(scopedMaker,typed,results,count);return;
