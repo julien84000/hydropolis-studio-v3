@@ -2378,7 +2378,7 @@ function appendManufacturerCards(results,maker,rows,room,projectId,auth){
    const html=(photo?'<div class="catalog-thumb"><div class="product-visual-frame"><img class="catalog-cached-image" loading="lazy" decoding="async" alt="" src="'+esc(photo)+'"></div></div>':'<div class="catalog-thumb"><div class="photo-missing">Visuel à vérifier</div></div>')+
     '<div><div class="r-top"><span class="ref">'+esc(r.reference)+'</span><span class="badge">'+esc(maker)+'</span><span class="badge">'+esc(r.collection)+'</span><span class="badge">'+esc(r.category)+'</span></div>'+
     '<div class="designation">'+esc(r.designation)+'</div><div class="meta">'+esc((heat?r.finish?.label:r.finish)||"")+'</div>'+
-    (heat&&r.powerW?'<div class="meta">'+esc(String(r.powerW)+" W"+(r.powerBasis&&r.powerBasis!=="W"?" · "+r.powerBasis.replace(/^DT/,"ΔT"):""))+'</div>':'')+
+    (heat&&r.powerW?'<div class="meta">'+esc(window.HydroIrsap.powerLabel(r))+'</div>':'')+
     '<div class="manufacturer-tools v11-resource-tools">'+links.map(({url,label})=>'<a class="source-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>').join("")+'</div>'+
     (photo?'<div class="photo-status">'+(exact?'Photo de la finition exacte':'Photo du modèle · finition illustrative')+'</div>':'')+'</div>'+
     '<div class="price-box"><small class="v11-price-label">Prix public</small><div class="price">'+(verified?euro(price)+' HT':"À confirmer")+'</div>'+

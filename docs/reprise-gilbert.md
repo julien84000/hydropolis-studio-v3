@@ -32,3 +32,8 @@ Dernier commit avant ce point : 36e08001796837d41b8363956f051e7e056a002a. Tête 
 
 Recherche exacte toutes marques dans public/app.js, public/cielo-configurator.js et irsap-catalogue-server.js. Cartes partagées, annulation des requêtes périmées. node --check public/app.js et node tests/cielo-irsap-normal-catalogue.cjs passent avec cas exacts et partiels. Suite : recette isolée sur les deux largeurs. Aucun changement Render.
 Dernier commit avant ce point : bb70f15fdb2609e0e8e627b8c7ecd54bd5671cc9. Tête actualisée par git rev-parse origin/feat/catalogue-listes-cielo-irsap.
+
+## Recette partielle
+public/app.js utilise le même libellé de puissance que le configurateur. node tests/exact-brand-project.cjs réussi sur cartes avec stockage simulé, Cielo SHCOLAT40 LN, refus ELLATSF, IRSAP témoin avec éco et changement de projet. Tests dimensions et catalogue relancés avec succès. node --check tests/exact-brand-cards.cjs réussi. Aucun changement Render.
+Prochaine action : sur une machine avec Chromium, définir CHROMIUM_PATH et lancer node tests/exact-brand-cards.cjs puis node tests/irsap-guided-browser.cjs (390 et 1440). Ici le lanceur existe mais son binaire est absent. Terminer avec IRSAP_PRIVATE_FIXTURE hors dépôt et node tests/cielo-irsap-normal-browser.cjs en local isolé. Vérifier aussi la recherche toutes marques dans le Studio complet. Ne pas fusionner #235 une deuxième fois. Conserver les deux journaux de passation en intégrant #237.
+Dernier commit avant ce point : 84918e352c42cef25c6f88dec9c9c16fd8680702. Tête actualisée par git rev-parse origin/feat/catalogue-listes-cielo-irsap.
