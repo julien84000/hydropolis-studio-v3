@@ -20,3 +20,13 @@ for(const x of photos){assert.equal(x.match,'model-only');assert.ok(fs.existsSyn
 const ambiguous=d.rows.find(p=>p.tariffs.some(x=>x.pricingStatus==='needs-review'));
 assert.equal(api.quoteSelection(ambiguous,ambiguous.tariffs.find(x=>x.pricingStatus==='needs-review'),options),null);
 console.log('Catalogue Cielo : photos modèle vérifiées et ajout HT contrôlé par référence.');
+
+const productionOptions={priceBasis:'HT',verifiedAddRefs:true,onAdd(){}};
+const allQuotes=d.rows.flatMap(product=>product.tariffs.map(row=>api.quoteSelection(product,row,productionOptions)).filter(Boolean));
+assert.equal(allQuotes.length,10403);
+assert.equal(new Set(allQuotes.map(p=>p.reference)).size,10403);
+assert.ok(allQuotes.every(p=>!('purchasePrice' in p)&&!('purchaseDiscount' in p)));
+assert.equal(api.quoteSelection(ambiguous,ambiguous.tariffs.find(x=>x.pricingStatus==='needs-review'),productionOptions),null);
+const sample=allQuotes.find(p=>p.reference.startsWith('PD3N70100'));
+assert.ok(sample&&sample.category==='Receveur de douche'&&sample.imageFinishMatch==='model-only');
+console.log('Production Cielo : 10 403 références uniques ajoutables, 13 prix ambigus exclus ; pas de données achat.');

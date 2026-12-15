@@ -109,13 +109,13 @@
  const eur=cents=>Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(cents/100);
  function quoteSelection(product,row,{onAdd,priceBasis,verifiedAddRefs=[]}={}){
   if(typeof onAdd!=='function'||priceBasis!=='HT'||!product?.tariffs?.includes(row)||
-    row.pricingStatus!=='public-source'||!verifiedAddRefs.includes(clean(row.reference)+'|'+norm(row.collection))||!Number.isSafeInteger(row.publicPriceCents)||row.publicPriceCents<=0)return null;
+    row.pricingStatus!=='public-source'||!(verifiedAddRefs===true||verifiedAddRefs.includes(clean(row.reference)+'|'+norm(row.collection)))||!Number.isSafeInteger(row.publicPriceCents)||row.publicPriceCents<=0)return null;
   const code=[row.reference,row.finishCode].map(clean).filter(Boolean).join(' ');
   if(!code||product.tariffs.filter(x=>clean(x.reference)===clean(row.reference)&&clean(x.finishCode)===clean(row.finishCode)).length!==1)return null;
   const img=official(product.image,'image')||cataloguePhotoPath(product.image);
   const pdf=(product.docs||[]).map(u=>exactDoc(u,row.reference)).find(Boolean);
   const typeGroups=groups.filter(g=>g[1].some(([id])=>product.typeIds?.includes(id))).map(g=>g[0]);
-  const category=typeGroups.includes('Vasques')?'Lavabo':typeGroups.includes('WC et bidets')?'WC':'Accessoires';
+  const category=typeGroups.includes('Vasques')?'Lavabo':typeGroups.includes('WC et bidets')?'WC':product.typeIds?.includes(17)?'Receveur de douche':product.typeIds?.includes(8)?'Baignoire':typeGroups[0]||'Article';
   return {manufacturer:'Ceramica Cielo',reference:code,collection:clean(row.collection),category,productType:typeGroups[0]||'Article',designation:[clean(row.designation)||product.label,clean(row.finish)].filter(Boolean).join(' · '),
     finish:clean(row.finish),quantity:1,pricingUnit:'piece',price:row.publicPriceCents/100,totalPrice:row.publicPriceCents/100,pricingStatus:'verified',configuratorType:'cielo-2025',
     manufacturerUrl:official(product.url),imageSource:img?'Photo fabricant du modèle · finition illustrative':'',image:img,images:img?[img]:[],imageFinishMatch:img?'model-only':'missing',
@@ -207,8 +207,8 @@
  }
  async function openStudio({onAdd}={}){
   const [data,cards,book,supplemental,modelPhotos]=await loadStudioData();
-  // Only an individually checked model is eligible in this preview.
-  return open(data,cards,book,supplemental,{priceBasis:'HT',verifiedAddRefs:['SHCOLAT40|shui comfort'],modelPhotos,onAdd});
+  // User-confirmed public HT. Reject ambiguous rows and duplicate SKUs in quoteSelection.
+  return open(data,cards,book,supplemental,{priceBasis:'HT',verifiedAddRefs:true,modelPhotos,onAdd});
  }
  return {open,openStudio,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection};
 });
