@@ -3380,6 +3380,7 @@ function addSanyccesToProject(p,roomId,projectId){
   for(const item of items.slice(1)){
     const row=createSelectedProductRecord(item,roomId,main.id);
     if(!row)throw new Error("Une option Sanycces est introuvable. Aucun article ajouté.");
+    if(item.sanyccesRequiredBody)Object.assign(row,{requiredRoughIn:true,quantityPerParent:1});
     records.push(row);
   }
   if(group&&items[0].sanyccesComposition){
@@ -3597,6 +3598,7 @@ function roughInWarningHtml(p){
   return requirement&&!p.internalReference?`<div class="rough-in-warning">Corps requis : ${esc(requirement.reference)} · prix fournisseur à confirmer, non ajouté au total.</div>`:'';
 }
 function removeProduct(id){
+  if(state.selected.some(p=>p.id===id&&p.sbordoniRequiredFixing)){toast('Les fixations obligatoires sont liées à la cuvette.');return;}
   if(state.selected.find(p=>p.id===id)?.requiredRoughIn){toast('Ce corps obligatoire est lié au produit principal.');return;}
   state.selected=state.selected.filter(x=>x.id!==id && x.accessoryFor!==id);
   saveState();renderSelection();renderRooms();renderMarginDashboard();
@@ -3638,7 +3640,7 @@ function itemQuantity(p){return normalizedQuantity(p?.quantity);}
 function setProductQuantity(id,value){
   const p=(state.selected||[]).find(x=>x.id===id);
   if(!p)return false;
-  if(p.requiredRoughIn)return false;
+  if(p.requiredRoughIn||p.sbordoniRequiredFixing)return false;
   const q=normalizedQuantity(value);
   p.quantity=q;
   for(const child of (state.selected||[])){

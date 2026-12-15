@@ -304,7 +304,7 @@
           for(const item of selected.slice(1)){
             const child=createSelectedProductRecord(item,targetRoomId,main.id);
             if(!child)throw new Error("Impossible de préparer la référence "+item.reference);
-            if(item===currentKit)Object.assign(child,{quantity:1,quantityPerParent:1,price:item.price,totalPrice:item.price});
+            if(item===currentKit)Object.assign(child,{sbordoniRequiredFixing:true,quantity:1,quantityPerParent:1,price:item.price,totalPrice:item.price});
             child.hideFromDossier=true;
             child.sbordoniWCConfigurationAccessory=true;
             records.push(child);

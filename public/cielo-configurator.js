@@ -159,8 +159,18 @@
   function refresh(){
    body.replaceChildren();const q=norm(search.value);
    byCollection.setAttribute('aria-pressed',String(mode==='collections'));byType.setAttribute('aria-pressed',String(mode==='types'));
+   if(q&&!group){
+    const hits=api.rows.filter(p=>p.tariffs?.some(row=>
+     norm([row.reference,row.finishCode].map(clean).filter(Boolean).join(' '))===q));
+    if(hits.length){
+     status.textContent='Référence fabricant · choisissez le modèle';
+     const grid=el('div','','cielo-grid');body.append(grid);
+     for(const hit of hits)grid.append(card(hit,()=>{product=hit;group={search:true};refresh();}));
+     return;
+    }
+   }
    if(group){
-    const back=el('button',product?'Retour aux modèles':'Retour au catalogue');back.type='button';back.onclick=()=>{if(product)product=null;else group=null;refresh();};body.append(back);
+    const back=el('button',product?'Retour aux modèles':'Retour au catalogue');back.type='button';back.onclick=()=>{if(group.search)group=product=null;else if(product)product=null;else group=null;refresh();};body.append(back);
     if(product){
      body.append(el('h3',product.label));
      if(product.refs.length)body.append(el('p','Référence fabricant : '+product.refs.join(' · ')));
@@ -210,7 +220,7 @@
   }
   function card(item,action){const b=el('button','','cielo-card');b.type='button';b.append(visual(item.image,""),el('strong',item.label));b.onclick=action;return b;}
   function change(m){mode=m;group=product=null;refresh();}
-  byCollection.onclick=()=>change('collections');byType.onclick=()=>change('types');search.oninput=refresh;
+  byCollection.onclick=()=>change('collections');byType.onclick=()=>change('types');search.oninput=()=>{if(group?.search)group=product=null;refresh()};
   d.addEventListener('close',()=>d.remove(),{once:true});document.body.append(d);d.showModal();refresh();
   return d;
  }

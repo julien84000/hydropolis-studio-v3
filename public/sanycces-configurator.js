@@ -198,7 +198,10 @@
       if(!child)return false;
       records.push(child);return true;
     }
-    if(variant.body&&!append(variant.body))return null;
+    if(variant.body){
+      if(!append(variant.body))return null;
+      records[1].sanyccesRequiredBody=true;
+    }
     if(selection.accessory&&(!variant.accessory||!append(variant.accessory)))return null;
     for(const [key,label] of [['reverseHT','Commande à gauche'],['cutHT','Découpe sur mesure · plan à fournir']]){
       if(!selection[key])continue;
