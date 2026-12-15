@@ -4005,7 +4005,11 @@ function purchaseDiscountFor(p){
   if(Number.isFinite(explicit) && explicit>=0) return clampPercent(explicit);
   return supplierDiscountRate(p?.manufacturer);
 }
-function purchaseCostFor(p){
+function purchaseCostFor(p, privateCosts=null){
+  // Explicit manual prices remain authoritative; calculated legacy costs for
+  // guided products (e.g. Hidrobox) are not treated as exact supplier net.
+  if(p?.pricingStatus==="user-entered"&&Number.isFinite(p.purchasePrice)&&p.purchasePrice>=0)return p.purchasePrice;
+  if(privateCosts?.has(p?.id))return privateCosts.get(p.id);
   if(["IRSAP","Sira Concrete","Sanycces","Ceramica Cielo"].includes(p?.manufacturer))return null;
   if(p?.manufacturer==="Marazzi")return marazziNet(p);
   if(p?.manufacturer==="WOW Design")return null;
@@ -4015,12 +4019,12 @@ function purchaseCostFor(p){
   const baseCost=catalogPurchaseBase(p)*(1-purchaseDiscountFor(p)/100);
   return p?.manufacturer==="Treemme"?Math.round((baseCost+Number.EPSILON)*100)/100:baseCost;
 }
-function projectPurchaseCost(){
-  return (state.selected||[]).filter(isRealSelectedProduct).reduce((sum,p)=>sum+purchaseCostFor(p)*itemQuantity(p),0);
+function projectPurchaseCost(privateCosts=null){
+  return (state.selected||[]).filter(isRealSelectedProduct).reduce((sum,p)=>sum+purchaseCostFor(p,privateCosts)*itemQuantity(p),0);
 }
-function negotiatedSupplierFreight(){
+function negotiatedSupplierFreight(privateCosts=null){
   const items=(state.selected||[]).filter(p=>isRealSelectedProduct(p)&&p?.manufacturer!=="IRSAP").map(p=>({
-    manufacturer:p.manufacturer,netPurchase:purchaseCostFor(p),quantity:itemQuantity(p),
+    manufacturer:p.manufacturer,netPurchase:purchaseCostFor(p,privateCosts),quantity:itemQuantity(p),
     heightCm:Number(p.radawayConfiguration?.heightCm||0),
     fixedPanelWidthCm:Number(p.radawayConfiguration?.fixedPanelWidthCm||0),
     isFixedPanel:!!p.radawayConfiguration?.fixedPanel
@@ -4089,7 +4093,7 @@ function irsapEcoQuoteRow(p,row){
     manufacturer:"",finish:"",leadTime:"",packing:"",manual:false,discount:0,unit,netUnit:unit,
     total:unit*row.qty,sourceIndex:null,sourceId:""}];
 }
-function projectFinancials(){
+function projectFinancials({privateCosts=null}={}){
   const productList=selectedCatalogTotal();
   const manualList=selectedManualTotal();
   const packaging=florimPackaging();
@@ -4106,7 +4110,7 @@ function projectFinancials(){
   const shipping=Math.max(0,Number(state.commercial?.shippingFee)||0);
   const recorSupplierShipping=recorAutomaticSupplierShipping();
   const supplierShippingManual=manualSupplierShipping();
-  const negotiatedFreight=negotiatedSupplierFreight();
+  const negotiatedFreight=negotiatedSupplierFreight(privateCosts);
   const tileTransport=tileFreight();
   const negotiatedSupplierShipping=negotiatedFreight.total+(tileTransport.total||0);
   const supplierShipping=supplierShippingManual+recorSupplierShipping+negotiatedSupplierShipping;
@@ -4115,11 +4119,12 @@ function projectFinancials(){
   const net=netBeforeShipping+shipping;
 
   const marazziMissingCosts=(state.selected||[]).filter(p=>isRealSelectedProduct(p)&&p?.manufacturer==="Marazzi"&&marazziNet(p)===null).length;
-  const wowCostPending=(state.selected||[]).some(p=>isRealSelectedProduct(p)&&p?.manufacturer==="WOW Design");
+  const wowCostPending=(state.selected||[]).some(p=>isRealSelectedProduct(p)&&p?.manufacturer==="WOW Design"&&purchaseCostFor(p,privateCosts)===null);
   const irsapCostPending=(state.selected||[]).some(p=>isRealSelectedProduct(p)&&p?.manufacturer==="IRSAP");
-  const supplierCostPending=(state.selected||[]).some(p=>isRealSelectedProduct(p)&&["Sira Concrete","Sanycces","Ceramica Cielo"].includes(p.manufacturer));
-  const purchaseCostsPending=!!marazziMissingCosts||wowCostPending||irsapCostPending||supplierCostPending;
-  const purchaseProducts=projectPurchaseCost();
+  const supplierCostPending=(state.selected||[]).some(p=>isRealSelectedProduct(p)&&["Sira Concrete","Sanycces","Ceramica Cielo"].includes(p.manufacturer)&&purchaseCostFor(p,privateCosts)===null);
+  const privateCostsPending=!!privateCosts&&[...privateCosts.values()].some(cost=>cost===null);
+  const purchaseCostsPending=!!marazziMissingCosts||wowCostPending||irsapCostPending||supplierCostPending||privateCostsPending;
+  const purchaseProducts=projectPurchaseCost(privateCosts);
   const purchase=purchaseProducts+shipping+supplierShipping+packaging.total;
 
   const margin=productsNet-purchaseProducts-supplierShipping;
@@ -4361,6 +4366,64 @@ function renderIrsapPurchaseEstimate(){
     finally{if(valid())button.disabled=false;}
   };
 }
+// Private estimates live for the current authenticated project and its exact
+// merchandise signature only. Never assign them into state or customer exports.
+let negotiatedPrivateSnapshot=null;
+function negotiatedPrivateInput(){
+ if(!cloud.token||!cloud.currentProjectId||cloud.user?.role!=="admin")return null;
+ const products=(state.selected||[]).filter(isRealSelectedProduct);
+ if(!products.length||products.length>400||new Set(products.map(p=>p.id)).size!==products.length||products.some(p=>!p.id))return null;
+ const items=products.map(p=>({
+  manufacturer:String(p.manufacturer||"").trim()||"Non renseigné",
+  reference:String(p.reference||""),collection:String(p.hotbathSelectedCollection||p.collection||""),
+  category:String(p.category||""),betteAccessory:p.betteAccessory===true,
+  configuredBette:p.configuratorType==="bette-configured",
+  catalogUnitCents:Math.round(catalogPurchaseBase(p)*100),quantity:itemQuantity(p)
+ }));
+ return {items,products,token:cloud.token,project:cloud.currentProjectId,
+  signature:JSON.stringify([cloud.currentProjectId,products.map(p=>p.id),items])};
+}
+function activeNegotiatedPrivateCosts(input=negotiatedPrivateInput()){
+ const s=negotiatedPrivateSnapshot;
+ if(!input||!s||s.token!==input.token||s.signature!==input.signature){
+  if(s)negotiatedPrivateSnapshot=null;
+  return null;
+ }
+ return s.costs;
+}
+function renderNegotiatedPrivateEstimate(input,privateCosts){
+ $("#negotiatedPrivateEstimate")?.remove();
+ const host=$("#marginKpis");
+ if(!input||!host)return;
+ const box=document.createElement("section");box.id="negotiatedPrivateEstimate";box.className="margin-kpi";
+ const label=document.createElement("strong");label.textContent="Conditions fournisseurs privées";
+ const button=document.createElement("button");button.type="button";button.className="btn";button.textContent="Calculer les coûts négociés";
+ const status=document.createElement("p");status.setAttribute("role","status");
+ status.textContent=privateCosts?.size?"Coûts actualisés pour cette sélection. Aucun changement dans le devis.":
+  "Réservé aux administrateurs. Le projet et les prix client ne changent pas.";
+ box.append(label,button,status);host.insertAdjacentElement("afterend",box);
+ button.onclick=async()=>{
+  const valid=()=>{const current=negotiatedPrivateInput();return box.isConnected&&current?.token===input.token&&current.signature===input.signature;};
+  if(!valid())return;
+  button.disabled=true;status.textContent="Calcul en cours…";
+  try{
+   const data=await authRequest("/api/supplier-purchase/estimate",{method:"POST",cache:"no-store",body:JSON.stringify({items:input.items})});
+   if(!valid())return;
+   if(data?.status!=="ok"||!Array.isArray(data.rows)||data.rows.length!==input.products.length)throw Error("Calcul invalide.");
+   const costs=new Map();
+   for(const [i,row] of data.rows.entries()){
+    if(row?.index!==i||!["estimated","pending","not-managed"].includes(row?.status))throw Error("Calcul invalide.");
+    if(row.status==="estimated"&&(!Number.isSafeInteger(row.unitCents)||row.unitCents<0))throw Error("Coût invalide.");
+    const product=input.products[i];
+    if(row.status!=="not-managed"&&!(product.pricingStatus==="user-entered"&&Number.isFinite(product.purchasePrice)&&product.purchasePrice>=0))costs.set(product.id,row.status==="estimated"?row.unitCents/100:null);
+   }
+   if(!costs.size){status.textContent="Pas de conditions privées configurées pour cette sélection.";return;}
+   negotiatedPrivateSnapshot={token:input.token,signature:input.signature,costs};
+   renderMarginDashboard();
+  }catch{if(valid())status.textContent="Conditions fournisseurs indisponibles pour cette sélection.";}
+  finally{if(valid())button.disabled=false;}
+ };
+}
 function renderMarginDashboard(){
   const root=$("#view-margin"); if(!root)return;
   const cd=$("#clientDiscount"), vat=$("#quoteVatRate"), ship=$("#shippingFee"), supplierShip=$("#supplierShippingFee");
@@ -4399,9 +4462,10 @@ function renderMarginDashboard(){
       saveState();renderMarginDashboard();
     };
   }
-  const f=projectFinancials();
+  const privateInput=negotiatedPrivateInput(),privateCosts=activeNegotiatedPrivateCosts(privateInput);
+  const f=projectFinancials({privateCosts});
   const k=$("#marginKpis");
-  const purchaseSeparate=makers.some(m=>["Clou","Whitebirk","Samo","Sanycces"].includes(m));
+  const purchaseSeparate=makers.some(m=>["Clou","Whitebirk","Samo","Sanycces"].includes(m)&&state.selected.some(p=>isRealSelectedProduct(p)&&p.manufacturer===m&&(!privateCosts?.has(p.id)||privateCosts.get(p.id)===null)));
   if(k) k.innerHTML=`
     <div class="margin-kpi"><span>Tarif public projet</span><strong>${euro(f.list)} HT</strong></div>
     <div class="margin-kpi"><span>Vente produits après remises</span><strong>${euro(f.productsNet)} HT</strong><small>Remise globale + éventuelles remises article</small></div>
@@ -4411,6 +4475,7 @@ function renderMarginDashboard(){
     <div class="margin-kpi highlight"><span>Marge brute après port fournisseur</span><strong>${(f.purchaseCostsPending||purchaseSeparate)?"Non calculée ici":euro(f.margin)+" HT"}</strong>${(f.purchaseCostsPending||purchaseSeparate)?"":`<small>Taux de marque ${f.marginOnSales.toLocaleString("fr-FR",{maximumFractionDigits:1})}% · taux de marge ${f.marginOnCost.toLocaleString("fr-FR",{maximumFractionDigits:1})}%</small>`}</div>`;
 
   renderTileFreight(f.tileTransport);
+  renderNegotiatedPrivateEstimate(privateInput,privateCosts);
   renderClouPurchaseEstimate();
   renderWhitebirkPurchaseEstimate();
   renderIrsapPurchaseEstimate();
@@ -4422,6 +4487,7 @@ function renderMarginDashboard(){
       (f.negotiatedFreight.naxaniFreightPending?`<b>Port Naxani à confirmer :</b> le mémo indique simultanément « franco 1 000 € » et « si &gt; 1 000 € : 55 €/65 € ». Le miroir seul est indiqué à 75 €. Aucun port Naxani automatique calculé. `:""); 
     if(makers.includes("Clou"))warn.innerHTML+="<b>Clou :</b> l’estimation d’achat et de port Clou est séparée ; elle n’est pas incluse dans les totaux de marge ci-dessus. ";
     if(makers.includes("Whitebirk"))warn.innerHTML+="<b>Whitebirk :</b> coûts d’achat consultables séparément par l’administration ; marge globale non calculée. ";
+    if(privateCosts&&[...privateCosts.values()].some(v=>v===null))warn.innerHTML+="<b>Conditions fournisseurs :</b> certaines catégories sont à confirmer. ";
     if(f.wowCostPending)warn.innerHTML+='<b>WOW Design :</b> conditions d’achat à confirmer, port en sus. Marge non calculée. ';
     if(f.marazziMissingCosts)warn.innerHTML+='<b>Marazzi :</b> prix net fournisseur indisponible pour certaines références ; marge non calculée. ';
     if(makers.includes("Treemme")&&treemmePurchaseTerms?.token!==cloud.token&&state.commercial?.supplierDiscounts?.Treemme==null)warn.innerHTML+="<b>Treemme :</b> remise d’achat non renseignée ; marge à vérifier. ";
@@ -4438,12 +4504,13 @@ function renderMarginDashboard(){
       const qty=ps.reduce((s,p)=>s+itemQuantity(p),0);
       const list=ps.reduce((s,p)=>s+quoteLineUnit(p)*itemQuantity(p),0);
       const sale=ps.reduce((s,p)=>s+quoteLineNetUnit(p)*itemQuantity(p),0);
-      const cost=ps.reduce((s,p)=>s+purchaseCostFor(p)*itemQuantity(p),0);
+      const cost=ps.reduce((s,p)=>s+purchaseCostFor(p,privateCosts)*itemQuantity(p),0);
       const carrier=f.negotiatedFreight.byManufacturer?.[m]?.freightHT||0;
       const mg=sale-cost-carrier;
       const tm=sale?mg/sale*100:0;
-      const pending=m==="Clou"||m==="Whitebirk"||m==="IRSAP"||m==="WOW Design"||m==="Samo"||m==="Sanycces"||m==="Sira Concrete"||m==="Ceramica Cielo"||(m==="Marazzi"&&ps.some(p=>marazziNet(p)===null));
-      const purchaseLabel=(m==="Clou"||m==="Whitebirk"||m==="IRSAP")?"Estimation privée séparée":["WOW Design","Samo","Sanycces","Sira Concrete","Ceramica Cielo"].includes(m)?"À confirmer":m==="Marazzi"?"Net par référence":isFlorimManufacturer(m)&&new Set(ps.map(purchaseDiscountFor)).size>1?[...new Set(ps.map(purchaseDiscountFor))].sort((a,b)=>a-b).map(r=>r+" %").join(" / "):isFlorimManufacturer(m)?(ps[0]?purchaseDiscountFor(ps[0]):supplierDiscountRate(m))+" %":m==="Hotbath"?`${supplierDiscountRate(m).toLocaleString("fr-FR",{maximumFractionDigits:1})}% · Archie 55%`:m==="Recor"?"Net fourni · coeff. public 2,6":`${supplierDiscountRate(m).toLocaleString("fr-FR",{maximumFractionDigits:1})}%`;
+      const handled=ps.length>0&&ps.every(p=>privateCosts?.has(p.id));
+      const pending=handled?ps.some(p=>privateCosts.get(p.id)===null):m==="Clou"||m==="Whitebirk"||m==="IRSAP"||m==="WOW Design"||m==="Samo"||m==="Sanycces"||m==="Sira Concrete"||m==="Ceramica Cielo"||(m==="Marazzi"&&ps.some(p=>marazziNet(p)===null));
+      const purchaseLabel=handled?"Conditions privées":(m==="Clou"||m==="Whitebirk"||m==="IRSAP")?"Estimation privée séparée":["WOW Design","Samo","Sanycces","Sira Concrete","Ceramica Cielo"].includes(m)?"À confirmer":m==="Marazzi"?"Net par référence":isFlorimManufacturer(m)&&new Set(ps.map(purchaseDiscountFor)).size>1?[...new Set(ps.map(purchaseDiscountFor))].sort((a,b)=>a-b).map(r=>r+" %").join(" / "):isFlorimManufacturer(m)?(ps[0]?purchaseDiscountFor(ps[0]):supplierDiscountRate(m))+" %":m==="Hotbath"?`${supplierDiscountRate(m).toLocaleString("fr-FR",{maximumFractionDigits:1})}% · Archie 55%`:m==="Recor"?"Net fourni · coeff. public 2,6":`${supplierDiscountRate(m).toLocaleString("fr-FR",{maximumFractionDigits:1})}%`;
       return `<tr><td>${m}</td><td>${qty}</td><td>${euro(list)}</td><td>${purchaseLabel}</td><td>${pending?"—":euro(cost+carrier)}</td><td>${euro(sale)}</td><td class="${mg<0?"negative":""}">${pending?"—":`${euro(mg)} <small>${tm.toLocaleString("fr-FR",{maximumFractionDigits:1})}%</small>`}</td></tr>`;
     }).join("");
     detail.innerHTML=makers.length?`<div class="margin-table-wrap"><table class="margin-table"><thead><tr><th>Fabricant</th><th>Qté</th><th>Tarif HT</th><th>Remise achat</th><th>Coût HT</th><th>Vente nette HT</th><th>Marge brute</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="margin-empty">Aucun produit sélectionné.</div>`;
