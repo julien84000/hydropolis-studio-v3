@@ -27,3 +27,7 @@
 @media (max-width: 600px) {
   .samo-dialog .samo-cards {grid-template-columns:repeat(2,minmax(0,1fr));}
 }
+.samo-dialog .samo-vismara-pictogram {
+ display:block;width:78px;height:64px;flex-shrink:0;
+ background-image:url('/vismara-2027-media/official-pictograms.webp');background-repeat:no-repeat;
+}
