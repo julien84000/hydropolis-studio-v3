@@ -10,6 +10,7 @@ const HydroSiraConfigurator=(()=>{
     return {ref,price:row[0],page:row[1],supports:row[2]};
   }
   async function open(p,roomId){
+    const projectId=cloud.currentProjectId;
     tariffPromise ||=fetch('/sira_tariff_2027.json').then(r=>{if(!r.ok)throw Error('Tarif Sira indisponible');return r.json()}).catch(e=>{tariffPromise=null;throw e});
     modelsPromise ||=fetch('/sira_models.json').then(r=>{if(!r.ok)throw Error('Modèles Sira indisponibles');return r.json()}).catch(e=>{modelsPromise=null;throw e});
     const [tariff,modelData]=await Promise.all([tariffPromise,modelsPromise]);
@@ -60,6 +61,9 @@ const HydroSiraConfigurator=(()=>{
     o.querySelectorAll('select,input').forEach(x=>x.addEventListener('change',calc));calc();
     $('.sira-add').onclick=()=>{
       if(!selected||$('.sira-add').disabled)return;
+      if(cloud.loadingProject||projectId!==cloud.currentProjectId||!roomById(roomId)){
+        toast('Le projet a changé. Rouvrez Sira dans la pièce souhaitée.');return;
+      }
       const color=$('.sira-color').value,width=isArctic?$('.sira-width').value:'',position=isArctic?$('.sira-position').value:'',holes=$('.sira-holes').value;
       const ref=selected.ref,price=selected.price,url=productUrl();
       const rec=createSelectedProductRecord({...p,image:'',images:[],reference:ref,designation:[selected.name,width?width+' cm':'',tariff.colors[color]].filter(Boolean).join(' · '),finish:tariff.colors[color],finishCode:color,price,totalPrice:price,manufacturerUrl:url},roomId);

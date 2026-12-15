@@ -20,4 +20,4 @@ assert.equal(stage.groups.VL1.price,140);
 assert.equal(stage.groups.AR1_060.price,1500);
 assert.ok(stage.groups.AR1_060.variants.AR1_060_C_CG_0);
 assert.equal(stage.unconfirmed.length,86);
-console.log('T008 inactif, 77 tarifs, 5569 SKU contrôlés');
+console.log('T008 contrôlé hors production, 77 tarifs, 5569 SKU contrôlés');

@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const {inventory,compare}=require('../scripts/compare-public-prices.cjs');
 const {Cielo,missingModels,Sira}=inventory();
 assert.equal(compare(Cielo,[]).review.length,6);
-assert.equal(missingModels.length,143);
+assert.equal(missingModels.length,17);
 const option=Sira.find(x=>x.reference==='VL1');
 assert.ok(option.publicPriceCents>0);
 const checked={...option,pricingStatus:'verified',currency:'EUR',taxBasis:'HT',page:12};

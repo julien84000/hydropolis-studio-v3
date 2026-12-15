@@ -3880,7 +3880,7 @@ function purchaseDiscountFor(p){
   return supplierDiscountRate(p?.manufacturer);
 }
 function purchaseCostFor(p){
-  if(p?.manufacturer==="IRSAP")return null;
+  if(["IRSAP","Sira Concrete","Sanycces","Ceramica Cielo"].includes(p?.manufacturer))return null;
   if(p?.manufacturer==="Marazzi")return marazziNet(p);
   if(p?.manufacturer==="WOW Design")return null;
   const raw=p?.purchasePrice;
@@ -3991,7 +3991,8 @@ function projectFinancials(){
   const marazziMissingCosts=(state.selected||[]).filter(p=>isRealSelectedProduct(p)&&p?.manufacturer==="Marazzi"&&marazziNet(p)===null).length;
   const wowCostPending=(state.selected||[]).some(p=>isRealSelectedProduct(p)&&p?.manufacturer==="WOW Design");
   const irsapCostPending=(state.selected||[]).some(p=>isRealSelectedProduct(p)&&p?.manufacturer==="IRSAP");
-  const purchaseCostsPending=!!marazziMissingCosts||wowCostPending||irsapCostPending;
+  const supplierCostPending=(state.selected||[]).some(p=>isRealSelectedProduct(p)&&["Sira Concrete","Sanycces","Ceramica Cielo"].includes(p.manufacturer));
+  const purchaseCostsPending=!!marazziMissingCosts||wowCostPending||irsapCostPending||supplierCostPending;
   const purchaseProducts=projectPurchaseCost();
   const purchase=purchaseProducts+shipping+supplierShipping+packaging.total;
 
@@ -4315,8 +4316,8 @@ function renderMarginDashboard(){
       const carrier=f.negotiatedFreight.byManufacturer?.[m]?.freightHT||0;
       const mg=sale-cost-carrier;
       const tm=sale?mg/sale*100:0;
-      const pending=m==="Clou"||m==="Whitebirk"||m==="IRSAP"||m==="WOW Design"||m==="Samo"||m==="Sanycces"||(m==="Marazzi"&&ps.some(p=>marazziNet(p)===null));
-      const purchaseLabel=(m==="Clou"||m==="Whitebirk"||m==="IRSAP")?"Estimation privée séparée":["WOW Design","Samo","Sanycces"].includes(m)?"À confirmer":m==="Marazzi"?"Net par référence":isFlorimManufacturer(m)&&new Set(ps.map(purchaseDiscountFor)).size>1?[...new Set(ps.map(purchaseDiscountFor))].sort((a,b)=>a-b).map(r=>r+" %").join(" / "):isFlorimManufacturer(m)?(ps[0]?purchaseDiscountFor(ps[0]):supplierDiscountRate(m))+" %":m==="Hotbath"?`${supplierDiscountRate(m).toLocaleString("fr-FR",{maximumFractionDigits:1})}% · Archie 55%`:m==="Recor"?"Net fourni · coeff. public 2,6":`${supplierDiscountRate(m).toLocaleString("fr-FR",{maximumFractionDigits:1})}%`;
+      const pending=m==="Clou"||m==="Whitebirk"||m==="IRSAP"||m==="WOW Design"||m==="Samo"||m==="Sanycces"||m==="Sira Concrete"||m==="Ceramica Cielo"||(m==="Marazzi"&&ps.some(p=>marazziNet(p)===null));
+      const purchaseLabel=(m==="Clou"||m==="Whitebirk"||m==="IRSAP")?"Estimation privée séparée":["WOW Design","Samo","Sanycces","Sira Concrete","Ceramica Cielo"].includes(m)?"À confirmer":m==="Marazzi"?"Net par référence":isFlorimManufacturer(m)&&new Set(ps.map(purchaseDiscountFor)).size>1?[...new Set(ps.map(purchaseDiscountFor))].sort((a,b)=>a-b).map(r=>r+" %").join(" / "):isFlorimManufacturer(m)?(ps[0]?purchaseDiscountFor(ps[0]):supplierDiscountRate(m))+" %":m==="Hotbath"?`${supplierDiscountRate(m).toLocaleString("fr-FR",{maximumFractionDigits:1})}% · Archie 55%`:m==="Recor"?"Net fourni · coeff. public 2,6":`${supplierDiscountRate(m).toLocaleString("fr-FR",{maximumFractionDigits:1})}%`;
       return `<tr><td>${m}</td><td>${qty}</td><td>${euro(list)}</td><td>${purchaseLabel}</td><td>${pending?"—":euro(cost+carrier)}</td><td>${euro(sale)}</td><td class="${mg<0?"negative":""}">${pending?"—":`${euro(mg)} <small>${tm.toLocaleString("fr-FR",{maximumFractionDigits:1})}%</small>`}</td></tr>`;
     }).join("");
     detail.innerHTML=makers.length?`<div class="margin-table-wrap"><table class="margin-table"><thead><tr><th>Fabricant</th><th>Qté</th><th>Tarif HT</th><th>Remise achat</th><th>Coût HT</th><th>Vente nette HT</th><th>Marge brute</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="margin-empty">Aucun produit sélectionné.</div>`;
