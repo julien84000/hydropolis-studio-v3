@@ -33,7 +33,12 @@ test('Dornbracht uses sequential 45% + 10% supplier discount throughout financia
  const ui=fs.readFileSync(path.join(__dirname,'../public/dornbracht-configurator.js'),'utf8');
  assert.match(app,/"Dornbracht":50\.5/);
  assert.match(app,/supplierDiscountMigrationV20261102Dornbracht/);
- assert.match(app,/function negotiatedSupplierFreight\(\)/);
+ const snippet=app.slice(app.indexOf("function negotiatedSupplierFreight("),app.indexOf("let tileFreightIndex"));
+ const line={id:"r1",manufacturer:"Gessi"};
+ const run=new Function("state","isRealSelectedProduct","purchaseCostFor","itemQuantity","window","alpiConditions",snippet+";return negotiatedSupplierFreight;")(
+   {selected:[line],project:{},commercial:{}},()=>true,(p,costs)=>costs?.get(p.id)??100,()=>1,{HydroSupplierFreight:freight},null);
+ assert.equal(run().byManufacturer.Gessi.freightHT,30);
+ assert.equal(run(new Map([[line.id,500]])).byManufacturer.Gessi.freightHT,0);
  assert.match(ui,/purchaseDiscount:50\.5/);
  assert.match(ui,/sum\*\.495/);
  assert.match(app,/negotiatedSupplierShipping/);
