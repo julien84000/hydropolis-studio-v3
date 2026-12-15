@@ -1,5 +1,7 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.HydroCieloConfigurator=api;})(typeof window==='undefined'?null:window,function(){
  'use strict';
+ const french=typeof module==='object'&&module.exports?require('./french-designations.js'):window.HydroFrenchDesignations;
+ const localizedTariff=value=>french?.lookup({manufacturer:'Ceramica Cielo',designation:value,channel:'tariff'});
  const groups=[
   ['Vasques',[[2,'À poser'],[1,'Suspendues'],[4,'Semi-encastrées et sous plan'],[11,'Sur pied'],[15,'Avec meuble ou structure']]],
   ['Meubles',[[20,'Meubles avec vasque']]],
@@ -36,7 +38,8 @@
     if(collectionId&&!existing.collectionIds.includes(collectionId))existing.collectionIds.push(collectionId);
     return;
    }
-   rows.set(id,{id,refs,label:p.label,collectionIds:collectionId?[collectionId]:[],typeIds:type!==null?[type]:[],url:official(e?.fr)||official(p.url),image:official(p.image,'image'),docs,
+   const label=french?.lookup({manufacturer:'Ceramica Cielo',pageId:id,label:p.label,channel:'card'});
+   rows.set(id,{id,refs,label:label?.designation||p.label,originalLabel:p.label,...(label?{labelFrSource:label.source}:{}),collectionIds:collectionId?[collectionId]:[],typeIds:type!==null?[type]:[],url:official(e?.fr)||official(p.url),image:official(p.image,'image'),docs,
     gallery:(e?.galleries||[]).filter(x=>official(x.url,'image')).map(x=>({url:official(x.url,'image'),caption:clean(x.caption)}))});
   }
   for(const t of cardsByType.types||[]){
@@ -187,7 +190,7 @@
    if(exact.length!==1)return [];
    const r=exact[0],name=base==='CPVEJSMPF'?'ReSeat à fermeture ralentie':base.endsWith('NEWF')?'Slim à fermeture ralentie':base.endsWith('F')?'Fermeture ralentie':'Fermeture standard';
    return [{manufacturer:'Ceramica Cielo',reference:[r.reference,r.finishCode].map(clean).filter(Boolean).join(' '),collection:r.collection,
-     category:'Accessoires',productType:'Abattant WC',designation:'Abattant '+name+' · '+r.finish,finish:r.finish,quantity:1,pricingUnit:'piece',
+     category:'Accessoires',productType:'Abattant WC',designation:'Abattant '+name.replace('à fermeture ralentie','à frein de chute').replace('Fermeture ralentie','à frein de chute').replace('Fermeture standard','à fermeture standard')+' · '+r.finish,originalDescription:clean(r.designation),finish:r.finish,quantity:1,pricingUnit:'piece',
      price:r.publicPriceCents/100,totalPrice:r.publicPriceCents/100,pricingStatus:'verified',configuratorType:'cielo-2025'}];
   });
   return {fixation,seats:rows,pdfPage:rule.pdfPage};
@@ -268,7 +271,10 @@
   const pdf=(product.docs||[]).map(u=>exactDoc(u,row.reference)).find(Boolean);
   const typeGroups=groups.filter(g=>g[1].some(([id])=>product.typeIds?.includes(id))).map(g=>g[0]);
   const category=typeGroups.includes('Vasques')?'Lavabo':typeGroups.includes('WC et bidets')?'WC':product.typeIds?.includes(17)?'Receveur de douche':product.typeIds?.includes(8)?'Baignoire':typeGroups[0]||'Article';
-  return {manufacturer:'Ceramica Cielo',reference:code,collection:clean(row.collection),category,productType:typeGroups[0]||'Article',designation:[clean(row.designation)||product.label,clean(row.finish)].filter(Boolean).join(' · '),
+  const sourceDesignation=clean(row.designation)||product.originalLabel||product.label;
+  const local=localizedTariff(sourceDesignation);
+  return {manufacturer:'Ceramica Cielo',reference:code,collection:clean(row.collection),category,productType:typeGroups[0]||'Article',designation:[local?.designation||sourceDesignation,clean(row.finish)].filter(Boolean).join(' · '),
+    ...(local?{originalDescription:local.original,designationFrSource:local.source,designationFrBasis:local.basis}:{}),
     finish:clean(row.finish),quantity:1,pricingUnit:'piece',price:row.publicPriceCents/100,totalPrice:row.publicPriceCents/100,pricingStatus:'verified',configuratorType:'cielo-2025',
     manufacturerUrl:official(product.url),imageSource:img?'Photo fabricant du modèle · finition illustrative':'',image:img,images:img?[img]:[],imageFinishMatch:img?'model-only':'missing',
     ...(pdf?{technicalSheetUrl:pdf,technicalSheetLabel:'Fiche technique fabricant du modèle'}:{})};
@@ -435,7 +441,7 @@
      const image=official(product.image,'image')||cataloguePhotoPath(product.image);
      const doc=(product.docs||[]).map(u=>exactDoc(u,row.reference)).find(Boolean)||'';
      if(!quote&&row.pricingStatus!=='needs-review')return [];
-     const displayed=quote??{reference:[row.reference,row.finishCode].map(clean).filter(Boolean).join(' '),designation:clean(row.designation)||product.label,
+     const displayed=quote??{reference:[row.reference,row.finishCode].map(clean).filter(Boolean).join(' '),designation:localizedTariff(clean(row.designation))?.designation||clean(row.designation)||product.label,
       collection:clean(row.collection),finish:clean(row.finish),category:'Article',productType:'Article',
       manufacturerUrl:official(product.url),technicalSheetUrl:doc,image,imageFinishMatch:image?'model-only':'missing',pricingStatus:'consultation-only'};
      const types=product.typeIds.map(id=>groups.flatMap(g=>g[1]).find(([n])=>n===id)?.[1]).filter(Boolean);

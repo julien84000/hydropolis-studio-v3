@@ -30,3 +30,7 @@ jobs:
       - run: node tests/sanycces-2026-prices.cjs
       - run: node tests/sbordoni-wc-fixings.cjs
       - run: node tests/tarifs-studio-browser.cjs
+
+      - run: node --test tests/french-designations.test.cjs
+      - run: node tests/cielo-wc-accessoires.cjs
+      - run: node tests/cielo-french-catalogue-browser.cjs
