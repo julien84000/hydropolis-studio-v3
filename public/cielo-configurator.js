@@ -205,10 +205,41 @@
   }
   return studioData;
  }
+ const browseFields=['collection','category','productType','finish'];
+ let browseIndex;
+ function searchNorm(value){return norm(value).replace(/[^a-z0-9]+/g,' ').trim();}
+ async function browseCatalogue(filters={}){
+  if(!browseIndex){
+   const [data,cards,book,supplemental,modelPhotos]=await loadStudioData();
+   if(!browseIndex){
+    const api=joinPrices(visualSeed(data,cards,supplemental),book,modelPhotos),options={priceBasis:'HT',verifiedAddRefs:true,onAdd(){}};
+    browseIndex=api.rows.flatMap(product=>product.tariffs.flatMap(row=>{
+     const quote=quoteSelection(product,row,options);
+     const image=official(product.image,'image')||cataloguePhotoPath(product.image);
+     const doc=(product.docs||[]).map(u=>exactDoc(u,row.reference)).find(Boolean)||'';
+     if(!quote&&row.pricingStatus!=='needs-review')return [];
+     const displayed=quote??{reference:[row.reference,row.finishCode].map(clean).filter(Boolean).join(' '),designation:clean(row.designation)||product.label,
+      collection:clean(row.collection),finish:clean(row.finish),category:'Article',productType:'Article',
+      manufacturerUrl:official(product.url),technicalSheetUrl:doc,image,imageFinishMatch:image?'model-only':'missing',pricingStatus:'consultation-only'};
+     const types=product.typeIds.map(id=>groups.flatMap(g=>g[1]).find(([n])=>n===id)?.[1]).filter(Boolean);
+     return [{...displayed,productType:types.length===1?types[0]:displayed.productType,search:searchNorm([displayed.reference,displayed.designation,displayed.collection,displayed.finish,displayed.category,...types].join(' '))}];
+    })).sort((a,b)=>Number(!!b.image)-Number(!!a.image)||a.collection.localeCompare(b.collection,'fr')||a.reference.localeCompare(b.reference));
+   }
+  }
+  const terms=searchNorm(filters.q).split(' ').filter(Boolean),facets=Object.fromEntries(browseFields.map(f=>[f,new Set()])),found=[];
+  for(const row of browseIndex){
+   if(filters.exact==='1' ? row.reference.toUpperCase()!==filters.q.trim().toUpperCase() : !terms.every(q=>row.search.includes(q)))continue;
+   const failed=browseFields.filter(f=>filters[f]&&row[f]!==filters[f]);
+   if(!failed.length){found.push(row);for(const f of browseFields)if(row[f])facets[f].add(row[f]);}
+   else if(failed.length===1&&row[failed[0]])facets[failed[0]].add(row[failed[0]]);
+  }
+  const limit=32,page=Math.max(0,Math.min(Number(filters.page)||0,Math.ceil(found.length/limit)-1));
+  return {page,limit,total:found.length,facets:Object.fromEntries(browseFields.map(f=>[f,[...facets[f]]])),rows:found.slice(page*limit,(page+1)*limit).map(({search,...row})=>row)};
+ }
  async function openStudio({onAdd}={}){
   const [data,cards,book,supplemental,modelPhotos]=await loadStudioData();
   // User-confirmed public HT. Reject ambiguous rows and duplicate SKUs in quoteSelection.
   return open(data,cards,book,supplemental,{priceBasis:'HT',verifiedAddRefs:true,modelPhotos,onAdd});
  }
- return {open,openStudio,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection};
+ return {open,openStudio,browseCatalogue,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection};
 });

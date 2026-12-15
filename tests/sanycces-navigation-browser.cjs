@@ -8,12 +8,12 @@ const read=(start,end)=>source.slice(source.indexOf(start),source.indexOf(end,so
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});
  try{
   const p=await browser.newPage();p.setDefaultTimeout(5000);
-  await p.setContent('<div id="brandRail"></div><select id="manufacturerFilter"><option value="">Tous</option></select><input id="searchInput"><select id="collectionFilter"></select><select id="categoryFilter"></select><select id="finishFilter"></select><div id="manufacturerList"></div><div id="manufacturerCount"></div>');
+  await p.setContent('<div id="brandRail"></div><select id="manufacturerFilter"><option value="">Tous</option></select><input id="searchInput"><select id="collectionFilter"></select><select id="categoryFilter"></select><select id="typeFilter"></select><select id="finishFilter"></select><div id="manufacturerList"></div><div id="manufacturerCount"></div>');
   await p.evaluate(({values,rail,sidebar})=>{
    const CATALOG=[{manufacturer:'Samo',reference:'ABC'}];
    const $=s=>document.querySelector(s), $$=(s,p=document)=>[...p.querySelectorAll(s)],esc=x=>x;
    const updateDependentFilters=()=>{},syncBrandRail=()=>{},renderCatalog=()=>{window.selectedMaker=$('#manufacturerFilter').value};
-   new Function('CATALOG','$','$$','esc','updateDependentFilters','syncBrandRail','renderCatalog',values+rail+sidebar+
+   new Function('CATALOG','$','$$','esc','updateDependentFilters','syncBrandRail','renderCatalog','const cloud={token:""},irsapCatalogueAvailability={ready:false};'+values+rail+sidebar+
      "for(const maker of valuesFor('manufacturer')) document.querySelector('#manufacturerFilter').append(new Option(maker,maker)); renderBrandRail();updateCatalogSidebar();")(CATALOG,$,$$,esc,updateDependentFilters,syncBrandRail,renderCatalog);
   },{values:read('function valuesFor(','function catalogueFieldMatches('),rail:read('function renderBrandRail(','function syncBrandRail('),sidebar:read('function updateCatalogSidebar(','function initFilters(')});
   assert.match(await p.locator('#manufacturerList').innerText(),/Sanycces/);
