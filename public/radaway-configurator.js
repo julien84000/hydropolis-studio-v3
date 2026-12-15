@@ -18,6 +18,19 @@
  const tree=()=>root?.HydroRadawayHierarchy;
  const family=p=>tree()?.groupFor(p)||'paroi';
  const validModelPhoto=src=>typeof src==='string'&&/^https:\/\/www\.radaway\.(?:fr|pl|eu)\/wp-content\/uploads\//.test(src);
+ // Drawing and exact right/left bases: Radaway catalogue 2025–2026, pp. 20–21.
+ const modoSheet='https://www.radaway.pl/wp-content/uploads/2025/10/Radaway-katalog-vyrobku-CZ-2025-2026.pdf#page=21';
+ const modoBases=['10319054','10319055','10319064','10319065','10319074','10319075','10319084','10319085','10319094','10319095','10319104','10319105','10319114','10319115','10319124'];
+ function modoSpecs(reference){
+  const m=String(reference||'').match(/^(?:S-)?(10319\d{3})-\d\d-01([LR])$/i);
+  const index=m?modoBases.indexOf(m[1]):-1;
+  if(index<0)return null;
+  const nominal=50+5*index;
+  return {nominal,min:nominal-1.5,max:nominal-.5,glassHeight:200,side:m[2].toUpperCase()==='L'?'Gauche':'Droite'};
+ }
+ function fitModo(spec,w,h,side){
+  return (!w||(w>=spec.min&&w<=spec.max))&&(!h||h===spec.glassHeight)&&(!['Gauche','Droite'].includes(side)||side===spec.side);
+ }
  function open(rows,roomId,onAdd,initial=null){
   if(typeof document==='undefined'||typeof onAdd!=='function')return Promise.reject(Error('Interface Radaway indisponible'));
   rows=(rows?.length?rows:root.HydroRadawayCatalog?.rows||[]).filter(eligible);
@@ -28,7 +41,7 @@
   const css='.radaway-overlay{position:fixed;inset:0;z-index:999999;background:#000b;display:flex;align-items:center;justify-content:center;padding:15px;font:14px Arial,sans-serif;color:#222}' +
    '.radaway-shell{width:min(1250px,99vw);height:min(840px,96vh);display:flex;flex-direction:column;background:white;border-radius:12px;overflow:hidden}' +
    '.radaway-head{padding:18px 23px;color:white;background:#202020;display:flex;justify-content:space-between;align-items:center}' +
-   '.radaway-head h2{font-size:24px;margin:4px 0}.radaway-head small{color:#ddd}.radaway-close{font-size:26px;color:white;border:0;background:transparent;cursor:pointer}' +
+   '.radaway-head h2{font-size:24px;margin:4px 0;color:#fff}.radaway-head small{color:#ddd}.radaway-close{font-size:26px;color:white;border:0;background:transparent;cursor:pointer}' +
    '.radaway-columns{display:grid;grid-template-columns:156px minmax(0,1fr)355px;flex:1;min-height:0}' +
    '.radaway-types{border-right:1px solid #ddd;padding:12px;overflow:auto}' +
    '.radaway-types button{display:block;padding:13px;width:100%;margin-bottom:8px;border:1px solid #ddd;border-radius:6px;text-align:left;background:white;cursor:pointer}' +
@@ -58,7 +71,9 @@
    '.radaway-shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(123px,1fr));gap:10px;margin-bottom:15px}'+
    '.radaway-shapes button{min-height:138px;color:#333;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:9px;border:1px solid #ddd;background:#fff;border-radius:8px;cursor:pointer}'+
    '.radaway-shapes button.active{background:#fff4e8;border-color:#a36a33}'+
-   '.radaway-shapes svg{max-width:100%;color:#353535}'+
+   '.radaway-shapes svg{max-width:100%;color:#647575}'+
+   '.radaway-wizard-picto{display:grid;place-items:center;aspect-ratio:156/142;width:min(100%,108px);background-repeat:no-repeat;flex-shrink:0}'+
+   '.radaway-types .radaway-wizard-picto{width:40px}.radaway-wizard-picto[data-visual="vismara"] svg{visibility:hidden}'+
    '.radaway-shapes small{font-size:11px;color:#777}'+
    '.radaway-model-image-pending{height:145px;display:flex;align-items:center;justify-content:center;background:#f5f5f5;color:#777;font-size:11px}'+
    '.radaway-guide{background:#f7f5f1;padding:15px;border:1px solid #e9e2d6;border-radius:8px;font-size:13px;line-height:1.55;margin:10px 0}'+
@@ -96,7 +111,7 @@
   const modelVariants=()=>tariff()?.variants(selected)||[];
   const metaFor=p=>metaCache.get(p?.reference)||{};
   // Restores previous locally imported tariff without slowing down initial presentation.
-  tariff()?.load().then(()=>{if(ov.isConnected&&selected)renderDetail()}).catch(()=>{});
+  tariff()?.load().then(()=>{if(ov.isConnected&&selected)updateTariff()}).catch(()=>{});
 
   function photoSlug(p){return String(p?.manufacturerUrl||'').match(/\/kategoria\/([a-z0-9-]+)\/?/i)?.[1]||''}
   // Same-origin fallback prevents blocked manufacturer hotlinks from becoming blank cards.
@@ -174,10 +189,25 @@
   function filterModels(){
    return rows.filter(p=>family(p)===group&&(!form||hierarchy.shapeFor(p)===form));
   }
+  function pictogram(opt,group){
+   const key=hierarchy.sharedPictogramKey(opt?.id,group);
+   return '<span class="radaway-wizard-picto" aria-hidden="true" data-picto="'+esc(key)+'">'+hierarchy.pictogram(opt)+'</span>';
+  }
+  function applyPictograms(){
+   ov.querySelectorAll('[data-picto]').forEach(tile=>{
+    const art=root.HydroVismara2026?.wizardPictogram?.(tile.dataset.picto);
+    if(!art)return;
+    const {url,columns,rows,id}=art;
+    tile.style.backgroundImage='url("'+url+'")';
+    tile.style.backgroundSize=columns*100+'% '+rows*100+'%';
+    tile.style.backgroundPosition=(columns>1?id%columns*100/(columns-1):0)+'% '+(rows>1?Math.floor(id/columns)*100/(rows-1):0)+'%';
+    tile.dataset.visual='vismara';
+   });
+  }
   function renderType(){
    $('.radaway-types').innerHTML=hierarchy.groups.map(g=>
     '<button type="button" class="'+(g.id===group?'active':'')+'" data-group="'+esc(g.id)+'">'+
-    hierarchy.pictogram(hierarchy.byGroup(g.id)[0])+'<span>'+esc(g.label)+'</span></button>'
+    pictogram(hierarchy.byGroup(g.id)[0],g.id)+'<span>'+esc(g.label)+'</span></button>'
    ).join('');
    ov.querySelectorAll('[data-group]').forEach(btn=>btn.onclick=()=>{
      group=btn.dataset.group;type=hierarchy.groups.find(g=>g.id===group)?.type||'Paroi de douche';
@@ -191,7 +221,7 @@
    $('.radaway-shapes').innerHTML=shapes.map(opt=>{
     const n=rows.filter(p=>family(p)===group&&hierarchy.shapeFor(p)===opt.id).length;
     return '<button type="button" data-shape="'+esc(opt.id)+'" class="'+(form===opt.id?'active':'')+'">'+
-      hierarchy.pictogram(opt)+'<strong>'+esc(opt.label)+'</strong><small>'+n+' modèle(s) indexé(s)</small></button>';
+      pictogram(opt)+'<strong>'+esc(opt.label)+'</strong><small>'+n+' modèle(s) indexé(s)</small></button>';
    }).join('');
    ov.querySelectorAll('[data-shape]').forEach(btn=>btn.onclick=()=>{
      form=btn.dataset.shape;selected=null;series='';search='';render();
@@ -265,6 +295,8 @@
     const note=$('.radaway-image-status');
     if(note)note.textContent='Photo issue de la fiche fabricant de ce modèle';
   }
+  const knownModo=()=>/^Modo SL(?: .+)? II$/i.test(String(selected?.designation||'').trim());
+  function dimensionsUI(){return {width:Number($('.radaway-width').value),height:Number($('.radaway-height').value),side:$('.radaway-side').value};}
   function renderDetail(){
    if(!selected){
     const current=hierarchy.byGroup(group).find(x=>x.id===form);
@@ -282,8 +314,8 @@
     '<p><a target="_blank" rel="noopener noreferrer" href="'+esc(selected.manufacturerUrl)+'">Voir le produit sur radaway.fr</a><br>'+
     '<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">Ouvrir le configurateur officiel Radaway</a></p>'+
     '<div class="radaway-fields">'+
-    '<label>Largeur (cm)<input class="radaway-width" type="number" min="30" max="350" step=".1" placeholder="À confirmer"></label>'+
-    '<label>Hauteur (cm)<input class="radaway-height" type="number" min="50" max="350" step=".1" placeholder="À confirmer"></label>'+
+    '<label>'+(knownModo()?'Largeur réelle de pose (cm)':'Largeur (cm)')+'<input class="radaway-width" type="number" min="30" max="350" step=".1" placeholder="À confirmer"></label>'+
+    '<label>'+(knownModo()?'Hauteur du verre (cm)':'Hauteur (cm)')+'<input class="radaway-height" type="number" min="50" max="350" step=".1" placeholder="À confirmer"></label>'+
     '<label>Paroi fixe incluse (transport)<input class="radaway-fixed-panel" type="checkbox" '+(selected.productType==='Walk-in'?'checked':'')+'></label>'+
     '<label>Largeur de la plus grande paroi fixe (cm)<input class="radaway-fixed-width" type="number" min="20" max="350" step=".1" placeholder="Si présente"></label>'+
     '<label>Sens d’ouverture<select class="radaway-side"><option>À confirmer</option><option>Gauche</option><option>Droite</option></select></label>'+
@@ -292,7 +324,7 @@
     '<label>Type de verre<select class="radaway-glass"></select></label>'+
     '<label>Nombre de côtés vitrés<input type="number" class="radaway-glass-sides" min="1" max="8" value="1"></label>'+
     '<div class="wide radaway-glass-extra">Plus-value éventuelle : sélectionnez le verre et son épaisseur.</div>'+
-    '<p class="wide radaway-spec-note"></p>'+
+    '<p class="wide radaway-spec-note"></p><p class="wide radaway-fit" aria-live="polite"></p>'+
     '<label class="wide">Référence et dimension du tarif 2026<select class="radaway-tariff-variant"><option value="">Choisir une référence tarifée</option></select></label>'+
     '<div class="wide radaway-file-import"><span class="radaway-tariff-status">Tarif Radaway 2026 non chargé</span>'+
     '<label>Importer le tarif Excel Radaway 2026<input type="file" class="radaway-tariff-file" accept=".xlsx,.json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/json"></label></div>'+
@@ -359,6 +391,7 @@
    };
    $('.radaway-width').oninput=()=>updateTariff();
    $('.radaway-height').oninput=()=>updateTariff();
+   $('.radaway-side').onchange=()=>updateTariff();
    $('.radaway-price').oninput=()=>{
      $('.radaway-price').dataset.manuallyEdited='true';
      $('.radaway-price').dataset.excelPurchase='';
@@ -377,6 +410,10 @@
      $('.radaway-error').textContent='Indiquer l’épaisseur, la finition du profilé et le type de verre.';return;
     }
     const w=$('.radaway-width').value.trim(),h=$('.radaway-height').value.trim();
+    const checked=knownModo()?modoSpecs(sku):null,dims=dimensionsUI();
+    if(hasPrice&&checked&&!fitModo(checked,dims.width,dims.height,dims.side)){
+     $('.radaway-error').textContent='Référence standard incompatible avec les cotes ou le côté. Choisir la référence correcte ou demander un chiffrage.';return;
+    }
     const fixedPanel=$('.radaway-fixed-panel').checked,
       fixedPanelWidthCm=fixedPanel?Number($('.radaway-fixed-width').value||w||0):0;
     if(hasPrice&&(!Number.isFinite(price)||price<=0||!sku)){ $('.radaway-error').textContent='Pour un article chiffré, renseigner un prix HT positif et une référence fabricant.';return}
@@ -403,7 +440,7 @@
       finish:selected.finish,profileFinish:profile,glassType:glass,glassThicknessMm:thickness,
       glassSides:sides,glassSupplementHT:surcharge.verified?surcharge.publicHT:0,
       glassSupplementPurchaseHT:surcharge.verified?surcharge.purchaseHT:0,
-      manufacturerGlassVerified:(metaFor(selected).thicknessOptions||[]).includes(thickness),
+      manufacturerGlassVerified:(knownModo()&&thickness===8)||(metaFor(selected).thicknessOptions||[]).includes(thickness),
       tariffSource:exactPrice?'RADAWAY_SHOWROOMS_TARIF 02022026.xlsx':'Prix vérifié manuellement',
       widthCm:w?Number(w):null,heightCm:h?Number(h):null,
       fixedPanel,fixedPanelWidthCm:fixedPanel?fixedPanelWidthCm:null,opening:$('.radaway-side').value,
@@ -440,7 +477,7 @@
   function updateMetadata(){
    if(!selected||!$('.radaway-thickness'))return;
    const meta=metaFor(selected),opts=productOptions();
-   const thickness=opts?.thicknessFor(selected,meta)||{options:[6,8,10],selected:null,verified:false};
+   const thickness=knownModo()?{options:[8],selected:8,verified:true}:opts?.thicknessFor(selected,meta)||{options:[6,8,10],selected:null,verified:false};
    const glass=opts?.glassOptions(meta)||[{value:'Transparent',label:'Transparent'}];
    const prevThickness=$('.radaway-thickness').value,prevGlass=$('.radaway-glass').value;
    $('.radaway-thickness').innerHTML='<option value="">À confirmer</option>'+thickness.options.map(n=>
@@ -453,7 +490,19 @@
   }
   function updateTariff(){
    if(!selected||!$('.radaway-tariff-variant'))return;
-   const list=modelVariants(),status=tariff()?.status();
+   const all=modelVariants(),status=tariff()?.status(),modo=knownModo(),dims=dimensionsUI();
+   const list=modo?all.filter(p=>{
+    const spec=modoSpecs(p.r);
+    return spec&&fitModo(spec,dims.width,dims.height,dims.side);
+   }):all;
+   if(modo){
+    $('.radaway-fit').innerHTML='Standard : verre 8 mm, hauteur du verre 200 cm. Largeur de pose différente de la largeur nominale. <a href="'+modoSheet+'" target="_blank" rel="noopener noreferrer">Voir le plan fabricant</a>'+
+      (status?.ready&&!list.length?' · Aucune référence standard pour les cotes ou le côté saisis. Demander un chiffrage.':'');
+   }
+   const field=$('.radaway-price'),previouslyPriced=$('.radaway-sku').value;
+   if(modo&&status?.ready&&field.dataset.excelPublic&&!list.some(p=>p.r===previouslyPriced)){
+    $('.radaway-sku').value='';field.value='';field.dataset.excelPublic='';field.dataset.excelPurchase='';field.dataset.manuallyEdited='false';
+   }
    $('.radaway-tariff-status').textContent=status?.ready?
     (status.rows+' lignes du tarif 2026 chargées'+(list.length?' · '+list.length+' références compatibles':' · référence à vérifier')) :
     'Tarif Radaway 2026 : import initial requis (Excel ou JSON)';
@@ -467,7 +516,7 @@
      height>=Number(range[3])&&height<=Number(range[4]);
    }):[];
    // Never guess a price when several articles cover the same measurements.
-   const auto=matching.length===1?matching[0]:null;
+   const auto=modo?(dims.width&&dims.height&&list.length===1?list[0]:null):(matching.length===1?matching[0]:null);
    const current=$('.radaway-sku').value;
    const chosen=auto||list.find(p=>p.r===current)||null;
    if(!chosen)return;
@@ -481,8 +530,8 @@
     updateGlassNote();
    }
   }
-  function render(){renderType();renderShapes();renderGrid();renderDetail()}
+  function render(){renderType();renderShapes();applyPictograms();renderGrid();renderDetail()}
   render();return Promise.resolve(true);
  }
- return {open,eligible,targets};
+ return {open,eligible,targets,modoSpecs,fitModo};
 });
