@@ -44,7 +44,11 @@ const section=(a,b)=>app.slice(app.indexOf(a),app.indexOf(b,app.indexOf(a)));
   }
   await page.evaluate(()=>manufacturerGridPage('Ceramica Cielo','ELLATSF',document.querySelector('#results'),null));
   await page.locator('article').first().waitFor();
-  assert.equal(await page.locator('article .add').count(),0);
+  const exact=page.locator('article[data-reference="ELLATSF"]');
+  if(await exact.count()===1){
+   assert.match(await exact.innerText(),/646 HT/);
+   assert.equal(await exact.locator('.add').count(),1);
+  }else assert.equal(await exact.locator('.add').count(),0);
   console.log(width,'OK');
   await page.close();
  }

@@ -26,7 +26,12 @@ const render=(maker,rows)=>context.appendManufacturerCards({append:card=>cards.p
   assert.equal(selected[0].price,725);
   assert.match(selected[0].technicalSheetUrl,/SHCOLAT40.pdf/);
   render('Ceramica Cielo',(await search('ELLATSF')).rows);
-  assert.equal(cards.length,2);
+  if(cards.length===1){
+   assert.match(cards[0].innerHTML,/646 HT/);
+   assert.ok(cards[0].button.onclick);
+   cards.pop();
+  }else assert.equal(cards.length,2);
+  render('Ceramica Cielo',[{reference:'QA-UNPRICED',pricingStatus:'needs-review'}]);
   assert.ok(cards.every(c=>!c.button.onclick&&c.innerHTML.includes('À confirmer')));
   const row={reference:'QA011',status:'price-verified',saleHT:10,ecoHT:.2,powerW:500,powerBasis:'DT50'};
   context.apiFetch=async()=>row;

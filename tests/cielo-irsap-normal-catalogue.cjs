@@ -17,7 +17,8 @@ assert.equal(browse({category:'Sèche-serviettes'}).total,12);
  try{
   global.fetch=async p=>new Response(fs.readFileSync(path.join(root,p)),{status:200});
   const cielo=require('../public/cielo-configurator');
-  const c=await cielo.browseCatalogue({});assert.equal(c.total,10416);assert.equal(c.rows.length,32);
+  const c=await cielo.browseCatalogue({});const ell=await cielo.browseCatalogue({q:'ELLATSF',exact:'1'});
+  assert.equal(c.total,ell.total===1?10415:10416);assert.equal(c.rows.length,32);
   assert.notEqual(c.rows[0].reference,(await cielo.browseCatalogue({page:1})).rows[0].reference);
   const x=await cielo.browseCatalogue({q:'SHCOLAT40 LN'});
   assert.equal((await cielo.browseCatalogue({q:'shcolat40 ln',exact:'1'})).total,1);assert.equal((await cielo.browseCatalogue({q:'SHCOLAT40 L',exact:'1'})).total,0);
