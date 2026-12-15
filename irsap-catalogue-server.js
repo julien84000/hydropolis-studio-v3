@@ -12,7 +12,7 @@ const schemaSql=`CREATE SCHEMA IF NOT EXISTS hydropolis_private;
  ALTER TABLE ${TABLE} ENABLE ROW LEVEL SECURITY;`;
 const kinds=new Set(['radiateurs','seche-serviettes']);
 const energies=new Set(['eau-chaude','electrique','mixte','ventile']);
-const measurement=v=>typeof v==='number'&&Number.isFinite(v)&&v>0&&v<=10000&&Math.round(v*100)/100===v;
+const measurement=v=>typeof v==='number'&&Number.isFinite(v)&&v>0&&v<=10000;
 const sku=v=>typeof v==='string'&&/^[A-Z0-9._/-]{3,48}$/.test(v);
 function small(v,max=250){return typeof v==='string'&&v.length>0&&v.length<=max&&!/[<>\u0000-\u001f]/.test(v);}
 function date(v){if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;
