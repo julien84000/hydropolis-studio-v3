@@ -55,10 +55,34 @@
  const el=(tag,label='',cls='')=>{const x=document.createElement(tag);if(label)x.textContent=label;if(cls)x.className=cls;return x;};
  function visual(url,name){const s=official(url,'image')||cataloguePhotoPath(url);if(!s)return el('span','Visuel à vérifier','cielo-no-image');const im=el('img');im.alt=name;im.loading='lazy';im.src=s;im.addEventListener('error',()=>im.replaceWith(el('span','Visuel à vérifier','cielo-no-image')),{once:true});return im;}
  function link(url,label,kind){const u=official(url,kind);if(!u)return null;const a=el('a',label);a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a;}
+ // Cielo 33, PDF pages 101, 155, 289–290, 341–342, 559 (file numbering).
+ // Only resolve the reviewed Excel rows. A new tariff must be checked afresh.
+ const reviewed=new Map([
+  [1165,['ELLATSF','','GLOSS WHITE','']],
+  [2429,['CALAO55','','GLOSS WHITE','']],[2430,['CALAO55','','GLOSS BLACK','N']],
+  [2765,['CASBATCM','','MATT WHITE','']],[2766,['CASBATCM','','BRINA','BR']],[2767,['CASBATCM','','ARENARIA','AN']],
+  [7818,['SMVSRKP','','GLOSS WHITE','']],[7819,['SMVSRKP','','GLOSS BLACK','N']],
+  [8986,['ITVAK','NI','NINFEA','NI']],[8987,['ITVAK','AM','ANEMONE','AM']],
+  [8988,['ITVAK','NI','FUMO','FU']],[8989,['ITVAK','AM','TALPA','TP']]
+ ]);
+ function reviewedRows(book){
+  if(book.edition!=='2025 / n°33')return book.rows;
+  const rows=new Map(book.rows.map(r=>[r.workbookRow,r]));
+  const duplicate=rows.get(1190),original=rows.get(1181);
+  const samePomice=duplicate?.reference==='ELLATSF'&&original?.reference==='ELLATSF'&&
+   original.finishCode==='PM'&&duplicate.finish==='POMICE'&&original.finish===duplicate.finish&&
+   duplicate.ean==='8052462088258'&&original.ean===duplicate.ean&&original.publicPriceCents===duplicate.publicPriceCents;
+  return book.rows.flatMap(r=>{
+   if(samePomice&&r===duplicate)return [];
+   const rule=reviewed.get(r.workbookRow);
+   if(!rule||r.pricingStatus!=='needs-review'||r.reference!==rule[0]||clean(r.finishCode)!==rule[1]||r.finish!==rule[2])return [r];
+   return [{...r,finishCode:rule[3]||null,pricingStatus:'public-source'}];
+  });
+ }
  function pricingIndex(book){
   if(book?.currency!=='EUR'||!Array.isArray(book.rows))return new Map();
   const out=new Map();
-  for(const r of book.rows){
+  for(const r of reviewedRows(book)){
    if(!clean(r.reference)||!clean(r.collection)||!Number.isSafeInteger(r.publicPriceCents)||r.publicPriceCents<=0)continue;
    const k=[clean(r.reference),norm(r.collection)].join('|');
    if(!out.has(k))out.set(k,[]);

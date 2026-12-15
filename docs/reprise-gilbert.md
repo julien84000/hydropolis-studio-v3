@@ -15,3 +15,7 @@ Les sept fichiers ci-dessus sont désormais disponibles dans les pièces jointes
 T008 Excel PRICE LIST et Tarifa T008 pages imprimées 5–13, regroupement par SKU COL et largeur. 12 110 SKU uniques. 77 références tarifaires T006 sur 77 changent, toutes confirmées par le PDF et l’Excel, 5 569 SKU exacts couverts. Les 86 autres groupes Excel seuls sont listés dans unconfirmed. Option VL1 confirmée. Date précise non indiquée. staging/sira-t008.json hors public, sans activation. node tests/sira-t008-stage.cjs réussi. Aucun changement Render.
 Suite : ne basculer le lecteur Sira qu’après validation de la date, de la fiscalité et des groupes non confirmés. Contrôler les codes Cielo par libellé et EAN.
 Dernier commit avant ce point : 66d9b6aea1455051767a9af4c00c554e6414e8d2. Tête actualisée par git rev-parse origin/lot2-tarifs-publics.
+
+## Cielo
+pricelist_25(1)(1).xlsx comparé au pack par ligne (10 416 montants identiques, ligne 3418 doublon exact de 3440). PDF pricelist_25(1).pdf pages fichier 101,155,289–290,341–342,559. 12 clés rétablies, 0 montant modifié. ELLATSF Pomice ligne 1190 déjà présente en PM ligne 1181, même EAN. Corrections uniquement pour cette édition. node tests/cielo-33-review.cjs réussi sur les 13 cas avec refus des doublons. Aucune action Render. Suite : tester avec #236, adapter les tests historiques du nombre de lignes et du cas ELLATSF puis traiter les variantes Sanycces.
+Dernier commit avant ce point : 07a58717068e6e9240947841774ffc0ca2aefe1e. Tête actualisée par git rev-parse origin/lot2-tarifs-publics.
