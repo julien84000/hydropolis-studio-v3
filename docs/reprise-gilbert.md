@@ -9,3 +9,9 @@ Dernier commit avant ce point : 22b9bb423e2648d747101ca548bf7bca64c85966. Tête 
 
 Inventaire docs/tarifs-a-verifier.md généré depuis les trois packs ci-dessus. Liste les six clés Cielo et numéros de lignes, 143 modèles Sanycces et codes T006. node tests/compare-public-prices.cjs repassé. Prochaine action inchangée : obtenir les sept fichiers autorisés, commencer par les lignes Cielo indiquées. Aucune intervention sur Render.
 Dernier commit avant ce point : 4542be042c70acfcd53b91aaa058cdf372ec5140. Tête actualisée par git rev-parse origin/lot2-tarifs-publics.
+
+## Sira T008 · pièces reçues
+Les sept fichiers ci-dessus sont désormais disponibles dans les pièces jointes privées, avec suffixes (1) pour les deux Cielo. Ne plus utiliser le transfert.
+T008 Excel PRICE LIST et Tarifa T008 pages imprimées 5–13, regroupement par SKU COL et largeur. 12 110 SKU uniques. 77 références tarifaires T006 sur 77 changent, toutes confirmées par le PDF et l’Excel, 5 569 SKU exacts couverts. Les 86 autres groupes Excel seuls sont listés dans unconfirmed. Option VL1 confirmée. Date précise non indiquée. staging/sira-t008.json hors public, sans activation. node tests/sira-t008-stage.cjs réussi. Aucun changement Render.
+Suite : ne basculer le lecteur Sira qu’après validation de la date, de la fiscalité et des groupes non confirmés. Contrôler les codes Cielo par libellé et EAN.
+Dernier commit avant ce point : 66d9b6aea1455051767a9af4c00c554e6414e8d2. Tête actualisée par git rev-parse origin/lot2-tarifs-publics.
