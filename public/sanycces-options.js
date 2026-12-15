@@ -29,7 +29,7 @@ function composition(model,table,{basin="",pedestal="",accessories=[],colors={},
  const foot=pedestal?get(pedestal,spec.support):null;
  if(pedestal&&!foot)throw Error("Support incompatible.");
  if(main.includesPlinth&&foot)throw Error("La finition bicolore inclut déjà un socle.");
- if(table.supportRequired&&!foot)throw Error("Choisissez le socle ou les pieds obligatoires.");
+ if(table.supportRequired&&!foot)throw Error(table.dunaFixedSupport?"Choisissez la finition du piédestal.":"Choisissez le socle ou les pieds obligatoires.");
  const parts=[main,...(foot?[foot]:[]),...accessories.map(x=>{
   const r=get(x,"accessoire");
   if(!r||(r.requiresPedestalAnyOf&&!r.requiresPedestalAnyOf.includes(pedestal)))throw Error("Un accessoire n’est pas compatible avec le support choisi.");
@@ -43,9 +43,9 @@ function composition(model,table,{basin="",pedestal="",accessories=[],colors={},
   const secondary=r.requiredSecondaryColor?color(secondaryColors?.[r.reference]):"";
   if(r.requiredSecondaryColor&&!secondary)throw Error("Précisez le RAL ou NCS du socle inclus.");
   const colorLabel=secondary?"Baignoire "+custom+" · socle "+secondary:custom;
-  const existing=i===0?(baseFor(model.id,r.reference)||{}):{};
+  const existing=(i===0||table.dunaFixedSupport&&r.group===spec.support)?(baseFor(model.id,r.reference)||{}):{};
   const official=model.documents?.find(x=>x.label==="Fiche technique"&&/^https:\/\/drive\.google\.com\/file\/d\/[A-Za-z0-9_-]+\/view$/.test(x.href))?.href;
-  const mainDocs=i===0&&official?{technicalSheetUrl:official,technicalSheetLabel:"Fiche technique fabricant du modèle"}:{};
+  const mainDocs=i===0&&official&&!existing.technicalSheetUrl?{technicalSheetUrl:official,technicalSheetLabel:"Fiche technique fabricant du modèle"}:{};
   const source={pdf:table.source.document,page:table.source.page,printedPages:table.source.printedPages};
   const image=thumbnail(r.thumbnail);
   return {...existing,...mainDocs,manufacturer:"Sanycces",reference:r.reference,collection:model.collection,category:i===0?spec.category:"Accessoires",productType:rules[r.group],
@@ -66,10 +66,10 @@ function mount(host,model,table,{canAdd,onAdd,baseFor,onError}){
  const pick={basin:"",pedestal:"",accessories:[],colors:{},secondaryColors:{}};
  const controlRows=[];
  box.append(make("h4","Configurer avec les options illustrées"),make("p","Chaque option sélectionnée reste une ligne tarifée distincte au devis."));
- if(table.supportRequired)box.append(make("p","Le fabricant exige un socle ou des pieds pour cette baignoire ; le support doit être sélectionné."));
+ if(table.supportRequired)box.append(make("p",table.dunaFixedSupport?"Choisissez séparément la finition de la vasque et celle du piédestal. Le prix du piédestal seul ne comprend pas la vasque.":"Le fabricant exige un socle ou des pieds pour cette baignoire ; le support doit être sélectionné."));
  const spec=config(table);
  const supportLabel=["Pieds","Socle"].includes(table.supportLabel)?table.supportLabel:rules[spec.support];
- const groups=[[spec.primary,"basin",rules[spec.primary]+" et finition"],[spec.support,"pedestal",supportLabel+(table.supportRequired?" (socle ou pieds obligatoires)":" (facultatif)")],["accessoire","accessories","Accessoires (facultatifs)"]]
+ const groups=[[spec.primary,"basin",rules[spec.primary]+" et finition"],[spec.support,"pedestal",supportLabel+(table.supportRequired?(table.dunaFixedSupport?" et finition (obligatoire)":" (socle ou pieds obligatoires)"):" (facultatif)")],["accessoire","accessories","Accessoires (facultatifs)"]]
   .filter(([kind])=>table.rows.some(row=>row.group===kind));
  for(const [index,[kind,key,title]] of groups.entries()){
   const grid=make("div","","sanycces-option-grid");group((index+1)+". "+title).append(grid);

@@ -323,10 +323,34 @@
   }
   let loadedModels;
   function load() {
-    if (!source) source=fetch("/sanycces-catalogue.json").then(r=>{if(!r.ok)throw Error("catalogue");return r.json();}).catch(error=>{source=null;throw error;});
+    if (!source) source=fetch("/sanycces-catalogue.json").then(r=>{if(!r.ok)throw Error("catalogue");return r.json();}).then(async payload=>{try{applyDunaCatalog(payload.models,await loadIllustratedOptions("duna-basin"));}catch{}return payload;}).catch(error=>{source=null;throw error;});
     return source;
   }
-  const illustratedOptions={"duna-basin":"/sanycces-options/duna-basin-options.json",oasis:"/sanycces-options/oasis-bath-170-options.json","oasis-free-standing-semi-pedestal":"/sanycces-options/oasis-semitotem-options.json","oasis-free-standing-pedestal-for-basin":"/sanycces-options/oasis-totem-options.json",calma:"/sanycces-options/calma-options.json","duna-bathtub-freestanding-170":"/sanycces-options/duna-bath-options.json","duna-ofuro":"/sanycces-options/duna-ofuro-options.json","tempo-2":"/sanycces-options/tempo-basin-options.json"};
+  const dunaPedestals={"duna-pedestal-a-pared":"PILV301U","duna-free-standing-pedestal":"PILV301O"};
+  function dunaOptionTable(modelId,table){
+    const supportPrefix=dunaPedestals[modelId];
+    if(!supportPrefix||table?.modelId!=="duna-basin")return table;
+    const supportCodes=table.rows.filter(row=>row.group==="piedestal"&&row.reference.startsWith(supportPrefix)).map(row=>row.reference);
+    return {...table,modelId,supportRequired:true,dunaFixedSupport:true,rows:table.rows.flatMap(row=>{
+      if(row.group==="piedestal")return supportCodes.includes(row.reference)?[row]:[];
+      if(!row.requiresPedestalAnyOf)return [row];
+      const allowed=row.requiresPedestalAnyOf.filter(ref=>supportCodes.includes(ref));
+      return allowed.length?[{...row,requiresPedestalAnyOf:allowed}]:[];
+    })};
+  }
+  function applyDunaCatalog(models,table){
+    if(table?.modelId!=="duna-basin"||table.source?.document!=="BASINS_E_2026.pdf"||table.source.page!==55)return;
+    for(const model of models){
+      const onPedestal=dunaPedestals[model.id];
+      if(!onPedestal&&model.id!=="duna-basin")continue;
+      model.variants=table.rows.filter(r=>onPedestal?r.group==="piedestal"&&r.reference.startsWith(onPedestal):r.group==="vasque").map(r=>({
+        ref:r.reference,price:r.priceHT,finish:onPedestal?r.label.split(" · ").at(-1).replace(/^./,x=>x.toUpperCase()):r.label,
+        currency:"EUR",taxBasis:"HT",priceSource:{pdf:table.source.document,page:table.source.page,printedPages:table.source.printedPages},...(r.requiredInput?{ral:true}:{})
+      }));
+      if(onPedestal)model.title=model.id==="duna-pedestal-a-pared"?"Duna · vasque sur piédestal mural":"Duna · vasque sur piédestal autoportant";
+    }
+  }
+  const illustratedOptions={"duna-basin":"/sanycces-options/duna-basin-options.json","duna-pedestal-a-pared":"/sanycces-options/duna-basin-options.json","duna-free-standing-pedestal":"/sanycces-options/duna-basin-options.json",oasis:"/sanycces-options/oasis-bath-170-options.json","oasis-free-standing-semi-pedestal":"/sanycces-options/oasis-semitotem-options.json","oasis-free-standing-pedestal-for-basin":"/sanycces-options/oasis-totem-options.json",calma:"/sanycces-options/calma-options.json","duna-bathtub-freestanding-170":"/sanycces-options/duna-bath-options.json","duna-ofuro":"/sanycces-options/duna-ofuro-options.json","tempo-2":"/sanycces-options/tempo-basin-options.json"};
   const optionLoads=new Map();
   function loadIllustratedOptions(modelId){
     const path=illustratedOptions[modelId];
@@ -526,9 +550,9 @@
           loadIllustratedOptions(r.id).then(table=>{
             if(!host.isConnected)return;
             host.replaceChildren();
-            const mounted=window.SanyccesOptions?.mount(host,r,table,{
+            const mounted=window.SanyccesOptions?.mount(host,r,dunaOptionTable(r.id,table),{
               canAdd:typeof onAdd==="function",
-              baseFor:(id,ref)=>quoteRecord(models,id,ref),
+              baseFor:(id,ref)=>quoteRecord(models,dunaPedestals[id]&&/^LV/.test(ref)?"duna-basin":id,ref),
               onError:err=>{status.textContent=err.message||"Impossible d’ajouter la configuration.";},
               onAdd:async records=>{
                 if(typeof onAdd!=="function")return false;
@@ -549,7 +573,7 @@
           if(palette)info.append(palette.element);
           info.append(el("p","Tarif non vérifié · consultation uniquement"));
         }
-        for(const note of r.observations||[])info.append(el("p",r.id==="duna-basin"?note.replace("Tarif vasque à rapprocher.","Prix publics HT issus du tarif BASINS 2026."):note));
+        for(const note of r.observations||[])info.append(el("p",(r.id==="duna-basin"||dunaPedestals[r.id])?note.replace("Tarif vasque à rapprocher.","Prix publics HT issus du tarif BASINS 2026."):note));
         const links=el("div","","sanycces-links");addLink(links,r.source,"Fiche fabricant","product");
         addLink(links,r.officialConfigurator,"Configurer en 3D chez Sanycces","product");
         const docs=(r.documents||[]).filter(doc=>safeLink(doc.href,"documents"));
@@ -584,7 +608,7 @@
       close.focus({preventScroll:true});
     } catch { status.textContent="Le catalogue Sanycces n’a pas pu être chargé. Fermez puis rouvrez le configurateur."; }
   }
-  const api={open,browseCatalogue,browseRows,indexModels,filter,safeLink,matchingVariants,quoteRecord,quoteBundle,validBundle,validateSelection:records=>!!loadedModels&&validBundle(loadedModels,records)};
+  const api={open,browseCatalogue,browseRows,indexModels,dunaOptionTable,applyDunaCatalog,filter,safeLink,matchingVariants,quoteRecord,quoteBundle,validBundle,validateSelection:records=>!!loadedModels&&validBundle(loadedModels,records)};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   if(root)root.SanyccesConfigurator=api;
 })(typeof window==="undefined"?null:window);

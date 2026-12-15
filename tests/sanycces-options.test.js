@@ -146,3 +146,19 @@ test("Duna vasque : 24 lignes exactes, bonde incluse et accessoires de piédesta
  assert.match(duna.includedNote,/incluse/);
  assert.throws(()=>options.composition(m,duna,{...p,accessories:["ACLV40102CA","ACLV40102MA"]}),/une seule option/);
 });
+
+test("Les deux entrées piédestal Duna partagent les six vasques mais seulement leurs propres trois finitions de support",()=>{
+ const cfg=require("../public/sanycces-configurator.js"), data=require("../public/sanycces-options/duna-basin-options.json");
+ const models=JSON.parse(JSON.stringify(require("../public/sanycces-catalogue.json").models));
+ cfg.applyDunaCatalog(models,data);
+ for(const [id,prefix] of [["duna-pedestal-a-pared","PILV301U"],["duna-free-standing-pedestal","PILV301O"]]){
+  const m=models.find(x=>x.id===id),table=cfg.dunaOptionTable(id,data);
+  assert.ok(options.validateTable(m,table));
+  assert.deepEqual(table.rows.filter(r=>r.group==="piedestal").map(r=>[r.reference,r.priceHT]),[["WM",935],["CMA",1430],["RB",1980]].map(([r,v])=>[prefix+r,v]));
+  assert.equal(table.rows.filter(r=>r.group==="vasque").length,6);
+  assert.throws(()=>options.composition(m,table,{basin:"LV301D43WM"}),/piédestal/i);
+  assert.throws(()=>options.composition(m,table,{basin:"LV301D43WM",pedestal:prefix+"CMA"}),/RAL/);
+  const hits=cfg.browseRows(cfg.indexModels(models),{q:prefix+"RB",exact:"1"});
+  assert.deepEqual(hits.rows.map(r=>[r.modelId,r.price]),[[id,1980]]);
+ }
+});
