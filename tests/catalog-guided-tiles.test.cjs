@@ -32,3 +32,17 @@ test('un bon format ne suffit pas pour le voisin ni pour l’effet terrazzo',()=
  assert.equal(api.matches(P,{family:['Carrelage'],tileFormat:['120 × 120 cm'],tileR:['R10']},{grades:{'Marazzi|AUTRE':'R10'},manifests}),false);
  assert.equal(api.score(P,q),1);
 });
+
+test('Marazzi : effet marbre vert 120 × 120 R9, sans blanc ni autre format',()=>{
+ const q=api.parse('je veux un carrelage 120x120 cm effet marbre vert R9');
+ assert.deepEqual(q.filters.tileTone,['Vert']);
+ const rows=read('catalog_marazzi.json.gz');
+ const matching=rows.filter(p=>api.matches(p,q.filters,{grades,manifests}));
+ for(const ref of ['MANE','MAF0'])assert.ok(matching.some(p=>p.reference===ref),ref);
+ for(const ref of ['MQ2D','MQ2C','MQ27','MQ2A'])assert.ok(!matching.some(p=>p.reference===ref),ref);
+ const sample=rows.find(p=>p.reference==='MANE');
+ assert.ok(!api.matches({...sample,format:'120 × 278 cm'},q.filters,{grades,manifests}));
+ assert.ok(!api.matches(sample,{...q.filters,tileR:['R10']},{grades,manifests}));
+ assert.equal(api.parse('carrelage rouge').filters.tileTone[0],'Rouge');
+ assert.equal(api.parse('carrelage vert ou bleu').valid,false);
+});

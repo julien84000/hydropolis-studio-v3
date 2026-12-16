@@ -59,3 +59,16 @@ test('Ten Ten TH1044: « mélangeur » en français sans déduire le percement',
  assert.equal(count(q+' 3 trous'),0);
  assert.equal(count(q.replace('mélangeur','mitigeur')),0);
 });
+
+
+test('requête réelle : les deux Ten Ten lavabo laiton poli passent, pas les variantes chromées ni les 1044',()=>{
+ const api=require('../public/catalog-guided');
+ const {filters,valid}=api.parse('je veux un mélangeur style industriel 3 trous en laiton');
+ assert.equal(valid,true);
+ const catalogue=require('../public/catalog_lefroy_brooks.json');
+ for(const ref of ['TH1233PB','TL1233PB','TH1233CP','TL1233NK','TH1044PB','TH1188PB']){
+  const p=catalogue.find(x=>x.reference===ref);
+  assert.ok(p,ref);
+  assert.equal(api.matches(p,filters),ref.endsWith('1233PB'),ref);
+ }
+});
