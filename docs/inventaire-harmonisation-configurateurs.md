@@ -10,9 +10,9 @@ Point de départ : Hydropolis Studio V11.64.182, inventaire des scripts et style
 | Pilote #256 | Cielo, IRSAP | Deux dialogues harmonisés. Retour d’étape explicite, sans fermeture ; sur IRSAP, mode de chauffage conservé en quittant un modèle. |
 | Extension 1 | 41zero42, Florim, CEDIT, Marazzi, Fioranese, WOW Design | Deux moteurs, six entrées ; styles des cartes, champs et états actifs. Galerie, recadrage des images et contrôles inchangés. |
 | Extension 1 | TDA, Samo | Habillage du conteneur partagé et contrastes des états. Pictogrammes, mesures, compatibilités et conditions commerciales inchangés. |
-| À vérifier : parois | Vismaravetro | Parcours autonomes avec atlas, étapes et aides ; tester tous les écrans et le retour, sans écrasement des pictos. |
-| À vérifier : robinetterie | Amphora, Coalbrook, Dornbracht, Lefroy Brooks, Treemme, Zucchetti | Vérifier modèle, finitions, corps/options, fiches, états actifs. Lefroy : coordonner avec son entrée familles et ses références Europe. |
-| À vérifier : sanitaires / généralistes | Catalano, Galassia, Sbordoni | Sbordoni a deux parcours. Vérifier que chacun reçoit l’habillage, pas seulement la première entrée. |
+| Extension 3 | Vismaravetro, Catalano, Galassia, Treemme | Styles ciblés ; conserver atlas, aides et retours, références de finitions et règles de montage. |
+| À vérifier : robinetterie | Amphora, Coalbrook, Dornbracht, Lefroy Brooks, Zucchetti | Vérifier modèle, finitions, corps/options, fiches, états actifs. Lefroy : coordonner avec son entrée familles et ses références Europe. |
+| À vérifier : sanitaires / généralistes | Sbordoni | Sbordoni a deux parcours. Vérifier que chacun reçoit l’habillage, pas seulement la première entrée. |
 | À vérifier : baignoires / vasques / meubles | Bette, Hidrobox, Naxani, Recor, Sira | Bette et Hidrobox ont plusieurs galeries et variantes ; Naxani sépare la configuration modulaire ; Sira conserve le visuel réel du pigment. |
 | À vérifier : accessoires | Carrodrain | Moteur générique partagé avec Bette/Hidrobox ; conserver les règles propres aux versions LOW/PRO. |
 | Extension 2 | Alpi, Clou, Hotbath, Radaway, Sanycces | Styles ciblés ; vérifier encore les variantes de parcours, notamment Sanycces et configurateurs Hotbath de secours. |
@@ -35,3 +35,5 @@ Ouverture Chromium par les fonctions réelles du catalogue pour les huit entrée
 Nicolazzi ne dispose pas du lanceur ManufacturerGuide dans la base V182 : vérifier le parcours de sélection propre à la fiche et ses finitions/poignées avant de choisir un sélecteur. Resigres a des parcours intégrés à app.js (receveurs, vasques et meubles), à inventorier et tester séparément.
 
 Extension 2 : cinq entrées ouvertes en Chromium (390 et 1200 px, 10/10) à partir des fonctions réelles du catalogue avec données publiques locales et lignes d’essai. Ordre, textes et états des contrôles et les médias déjà affichés comparés avant/après. Aucun changement de logique. Photos fournisseurs non chargées depuis le réseau pendant ces tests.
+
+Extension 3 : quatre entrées ouvertes en Chromium (390 et 1200 px, 8/8) avec la géométrie des dialogues dans le viewport. Les contrôles et les images/recadrages observés sont identiques avant/après, dont les dix pictogrammes d’implantation Vismaravetro (position et image de fond). Aucun changement métier ni écrasement des réglages de galerie.
