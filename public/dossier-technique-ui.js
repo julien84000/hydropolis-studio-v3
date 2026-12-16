@@ -71,6 +71,7 @@
       if(!/^https?:$/.test(u.protocol)||u.username||u.password)return null;
       if(u.origin===location.origin){
         const api=/^\/api\//.test(u.pathname);
+        if(/^\/api\/lefroy-specs\/pdf\/[a-f0-9]{64}$/.test(u.pathname)&&!u.search&&!u.hash)return {url:u.href,local:true,privatePdf:true};
         if(api&&!/^\/api\/(?:project-assets\/|catalog-pdf-page$|nicolazzi-pdf-asset$|hotbath-drawing-image$|image-proxy$|gessi\/technical-pdf\/\d{5}$|bette-)/.test(u.pathname))return null;
         return {url:u.href,local:true};
       }
@@ -115,7 +116,10 @@
         const local=preview||safeDocumentUrl(doc.fallbackPages?.[0]);
         if(local?.local&&!local.embedded)candidates.push([local.url,'']);
       }
-      if(source?.local)candidates.push([source.url,'']);
+      if(source?.privatePdf){
+        if(!token||!pdf)throw Error('Document privé indisponible.');
+        candidates.push([source.url,'TOKEN']);
+      }else if(source?.local)candidates.push([source.url,'']);
       else if(source&&pdf){
         if(token)candidates.push(['/api/technical-export-pdf?'+new URLSearchParams({url:source.url}),'TOKEN']);
         if(!window.HydroVerifiedManufacturerDocs?.hash(source.url))candidates.push([source.url,'']);
@@ -202,6 +206,10 @@
           }
         })
       ]);
+      if(items.some(p=>p.manufacturer==='Lefroy Brooks')){
+        const euro=window.HydroLefroyEuroSpecs;
+        if(euro)euro.applyToTechnicalSnapshot(items,await euro.load({fresh:true,token}));
+      }
       const model=engine.collect(snapshot,{isProduct:isRealSelectedProduct,
         drawingPages:p=>window.HydroAmphoraTechnicalDocs?.pageCount(p,'drawing',p.drawingUrl)||1,
         preferLocal:(p,doc)=>doc.kind==='notice'&&!!window.HydroAmphoraTechnicalDocs?.preparedGuide(p,doc.url).length,
