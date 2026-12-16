@@ -39,7 +39,9 @@ for(const id of simpleAddedIds){
   const q=Cielo.quoteSelection(p,row,options);
   assert.ok(q,`Official model ${id} is not a quotable single item`);
   assert.equal(q.reference,[row.reference,row.finishCode].filter(Boolean).join(' '));
-  const source=prices.rows.filter(x=>x.collection===row.collection&&x.reference===row.reference&&x.finishCode===row.finishCode);
+  // Printed sub-models sometimes reuse a SKU/finish. Preserve the authoritative workbook-line identity.
+  assert.ok(Number.isSafeInteger(row.workbookRow)&&row.workbookRow>0);
+  const source=prices.rows.filter(x=>x.workbookRow===row.workbookRow&&x.collection===row.collection&&x.reference===row.reference&&x.finishCode===row.finishCode&&x.finish===row.finish&&x.pricingStatus==='public-source');
   assert.equal(source.length,1);
   assert.equal(Math.round(q.price*100),source[0].publicPriceCents);
  }
