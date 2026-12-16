@@ -1,0 +1,32 @@
+/* Recette isolée : node fichier.cjs <catalog-guided.js de l’aperçu> <alpi-2026-rough-in.json> <bette-official-navigation.js> */
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const run=(engine,alpi,bette)=>{
+ const m={exports:{}};new Function('module',engine)(m);
+ const pilot=m.exports;
+ const test=(rows,q)=>{const p=pilot.parse(q);return p.valid?rows.filter(r=>pilot.matches(r,p.filters,()=>0)).map(r=>r.reference):[];};
+ const root='mélangeur bain douche industriel Lefroy Brooks';
+ const ten=['AG','CP','NK','PB'].map((suffix,i)=>({reference:'TH1044'+suffix,manufacturer:'Lefroy Brooks',collection:'Ten Ten',category:'Bath and Shower',designation:'Ten Ten bath shower mixer with handwheels on standpipes',finish:['Antique Gold','Chrome','Nickel','Polished Brass'][i]}));
+ assert.deepEqual(test(ten,root),[]);
+ const tagged=ten.map(r=>({...r,productType:'Mélangeur'}));
+ assert.deepEqual(test(tagged,root),ten.map(r=>r.reference));
+ assert.deepEqual(test(tagged,root+' chromé'),['TH1044CP']);
+ assert.deepEqual(test(tagged,root.replace('mélangeur','mitigeur')),[]);
+ assert.deepEqual(test(tagged,root+' 3 trous'),[]);
+ const q='mélangeur lavabo mural 3 trous rétro chromé Alpi';
+ const london={reference:'LO E892 CR',manufacturer:'Alpi',collection:'London',category:'Lavabo',designation:'Mélangeur lavabo mural 3 trous encastré',finish:'Chrome'};
+ const mono={...london,reference:'LO EL876 CR',designation:'Mitigeur lavabo mural monocommande encastré'};
+ const shower={...london,reference:'LO ELV869D CR',category:'Douche',designation:'Mitigeur douche mural 3 sorties'};
+ assert.deepEqual(test([london,mono,shower],q),['LO E892 CR']);
+ assert.equal(pilot.parse(q+' avec corps compatible').valid,false);
+ const compatible=alpi.tables.filter(x=>x.parts.includes('LOE892'));
+ assert.deepEqual(compatible.map(x=>[x.body,x.pdfPage]),[['INC1892',25]]);
+ const oval=(id,key)=>{const match=bette.match(new RegExp('"'+id+'":(\\{.*?\\}\\})'));assert.ok(match);return JSON.parse(match[1]).articlesByGroup[key];};
+ assert.deepEqual(oval('11785','bettelux-oval-silhouette'),['3465','3466','3467']);
+ assert.deepEqual(oval('11771','bettelux-oval-i-silhouette'),['3415','3416','3417']);
+ assert.equal(pilot.parse('baignoire ovale en îlot BetteLux Oval Silhouette').valid,false);
+ assert.equal(pilot.parse('WC Cielo Itaca suspendu sans bride avec abattant frein de chute').valid,false);
+ return '12 assertions réussies (moteur et données versionnés, lignes produits en fixture)';
+};
+if(require.main===module) console.log(run(fs.readFileSync(process.argv[2],'utf8'),JSON.parse(fs.readFileSync(process.argv[3],'utf8')),fs.readFileSync(process.argv[4],'utf8')));
+module.exports=run;
