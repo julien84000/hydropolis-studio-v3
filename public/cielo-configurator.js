@@ -25,15 +25,17 @@
  const studioPreviewIds=Object.freeze({
   '59':104, // Shui Comfort 60 × 40
   '345':855, // Itaca lavabo rond, variante sortie mur
-  '347':867, // Itaca WC à poser
+  '347':1041, // Itaca WC à poser
   '359':888, // Otis lavabo ovale
   '360':889, // Otis lavabo et colonne lisse
   '361':910, // Otis lavabo et colonne double
-  '346':995, // Itaca bidet à poser
+  '346':1042, // Itaca bidet à poser
   '348':865, // Itaca bidet suspendu
   '349':866, // Itaca WC suspendu
   '362':891, // Otis WC suspendu
-  '363':892 // Otis bidet suspendu
+  '363':892, // Otis bidet suspendu
+  '364':893, // Otis WC à poser
+  '365':894 // Otis bidet à poser
  });
  const studioPreviewHome='https://configuratore.ceramicacielo.it/fr/prodotto/configuratore/889';
  function manufacturerPreviewUrl(productUrl){
@@ -43,8 +45,8 @@
   const key=pid(u);
   return Object.hasOwn(studioPreviewIds,key)?'https://configuratore.ceramicacielo.it/fr/prodotto/configuratore/'+studioPreviewIds[key]:'';
  }
- function manufacturerPreview(productUrl='',generic=false){
-  const url=generic?studioPreviewHome:manufacturerPreviewUrl(productUrl);
+ function manufacturerPreview(productUrl='',generic=false,officialConfigId){
+  const url=generic?studioPreviewHome:publicProductPreviewUrl(officialConfigId)||manufacturerPreviewUrl(productUrl);
   if(!url)return null;
   const panel=el('details','','cielo-manufacturer-preview');
   const summary=el('summary',generic?'Configurateur officiel Cielo · choisir un modèle':'Prévisualiser ce modèle chez Cielo');
@@ -68,15 +70,54 @@
   const m=String(file||'').match(/^([\p{L}\d _.-]+)\.(png|jpe?g|webp)$/iu);
   return m?'https://configuratore.ceramicacielo.it/immagini/minimali/'+encodeURIComponent(m[1]+'-500x500.'+m[2]):'';
  }
+ // Exact product configurations only; the illustrative preview mapping is not pricing evidence.
+ // Itaca: manufacturer model gallery #42, technical product pages 343/345/346/347/348/349.
+ // Otis: manufacturer model gallery #41, technical product pages 359/362/363/364/365.
+ const studioTariffLinks=Object.freeze({
+  104:['59','Shui Comfort',['SHCOLAR60']],
+  853:['343','Itaca',['ITLAO']],
+  1046:['343','Itaca',['ITLAOTR']],
+  855:['345','Itaca',['ITFREEP','ITFREEPN']],
+  899:['345','Itaca',['ITFREEC','ITFREECN']],
+  865:['348','Itaca',['ITBS']],
+  866:['349','Itaca',['ITVSK','ITVSKN']],
+  1041:['347','Itaca',['ITVAK','ITVAKN']],
+  1042:['346','Itaca',['ITBI']],
+  888:['359','Otis',['OTLS']],
+  891:['362','Otis',['OTVSK','OTVSKN']],
+  892:['363','Otis',['OTBS']],
+  893:['364','Otis',['OTVAK','OTVAKN']],
+  894:['365','Otis',['OTBI']]
+ });
+ const unpricedSteelSets=new Set([867,868,995,996,999,1000]);
+ function officialTariffCard(model,studioRows){
+  const id=model?.id;
+  if(!Number.isSafeInteger(id)||!Object.hasOwn(studioTariffLinks,id))return null;
+  const [cardId,collection,refs]=studioTariffLinks[id];
+  if(norm(model.collection)!==norm(collection))return null;
+  const cards=studioRows.filter(p=>p.id===cardId);
+  if(cards.length!==1)return null;
+  const card=cards[0],tariffs=[];
+  for(const reference of refs){
+   const exact=t=>t.reference===reference&&norm(t.collection)===norm(collection);
+   let rows=(card.tariffs||[]).filter(exact);
+   // Exact catalogue workbook row for a model not previously joined to its official product page.
+   const tariffOnly=!rows.length&&studioRows.filter(p=>p.id==='tarif-'+reference+'|'+norm(collection));
+   if(tariffOnly?.length===1)rows=tariffOnly[0].tariffs.filter(exact);
+   const counts=new Map();
+   for(const row of rows){const key=clean(row.finishCode);counts.set(key,(counts.get(key)||0)+1);}
+   tariffs.push(...rows.filter(row=>row.pricingStatus==='public-source'&&Number.isSafeInteger(row.publicPriceCents)&&row.publicPriceCents>0&&counts.get(clean(row.finishCode))===1));
+  }
+  if(!tariffs.length)return null;
+  const pricedRefs=[...new Set(tariffs.map(t=>t.reference))];
+  return {...card,refs:pricedRefs,tariffs,label:model.label||card.label,officialConfigId:id};
+ }
  function officialGallery(manifest,studioRows,onStudio){
   const collections=manifest?.collections||[],families=manifest?.types||[];
   if(!collections.length||!families.length)return null;
   const panel=el('details','','cielo-official-gallery');
   const models=collections.flatMap(([collectionId,collection,cover,rows])=>rows.map(([id,label,image])=>({collectionId,collection,id,label,image})));
   const byId=new Map(models.map(row=>[row.id,row]));
-  const studioByOfficial=new Map(studioRows.filter(row=>row.tariffs?.length).flatMap(row=>{
-    const id=studioPreviewIds[pid(row.url)];return id===855?[[855,row],[899,row]]:id?[[id,row]]:[];
-  }));
   panel.append(el('summary','Tous les modèles du configurateur officiel · '+models.length.toLocaleString('fr-FR')+' modèles'));
   const intro=el('p','Parcourez les collections ou les types de produits. Les tarifs Studio sont accessibles pour les références rapprochées.');
   const controls=el('div','','cielo-modes'),col=el('button','Collections fabricant'),typ=el('button','Types de produits fabricant');
@@ -97,11 +138,11 @@
     const query=norm(search.value);
     if(active){
       display.append(button('Retour aux résultats fabricant',()=>{active=null;render();}),el('h3',active.label),el('p',active.collection),image(active.image,active.label));
-      const match=studioByOfficial.get(active.id);
+      const match=officialTariffCard(active,studioRows);
       if(match){
         display.append(button('Voir les finitions et tarifs Studio',()=>{panel.open=false;onStudio(match);}));
       }else{
-        display.append(el('p','Référence et tarif Studio pas encore rapprochés pour ce modèle.','cielo-finish-note'));
+        display.append(el('p',unpricedSteelSets.has(active.id)?'Composition avec accessoire en acier : tarif de l’ensemble non rapproché dans Studio. Le prix de la céramique seule ne couvre pas cet ensemble.':'Référence et tarif Studio pas encore rapprochés pour ce modèle.','cielo-finish-note'));
       }
       display.append(linkOut(publicProductPreviewUrl(active.id),'Configurer ce modèle chez Cielo ↗'));
       return;
@@ -438,7 +479,7 @@
      if(product.modelPhoto)body.append(el('small','Photo du modèle · tarif fabricant, p. '+product.modelPhoto.printedPage+' · finition illustrative.'));
 
      const own=link(product.url,'Voir la fiche fabricant');if(own)body.append(own);
-     const preview=manufacturerPreview(product.url);if(preview)body.append(preview);
+     const preview=manufacturerPreview(product.url,false,product.officialConfigId);if(preview)body.append(preview);
      for(const u of product.docs){const doc=link(u,'Fiche technique · '+new URL(u).pathname.split('/').pop().replace(/\.pdf$/i,''),'pdf');if(doc)body.append(doc);}
      if(product.wcNote)body.append(el('p',product.wcNote,'cielo-finish-note'));
      if(product.tariffs?.length){
@@ -604,5 +645,5 @@
   const officialManifest=await fetch('/cielo-official-configurator-catalogue.json',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).catch(()=>null);
   return open(data,cards,book,supplemental,{priceBasis:'HT',verifiedAddRefs:true,modelPhotos,officialManifest,onAdd});
  }
- return {open,openStudio,browseCatalogue,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection,finishChip,wcOptions,isVerifiedWcComposition,manufacturerPreviewUrl};
+ return {open,openStudio,browseCatalogue,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection,finishChip,wcOptions,isVerifiedWcComposition,manufacturerPreviewUrl,officialTariffCard};
 });
