@@ -28,6 +28,8 @@ const pub=path.resolve(__dirname,'../public');
  });
  await page.goto('https://studio.test/');
  await page.addStyleTag({path:path.join(pub,'cielo-configurator.css')});
+ const pilot=path.join(pub,'configurator-visual-pilot.css');
+ if(fs.existsSync(pilot))await page.addStyleTag({path:pilot});
  await page.addScriptTag({path:path.join(pub,'cielo-configurator.js')});
  await page.addScriptTag({content:`
  const cloud={loadingProject:false,currentProjectId:'test'};
@@ -121,7 +123,13 @@ const pub=path.resolve(__dirname,'../public');
  await page.getByRole('group',{name:'Brillant',exact:true}).getByRole('button',{name:'GLOSS WHITE · THLAT',exact:true}).click();
  assert.match(await page.locator('.cielo-selected-price').innerText(),/467,00.*HT/);
  assert.equal(await page.locator('.cielo-add').count(),1);
- assert.equal(await page.locator('.cielo-add').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(41, 76, 57)');
+ assert.ok(await page.locator('.cielo-add').evaluate(e=>{
+  const style=getComputedStyle(e),lum=color=>color.match(/[\d.]+/g).slice(0,3).map(Number)
+   .map(n=>n/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4)
+   .reduce((n,c,i)=>n+c*[.2126,.7152,.0722][i],0);
+  const a=lum(style.color),b=lum(style.backgroundColor);
+  return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5;
+ }));
  assert.equal(await page.locator('#cielo-configurator').evaluate(el=>el.scrollWidth>el.clientWidth+1),false);
  await page.getByRole('button',{name:'Ajouter THLAT au devis',exact:true}).click();
  await page.locator('#cielo-configurator').waitFor({state:'detached'});
