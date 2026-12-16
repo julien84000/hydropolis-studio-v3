@@ -21,3 +21,12 @@ L'importeur valide d'abord tous les fichiers. Le serveur range les originaux par
 ## Références de commande Europe
 
 `orderReferences` est un objet facultatif de référence catalogue exacte vers référence Europe vérifiée pour la même finition. Une fiche cotée prouvant seulement le modèle ne prouve pas une référence de commande complète. Sur les nouveaux ajouts, la référence Europe vérifiée s'affiche au devis et dans l'Excel ; la référence catalogue d'origine reste la clé interne des tarifs. Les prix et projets déjà enregistrés ne sont pas migrés. Le CSV « Exporter la commande Lefroy Brooks » résout à l’export les références vérifiées, y compris pour un ancien projet sans le modifier, et place les cas non vérifiés en lignes à confirmer, laisse la référence Europe vide dans ces cas et ne contient pas de prix ni de coordonnées client.
+
+## Console d’administration Studio
+
+Dans le menu de session d’un administrateur, « Importer les fiches Europe Lefroy » réutilise l’authentification Studio existante. N’envoyez jamais un jeton ni un mot de passe. Choisir le dossier privé décompressé contenant un seul JSON d’inventaire à la racine, et exclusivement les PDF listés aux chemins relatifs prévus. Les fichiers originaux et le JSON préparé restent hors Git.
+
+1. « Vérifier le dossier » vérifie hors ligne format, taille, chemins et SHA-256 des PDF, puis compare les références avec l’inventaire actif. Afficher les listes et les ajouts, remplacements et retraits. Aucun fichier n’est envoyé lors de cette étape.
+2. « Transférer sans activer » transmet les originaux uniquement à l’API authentifiée de Studio après nouveau contrôle de la révision. Les fichiers transférés restent indisponibles tant que l’inventaire actif ne les référence pas.
+3. « Activer les fiches » est une action séparée; le serveur vérifie la révision attendue et la présence de tous les fichiers dans une transaction. Contrôler les compteurs, puis rouvrir le configurateur et vérifier un dossier technique et le CSV de commande.
+4. « Rétablir l’inventaire précédent » restaure d’un seul coup le précédent inventaire, éventuellement vide après le premier import, et vérifie aussi la révision active. L’écran et l’API de restauration sont réservés aux administrateurs. Ce rétablissement ne supprime pas les PDF privés transférés et ne modifie pas les projets enregistrés.

@@ -234,6 +234,7 @@ function hideAuth(){
   $("#authOverlay").classList.add("hidden");
 }
 function updateUserBox(){
+  if(!cloud.token||cloud.user?.role!=="admin")document.getElementById("lefroyEuroAdmin")?.remove();
   const el=$("#userBox");if(!el)return;
   if(!cloud.user){el.innerHTML="";return}
   const contact=[cloud.user.title,cloud.user.phone,cloud.user.email].filter(Boolean).join(" · ");
@@ -243,6 +244,13 @@ function updateUserBox(){
   if(window.HydroIrsap&&cloud.user?.role==="admin"&&cloud.token){
     const button=document.createElement("button");button.className="tiny";button.type="button";
     button.textContent="Importer le tarif IRSAP";button.onclick=openIrsapTariffImport;el.append(button);
+  }
+  if(window.HydroLefroyEuroAdmin&&cloud.user?.role==="admin"&&cloud.token){
+    const b=document.createElement("button");b.className="tiny";b.type="button";
+    b.id="lefroyEuroAdminOpen";b.textContent="Importer les fiches Europe Lefroy";
+    b.onclick=()=>{const session=cloud.token;
+      window.HydroLefroyEuroAdmin.open(authRequest,()=>Boolean(session&&cloud.token===session&&cloud.user?.role==="admin"));};
+    el.append(b);
   }
 }
 function openIrsapTariffImport(){
