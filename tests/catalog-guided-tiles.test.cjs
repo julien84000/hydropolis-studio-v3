@@ -46,3 +46,19 @@ test('Marazzi : effet marbre vert 120 × 120 R9, sans blanc ni autre format',()=
  assert.equal(api.parse('carrelage rouge').filters.tileTone[0],'Rouge');
  assert.equal(api.parse('carrelage vert ou bleu').valid,false);
 });
+
+test('palette du prisme, neutres et nuances : seuls les coloris documentés sont affichés',()=>{
+ const fixture={manufacturer:'Marazzi',reference:'TEMOIN',category:'Carrelage'};
+ const pairs=[['rouge','Rosso','Rouge'],['orange','Arancione','Orange'],['jaune','Yellow','Jaune'],['vert','Verde','Vert'],['bleu','Blu','Bleu'],['indigo','Indaco','Indigo'],['violet','Viola','Violet'],['blanc','Bianco','Blanc'],['noir','Nero','Noir'],['rose','Rosa','Rose'],['anthracite','Charcoal','Anthracite'],['turquoise','Turchese','Turquoise'],['crème','Ivoire','Crème'],['ocre','Ochre','Ocre'],['terracotta','Terracota','Terracotta'],['bordeaux','Burgundy','Bordeaux']];
+ for(const [query,color,label] of pairs){
+  const q=api.parse('carrelage '+query);
+  assert.equal(q.valid,true,query);
+  assert.deepEqual(q.filters.tileTone,[label]);
+  assert.ok(api.matches({...fixture,color},q.filters),color);
+  assert.ok(!api.matches({...fixture,collection:query},q.filters),query);
+ }
+ const blue=api.parse('carrelage bleu').filters;
+ assert.ok(api.matches({...fixture,color:'Indaco'},blue));
+ assert.ok(!api.matches({...fixture,color:'Verde'},blue));
+ assert.deepEqual(api.parse('carrelage bleu indigo').filters.tileTone,['Indigo']);
+});
