@@ -1,0 +1,15 @@
+.lf-family-dialog{width:min(780px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow:auto;border:1px solid #d6cec2;border-radius:20px;background:#fbf9f5;color:#2c2823;padding:clamp(16px,4vw,36px);box-shadow:0 12px 64px #1c19154d}
+.lf-family-dialog::backdrop{background:#1b1916a0}
+.lf-family-dialog header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.lf-family-dialog header small{font-weight:700;letter-spacing:.14em;color:#564a3e}
+.lf-family-dialog h2{margin:8px 0 20px;font-size:clamp(22px,5vw,36px);line-height:1.1}
+.lf-family-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lf-family-grid button{display:grid;gap:7px;min-height:145px;border:1px solid #d6cec2;border-radius:14px;background:#fff;color:#2c2823;text-align:left;padding:clamp(10px,2.4vw,20px);cursor:pointer}
+.lf-family-grid button svg{color:#7a5738}
+.lf-family-grid button strong{font-size:clamp(14px,3vw,20px)}
+.lf-family-grid button span{font-size:13px;color:#564a3e}
+.lf-family-grid button:hover{border-color:#7a5738;background:#faf5eb}
+.lf-family-dialog button:focus-visible,.lf-family-back:focus-visible{outline:2px solid #7a5738;outline-offset:3px}
+.lf-family-dialog .lf-family-close,.lf-head .lf-family-back,.mg-header .lf-family-back{color:#30251d;background:#fff;border:1px solid #b1a293;min-height:40px}
+@media (max-width:380px){.lf-family-grid{gap:7px}.lf-family-grid button span{font-size:11px}}
+@media (max-width:560px){.lf-head:has(.lf-family-back){flex-wrap:wrap}.lf-head:has(.lf-family-back)>div{flex:1 0 100%;min-width:0}.mg-header .lf-family-back{white-space:normal}}

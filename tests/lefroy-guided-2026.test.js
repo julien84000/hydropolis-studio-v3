@@ -129,15 +129,18 @@ test('Mackintosh 1307/1308 polished brass is blocked even if the price list has 
  }
 });
 
-test('11.64.59 visible sanitary CTA and 23 official Lefroy photo source pages remain separate from full catalogue',()=>{
+test('Unified Lefroy entry keeps direct products and official photo sources separate from navigation',()=>{
  const vm=require('node:vm'),window={};
  const media=JSON.parse(fs.readFileSync(path.join(root,'lefroy-general-official-media.json'),'utf8'));
  const guided=fs.readFileSync(path.join(root,'lefroy-guided-configurator.js'),'utf8');
  const visual=fs.readFileSync(path.join(root,'manufacturer-guide.js'),'utf8');
- assert.match(guided,/lf-direct-catalog-button/);
- assert.match(guided,/directCatalogEntry\(\)/);
+ const families=fs.readFileSync(path.join(root,'lefroy-family-configurator.js'),'utf8');
+ const app=fs.readFileSync(path.join(root,'app.js'),'utf8');
+ assert.doesNotMatch(guided,/lf-direct-catalog-button|directCatalogEntry\(\)/);
  assert.match(guided,/new MutationObserver/);
- assert.match(guided,/Configurer lavabos, WC et bidets/);
+ assert.match(guided,/model\.eligible\(source\)/);
+ assert.match(app,/HydroLefroyFamilies\.open\(\{rows,roomId:openingRoom,onAdd,launcher\}\)/);
+ assert.match(families,/Robinetterie[\s\S]*Lavabos[\s\S]*WC[\s\S]*Bidets/);
  assert.match(visual,/lefroy-general-official-media\.json/);
  assert.ok(media.sourceImageCount>=800);
  assert.ok(Object.keys(media.models).length>=200);
