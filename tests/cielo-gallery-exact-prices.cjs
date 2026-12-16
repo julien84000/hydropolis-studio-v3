@@ -7,6 +7,18 @@ const j=name=>JSON.parse(fs.readFileSync(path.join(pub,name)));
 const prices=JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(pub,'cielo-public-prices.json.gz'))));
 const models=j('cielo-official-configurator-catalogue.json').collections.flatMap(([,collection,,rows])=>rows.map(([id,label])=>({id,collection,label})));
 const api=Cielo.joinPrices(Cielo.visualSeed(j('cielo-evidence-seed.json'),j('cielo-cards-by-type.json'),j('cielo-model-codes-extra.json')),prices,j('cielo-pdf-model-photos.json'));
+const unified=Cielo.browseModels(api,j('cielo-official-configurator-catalogue.json'));
+assert.equal(unified.officialCount,752);
+assert.equal(new Set(unified.rows.filter(r=>r.officialConfigId).map(r=>r.officialConfigId)).size,752);
+for (const model of unified.rows.filter(r=>r.officialConfigId)){
+ assert.ok(model.collectionIds.some(id=>unified.collections.some(c=>c.id===id)));
+ assert.ok(model.typeIds.length);
+}
+const pedestal=unified.rows.find(r=>r.id==='344');
+assert.equal(pedestal.label,'Lavabo ovale sur colonne Itaca');
+assert.match(pedestal.url,/\/344$/);
+assert.equal(pedestal.tariffs.length,0);
+assert.ok(pedestal.docs.includes('https://img.ceramicacielo.it/prodotti-pdf/ITLAO-ITCOLC-ITCOLP.pdf'));
 const card=id=>Cielo.officialTariffCard(models.find(m=>m.id===id),api.rows);
 const expected={
  104:[['SHCOLAR60'],25],853:[['ITLAO'],25],1046:[['ITLAOTR'],25],
