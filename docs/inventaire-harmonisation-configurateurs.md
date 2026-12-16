@@ -1,0 +1,30 @@
+# Harmonisation visuelle des configurateurs
+
+Point de départ : Hydropolis Studio V11.64.182, inventaire des scripts et styles chargés dans l’accueil Studio. Un moteur peut servir plusieurs marques et une marque peut garder plusieurs parcours distincts. La migration ne remplace ni les médias fabricant, ni les filtres dédiés, ni les conditions de devis.
+
+## Progression par parcours
+
+| Lot | Entrées | Statut / contrôle |
+|---|---|---|
+| Référence visuelle | Gessi Area Pro | Conservé sans modification. Palette, sélection et rythme des cartes à reprendre, pas son arborescence sur les autres marques. |
+| Pilote #256 | Cielo, IRSAP | Deux dialogues harmonisés. Retour d’étape explicite, sans fermeture ; sur IRSAP, mode de chauffage conservé en quittant un modèle. |
+| Extension 1 | 41zero42, Florim, CEDIT, Marazzi, Fioranese, WOW Design | Deux moteurs, six entrées ; styles des cartes, champs et états actifs. Galerie, recadrage des images et contrôles inchangés. |
+| Extension 1 | TDA, Samo | Habillage du conteneur partagé et contrastes des états. Pictogrammes, mesures, compatibilités et conditions commerciales inchangés. |
+| À vérifier : parois | Vismaravetro, Radaway | Parcours autonomes avec atlas, étapes et aides ; tester tous les écrans et le retour, sans écrasement des pictos. |
+| À vérifier : robinetterie | Alpi, Amphora, Coalbrook, Dornbracht, Hotbath, Lefroy Brooks, Treemme | Vérifier modèle, finitions, corps/options, fiches, états actifs. Lefroy : coordonner avec son entrée familles et ses références Europe. |
+| À vérifier : sanitaires / généralistes | Catalano, Clou, Galassia, Sanycces, Sbordoni | Sbordoni a deux parcours. Sanycces a plusieurs branches (robinetterie, options baignoires/vasques). Vérifier que chacun reçoit l’habillage, pas seulement la première entrée. |
+| À vérifier : baignoires / vasques / meubles | Bette, Hidrobox, Naxani, Recor, Sira | Bette et Hidrobox ont plusieurs galeries et variantes ; Naxani sépare la configuration modulaire ; Sira conserve le visuel réel du pigment. |
+| À vérifier : accessoires | Carrodrain | Moteur générique partagé avec Bette/Hidrobox ; conserver les règles propres aux versions LOW/PRO. |
+| À inventorier via l’app | Entrées issues du catalogue générique / parcours intégrés à app.js et marques sans module dédié | Ne pas confondre fiche produit, configurateur natif et lien vers un configurateur fabricant. Pas d’affirmation de couverture globale sans vérifier les lanceurs effectifs. |
+
+## Règles des lots suivants
+
+- Utiliser des sélecteurs limités aux racines des configurateurs adoptés. Pas de modification du thème général de Studio.
+- Garder les contrôles métier, prix, références, compatibilités, galeries et transformations de photos hors des commits purement visuels.
+- Rendre les menus, boutons et sélections lisibles sans changer leur ordre ni leurs fonctions.
+- Porter le « ← Retour » seulement si un écran précédent existe, en conservant les choix encore compatibles. Séparer cette interaction des changements de style.
+- Vérifier les points d’entrée de chaque sous-parcours à 390 et 1200 px, avec une sélection complète et retour, puis contrôler la navigation clavier et le focus. Tester tarifs, prix rendu, dessin et montage séparément lorsqu’un composant métier est modifié.
+
+## Extension 1 : vérification minimale
+
+Ouverture Chromium par les fonctions réelles du catalogue pour les huit entrées listées ci-dessus, sous 390 et 1200 px (16/16). La feuille est injectée après chargement ; les contrôles (ordre, libellé, état), les éléments et adresses d’images, ainsi que l’ajustement des visuels présents sont comparés avant/après. Le format testé, l’ouverture et le fond harmonisé sont vérifiés. Les sources de catalogue publiques utilisées en test sont des fixtures locales, les images écran ne sont pas un contrôle de disponibilité fournisseur. Pas de modification d’un parcours en production ni validation globale de tous ses cas.
