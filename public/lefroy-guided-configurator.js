@@ -88,6 +88,7 @@ function open(initial,roomId){
  if(modal)modal.remove();
  const products=rows();
  if(!products.length){alert('Chargement du tarif Lefroy Brooks en cours : réessayez après chargement du catalogue.');return;}
+ let euroSpecs={};
  const starting=model.initialSet(initial)||model.BASINS[0];
  const state={kind:starting.type,collection:starting.collection,slug:starting.slug,
    choice:pickDefault(starting,products),roomId:roomId||document.querySelector('#targetRoom')?.value||''};
@@ -181,7 +182,7 @@ function open(initial,roomId){
    if(finishRelevant)fields=inputLine('finish','Finition des éléments métalliques',metalFinishes,choices.finish,
      'Les finitions sans prix dans le tarif 2026 ne peuvent pas être ajoutées.')+fields;
    const lines=assembled.parts.map(p=>
-     '<div class="lf-line'+(p.missing?' missing':'')+'"><span>'+e(p.role)+' <small>'+e(p.item?.reference||p.base)+(p.item?.priceOverride?' · Tarif d’équivalence Hydropolis':'')+'</small></span>'+
+     '<div class="lf-line'+(p.missing?' missing':'')+'"><span>'+e(p.role)+' <small>'+e(root.HydroLefroyEuroSpecs?.orderFor(p.item,euroSpecs)||p.item?.reference||p.base)+(p.item?.priceOverride?' · Tarif d’équivalence Hydropolis':'')+'</small></span>'+
      '<strong>'+(p.item?euros(p.item.price)+' HT':'Prix indisponible')+'</strong></div>'
    ).join('');
    el.innerHTML='<section class="lf-modal" role="dialog" aria-modal="true" aria-label="Configurateur Lefroy Brooks">'+
@@ -197,7 +198,7 @@ function open(initial,roomId){
     '<div class="lf-fields">'+fields+'</div>'+
     '<a target="_blank" rel="noopener noreferrer" href="'+e(indexFor(set)?.url||set.url||'https://uk.lefroybrooks.com/all-basin-sets')+'">Voir la composition officielle</a>'+
     (selectedDoc?'<a target="_blank" rel="noopener noreferrer" href="'+e(selectedDoc)+'">Fiche technique de cette configuration</a>':'')+
-    '</div><aside class="lf-right"><h3>Composition du projet</h3>'+
+    '<div class="lf-euro-specs"></div></div><aside class="lf-right"><h3>Composition du projet</h3>'+
     '<p>Chaque pièce est tarifée séparément, sans double comptage.</p>'+
     '<div class="lf-lines">'+lines+'</div>'+
     (missing.length?'<div class="lf-warning"><strong>Articles obligatoires sans prix :</strong> '+e(missing.join(', '))+'. Ajout bloqué.</div>':'')+
@@ -205,6 +206,7 @@ function open(initial,roomId){
     '<p class="lf-discount">Remise Lefroy Brooks du projet : 55 % selon conditions Hydropolis existantes.</p>'+
     '<button type="button" class="lf-confirm"'+(missing.length?' disabled':'')+'>Ajouter la composition au projet</button>'+
     '<button type="button" class="lf-cancel">Annuler</button></aside></div></section>';
+   root.HydroLefroyEuroSpecs?.renderButtons(el.querySelector('.lf-euro-specs'),assembled.parts.map(p=>p.item).filter(Boolean),euroSpecs);
    const kindButtons=el.querySelectorAll('.lf-kind [data-lf="kind"]');
    kindButtons.forEach(b=>b.addEventListener('click',()=>{
      const kind=b.value;state.kind=kind;resetSet(model.group(kind)[0].slug);render();
@@ -215,6 +217,10 @@ function open(initial,roomId){
    // Do not persist a configuration before the official image index is ready.
    await loadMedia();
    const set=current(),composition=model.assemble(products,set,state.choice);
+    const currentCloud=typeof cloud!=='undefined'?cloud:null;
+    const project=currentCloud?.currentProjectId,token=currentCloud?.token;
+    const orderData=await root.HydroLefroyEuroSpecs?.load();
+    if(currentCloud&&(currentCloud.currentProjectId!==project||currentCloud.token!==token))return;
    if(composition.missing.length){alert('Composition incomplète : '+composition.missing.join(', '));return;}
    if(!composition.parts.length||!composition.parts[0].item)throw Error('Produit principal introuvable');
    try{
@@ -229,7 +235,8 @@ function open(initial,roomId){
      const original=composition.parts[0].item;
      const main=createSelectedProductRecord(original,target);
      if(!main)throw Error('Impossible de créer le produit principal.');
-     main.lefroyGuidedConfiguration=cfg;
+     root.HydroLefroyEuroSpecs?.applyOrderToNewItem(main,orderData);
+      main.lefroyGuidedConfiguration=cfg;
      main.manufacturerUrl=cfg.sourceUrl||main.manufacturerUrl;
      main.technicalSheetUrl=sheet||main.technicalSheetUrl||'';
      if(photo?.src){
@@ -242,7 +249,8 @@ function open(initial,roomId){
      for(const part of composition.parts.slice(1)){
        const item=createSelectedProductRecord(part.item,target,main.id);
        if(!item)throw Error('Impossible de créer '+part.item.reference);
-       item.accessoryFor=main.id;
+       root.HydroLefroyEuroSpecs?.applyOrderToNewItem(item,orderData);
+        item.accessoryFor=main.id;
        item.lefroyGuidedChild=true;
        if(part.item.priceOverride){item.lefroyPriceOverride=part.item.priceOverride;item.supplierNote=(item.supplierNote||'')+' · Prix d’équivalence approuvé Hydropolis';}
        item.hideFromDossier=true;
@@ -255,6 +263,7 @@ function open(initial,roomId){
  }
  render();
  loadMedia().then(()=>{if(modal===el&&document.contains(el))render();});
+ root.HydroLefroyEuroSpecs?.load().then(refs=>{if(modal===el&&document.contains(el)){euroSpecs=refs;render();}});
 }
 function launch(initial,roomId){open(initial||null,roomId);}
 /* Reuse verified manufacturer files to populate missing individual catalogue images.
