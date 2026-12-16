@@ -223,7 +223,25 @@ function open({groups,loadRows,swatches={},onAdd}){
    detail.append(el('strong',euro(r.saleHT)+' HT'+(r.ecoHT>0?' · éco-contribution '+euro(r.ecoHT)+' HT à part':'')));
    if(typeof onAdd==='function'){
     const add=el('button','Ajouter '+r.reference+' au devis');add.type='button';
-    add.onclick=async()=>{add.disabled=true;try{if(!await onAdd(r))throw Error('Article non ajouté.');d.close();}
+    const picked=new Map(),ecoLabel=el('p');ecoLabel.setAttribute('aria-live','polite');
+    const choicesByFamily=new Map();
+    for(const o of (r.availableAccessories||[]))if(o.status==='price-verified'&&o.saleHT>0){
+     if(!choicesByFamily.has(o.optionType))choicesByFamily.set(o.optionType,[]);
+     choicesByFamily.get(o.optionType).push(o);
+    }
+    const accessoryNames={'robinetterie':'Robinet et coude équerre','cache-tubes':'Cache-tubes'};
+    for(const [key,vals] of choicesByFamily){
+     detail.append(options(accessoryNames[key]||'Accessoire',[['','Sans accessoire'],...vals.map(v=>[v.reference,v.finish+' · '+euro(v.saleHT)+' HT'+(v.ecoHT?' + '+euro(v.ecoHT)+' éco':'')])],'',selectedRef=>{
+      if(selectedRef)picked.set(key,vals.find(v=>v.reference===selectedRef));else picked.delete(key);
+      const chosen=[...picked.values()],baseEco=r.ecoHT||0;
+      const total=chosen.reduce((n,v)=>n+Math.round(v.saleHT*100),Math.round(r.saleHT*100))/100;
+      const eco=chosen.reduce((n,v)=>n+Math.round(v.ecoHT*100),Math.round(baseEco*100))/100;
+      ecoLabel.textContent=chosen.length?'Total configuration : '+euro(total)+' HT'+(eco?' · éco-contribution '+euro(eco)+' HT à part':''):'';
+      add.textContent=chosen.length?'Ajouter le sèche-serviettes et les accessoires au devis':'Ajouter '+r.reference+' au devis';
+     }));
+    }
+    if(choicesByFamily.size)detail.append(ecoLabel);
+    add.onclick=async()=>{add.disabled=true;try{if(!await onAdd({...r,accessoryRefs:[...picked.values()].map(v=>v.reference)}))throw Error('Article non ajouté.');d.close();}
      catch(e){status.textContent=e?.message||'Article non ajouté.';add.disabled=false;}};detail.append(add);
    }
   }else if(r.status)detail.append(el('small','Tarif / disponibilité à confirmer'));

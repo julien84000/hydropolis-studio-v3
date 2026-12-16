@@ -14,7 +14,7 @@ const {install}=require('../irsap-catalogue-server');
  const url='http://127.0.0.1:'+server.address().port+'/api/irsap-catalogue';
  const h=(user,type)=>({...user?{Authorization:'Bearer '+user}:{},...type?{'Content-Type':type}:{}});
  const r={reference:'IRSAP-TEST-01',kind:'seche-serviettes',energy:'eau-chaude',range:'Gamme test',designation:'Appareil de test',tariffDate:'2027-01-04',finishCode:'01',finishLabel:'Blanc test',price4:6000000,eco4:300,status:'A',tariffUnitQuantity:1,unit:'EA',powerW:710,powerBasis:'DT50'};
- const body=z.gzipSync(JSON.stringify({schema:'hydropolis-irsap-v1',manufacturerEffective:'2027-01-04',studioEffective:'2026-12-14',rows:[r,{...r,reference:'IRSAP-TEST-02',status:'F'}]}));
+ const body=z.gzipSync(JSON.stringify({schema:'hydropolis-irsap-v1',manufacturerEffective:'2027-01-04',studioEffective:'2026-12-14',rows:[r,{...r,reference:'IRSAP-TEST-02',status:'F'},{...r,reference:'EIG043B50IR01NNN',range:'Ares'},{...r,reference:'EIG043B01IR01NNN',range:'Ares'}]}));
  try{
   assert.equal((await fetch(url+'/groups')).status,401);
   assert.equal((await fetch(url,{method:'PUT',headers:h('member','application/gzip'),body})).status,403);
@@ -23,6 +23,17 @@ const {install}=require('../irsap-catalogue-server');
   assert.equal(a.status,200);assert.match(a.headers.get('cache-control'),/no-store/);
   const eq=await a.json();assert.equal(eq.saleHT,600);assert.equal(eq.ecoHT,0.03);assert.ok(!('purchaseNetHT' in eq));
   assert.equal((await fetch(url+'/quote?reference=IRSAP-TEST-02',{headers:h('member')})).status,404);
+  const params=new URLSearchParams({reference:'EIG043B50IR01NNN',options:'VALKIT50SQUCU01,VALKITCOPT5050'});
+  const selected=await fetch(url+'/quote?'+params,{headers:h('member')});
+  assert.equal(selected.status,200);
+  const bundle=await selected.json();
+  assert.deepEqual(bundle.accessories.map(v=>[v.reference,v.saleHT,v.ecoHT]),[['VALKIT50SQUCU01',200.64,0.02],['VALKITCOPT5050',90.21,0]]);
+  for(const options of ['VALKITSQUCU01','VALKIT50SQUCU01,VALKIT50SQUCU50','REELETTRASM40','UNKNOWN']){
+   assert.equal((await fetch(url+'/quote?'+new URLSearchParams({reference:'EIG043B50IR01NNN',options}),{headers:h('member')})).status,400);
+  }
+  assert.equal((await fetch(url+'/quote?reference=IRSAP-TEST-01&options=VALKIT50SQUCU01',{headers:h('member')})).status,400);
+  const componentCosts=await fetch(url+'/purchase',{method:'POST',headers:h('admin','application/json'),body:JSON.stringify({items:[{reference:'EIG043B50IR01NNN',quantity:1},{reference:'VALKIT50SQUCU01',quantity:1}]})});
+  assert.deepEqual(await componentCosts.json(),{netHT:400.32,supplierFreightHT:0});
   const post=JSON.stringify({items:[{reference:'IRSAP-TEST-01',quantity:1}]});
   assert.equal((await fetch(url+'/purchase',{method:'POST',headers:h('member','application/json'),body:post})).status,403);
   const p=await fetch(url+'/purchase',{method:'POST',headers:h('admin','application/json'),body:post});
