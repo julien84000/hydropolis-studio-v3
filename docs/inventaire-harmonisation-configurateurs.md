@@ -11,9 +11,10 @@ Inventaire initial relevé sur Hydropolis Studio V11.64.182, à partir des scrip
 | Extension 1 | 41zero42, Florim, CEDIT, Marazzi, Fioranese, WOW Design | Deux moteurs, six entrées ; styles des cartes, champs et états actifs. Galerie, recadrage des images et contrôles inchangés. |
 | Extension 1 | TDA, Samo | Habillage du conteneur partagé et contrastes des états. Pictogrammes, mesures, compatibilités et conditions commerciales inchangés. |
 | Extension 3 | Vismaravetro, Catalano, Galassia, Treemme | Styles ciblés ; conserver atlas, aides et retours, références de finitions et règles de montage. |
-| À vérifier : robinetterie | Amphora, Coalbrook, Dornbracht, Lefroy Brooks, Zucchetti | Vérifier modèle, finitions, corps/options, fiches, états actifs. Lefroy : coordonner avec son entrée familles et ses références Europe. |
+| À vérifier : robinetterie | Coalbrook, Dornbracht, Lefroy Brooks, Zucchetti | Vérifier modèle, finitions, corps/options, fiches, états actifs. Lefroy : coordonner avec son entrée familles et ses références Europe. |
 | Extension 4 | Bette, Carrodrain, Hidrobox matrice, Sbordoni vasques et WC | Habillage visuel du moteur partagé et des deux dialogues Sbordoni. Le configurateur Hidrobox autonome est hors lot. |
-| À vérifier : baignoires / vasques / meubles | Hidrobox autonome, Naxani, Recor, Sira | Hidrobox a plusieurs galeries et variantes autonomes ; Naxani sépare la configuration modulaire ; Sira conserve le visuel réel du pigment. |
+| Extension spécialistes | Naxani (catalogue et modulaire), Recor, Sira, Amphora | Conteneurs, cartes, états sélectionnés et boutons harmonisés. Séquence de navigation et état des options inchangés. |
+| À vérifier : baignoires / vasques / meubles | Hidrobox autonome | Plusieurs galeries et variantes autonomes nécessitent une recette séparée. |
 | Extension 2 | Alpi, Clou, Hotbath, Radaway, Sanycces | Styles ciblés ; vérifier encore les variantes de parcours, notamment Sanycces et configurateurs Hotbath de secours. |
 | À inventorier via l’app | Entrées issues du catalogue générique / parcours intégrés à app.js et marques sans module dédié | Ne pas confondre fiche produit, configurateur natif et lien vers un configurateur fabricant. Pas d’affirmation de couverture globale sans vérifier les lanceurs effectifs. |
 
@@ -44,3 +45,5 @@ Extension 4 : cinq entrées ouvertes en Chromium (390 et 1200 px, 10/10) à part
 Chromium a vérifié 24 points d’entrée à 390 et 1200 px, soit 48 ouvertures (dont les parcours Cielo/IRSAP du pilote). Le test contrôle, selon le parcours, le repère Retour, le focus, les états actifs, l’ordre des contrôles et les médias/pictogrammes observés. Il ne valide pas tous les écrans de toutes les marques : la matrice Hidrobox est distincte de son configurateur autonome, et les branches secondaires ne sont pas déclarées migrées. Aucun remplacement de photo ni de tarif.
 
 Nicolazzi suit la sélection partagée du catalogue et non un configurateur de marque dédié dans la base inventoriée. Une retouche du catalogue générique doit faire l’objet d’un lot distinct avec test du parcours réel ; ce lot ne promet pas ce changement.
+
+Extension spécialistes (base V188) : 5 entrées × 2 largeurs en Chromium avec sources de catalogues locales. Sur Sira, la sélection d’un autre pigment et son aperçu de simulation restent visibles ; sur Amphora, comparer la finition choisie avant et après le chargement de la feuille. Les requêtes d’images fabricant ne sont pas validées par la recette locale. Pas de navigation ajoutée et aucun faux bouton Retour pour les parcours en un écran. Les sous-parcours authentifiés et l’ajout au devis ne sont pas rejoués dans cette recette visuelle.
