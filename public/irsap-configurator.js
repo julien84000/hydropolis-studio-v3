@@ -155,10 +155,11 @@ function open({groups,loadRows,swatches={},onAdd}){
    main.append(options('Mode de chauffage',[['','Choisir…'],...modeOrder.filter(mode=>browseGroups(groups,kind,mode).length).map(mode=>[mode,mode==='ventile'?'Ventilé · gamme dédiée':energies[mode]])],energy,v=>{energy=v;section='';reset();render();}));
    main.append(link(sources[kind],'Voir la gamme officielle'));
    if(!energy){status.textContent='Choisissez d’abord le mode de chauffage.';return;}
+   const back=el('button','← Retour aux modes de chauffage','studio-conf-back');back.type='button';back.onclick=()=>{energy='';section='';reset();render();main.querySelector('select')?.focus();};main.prepend(back);
    for(const lane of browseSections(groups,kind,energy)){
     const row=el('section','','irsap-range-section');
     if(lane.label)row.append(el('h3',lane.label));
-    const grid=el('div','','irsap-gallery');
+    const grid=el('div','','irsap-gallery');grid.dataset.lane=lane.key;
     for(const g of lane.groups){
      const b=el('button','','irsap-card');b.type='button';
      if(lane.key==='horizontal'&&catalogKey(g.name)==='step')b.append(el('span','Photo horizontale à vérifier'));
@@ -170,7 +171,7 @@ function open({groups,loadRows,swatches={},onAdd}){
    }
    return;
   }
-  const b=el('button','Retour aux collections');b.type='button';b.onclick=()=>{selected=null;reset();render();}; main.append(b,el('h3',selected.name));
+  const b=el('button','← Retour aux collections','studio-conf-back');b.type='button';b.onclick=()=>{const title=selected.name;selected=null;reset();render();[...main.querySelectorAll('.irsap-card')].find(card=>card.parentElement?.dataset.lane===section&&card.querySelector('strong')?.textContent===title)?.focus();}; main.append(b,el('h3',selected.name));
   status.textContent='Chargement des références…';
   let rows;try{rows=await readRows(selected);}catch{if(mine===request)status.textContent='Références non disponibles.';return;}
   if(mine!==request||!d.isConnected)return;

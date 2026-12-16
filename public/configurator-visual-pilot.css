@@ -1,0 +1,67 @@
+/* Gessi-inspired visual primitives. Pilot scope: existing Cielo / IRSAP dialogs.
+   Keep the manufacturer galleries, state, navigation and product rules independent. */
+:is(.cielo-catalogue,.irsap-dialog) {
+  --studio-conf-ink: #212420;
+  --studio-conf-surface: #f8f8f6;
+  --studio-conf-paper: #fff;
+  --studio-conf-line: #b7bab1;
+  --studio-conf-media: #eeeee9;
+  --studio-conf-active: #282d28;
+  --studio-conf-hover: #3a4339;
+  --studio-conf-focus: #46624e;
+  --studio-conf-radius: 14px;
+  background: var(--studio-conf-surface);
+  box-sizing: border-box;
+  color: var(--studio-conf-ink);
+  border-radius: var(--studio-conf-radius);
+  box-shadow: 0 30px 90px #0005;
+}
+:is(.cielo-catalogue,.irsap-dialog)::backdrop {background:#111112bf}
+:is(.cielo-catalogue,.irsap-dialog) h2 {
+  color: var(--studio-conf-ink);
+  font-size: clamp(1.25rem, 3vw, 1.55rem);
+  letter-spacing: -.035em;
+  font-weight: 650;
+}
+:is(.cielo-catalogue,.irsap-dialog) :is(button,input,select) {
+  border-color: var(--studio-conf-line);
+  border-radius: 8px;
+  color: var(--studio-conf-ink);
+  background: var(--studio-conf-paper);
+}
+:is(.cielo-catalogue,.irsap-dialog) :is(button,input,select,a,summary):focus-visible {
+  outline: 3px solid var(--studio-conf-focus);
+  outline-offset: 3px;
+}
+:is(.cielo-catalogue,.irsap-dialog) button[aria-pressed=true],
+.cielo-catalogue button.cielo-finish[aria-pressed=true],
+.cielo-catalogue button.cielo-add:not(:disabled),
+.irsap-dialog .irsap-details button:not(:disabled) {
+  color: #fff;
+  background: var(--studio-conf-active);
+  border-color: var(--studio-conf-active);
+}
+.cielo-catalogue button.cielo-add:hover:not(:disabled),
+.irsap-dialog .irsap-details button:hover:not(:disabled) {background:var(--studio-conf-hover)}
+.cielo-catalogue button.cielo-add:disabled,
+.irsap-dialog .irsap-details button:disabled {
+  color: #444942;
+  background: #e8ebe4;
+  border-color: #b7bab1;
+}
+:is(.cielo-catalogue,.irsap-dialog) :is(.cielo-card,.irsap-card) {
+  border-radius: 10px;
+  box-shadow: 0 2px 6px #21242012;
+}
+:is(.cielo-catalogue,.irsap-dialog) :is(.cielo-card,.irsap-card):hover {border-color:var(--studio-conf-focus)}
+:is(.cielo-catalogue,.irsap-dialog) :is(.cielo-card,.irsap-card) :is(img,.cielo-no-image),
+.irsap-dialog .irsap-card>span {background:var(--studio-conf-media)}
+:is(.cielo-catalogue,.irsap-dialog) :is(.cielo-finish-dot,.irsap-color-chip,.irsap-swatch img) {
+  box-shadow: 0 0 0 2px var(--studio-conf-paper);
+}
+:is(.cielo-catalogue,.irsap-dialog) .studio-conf-back {
+  min-height: 44px;
+  max-width: 100%;
+  margin-bottom: .65rem;
+  font-weight: 650;
+}

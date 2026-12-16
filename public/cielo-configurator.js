@@ -419,7 +419,7 @@
   const api=joinPrices(visualSeed(data,cardsByType,supplemental),book,options.modelPhotos||[]),d=el('dialog','','cielo-catalogue');d.id='cielo-configurator';d.setAttribute('aria-labelledby','cielo-title');
   const top=el('header','','cielo-header'),title=el('h2','Catalogue Ceramica Cielo'),close=el('button','Fermer');title.id='cielo-title';
   close.type='button';close.onclick=()=>d.close();top.append(title,close);d.append(top);
-  const back=el('button','← Retour','cielo-back');back.type='button';back.setAttribute('aria-label','Retour');top.prepend(back);
+  const back=el('button','← Retour','cielo-back studio-conf-back');back.type='button';back.setAttribute('aria-label','Retour');top.prepend(back);
   const modes=el('div','','cielo-modes'),byCollection=el('button','Par collection'),byType=el('button','Par type de produit');
   byCollection.type=byType.type='button';modes.append(byCollection,byType);d.append(modes);
   const search=el('input');search.type='search';search.placeholder='Collection, type, modèle ou référence';search.setAttribute('aria-label','Rechercher chez Cielo');
