@@ -229,9 +229,9 @@ function open({groups,loadRows,swatches={},onAdd}){
      if(!choicesByFamily.has(o.optionType))choicesByFamily.set(o.optionType,[]);
      choicesByFamily.get(o.optionType).push(o);
     }
-    const accessoryNames={'robinetterie':'Robinet et coude équerre','cache-tubes':'Cache-tubes'};
+    const accessoryNames={'robinetterie':'Robinet et coude équerre','cache-tubes':'Cache-tubes','telecommande-ir':'Télécommande IR'};
     for(const [key,vals] of choicesByFamily){
-     detail.append(options(accessoryNames[key]||'Accessoire',[['','Sans accessoire'],...vals.map(v=>[v.reference,v.finish+' · '+euro(v.saleHT)+' HT'+(v.ecoHT?' + '+euro(v.ecoHT)+' éco':'')])],'',selectedRef=>{
+     detail.append(options(accessoryNames[key]||'Accessoire',[['','Sans accessoire'],...vals.map(v=>[v.reference,(v.finish||v.designation)+' · '+euro(v.saleHT)+' HT'+(v.ecoHT?' + '+euro(v.ecoHT)+' éco':'')])],'',selectedRef=>{
       if(selectedRef)picked.set(key,vals.find(v=>v.reference===selectedRef));else picked.delete(key);
       const chosen=[...picked.values()],baseEco=r.ecoHT||0;
       const total=chosen.reduce((n,v)=>n+Math.round(v.saleHT*100),Math.round(r.saleHT*100))/100;
