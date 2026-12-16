@@ -1,0 +1,78 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const {spawn}=require('node:child_process'),{chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const data=fs.mkdtempSync(path.join(os.tmpdir(),'hydro-guided-')),origin='http://127.0.0.1:10311';
+const server=spawn(process.execPath,['server.js'],{cwd:path.resolve(__dirname,'..'),env:{...process.env,PORT:'10311',HYDRO_DATA_DIR:data,DATABASE_URL:'',GROQ_API_KEY:'',HYDRO_CATALOG_GROQ:'0'},stdio:'ignore'});
+let browser;
+(async()=>{
+ let ready=false;
+ for(let i=0;i<200;i++){try{if((await fetch(origin+'/api/auth/status')).ok){ready=true;break}}catch{}await new Promise(r=>setTimeout(r,100));}
+ assert.ok(ready,'serveur local prêt');
+ const {token}=await (await fetch(origin+'/api/auth/setup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Concepteur témoin',username:'guide-demo',password:'isolated-guided-test'})})).json();
+ assert.ok(token);
+ browser=await chromium.launch({headless:true,args:['--no-sandbox'],...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
+ for(const width of [1440,390]){
+  const p=await browser.newPage({viewport:{width,height:950},serviceWorkers:'block'});
+  const errors=[];p.on('pageerror',e=>errors.push(e.message));
+  await p.addInitScript(t=>localStorage.setItem('hydropolis-auth-token',t),token);
+  await p.route(url=>url.origin!==origin,route=>route.abort());
+  await p.goto(origin,{waitUntil:'domcontentloaded'});
+  await p.waitForFunction(()=>window.HydroCatalogGuided&&typeof catalogReady!=='undefined'&&catalogReady,{},{timeout:90000});
+  await p.evaluate(()=>showView('catalog'));
+  const input=p.locator('#catalogGuidedInput');
+  assert.ok(await input.isVisible());
+  await input.fill('Un mitigeur mural rétro, doré mais pas brillant');
+  await input.press('Enter');
+  await p.locator('#results .v11-product-card').first().waitFor();
+  assert.match(await p.locator('#resultCount').innerText(),/^[1-9]/);
+  assert.equal(await p.locator('#catalogGuidedStyle').inputValue(),'Rétro');
+  assert.equal(await p.locator('#catalogGuidedTone').inputValue(),'Doré');
+  assert.equal(await p.locator('#catalogGuidedSurface').inputValue(),'__combined__');
+  assert.ok(await p.locator('button[data-guided-clear="installation"]').isVisible());
+  assert.doesNotMatch((await p.locator('#results article .meta').allTextContents()).join(' '),/poli|brillant/i);
+  await p.locator('#catalogGuidedSurface').selectOption('Brossé');
+  assert.equal(await p.locator('#catalogGuidedSurface').inputValue(),'Brossé');
+  await p.route('**/api/catalog/interpret',route=>{
+   assert.deepEqual(route.request().postDataJSON(),{query:'Un robinet lavabo avec le style des années 30'});
+   return route.fulfill({json:{source:'groq',status:'ok',filters:{style:['Rétro']}}});
+  });
+  await p.locator('#catalogGuidedAi').check();
+  await input.fill('Un robinet lavabo avec le style des années 30');
+  await input.press('Enter');
+  await p.waitForFunction(()=>document.querySelector('#catalogGuidedStatus').textContent.includes('Groq'));
+  assert.equal(await p.locator('#catalogGuidedStyle').inputValue(),'Rétro');
+  assert.match(await p.locator('button[data-guided-clear="usage"]').innerText(),/Lavabo/);
+  await p.unroute('**/api/catalog/interpret');
+  let fallback=0;
+  await p.route('**/api/catalog/interpret',route=>{
+   fallback++;
+   assert.deepEqual(route.request().postDataJSON(),{query:'mitigeur mural 3 trous en laiton brossé'});
+   return route.fulfill({status:429,json:{error:'quota'}});
+  });
+  await input.fill('mitigeur mural 3 trous en laiton brossé');await input.press('Enter');
+  await p.waitForFunction(()=>document.querySelector('#catalogGuidedStatus').textContent.includes('Recherche locale'));
+  assert.match(await p.locator('button[data-guided-clear="holes"]').innerText(),/3 trous/);
+  assert.match(await p.locator('button[data-guided-clear="finishLabel"]').innerText(),/Laiton brossé/);
+  assert.equal(fallback,1);
+  await input.fill('marbre très veiné vert 120 × 120 cm R10');await input.press('Enter');
+  await p.locator('button[data-guided-clear="tileR"]').waitFor();
+  assert.match(await p.locator('button[data-guided-clear="tileFormat"]').innerText(),/120 × 120/);
+  assert.equal(await p.evaluate(()=>guidedLastRows.every(x=>guidedTiles.grades[x.manufacturer+'|'+x.reference]==='R10'&&/^120\s*[x×]\s*120(?:\s|$)/i.test(x.format))),true);
+  console.log(width+"px : "+await p.evaluate(()=>guidedLastRows.length)+" résultat(s) exacts marbre 120×120 R10.");
+  await input.fill('carrelage mat 3,7 × 11,6 cm R10');await input.press('Enter');
+  await p.waitForFunction(()=>document.querySelector('[data-guided-clear=tileFormat]')?.textContent.includes('11.6'));
+  assert.equal(await p.evaluate(()=>guidedLastRows.some(x=>x.reference==='133013')),true);
+  assert.equal(await p.evaluate(()=>guidedLastRows.some(x=>['133004','133031','138134'].includes(x.reference))),false);
+  assert.equal(fallback,1);
+  await input.fill('Mitigeur de Jean Dupont 15 rue du Moulin');await input.press('Enter');
+  assert.match(await p.locator('#resultCount').innerText(),/préciser/);
+  assert.equal(fallback,1);
+  await p.locator('#brandRail [data-maker="Coalbrook"]').click();
+  assert.equal(await p.locator('#catalogGuidedFilters').isVisible(),false);
+  assert.equal(await p.locator('#manufacturerFilter').inputValue(),'Coalbrook');
+  await p.locator('.coalbrook-explorer-open').first().waitFor();
+  assert.deepEqual(errors,[]);
+  await p.close();
+ }
+ console.log('Recherche guidée et parcours par marque vérifiés sur bureau et mobile.');
+})().catch(err=>{console.error(err);process.exitCode=1;}).finally(async()=>{await browser?.close();server.kill();fs.rmSync(data,{recursive:true,force:true});});

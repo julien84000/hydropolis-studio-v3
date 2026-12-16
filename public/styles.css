@@ -3598,3 +3598,21 @@ main{background:transparent}
   .studio-room-product-meta{display:flex;justify-content:space-between;gap:8px;align-items:end}
   @media(max-width:480px){.studio-visual-room-head{align-items:flex-start}.studio-room-actions{width:100%;justify-content:space-between}}
 }
+
+/* Search by need, beside the existing manufacturer route. */
+.catalog-guided{padding:16px;margin:12px 0 18px;border:1px solid #dedcd5;border-radius:12px;background:#faf9f6}
+.catalog-guided h3{margin:0 0 10px;font-size:1.04rem}
+.catalog-guided-form>div{display:flex;gap:8px;margin-top:6px;align-items:stretch}
+.catalog-guided input,.catalog-guided select{min-width:0;border:1px solid #d4d1c9;border-radius:8px;padding:8px 10px;background:#fff;color:#222}
+.catalog-guided input{flex:1}
+.catalog-guided-note{margin:8px 0 0;font-size:.86rem;color:#555}
+.catalog-guided-filters{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin-top:9px}
+.catalog-guided-filters[hidden]{display:none}
+.catalog-guided-filters label{display:grid;gap:3px;font-size:.82rem}
+#catalogGuidedCriteria{display:flex;flex-basis:100%;gap:6px;flex-wrap:wrap}
+#catalogGuidedCriteria button{border:1px solid #d4d1c9;border-radius:16px;padding:4px 8px;background:white;color:#222}
+@media(max-width:480px){.catalog-guided-form>div{flex-wrap:wrap}.catalog-guided input{flex-basis:100%}}
+
+/* Keep the pilot opt-in next to its caption, not at full search-input width. */
+.catalog-guided-form label:has(> #catalogGuidedAi){display:flex;align-items:center;gap:7px;margin-top:8px;cursor:pointer}
+.catalog-guided-form #catalogGuidedAi{width:auto;min-width:0;height:auto;margin:0;padding:0;flex:0 0 auto;accent-color:#91703c}

@@ -597,6 +597,7 @@ function requireAdmin(req,res,next){
   if(!req.user || req.user.role!=="admin")return res.status(403).json({error:"Administrateur requis"});
   next();
 }
+require("./catalog-interpret-server").install(app,{requireAuth});
 require("./treemme-purchase-server").install(app,{requireAuth});
 require("./41zero42-price-server").install(app,{requireAuth});
 require("./41zero42-price-server").installPurchaseConditions(app,{requireAuth});
