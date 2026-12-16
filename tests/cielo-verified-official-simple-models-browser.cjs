@@ -33,6 +33,18 @@ const b=JSON.parse(z.gunzipSync(fs.readFileSync(require.resolve('../public/cielo
   await page.getByRole('button',{name:'Ajouter SHBA40N au devis',exact:true}).click();
   const chosen=await page.evaluate(()=>[window.result.reference,window.result.collection,window.result.price,window.result.imageFinishMatch]);
   assert.deepEqual(chosen,['SHBA40N','Shui',532,'model-only']);
+  await page.getByRole('button',{name:'Retour',exact:true}).click();
+  await search.fill('682');
+  await page.locator('[data-cielo-card="official-682"]').click();
+  // Workbook rows 2429 and 2430 have the same raw SKU and no printed code,
+  // but distinct finishes and prices confirmed in the edition 33 palette.
+  for(const [label,ref,price] of [['GLOSS WHITE','CALAO55',702],['GLOSS BLACK','CALAO55 N',914]]){
+   await page.getByRole('button',{name:label+' · '+ref,exact:true}).click();
+   assert.match(await page.locator('.cielo-selected-price').innerText(),new RegExp(price+',00'));
+   await page.getByRole('button',{name:'Ajouter '+ref+' au devis',exact:true}).click();
+   const chosen=await page.evaluate(()=>[window.result.reference,window.result.collection,window.result.price,window.result.finish]);
+   assert.deepEqual(chosen,[ref,'I Catini',price,label]);
+  }
   await page.close();
  }}finally{await browser.close();}
  console.log('Galerie Cielo : les mêmes références et prix HT sur mobile et bureau, avec exclusion d’une composition non vérifiée.');
