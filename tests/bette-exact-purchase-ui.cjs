@@ -3,7 +3,9 @@ const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("n
 const ui=fs.readFileSync(path.join(__dirname,"../public/app.js"),"utf8");
 const start=ui.indexOf("let betteExactMarginSnapshot"),end=ui.indexOf("function renderMarginDashboard(){",start);
 assert.ok(start>0&&end>start);
-assert.match(ui.slice(end,end+5000),/renderBetteExactMargin\(\);/);
+const dashboardEnd=ui.indexOf("function bindGeodisClientFreight(){",end);
+assert.ok(dashboardEnd>end);
+assert.match(ui.slice(end,dashboardEnd),/renderBetteExactMargin\(\);/);
 const script=ui.slice(start,end);
 function driver(){
  let panel=null;const requests=[];
