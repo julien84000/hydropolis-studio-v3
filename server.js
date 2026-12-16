@@ -25,7 +25,7 @@ app.use((req,res,next)=>{res.set("Referrer-Policy","no-referrer");res.set("X-Con
 const smallJsonParser=express.json({limit:"128kb"});
 const largeJsonParser=express.json({limit:"20mb"});
 app.use(async(req,res,next)=>{
-  if(req.method==="PUT"&&req.path==="/api/lefroy-specs/manifest")return next(); // Route-specific authenticated parser.
+  if(req.method==="PUT"&&["/api/lefroy-specs/manifest","/api/lefroy-specs/restore"].includes(req.path))return next(); // Route-specific authenticated parser.
   const needsLargeBody=(req.method==="POST"&&req.path==="/api/projects") ||
     (req.method==="PUT"&&/^\/api\/projects\/[^/]+$/.test(req.path)) ||
     (req.method==="POST"&&/^\/api\/projects\/[^/]+\/assets\/[^/]+\/(?:technical-sheet|installation-guide)$/.test(req.path));

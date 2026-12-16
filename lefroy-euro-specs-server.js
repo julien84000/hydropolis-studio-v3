@@ -45,12 +45,18 @@ function createStore(pgPool){
    await pgPool.query('CREATE TABLE IF NOT EXISTS lefroy_eu_spec_blobs (sha text PRIMARY KEY, payload bytea NOT NULL)');
    await pgPool.query('CREATE TABLE IF NOT EXISTS lefroy_eu_spec_active (singleton boolean PRIMARY KEY CHECK (singleton), revision text, refs jsonb NOT NULL)');
    await pgPool.query("ALTER TABLE lefroy_eu_spec_active ADD COLUMN IF NOT EXISTS order_refs jsonb NOT NULL DEFAULT '{}'::jsonb");
+   await pgPool.query("ALTER TABLE lefroy_eu_spec_active ADD COLUMN IF NOT EXISTS prior jsonb");
    await pgPool.query("INSERT INTO lefroy_eu_spec_active (singleton,revision,refs) VALUES (true,NULL,'{}'::jsonb) ON CONFLICT DO NOTHING");
  })().catch(e=>{initialized=undefined;throw e;});
  return {
   async manifest(){
    await init();
    const q=await pgPool.query('SELECT revision, refs AS "references", order_refs AS "orderReferences" FROM lefroy_eu_spec_active WHERE singleton=true');
+   return q.rows[0];
+  },
+  async admin(){
+   await init();
+   const q=await pgPool.query('SELECT revision, refs AS "references", order_refs AS "orderReferences", prior IS NOT NULL AS "canRestore" FROM lefroy_eu_spec_active WHERE singleton=true');
    return q.rows[0];
   },
   async stage(sha,bytes){
@@ -71,8 +77,22 @@ function createStore(pgPool){
     if(current!==input.expectedRevision){await conn.query('ROLLBACK');return 'changed';}
     const found=(await conn.query('SELECT sha FROM lefroy_eu_spec_blobs WHERE sha=ANY($1::text[])',[input.hashes])).rows;
     if(found.length!==input.hashes.length){await conn.query('ROLLBACK');return 'missing';}
-    await conn.query('UPDATE lefroy_eu_spec_active SET revision=$1,refs=$2::jsonb,order_refs=$3::jsonb WHERE singleton=true',[input.revision,JSON.stringify(input.references),JSON.stringify(input.orderReferences)]);
+    if(current===input.revision){await conn.query('COMMIT');return 'active';}
+    await conn.query("UPDATE lefroy_eu_spec_active SET prior=jsonb_build_object('revision',revision,'references',refs,'orderReferences',order_refs), revision=$1,refs=$2::jsonb,order_refs=$3::jsonb WHERE singleton=true",[input.revision,JSON.stringify(input.references),JSON.stringify(input.orderReferences)]);
     await conn.query('COMMIT');return 'active';
+   }catch(e){try{await conn.query('ROLLBACK');}catch{}throw e;}finally{conn.release();}
+  },
+  async restore(expected){
+   await init();
+   const conn=await pgPool.connect();
+   try{
+    await conn.query('BEGIN');
+    const row=(await conn.query('SELECT revision, prior FROM lefroy_eu_spec_active WHERE singleton=true FOR UPDATE')).rows[0];
+    if(row.revision!==expected){await conn.query('ROLLBACK');return 'changed';}
+    if(!row.prior){await conn.query('ROLLBACK');return 'empty';}
+    const prior=row.prior;
+    await conn.query('UPDATE lefroy_eu_spec_active SET revision=$1,refs=$2::jsonb,order_refs=$3::jsonb,prior=NULL WHERE singleton=true',[prior.revision,JSON.stringify(prior.references),JSON.stringify(prior.orderReferences)]);
+    await conn.query('COMMIT');return {revision:prior.revision};
    }catch(e){try{await conn.query('ROLLBACK');}catch{}throw e;}finally{conn.release();}
   }
  };
@@ -84,6 +104,16 @@ function install(app,{requireAuth,requireAdmin,pgPool,store=pgPool?createStore(p
  };
  const ready=(req,res,next)=>store?next():res.status(503).json({error:'Stockage persistant requis.'});
  app.get(BASE+'/manifest',noStore,requireAuth,readable(async(req,res)=>res.json(store?await store.manifest():{revision:null,references:{},orderReferences:{}})));
+ app.get(BASE+'/admin',noStore,requireAuth,requireAdmin,ready,readable(async(req,res)=>res.json(await store.admin())));
+ app.put(BASE+'/restore',noStore,requireAuth,requireAdmin,ready,
+  express.json({limit:'8kb',inflate:false}),readable(async(req,res)=>{
+    const value=req.body?.expectedRevision;
+    if(typeof value!=='string'||!SHA.test(value))return res.status(400).json({error:'Révision active invalide.'});
+    const check=await store.restore(value);
+    if(check==='changed')return res.status(409).json({error:'L’inventaire actif a changé. Aucun remplacement.'});
+    if(check==='empty')return res.status(409).json({error:'Aucun inventaire précédent à rétablir.'});
+    res.json(check);
+  }));
  app.get(BASE+'/pdf/:sha',noStore,requireAuth,ready,readable(async(req,res)=>{
   const {sha}=req.params;
   if(!SHA.test(sha))return res.sendStatus(404);
