@@ -84,6 +84,16 @@ let browser;
   await p.waitForFunction(()=>guidedLastRows?.some(row=>row.reference==='781634'));
   assert.ok(!(await p.evaluate(refs=>guidedLastRows.some(row=>refs.includes(row.reference)),trimRefs)));
   assert.equal(await p.evaluate(()=>guidedLastRows.some(row=>!['Carrelage','Carrelages','Carrelages et revêtements'].includes(row.category)&&!['Carrelage','Carrelages','Carrelages et revêtements'].includes(row.family))),false);
+  for(const [query,maker,ref] of [
+   ['carrelage bleu Marazzi','Marazzi','MDTT'],
+   ['carrelage bleu Fioranese','Fioranese','M5716R'],
+   ['carrelage vert WOW Design','WOW Design','132905'],
+   ['carreaux bleus 41zero42','41zero42','4100535']
+  ]){
+   await input.fill(query);await input.press('Enter');
+   await p.waitForFunction(([expected,sku])=>document.querySelector('[data-guided-clear=tileMaker]')?.textContent.includes(expected)&&guidedLastRows?.some(row=>row.manufacturer===expected&&row.reference===sku),[maker,ref]);
+   assert.equal(await p.evaluate(expected=>guidedLastRows.every(row=>row.manufacturer===expected),maker),true,query);
+  }
   await input.fill('plinthe bleue Florim 4,6 × 120 cm');await input.press('Enter');
   await p.waitForFunction(()=>document.querySelector('[data-guided-clear=tilePart]')?.textContent.includes('Plinthe')&&guidedLastRows?.some(row=>row.reference==='781378'));
   assert.equal(await p.evaluate(()=>guidedLastRows.some(row=>['781634','770295'].includes(row.reference))),false);
