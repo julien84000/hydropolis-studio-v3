@@ -55,6 +55,26 @@ const create=s.slice(s.indexOf('function createSelectedProductRecord('),s.indexO
    assert.match(lines[0].designation,/mobilier seul, hors fixation murale, raccordement et miroir/);
    assert.equal(lines[0].image,'');
    assert.ok(lines.slice(1).every(x=>x.accessoryFor===lines[0].id&&x.quantityPerParent===1));
+   await page.locator('#open').click();
+   await page.getByRole('button',{name:'Meuble vasque Elle Ovale',exact:true}).click();
+   await field('Finition vasque et crédence').selectOption('EKLAOSF');
+   await field('Finition de la structure').selectOption('ELSTO CM');
+   await field('Miroir').selectOption('avec');
+   assert.equal(await dialog.getByRole('button',{name:'Ajouter les 4 éléments au devis',exact:true}).count(),0);
+   assert.match(await dialog.innerText(),/Miroir Cemento non proposé/);
+   await field('Finition de la structure').selectOption('ELSTOSP NM');
+   assert.match(await dialog.locator('.cielo-wc-total').innerText(),/2.?940,00.*HT/);
+   assert.match(await dialog.innerText(),/miroir assorti chiffré séparément/);
+   assert.match(await dialog.innerText(),/alimentation électrique éventuelle non comprises/);
+   assert.equal(await dialog.evaluate(el=>el.scrollWidth>el.clientWidth+1),false);
+   const addFour=dialog.getByRole('button',{name:'Ajouter les 4 éléments au devis',exact:true});
+   await page.evaluate(()=>{window.failOnce=true;window.lines=[];});await addFour.click();
+   assert.deepEqual(await page.evaluate(()=>window.lines),[]);
+   await addFour.click();await dialog.waitFor({state:'detached'});
+   const mirrorLines=await page.evaluate(()=>window.lines);
+   assert.deepEqual(mirrorLines.map(x=>[x.reference,x.price]),[['EKLAOSF',739],['ELP70',281],['ELSTOSP NM',582],['ELSPO NM',1338]]);
+   assert.ok(mirrorLines.slice(1).every(x=>x.accessoryFor===mirrorLines[0].id&&x.quantityPerParent===1));
+   assert.match(mirrorLines[0].designation,/alimentation du miroir/);
    await page.close();
  }
  console.log('Elle Ovale : trois composants HT et insertion atomique vérifiés en 390 et 1440 px.');
