@@ -65,20 +65,24 @@ function validate(bytes){
   hash:crypto.createHash('sha256').update(bytes).digest('hex')};
 }
 function active(catalogue,r,today){return catalogue.studioEffective<=today&&r.status==='A'&&(r.tariffDate<=today||r.tariffDate===catalogue.manufacturerEffective);}
+const {sectionEvidence}=require('./public/irsap-configurator.js');
+const accessories=require('./irsap-hydraulic-accessories');
 const rangeCovers=new Map(require('./public/irsap-collection-covers.json').map(g=>[g.kind+'|'+g.name,g.cover]));
 function coverFor(r){return rangeCovers.get(r.kind+'|'+r.range)?.byEnergy?.[r.energy]?.image||'';}
 function sales(catalogue,r,today){
  const activeNow=active(catalogue,r,today);
  const {price4,eco4,status,...publicFields}=r;
  const groupPhoto=!r.photo?coverFor(r):'';
- return {...publicFields,...(groupPhoto?{photo:groupPhoto,photoMatch:'model-only'}:{}),saleHT:activeNow?price4/10000:null,ecoHT:activeNow?eco4/10000:null,status:activeNow?'price-verified':'consultation-only'};
+ const selections=activeNow?accessories.permitted(catalogue,r).map(accessories.publicAccessory):[];
+ const bundles=activeNow?accessories.bundles(catalogue,r):[];
+ return {...publicFields,...(bundles.length?{availableAccessoryBundles:bundles}:{}),...(selections.length?{availableAccessories:selections}:{}) ,...(groupPhoto?{photo:groupPhoto,photoMatch:'model-only'}:{}),saleHT:activeNow?price4/10000:null,ecoHT:activeNow?eco4/10000:null,status:activeNow?'price-verified':'consultation-only'};
 }
 function adminCosts(catalogue,items,today,terms){
  if(!Array.isArray(items)||!items.length||items.length>200||!terms||!Number.isSafeInteger(terms.discountBasisPoints)||
   terms.discountBasisPoints<0||terms.discountBasisPoints>10000||!Number.isSafeInteger(terms.francoNetCents)||terms.francoNetCents<=0||
   !Number.isSafeInteger(terms.portCents)||terms.portCents<0)return null;
  let total4=0n;
- for(const {reference,quantity} of items){const p=catalogue.byRef.get(reference);if(!p||!active(catalogue,p,today)||!Number.isSafeInteger(quantity)||quantity<1||quantity>999)return null;
+ for(const {reference,quantity} of items){const p=catalogue.byRef.get(reference)||accessories.lookup(catalogue,reference);if(!p||!active(catalogue,p,today)||!Number.isSafeInteger(quantity)||quantity<1||quantity>999)return null;
   total4+=BigInt(p.price4)*BigInt(quantity);}
  const net4xBP=total4*BigInt(10000-terms.discountBasisPoints);
  const franco4xBP=BigInt(terms.francoNetCents)*1000000n;
@@ -229,7 +233,7 @@ function install(app,{requireAuth,requireAdmin,pgPool,dataDir,production,getTerm
    return res.status(503).json({error:'Disponibilité du catalogue IRSAP non vérifiée.'});
   }
  });
- app.get(route+'/groups',guarded((req,res,c)=>res.json({manufacturerEffective:c.manufacturerEffective,studioEffective:c.studioEffective,groups:[...c.byGroup.values()].map(xs=>({kind:xs[0].kind,range:xs[0].range,count:xs.length,energy:[...new Set(xs.map(x=>x.energy))]}))})));
+ app.get(route+'/groups',guarded((req,res,c)=>res.json({manufacturerEffective:c.manufacturerEffective,studioEffective:c.studioEffective,groups:[...c.byGroup.values()].map(xs=>({kind:xs[0].kind,range:xs[0].range,count:xs.length,energy:[...new Set(xs.map(x=>x.energy))],sections:sectionEvidence(xs)}))})));
  app.get(route+'/group',guarded((req,res,c,today)=>{
   if(!kinds.has(req.query.kind)||!small(req.query.range,94))return res.status(400).json({error:'Collection non reconnue.'});
   const group=c.byGroup.get(req.query.kind+'|'+req.query.range);
@@ -252,7 +256,11 @@ function install(app,{requireAuth,requireAdmin,pgPool,dataDir,production,getTerm
   if(!sku(req.query.reference))return res.status(400).json({error:'Référence invalide.'});
   const p=c.byRef.get(req.query.reference);
   if(!p||!active(c,p,today))return res.status(404).json({error:'Tarif de la référence non validé.'});
-  return res.json(sales(c,p,today));
+  const raw=req.query.options;
+  if(raw!==undefined&&(typeof raw!=='string'||raw.length>80||!raw))return res.status(400).json({error:'Options IRSAP non valides.'});
+  const chosen=accessories.choose(c,p,raw===undefined?[]:raw.split(','));
+  if(!chosen)return res.status(400).json({error:'Option IRSAP incompatible avec cette référence.'});
+  return res.json({...sales(c,p,today),...(chosen.length?{accessories:chosen}:{})});
  }));
  app.post(route+'/purchase',requireAdmin,guarded((req,res,c,today)=>{
   const sums=adminCosts(c,req.body?.items,today,getTerms());
