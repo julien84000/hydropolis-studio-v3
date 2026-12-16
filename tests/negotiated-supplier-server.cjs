@@ -107,3 +107,9 @@ for(const edits of [{workbookRow:999}, {finishCode:"XX"},{collection:"Test"},{cu
  assert.ok([...cieloClasses([{...auditedRow,...edits,designation:"solid surface bathtub"}],"2025 / n°33").values()].every(x=>x===null));
 }
 assert.equal(cieloClasses([auditedRow,{...auditedRow,workbookRow:999}],"2025 / n°33").get("CIBELEL BI|arcadia"),null);
+
+// V186 Arcadia: the two parent models are verified Solid Surface for
+// each printed finish; their required separate waste never inherits it.
+const arcadia=["DABAT","FEBAT"].flatMap(ref=>["BI","AN","BR","AG","AV","BA","CM","LN","LV","PM"].map(finish=>item("Ceramica Cielo",{reference:ref+" "+finish,collection:"Arcadia"})));
+const waste=item("Ceramica Cielo",{reference:"SHCOMEC",collection:"Ricambi e accessori"});
+assert.deepEqual(estimate([...arcadia,waste],cieloRule,categories,cielo).rows.map(r=>r.unitCents??r.status),[...Array(20).fill(7756),"pending"]);
