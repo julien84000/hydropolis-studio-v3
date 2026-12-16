@@ -24,6 +24,7 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright@1.55.0
       - run: echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
       - run: node tests/cielo-33-review.cjs
+      - run: node tests/cielo-standalone-card-tariffs.cjs
       - run: node tests/compare-public-prices.cjs
       - run: node tests/sira-t008-stage.cjs
       - run: node tests/sira-t008-live.cjs
