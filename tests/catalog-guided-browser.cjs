@@ -84,6 +84,22 @@ let browser;
   await input.fill('vasque bleue');await input.press('Enter');
   await p.waitForFunction(()=>guidedLastRows?.some(row=>row.guidedScopedMaker==='Ceramica Cielo'&&/^SHCOLAR60\b/.test(row.reference)&&/oltremare/i.test(row.finish)));
   assert.match(await p.locator('[data-guided-clear=bathColor]').innerText(),/Bleu/);
+  const bathAudit=await p.evaluate(()=>{
+   const api=window.HydroCatalogGuidedBath, q=api.parse('vasque bleue').filters;
+   const bad=[
+    {reference:'4808STCBLUA1',category:'Lavabo',designation:'Batteria lavabo bocca SMALL Wash basin mixer without waste SMALL',finish:'Blue'},
+    {reference:'4807EXTBLUA1',category:'Lavabo',designation:'Parte esterna batteria lavabo a parete senza scarico',finish:'Blue'},
+    {reference:'4801/5BLU',category:'Lavabo',designation:'Piastra per batteria lavabo / bidet flush plate',finish:'Blue'}
+   ];
+   return {bad:bad.filter(r=>api.matches({...r,manufacturer:'Nicolazzi'},q)),badRows:guidedLastRows.filter(row=>row.manufacturer==='Nicolazzi'||/\b(?:mixer|mitigeur|batteria|flush plate)\b/i.test(row.designation))};
+  });
+  assert.deepEqual(bathAudit,{bad:[],badRows:[]});
+  const blueCard=p.locator('#results [data-reference^="SHCOLAR60"]').filter({hasText:/Oltremare/i}).first();
+  const shown=await blueCard.count();
+  if(shown){
+   assert.equal(await blueCard.locator('.catalog-thumb img').count(),0);
+   assert.match(await blueCard.locator('.photo-missing').innerText(),/finition non vérifiée/);
+  }
   await input.fill('Mitigeur de Jean Dupont 15 rue du Moulin');await input.press('Enter');
   assert.match(await p.locator('#resultCount').innerText(),/préciser/);
   assert.equal(fallback,1);
