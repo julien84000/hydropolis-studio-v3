@@ -169,7 +169,7 @@ const pub=path.resolve(__dirname,'../public');
  const floorLabels=await page.locator('.cielo-finish').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('aria-label')));
  assert.ok(floorLabels.every(label=>/ · ITFREECN?(?: |$)/.test(label)),floorLabels.join('\n'));
  await page.getByRole('button',{name:'OLTREMARE · ITFREEC OL',exact:true}).click();
- assert.match(await page.locator('.cielo-selected-price').innerText(),/ITFREEC OL.*5.?162,00.*HT/);
+ assert.match(await page.locator('.cielo-selected-price').innerText(),/ITFREEC · OL · OLTREMARE · 5.?162,00.*HT/);
  await page.getByRole('button',{name:'Fermer',exact:true}).click();
  await page.locator('#open').click();
  await page.getByRole('searchbox',{name:'Rechercher chez Cielo',exact:true}).fill('ITFREEP');
