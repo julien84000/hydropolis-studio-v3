@@ -57,8 +57,7 @@ const examples=cieloClasses([
  {reference:"B",collection:"Test",customsCode:"94036090",designation:"frame and plywood cladding",pricingStatus:"public-source"},
  {reference:"C",collection:"Test",customsCode:"39221000",designation:"solid surface bathtub",pricingStatus:"public-source"}
 ]);
-assert.deepEqual([...examples.values()],[null,null,"solid-surface"]);
-assert.equal(estimate([item("Ceramica Cielo",{reference:"C",collection:"Test",catalogUnitCents:10000})],cieloRule,categories,examples).rows[0].unitCents,7756);
+assert.deepEqual([...examples.values()],[null,null,null]);
 assert.equal(cielo.get("CABATBZ BR|i catini"),"solid-surface");
 assert.equal(cielo.get("SWM10|siwa"),"solid-surface");
 assert.notEqual(cielo.get("LGBAT|le giare"),"solid-surface");
@@ -86,3 +85,31 @@ assert.equal(estimate([item("Ceramica Cielo",{reference:"CABATBZ BR",collection:
   console.log("Conditions privées : validation, priorité des catégories, refus membre/anonyme et aucun cache.");
  }finally{srv.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});
+
+assert.equal([...cielo.values()].filter(x=>x==="solid-surface").length,132);
+assert.equal(cielo.get("CIBELEL BI|arcadia"),"solid-surface");
+assert.equal(cielo.get("CABAT AV|i catini"),"solid-surface");
+assert.equal(cielo.get("ACBI|accessori"),"solid-surface");
+assert.equal(cielo.get("ACDI BZ|accessori"),null);
+const sampleSolidRow=item("Ceramica Cielo",{reference:"CIBELEL BI",collection:"Arcadia",category:"WC"});
+const unknownSolidFinish=item("Ceramica Cielo",{reference:"CIBELEL XX",collection:"Arcadia",category:"Solid Surface"});
+const ceramicRow=item("Ceramica Cielo",{reference:"THLAT",collection:"Theo"});
+const furnitureRow=item("Ceramica Cielo",{reference:"TIMOCC TL",collection:"Arcadia"});
+const supplierRules=(classes)=>readTerms(JSON.stringify({...config,suppliers:{"Ceramica Cielo":{type:"category",classes}}}));
+const estimateCases=(rules)=>estimate([sampleSolidRow,unknownSolidFinish,ceramicRow,furnitureRow],rules,categories,cielo).rows.map(r=>r.unitCents??r.status);
+assert.deepEqual(estimateCases(cieloRule),[7756,"pending",6689,8878]);
+assert.deepEqual(estimateCases(supplierRules({furniture:112200,ceramic:331100})),["pending","pending",6689,8878]);
+assert.equal(supplierRules({furniture:112200,ceramic:331100,"solid-surface":"224400"}),null);
+const auditedRow={reference:"CIBELEL",finishCode:"BI",collection:"Arcadia",workbookRow:423,customsCode:"39229000",pricingStatus:"public-source"};
+assert.equal(cieloClasses([auditedRow],"2025 / n°33").get("CIBELEL BI|arcadia"),"solid-surface");
+assert.equal(cieloClasses([auditedRow],"2027").get("CIBELEL BI|arcadia"),null);
+for(const edits of [{workbookRow:999}, {finishCode:"XX"},{collection:"Test"},{customsCode:"39221999"}]){
+ assert.ok([...cieloClasses([{...auditedRow,...edits,designation:"solid surface bathtub"}],"2025 / n°33").values()].every(x=>x===null));
+}
+assert.equal(cieloClasses([auditedRow,{...auditedRow,workbookRow:999}],"2025 / n°33").get("CIBELEL BI|arcadia"),null);
+
+// V186 Arcadia: the two parent models are verified Solid Surface for
+// each printed finish; their required separate waste never inherits it.
+const arcadia=["DABAT","FEBAT"].flatMap(ref=>["BI","AN","BR","AG","AV","BA","CM","LN","LV","PM"].map(finish=>item("Ceramica Cielo",{reference:ref+" "+finish,collection:"Arcadia"})));
+const waste=item("Ceramica Cielo",{reference:"SHCOMEC",collection:"Ricambi e accessori"});
+assert.deepEqual(estimate([...arcadia,waste],cieloRule,categories,cielo).rows.map(r=>r.unitCents??r.status),[...Array(20).fill(7756),"pending"]);
