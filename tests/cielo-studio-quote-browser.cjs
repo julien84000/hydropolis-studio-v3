@@ -12,6 +12,10 @@ const pub=path.resolve(__dirname,'../public');
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
  try{
  for(const width of [1440,390]){
+ const officialIndex=JSON.parse(fs.readFileSync(path.join(pub,'cielo-official-configurator-catalogue.json'),'utf8'));
+ const modelIds=new Set(officialIndex.collections.flatMap(g=>g[3].map(p=>p[0])));
+ const familyIds=new Set(officialIndex.types.flatMap(f=>f[3]));
+ assert.equal(modelIds.size,752);assert.deepEqual([...familyIds].sort(),[...modelIds].sort());
  const page=await browser.newPage({viewport:{width,height:900}});page.setDefaultTimeout(7500);
  await page.route('**/*',r=>{
   const u=new URL(r.request().url()), name=u.pathname.split('/').pop();
