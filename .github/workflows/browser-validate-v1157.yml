@@ -25,6 +25,7 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: node tests/cielo-wc-accessoires.cjs
+      - run: node --test tests/catalog-guided.test.cjs tests/catalog-guided-tiles.test.cjs tests/catalog-interpret.test.cjs
       - name: Save Hidrobox PDF parity audit
         if: always()
         uses: actions/upload-artifact@v4
@@ -37,4 +38,5 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright@1.55.0
       - run: npx playwright install --with-deps chromium
       - run: node tests/cielo-studio-quote-browser.cjs
+      - run: node tests/catalog-guided-browser.cjs
       - run: npm run test:browser
