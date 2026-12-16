@@ -18,7 +18,7 @@ const pub=path.resolve(__dirname,'../public');
   if(u.host==='studio.test'&&name.startsWith('cielo-')&&fs.existsSync(path.join(pub,name))){
    return r.fulfill({contentType:name.endsWith('.gz')?'application/gzip':'application/json',body:fs.readFileSync(path.join(pub,name))});
   }
-  if(u.host==='configuratore.ceramicacielo.it')return r.fulfill({contentType:'text/html',body:'<h1>Aperçu Cielo témoin</h1>'});
+  if(u.host==='configuratore.ceramicacielo.it')return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><meta charset="utf-8"><h1>Cielo test preview</h1>'});
   if(u.host==='studio.test')return r.fulfill({contentType:'text/html',body:'<button id="open">Cielo</button>'});
   return r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="#ddd"/></svg>'});
  });
@@ -52,7 +52,7 @@ const pub=path.resolve(__dirname,'../public');
  const preview=page.locator('.cielo-manufacturer-preview').first();
  assert.equal(await preview.locator('iframe').count(),0);
  await preview.locator('summary').click();
- await preview.frameLocator('iframe').getByRole('heading',{name:'Aperçu Cielo témoin'}).waitFor();
+ await preview.frameLocator('iframe').getByRole('heading',{name:'Cielo test preview'}).waitFor();
  assert.equal(await preview.locator('iframe').getAttribute('referrerpolicy'),'no-referrer');
  assert.equal(await preview.locator('a').getAttribute('target'),'_blank');
  await preview.locator('summary').click();
