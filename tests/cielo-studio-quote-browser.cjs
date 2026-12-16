@@ -140,8 +140,6 @@ const pub=path.resolve(__dirname,'../public');
  assert.equal(seat.image,'');
  assert.equal(await page.evaluate(()=>window.lastCommitSize),2);
  assert.ok(await page.evaluate(()=>!JSON.parse(localStorage.getItem('test-project')).selected.some(x=>x.reference==='508')));
- await page.close();
- }
  await page.locator('#open').click();
  await page.getByRole('searchbox',{name:'Rechercher chez Cielo',exact:true}).fill('ITFREEP');
  await page.locator('.cielo-card').filter({hasText:'Lavabo rond sur pied Itaca'}).click();
@@ -156,6 +154,8 @@ const pub=path.resolve(__dirname,'../public');
  await page.getByRole('button',{name:'Ajouter ITFREEC OL au devis',exact:true}).click();
  await page.locator('#cielo-configurator').waitFor({state:'detached'});
  assert.match(await page.evaluate(()=>JSON.parse(localStorage.getItem('test-project')).selected.at(-1).designation),/sortie sol/);
+ await page.close();
+ }
  console.log('Cielo : tarif compressé, ajout 725 € HT, finition LN, image modèle et fiche conservés sur projet test.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});
