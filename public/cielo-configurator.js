@@ -241,6 +241,9 @@
    original.finishCode==='PM'&&duplicate.finish==='POMICE'&&original.finish===duplicate.finish&&
    duplicate.ean==='8052462088258'&&original.ean===duplicate.ean&&original.publicPriceCents===duplicate.publicPriceCents;
   return book.rows.flatMap(r=>{
+   // Conflicting paired Talpa/Talco prices in Excel vs printed tariff p. 555.
+   if(r.reference==='SMBSP'&&((r.workbookRow===7383&&r.finishCode==='TP')||(r.workbookRow===7384&&r.finishCode==='TL')))
+    return [{...r,pricingStatus:'needs-review'}];
    if(samePomice&&r===duplicate)return [];
    // Correct only the rows confirmed by Itaca and I Catini palettes n°33.
    const paletteFix=paletteCorrections.get(r.workbookRow);
@@ -283,6 +286,64 @@
   115:'Monobloc : la cuvette SMVAS et le réservoir SMCM sont tarifés séparément. Le montage monobloc est chiffré uniquement en blanc brillant. Abattant vendu séparément.',
   116:'Monobloc Mini : la cuvette SMVMR et le réservoir SMCMC sont tarifés séparément. Pour les assortir, choisissez la même finition sur les deux composants. Abattant vendu séparément.'
  };
+ // Exact native page → tariff model, checked against each named manufacturer sheet and n°33.
+ const bidetCards={
+  229:['Era','ERBI',10,'Bidet à poser Era',false,true],230:['Era','ERBS',9,'Bidet suspendu Era',false,true],
+  275:['Mare','MRBI',10,'Bidet à poser Mare'],277:['Mare','MRBS',9,'Bidet suspendu Mare'],
+  16:['Le Giare','LGBIREV',10,'Bidet à poser Le Giare Reverse'],18:['Le Giare','LGBSREV',9,'Bidet suspendu Le Giare Reverse'],
+  387:['Smile Pro','SMBIP',10,'Bidet à poser Smile Pro',true],393:['Smile Pro','SMBIRP',10,'Bidet à poser Smile Pro Mini',true],
+  385:['Smile Pro','SMBSP',9,'Bidet suspendu Smile Pro',true],390:['Smile Pro','SMBSRP',9,'Bidet suspendu Smile Pro Mini',true],
+  111:['Smile','SMBID',10,'Bidet à poser Smile'],106:['Smile','SMBSNW',9,'Bidet suspendu Smile New'],
+  397:['Enjoy Pro','EJBIP',10,'Bidet à poser Enjoy Pro',true],395:['Enjoy Pro','EJBSP',9,'Bidet suspendu Enjoy Pro',true],
+  399:['Enjoy Pro','EJBSRP',9,'Bidet suspendu Enjoy Pro Mini',true],53:['Enjoy','EJBS',9,'Bidet suspendu Enjoy'],
+  363:['Otis','OTBS',9,'Bidet suspendu Otis',true],261:['I Catini','CABS',9,'Bidet suspendu Catino'],
+  309:['I Catini','CABS',9,'Bidet suspendu Catino']
+ };
+ const bidetDrainRequired=reference=>/^(?:ERBI|ERBS)(?: |$)/.test(clean(reference).toUpperCase());
+ function matchBidetModels(api,edition){
+  if(edition!=='2025 / n°33')return;
+  for(const p of api.rows){
+   const evidence=bidetCards[p.id];if(!evidence||pid(p.url)!==p.id)continue;
+   const [collection,reference,type,label,black,requiresDrain]=evidence;
+   if(!p.typeIds.includes(type))continue;
+   const technicalSheet='https://img.ceramicacielo.it/prodotti-pdf/'+reference+'.pdf';
+   p.searchAlias=p.label;p.label=label;p.refs=black?[reference,reference+'N']:[reference];
+   p.tariffCollection=collection;p.docs=[...new Set([technicalSheet,...p.docs])];
+   p.bidetEvidence={reference,technicalSheet,wallHung:type===9,requiresDrain:!!requiresDrain};
+  }
+ }
+ const authorizedBidetOptions=new WeakMap();
+ const bidetDrainTypes=[['PIL01','Chrome'],['PIL01NM','Noir mat'],['PIL01CM','Cemento'],['PIL01BR','Bronze']];
+ function bidetOptions(product,row,prices){
+  const evidence=product?.bidetEvidence;
+  if(!evidence||!product.tariffs.includes(row)||row.pricingStatus!=='public-source')return null;
+  const finish=clean(row.finish).toUpperCase(),finishCode=clean(row.finishCode);
+  const drains=bidetDrainTypes.flatMap(([kind,label])=>{
+   const white=finish==='GLOSS WHITE',black=finish==='GLOSS BLACK';
+   const exactReference=white?kind+'B':black?kind+'N':kind;
+   const exactFinishCode=white||black?'':finishCode;
+   const matches=(prices.get(exactReference+'|ricambi e accessori')||[]).filter(r=>
+    clean(r.finish).toUpperCase()===finish&&clean(r.finishCode)===exactFinishCode&&
+    r.pricingStatus==='public-source'&&Number.isSafeInteger(r.publicPriceCents)&&r.publicPriceCents>0);
+   if(matches.length!==1)return [];
+   const r=matches[0];
+   return [Object.freeze({manufacturer:'Ceramica Cielo',reference:[r.reference,r.finishCode].map(clean).filter(Boolean).join(' '),
+    collection:r.collection,category:'Bonde',productType:'Bonde de bidet',designation:'Bonde clic-clac avec clapet assorti · '+label,
+    finish:clean(r.finish),quantity:1,pricingUnit:'piece',price:r.publicPriceCents/100,totalPrice:r.publicPriceCents/100,
+    pricingStatus:'verified',configuratorType:'cielo-2025',image:'',images:[],imageSource:'',imageFinishMatch:'missing'})];
+  });
+  const choice=Object.freeze({requiresDrain:evidence.requiresDrain,drains:Object.freeze(drains)});
+  authorizedBidetOptions.set(choice,row);return choice;
+ }
+ const authorizedBidetCompositions=new WeakSet();
+ function withBidetDrain(picked,choice,drain){
+  const source=authorizedBidetOptions.get(choice);
+  if(!source||!picked||!choice.drains.includes(drain)||picked.category!=='Bidet'||
+    picked.reference!==[source.reference,source.finishCode].map(clean).filter(Boolean).join(' ')||
+    picked.price!==source.publicPriceCents/100||picked.totalPrice!==picked.price||picked.quantity!==1)return null;
+  const p=Object.freeze({...picked,cieloComponents:Object.freeze([drain])});authorizedBidetCompositions.add(p);return p;
+ }
+ function isVerifiedBidetComposition(p){return !!p&&authorizedBidetCompositions.has(p);}
  function matchWcModels(api){
   const legacy=api.rows.find(x=>x.id==='308'&&x.typeIds.includes(9)),catino=api.rows.find(x=>x.id==='260'&&x.typeIds.includes(9));
   if(legacy&&catino){catino.collectionIds=[...new Set([...catino.collectionIds,...legacy.collectionIds])];api.rows=api.rows.filter(x=>x!==legacy);}
@@ -414,12 +475,29 @@
    }
   }
  }
+ const lucMirrorVariants={
+  '314':{label:'Miroir Luc carré, 40 × 40 cm',sheet:'SPLUQLDX-SPLUQLSX',refs:{SPLUQLDX:['droite','20230403-6500-luc-quadrato-2.webp'],SPLUQLSX:['gauche','20230403-6501-luc-quadrato.webp']}},
+  '315':{label:'Miroir Luc rectangulaire, 40 × 110 cm',sheet:'SPLURLDX_SPLURLSX',refs:{SPLURLDX:['droite','20230403-6505-luc-rettangolare.webp'],SPLURLSX:['gauche','20230403-6506-luc-rettangolare-2.webp']}}
+ };
+ const lucSheet=rule=>'https://img.ceramicacielo.it/prodotti-pdf/'+rule.sheet+'.pdf';
+ function lucSelection(product,row){
+  const rule=lucMirrorVariants[product.id],variant=rule?.refs[row.reference];
+  if(!variant||pid(product.url)!==product.id||norm(row.collection)!=='arcadia'||row.finishCode)return null;
+  return {designation:rule.label+' · éclairage à '+variant[0],side:variant[0],image:'https://img.ceramicacielo.it/prodotti/'+variant[1],sheet:lucSheet(rule)};
+ }
  function joinPrices(api,book,modelPhotos=[]){
   const photos=new Map(modelPhotos.filter(r=>r.match==='model-only'&&cataloguePhotoPath(r.image)&&Number.isInteger(r.pdfPage)&&r.pdfPage>0)
     .map(r=>[clean(r.reference)+'|'+norm(r.collection),r]));
 
   matchWcModels(api);
+  matchBidetModels(api,book?.edition);
   matchReviewedStandaloneCards(api,book?.edition);
+  if(book?.edition==='2025 / n°33')for(const p of api.rows){
+   const rule=lucMirrorVariants[p.id];
+   if(!rule||pid(p.url)!==p.id||!p.typeIds.includes(22))continue;
+   p.refs=Object.keys(rule.refs);p.tariffCollection='Arcadia';p.label=rule.label;
+   p.docs=[...new Set([...p.docs,lucSheet(rule)])];
+  }
   matchBathAssemblyCards(api);
   const roundItaca=api.rows.find(p=>p.id==='345'&&p.refs.includes('ITFREEP')&&p.refs.includes('ITFREEC'));
   if(roundItaca){roundItaca.tariffCollection='Itaca';roundItaca.label='Lavabo rond sur pied Itaca';}
@@ -491,13 +569,14 @@
     row.pricingStatus!=='public-source'||!(verifiedAddRefs===true||verifiedAddRefs.includes(clean(row.reference)+'|'+norm(row.collection)))||!Number.isSafeInteger(row.publicPriceCents)||row.publicPriceCents<=0)return null;
   const code=[row.reference,row.finishCode].map(clean).filter(Boolean).join(' ');
   if(!code||product.tariffs.filter(x=>clean(x.reference)===clean(row.reference)&&clean(x.finishCode)===clean(row.finishCode)).length!==1)return null;
-  const img=official(product.image,'image')||cataloguePhotoPath(product.image);
-  const pdf=(product.docs||[]).map(u=>exactDoc(u,row.reference)).find(Boolean);
+  const luc=lucSelection(product,row);
+  const img=official(luc?.image||product.image,'image')||cataloguePhotoPath(product.image);
+  const pdf=luc?.sheet||product.bidetEvidence?.technicalSheet||(product.docs||[]).map(u=>exactDoc(u,row.reference)).find(Boolean);
   const typeGroups=groups.filter(g=>g[1].some(([id])=>product.typeIds?.includes(id))).map(g=>g[0]);
-  const category=typeGroups.includes('Vasques')?'Lavabo':typeGroups.includes('WC et bidets')?'WC':product.typeIds?.includes(17)?'Receveur de douche':product.typeIds?.includes(8)?'Baignoire':typeGroups[0]||'Article';
-  return {manufacturer:'Ceramica Cielo',reference:code,collection:clean(row.collection),category,productType:typeGroups[0]||'Article',designation:[itacaRoundDrain(row)?'Lavabo rond sur pied Itaca, sortie '+itacaRoundDrain(row):clean(row.designation)||product.label,clean(row.finish)].filter(Boolean).join(' · '),
+  const category=product.bidetEvidence?'Bidet':typeGroups.includes('Vasques')?'Lavabo':typeGroups.includes('WC et bidets')?'WC':product.typeIds?.includes(17)?'Receveur de douche':product.typeIds?.includes(8)?'Baignoire':typeGroups[0]||'Article';
+  return {manufacturer:'Ceramica Cielo',reference:code,collection:clean(row.collection),category,productType:product.bidetEvidence?'Bidet':typeGroups[0]||'Article',designation:[luc?.designation||(product.bidetEvidence?product.label:itacaRoundDrain(row)?'Lavabo rond sur pied Itaca, sortie '+itacaRoundDrain(row):clean(row.designation)||product.label),clean(row.finish)].filter(Boolean).join(' · '),
     finish:clean(row.finish),quantity:1,pricingUnit:'piece',price:row.publicPriceCents/100,totalPrice:row.publicPriceCents/100,pricingStatus:'verified',configuratorType:'cielo-2025',
-    manufacturerUrl:official(product.url),imageSource:img?'Photo fabricant du modèle · finition illustrative':'',image:img,images:img?[img]:[],imageFinishMatch:img?'model-only':'missing',
+    manufacturerUrl:official(product.url),imageSource:luc?'Photo fabricant de la version sélectionnée':img?'Photo fabricant du modèle · finition illustrative':'',image:img,images:img?[img]:[],imageFinishMatch:luc&&img?'exact':img?'model-only':'missing',
     ...(pdf?{technicalSheetUrl:pdf,technicalSheetLabel:'Fiche technique fabricant du modèle'}:{})};
  }
  const itacaPedestalSheet='https://img.ceramicacielo.it/prodotti-pdf/ITLAO-ITCOLC-ITCOLP.pdf';
@@ -615,6 +694,33 @@
    details.append(add);
   }
   drain.onchange=overflow.onchange=render;render();
+ }
+ function renderBidetSelection(selection,detailStatus,picked,bidet,options,buttons,close){
+  const controls=el('div','','cielo-wc-options');selection.append(controls);
+  const label=el('label',bidet.requiresDrain?'Bonde assortie (obligatoire) ':'Bonde assortie (facultative au devis) ');
+  const chooser=el('select');chooser.setAttribute('aria-label','Bonde assortie');
+  chooser.add(new Option(bidet.requiresDrain?'Choisir une bonde':'Sans bonde',''));
+  for(const [i,row] of bidet.drains.entries())chooser.add(new Option(row.reference+' · '+row.designation+' · '+eur(Math.round(row.price*100))+' HT',String(i)));
+  if(!bidet.drains.length){chooser.disabled=true;controls.append(el('p','Aucune bonde assortie avec un prix vérifié pour cette finition.'));}
+  label.append(chooser);controls.append(label);
+  const total=el('p','','cielo-wc-total');total.setAttribute('aria-live','polite');controls.append(total);
+  const add=el('button','Ajouter '+picked.reference+' au devis','cielo-add');add.type='button';
+  const chosen=()=>chooser.value===''?null:bidet.drains[Number(chooser.value)];
+  function update(){
+   const drain=chosen();add.disabled=bidet.requiresDrain&&!drain;
+   total.textContent=drain?'Total bidet + bonde : '+eur(Math.round(picked.price*100)+Math.round(drain.price*100))+' HT':'';
+   add.textContent=drain?'Ajouter bidet et bonde au devis':'Ajouter '+picked.reference+' au devis';
+  }
+  chooser.onchange=update;update();
+  add.onclick=async()=>{
+   const drain=chosen();
+   const payload=drain?withBidetDrain(picked,bidet,drain):bidet.requiresDrain?null:picked;
+   if(!payload)return;
+   add.disabled=true;chooser.disabled=true;buttons.forEach(b=>b.disabled=true);
+   try{if(!await options.onAdd(payload))throw Error('Article non ajouté.');close();}
+   catch(e){detailStatus.textContent=e?.message||'Article non ajouté.';chooser.disabled=!bidet.drains.length;buttons.forEach(b=>b.disabled=false);update();}
+  };
+  selection.append(add);
  }
  // Manufacturer sheets DABAT / FEBAT state SHCOMEC is required, not included.
  // Product page, manufacturer configurator and tariff reference are separate IDs.
@@ -745,13 +851,18 @@
      if(product.officialImage){const fig=el('figure');fig.append(modelThumbnail(product));gallery.append(fig);}
      else for(const p of pictures){const fig=el('figure');fig.append(visual(p.url,p.caption||product.label));if(p.caption)fig.append(el('figcaption',p.caption));gallery.append(fig);}
      body.append(gallery);
-     if(product.officialImage||product.image||product.gallery.length)body.append(el('small','Visuel du modèle · finition illustrative.','cielo-photo-note'));
+     const photoNote=el('small','Visuel du modèle · finition illustrative.','cielo-photo-note');
+     if(product.officialImage||product.image||product.gallery.length)body.append(photoNote);
      const details=el('details','','cielo-technical'),technicalLabel=el('summary','Détails techniques');
      const external=product.officialConfigId?publicProductPreviewUrl(product.officialConfigId):official(product.url)||manufacturerPreviewUrl(product.url);
      let own;if(external){own=el('a','Voir chez Cielo ↗','cielo-official-action');own.href=external;own.target='_blank';own.rel='noopener noreferrer';}
      for(const u of product.docs){const doc=link(u,'Fiche technique · '+new URL(u).pathname.split('/').pop().replace(/\.pdf$/i,''),'pdf');if(doc)details.append(doc);}
      if(details.childElementCount)details.prepend(technicalLabel);
      if(product.wcNote)body.append(el('p',product.wcNote,'cielo-finish-note'));
+     if(product.bidetEvidence){
+      const fix=product.bidetEvidence.wallHung?'Fixations du bidet incluses. Étriers muraux 508 et protection PAA non ajoutés automatiquement.':'Fixation au sol 52L non ajoutée automatiquement : à confirmer selon la pose.';
+      body.append(el('p',fix+' '+(product.bidetEvidence.requiresDrain?'Bonde obligatoire à sélectionner.':'Bonde et robinetterie non compris.'),'cielo-finish-note'));
+     }
      if(bathAssemblyModel(product)){
       renderBathAssembly(body,product,book,options,()=>d.close());
       if(details.childElementCount)body.append(details);if(own)body.append(own);
@@ -771,8 +882,16 @@
        summary.textContent=[row.reference,row.finishCode,row.finish,
          row.pricingStatus==='needs-review'?'Combinaison à vérifier':eur(row.publicPriceCents)+(options.priceBasis==='HT'?' HT':'')].filter(Boolean).join(' · ');
        selection.replaceChildren(summary);
+       const luc=lucSelection(product,row);
+       if(luc){
+        gallery.replaceChildren(visual(luc.image,luc.designation));
+        photoNote.textContent='Photo fabricant · éclairage à '+luc.side+'.';
+        summary.textContent=luc.designation+' · '+row.reference+' · '+eur(row.publicPriceCents)+(options.priceBasis==='HT'?' HT':'');
+       }
        const picked=quoteSelection(product,row,options);
        if(picked){
+        const bidet=bidetOptions(product,row,prices);
+        if(bidet){renderBidetSelection(selection,detailStatus,picked,bidet,options,buttons,()=>d.close());return;}
         const accessory=wcOptions(product,row,prices),add=el('button','Ajouter '+picked.reference+' au devis','cielo-add');
         const total=el('p','','cielo-wc-total');
         total.setAttribute('aria-live','polite');add.type='button';
@@ -832,6 +951,16 @@
         else{picker.replaceChildren();selection.replaceChildren(summary);summary.textContent='Choisissez d’abord la sortie d’évacuation.';}
        };
        summary.textContent='Choisissez d’abord la sortie d’évacuation.';
+      }else if(product.tariffs.some(r=>lucSelection(product,r))){
+       const choices=el('div','','cielo-finish-grid'),field=el('fieldset','','cielo-finish-group');
+       field.append(el('legend','Côté de l’éclairage'),choices);picker.append(field);
+       summary.textContent='Choisissez le côté de l’éclairage pour afficher la référence et le prix.';
+       for(const row of product.tariffs){
+        const luc=lucSelection(product,row);if(!luc)continue;
+        const btn=el('button','Éclairage à '+luc.side,'cielo-finish');btn.type='button';
+        btn.setAttribute('aria-pressed','false');btn.onclick=()=>select(row,btn);
+        buttons.push(btn);choices.append(btn);
+       }
       }else showFinishes(product.tariffs);
       body.append(picker,el('p','Teintes indicatives à l’écran.','cielo-finish-note'));
       body.append(selection,detailStatus);
@@ -875,6 +1004,7 @@
   function card(item,action){const b=el('button','','cielo-card');b.type='button';b.dataset.cieloCard=item.id;b.append(modelThumbnail(item,''),el('strong',item.label));b.onclick=action;return b;}
   function change(m){mode=m;group=product=null;limit=36;refresh();}
   byCollection.onclick=()=>change('collections');byType.onclick=()=>change('types');search.oninput=()=>{limit=36;refresh();};
+  if(options.initialReference)search.value=clean(options.initialReference);
   d.addEventListener('close',()=>d.remove(),{once:true});document.body.append(d);d.showModal();refresh();
   return d;
  }
@@ -914,7 +1044,7 @@
       collection:clean(row.collection),finish:clean(row.finish),category:'Article',productType:'Article',
       manufacturerUrl:official(product.url),technicalSheetUrl:doc,image,imageFinishMatch:image?'model-only':'missing',pricingStatus:'consultation-only'};
      const types=product.typeIds.map(id=>groups.flatMap(g=>g[1]).find(([n])=>n===id)?.[1]).filter(Boolean);
-     return [{...displayed,productType:types.length===1?types[0]:displayed.productType,search:searchNorm([displayed.reference,displayed.designation,displayed.collection,displayed.finish,displayed.category,...types].join(' '))}];
+     return [{...displayed,...(quote&&bidetDrainRequired(quote.reference)?{pricingStatus:'configuration-required'}:{}),productType:types.length===1?types[0]:displayed.productType,search:searchNorm([displayed.reference,displayed.designation,displayed.collection,displayed.finish,displayed.category,...types].join(' '))}];
     })).sort((a,b)=>Number(!!b.image)-Number(!!a.image)||a.collection.localeCompare(b.collection,'fr')||a.reference.localeCompare(b.reference));
    }
   }
@@ -930,11 +1060,11 @@
   const limit=32,page=Math.max(0,Math.min(Number(filters.page)||0,Math.ceil(found.length/limit)-1));
   return {page,limit,total:found.length,facets:Object.fromEntries(browseFields.map(f=>[f,[...facets[f]]])),rows:found.slice(page*limit,(page+1)*limit).map(({search,...row})=>row)};
  }
- async function openStudio({onAdd}={}){
+ async function openStudio({onAdd,initialReference}={}){
   const [data,cards,book,supplemental,modelPhotos]=await loadStudioData();
   // User-confirmed public HT. Reject ambiguous rows and duplicate SKUs in quoteSelection.
   const officialManifest=await fetch('/cielo-official-configurator-catalogue.json',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).catch(()=>null);
-  return open(data,cards,book,supplemental,{priceBasis:'HT',verifiedAddRefs:true,modelPhotos,officialManifest,onAdd});
+  return open(data,cards,book,supplemental,{priceBasis:'HT',verifiedAddRefs:true,modelPhotos,officialManifest,onAdd,initialReference});
  }
- return {open,openStudio,browseCatalogue,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection,finishChip,wcOptions,isVerifiedWcComposition,manufacturerPreviewUrl,officialTariffCard,browseModels,itacaPedestalFinishes,itacaPedestalSelection,isVerifiedItacaPedestalComposition,bathAssemblySelection,isVerifiedCieloComponents};
+ return {open,openStudio,browseCatalogue,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection,finishChip,wcOptions,isVerifiedWcComposition,manufacturerPreviewUrl,officialTariffCard,browseModels,itacaPedestalFinishes,itacaPedestalSelection,isVerifiedItacaPedestalComposition,bathAssemblySelection,isVerifiedCieloComponents,bidetDrainRequired,bidetOptions,withBidetDrain,isVerifiedBidetComposition};
 });
