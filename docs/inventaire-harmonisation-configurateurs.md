@@ -10,11 +10,12 @@ Point de départ : Hydropolis Studio V11.64.182, inventaire des scripts et style
 | Pilote #256 | Cielo, IRSAP | Deux dialogues harmonisés. Retour d’étape explicite, sans fermeture ; sur IRSAP, mode de chauffage conservé en quittant un modèle. |
 | Extension 1 | 41zero42, Florim, CEDIT, Marazzi, Fioranese, WOW Design | Deux moteurs, six entrées ; styles des cartes, champs et états actifs. Galerie, recadrage des images et contrôles inchangés. |
 | Extension 1 | TDA, Samo | Habillage du conteneur partagé et contrastes des états. Pictogrammes, mesures, compatibilités et conditions commerciales inchangés. |
-| À vérifier : parois | Vismaravetro, Radaway | Parcours autonomes avec atlas, étapes et aides ; tester tous les écrans et le retour, sans écrasement des pictos. |
-| À vérifier : robinetterie | Alpi, Amphora, Coalbrook, Dornbracht, Hotbath, Lefroy Brooks, Treemme | Vérifier modèle, finitions, corps/options, fiches, états actifs. Lefroy : coordonner avec son entrée familles et ses références Europe. |
-| À vérifier : sanitaires / généralistes | Catalano, Clou, Galassia, Sanycces, Sbordoni | Sbordoni a deux parcours. Sanycces a plusieurs branches (robinetterie, options baignoires/vasques). Vérifier que chacun reçoit l’habillage, pas seulement la première entrée. |
+| À vérifier : parois | Vismaravetro | Parcours autonomes avec atlas, étapes et aides ; tester tous les écrans et le retour, sans écrasement des pictos. |
+| À vérifier : robinetterie | Amphora, Coalbrook, Dornbracht, Lefroy Brooks, Treemme, Zucchetti | Vérifier modèle, finitions, corps/options, fiches, états actifs. Lefroy : coordonner avec son entrée familles et ses références Europe. |
+| À vérifier : sanitaires / généralistes | Catalano, Galassia, Sbordoni | Sbordoni a deux parcours. Vérifier que chacun reçoit l’habillage, pas seulement la première entrée. |
 | À vérifier : baignoires / vasques / meubles | Bette, Hidrobox, Naxani, Recor, Sira | Bette et Hidrobox ont plusieurs galeries et variantes ; Naxani sépare la configuration modulaire ; Sira conserve le visuel réel du pigment. |
 | À vérifier : accessoires | Carrodrain | Moteur générique partagé avec Bette/Hidrobox ; conserver les règles propres aux versions LOW/PRO. |
+| Extension 2 | Alpi, Clou, Hotbath, Radaway, Sanycces | Styles ciblés ; vérifier encore les variantes de parcours, notamment Sanycces et configurateurs Hotbath de secours. |
 | À inventorier via l’app | Entrées issues du catalogue générique / parcours intégrés à app.js et marques sans module dédié | Ne pas confondre fiche produit, configurateur natif et lien vers un configurateur fabricant. Pas d’affirmation de couverture globale sans vérifier les lanceurs effectifs. |
 
 ## Règles des lots suivants
@@ -28,3 +29,9 @@ Point de départ : Hydropolis Studio V11.64.182, inventaire des scripts et style
 ## Extension 1 : vérification minimale
 
 Ouverture Chromium par les fonctions réelles du catalogue pour les huit entrées listées ci-dessus, sous 390 et 1200 px (16/16). La feuille est injectée après chargement ; les contrôles (ordre, libellé, état), les éléments et adresses d’images, ainsi que l’ajustement des visuels présents sont comparés avant/après. Le format testé, l’ouverture et le fond harmonisé sont vérifiés. Les sources de catalogue publiques utilisées en test sont des fixtures locales, les images écran ne sont pas un contrôle de disponibilité fournisseur. Pas de modification d’un parcours en production ni validation globale de tous ses cas.
+ 
+## Note de repérage
+
+Nicolazzi ne dispose pas du lanceur ManufacturerGuide dans la base V182 : vérifier le parcours de sélection propre à la fiche et ses finitions/poignées avant de choisir un sélecteur. Resigres a des parcours intégrés à app.js (receveurs, vasques et meubles), à inventorier et tester séparément.
+
+Extension 2 : cinq entrées ouvertes en Chromium (390 et 1200 px, 10/10) à partir des fonctions réelles du catalogue avec données publiques locales et lignes d’essai. Ordre, textes et états des contrôles et les médias déjà affichés comparés avant/après. Aucun changement de logique. Photos fournisseurs non chargées depuis le réseau pendant ces tests.
