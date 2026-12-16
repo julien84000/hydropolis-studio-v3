@@ -1,0 +1,44 @@
+/* Sbordoni basins and WCs; shared Bette/Carrodrain/Hidrobox matrix shell.
+   Does not affect Recor or the standalone Hidrobox wizard. */
+:is(#sbordoniConfigurator,#sbordoniWCConfigurator,#brandConfigurator) {
+  --studio-conf-ink: #212420;
+  --studio-conf-surface: #f8f8f6;
+  --studio-conf-paper: #fff;
+  --studio-conf-line: #b7bab1;
+  --studio-conf-media: #eeeee9;
+  --studio-conf-active: #282d28;
+  --studio-conf-focus: #46624e;
+  background:#111112bf;
+}
+:is(#sbordoniConfigurator,#sbordoniWCConfigurator,#brandConfigurator) .recor-configurator {
+  box-sizing:border-box;
+  background:var(--studio-conf-surface);
+  color:var(--studio-conf-ink);
+  border-radius:14px;
+  box-shadow:0 30px 90px #0005;
+}
+:is(#sbordoniConfigurator,#sbordoniWCConfigurator,#brandConfigurator) :is(.recor-config-head,.bette-config-header) {
+  border-color:var(--studio-conf-line);
+}
+:is(#sbordoniConfigurator,#sbordoniWCConfigurator,#brandConfigurator) :is(button,input,select,a,summary):focus-visible {
+  outline:3px solid var(--studio-conf-focus);
+  outline-offset:3px;
+  box-shadow:0 0 0 2px var(--studio-conf-paper);
+}
+:is(#sbordoniConfigurator,#sbordoniWCConfigurator,#brandConfigurator)
+  :is(.recor-choice,.bette-category-card,.carrodrain-family-card,.carrodrain-model-card) {
+  background:var(--studio-conf-paper);
+  border-color:var(--studio-conf-line);
+  border-radius:10px;
+}
+:is(#sbordoniConfigurator,#sbordoniWCConfigurator,#brandConfigurator)
+  :is(.recor-choice[aria-pressed=true],.recor-choice.selected,.recor-choice.active) {
+  border-color:var(--studio-conf-focus);
+  background:#e9ede6;
+}
+:is(#sbordoniConfigurator,#sbordoniWCConfigurator,#brandConfigurator)
+  .recor-config-actions .btn.primary:not(:disabled) {
+  background:var(--studio-conf-active);
+  border-color:var(--studio-conf-active);
+  color:#fff;
+}
