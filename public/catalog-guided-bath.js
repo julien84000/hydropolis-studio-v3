@@ -47,8 +47,17 @@
   const category=norm([p.category,p.productType].filter(Boolean).join(' '));
   const name=norm(p.designation),tag=filters.bathFamily[0];
   const noAccessory=/\b(?:accessoire\w*|kit|visserie|bonde|vidage|siphon|fixation|caisson lateral|demi colonne|pieces detachees|abattant|seat|complement|plateau seul)\b/;
+  // In robinetterie, « Lavabo » is a usage, not the identity of the article.
+  const identity=norm([p.category,p.productType,p.designation,p.originalDescription,p.originalDescriptionIT].filter(Boolean).join(' '));
+  const tapsAndParts=/\b(?:robinet\w*|robinett\w*|rubinett\w*|taps?|faucets?|mixers?|mitigeur\w*|melangeur\w*|miscelator\w*|batteria|batterie|thermosta\w*|cartucc\w*|cartouche\w*|piastr\w*|placche\w*|flush plates?|soap dispensers?|spouts?|bocca|becs?|sifon\w*|siphon\w*|traps?|plaque de commande|corps d encastrement|raccord\w*)\b/;
+  if(tapsAndParts.test(identity))return false;
   if(noAccessory.test(category)||/^(?:bonde|siphon|kit|jeu|fixation|abattant|compl[eé]ment|demi colonne|plateau)\b/.test(name))return false;
-  if(tag==='Vasque'&&families['Meuble lavabo'].test(category))return false;
+  if(tag==='Vasque'){
+   // In the Nicolazzi feed, the exact category "Lavabo" is a plumbing usage.
+   if(norm(p.manufacturer)==='nicolazzi'&&!/^vasques?\b/.test(category))return false;
+   if(families['Meuble lavabo'].test(category)||/\b(?:bidet|colonne seule|pedestal only|sans lavabo)\b/.test(name))return false;
+   if(!families.Vasque.test(name)&&!(p.manufacturer==='Ceramica Cielo'&&/^lavabo\b/.test(category)))return false;
+  }
   if(!families[tag].test(category)&&!families[tag].test(name))return false;
   const mat=filters.bathMaterial?.[0],tone=filters.bathColor?.[0];
   if(mat&&!materials[mat]?.test(norm([p.naWood,p.material,p.finish].filter(Boolean).join(' '))))return false;

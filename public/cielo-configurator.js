@@ -20,6 +20,43 @@
   }catch{return '';}
  };
  function pid(s){const u=official(s);return u?new URL(u).pathname.match(/\/(\d+)\/?$/)?.[1]||'':'';}
+
+ // Product-page ids are different from configurator ids, verified via the public manufacturer “configure” link.
+ const studioPreviewIds=Object.freeze({
+  '59':104, // Shui Comfort 60 × 40
+  '347':867, // Itaca WC à poser
+  '359':888, // Otis lavabo ovale
+  '360':889, // Otis lavabo et colonne lisse
+  '361':910 // Otis lavabo et colonne double
+ });
+ const studioPreviewHome='https://configuratore.ceramicacielo.it/fr/prodotto/configuratore/889';
+ function manufacturerPreviewUrl(productUrl){
+  const u=official(productUrl);
+  const url=u?new URL(u):null;
+  if(!url||!/^\/(?:fr\/produits|en\/products|it\/prodotti)\//.test(url.pathname))return '';
+  const key=pid(u);
+  return Object.hasOwn(studioPreviewIds,key)?'https://configuratore.ceramicacielo.it/fr/prodotto/configuratore/'+studioPreviewIds[key]:'';
+ }
+ function manufacturerPreview(productUrl='',generic=false){
+  const url=generic?studioPreviewHome:manufacturerPreviewUrl(productUrl);
+  if(!url)return null;
+  const panel=el('details','','cielo-manufacturer-preview');
+  const summary=el('summary',generic?'Configurateur officiel Cielo · choisir un modèle':'Prévisualiser ce modèle chez Cielo');
+  const note=el('p',generic?'Dans l’aperçu, cliquez sur Produits pour choisir le modèle. Aucun choix n’est transféré au devis Studio.':'Choisissez les finitions dans l’aperçu fabricant. Pour chiffrer et ajouter au projet, sélectionnez ensuite la référence dans Studio.');
+  const external=el('a','Ouvrir chez Cielo ↗');external.href=url;external.target='_blank';external.rel='noopener noreferrer';
+  const frameHost=el('div','','cielo-manufacturer-frame-host');
+  panel.append(summary,note,external,frameHost);
+  panel.addEventListener('toggle',()=>{
+   // Third-party content only loads after the user opens the preview. No project information is passed.
+   if(!panel.open){frameHost.replaceChildren();return;}
+   if(frameHost.firstChild)return;
+   const iframe=el('iframe');iframe.title='Configurateur officiel Ceramica Cielo';
+   iframe.setAttribute('sandbox','allow-scripts allow-same-origin allow-downloads');
+   iframe.setAttribute('referrerpolicy','no-referrer');
+   iframe.src=url; frameHost.append(iframe);
+  });
+  return panel;
+ }
  function exactDoc(u,ref){const s=official(u,'pdf');return s&&decodeURIComponent(new URL(s).pathname.split('/').pop()).toUpperCase()===ref.toUpperCase()+'.PDF'?s:'';}
  function visualSeed(data, cardsByType={}, supplemental=[]){
   const types=new Map((data.types||[]).filter(t=>Number.isInteger(t.id)&&official(t.url)).map(t=>[t.id,{...t,image:official(t.image,'image')}]));
@@ -280,6 +317,7 @@
   const api=joinPrices(visualSeed(data,cardsByType,supplemental),book,options.modelPhotos||[]),d=el('dialog','','cielo-catalogue');d.id='cielo-configurator';d.setAttribute('aria-labelledby','cielo-title');
   const top=el('header','','cielo-header'),title=el('h2','Catalogue Ceramica Cielo'),close=el('button','Fermer');title.id='cielo-title';
   close.type='button';close.onclick=()=>d.close();top.append(title,close);d.append(top);
+  d.append(manufacturerPreview('',true));
   const modes=el('div','','cielo-modes'),byCollection=el('button','Par collection'),byType=el('button','Par type de produit');
   byCollection.type=byType.type='button';modes.append(byCollection,byType);d.append(modes);
   const search=el('input');search.type='search';search.placeholder='Collection, type, modèle ou référence';search.setAttribute('aria-label','Rechercher chez Cielo');
@@ -309,6 +347,7 @@
      if(product.modelPhoto)body.append(el('small','Photo du modèle · tarif fabricant, p. '+product.modelPhoto.printedPage+' · finition illustrative.'));
 
      const own=link(product.url,'Voir la fiche fabricant');if(own)body.append(own);
+     const preview=manufacturerPreview(product.url);if(preview)body.append(preview);
      for(const u of product.docs){const doc=link(u,'Fiche technique · '+new URL(u).pathname.split('/').pop().replace(/\.pdf$/i,''),'pdf');if(doc)body.append(doc);}
      if(product.wcNote)body.append(el('p',product.wcNote,'cielo-finish-note'));
      if(product.tariffs?.length){
@@ -460,5 +499,5 @@
   // User-confirmed public HT. Reject ambiguous rows and duplicate SKUs in quoteSelection.
   return open(data,cards,book,supplemental,{priceBasis:'HT',verifiedAddRefs:true,modelPhotos,onAdd});
  }
- return {open,openStudio,browseCatalogue,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection,finishChip,wcOptions,isVerifiedWcComposition};
+ return {open,openStudio,browseCatalogue,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection,finishChip,wcOptions,isVerifiedWcComposition,manufacturerPreviewUrl};
 });

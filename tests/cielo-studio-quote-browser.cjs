@@ -18,6 +18,7 @@ const pub=path.resolve(__dirname,'../public');
   if(u.host==='studio.test'&&name.startsWith('cielo-')&&fs.existsSync(path.join(pub,name))){
    return r.fulfill({contentType:name.endsWith('.gz')?'application/gzip':'application/json',body:fs.readFileSync(path.join(pub,name))});
   }
+  if(u.host==='configuratore.ceramicacielo.it')return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><meta charset="utf-8"><h1>Cielo test preview</h1>'});
   if(u.host==='studio.test')return r.fulfill({contentType:'text/html',body:'<button id="open">Cielo</button>'});
   return r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="#ddd"/></svg>'});
  });
@@ -37,6 +38,25 @@ const pub=path.resolve(__dirname,'../public');
  document.querySelector('#open').onclick=()=>HydroCieloConfigurator.openStudio({onAdd:async item=>addCieloToProject(item,'demo','test')});
  `});
  await page.locator('#open').click();
+ const map=await page.evaluate(()=>{
+  const fn=HydroCieloConfigurator.manufacturerPreviewUrl;
+  return [
+   fn('https://www.ceramicacielo.it/en/products/otis/360'),
+   fn('https://www.ceramicacielo.it/en/products/shui/59'),
+   fn('https://www.ceramicacielo.it/en/products/unknown/999999'),
+   fn('https://example.com/en/products/otis/360'),
+   fn('https://www.ceramicacielo.it/en/collections/360')
+  ];
+ });
+ assert.deepEqual(map,['https://configuratore.ceramicacielo.it/fr/prodotto/configuratore/889','https://configuratore.ceramicacielo.it/fr/prodotto/configuratore/104','','','']);
+ const preview=page.locator('.cielo-manufacturer-preview').first();
+ assert.equal(await preview.locator('iframe').count(),0);
+ await preview.locator('summary').click();
+ await preview.frameLocator('iframe').getByRole('heading',{name:'Cielo test preview'}).waitFor();
+ assert.equal(await preview.locator('iframe').getAttribute('referrerpolicy'),'no-referrer');
+ assert.equal(await preview.locator('a').getAttribute('target'),'_blank');
+ await preview.locator('summary').click();
+ await preview.locator('iframe').waitFor({state:'detached'});
  await page.getByRole('button',{name:'Shui Comfort',exact:true}).click();
  await page.getByRole('searchbox').fill('SHCOLAT40');
  await page.locator('.cielo-card').first().click();
