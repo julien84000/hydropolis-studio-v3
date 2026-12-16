@@ -55,6 +55,7 @@ const pub=path.resolve(__dirname,'../public');
  assert.deepEqual(map,['https://configuratore.ceramicacielo.it/fr/prodotto/configuratore/889','https://configuratore.ceramicacielo.it/fr/prodotto/configuratore/104','','','']);
  const dialog=page.locator('#cielo-configurator');
  const query=page.getByRole('searchbox',{name:'Rechercher chez Cielo',exact:true});
+ await query.waitFor();
  assert.equal(await dialog.getByRole('searchbox').count(),1);
  assert.equal(await dialog.locator('iframe').count(),0);
  assert.equal(await dialog.getByText('752 modèles fabricant · catalogue Studio intégré',{exact:true}).count(),1);
