@@ -2492,7 +2492,8 @@ function manufacturerGridPage(maker,search,results,count){
  });
 }
 let catalogGuidedFilters=null, guidedRequest=null, guidedSource="local", guidedKind="tap", guidedPreferences={}, guidedTiles=null;
-let guidedTileEvidence;
+let guidedTileEvidence, guidedBathRows=[], guidedBathPartial=false;
+const bathGuided=window.HydroCatalogGuidedBath;
 function tileEvidence(){
  return guidedTileEvidence||=(async()=>{
   const read=async file=>{try{const r=await fetch("/"+file);return r.ok?await r.json():{};}catch{return {};}};
@@ -2503,7 +2504,7 @@ function tileEvidence(){
 function cancelGuidedRequest(){guidedRequest?.abort();guidedRequest=null;}
 let guidedLastRows=null, guidedLastLength=-1, guidedLastSignature="";
 function paintCatalogGuided(rows){
- const host=$("#catalogGuidedFilters"), api=guidedKind==="tile"?window.HydroCatalogGuidedTiles:window.HydroCatalogGuided;
+ const host=$("#catalogGuidedFilters"), api=guidedKind==="tile"?window.HydroCatalogGuidedTiles:guidedKind==="bath"?bathGuided:window.HydroCatalogGuided;
  if(!host||!api)return;
  host.hidden=!catalogGuidedFilters;
  if(!catalogGuidedFilters)return;
@@ -2514,7 +2515,7 @@ function paintCatalogGuided(rows){
  if(guidedKind==="tile"&&rows.length&&(guidedPreferences.preferredTone||guidedPreferences.preferredVein))status.textContent+=" · Teinte et veinage à confirmer sur le visuel."
  for(const [k,id] of [["style","Style"],["tone","Tone"],["surface","Surface"]]){
    const select=$("#catalogGuided"+id), values=catalogGuidedFilters[k]||[];
-   select.closest("label").hidden=guidedKind==="tile";
+   select.closest("label").hidden=guidedKind!=="tap";
    if(values.length>1){
      let multi=select.querySelector('option[data-combined]');
      if(!multi){multi=new Option("","__combined__");multi.dataset.combined="true";select.append(multi);}
@@ -2525,6 +2526,7 @@ function paintCatalogGuided(rows){
      select.value=values[0]||"";
    }
  }
+ if(guidedKind==="bath"&&guidedBathPartial)status.textContent+=" · Une partie du catalogue n’a pas pu être vérifiée.";
  const chips=$("#catalogGuidedCriteria");
  const markup=Object.entries(catalogGuidedFilters).filter(([k])=>!["style","tone","surface"].includes(k)).map(([k,v])=>`<button type="button" data-guided-clear="${esc(k)}" aria-label="Retirer le filtre ${esc(api.labels[k])}">${esc(api.labels[k])} : ${esc(Array.isArray(v)?v.join(" ou "):euro(v))} ×</button>`).join("");
  if(chips._guidedMarkup!==markup){chips.innerHTML=markup;chips._guidedMarkup=markup;}
@@ -2532,9 +2534,9 @@ function paintCatalogGuided(rows){
 function leaveCatalogGuided(){
  cancelGuidedRequest();
  if(!catalogGuidedFilters)return;
- catalogGuidedFilters=null;guidedKind="tap";guidedPreferences={};
+ catalogGuidedFilters=null;guidedKind="tap";guidedPreferences={};guidedBathRows=[];guidedBathPartial=false;
  $("#catalogGuidedFilters").hidden=true;
- $("#catalogGuidedStatus").textContent="Exemples : « robinet lavabo noir mat », « marbre vert 120 × 120 cm R10 ».";
+ $("#catalogGuidedStatus").textContent="Exemples : « meuble lavabo en noyer », « vasque bleue », « marbre vert 120 × 120 cm R10 ».";
 }
 function renderCatalog(){
  clearTimeout(exactSearchTimer);exactController?.abort();
@@ -2562,7 +2564,7 @@ function renderCatalog(){
      const tile=window.HydroCatalogGuidedTiles;
      guidedLastRows=guidedKind==="tile"
       ? CATALOG.filter(p=>tile.matches(p,catalogGuidedFilters,guidedTiles)).sort((a,b)=>tile.score(b,guidedPreferences)-tile.score(a,guidedPreferences))
-      : CATALOG.filter(p=>window.HydroCatalogGuided.matches(p,catalogGuidedFilters,p=>p.manufacturer==="Treemme"&&p.internalReference?Number(p.price)+Number(p.internalPrice):catalogDisplayPrice(p)));
+      : guidedKind==="bath" ? [...CATALOG.filter(p=>bathGuided.matches(p,catalogGuidedFilters)),...guidedBathRows] : CATALOG.filter(p=>window.HydroCatalogGuided.matches(p,catalogGuidedFilters,p=>p.manufacturer==="Treemme"&&p.internalReference?Number(p.price)+Number(p.internalPrice):catalogDisplayPrice(p)));
      guidedLastLength=CATALOG.length;guidedLastSignature=guidedSignature;
     }
     rows=guidedLastRows;
@@ -2626,7 +2628,7 @@ function renderCatalog(){
    const signature=catalogGuidedFilters?"guided:"+guidedSignature:currentSearchSignature();if(signature!==catalogPageSignature){catalogPage=0;catalogPageSignature=signature;}
    catalogPage=Math.max(0,Math.min(catalogPage,Math.ceil(rows.length/CATALOG_PAGE_SIZE)-1));
    const visibleRows=rows.slice(catalogPage*CATALOG_PAGE_SIZE,(catalogPage+1)*CATALOG_PAGE_SIZE);
-   const productCards=visibleRows.map(p=>{
+   const productCards=visibleRows.filter(p=>!p.guidedScopedMaker).map(p=>{
      const cached=cachedManufacturerImage(p),finishLabel=exactFinishLabel(p)||"",price=p.manufacturer==="Treemme"&&p.internalReference?Math.round((Number(p.price)+Number(p.internalPrice))*100)/100:catalogDisplayPrice(p),key=productKey(p),avail=availabilityInfo(p),compared=compareRefs.has(key),favorite=favoriteRefs.has(key);
      const candidateVisual=/^Sbordoni$/i.test(String(p.manufacturer||""))?((window.HydroSbordoniConfigurator?.catalogImage?.(p))||p.image||((Array.isArray(p.images)&&p.images[0])||"")):((p.manufacturer==="Treemme"&&p.imageFinishMatch==="exact"?p.image:"")||cached?.src||p.image||((Array.isArray(p.images)&&p.images[0])||""));
      const hotbathCard=p.manufacturer==="Hotbath"?
@@ -2650,6 +2652,11 @@ function renderCatalog(){
      '<p>Famille → modèle → dimensions → pieds → couleur RAL ou matière → vidage. Photos et plans techniques officiels.</p></div>'+
      '<button class="btn primary recor-explorer-open" type="button">Explorer les collections Recor</button></section>':'';
    results.innerHTML=sanyccesLauncher+clouLauncher+samoLauncher+carrodrainLauncher+fioraneseLauncher+wowLauncher+marazziLauncher+florimLauncher+zero42Launcher+treemmeLauncher+recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+alpiLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||(sanyccesActive?"":`<div class="empty">Aucun résultat.</div>`));
+   const scopedGuidedCards=visibleRows.filter(p=>p.guidedScopedMaker==="Ceramica Cielo");
+   if(scopedGuidedCards.length){
+    if(!productCards)results.querySelector(":scope > .empty")?.remove();
+    appendManufacturerCards(results,"Ceramica Cielo",scopedGuidedCards,room,cloud.currentProjectId,cloud.token);
+   }
    results.querySelector(".sanycces-open")?.addEventListener("click",()=>{
      const room=roomById($("#targetRoom")?.value)||state.rooms[0];
      const projectId=cloud.currentProjectId;
@@ -7318,7 +7325,19 @@ if(guidedAPI){
    cancelGuidedRequest();
    const query=$("#catalogGuidedInput").value.trim();
    let tile=window.HydroCatalogGuidedTiles?.parse(query);
-   let parsed=tile?(tile.valid?tile:{valid:false,unsupported:true}):guidedAPI.parse(query), source="local";
+   let bath=tile?null:bathGuided?.parse(query);
+   let parsed=tile?(tile.valid?tile:{valid:false,unsupported:true}):bath||guidedAPI.parse(query), source="local";
+   let scopedBath=[],partialBath=false;
+   if(bath?.valid&&window.HydroCieloConfigurator?.browseCatalogue){
+     const request=new AbortController();guidedRequest=request;
+     $("#catalogGuidedStatus").textContent="Vérification des références du catalogue…";
+     try{
+       const p=await window.HydroCieloConfigurator.browseCatalogue({guidedMatch:row=>bathGuided.matches({...row,manufacturer:"Ceramica Cielo"},bath.filters)});
+       scopedBath=p.rows.map(row=>({...row,manufacturer:"Ceramica Cielo",guidedScopedMaker:"Ceramica Cielo"}));
+     }catch{partialBath=true;}
+     if(guidedRequest!==request)return;
+     guidedRequest=null;
+   }
    if(tile&&parsed.valid){
     const request=new AbortController();guidedRequest=request;
     $("#catalogGuidedStatus").textContent="Vérification des formats et classements du catalogue…";
@@ -7326,7 +7345,7 @@ if(guidedAPI){
     if(guidedRequest!==request)return;
     guidedRequest=null;
    }
-   if(!tile&&query&&guidedAPI.canSend(query)&&$("#catalogGuidedAi").checked&&navigator.onLine!==false&&!parsed.unsupported){
+   if(!tile&&!bath&&query&&guidedAPI.canSend(query)&&$("#catalogGuidedAi").checked&&navigator.onLine!==false&&!parsed.unsupported){
      const request=new AbortController();
      guidedRequest=request;
      const timeout=setTimeout(()=>request.abort(),2600);
@@ -7358,13 +7377,24 @@ if(guidedAPI){
    ["manufacturerFilter","collectionFilter","categoryFilter","typeFilter","finishFilter"].forEach(id=>$("#"+id).value="");
    updateDependentFilters(true,true,true);
    clearTimeout(serverSearchTimer);
-   guidedSource=source;guidedKind=tile?"tile":"tap";guidedPreferences=tile?{preferredTone:tile.preferredTone,preferredVein:tile.preferredVein}:{};
+   guidedSource=source;guidedKind=tile?"tile":bath?"bath":"tap";guidedPreferences=tile?{preferredTone:tile.preferredTone,preferredVein:tile.preferredVein}:{};
+   guidedBathRows=scopedBath;guidedBathPartial=partialBath;
+   if(bath)guidedLastSignature="";
    catalogGuidedFilters=parsed.filters;
    renderCatalog();
  });
  $("#catalogGuidedCriteria").addEventListener("click",event=>{
    const button=event.target.closest("[data-guided-clear]");
-   if(button&&catalogGuidedFilters){cancelGuidedRequest();delete catalogGuidedFilters[button.dataset.guidedClear];renderCatalog();}
+   if(button&&catalogGuidedFilters){
+    cancelGuidedRequest();
+    if(guidedKind==="bath"){
+     const key=button.dataset.guidedClear;
+     if(key==="bathFamily"){leaveCatalogGuided();renderCatalog();return;}
+     const input=$("#catalogGuidedInput");input.value=Object.entries(catalogGuidedFilters).filter(([k])=>k!==key).map(([,v])=>v[0]).join(" ");
+     $("#catalogGuidedForm").requestSubmit();return;
+    }
+    delete catalogGuidedFilters[button.dataset.guidedClear];renderCatalog();
+   }
  });
  $("#catalogGuidedReset").addEventListener("click",()=>{leaveCatalogGuided();renderCatalog();$("#catalogGuidedInput").focus();});
  $("#searchInput").addEventListener("input",leaveCatalogGuided);

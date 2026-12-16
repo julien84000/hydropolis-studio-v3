@@ -229,13 +229,13 @@
       <button class="btn ghost" id="newRoomQuick">+ Nouvelle pièce</button>
     </div>
     <section class="catalog-guided" aria-labelledby="guidedCatalogTitle">
-      <h3 id="guidedCatalogTitle">Trouver une robinetterie ou un carrelage</h3>
+      <h3 id="guidedCatalogTitle">Trouver un produit dans le catalogue</h3>
       <form id="catalogGuidedForm" class="catalog-guided-form">
         <label for="catalogGuidedInput" class="eyebrow">Décris ce que tu cherches</label>
         <div><input id="catalogGuidedInput" type="search" maxlength="220" placeholder="Un mitigeur mural rétro, doré mais pas brillant"><button class="btn primary" type="submit">Rechercher</button></div>
       <label><input id="catalogGuidedAi" type="checkbox"> Aide IA (Groq). Ne saisis aucune donnée client.</label>
       </form>
-      <p class="catalog-guided-note" id="catalogGuidedStatus" role="status">Exemples : « robinet lavabo noir mat », « marbre vert 120 × 120 cm R10 ».</p>
+      <p class="catalog-guided-note" id="catalogGuidedStatus" role="status">Exemples : « meuble lavabo en noyer », « vasque bleue », « marbre vert 120 × 120 cm R10 ».</p>
       <div id="catalogGuidedFilters" class="catalog-guided-filters" hidden>
         <label>Style<select id="catalogGuidedStyle"><option value="">Tous les styles</option></select></label>
         <label>Teinte<select id="catalogGuidedTone"><option value="">Toutes les teintes</option></select></label>
@@ -455,6 +455,7 @@
 <script src="/runtime-config.js"></script>
 <script src="catalog-index.js?v=__APP_VERSION__"></script>
 <script src="catalog-guided-tiles.js?v=__APP_VERSION__"></script>
+<script src="catalog-guided-bath.js?v=__APP_VERSION__"></script>
 <script src="catalog-guided.js?v=__APP_VERSION__"></script>
 <script src="rough-in.js?v=__APP_VERSION__"></script>
 <script src="official-media.js?v=__APP_VERSION__"></script>

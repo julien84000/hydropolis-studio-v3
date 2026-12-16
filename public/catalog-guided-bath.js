@@ -1,0 +1,61 @@
+/* Recherche locale des sanitaires : aucune donnée du projet n'est envoyée. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.HydroCatalogGuidedBath=api;})(typeof window==='undefined'?null:window,function(){
+ 'use strict';
+ const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[-’']/g,' ').trim();
+ const families={
+  'Meuble lavabo':/\b(?:meubles?(?:\s+(?:sous\s+)?(?:lavabos?|vasques?))?|vanity|vanities)\b/,
+  'Vasque':/\b(?:vasques?|lavabos?|washbasins?|basins?|lavab[oi])\b/,
+  'Baignoire':/\b(?:baignoires?|bathtubs?|bath tubs?|vasca|vasche)\b/,
+  'Receveur':/\b(?:receveurs?|shower trays?|piatto doccia)\b/,
+  'WC':/\b(?:wc|cuvettes?|toilettes?|toilets?)\b/
+ };
+ const materials={
+  Noyer:/\b(?:noyer|walnut|nogal|noce)\b/,
+  Chêne:/\b(?:chene|oak|roble|rovere)\b/,
+  Iroko:/\biroko\b/,
+  Céramique:/\b(?:ceramique|ceramic[ao]?)\b/,
+  'Solid Surface':/\bsolid surface\b/
+ };
+ const tones={
+  Bleu:/\b(?:bleu(?:e|es|s)?|blue|blu|azul)\b/,Vert:/\b(?:vert(?:e|es|s)?|green|verde)\b/,
+  Blanc:/\b(?:blanc(?:he|hes|s)?|white|bianc[oa])\b/,Noir:/\b(?:noir(?:e|es|s)?|black|ner[oa])\b/,
+  Gris:/\b(?:gris|grey|gray|grigi[oa])\b/,Beige:/\bbeige\b/,Rose:/\b(?:rose|pink|rosa)\b/,
+  Rouge:/\b(?:rouge|red|ross[oa])\b/,Jaune:/\b(?:jaune|yellow|giall[oa])\b/,
+  Orange:/\b(?:orange|arancione)\b/,Violet:/\b(?:violet(?:te)?|purple|viola)\b/,
+  Brun:/\b(?:brun(?:e)?|marron|brown)\b/
+ };
+ function parse(raw){
+  const q=norm(raw);
+  if(/\b(?:mitigeurs?|melangeurs?|robinet\w*|carrelage\w*|thermostati\w*|caniveaux?)\b/.test(q))return null;
+  let found=Object.entries(families).filter(([,re])=>re.test(q));
+  if(found.some(([k])=>k==='Meuble lavabo'))found=found.filter(([k])=>k!=='Vasque');
+  if(!found.length)return null;
+  if(found.length!==1||/\b(?:sans|pas|ou|hors|avec|minimum|maximum)\b/.test(q))return {valid:false,unsupported:true};
+  const matchRe=(dictionary)=>Object.entries(dictionary).filter(([,re])=>re.test(q));
+  const m=matchRe(materials),t=matchRe(tones);
+  if(m.length>1||t.length>1)return {valid:false,unsupported:true};
+  const tail=[...found,...m,...t].reduce((s,[,re])=>s.replace(new RegExp(re.source,'g'),' '),q)
+   .replace(/\b(?:je|veux|voudrais|cherche|recherche|souhaite|un|une|du|de|des|la|le|en|pour|salle|bain|bains|couleur|finition|essence)\b/g,'').replace(/[\s.,!?]+/g,'');
+  if(tail)return {valid:false,unsupported:true};
+  const filters={bathFamily:[found[0][0]]};
+  if(m.length)filters.bathMaterial=[m[0][0]];
+  if(t.length)filters.bathColor=[t[0][0]];
+  return {valid:true,filters};
+ }
+ function matches(p,filters){
+  if(!p?.reference||!filters.bathFamily?.[0])return false;
+  const category=norm([p.category,p.productType].filter(Boolean).join(' '));
+  const name=norm(p.designation),tag=filters.bathFamily[0];
+  const noAccessory=/\b(?:accessoire\w*|kit|visserie|bonde|vidage|siphon|fixation|caisson lateral|demi colonne|pieces detachees|abattant|seat|complement|plateau seul)\b/;
+  if(noAccessory.test(category)||/^(?:bonde|siphon|kit|jeu|fixation|abattant|compl[eé]ment|demi colonne|plateau)\b/.test(name))return false;
+  if(tag==='Vasque'&&families['Meuble lavabo'].test(category))return false;
+  if(!families[tag].test(category)&&!families[tag].test(name))return false;
+  const mat=filters.bathMaterial?.[0],tone=filters.bathColor?.[0];
+  if(mat&&!materials[mat]?.test(norm([p.naWood,p.material,p.finish].filter(Boolean).join(' '))))return false;
+  const finish=norm([p.finish,p.color,p.colour,p.variantName].filter(Boolean).join(' '));
+  // Cielo's own Le Acque swatch: Oltremare is dark blue (e.g. SHCOLAR60 technical sheet).
+  const isCieloBlue=p.manufacturer==='Ceramica Cielo'&&/\boltremare\b/.test(finish);
+  return !tone||tones[tone]?.test(finish)||(tone==='Bleu'&&isCieloBlue);
+ }
+ return {parse,matches,labels:{bathFamily:'Famille',bathMaterial:'Matière',bathColor:'Couleur'}};
+});
