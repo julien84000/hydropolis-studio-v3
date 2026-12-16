@@ -82,12 +82,15 @@
   const collection=norm(p.collection);
   if(!d||/^(accessoires|autres|vidage|wc|pieces detachees)/.test(cat)||/\b(incassi|built in parts|rough in parts|corps d encastrement)\b/.test(collection)||/^(corps d encastrement|encastre part|rough in|spare|cartouche|rallonge|garniture|replacement|cartridge)\b/.test(d)||!/\b(robinet\w*|mitigeur\w*|melangeur\w*|thermosta\w*|mixer\w*|faucet\w*|taps?)\b/.test(d)){cache.set(p,null);return null;}
   const term=norm(p.finish);
-  const tenTenMixer=maker==='lefroy brooks'&&/^th\s*1044\s*(ag|cp|nk|pb)$/.test(norm(p.reference));
+  const lbRef=maker==='lefroy brooks'?norm(p.reference).replace(/[\s-]/g,''):'';
+  // Manufacturer installation guide 20-065-234C: TH 1233 / TL 1233, three-hole basin mixers.
+  const tenTenBasin1233=/^t[hl]1233(?:ag|cp|nk|pb)$/.test(lbRef);
+  const tenTenMixer=tenTenBasin1233||/^th1044(?:ag|cp|nk|pb)$/.test(lbRef);
   const style=tenTenMixer?['Industriel']:(collections[maker]?.[norm(p.collection)]||[]);
   const technicalCounts=Object.fromEntries(Object.keys(names).map(k=>{
     // Quantities referring to optional accessories or alternative configurations are not proof.
     const primary=norm([p.designation,p.originalDescription].filter(Boolean).join(' ')).split(/\b(?:compatible avec|compatible with|can be combined|abbinabile|a combiner|pour raccordement|suitable for)\b/)[0];
-    const v=counts(primary,k);return [k,v.length===1?v:[]];
+    const v=counts(primary,k);return [k,v.length===1?v:!v.length&&k==='holes'&&tenTenBasin1233?['3 trous']:[]];
   }));
   const detail=values(d,rules.detail);
   if(maker==='coalbrook'&&collection==='bank'&&!detail.includes('Croisillon'))detail.push('Croisillon');
