@@ -1,0 +1,7 @@
+# Sources de visuels Nicolazzi — 16 décembre 2026
+
+Inventaire des [fiches Nicolazzi](https://thebathroomsociety.com.au/collections/nicolazzi) du revendeur : 94 fiches, 698 photos de produits de 600×600 px rattachées à des variantes, et 153 autres images de type document écartées. 58 fiches ont un code de base candidat dans le catalogue Hydro (56 dans l’export 2024, 2 vérifiées via l’index douche 379). Un code de base candidat n’est pas un rapprochement de SKU, de poignée ou de finition. Les données commerciales du revendeur n’ont pas été reprises.
+
+- Z2525 : candidat n° 2525..01, Nuova Brenta côté Studio ; Z2625 : candidat n° 2625..60, Mac Kinley côté Studio. Contrôler la poignée, le site australien employant un regroupement commercial différent. Chacun a quatre photos (chrome, laiton brossé, nickel satiné, laiton brut). **Aucun nickel poli** sur ces fiches ; NS et NL doivent rester différents.
+- Un identifiant de variante et une image associés ne prouvent pas à eux seuls l’identité de la configuration française. Ne pas traiter les plans 2481×3508 comme des photos.
+- Les [conditions du revendeur](https://thebathroomsociety.com.au/pages/terms-of-service), §27, ne donnent pas de droit de republication commerciale. Pas de binaire copié ni de lien incorporé à l’application. Utiliser des médias fournis ou autorisés par Nicolazzi en priorité ; pour les photos propres au revendeur, obtenir une autorisation écrite avant import. Index des pages et volumes joint, pas de modification des tarifs ni de la production.
