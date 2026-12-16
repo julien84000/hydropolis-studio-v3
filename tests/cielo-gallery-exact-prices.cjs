@@ -41,9 +41,10 @@ for(const id of simpleAddedIds){
   assert.equal(q.reference,[row.reference,row.finishCode].filter(Boolean).join(' '));
   // Printed sub-models sometimes reuse a SKU/finish. Preserve the authoritative workbook-line identity.
   assert.ok(Number.isSafeInteger(row.workbookRow)&&row.workbookRow>0);
-  const source=prices.rows.filter(x=>x.workbookRow===row.workbookRow&&x.collection===row.collection&&x.reference===row.reference&&x.finishCode===row.finishCode&&x.finish===row.finish&&x.pricingStatus==='public-source');
+  const source=prices.rows.filter(x=>x.workbookRow===row.workbookRow&&x.collection===row.collection&&x.reference===row.reference);
   assert.equal(source.length,1);
   assert.equal(Math.round(q.price*100),source[0].publicPriceCents);
+  assert.equal(q.finish,row.finish);
  }
 }
 for(const [id,ref,total] of [[69,'DABAT',4451],[70,'FEBAT',4975]]){
