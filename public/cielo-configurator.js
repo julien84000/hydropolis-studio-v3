@@ -53,6 +53,32 @@
  // Itaca: manufacturer model gallery #42, technical product pages 343/345/346/347/348/349.
  // Otis: manufacturer model gallery #41, technical product pages 359/362/363/364/365.
  const studioTariffLinks=Object.freeze({
+  251:["8","Le Giare",["LGLA60"]],
+  180:["42","Enjoy",["EJLASIT"]],
+  181:["44","Enjoy",["EJLASIQ"]],
+  185:["45","Enjoy",["EJLASPT"]],
+  186:["46","Enjoy",["EJLASPO"]],
+  73:["132","Le Bacinelle",["BAECO","BAECON"]],
+  75:["133","Le Bacinelle",["BAERA","BAERAN"]],
+  72:["136","Le Bacinelle",["BATA","BATAN"]],
+  64:["154","Arcadia",["POSPL"]],
+  58:["178","Arcadia",["SPEOML"]],
+  56:["180","Arcadia",["SPSB"]],
+  317:["181","Arcadia",["SPSTB"]],
+  122:["214","Shui",["SHBA40","SHBA40N"],"Le Bacinelle"],
+  123:["215","Shui",["SHBA45","SHBA45N"],"Le Bacinelle"],
+  121:["216","Shui",["SHBA","SHBAN"],"Le Bacinelle"],
+  74:["224","Le Bacinelle",["BAECO58","BAECO58N"]],
+  76:["225","Le Bacinelle",["BAERA40","BAERA40N"]],
+  77:["236","Le Bacinelle",["HALAT45","HALAT45N"]],
+  682:["264","I Catini",["CALAO55"]],
+  681:["265","I Catini",["CALAT45","CALAT45N"]],
+  683:["266","I Catini",["CALAO65","CALAO65N"]],
+  723:["268","Mare",["MRLAT"]],
+  722:["269","Mare",["MRLAO"]],
+  721:["270","Mare",["MRLAR"]],
+  717:["318","Arcadia",["SPALX"]],
+  795:["324","Le Bacinelle",["BATO30"]],
   69:['172','Arcadia',['DABAT']],
   70:['174','Arcadia',['FEBAT']],
   104:['59','Shui Comfort',['SHCOLAR60']],
@@ -74,8 +100,8 @@
  function officialTariffCard(model,studioRows){
   const id=model?.id;
   if(!Number.isSafeInteger(id)||!Object.hasOwn(studioTariffLinks,id))return null;
-  const [cardId,collection,refs]=studioTariffLinks[id];
-  if(norm(model.collection)!==norm(collection))return null;
+  const [cardId,collection,refs,officialCollection=collection]=studioTariffLinks[id];
+  if(norm(model.collection)!==norm(officialCollection))return null;
   const cards=studioRows.filter(p=>p.id===cardId);
   if(cards.length!==1)return null;
   const card=cards[0],tariffs=[];
