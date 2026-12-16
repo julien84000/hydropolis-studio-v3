@@ -49,6 +49,9 @@ jobs:
       - run: node tests/sanycces-2026-prices.cjs
       - run: node tests/sbordoni-wc-fixings.cjs
       - run: node tests/tarifs-studio-browser.cjs
+      - name: IRSAP — retour et devis
+        timeout-minutes: 1
+        run: node tests/irsap-retour-browser.cjs
       - run: node tests/cielo-gallery-exact-prices.cjs
       - run: node tests/cielo-studio-quote-browser.cjs
       - run: node tests/cielo-luc-native-browser.cjs
