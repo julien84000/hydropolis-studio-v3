@@ -1,0 +1,60 @@
+/* A separate visual layer for Galassia, Catalano, Treemme and Vismaravetro. */
+:is(.galassia-modal[aria-label="Configurateur Galassia"],.catalano-modal,dialog.tm-dialog,.vismara-2027-overlay) {
+  --studio-conf-ink: #212420;
+  --studio-conf-surface: #f8f8f6;
+  --studio-conf-paper: #fff;
+  --studio-conf-line: #b7bab1;
+  --studio-conf-media: #eeeee9;
+  --studio-conf-active: #282d28;
+  --studio-conf-focus: #46624e;
+}
+:is(.galassia-modal[aria-label="Configurateur Galassia"],.catalano-modal,.vismara-2027-overlay) {background:#111112bf}
+dialog.tm-dialog::backdrop {background:#111112bf}
+:is(.galassia-modal[aria-label="Configurateur Galassia"],.catalano-modal) .galassia-shell,
+#vismaraTariffModal.vismara-2027-overlay .vismara-modal,
+dialog.tm-dialog {
+  box-sizing:border-box;
+  background:var(--studio-conf-surface);
+  color:var(--studio-conf-ink);
+  border-radius:14px;
+  box-shadow:0 30px 90px #0005;
+}
+:is(.galassia-modal[aria-label="Configurateur Galassia"],.catalano-modal) .galassia-top {
+  background:var(--studio-conf-ink);
+}
+:is(.galassia-modal[aria-label="Configurateur Galassia"],.catalano-modal) .galassia-top h2 {
+  font:650 clamp(20px,3vw,25px)/1.2 system-ui,sans-serif;
+  letter-spacing:-.035em;
+}
+:is(.galassia-modal[aria-label="Configurateur Galassia"],.catalano-modal,dialog.tm-dialog,.vismara-2027-overlay)
+  :is(button,input,select,a,summary):focus-visible {
+  outline:3px solid var(--studio-conf-focus);
+  outline-offset:3px;
+  box-shadow:0 0 0 2px var(--studio-conf-paper);
+}
+:is(.galassia-modal[aria-label="Configurateur Galassia"],.catalano-modal) :is(.galassia-family,.galassia-model),
+dialog.tm-dialog :is(.tm-card,.tm-collection-card,.tm-finish-button),
+#vismaraTariffModal.vismara-2027-overlay .vismara-modal :is(.vismara-choice-card,.vismara-plan) {
+  background:var(--studio-conf-paper);
+  border-color:var(--studio-conf-line);
+  border-radius:10px;
+}
+:is(.galassia-modal[aria-label="Configurateur Galassia"],.catalano-modal) :is(.galassia-family,.galassia-model).active,
+dialog.tm-dialog .tm-finish-button[aria-pressed=true] {
+  border-color:var(--studio-conf-focus);
+  background:#e9ede6;
+}
+:is(.galassia-modal[aria-label="Configurateur Galassia"],.catalano-modal) :is(.galassia-family,.galassia-model):hover,
+dialog.tm-dialog :is(.tm-card,.tm-collection-card):hover {border-color:var(--studio-conf-focus)}
+:is(.galassia-modal[aria-label="Configurateur Galassia"],.catalano-modal) .galassia-add:not(:disabled) {
+  background:var(--studio-conf-active);
+  color:#fff;
+}
+@media(max-width:780px){
+  :is(.galassia-modal[aria-label="Configurateur Galassia"],.catalano-modal) .galassia-shell {border-radius:0}
+}
+#vismaraTariffModal.vismara-2027-overlay :is(button,input,select,a,summary):focus-visible {
+  outline:3px solid var(--studio-conf-focus);
+  outline-offset:3px;
+  box-shadow:0 0 0 2px var(--studio-conf-paper);
+}
