@@ -228,6 +228,7 @@ function open(brand,rows,roomId,onAdd){
  if(brand==='Gessi')return root.HydroGessiAreaPro?.open?.(rows,roomId,onAdd);
  const source=Array.isArray(rows)?rows.filter(p=>p?.manufacturer===brand):[];
  let stage='collections',collection=null,category='',subcategory='',model=null,finishRef='',modelSearch='',modelPage=0,media={collections:{collections:{},models:{}},hotbath:{models:{},collections:{}}},overlay;
+ let euroSpecs={};
  const state={brand,rows:source,roomId,media};
  let groups=groupProducts(source,brand);
  const visibleModelImage=(p,w=500)=>{const v=findModelVisual(brand,p,modelBase(p),media);return v.officialTap?lefroySizedImage(v.image,w):v.image;};
@@ -295,20 +296,25 @@ function open(brand,rows,roomId,onAdd){
      // A verified model detail is more useful than the supplier homepage.
      const manufacturerPage=brand==='Lefroy Brooks'?(safeUrl(tapRecord?.productUrl)||safeUrl(media?.lefroyCatalogue?.models?.[sku.toUpperCase()]?.productUrl)):'';
      const link=safeUrl(supplierPage)||manufacturerPage||safeUrl(selected.manufacturerUrl)||official.url;
+      const orderSku=brand==='Lefroy Brooks'?root.HydroLefroyEuroSpecs?.orderFor(selected,euroSpecs):'';
+      const waitingEuroOrder=brand==='Lefroy Brooks'&&!orderSku&&root.HydroLefroyEuroSpecs?.docsFor(selected,euroSpecs).length;
      content='<section class="mg-detail"><div class="mg-photo">'+
        (imageResult.image?'<img src="'+esc(imageResult.officialTap?lefroySizedImage(imageResult.image,750):imageResult.image)+'" alt="'+esc(model.base)+'" onerror="this.style.display=\'none\'">':'<div class="mg-noimage">Image de référence indisponible</div>')+
        '<small>'+esc(imageResult.caption)+'</small></div><div class="mg-config"><div class="mg-ref">Référence de base : '+esc(model.base)+'</div><h3>'+esc(selected.designation||model.base)+'</h3>'+
        '<div class="mg-finish-caption">Choisir une finition</div>'+finishTiles(brand,variants,finishRef,model.base,media)+
-       '<div class="mg-finalref">Référence finale : <b>'+esc(selected.reference)+'</b></div>'+
+       '<div class="mg-finalref">'+(orderSku?'Référence de commande Europe : ':'Référence catalogue : ')+'<b>'+esc(orderSku||selected.reference)+'</b></div>'+
+        (waitingEuroOrder?'<small>Référence de commande Europe pour cette finition : à confirmer.</small>':'')+
        (validPrice(selected)?'<strong class="mg-price">'+euro(Number(selected.totalPrice??selected.price))+' HT</strong>':(selected.officialOnly?'<strong>Non chiffrable dans Hydropolis</strong><small>Référence fabricant absente du tarif EUR importé.</small>':'<strong>Prix à confirmer</strong>'))+
        (selected.internalReference?'<p class="mg-roughin">Corps / complément requis : '+esc(selected.internalReference)+' · '+euro(Number(selected.internalPrice||0))+' HT'+(Number(selected.totalPrice)>Number(selected.price)?' (inclus dans le prix affiché)':'')+'</p>':'')+
        '<a class="mg-official" target="_blank" rel="noopener noreferrer" href="'+esc(link)+'">Voir chez le fabricant</a>'+
        (tapRecord&&selected.technicalSheetUrl?'<a class="mg-official" target="_blank" rel="noopener noreferrer" href="'+esc(safeUrl(selected.technicalSheetUrl))+'">Fiche technique fabricant ↗</a>':'')+
-       (tapRecord?.notices||[]).map((n,i)=>'<a class="mg-official" title="'+esc(n.label)+'" target="_blank" rel="noopener noreferrer" href="'+esc(safeUrl(n.url))+'">Notice de pose'+(tapRecord.notices.length>1?' '+(i+1):'')+' ↗</a>').join('')+
+       (brand==='Lefroy Brooks'?'<div class="mg-euro-specs"></div>':'')+
+        (tapRecord?.notices||[]).map((n,i)=>'<a class="mg-official" title="'+esc(n.label)+'" target="_blank" rel="noopener noreferrer" href="'+esc(safeUrl(n.url))+'">Notice de pose'+(tapRecord.notices.length>1?' '+(i+1):'')+' ↗</a>').join('')+
        (!selected.technicalSheetUrl&&(tapRecord?.relatedDocuments||[]).length?'<small>Le fabricant fournit un document associé, non confirmé pour cette référence exacte.</small>':'')+
        '<button type="button" class="btn primary" id="mgAdd" '+(validPrice(selected)?'':'disabled')+'>Ajouter au projet</button></div></section>';
    }
    overlay.querySelector('.mg-content').innerHTML='<div class="mg-section-head"><h2>'+esc(header)+'</h2><small>Visuels fabricants · références et prix issus du catalogue Hydropolis</small></div>'+breadcrumb()+content;
+   if(brand==='Lefroy Brooks'&&selected)root.HydroLefroyEuroSpecs?.renderButtons(overlay.querySelector('.mg-euro-specs'),[selected],euroSpecs);
    overlay.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{
      const next=b.dataset.step;
      if(next==='collections'){stage='collections';collection=null;category='';subcategory='';model=null;}
@@ -352,6 +358,7 @@ function open(brand,rows,roomId,onAdd){
  overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
  root.addEventListener('keydown',keyListener);
  render();
+ if(brand==='Lefroy Brooks')root.HydroLefroyEuroSpecs?.load().then(refs=>{if(overlay.isConnected){euroSpecs=refs;render();}});
  getMedia(brand).then(m=>{if(!overlay.isConnected)return;media=m;state.media=m;
   if(brand==='Lefroy Brooks'){const name=collection?.name;groups=groupProducts(lefroyGuideRows(source,media),brand);collection=name?groups.find(g=>g.name===name)||collection:null;}render()});
  return state;
