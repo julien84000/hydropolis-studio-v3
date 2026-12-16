@@ -1,0 +1,63 @@
+/* Shared visual details for Hotbath, Alpi, Clou, Sanycces and Radaway only.
+   Preserve warning/disabled states and all manufacturer-specific controls. */
+:is(.hotbath-galassia-modal,.alpi-config-overlay,.radaway-overlay,dialog.clou-dialog,dialog.sanycces-config) {
+  --studio-conf-ink: #212420;
+  --studio-conf-surface: #f8f8f6;
+  --studio-conf-paper: #fff;
+  --studio-conf-line: #b7bab1;
+  --studio-conf-media: #eeeee9;
+  --studio-conf-active: #282d28;
+  --studio-conf-focus: #46624e;
+}
+:is(.hotbath-galassia-modal,.alpi-config-overlay,.radaway-overlay) {background:#111112bf}
+:is(dialog.clou-dialog,dialog.sanycces-config)::backdrop {background:#111112bf}
+:is(dialog.clou-dialog,dialog.sanycces-config),
+.hotbath-galassia-modal .hotbath-galassia-shell,
+.alpi-config-overlay .alpi-config-modal,
+.radaway-overlay .radaway-shell {
+  box-sizing:border-box;
+  background:var(--studio-conf-surface);
+  color:var(--studio-conf-ink);
+  border-radius:14px;
+  box-shadow:0 30px 90px #0005;
+}
+:is(.hotbath-galassia-modal,.alpi-config-overlay,.radaway-overlay,dialog.clou-dialog,dialog.sanycces-config)
+  :is(button,input,select,a,summary):focus-visible {
+  outline:3px solid var(--studio-conf-focus);
+  outline-offset:3px;
+  /* The focus ring has a light visible backing on dark headers. */
+  box-shadow:0 0 0 2px var(--studio-conf-paper);
+}
+.hotbath-galassia-modal .galassia-top,
+.alpi-config-overlay .alpi-config-header,
+.radaway-overlay .radaway-head {background:var(--studio-conf-ink);color:#fff}
+.hotbath-galassia-modal .galassia-top h2,
+.alpi-config-overlay .alpi-config-header h2,
+.radaway-overlay .radaway-head h2 {color:#fff}
+dialog.clou-dialog header h2,
+dialog.sanycces-config #sanycces-title {color:var(--studio-conf-ink)}
+:is(.hotbath-galassia-modal,.alpi-config-overlay,.radaway-overlay,dialog.clou-dialog,dialog.sanycces-config)
+  :is(.galassia-model,.alpi-model-card,.alpi-collection-card,.radaway-model,.clou-tile,.sanycces-option-tile) {
+  background:var(--studio-conf-paper);
+  border-color:var(--studio-conf-line);
+  border-radius:10px;
+}
+.hotbath-galassia-modal .galassia-family.active,
+.radaway-overlay .radaway-types button.active,
+.radaway-overlay .radaway-model.active,
+.sanycces-config .sanycces-option-tile:has(:checked) {
+  border-color:var(--studio-conf-focus);
+  color:var(--studio-conf-ink);
+  background:#e9ede6;
+}
+.hotbath-galassia-modal button.hotbath-add:not(:disabled),
+.alpi-config-overlay button.alpi-add:not(:disabled),
+.radaway-overlay button.radaway-add:not(:disabled),
+dialog.sanycces-config .sanycces-info button.sanycces-add:not(:disabled) {
+  background:var(--studio-conf-active);
+  border-color:var(--studio-conf-active);
+  color:#fff;
+}
+@media(max-width:780px){
+  .hotbath-galassia-modal .hotbath-galassia-shell {border-radius:0}
+}
