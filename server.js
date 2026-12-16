@@ -606,6 +606,7 @@ require("./marazzi-price-server").install(app,{requireAuth});
 require("./clou-purchase-server").install(app,{requireAuth,requireAdmin});
 require("./whitebirk-purchase-server").install(app,{requireAuth,requireAdmin});
 require("./negotiated-supplier-server").install(app,{requireAuth,requireAdmin});
+require("./bette-exact-purchase-server").install(app,{requireAuth,requireAdmin});
 require("./geodis-client-freight").install(app,{requireAuth});
 require("./samo-purchase-server").install(app,{requireAuth,requireAdmin});
 require("./clou-media-server").install(app,{requireAuth,axios,limit:requestLimit(24,60*1000,"clou-media")});
