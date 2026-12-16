@@ -51,7 +51,7 @@ const root=process.cwd();
    }
    console.log(width,'Sbordoni OK');
    await page.evaluate(()=>{showView('catalog');return HydroCieloConfigurator.openStudio({onAdd:p=>addCieloToProject(p,state.rooms[0].id,cloud.currentProjectId)}).then(()=>true)});
-   await page.locator('#cielo-configurator input').fill('ITVAK FU');
+   await page.getByRole('searchbox',{name:'Rechercher chez Cielo',exact:true}).fill('ITVAK FU');
    await page.locator('.cielo-card').first().click();
    await page.getByRole('button',{name:/ · ITVAK FU$/}).click();
    await page.getByRole('button',{name:'Ajouter ITVAK FU au devis',exact:true}).click();
