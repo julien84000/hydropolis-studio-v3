@@ -2384,6 +2384,7 @@ function appendManufacturerCards(results,maker,rows,room,projectId,auth,{exactCo
   for(const r of rows){
    const heat=maker==="IRSAP",sany=maker==="Sanycces";
    const price=heat?r.saleHT:r.price,verified=(heat?r.status==="price-verified":r.pricingStatus==="verified")&&Number.isFinite(price)&&price>0;
+   const needsCieloConfiguration=maker==="Ceramica Cielo"&&r.pricingStatus==="configuration-required"&&Number.isFinite(price)&&price>0;
    const photo=exactColorOnly&&!["exact","exact-reference-and-finish"].includes(r.imageFinishMatch)?"":heat?window.HydroIrsap.official(r.photo,"image"):r.image;
    const links=heat?window.HydroIrsap.documentLinks(r):[...(r.technicalSheetUrl?[{url:r.technicalSheetUrl,label:"Fiche technique",external:true}]:[]),...(r.manufacturerUrl?[{url:r.manufacturerUrl,label:"Fiche fabricant",external:true}]:[])];
    const exact=heat&&r.photoMatch==="exact-reference-and-finish"||sany&&r.imageFinishMatch==="exact";
@@ -2393,9 +2394,9 @@ function appendManufacturerCards(results,maker,rows,room,projectId,auth,{exactCo
     (heat&&r.powerW?'<div class="meta">'+esc(window.HydroIrsap.powerLabel(r))+'</div>':'')+
     '<div class="manufacturer-tools v11-resource-tools">'+links.map(({url,label})=>'<a class="source-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>').join("")+'</div>'+
     (photo?'<div class="photo-status">'+(exact?'Photo de la finition exacte':'Photo du modèle · finition illustrative')+'</div>':'')+'</div>'+
-    '<div class="price-box"><small class="v11-price-label">Prix public</small><div class="price">'+(verified?(r.fromPrice?"Dès ":"")+euro(price)+' HT':sany?"Tarif à confirmer":"À confirmer")+'</div>'+
+    '<div class="price-box"><small class="v11-price-label">Prix public</small><div class="price">'+(needsCieloConfiguration?euro(price)+' HT · bidet seul':verified?(r.fromPrice?"Dès ":"")+euro(price)+' HT':sany?"Tarif à confirmer":"À confirmer")+'</div>'+
     (heat&&verified&&r.ecoHT>0?'<div class="internal">Éco-contribution : '+euro(r.ecoHT)+' HT à part</div>':'')+
-    (sany?'<button class="btn primary add" type="button">Voir le modèle</button>':verified&&room&&(!heat||projectId)?'<button class="btn primary add" type="button">Ajouter au projet</button>':'')+'</div>';
+    (needsCieloConfiguration?'<button class="btn primary add" type="button">Configurer la bonde</button>':sany?'<button class="btn primary add" type="button">Voir le modèle</button>':verified&&room&&(!heat||projectId)?'<button class="btn primary add" type="button">Ajouter au projet</button>':'')+'</div>';
    const article=document.createElement("article");article.className="result v11-product-card";article.dataset.reference=r.reference;article.innerHTML=html;results.append(article);
    const img=article.querySelector("img");if(img)img.onerror=()=>{img.parentElement.parentElement.innerHTML='<div class="photo-missing">Visuel à vérifier</div>';article.querySelector(".photo-status")?.remove();};
    const add=article.querySelector(".add");if(add)add.onclick=async()=>{
@@ -2403,6 +2404,7 @@ function appendManufacturerCards(results,maker,rows,room,projectId,auth,{exactCo
     try{
      if(heat)await addIrsapToProject(r,room.id,projectId,auth);
      else if(sany)await window.SanyccesConfigurator.open("",{modelId:r.modelId,roomName:room?.title||"",onAdd:room?chosen=>addSanyccesToProject(chosen,room.id,projectId):undefined});
+     else if(needsCieloConfiguration)await window.HydroCieloConfigurator.openStudio({initialReference:r.reference,onAdd:room?chosen=>addCieloToProject(chosen,room.id,projectId):undefined});
      else addCieloToProject(r,room.id,projectId);
     }catch(e){toast(e?.message||"Article non ajouté.");}
     finally{add.disabled=false;}
@@ -3552,7 +3554,10 @@ function addCieloToProject(p,roomId,projectId){
     !Number.isFinite(p.price)||p.price<=0||p.totalPrice!==p.price||p.quantity!==1)throw Error("Tarif HT Cielo non vérifié.");
   if(p.cieloSeat&&!window.HydroCieloConfigurator?.isVerifiedWcComposition?.(p))
     throw Error("Abattant Cielo non vérifié. Aucun article ajouté.");
-  if(p.cieloComponents&&(!window.HydroCieloConfigurator?.isVerifiedCieloComponents?.(p)||p.cieloSeat))
+  const verifiedBidet=window.HydroCieloConfigurator?.isVerifiedBidetComposition?.(p);
+  if(window.HydroCieloConfigurator?.bidetDrainRequired?.(p.reference)&&!verifiedBidet)
+    throw Error("Bonde obligatoire non vérifiée. Aucun article ajouté.");
+  if(p.cieloComponents&&(!(verifiedBidet||window.HydroCieloConfigurator?.isVerifiedCieloComponents?.(p))||p.cieloSeat))
     throw Error("Composition Cielo non vérifiée. Aucun article ajouté.");
   const row=createSelectedProductRecord(p,roomId);
   if(!row)throw Error("Impossible d’ajouter cet article Cielo.");
