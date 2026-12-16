@@ -114,3 +114,32 @@ test('marbre vert 120 × 120 R10 : exigence conjointe de couleur variante, effet
  assert.ok(real&&api.matches(real,q,{grades,manifests}));
  for(const bad of [{reference:'TEST-R11'},{reference:'SANS-CLASSE'},{variantName:'Bianco'},{variantName:''},{format:'120×278 cm'},{collection:'TEST-PIERRE'},{category:'Robinetterie'},{designation:'Battiscopa Verde'}])assert.ok(!api.matches({...p,...bad},q,context),JSON.stringify(bad));
 });
+
+
+test('une marque demandée filtre les coloris des six catalogues réels',()=>{
+ const samples=[
+  ['carrelage vert Florim','Florim','catalog_florim.json.gz','766927'],
+  ['carrelage bleu CEDIT','CEDIT','catalog_cedit.json.gz','763506'],
+  ['carrelage bleu Marazzi','Marazzi','catalog_marazzi.json.gz','MDTT'],
+  ['carrelage bleu Fioranese','Fioranese','catalog_fioranese_2025.json','M5716R'],
+  ['carrelage vert WOW Design','WOW Design','catalog_wowdesign.json','132905'],
+  ['carreaux bleus 41zero42','41zero42','catalog_41zero42.json','4100535']
+ ];
+ const rows=samples.flatMap(([, ,file])=>file.endsWith('.gz')?read(file):require('../public/'+file));
+ for(const [prompt,maker,,ref] of samples){
+  const parsed=api.parse(prompt);
+  assert.ok(parsed.valid,prompt);
+  assert.deepEqual(parsed.filters.tileMaker,[maker],prompt);
+  const hits=rows.filter(p=>api.matches(p,parsed.filters,{grades,manifests}));
+  assert.ok(hits.some(p=>p.reference===ref),prompt);
+  assert.ok(hits.every(p=>p.manufacturer===maker),prompt);
+ }
+ for(const word of ['Wow','WowDesign','Wow-Design'])assert.deepEqual(api.parse('carrelage vert '+word).filters.tileMaker,['WOW Design']);
+ assert.deepEqual(api.parse('carrelage bleu 41 zero 42').filters.tileMaker,['41zero42']);
+ for(const prompt of ['carrelage bleu Marazzi ou Florim','carrelage bleu sans Marazzi','carrelage bleu pas WOW Design','carrelage bleu marque-inconnue']){
+  assert.equal(api.parse(prompt).valid,false,prompt);
+ }
+ const greens=api.parse('marbre vert Marazzi 120 × 120 R10').filters;
+ assert.deepEqual(greens.tileR,['R10']);
+ assert.equal(rows.filter(p=>api.matches(p,greens,{grades,manifests})).length,0);
+});

@@ -46,9 +46,15 @@
   if(/^(?:elle(?:\s+an)?|qr(?:\s+an)?)\s+\d/.test(shape))return 'trim';
   return '';
  }
+ // Marque demandée explicitement, même si d'autres fabricants ont le même coloris.
+ const makerNames={
+  Florim:/\bflorim\b/,CEDIT:/\bcedit\b/,Marazzi:/\bmarazzi\b/,
+  Fioranese:/\bfioranese\b/,'WOW Design':/\b(?:wow(?:[\s-]*design)?)\b/,
+  '41zero42':/\b41[\s-]*zero[\s-]*42\b/
+ };
  function parse(raw){
   const q=partQuery(raw);
-  const makers=[...new Set(q.match(/\b(?:florim|cedit)\b/g)||[])];
+  const makers=Object.keys(makerNames).filter(m=>makerNames[m].test(q));
   const parts=Object.keys(partWords).filter(key=>partWords[key].test(q));
   if(!parts.length&&!/\b(?:carrelages?|carreaux|carreau|gres\s+cerame|dalles?|marbr\w*|r(?:9|10|11|12|13))\b/.test(q))return null;
   if(/\b(?:vasque|baignoire|paroi|receveur|mitigeur|lavabo|wc|caniveau)\b/.test(q))return null;
@@ -65,12 +71,13 @@
   if(!s&&/\d\s*[x×]\s*\d/.test(q))return {valid:false};
   if((!levels.length&&/\bantiderap\w*\b/.test(q))||/\b(?:marbre naturel|vrai marbre|pierre naturelle)\b/.test(q))return {valid:false};
   const leftover=[...Object.values(tones),...Object.values(partWords)].reduce((s,re)=>s.replace(new RegExp(re.source,'g'),' '),[...sizes,...thick].reduce((t,m)=>t.replace(m[0],' '),q))
-   .replace(/\b(?:r(?:9|10|11|12|13)|florim|cedit)\b/g,' ')
+   .replace(/\b(?:r(?:9|10|11|12|13))\b/g,' ')
+   .replace(new RegExp(Object.values(makerNames).map(re=>re.source).join('|'),'g'),' ')
    .replace(/\b(?:je|veux|voudrais|cherche|recherche|souhaite|un|une|du|de|des|d|le|la|en|pour|et|avec|tres|plutot|assez|effet|imitation|format|finition|epaisseur|classement|ton|teinte|couleur|carrelages?|carreaux|carreau|gres|cerame|dalles?|marbr\w*|pierre|beton|bois|terrazzo|metal|tissu|vein\w*|vert\w*|verde|green|bleu\w*|blu|blue|noir\w*|nero|black|blanc\w*|bianco|white|beige|gris|grigia|grigio|grey|gray|mat|mate|mats|brillant|brillante|poli\w*|antiderap\w*)\b/g,' ')
    .replace(/[\s.,;:!?ʼ'’«»()-]/g,'');
   if(leftover)return {valid:false};
   const filters={family:['Carrelage']};
-  if(makers[0])filters.tileMaker=[makers[0]==='florim'?'Florim':'CEDIT'];
+  if(makers[0])filters.tileMaker=makers;
   if(parts[0])filters.tilePart=[partLabels[parts[0]]];
   if(s)filters.tileFormat=[canonical(num(s[1])*k,num(s[2])*k)];
   if(levels[0])filters.tileR=levels;
