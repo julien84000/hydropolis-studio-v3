@@ -501,6 +501,7 @@
   }
   matchBathAssemblyCards(api);
   for(const p of api.rows)if(kantoModel(p,book)){p.label='Vasque Kanto avec tablette en céramique';p.docs=[...new Set([...p.docs,kantoSheet])];}
+  for(const p of api.rows){const m=plinioModel(p,book);if(!m)continue;p.label='Meuble vasque Plinio '+m.width+' cm';p.docs=[...new Set([...p.docs,plinioSheet(m),plinioInstall])];}
   const roundItaca=api.rows.find(p=>p.id==='345'&&p.refs.includes('ITFREEP')&&p.refs.includes('ITFREEC'));
   if(roundItaca){roundItaca.tariffCollection='Itaca';roundItaca.label='Lavabo rond sur pied Itaca';}
   const known=pricingIndex(book);
@@ -845,8 +846,97 @@
   }
   bowl.onchange=finish.onchange=plumbing.onchange=update;update();
  }
+ // Plinio trade edition n°33 pp. 365–373: each cabinet needs one bowl, one
+ // same-width frame and either a shelf or a drawer (never both).
+ const plinioModels=Object.freeze({
+  '184':{width:85,bowl:'PNLA85',frame:'PNST85',woodFrame:'PNST85E',parts:['PNPI85L','PNPI85E','PNC85L','PNC85E'],prices:[950,1282,1059,1146,1188,1702,313,376,435,1279,1683,1604],sheet:'PNLA85-PNLA85SF-PNST85E-PNST85-PNP85L-PNP85E-PNC85L-PNC85E-PNSC10-PNSC'},
+  '252':{width:115,bowl:'PNLA115',frame:'PNST115',woodFrame:'PNST115E',parts:['PNPI115L','PNPI115E','PNC115L','PNC115E'],prices:[1105,1492,1215,1297,1322,1702,326,351,461,1466,1763,1705],sheet:'PNLA115-PNLA115SF-PNST115E-PNST115-PNP115L-PNP115E-PNC115L-PNC115E-PNSC10-PNSC'},
+  '251':{width:140,bowl:'PNLA',frame:'PNST',woodFrame:'PNSTE',parts:['PNPIL','PNPIE','PNCL','PNCE'],prices:[1288,1807,1277,1297,1387,1746,326,349,461,1400,1638,1845],sheet:'PNLA-PNLASF-PNSTE-PNST-PNPIL-PNPIE-PNCL-PNCE-PNSC10-PNSC'}
+ });
+ const plinioInstall='https://img.ceramicacielo.it/prodotti-pdf/K1_istr_Siwa_Plinio_Delfo.pdf';
+ const plinioSheet=m=>'https://img.ceramicacielo.it/prodotti-pdf/'+m.sheet+'.pdf';
+ const plinioCeramic=['TL','AG','AN','AV','BA','BR','CA','CN','CM','CP','FN','LV','LN','MU','PL','PM'];
+ const plinioWood=['RT','RN','RO','RS'];
+ const plinioColors=['OL','SM','AL','CO','NI','AM','FU','TP'];
+ const plinioLacquer=['TL','AG','AN','AV','BA','BR','CM','MU','PM'];
+ const plinioPartNames=['Tablette laquée','Tablette en finition bois','Tiroir laqué','Tiroir en finition bois'];
+ const authorizedPlinio=new WeakSet();
+ function plinioModel(p,b){
+  if(!p||!Object.hasOwn(plinioModels,p.id)||pid(p.url)!==p.id||!p.typeIds?.includes(15)||!p.collectionIds?.includes('29')||b?.edition!=='2025 / n°33'||b.currency!=='EUR'||!Array.isArray(b.rows))return null;
+  return plinioModels[p.id];
+ }
+ function plinioTariffs(p,b){
+  const m=plinioModel(p,b);if(!m)return null;
+  const rows=(ref,codes,price)=>codes.flatMap(code=>{
+   const exact=b.rows.filter(r=>r.collection==='Plinio'&&r.reference===ref&&clean(r.finishCode)===code);
+   if(exact.length!==1)return [];
+   const r=exact[0];
+   return r.pricingStatus==='public-source'&&r.publicPriceCents===price(code)*100&&clean(r.finish)&&
+    (code!==''||r.finish==='GLOSS WHITE')&&
+    // n°33 French sheet says 115 cm, but Excel labels bleached oak frame 155 cm.
+    !(ref==='PNST115E'&&code==='RS')?[r]:[];
+  });
+  const q=m.prices,c=[...plinioCeramic,...plinioColors],lac=[...plinioLacquer,...plinioColors];
+  return {m,bowls:[m.bowl,m.bowl+'SF'].flatMap(ref=>rows(ref,['',...c],x=>x?q[1]:q[0])),
+   frames:[...rows(m.frame,['NM','CM',...plinioColors],x=>x==='NM'?q[2]:x==='CM'?q[3]:q[4]),...rows(m.woodFrame,plinioWood,()=>q[5])],
+   parts:[rows(m.parts[0],lac,x=>plinioLacquer.includes(x)?q[6]:q[7]),rows(m.parts[1],plinioWood,()=>q[8]),
+    rows(m.parts[2],lac,x=>plinioLacquer.includes(x)?q[9]:q[10]),rows(m.parts[3],plinioWood,()=>q[11])].flat()};
+ }
+ const plinioRef=r=>[r.reference,r.finishCode].map(clean).filter(Boolean).join(' ');
+ function plinioSelection(p,b,{bowl,frame,part},{onAdd,priceBasis,verifiedAddRefs=[]}={}){
+  if(typeof onAdd!=='function'||priceBasis!=='HT')return null;
+  const x=plinioTariffs(p,b);if(!x)return null;
+  const rows=[x.bowls.find(r=>plinioRef(r)===bowl),x.frames.find(r=>plinioRef(r)===frame),x.parts.find(r=>plinioRef(r)===part)];
+  if(rows.some(r=>!r||!(verifiedAddRefs===true||Array.isArray(verifiedAddRefs)&&verifiedAddRefs.includes(clean(r.reference)+'|plinio'))))return null;
+  const {m}=x, drawer=m.parts.indexOf(rows[2].reference)>=2;
+  // The catalogue asset illustrates the drawer, not the shelf configuration.
+  const image=drawer?(official(p.image,'image')||cataloguePhotoPath(p.image)):'';
+  const titles=[rows[0].reference.endsWith('SF')?'Vasque Plinio sans trou':'Vasque Plinio monotrou',
+    rows[1].reference===m.frame?'Piètement Plinio en acier peint':'Piètement Plinio en bois',
+    plinioPartNames[m.parts.indexOf(rows[2].reference)]+' Plinio'];
+  const parts=rows.map((r,i)=>Object.freeze({manufacturer:'Ceramica Cielo',reference:plinioRef(r),collection:'Plinio',
+   category:['Lavabo','Piètement',drawer?'Tiroir':'Tablette'][i],productType:i===0?'Lavabo':'Accessoire',
+   designation:titles[i]+' '+m.width+' cm'+(i===0?' · mobilier seul, sans raccordement ; fixations murales 54/A et FIME à confirmer':''),finish:r.finish,quantity:1,pricingUnit:'piece',
+   price:r.publicPriceCents/100,totalPrice:r.publicPriceCents/100,image:i===0?image:'',
+   images:Object.freeze(i===0&&image?[image]:[]),imageSource:i===0&&image?'manufacturer':'',
+   imageFinishMatch:i===0&&image?'model-only':'missing',technicalSheetUrl:plinioSheet(m),
+   manufacturerUrl:i===0?official(p.url):'',pricingStatus:'verified',configuratorType:'cielo-2025'}));
+  const selected=Object.freeze({...parts[0],cieloComponents:Object.freeze(parts.slice(1))});
+  authorizedPlinio.add(selected);return selected;
+ }
+ function renderPlinioAssembly(body,product,book,opts,close){
+  const data=plinioTariffs(product,book);if(!data)return;
+  const {m,bowls,frames,parts}=data, p=el('section','','cielo-pedestal cielo-plinio-assembly');body.append(p);
+  p.append(el('h4','Configurer le meuble vasque Plinio '+m.width+' cm'));
+  const field=(name,start,rows,kind)=>{
+   const label=el('label',name+' '),select=el('select');select.setAttribute('aria-label',name);
+   select.add(new Option(start,''));
+   for(const r of rows)select.add(new Option(kind(r)+' · '+r.finish+' · '+eur(r.publicPriceCents)+' HT',plinioRef(r)));
+   label.append(select);p.append(label);return select;
+  };
+  const bowl=field('Vasque en céramique','Choisir le perçage et la finition',bowls,r=>r.reference.endsWith('SF')?'Sans trou':'Monotrou');
+  const frame=field('Piètement','Choisir le piètement et sa finition',frames,r=>r.reference===m.frame?'Acier peint':'Bois');
+  const part=field('Tablette ou tiroir','Choisir une tablette ou un tiroir',parts,r=>plinioPartNames[m.parts.indexOf(r.reference)]);
+  p.append(el('p','Seuls la vasque, le piètement et la tablette ou le tiroir sont chiffrés. La notice prescrit des fixations murales 54/A et FIME : vérifier si elles sont fournies. Elles ne sont pas ajoutées. Bonde, siphon, robinetterie et panier non compris. Le visuel illustre le modèle avec tiroir.','cielo-finish-note'));
+  if(m.width===115)p.append(el('p','Piètement en chêne blanchi : référence à confirmer, non proposée.','cielo-finish-note'));
+  const state=el('p','','cielo-detail-status');state.setAttribute('role','status');p.append(state);
+  const summary=el('div','','cielo-prices');p.append(summary);
+  function update(){
+   state.textContent='';summary.replaceChildren();
+   const picked=plinioSelection(product,book,{bowl:bowl.value,frame:frame.value,part:part.value},opts);if(!picked)return;
+   const rows=[picked,...picked.cieloComponents], list=el('div','','cielo-wc-options');
+   for(const r of rows)list.append(el('p',r.designation+' · '+r.reference+' · '+eur(Math.round(r.price*100))+' HT'));
+   list.append(el('p','Sous-total des 3 éléments : '+eur(rows.reduce((acc,r)=>acc+Math.round(r.price*100),0))+' HT','cielo-wc-total'));
+   const add=el('button','Ajouter les 3 éléments au devis','cielo-add');add.type='button';
+   add.onclick=async()=>{add.disabled=bowl.disabled=frame.disabled=part.disabled=true;
+    try{if(!await opts.onAdd(picked))throw Error('Éléments non ajoutés.');close();}
+    catch(e){state.textContent=e?.message||'Éléments non ajoutés.';add.disabled=bowl.disabled=frame.disabled=part.disabled=false;}};
+   summary.append(list,add);
+  }
+  bowl.onchange=frame.onchange=part.onchange=update;update();
+ }
  const authorizedBathAssembly=new WeakSet();
- function isVerifiedCieloComponents(item){return isVerifiedItacaPedestalComposition(item)||!!item&&(authorizedBathAssembly.has(item)||authorizedKanto.has(item));}
+ function isVerifiedCieloComponents(item){return isVerifiedItacaPedestalComposition(item)||!!item&&(authorizedBathAssembly.has(item)||authorizedKanto.has(item)||authorizedPlinio.has(item));}
  function bathAssemblySelection(product,book,finishCode,{onAdd,priceBasis,verifiedAddRefs=[]}={}){
   if(typeof onAdd!=='function'||priceBasis!=='HT')return null;
   const data=exactBathTariffs(product,book),bath=data?.choices.get(finishCode);
@@ -955,6 +1045,8 @@
      }
      if(itacaPedestalRows(product,book)){
       const detailStatus=el('p','','cielo-detail-status');detailStatus.setAttribute('role','status');body.append(detailStatus);renderItacaPedestal(body,detailStatus,product,book,options,()=>d.close());
+     }else if(plinioModel(product,book)){
+      renderPlinioAssembly(body,product,book,options,()=>d.close());
      }else if(kantoModel(product,book)){
       renderKantoAssembly(body,product,book,options,()=>d.close());
      }else if(product.tariffs?.length){
@@ -1153,5 +1245,5 @@
   const officialManifest=await fetch('/cielo-official-configurator-catalogue.json',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).catch(()=>null);
   return open(data,cards,book,supplemental,{priceBasis:'HT',verifiedAddRefs:true,modelPhotos,officialManifest,onAdd,initialReference});
  }
- return {open,openStudio,browseCatalogue,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection,finishChip,wcOptions,isVerifiedWcComposition,manufacturerPreviewUrl,officialTariffCard,browseModels,itacaPedestalFinishes,itacaPedestalSelection,isVerifiedItacaPedestalComposition,bathAssemblySelection,isVerifiedCieloComponents,bidetDrainRequired,bidetOptions,withBidetDrain,isVerifiedBidetComposition,kantoSelection};
+ return {open,openStudio,browseCatalogue,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection,finishChip,wcOptions,isVerifiedWcComposition,manufacturerPreviewUrl,officialTariffCard,browseModels,itacaPedestalFinishes,itacaPedestalSelection,isVerifiedItacaPedestalComposition,bathAssemblySelection,isVerifiedCieloComponents,bidetDrainRequired,bidetOptions,withBidetDrain,isVerifiedBidetComposition,kantoSelection,plinioTariffs,plinioSelection};
 });

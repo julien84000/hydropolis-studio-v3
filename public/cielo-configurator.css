@@ -64,3 +64,9 @@
  .cielo-catalogue .cielo-finish{min-width:0;overflow-wrap:anywhere}
 }
 .cielo-catalogue .cielo-photo-note{display:block;color:#50544a;margin:0 0 .45rem}
+
+/* Only the Plinio assembly has three independently specified components. */
+.cielo-plinio-assembly {min-width:0;max-width:100%}
+.cielo-plinio-assembly label {display:grid;gap:.35rem;margin-bottom:.65rem}
+.cielo-plinio-assembly select {display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;padding:.55rem;border:1px solid #c9c4b8;border-radius:8px;background:#fff;color:#272620;font:inherit}
+.cielo-plinio-assembly .cielo-wc-options p {overflow-wrap:anywhere}
