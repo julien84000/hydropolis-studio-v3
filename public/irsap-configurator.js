@@ -17,6 +17,93 @@ function browseGroups(groups,kind,energy=''){return groups.filter(g=>g.kind===ki
 function variants(rows,kind,range,energy,finish){
  return rows.filter(r=>r.kind===kind&&r.range===range&&(!energy||r.energy===energy)&&(!finish||r.finish?.code===finish));
 }
+// Sommaires IRSAP fournis par Julien : salle de bains hydraulique p. 174–274 ; électrique p. 310–311.
+const labels={collection:'La collection',asym:'Asymétrique',sym:'Symétrique',mobile:'Amovible',horizontal:'Horizontal',classic:'Classique',central:'E-Central',now:'Connecté NOW',other:'Autres gammes'};
+const profiles={
+ 'eau-chaude':[
+  ['collection',['itis','dedalo','quadraqua','sequenze','step']],
+  ['asym',['blues','kalimba','jazzs','souls','funkys']],
+  ['sym',['page','net','ellipsis30','ellipsis','xilo','arpa12','kart']],
+  ['mobile',['getup']],['horizontal',['step','rigo']],['classic',['novo','quadre','ares','venus']]
+ ],
+ electrique:[
+  ['collection',['dedalo','sequenze','quadraqua','step']],
+  ['asym',['jazzs','souls','funkys','kalimba']],['mobile',['getup']],
+  ['sym',['page','net','ellipsis30','ellipsis','arpa12','kart','xilo','quadre','fleche','arche']],
+  ['central',['souls','ellipsis30','xilo','quadre','fleche']],['now',['jazzs','souls','kalimba','getup','arpa12']]
+ ]
+};
+function catalogKey(name){
+ const n=norm(name).replace(/[^a-z0-9]/g,'');
+ return {arpa12b:'arpa12',stepe:'step',stephorizontal:'step',stepvertical:'step'}[n]||n;
+}
+function isHorizontalStep(row){
+ const d=norm(row.designation);
+ if(/\bvertical\w*\b/.test(d))return false;
+ return /\bhorizontal\w*\b/.test(d)||catalogKey(row.range)==='step'&&row.widthMm>0&&row.heightMm>0&&row.widthMm>row.heightMm;
+}
+// IRSAP brochure NOW: neutral code specifies Connecté for the listed
+// Jazz_S, Soul_S, Kalimba and Get Up sizes. Arpa 12 Wi-Fi additionally requires
+// the exact type V code and “connecté” designation in the current pricing XLS.
+const nowCodes={
+ jazzs:/^Z[RL](?:S050|M050|L060|G060)V[A-Z0-9]{2}A4[A-Z0-9]{2}NNN$/,
+ souls:/^U[RL][PSME]055V[A-Z0-9]{2}A4[A-Z0-9]{2}NNN$/,
+ kalimba:/^C[BH](?:[ML]050|E060)V[A-Z0-9]{2}A4[A-Z0-9]{2}NNN$/,
+ getup:/^GU[ML]055V[A-Z0-9]{2}A4[A-Z0-9]{2}NNN$/,
+ arpa12:/^AB[ESML]050V[A-Z0-9]{2}A4[A-Z0-9]{2}NNN$/
+};
+function nowVerified(row){
+ return row.energy==='electrique'&&!!nowCodes[catalogKey(row.range)]?.test(row.reference)&&/\bconnecte\b/.test(norm(row.designation));
+}
+function configurationOption(row,section){
+ const key=catalogKey(row.range),code=String(row.reference||'');
+ if(key==='ares'&&row.energy==='eau-chaude'&&/^EI[A-Z]\d{3}B(?:01|50)IR[A-Z0-9]{2}NNN$/.test(code)){
+  return {label:'Raccordement',value:code.slice(7,9)==='50'?'Raccordement central 50 mm':'Raccordement standard'};
+ }
+ if(section==='now'&&nowVerified(row)){
+  const side={ZR:'droite',ZL:'gauche',UR:'droite',UL:'gauche',CB:'droite',CH:'gauche'}[code.slice(0,2)];
+  if(side)return {label:'Collecteur',value:side==='droite'?'Collecteur à droite':'Collecteur à gauche'};
+ }
+ return null;
+}
+function sectionMatches(row,section){
+ if(!section)return true;
+ const key=catalogKey(row.range),d=norm(row.designation);
+ if(section==='horizontal')return key==='rigo'||key==='step'&&isHorizontalStep(row);
+ if(section==='collection'&&row.energy==='eau-chaude'&&key==='step')return !isHorizontalStep(row);
+ if(section==='central')return /\be[\s_-]+central\b/.test(d);
+ if(section==='now')return nowVerified(row);
+ return true;
+}
+function sectionEvidence(rows){
+ const out={};
+ for(const r of rows){
+  if(r.kind!=='seche-serviettes'||!profiles[r.energy])continue;
+  const key=catalogKey(r.range);
+  for(const [section,allowed] of profiles[r.energy])if(allowed.includes(key)&&sectionMatches(r,section)){
+   if(!out[r.energy])out[r.energy]=[];
+   if(!out[r.energy].includes(section))out[r.energy].push(section);
+  }
+ }
+ return out;
+}
+function browseSections(groups,kind,energy){
+ const candidates=browseGroups(groups,kind,energy), profile=profiles[energy];
+ if(kind!=='seche-serviettes'||!profile)return [{key:'',label:'',groups:candidates}];
+ const seen=new Set(),sections=profile.map(([key,ranges])=>{
+  const gs=ranges.flatMap(range=>candidates.filter(g=>{
+   if(catalogKey(g.name)!==range)return false;
+   if(['central','now'].includes(key)||key==='horizontal'&&range==='step'||key==='collection'&&range==='step'&&energy==='eau-chaude')
+    return !!g.sections?.[energy]?.includes(key);
+   return true;
+  }));
+  gs.forEach(g=>seen.add(g.name));
+  return {key,label:labels[key],groups:gs};
+ }).filter(x=>x.groups.length);
+ const remaining=candidates.filter(g=>!seen.has(g.name));
+ if(remaining.length)sections.push({key:'other',label:labels.other,groups:remaining});
+ return sections;
+}
 function availableFinishes(rows){
  const m=new Map();for(const r of rows)if(r.finish?.code&&r.finish?.label)m.set(r.finish.code,r.finish);
  return [...m.values()].sort((a,b)=>a.label.localeCompare(b.label,'fr'));
@@ -47,8 +134,8 @@ function open({groups,loadRows,swatches={},onAdd}){
  const d=el('dialog','','irsap-dialog'),h=el('h2','IRSAP'),close=el('button','Fermer');d.id='irsap-configurator';h.id='irsap-heading';d.setAttribute('aria-labelledby',h.id);
  close.type='button';close.onclick=()=>d.close();
  const nav=el('nav'),status=el('p');status.setAttribute('role','status');const main=el('section');d.append(h,close,nav,status,main);
- let kind='seche-serviettes',energy='',selected=null,size='',power='',finish='',reference='',request=0;
- const reset=()=>{size='';power='';finish='';reference='';};
+ let kind='seche-serviettes',energy='',section='',selected=null,size='',power='',finish='',reference='',configuration='',request=0;
+ const reset=()=>{size='';power='';finish='';reference='';configuration='';};
  const rowCache=new Map();
  function readRows(group){
   const key=group.kind+'|'+group.name;
@@ -60,26 +147,44 @@ function open({groups,loadRows,swatches={},onAdd}){
  const photo=(host,g)=>{const url=official(g.cover?.byEnergy?.[energy]?.image||g.cover?.image,'image');if(!url){host.append(el('span','Visuel fabricant à vérifier'));return;}
   const img=el('img');img.src=url;img.alt='';img.title='Photo fabricant de la gamme · finition illustrative';img.loading='lazy';img.addEventListener('error',()=>img.replaceWith(el('span','Visuel fabricant à vérifier')),{once:true});host.append(img);};
  const link=(url,caption)=>{const l=el('a',caption);l.href=official(url);l.target='_blank';l.rel='noopener';return l;};
- const pills={};for(const [id,label] of Object.entries(families)){const b=el('button',label);b.type='button';b.onclick=()=>{kind=id;energy='';selected=null;reset();render();};nav.append(b);pills[id]=b;}
+ const pills={};for(const [id,label] of Object.entries(families)){const b=el('button',label);b.type='button';b.onclick=()=>{kind=id;energy='';section='';selected=null;reset();render();};nav.append(b);pills[id]=b;}
  async function render(){
   const mine=++request;main.replaceChildren();status.textContent='';
   for(const [id,p] of Object.entries(pills))p.setAttribute('aria-pressed',String(kind===id));
   if(!selected){
-   main.append(options('Mode de chauffage',[['','Choisir…'],...modeOrder.filter(mode=>browseGroups(groups,kind,mode).length).map(mode=>[mode,mode==='ventile'?'Ventilé · gamme dédiée':energies[mode]])],energy,v=>{energy=v;reset();render();}));
+   main.append(options('Mode de chauffage',[['','Choisir…'],...modeOrder.filter(mode=>browseGroups(groups,kind,mode).length).map(mode=>[mode,mode==='ventile'?'Ventilé · gamme dédiée':energies[mode]])],energy,v=>{energy=v;section='';reset();render();}));
    main.append(link(sources[kind],'Voir la gamme officielle'));
    if(!energy){status.textContent='Choisissez d’abord le mode de chauffage.';return;}
-   const grid=el('div','','irsap-gallery');
-   for(const g of browseGroups(groups,kind,energy)){const b=el('button','','irsap-card');b.type='button';photo(b,g);b.append(el('strong',g.name));b.onclick=()=>{selected=g;reset();render();};grid.append(b);}
-   main.append(grid);return;
+   for(const lane of browseSections(groups,kind,energy)){
+    const row=el('section','','irsap-range-section');
+    if(lane.label)row.append(el('h3',lane.label));
+    const grid=el('div','','irsap-gallery');
+    for(const g of lane.groups){
+     const b=el('button','','irsap-card');b.type='button';
+     if(lane.key==='horizontal'&&catalogKey(g.name)==='step')b.append(el('span','Photo horizontale à vérifier'));
+     else photo(b,g);
+     b.append(el('strong',g.name));
+     b.onclick=()=>{section=lane.key;selected=g;reset();render();};grid.append(b);
+    }
+    row.append(grid);main.append(row);
+   }
+   return;
   }
   const b=el('button','Retour aux collections');b.type='button';b.onclick=()=>{selected=null;reset();render();}; main.append(b,el('h3',selected.name));
   status.textContent='Chargement des références…';
   let rows;try{rows=await readRows(selected);}catch{if(mine===request)status.textContent='Références non disponibles.';return;}
   if(mine!==request||!d.isConnected)return;
-  const scoped=variants(rows,kind,selected.name,energy,'');
+  let scoped=variants(rows,kind,selected.name,energy,'').filter(r=>sectionMatches(r,section));
   if(!scoped.length){status.textContent='Aucune référence pour ce mode de chauffage.';return;}
   const controls=el('div','','irsap-controls');main.append(controls);
   const placeholder=[['','Choisir…']];
+  const tracked=scoped.map(r=>configurationOption(r,section));
+  const named=tracked.filter(Boolean),variations=[...new Set(named.map(x=>x.value))];
+  if(named.length===tracked.length&&variations.length>1&&named.every(x=>x.label===named[0].label)){
+   controls.append(options(named[0].label,placeholder.concat(variations.map(x=>[x,x])),configuration,v=>{configuration=v;size='';power='';finish='';reference='';render();}));
+   if(!configuration){status.textContent='Choisissez '+(named[0].label==='Collecteur'?'le côté du collecteur.':'le raccordement.');return;}
+   scoped=scoped.filter(r=>configurationOption(r,section)?.value===configuration);
+  }
   controls.append(options('Dimensions',placeholder.concat(choices(scoped,dimKey,dimensionLabel,(a,b)=>(a.heightMm||Infinity)-(b.heightMm||Infinity)||(a.widthMm||Infinity)-(b.widthMm||Infinity))),size,v=>{size=v;power='';finish='';reference='';render();}));
   if(!size){status.textContent='Choisissez les dimensions.';return;}
   const sized=scoped.filter(r=>dimKey(r)===size);
@@ -127,5 +232,5 @@ function open({groups,loadRows,swatches={},onAdd}){
  }
  d.addEventListener('close',()=>d.remove(),{once:true});document.body.append(d);d.showModal();render();return d;
 }
-return {open,browseGroups,variants,availableFinishes,documentLinks,official,dimKey,powerKey,powerLabel};
+return {open,browseGroups,browseSections,sectionEvidence,sectionMatches,nowVerified,configurationOption,variants,availableFinishes,documentLinks,official,dimKey,powerKey,powerLabel};
 });

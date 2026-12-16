@@ -1978,7 +1978,7 @@ async function openIrsapCatalogue(){
   if(!cloud.token||cloud.token!==auth||document.querySelector("#irsap-configurator"))return;
   const images=new Map((Array.isArray(covers)?covers:[]).map(g=>[g.kind+"|"+g.name,g.cover]));
   if(!Array.isArray(payload.groups))throw new Error("Catalogue IRSAP indisponible.");
-  const groups=payload.groups.filter(g=>g&&Array.isArray(g.energy)).map(g=>({kind:g.kind,name:g.range,supportedEnergy:g.energy,cover:images.get(g.kind+"|"+g.range)||null}));
+  const groups=payload.groups.filter(g=>g&&Array.isArray(g.energy)).map(g=>({kind:g.kind,name:g.range,supportedEnergy:g.energy,sections:g.sections||{},cover:images.get(g.kind+"|"+g.range)||null}));
   window.HydroIrsap.open({groups,swatches,
     onAdd:projectId&&roomById(roomId)?p=>addIrsapToProject(p,roomId,projectId,auth):undefined,
     loadRows:async g=>{

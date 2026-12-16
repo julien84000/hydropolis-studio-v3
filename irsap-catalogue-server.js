@@ -65,6 +65,7 @@ function validate(bytes){
   hash:crypto.createHash('sha256').update(bytes).digest('hex')};
 }
 function active(catalogue,r,today){return catalogue.studioEffective<=today&&r.status==='A'&&(r.tariffDate<=today||r.tariffDate===catalogue.manufacturerEffective);}
+const {sectionEvidence}=require('./public/irsap-configurator.js');
 const rangeCovers=new Map(require('./public/irsap-collection-covers.json').map(g=>[g.kind+'|'+g.name,g.cover]));
 function coverFor(r){return rangeCovers.get(r.kind+'|'+r.range)?.byEnergy?.[r.energy]?.image||'';}
 function sales(catalogue,r,today){
@@ -229,7 +230,7 @@ function install(app,{requireAuth,requireAdmin,pgPool,dataDir,production,getTerm
    return res.status(503).json({error:'Disponibilité du catalogue IRSAP non vérifiée.'});
   }
  });
- app.get(route+'/groups',guarded((req,res,c)=>res.json({manufacturerEffective:c.manufacturerEffective,studioEffective:c.studioEffective,groups:[...c.byGroup.values()].map(xs=>({kind:xs[0].kind,range:xs[0].range,count:xs.length,energy:[...new Set(xs.map(x=>x.energy))]}))})));
+ app.get(route+'/groups',guarded((req,res,c)=>res.json({manufacturerEffective:c.manufacturerEffective,studioEffective:c.studioEffective,groups:[...c.byGroup.values()].map(xs=>({kind:xs[0].kind,range:xs[0].range,count:xs.length,energy:[...new Set(xs.map(x=>x.energy))],sections:sectionEvidence(xs)}))})));
  app.get(route+'/group',guarded((req,res,c,today)=>{
   if(!kinds.has(req.query.kind)||!small(req.query.range,94))return res.status(400).json({error:'Collection non reconnue.'});
   const group=c.byGroup.get(req.query.kind+'|'+req.query.range);
