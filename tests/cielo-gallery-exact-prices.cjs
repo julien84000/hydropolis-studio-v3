@@ -5,6 +5,9 @@ const Cielo=require('../public/cielo-configurator');
 const pub=path.resolve(__dirname,'../public');
 const j=name=>JSON.parse(fs.readFileSync(path.join(pub,name)));
 const prices=JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(pub,'cielo-public-prices.json.gz'))));
+const assemblyIds=[69,70];
+const simpleAddedIds=[56,58,64,72,73,74,75,76,77,121,122,123,180,181,185,186,251,317,681,682,683,717,721,722,723,795];
+const options={onAdd(){},priceBasis:'HT',verifiedAddRefs:true};
 const models=j('cielo-official-configurator-catalogue.json').collections.flatMap(([,collection,,rows])=>rows.map(([id,label])=>({id,collection,label})));
 const api=Cielo.joinPrices(Cielo.visualSeed(j('cielo-evidence-seed.json'),j('cielo-cards-by-type.json'),j('cielo-model-codes-extra.json')),prices,j('cielo-pdf-model-photos.json'));
 const unified=Cielo.browseModels(api,j('cielo-official-configurator-catalogue.json'));
@@ -28,7 +31,28 @@ const expected={
  888:[['OTLS'],25],891:[['OTVSK','OTVSKN'],20],
  892:[['OTBS'],19],893:[['OTVAK','OTVAKN'],20],894:[['OTBI'],19]
 };
-assert.deepEqual(models.filter(m=>Cielo.officialTariffCard(m,api.rows)).map(m=>m.id).sort((a,b)=>a-b),Object.keys(expected).map(Number));
+assert.deepEqual(models.filter(m=>Cielo.officialTariffCard(m,api.rows)).map(m=>m.id).sort((a,b)=>a-b),[...Object.keys(expected).map(Number),...simpleAddedIds,...assemblyIds].sort((a,b)=>a-b));
+for(const id of simpleAddedIds){
+ const p=card(id);
+ assert.ok(p.tariffs.length>0);
+ for(const row of p.tariffs){
+  const q=Cielo.quoteSelection(p,row,options);
+  assert.ok(q,`Official model ${id} is not a quotable single item`);
+  assert.equal(q.reference,[row.reference,row.finishCode].filter(Boolean).join(' '));
+  const source=prices.rows.filter(x=>x.collection===row.collection&&x.reference===row.reference&&x.finishCode===row.finishCode);
+  assert.equal(source.length,1);
+  assert.equal(Math.round(q.price*100),source[0].publicPriceCents);
+ }
+}
+for(const [id,ref,total] of [[69,'DABAT',4451],[70,'FEBAT',4975]]){
+ const p=card(id), white=p.tariffs.find(t=>t.finishCode==='BI');
+ assert.ok(white);
+ assert.equal(Cielo.quoteSelection(p,white,options),null);
+ const q=Cielo.bathAssemblySelection(p,prices,'BI',options);
+ assert.equal(q.reference,ref+' BI');
+ assert.deepEqual(q.cieloComponents.map(x=>[x.reference,x.price]),[['SHCOMEC',135]]);
+ assert.equal(q.price+q.cieloComponents[0].price,total);
+}
 for(const [id,[refs,count]] of Object.entries(expected)){
  const p=card(Number(id));
  assert.deepEqual(p.refs,refs);
@@ -43,4 +67,4 @@ assert.equal(Cielo.officialTariffCard(models.find(m=>m.id===1041),[bad]),null);
 const wc=card(1041), avena=wc.tariffs.find(t=>t.reference==='ITVAK'&&t.finishCode==='AV');
 assert.equal(avena.publicPriceCents,79700);
 assert.ok(Cielo.wcOptions(wc,avena,Cielo.pricingIndex(prices)).seats.some(s=>s.reference==='CPVITTF AV'&&s.price===326));
-console.log('14 cartes officielles Cielo, tarifs/finitions exacts et refus des compositions acier non rapprochées.');
+console.log('42 cartes officielles Cielo : 40 produits à tarif exact, 2 baignoires avec vidage obligatoire, compositions acier non rapprochées exclues.');
