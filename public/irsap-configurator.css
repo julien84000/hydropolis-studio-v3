@@ -13,3 +13,7 @@
 .irsap-result-image{display:block;width:90px;max-height:110px;object-fit:contain}
 
 .irsap-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:.75rem;margin:.75rem 0}.irsap-field{display:flex;flex-direction:column;gap:.3rem;min-width:0;font-weight:600}.irsap-field select{width:100%;min-width:0;font-weight:400}.irsap-swatch{font-size:.87rem!important}.irsap-details{display:grid;justify-items:start;gap:.55rem;border-top:1px solid #c9c4b8;padding-top:1rem}.irsap-details h3,.irsap-details p{margin:0}.irsap-details button{background:#454940;color:#fff}.irsap-details a{margin:.25rem 0}
+
+.irsap-range-section{margin:1rem 0 1.3rem;padding-top:.75rem;border-top:1px solid #d5cec2}
+.irsap-range-section h3{margin:0 0 .45rem;font-weight:650;font-size:1.04rem}
+.irsap-range-section .irsap-gallery{margin:.45rem 0}

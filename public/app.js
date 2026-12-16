@@ -1944,7 +1944,10 @@ function updateDependentFilters(resetCollection=false,resetCategory=false,resetF
 async function addIrsapToProject(p,roomId,projectId,auth){
   if(cloud.loadingProject||!projectId||cloud.currentProjectId!==projectId||cloud.token!==auth||!roomById(roomId))
     throw new Error("Le projet ou la session a changé. Rouvrez IRSAP depuis la bonne pièce.");
-  const quote=await apiFetch("/api/irsap-catalogue/quote?"+new URLSearchParams({reference:p.reference}),{cache:"no-store"});
+  const accessoryRefs=Array.isArray(p.accessoryRefs)?p.accessoryRefs:[];
+  const query=new URLSearchParams({reference:p.reference});
+  if(accessoryRefs.length)query.set('options',accessoryRefs.join(','));
+  const quote=await apiFetch("/api/irsap-catalogue/quote?"+query,{cache:"no-store"});
   if(cloud.loadingProject||cloud.currentProjectId!==projectId||cloud.token!==auth||!roomById(roomId))
     throw new Error("Le projet ou la session a changé. Aucun article ajouté.");
   if(quote.reference!==p.reference||quote.status!=="price-verified"||!Number.isFinite(quote.saleHT)||quote.saleHT<=0||
@@ -1963,7 +1966,15 @@ async function addIrsapToProject(p,roomId,projectId,auth){
     installationGuideUrl:docs.find(x=>x.label==="Notice de pose")?.url||"",
     configuratorType:"irsap-fabdis"
   },roomId);
-  return !!commitSelectedRecords([record],{showProject:true})[0];
+  const quotedOptions=Array.isArray(quote.accessories)?quote.accessories:[];
+  if(!record||quotedOptions.length!==accessoryRefs.length||quotedOptions.some((v,i)=>v.reference!==accessoryRefs[i]||v.status!=="price-verified"||!Number.isFinite(v.saleHT)||v.saleHT<=0||!Number.isFinite(v.ecoHT)||v.ecoHT<0))throw new Error("Composition IRSAP non vérifiée. Aucun article ajouté.");
+  const parts=quotedOptions.map(v=>createSelectedProductRecord({
+    manufacturer:"IRSAP",reference:v.reference,collection:quote.range,designation:v.designation,
+    category:"Accessoires IRSAP",finish:v.finish,quantity:1,pricingUnit:"piece",price:v.saleHT,totalPrice:v.saleHT,
+    irsapEcoHT:v.ecoHT,configuratorType:"irsap-fabdis"
+  },roomId,record.id));
+  if(parts.some(v=>!v))throw new Error("Composition IRSAP incomplète. Aucun article ajouté.");
+  return commitSelectedRecords([record,...parts],{showProject:true}).length===1+parts.length;
 }
 async function openIrsapCatalogue(){
   if(!cloud.token)throw new Error("Connectez-vous pour ouvrir le catalogue IRSAP.");
@@ -1978,7 +1989,7 @@ async function openIrsapCatalogue(){
   if(!cloud.token||cloud.token!==auth||document.querySelector("#irsap-configurator"))return;
   const images=new Map((Array.isArray(covers)?covers:[]).map(g=>[g.kind+"|"+g.name,g.cover]));
   if(!Array.isArray(payload.groups))throw new Error("Catalogue IRSAP indisponible.");
-  const groups=payload.groups.filter(g=>g&&Array.isArray(g.energy)).map(g=>({kind:g.kind,name:g.range,supportedEnergy:g.energy,cover:images.get(g.kind+"|"+g.range)||null}));
+  const groups=payload.groups.filter(g=>g&&Array.isArray(g.energy)).map(g=>({kind:g.kind,name:g.range,supportedEnergy:g.energy,sections:g.sections||{},cover:images.get(g.kind+"|"+g.range)||null}));
   window.HydroIrsap.open({groups,swatches,
     onAdd:projectId&&roomById(roomId)?p=>addIrsapToProject(p,roomId,projectId,auth):undefined,
     loadRows:async g=>{
