@@ -52,6 +52,10 @@
   const tapsAndParts=/\b(?:robinet\w*|robinett\w*|rubinett\w*|taps?|faucets?|mixers?|mitigeur\w*|melangeur\w*|miscelator\w*|batteria|batterie|thermosta\w*|cartucc\w*|cartouche\w*|piastr\w*|placche\w*|flush plates?|soap dispensers?|spouts?|bocca|becs?|sifon\w*|siphon\w*|traps?|plaque de commande|corps d encastrement|raccord\w*)\b/;
   if(tapsAndParts.test(identity))return false;
   if(noAccessory.test(category)||/^(?:bonde|siphon|kit|jeu|fixation|abattant|compl[eé]ment|demi colonne|plateau)\b/.test(name))return false;
+  // Some feeds group bidets and toilets under "WC". The actual item wins
+  // over the broad category; WC lavants with a bidet function remain WC.
+  const itemName=norm([p.designation,p.productType,p.originalDescription,p.originalDescriptionIT].filter(Boolean).join(' '));
+  if(tag==='WC'&&/\b(?:bidets?|bidetsuspendu)\b/.test(itemName)&&!families.WC.test(itemName))return false;
   if(tag==='Vasque'){
    // In the Nicolazzi feed, the exact category "Lavabo" is a plumbing usage.
    if(norm(p.manufacturer)==='nicolazzi'&&!/^vasques?\b/.test(category))return false;

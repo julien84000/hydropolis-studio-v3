@@ -11,7 +11,7 @@
  const effects={marbre:'Marbre',pierre:'Pierre',beton:'Béton',bois:'Bois',terrazzo:'Terrazzo',metal:'Métal',tissu:'Tissu'};
  const officialTone={'Marazzi|MANE':'vert','Marazzi|MAF0':'vert'}; // Marazzi Grande Marble Look : Verde Aver et Verde Borgogna.
  const toneLabels={vert:'Vert',bleu:'Bleu',noir:'Noir',blanc:'Blanc',beige:'Beige',gris:'Gris',brun:'Brun',rouge:'Rouge',rose:'Rose',jaune:'Jaune',orange:'Orange',violet:'Violet',indigo:'Indigo',turquoise:'Turquoise',creme:'Crème',ocre:'Ocre',terracotta:'Terracotta',bordeaux:'Bordeaux',anthracite:'Anthracite'};
- const tones={vert:/\b(?:vert(?:e|es|s)?|verde|green)\b/,bleu:/\b(?:bleu(?:e|es|s)?|blu|blue)\b/,noir:/\b(?:noir(?:e|es|s)?|nero|black)\b/,blanc:/\b(?:blanc(?:he|hes|s)?|bianco|white)\b/,beige:/\bbeige\b/,gris:/\b(?:gris|grigia|grigio|grey|gray)\b/,brun:/\b(?:brun(?:e|es|s)?|marron(?:e|es|s)?|brown|marrone)\b/,rouge:/\b(?:rouges?|rosso|red)\b/,rose:/\b(?:roses?|rosa|pink)\b/,jaune:/\b(?:jaunes?|giallo|yellow)\b/,orange:/\b(?:oranges?|arancione)\b/,violet:/\b(?:violet(?:te|tes|s)?|viola|purple)\b/};
+ const tones={vert:/\b(?:vert(?:e|es|s)?|verde|green)\b/,bleu:/\b(?:bleu(?:e|es|s)?|blu|blue|azul|azzurr[oaie])\b/,noir:/\b(?:noir(?:e|es|s)?|nero|black)\b/,blanc:/\b(?:blanc(?:he|hes|s)?|bianco|white)\b/,beige:/\bbeige\b/,gris:/\b(?:gris|grigia|grigio|grey|gray)\b/,brun:/\b(?:brun(?:e|es|s)?|marron(?:e|es|s)?|brown|marrone)\b/,rouge:/\b(?:rouges?|rosso|red)\b/,rose:/\b(?:roses?|rosa|pink)\b/,jaune:/\b(?:jaunes?|giallo|yellow)\b/,orange:/\b(?:oranges?|arancione)\b/,violet:/\b(?:violet(?:te|tes|s)?|viola|purple)\b/};
  Object.assign(tones,{
   indigo:/\b(?:indigo|indaco|anil)\b/,
   turquoise:/\b(?:turquoise|turchese|turquesa)\b/,
@@ -27,9 +27,30 @@
   const found=Object.entries(tones).filter(([,re])=>re.test(raw)).map(([k])=>k);
   return found.filter(k=>!found.some(shade=>hueParent[shade]===k));
  }
+
+ const partLabels={skirting:'Plinthe',step:'Marche',trim:'Pièce de finition',paint:'Peinture'};
+ const partWords={
+  skirting:/\b(?:plinthes?|battiscop[ae]|skirtings?|rodapies?)\b/,
+  step:/\b(?:marches?|nez de marche|gradin[oi]|gradones?|stair treads?)\b/,
+  trim:/\b(?:listels?|profils? de finition|pieces? de finition|elements? d angle|elemento elle|trims?|raccords? d angle|quart(?:s)? de rond)\b/,
+  paint:/\b(?:peintures?|pittur[ae])\b/
+ };
+ const partQuery=q=>norm(q).replace(/[’']/g,' ');
+ function productPart(p){
+  const words=partQuery([p.productType,p.designation,p.variantName].filter(Boolean).join(' '));
+  for(const [key,re] of Object.entries(partWords))if(re.test(words)&&(key!=='paint'||/^(?:l|litres?)$/i.test(p.pricingUnit)))return key;
+  if(!['Florim','CEDIT'].includes(p.manufacturer))return '';
+  const shape=norm(p.format);
+  if(/^bs\s+\d/.test(shape))return 'skirting';
+  if(/^(?:gr(?:\s+an(?:\s+(?:dx|sx))?)?|toro(?:\s+tondo)?)\s+\d/.test(shape))return 'step';
+  if(/^(?:elle(?:\s+an)?|qr(?:\s+an)?)\s+\d/.test(shape))return 'trim';
+  return '';
+ }
  function parse(raw){
-  const q=norm(raw);
-  if(!/\b(?:carrelages?|gres\s+cerame|dalles?|marbr\w*|r(?:9|10|11|12|13))\b/.test(q))return null;
+  const q=partQuery(raw);
+  const makers=[...new Set(q.match(/\b(?:florim|cedit)\b/g)||[])];
+  const parts=Object.keys(partWords).filter(key=>partWords[key].test(q));
+  if(!parts.length&&!/\b(?:carrelages?|carreaux|carreau|gres\s+cerame|dalles?|marbr\w*|r(?:9|10|11|12|13))\b/.test(q))return null;
   if(/\b(?:vasque|baignoire|paroi|receveur|mitigeur|lavabo|wc|caniveau)\b/.test(q))return null;
   const levels=[...new Set([...q.matchAll(/\br(9|10|11|12|13)\b/g)].map(m=>'R'+m[1]))];
   const sizes=[...q.matchAll(/(\d{1,4}(?:[.,]\d+)?)\s*[x×]\s*(\d{1,4}(?:[.,]\d+)?)\s*(mm|cm|m)?\b/g)];
@@ -38,17 +59,19 @@
   const neg=/(?:\bsans\b|\bpas\b|\bnon\b|\bhors\b|\bau moins\b|\bau maximum\b|\bminimum\b|\bmaximum\b|\bentre\b)/.test(q);
   const knownTone=namedTones(q);
   // Unsupported comparisons or alternatives must not be interpreted as exact.
-  if(neg||knownTone.length>1||levels.length>1||sizes.length>1||effect.length>1||thick.length>1||/\b(?:r[0-8]|r1[4-9])\b|\u20ac|\beuros?\b|\b(?:exterieur|interieur|antigel|gelive|piscine|pieds nus)\b/.test(q))return {valid:false};
+  if(neg||makers.length>1||parts.length>1||knownTone.length>1||levels.length>1||sizes.length>1||effect.length>1||thick.length>1||/\b(?:r[0-8]|r1[4-9])\b|\u20ac|\beuros?\b|\b(?:exterieur|interieur|antigel|gelive|piscine|pieds nus)\b/.test(q))return {valid:false};
   const s=sizes[0], k=s?.[3]==='mm'?0.1:s?.[3]==='m'?100:1;
   if(s&&(![num(s[1]),num(s[2])].every(x=>Number.isFinite(x)&&x>0&&x*k<=400)))return {valid:false};
   if(!s&&/\d\s*[x×]\s*\d/.test(q))return {valid:false};
   if((!levels.length&&/\bantiderap\w*\b/.test(q))||/\b(?:marbre naturel|vrai marbre|pierre naturelle)\b/.test(q))return {valid:false};
-  const leftover=Object.values(tones).reduce((s,re)=>s.replace(new RegExp(re.source,'g'),' '),[...sizes,...thick].reduce((t,m)=>t.replace(m[0],' '),q))
-   .replace(/\br(?:9|10|11|12|13)\b/g,' ')
-   .replace(/\b(?:je|veux|voudrais|cherche|recherche|souhaite|un|une|du|de|des|d|le|la|en|pour|et|avec|tres|plutot|assez|effet|imitation|format|finition|epaisseur|classement|ton|teinte|couleur|carrelages?|gres|cerame|dalles?|marbr\w*|pierre|beton|bois|terrazzo|metal|tissu|vein\w*|vert\w*|verde|green|bleu\w*|blu|blue|noir\w*|nero|black|blanc\w*|bianco|white|beige|gris|grigia|grigio|grey|gray|mat|mate|mats|brillant|brillante|poli\w*|antiderap\w*)\b/g,' ')
+  const leftover=[...Object.values(tones),...Object.values(partWords)].reduce((s,re)=>s.replace(new RegExp(re.source,'g'),' '),[...sizes,...thick].reduce((t,m)=>t.replace(m[0],' '),q))
+   .replace(/\b(?:r(?:9|10|11|12|13)|florim|cedit)\b/g,' ')
+   .replace(/\b(?:je|veux|voudrais|cherche|recherche|souhaite|un|une|du|de|des|d|le|la|en|pour|et|avec|tres|plutot|assez|effet|imitation|format|finition|epaisseur|classement|ton|teinte|couleur|carrelages?|carreaux|carreau|gres|cerame|dalles?|marbr\w*|pierre|beton|bois|terrazzo|metal|tissu|vein\w*|vert\w*|verde|green|bleu\w*|blu|blue|noir\w*|nero|black|blanc\w*|bianco|white|beige|gris|grigia|grigio|grey|gray|mat|mate|mats|brillant|brillante|poli\w*|antiderap\w*)\b/g,' ')
    .replace(/[\s.,;:!?ʼ'’«»()-]/g,'');
   if(leftover)return {valid:false};
   const filters={family:['Carrelage']};
+  if(makers[0])filters.tileMaker=[makers[0]==='florim'?'Florim':'CEDIT'];
+  if(parts[0])filters.tilePart=[partLabels[parts[0]]];
   if(s)filters.tileFormat=[canonical(num(s[1])*k,num(s[2])*k)];
   if(levels[0])filters.tileR=levels;
   if(thick[0])filters.tileThickness=[num(thick[0][1])+' mm'];
@@ -61,9 +84,12 @@
   }
   return {valid:true,filters,preferredTone:knownTone[0]||'',preferredVein:/\b(?:vein\w*|veinage)\b/.test(q)};
  }
- const labels={family:'Famille',tileFormat:'Format',tileR:'Antidérapance',tileThickness:'Épaisseur',tileEffect:'Effet',tileFinish:'Finition',tileTone:'Couleur'};
+ const labels={family:'Famille',tilePart:'Type de pièce',tileMaker:'Marque',tileFormat:'Format',tileR:'Antidérapance',tileThickness:'Épaisseur',tileEffect:'Effet',tileFinish:'Finition',tileTone:'Couleur'};
  const format=(product)=>{
-  const raw=norm(product.format),m=raw.match(/^(\d+(?:[.,]\d+)?)\s*[x×]\s*(\d+(?:[.,]\d+)?)(?=$|\s)/);
+  let raw=norm(product.format);
+  if(productPart(product)&&['Florim','CEDIT'].includes(product.manufacturer))raw=raw.replace(/^(?:bs|gr(?:\s+an(?:\s+(?:dx|sx))?)?|elle(?:\s+an)?|qr(?:\s+an)?|toro(?:\s+tondo)?)\s+/, '');
+  if(productPart(product))raw=raw.replace(/([x×]\s*\d+(?:[.,]\d+)?)\s*[x×]\s*\d+(?:[.,]\d+)?(?=\s|$)/,'$1');
+  const m=raw.match(/^(\d+(?:[.,]\d+)?)\s*[x×]\s*(\d+(?:[.,]\d+)?)(?=$|\s)/);
   if(!m)return '';
   return canonical(num(m[1]),num(m[2]));
  };
@@ -84,10 +110,15 @@
   if(!known.includes(norm(p.category))&&!known.includes(norm(p.family)))return false;
   const id=p.manufacturer+'|'+p.reference;
   if(!p.reference)return false;
+  // Accessory finishes are distinct objects, not field tiles. A removed type chip returns to field tiles.
+  const part=productPart(p);
+  if(partLabels[part]!==filters.tilePart?.[0])return false;
   const f=norm(p.finish);
   return Object.entries(filters).every(([key,v])=>{
    const value=v[0];
    switch(key){
+    case 'tileMaker':return p.manufacturer===value;
+    case 'tilePart':return partLabels[part]===value;
     case 'family':return value==='Carrelage';
     case 'tileFormat':return format(p)===value;
     case 'tileR':return Object.hasOwn(grades,id)&&grades[id]===value;
