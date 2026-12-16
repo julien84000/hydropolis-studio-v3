@@ -502,6 +502,7 @@
   matchBathAssemblyCards(api);
   for(const p of api.rows)if(kantoModel(p,book)){p.label='Vasque Kanto avec tablette en céramique';p.docs=[...new Set([...p.docs,kantoSheet])];}
   for(const p of api.rows){const m=plinioModel(p,book);if(!m)continue;p.label='Meuble vasque Plinio '+m.width+' cm';p.docs=[...new Set([...p.docs,plinioSheet(m),plinioInstall])];}
+  for(const p of api.rows){const m=elleModel(p,book);if(!m)continue;p.label='Meuble vasque Elle '+m.name;p.docs=[...new Set([...p.docs,elleSheet(m)])];}
   const roundItaca=api.rows.find(p=>p.id==='345'&&p.refs.includes('ITFREEP')&&p.refs.includes('ITFREEC'));
   if(roundItaca){roundItaca.tariffCollection='Itaca';roundItaca.label='Lavabo rond sur pied Itaca';}
   const known=pricingIndex(book);
@@ -935,8 +936,81 @@
   }
   bowl.onchange=frame.onchange=part.onchange=update;update();
  }
+
+ // n°33: commercial combination without mirror is exactly bowl, ceramic
+ // backsplash and wall-hung steel frame. Start with no-tap-hole variants only.
+ const elleModels=Object.freeze({
+  '194':{name:'Tonda',bowl:'ELLATSF',back:'ELP50',frame:'ELSTT',white:646,colour:832,backPrice:247,black:504,bronze:760,colFrame:535,
+   pdf:'ELLAT-ELLATSF-ELP50-ELSTT-ELSTTSP-ELPL-ELPM-ELSPT-ELM50'},
+  '195':{name:'Ovale',bowl:'EKLAOSF',back:'ELP70',frame:'ELSTO',white:739,colour:926,backPrice:281,black:582,bronze:801,colFrame:618,
+   pdf:'EKLAO_ELP70_ELSTO_ELSTOSP'}
+ });
+ const elleSheet=m=>'https://img.ceramicacielo.it/prodotti-pdf/'+m.pdf+'.pdf';
+ const authorizedElle=new WeakSet();
+ function elleModel(p,b){
+  const m=p&&Object.hasOwn(elleModels,p.id)?elleModels[p.id]:null;
+  return m&&pid(p.url)===p.id&&p.typeIds?.includes(15)&&p.collectionIds?.includes('24')&&b?.edition==='2025 / n°33'&&b.currency==='EUR'&&Array.isArray(b.rows)?m:null;
+ }
+ function elleTariffs(p,b){
+  const m=elleModel(p,b);if(!m)return null;
+  const rows=(ref,codes,price)=>codes.flatMap(code=>{
+   const exact=b.rows.filter(r=>r.collection==='Elle'&&r.reference===ref&&clean(r.finishCode)===code&&
+      (code!==''||r.finish==='GLOSS WHITE'));
+   if(exact.length!==1)return [];
+   const r=exact[0];
+   return r.pricingStatus==='public-source'&&clean(r.finish)&&r.publicPriceCents===price(code)*100?[r]:[];
+  });
+  const ceramic=['',...plinioCeramic,...plinioColors];
+  const fronts=rows(m.back,ceramic,()=>m.backPrice),choices=new Map();
+  for(const r of rows(m.bowl,ceramic,code=>code?m.colour:m.white)){
+   const backs=fronts.filter(f=>clean(f.finishCode)===clean(r.finishCode)&&f.finish===r.finish);
+   if(backs.length===1)choices.set(plinioRef(r),[r,backs[0]]);
+  }
+  return {m,choices,frames:rows(m.frame,['NM','BZ','CM',...plinioColors],code=>code==='BZ'?m.bronze:code==='NM'||code==='CM'?m.black:m.colFrame)};
+ }
+ function elleSelection(p,b,{ceramic,frame},{onAdd,priceBasis,verifiedAddRefs=[]}={}){
+  if(typeof onAdd!=='function'||priceBasis!=='HT')return null;
+  const data=elleTariffs(p,b), pair=data?.choices.get(ceramic), support=data?.frames.find(r=>plinioRef(r)===frame);
+  if(!pair||!support)return null;
+  const rows=[...pair,support],m=data.m;
+  if(rows.some(r=>!(verifiedAddRefs===true||Array.isArray(verifiedAddRefs)&&verifiedAddRefs.includes(clean(r.reference)+'|elle'))))return null;
+  const titles=['Vasque Elle '+m.name+' sans trou · mobilier seul, hors fixation murale, raccordement et miroir','Crédence en céramique Elle '+m.name,'Structure suspendue en acier Elle '+m.name];
+  const items=rows.map((r,i)=>Object.freeze({manufacturer:'Ceramica Cielo',reference:plinioRef(r),collection:'Elle',
+    category:['Lavabo','Crédence','Structure'][i],productType:i===0?'Lavabo':'Accessoire',designation:titles[i],finish:r.finish,quantity:1,pricingUnit:'piece',
+    price:r.publicPriceCents/100,totalPrice:r.publicPriceCents/100,image:'',images:Object.freeze([]),imageSource:'',imageFinishMatch:'missing',
+    technicalSheetUrl:elleSheet(m),manufacturerUrl:i===0?official(p.url):'',pricingStatus:'verified',configuratorType:'cielo-2025'}));
+  const selected=Object.freeze({...items[0],cieloComponents:Object.freeze(items.slice(1))});authorizedElle.add(selected);return selected;
+ }
+ function renderElleAssembly(body,product,book,options,close){
+  const data=elleTariffs(product,book);if(!data)return;
+  const {m,choices,frames}=data,p=el('section','','cielo-pedestal cielo-plinio-assembly');body.append(p);
+  p.append(el('h4','Configurer Elle '+m.name+' sans trou ni miroir'));
+  const field=(title,items)=>{
+   const label=el('label',title+' '),select=el('select');select.setAttribute('aria-label',title);
+   select.add(new Option('Choisir…',''));for(const [value,name] of items)select.add(new Option(name,value));
+   label.append(select);p.append(label);return select;
+  };
+  const ceramic=field('Finition vasque et crédence',[...choices].map(([k,[r]])=>[k,r.finish]));
+  const frame=field('Finition de la structure',frames.map(r=>[plinioRef(r),r.finish+' · '+eur(r.publicPriceCents)+' HT']));
+  p.append(el('p','Sous-total de la vasque sans trou, de la crédence et de la structure sans miroir. Bonde, siphon, robinetterie, accessoires et fixation murale non chiffrés. Visuel du modèle, non repris au devis.','cielo-finish-note'));
+  const status=el('p','','cielo-detail-status');status.setAttribute('role','status');p.append(status);
+  const detail=el('div','','cielo-prices');p.append(detail);
+  function update(){
+   status.textContent='';detail.replaceChildren();
+   const picked=elleSelection(product,book,{ceramic:ceramic.value,frame:frame.value},options);if(!picked)return;
+   const lines=[picked,...picked.cieloComponents], list=el('div','','cielo-wc-options');
+   for(const r of lines)list.append(el('p',r.designation+' · '+r.reference+' · '+eur(Math.round(r.price*100))+' HT'));
+   list.append(el('p','Sous-total des 3 éléments : '+eur(lines.reduce((acc,r)=>acc+Math.round(r.price*100),0))+' HT','cielo-wc-total'));
+   const add=el('button','Ajouter les 3 éléments au devis','cielo-add');add.type='button';
+   add.onclick=async()=>{add.disabled=ceramic.disabled=frame.disabled=true;
+    try{if(!await options.onAdd(picked))throw Error('Éléments non ajoutés.');close();}
+    catch(e){status.textContent=e?.message||'Éléments non ajoutés.';add.disabled=ceramic.disabled=frame.disabled=false;}};
+   detail.append(list,add);
+  }
+  ceramic.onchange=frame.onchange=update;update();
+ }
  const authorizedBathAssembly=new WeakSet();
- function isVerifiedCieloComponents(item){return isVerifiedItacaPedestalComposition(item)||!!item&&(authorizedBathAssembly.has(item)||authorizedKanto.has(item)||authorizedPlinio.has(item));}
+ function isVerifiedCieloComponents(item){return isVerifiedItacaPedestalComposition(item)||!!item&&(authorizedBathAssembly.has(item)||authorizedKanto.has(item)||authorizedPlinio.has(item)||authorizedElle.has(item));}
  function bathAssemblySelection(product,book,finishCode,{onAdd,priceBasis,verifiedAddRefs=[]}={}){
   if(typeof onAdd!=='function'||priceBasis!=='HT')return null;
   const data=exactBathTariffs(product,book),bath=data?.choices.get(finishCode);
@@ -1045,6 +1119,8 @@
      }
      if(itacaPedestalRows(product,book)){
       const detailStatus=el('p','','cielo-detail-status');detailStatus.setAttribute('role','status');body.append(detailStatus);renderItacaPedestal(body,detailStatus,product,book,options,()=>d.close());
+     }else if(elleModel(product,book)){
+      renderElleAssembly(body,product,book,options,()=>d.close());
      }else if(plinioModel(product,book)){
       renderPlinioAssembly(body,product,book,options,()=>d.close());
      }else if(kantoModel(product,book)){
@@ -1245,5 +1321,5 @@
   const officialManifest=await fetch('/cielo-official-configurator-catalogue.json',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).catch(()=>null);
   return open(data,cards,book,supplemental,{priceBasis:'HT',verifiedAddRefs:true,modelPhotos,officialManifest,onAdd,initialReference});
  }
- return {open,openStudio,browseCatalogue,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection,finishChip,wcOptions,isVerifiedWcComposition,manufacturerPreviewUrl,officialTariffCard,browseModels,itacaPedestalFinishes,itacaPedestalSelection,isVerifiedItacaPedestalComposition,bathAssemblySelection,isVerifiedCieloComponents,bidetDrainRequired,bidetOptions,withBidetDrain,isVerifiedBidetComposition,kantoSelection,plinioTariffs,plinioSelection};
+ return {open,openStudio,browseCatalogue,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection,finishChip,wcOptions,isVerifiedWcComposition,manufacturerPreviewUrl,officialTariffCard,browseModels,itacaPedestalFinishes,itacaPedestalSelection,isVerifiedItacaPedestalComposition,bathAssemblySelection,isVerifiedCieloComponents,bidetDrainRequired,bidetOptions,withBidetDrain,isVerifiedBidetComposition,kantoSelection,plinioTariffs,plinioSelection,elleTariffs,elleSelection};
 });

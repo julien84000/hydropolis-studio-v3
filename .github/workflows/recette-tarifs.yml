@@ -28,6 +28,8 @@ jobs:
       - run: node tests/cielo-kanto-assembly-browser.cjs
       - run: node --test tests/cielo-plinio.cjs
       - run: node tests/cielo-plinio-browser.cjs
+      - run: node --test tests/cielo-elle.cjs
+      - run: node tests/cielo-elle-browser.cjs
       - run: node --test tests/cielo-bidets-exacts.cjs
       - run: node tests/cielo-bidets-browser.cjs
       - run: node tests/cielo-verified-official-simple-models.cjs
