@@ -37,12 +37,30 @@
 .cielo-wc-options .cielo-wc-total{font-weight:700;margin-top:.65rem}
 .cielo-wc-options .cielo-wc-total:empty{display:none}
 
-.cielo-manufacturer-preview{margin:.65rem 0;padding:.65rem .8rem;border:1px solid #d5dad6;border-radius:.65rem;background:#f8faf8;min-width:0}
-.cielo-manufacturer-preview summary{cursor:pointer;font-weight:650;color:#294c39}
-.cielo-manufacturer-preview p{margin:.55rem 0 .35rem}
-.cielo-manufacturer-frame-host iframe{display:block;width:100%;height:min(68vh,680px);min-height:320px;border:1px solid #d5dad6;border-radius:.4rem;margin-top:.55rem;background:white}
 
-.cielo-official-gallery{margin:.65rem 0;padding:.65rem .8rem;border:1px solid #d5dad6;border-radius:.65rem;background:#fff;min-width:0}
-.cielo-official-gallery summary{cursor:pointer;font-weight:650;color:#294c39}
-.cielo-official-gallery img{object-fit:contain;max-height:210px;width:100%}
-.cielo-official-gallery input{margin:.5rem 0}
+
+.cielo-catalogue [hidden]{display:none!important}
+.cielo-header{gap:.4rem;flex-wrap:nowrap}
+.cielo-header h2{margin:.48rem 0;font-size:clamp(1rem,3.8vw,1.3rem);flex:1}
+.cielo-header button{min-height:44px;white-space:nowrap;padding:.4rem .55rem}
+.cielo-header .cielo-back{font-size:.875rem}
+.cielo-catalogue .cielo-model-title{font-size:clamp(1.05rem,4vw,1.45rem);margin:.45rem 0}
+.cielo-model-size{margin:.28rem 0;color:#50544a}
+.cielo-detail-open .cielo-gallery{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 .75rem}
+.cielo-detail-open .cielo-gallery figure{width:min(100%,360px)}
+.cielo-detail-open .cielo-gallery img{object-fit:contain;max-height:min(38vh,300px);border-radius:.5rem}
+.cielo-technical{font-size:.86rem}
+.cielo-technical summary{color:#45564a;cursor:pointer}
+.cielo-detail-links{display:flex;align-items:baseline;gap:.2rem .75rem;flex-wrap:wrap;font-size:.86rem}
+.cielo-detail-links .cielo-official-action{margin:.2rem 0;white-space:nowrap}
+.cielo-detail-status:empty{display:none}
+.cielo-detail-open .cielo-gallery figure{min-width:0}
+@media(max-width:500px){
+ .cielo-header h2{text-align:center}
+ .cielo-header .cielo-back{font-size:.8rem}
+ .cielo-detail-open .cielo-gallery figure{width:100%}
+ .cielo-detail-open .cielo-gallery img{max-height:230px}
+ .cielo-catalogue .cielo-finish-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cielo-catalogue .cielo-finish{min-width:0;overflow-wrap:anywhere}
+}
+.cielo-catalogue .cielo-photo-note{display:block;color:#50544a;margin:0 0 .45rem}
