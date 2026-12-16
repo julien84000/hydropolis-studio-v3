@@ -4541,6 +4541,63 @@ function renderNegotiatedPrivateEstimate(input,privateCosts){
   finally{if(valid())button.disabled=false;}
  };
 }
+// Automatic Bette comparison is admin-only and never changes historical rates,
+// which were stored with a default indistinguishable from an intentional override.
+let betteExactMarginSnapshot=null;
+function betteExactMarginInput(){
+ if(!cloud.token||!cloud.currentProjectId||cloud.user?.role!=="admin"||!$("#view-margin")?.classList.contains("active"))return null;
+ const products=(state.selected||[]).filter(p=>p.manufacturer==="Bette"&&isRealSelectedProduct(p));
+ if(!products.length)return null;
+ const rows=products.map(p=>{
+  const manual=p.pricingStatus==="user-entered"&&Number.isFinite(p.purchasePrice)&&p.purchasePrice>=0;
+  const quantity=itemQuantity(p);
+  return {manual,quantity,netCents:manual?Math.round(p.purchasePrice*100):null,
+   saleCents:Math.round(quoteLineNetUnit(p)*quantity*100),
+   item:{reference:String(p.reference||""),catalogUnitCents:Math.round(catalogPurchaseBase(p)*100),quantity}};
+ });
+ return {rows,token:cloud.token,signature:JSON.stringify([cloud.currentProjectId,products.map(p=>p.id),rows])};
+}
+function renderBetteExactMargin(){
+ $("#betteExactMargin")?.remove();
+ const host=$("#marginKpis"),input=betteExactMarginInput();
+ if(!host||!input){betteExactMarginSnapshot=null;return;}
+ const section=document.createElement("section");section.id="betteExactMargin";section.className="margin-kpi";
+ const label=document.createElement("strong");label.textContent="Bette · Coût d’achat par référence";
+ const status=document.createElement("p");status.setAttribute("role","status");
+ const note=document.createElement("small");
+ note.textContent="Calcul interne avant port fournisseur. Les remises enregistrées du projet et le devis client restent inchangés.";
+ section.append(label,status,note);host.insertAdjacentElement("afterend",section);
+ const cached=betteExactMarginSnapshot;
+ if(cached?.token===input.token&&cached.signature===input.signature){status.textContent=cached.message;return;}
+ const requests=input.rows.filter(e=>!e.manual).map(e=>e.item);
+ const manualCost=input.rows.filter(e=>e.manual).reduce((sum,e)=>sum+Math.round(e.netCents*e.quantity),0);
+ const sale=input.rows.reduce((sum,e)=>sum+e.saleCents,0);
+ const summary=cost=>"Coût d’achat "+euro(cost/100)+" HT · Marge avant port "+euro((sale-cost)/100)+" HT.";
+ const snapshot={token:input.token,signature:input.signature,message:"Vérification des références…"};
+ betteExactMarginSnapshot=snapshot;
+ const publish=message=>{
+  const current=betteExactMarginInput();
+  if(betteExactMarginSnapshot!==snapshot||current?.token!==input.token||current.signature!==input.signature)return;
+  snapshot.message=message;
+  const active=$("#betteExactMargin [role=status]");
+  if(active)active.textContent=message;
+ };
+ status.textContent=snapshot.message;
+ if(input.rows.length>400){publish("Sélection trop longue pour une vérification globale Bette.");return;}
+ if(!requests.length){publish(summary(manualCost));return;}
+ authRequest("/api/supplier-purchase/bette-exact",{method:"POST",cache:"no-store",body:JSON.stringify({items:requests})}).then(data=>{
+  if(data?.status!=="ok"||!Array.isArray(data.rows)||data.rows.length!==requests.length)throw Error("Calcul invalide.");
+  let total=manualCost,pending=0;const editions=new Set();
+  for(const [i,row] of data.rows.entries()){
+   if(row?.index!==i||!["estimated","pending"].includes(row?.status))throw Error("Calcul invalide.");
+   if(row.status==="pending"){pending++;continue;}
+   if(!Number.isSafeInteger(row.totalCents)||row.totalCents<0||row.tariffEffectiveDate!=="2027-01-01")throw Error("Tarif invalide.");
+   total+=row.totalCents;editions.add(row.tariffEffectiveDate);
+  }
+  if(pending){publish(pending+" référence(s) ou prix de base Bette à confirmer. Marge Bette non calculée.");return;}
+  publish(summary(total)+(editions.size?" Base tarifaire fabricant du 01/01/2027.":""));
+ }).catch(e=>publish(e?.status===503?"Barème interne Bette ou source tarifaire indisponible. Marge Bette non calculée.":"Vérification Bette indisponible. Marge Bette non calculée."));
+}
 function renderMarginDashboard(){
   const root=$("#view-margin"); if(!root)return;
   const cd=$("#clientDiscount"), vat=$("#quoteVatRate"), ship=$("#shippingFee"), supplierShip=$("#supplierShippingFee");
@@ -4593,6 +4650,7 @@ function renderMarginDashboard(){
 
   renderTileFreight(f.tileTransport);
   renderNegotiatedPrivateEstimate(privateInput,privateCosts);
+  renderBetteExactMargin();
   renderClouPurchaseEstimate();
   renderWhitebirkPurchaseEstimate();
   renderIrsapPurchaseEstimate();
@@ -4603,6 +4661,7 @@ function renderMarginDashboard(){
     warn.innerHTML=(missing.length?`<b>À compléter :</b> remise fournisseur non renseignée pour ${missing.join(", ")}. `:"")+
       (f.negotiatedFreight.naxaniFreightPending?`<b>Port Naxani à confirmer :</b> le mémo indique simultanément « franco 1 000 € » et « si &gt; 1 000 € : 55 €/65 € ». Le miroir seul est indiqué à 75 €. Aucun port Naxani automatique calculé. `:""); 
     if(makers.includes("Clou"))warn.innerHTML+="<b>Clou :</b> l’estimation d’achat et de port Clou est séparée ; elle n’est pas incluse dans les totaux de marge ci-dessus. ";
+    if(makers.includes("Bette"))warn.innerHTML+="<b>Bette :</b> les totaux du projet conservent les remises historiques ; le calcul par référence est distinct. ";
     if(makers.includes("Whitebirk"))warn.innerHTML+="<b>Whitebirk :</b> coûts d’achat consultables séparément par l’administration ; marge globale non calculée. ";
     if(privateCosts&&[...privateCosts.values()].some(v=>v===null))warn.innerHTML+="<b>Conditions fournisseurs :</b> certaines catégories sont à confirmer. ";
     if(f.wowCostPending)warn.innerHTML+='<b>WOW Design :</b> conditions d’achat à confirmer, port en sus. Marge non calculée. ';
