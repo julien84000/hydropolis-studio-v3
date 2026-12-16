@@ -18,7 +18,27 @@ assert.equal(browse({category:'Sèche-serviettes'}).total,12);
   global.fetch=async p=>new Response(fs.readFileSync(path.join(root,p)),{status:200});
   const cielo=require('../public/cielo-configurator');
   const c=await cielo.browseCatalogue({});const ell=await cielo.browseCatalogue({q:'ELLATSF',exact:'1'});
-  assert.equal(ell.total,1);assert.equal(c.total,10416);assert.equal(c.rows.length,32);
+  assert.equal(ell.total,1);
+  // The 20 Arcadia bath variants are full configurations, not addable bare shell rows.
+  const book=JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(root,'cielo-public-prices.json.gz'))));
+  const models=[['172','DABAT',4451],['174','FEBAT',4975]];
+  const read=name=>JSON.parse(fs.readFileSync(path.join(root,name)));
+  const seed=cielo.visualSeed(read('cielo-evidence-seed.json'),read('cielo-cards-by-type.json'),read('cielo-model-codes-extra.json'));
+  const products=cielo.joinPrices(seed,book,read('cielo-pdf-model-photos.json')).rows;
+  let moved=0;
+  for(const [id,ref,whiteTotal] of models){
+   assert.equal((await cielo.browseCatalogue({q:ref})).total,0);
+   const product=products.find(p=>p.id===id);
+   assert.equal(product.tariffs.length,10);
+   for(const row of product.tariffs){
+    const quote=cielo.bathAssemblySelection(product,book,row.finishCode,{onAdd(){},priceBasis:'HT',verifiedAddRefs:true});
+    assert.ok(quote,`${ref} ${row.finishCode} must still be quotable as a complete bath`);
+    assert.deepEqual(quote.cieloComponents.map(x=>[x.reference,x.price]),[['SHCOMEC',135]]);
+    if(row.finishCode==='BI')assert.equal(quote.price+quote.cieloComponents[0].price,whiteTotal);
+    moved++;
+   }
+  }
+  assert.equal(moved,20);assert.equal(c.total+moved,10416);assert.equal(c.rows.length,32);
   assert.notEqual(c.rows[0].reference,(await cielo.browseCatalogue({page:1})).rows[0].reference);
   const x=await cielo.browseCatalogue({q:'SHCOLAT40 LN'});
   assert.equal((await cielo.browseCatalogue({q:'shcolat40 ln',exact:'1'})).total,1);assert.equal((await cielo.browseCatalogue({q:'SHCOLAT40 L',exact:'1'})).total,0);
