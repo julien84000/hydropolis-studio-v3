@@ -27,7 +27,9 @@ function readTerms(raw){
     if(!overrides.has(norm(name)==="hotbath"?"archie":"kos"))return null;
     r={type:"collection",discountPpm:rule.discountPpm,overrides};
    }else if(rule.type==="category"&&["bette","catalano","ceramica cielo"].includes(norm(name))&&keys(rule,"type","classes")&&object(rule.classes)){
-    const expected=norm(name)==="bette"?["bath","accessory"]:norm(name)==="ceramica cielo"?["furniture","ceramic","solid-surface"]:["sanitaryware","accessory","seat-cover"];
+    const expected=norm(name)==="bette"?["bath","accessory"]:norm(name)==="ceramica cielo"?["furniture","ceramic"]:["sanitaryware","accessory","seat-cover"];
+    // Preserve the two existing Cielo rates while the optional third key is configured.
+    if(norm(name)==="ceramica cielo"&&Object.hasOwn(rule.classes,"solid-surface"))expected.push("solid-surface");
     if(!keys(rule.classes,...expected)||!expected.every(k=>rate(rule.classes[k])))return null;
     r={type:"category",classes:new Map(expected.map(k=>[k,rule.classes[k]]))};
    }else return null;
@@ -53,8 +55,27 @@ function catalanoClasses(rows){
  }
  return out;
 }
-function cieloClasses(tariffRows){
- const out=new Map();
+// Cielo manufacturer tariff 2025 / n°33: reviewed Solid Surface entries.
+// Tuples are source row, full SKU/finish and compatible customs code; raw
+// material names were used for evidence only, not for runtime classification.
+const cieloSolidSurfaceRows=Object.freeze({
+ "accessori":[[18,"ACBI","39249000"],[31,"ACM12","39249000"],[32,"ACM30","39249000"],[33,"ACM50","39249000"],[34,"ACM72","39249000"],[35,"ACMP1","39249000"],[36,"ACMP2","39249000"],[37,"ACMP3","39249000"],[38,"ACMP4","39249000"],[39,"ACMP5","39249000"]],
+ "arcadia":[[420,"CIBELE BI","39229000"],[421,"CIBELE AN","39229000"],[422,"CIBELE BR","39229000"],[423,"CIBELEL BI","39229000"],[424,"CIBELEL AN","39229000"],[425,"CIBELEL BR","39229000"],[426,"CIBELEL AG","39229000"],[427,"CIBELEL AV","39229000"],[428,"CIBELEL BA","39229000"],[429,"CIBELEL CM","39229000"],[430,"CIBELEL LN","39229000"],[431,"CIBELEL LV","39229000"],[432,"CIBELEL PM","39229000"],[433,"DABAT BI","39229000"],[434,"DABAT AN","39229000"],[435,"DABAT BR","39229000"],[436,"DABAT AG","39229000"],[437,"DABAT AV","39229000"],[438,"DABAT BA","39229000"],[439,"DABAT CM","39229000"],[440,"DABAT LN","39229000"],[441,"DABAT LV","39229000"],[442,"DABAT PM","39229000"],[443,"FEBAT BI","39229000"],[444,"FEBAT AN","39229000"],[445,"FEBAT BR","39229000"],[446,"FEBAT AG","39229000"],[447,"FEBAT AV","39229000"],[448,"FEBAT BA","39229000"],[449,"FEBAT CM","39229000"],[450,"FEBAT LN","39229000"],[451,"FEBAT LV","39229000"],[452,"FEBAT PM","39229000"]],
+ "elle":[[1191,"ELM50","39229000"]],
+ "i catini":[[2249,"CABATBZ","39221000"],[2250,"CABATBZ BR","39221000"],[2251,"CABATBZ AN","39221000"],[2252,"CABATBZ AG","39221000"],[2253,"CABATBZ AV","39221000"],[2254,"CABATBZ BA","39221000"],[2255,"CABATBZ CM","39221000"],[2256,"CABATBZ LN","39221000"],[2257,"CABATBZ LV","39221000"],[2258,"CABATBZ PM","39221000"],[2259,"CABATCM","39221000"],[2260,"CABATCM BR","39221000"],[2261,"CABATCM AN","39221000"],[2262,"CABATCM AG","39221000"],[2263,"CABATCM AV","39221000"],[2264,"CABATCM BA","39221000"],[2265,"CABATCM CM","39221000"],[2266,"CABATCM LN","39221000"],[2267,"CABATCM LV","39221000"],[2268,"CABATCM PM","39221000"],[2269,"CABATNM","39221000"],[2270,"CABATNM BR","39221000"],[2271,"CABATNM AN","39221000"],[2272,"CABATNM AG","39221000"],[2273,"CABATNM AV","39221000"],[2274,"CABATNM BA","39221000"],[2275,"CABATNM CM","39221000"],[2276,"CABATNM LN","39221000"],[2277,"CABATNM LV","39221000"],[2278,"CABATNM PM","39221000"],[2279,"CABAT","39221000"],[2280,"CABAT BR","39221000"],[2281,"CABAT AN","39221000"],[2282,"CABAT AG","39221000"],[2283,"CABAT AV","39221000"],[2284,"CABAT BA","39221000"],[2285,"CABAT CM","39221000"],[2286,"CABAT LN","39221000"],[2287,"CABAT LV","39221000"],[2288,"CABAT PM","39221000"],[2755,"CASBATBZ","39221000"],[2756,"CASBATBZ BR","39221000"],[2757,"CASBATBZ AN","39221000"],[2758,"CASBATBZ AG","39221000"],[2759,"CASBATBZ AV","39221000"],[2760,"CASBATBZ BA","39221000"],[2761,"CASBATBZ CM","39221000"],[2762,"CASBATBZ LN","39221000"],[2763,"CASBATBZ LV","39221000"],[2764,"CASBATBZ PM","39221000"],[2765,"CASBATCM","39221000"],[2766,"CASBATCM BR","39221000"],[2767,"CASBATCM AN","39221000"],[2768,"CASBATCM AG","39221000"],[2769,"CASBATCM AV","39221000"],[2770,"CASBATCM BA","39221000"],[2771,"CASBATCM CM","39221000"],[2772,"CASBATCM LN","39221000"],[2773,"CASBATCM LV","39221000"],[2774,"CASBATCM PM","39221000"],[2775,"CASBATNM","39221000"],[2776,"CASBATNM BR","39221000"],[2777,"CASBATNM AN","39221000"],[2778,"CASBATNM AG","39221000"],[2779,"CASBATNM AV","39221000"],[2780,"CASBATNM BA","39221000"],[2781,"CASBATNM CM","39221000"],[2782,"CASBATNM LN","39221000"],[2783,"CASBATNM LV","39221000"],[2784,"CASBATNM PM","39221000"],[2785,"CASBAT","39221000"],[2786,"CASBAT BR","39221000"],[2787,"CASBAT AN","39221000"],[2788,"CASBAT AG","39221000"],[2789,"CASBAT AV","39221000"],[2790,"CASBAT BA","39221000"],[2791,"CASBAT CM","39221000"],[2792,"CASBAT LN","39221000"],[2793,"CASBAT LV","39221000"],[2794,"CASBAT PM","39221000"]],
+ "sella":[[6399,"SEPO BI","39249000"],[6400,"SEPO AN","39249000"],[6401,"SEPO BR","39249000"],[6402,"SEPOSF BI","39249000"],[6403,"SEPOSF AN","39249000"],[6404,"SEPOSF BR","39249000"]],
+ "siwa":[[7182,"SWM10","39249000"],[7183,"SWM20","39249000"]]
+});
+function cieloSolidSurfaceSourceKeys(edition){
+ const exact=new Set();
+ if(edition!=="2025 / n°33")return exact;
+ for(const [collection,rows] of Object.entries(cieloSolidSurfaceRows)){
+  for(const [row,sku,code] of rows)exact.add([collection,row,sku,code].join("|"));
+ }
+ return exact;
+}
+function cieloClasses(tariffRows,edition){
+ const out=new Map(),solidSurfaceKeys=cieloSolidSurfaceSourceKeys(edition);
  for(const r of tariffRows){
   const sku=[r.reference,r.finishCode].filter(Boolean).join(" ").trim();
   if(!sku||!r.collection||r.pricingStatus!=="public-source")continue;
@@ -65,7 +86,7 @@ function cieloClasses(tariffRows){
   const furnitureMaterial=/\b(?:lacquered|wooden|wood essence|plywood|laqu[eé]e?|bois)\b/.test(label);
   const cabinet=(type==="94036090"||!type&&furnitureMaterial)&&!mixed&&/\b(?:cabinet|vanity|meuble|floor module)\b/i.test(label)&&
    !/\b(?:top|mirror|hinge|frame|cladding|shelf|spare|support|kit|door for|vasque incluse)\b/i.test(label);
-  const solidSurface=!mixed&&/\bsolid[\s-]+surface\b/i.test(label)&&(!type||/^(?:39221000|39229000|39249000)$/.test(type));
+  const solidSurface=solidSurfaceKeys.has([norm(r.collection),r.workbookRow,sku,type].join("|"));
   const cls=solidSurface?"solid-surface":fixture?"ceramic":cabinet?"furniture":null;
   const k=sku+"|"+norm(r.collection);
   out.set(k,out.has(k)&&out.get(k)!==cls?null:cls);
@@ -82,7 +103,7 @@ function loadCieloClasses(){
  if(book.edition==="2025 / n°33"&&!rows.some(r=>r.reference==="LGVA"&&norm(r.collection)==="le giare")){
   rows.push({reference:"LGVA",collection:"Le Giare",designation:"WC à poser Le Giare",customsCode:"69109000",pricingStatus:"public-source"});
  }
- return cieloClasses(rows);
+ return cieloClasses(rows,book.edition);
 }
 function itemValid(r){
  return object(r)&&keys(r,"manufacturer","reference","collection","category","betteAccessory","configuredBette","catalogUnitCents","quantity")&&
