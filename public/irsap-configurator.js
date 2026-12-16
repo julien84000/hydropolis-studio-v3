@@ -136,7 +136,8 @@ function open({groups,loadRows,swatches={},onAdd}){
  const nav=el('nav'),status=el('p');status.setAttribute('role','status');const main=el('section');d.append(h,close,nav,status,main);
  let kind='seche-serviettes',energy='',section='',selected=null,size='',power='',finish='',reference='',configuration='',request=0;
  const reset=()=>{size='';power='';finish='';reference='';configuration='';};
- const rowCache=new Map();
+ const rowCache=new Map(), selections=new Map(), savedOptions=new Map();
+ const groupKey=()=>JSON.stringify([kind,energy,section,selected?.name]);
  function readRows(group){
   const key=group.kind+'|'+group.name;
   if(!rowCache.has(key))rowCache.set(key,Promise.resolve().then(()=>loadRows(group)).catch(e=>{rowCache.delete(key);throw e;}));
@@ -165,13 +166,18 @@ function open({groups,loadRows,swatches={},onAdd}){
      if(lane.key==='horizontal'&&catalogKey(g.name)==='step')b.append(el('span','Photo horizontale à vérifier'));
      else photo(b,g);
      b.append(el('strong',g.name));
-     b.onclick=()=>{section=lane.key;selected=g;reset();render();};grid.append(b);
+     b.onclick=()=>{
+      section=lane.key;selected=g;reset();
+      const last=selections.get(groupKey());
+      if(last)({size,power,finish,reference,configuration}=last);
+      render();
+     };grid.append(b);
     }
     row.append(grid);main.append(row);
    }
    return;
   }
-  const b=el('button','← Retour aux collections','studio-conf-back');b.type='button';b.onclick=()=>{const title=selected.name;selected=null;reset();render();[...main.querySelectorAll('.irsap-card')].find(card=>card.parentElement?.dataset.lane===section&&card.querySelector('strong')?.textContent===title)?.focus();}; main.append(b,el('h3',selected.name));
+  const b=el('button','← Retour aux collections','studio-conf-back');b.type='button';b.onclick=()=>{const title=selected.name;selections.set(groupKey(),{size,power,finish,reference,configuration});selected=null;reset();render();[...main.querySelectorAll('.irsap-card')].find(card=>card.parentElement?.dataset.lane===section&&card.querySelector('strong')?.textContent===title)?.focus();}; main.append(b,el('h3',selected.name));
   status.textContent='Chargement des références…';
   let rows;try{rows=await readRows(selected);}catch{if(mine===request)status.textContent='Références non disponibles.';return;}
   if(mine!==request||!d.isConnected)return;
@@ -224,7 +230,16 @@ function open({groups,loadRows,swatches={},onAdd}){
    detail.append(el('strong',euro(r.saleHT)+' HT'+(r.ecoHT>0?' · éco-contribution '+euro(r.ecoHT)+' HT à part':'')));
    if(typeof onAdd==='function'){
     const add=el('button','Ajouter '+r.reference+' au devis');add.type='button';
-    const picked=new Map(),ecoLabel=el('p');ecoLabel.setAttribute('aria-live','polite');
+    const picked=new Map(),ecoLabel=el('p');
+    const optionKey=JSON.stringify([groupKey(),r.reference]),saved=savedOptions.get(optionKey)||[];
+    let bundleParts=[];
+    const totalCents=(parts,key)=>parts.reduce((sum,v)=>sum+Math.round((v[key]||0)*100),0);
+    function updateTotal(){
+     const chosen=[...picked.values(),...bundleParts],all=[r,...chosen],eco=totalCents(all,'ecoHT');
+     savedOptions.set(optionKey,chosen.map(v=>v.reference));
+     ecoLabel.textContent=chosen.length?'Total configuration : '+euro(totalCents(all,'saleHT')/100)+' HT'+(eco?' · éco-contribution '+euro(eco/100)+' HT à part':''):'';
+     add.textContent=bundleParts.length?'Ajouter le sèche-serviettes et le kit mixte au devis':picked.size?'Ajouter le sèche-serviettes et les accessoires au devis':'Ajouter '+r.reference+' au devis';
+    }ecoLabel.setAttribute('aria-live','polite');
     const choicesByFamily=new Map();
     for(const o of (r.availableAccessories||[]))if(o.status==='price-verified'&&o.saleHT>0){
      if(!choicesByFamily.has(o.optionType))choicesByFamily.set(o.optionType,[]);
@@ -232,27 +247,24 @@ function open({groups,loadRows,swatches={},onAdd}){
     }
     const accessoryNames={'robinetterie':'Robinet et coude équerre','cache-tubes':'Cache-tubes','telecommande-ir':'Télécommande IR'};
     for(const [key,vals] of choicesByFamily){
-     detail.append(options(accessoryNames[key]||'Accessoire',[['','Sans accessoire'],...vals.map(v=>[v.reference,(v.finish||v.designation)+' · '+euro(v.saleHT)+' HT'+(v.ecoHT?' + '+euro(v.ecoHT)+' éco':'')])],'',selectedRef=>{
+     const last=vals.find(v=>saved.includes(v.reference));
+     if(last)picked.set(key,last);
+     detail.append(options(accessoryNames[key]||'Accessoire',[['','Sans accessoire'],...vals.map(v=>[v.reference,(v.finish||v.designation)+' · '+euro(v.saleHT)+' HT'+(v.ecoHT?' + '+euro(v.ecoHT)+' éco':'')])],last?.reference||'',selectedRef=>{
       if(selectedRef)picked.set(key,vals.find(v=>v.reference===selectedRef));else picked.delete(key);
-      const chosen=[...picked.values()],baseEco=r.ecoHT||0;
-      const total=chosen.reduce((n,v)=>n+Math.round(v.saleHT*100),Math.round(r.saleHT*100))/100;
-      const eco=chosen.reduce((n,v)=>n+Math.round(v.ecoHT*100),Math.round(baseEco*100))/100;
-      ecoLabel.textContent=chosen.length?'Total configuration : '+euro(total)+' HT'+(eco?' · éco-contribution '+euro(eco)+' HT à part':''):'';
-      add.textContent=chosen.length?'Ajouter le sèche-serviettes et les accessoires au devis':'Ajouter '+r.reference+' au devis';
+      updateTotal();
      }));
     }
     const bundleChoices=(r.availableAccessoryBundles||[]).filter(b=>b.parts?.length===2&&b.parts.every(part=>part.status==='price-verified'&&part.saleHT>0));
-    let bundleParts=[];
     if(bundleChoices.length){
-     const addParts=(parts,key)=>parts.reduce((sum,v)=>sum+Math.round((v[key]||0)*100),0);
-     detail.append(options('Passer en mixte',[['','Non, rester en hydraulique'],...bundleChoices.map(b=>[b.id,b.finish+' · '+b.watts+' W · kit + résistance '+euro(addParts(b.parts,'saleHT')/100)+' HT'])],'',id=>{
+     const last=bundleChoices.find(b=>b.parts.every(part=>saved.includes(part.reference)));
+     if(last)bundleParts=last.parts;
+     detail.append(options('Passer en mixte',[['','Non, rester en hydraulique'],...bundleChoices.map(b=>[b.id,b.finish+' · '+b.watts+' W · kit + résistance '+euro(totalCents(b.parts,'saleHT')/100)+' HT'])],last?.id||'',id=>{
       bundleParts=bundleChoices.find(b=>b.id===id)?.parts||[];
-      const eco=addParts([r,...bundleParts],'ecoHT');
-      ecoLabel.textContent=bundleParts.length?'Total configuration : '+euro(addParts([r,...bundleParts],'saleHT')/100)+' HT'+(eco?' · éco-contribution '+euro(eco/100)+' HT à part':''):'';
-      add.textContent=bundleParts.length?'Ajouter le sèche-serviettes et le kit mixte au devis':'Ajouter '+r.reference+' au devis';
+      updateTotal();
      }));
     }
     if(choicesByFamily.size||bundleChoices.length)detail.append(ecoLabel);
+    updateTotal();
     add.onclick=async()=>{add.disabled=true;try{if(!await onAdd({...r,accessoryRefs:[...picked.values(),...bundleParts].map(v=>v.reference)}))throw Error('Article non ajouté.');d.close();}
      catch(e){status.textContent=e?.message||'Article non ajouté.';add.disabled=false;}};detail.append(add);
    }
