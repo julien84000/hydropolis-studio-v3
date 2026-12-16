@@ -33,3 +33,4 @@ jobs:
       - run: node tests/tarifs-studio-browser.cjs
       - run: node tests/cielo-gallery-exact-prices.cjs
       - run: node tests/cielo-studio-quote-browser.cjs
+      - run: node tests/cielo-luc-native-browser.cjs
