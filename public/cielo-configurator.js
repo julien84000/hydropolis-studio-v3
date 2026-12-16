@@ -27,7 +27,12 @@
   '347':867, // Itaca WC à poser
   '359':888, // Otis lavabo ovale
   '360':889, // Otis lavabo et colonne lisse
-  '361':910 // Otis lavabo et colonne double
+  '361':910, // Otis lavabo et colonne double
+  '346':995, // Itaca bidet à poser
+  '348':865, // Itaca bidet suspendu
+  '349':866, // Itaca WC suspendu
+  '362':891, // Otis WC suspendu
+  '363':892 // Otis bidet suspendu
  });
  const studioPreviewHome='https://configuratore.ceramicacielo.it/fr/prodotto/configuratore/889';
  function manufacturerPreviewUrl(productUrl){
