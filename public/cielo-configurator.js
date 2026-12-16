@@ -536,7 +536,7 @@
     const candidates=catalogue.rows.filter(p=>!group||(mode==='collections'?p.collectionIds.includes(group.id):p.typeIds.includes(group.id)));
     const exact=q?candidates.filter(p=>p.tariffs.some(row=>norm([row.reference,row.finishCode].map(clean).filter(Boolean).join(' '))===q)):[];
     const exactModel=q&&/^\d+$/.test(q)?candidates.filter(p=>String(p.officialConfigId)===q):[];
-    const rows=exactModel.length?exactModel:exact.length?exact:candidates.filter(p=>!q||q.split(/\s+/).every(word=>
+    const rows=exact.length||exactModel.length?[...new Set([...exact,...exactModel])]:candidates.filter(p=>!q||q.split(/\s+/).every(word=>
      norm([p.label,p.searchAlias,...p.refs,...p.collectionIds.map(id=>collectionLabels.get(id))].filter(Boolean).join(' ')).includes(word)));
     if(group)body.append(el('h3',group.label));
     status.textContent=rows.length?rows.length+' modèles':'Aucun modèle correspondant.';
