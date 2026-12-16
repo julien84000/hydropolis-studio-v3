@@ -234,6 +234,7 @@ function hideAuth(){
   $("#authOverlay").classList.add("hidden");
 }
 function updateUserBox(){
+  if(!cloud.token||cloud.user?.role!=="admin")document.getElementById("lefroyEuroAdmin")?.remove();
   const el=$("#userBox");if(!el)return;
   if(!cloud.user){el.innerHTML="";return}
   const contact=[cloud.user.title,cloud.user.phone,cloud.user.email].filter(Boolean).join(" · ");
@@ -243,6 +244,13 @@ function updateUserBox(){
   if(window.HydroIrsap&&cloud.user?.role==="admin"&&cloud.token){
     const button=document.createElement("button");button.className="tiny";button.type="button";
     button.textContent="Importer le tarif IRSAP";button.onclick=openIrsapTariffImport;el.append(button);
+  }
+  if(window.HydroLefroyEuroAdmin&&cloud.user?.role==="admin"&&cloud.token){
+    const b=document.createElement("button");b.className="tiny";b.type="button";
+    b.id="lefroyEuroAdminOpen";b.textContent="Importer les fiches Europe Lefroy";
+    b.onclick=()=>{const session=cloud.token;
+      window.HydroLefroyEuroAdmin.open(authRequest,()=>Boolean(session&&cloud.token===session&&cloud.user?.role==="admin"));};
+    el.append(b);
   }
 }
 function openIrsapTariffImport(){
@@ -3811,6 +3819,12 @@ async function addProduct(ref,roomId,parentId="",key="",selectedCollection="",ch
         imageSource:lefroyChoice.imageSource,imageStatus:lefroyChoice.imageSource,imageFinishMatch:'exact',lefroyOfficialTapImage:true});
     }
   }
+  if(record.manufacturer==='Lefroy Brooks'&&window.HydroLefroyEuroSpecs){
+    const token=cloud.token,project=cloud.currentProjectId;
+    const referenceData=await window.HydroLefroyEuroSpecs.load();
+    if(cloud.token!==token||cloud.currentProjectId!==project)return null;
+    window.HydroLefroyEuroSpecs.applyOrderToNewItem(record,referenceData);
+  }
   if(chosen.gessiOfficialSelectionImage){
     Object.assign(record,{image:chosen.image,images:[chosen.image],pdfImage:chosen.image,pdfImages:[chosen.image],
       imageSource:chosen.imageSource,imageStatus:chosen.imageSource,imageFinishMatch:chosen.imageFinishMatch,
@@ -3943,7 +3957,7 @@ function quoteTextOverride(obj,key,fallback=""){
   if(obj && Object.prototype.hasOwnProperty.call(obj,key))return String(obj[key]??"");
   return String(fallback??"");
 }
-function quoteLineReference(p){return quoteTextOverride(p,"quoteReferenceOverride",p?.reference||"")}
+function quoteLineReference(p){return quoteTextOverride(p,"quoteReferenceOverride",(typeof window==="undefined"?"":window.HydroLefroyEuroSpecs?.orderFromNewItem(p))||p?.reference||"")}
 const tileQtyFormat=new Intl.NumberFormat("fr-FR",{maximumFractionDigits:4,useGrouping:false});
 function quoteTilePacking(p,ordered){
  if(p?.pricingUnit!=="sqm"||!["Florim","CEDIT","Marazzi","41zero42","Fioranese","WOW Design"].includes(p.manufacturer))return "";
@@ -6984,6 +6998,29 @@ async function exportClientPdf(){
 function exportJson(){let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="hydropolis-projet.json";a.click();}
 function toast(msg){const old=$(".export-toast");if(old)old.remove();const el=document.createElement("div");el.className="export-toast";el.textContent=msg;document.body.appendChild(el);setTimeout(()=>el.remove(),2400)}
 function downloadBlob(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+async function exportLefroySupplierOrder(){
+  const products=(state.selected||[]).filter(p=>p?.manufacturer==='Lefroy Brooks'&&isRealSelectedProduct(p));
+  if(!products.length){toast("Aucun article Lefroy Brooks dans ce projet.");return;}
+  const token=cloud.token,project=cloud.currentProjectId;
+  const helper=window.HydroLefroyEuroSpecs;
+  const data=await helper?.load({fresh:true,token});
+  if(token!==cloud.token||project!==cloud.currentProjectId){toast("Le projet actif a changé.");return;}
+  const csvCell=value=>{
+    let s=String(value??"");
+    if(/^[\s]*[=+@-]/.test(s))s="'"+s;
+    return '"'+s.replace(/"/g,'""')+'"';
+  };
+  const rows=[["Référence commande Europe","Référence catalogue (repère)","Désignation","Finition","Qté","État"]];
+  let pending=0;
+  for(const p of products){
+    const order=helper?.orderFor(p,data)||"";
+    if(!order)pending++;
+    rows.push([order,p.reference||"",p.designation||p.name||"",p.finish||"",itemQuantity(p),order?"Référence vérifiée":"Référence Europe à confirmer"]);
+  }
+  const csv="\uFEFF"+rows.map(row=>row.map(csvCell).join(";")).join("\r\n")+"\r\n";
+  downloadBlob(new Blob([csv],{type:"text/csv;charset=utf-8"}),"Commande-Lefroy-Brooks.csv");
+  toast(pending?pending+" ligne(s) à vérifier avant commande.":"Liste de commande Lefroy Brooks générée.");
+}
 function exportExcel(){
   const xmlEsc=v=>String(v??"").replace(/[&<>]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[ch]));
   const rows=quoteRows().map(row=>{
@@ -7560,6 +7597,7 @@ $$(".ecosystem-action").forEach(b=>b.onclick=()=>{showView(b.dataset.goView||"da
 if($("#compareClearViewBtn"))$("#compareClearViewBtn").onclick=()=>{compareRefs.clear();renderCompareDock();renderCompareView();renderCatalog()};
 if($("#exportsPdfBtn"))$("#exportsPdfBtn").onclick=()=>exportClientPdf().catch(e=>alert("Export PDF impossible : "+e.message));
 if($("#exportsExcelBtn"))$("#exportsExcelBtn").onclick=exportExcel;
+if($("#exportsLefroyOrderBtn"))$("#exportsLefroyOrderBtn").onclick=exportLefroySupplierOrder;
 if($("#exportsMoodboardBtn") && typeof exportMoodboard==="function")$("#exportsMoodboardBtn").onclick=()=>exportMoodboard().catch(e=>alert("Moodboard impossible : "+e.message));
 
 $$(".nav").forEach(n=>n.onclick=()=>showView(n.dataset.view));

@@ -22,6 +22,11 @@
         label:p.manufacturer==='Gessi'&&!p.customTechnicalSheet&&/^\/api\/gessi\/technical-pdf\/\d{5}$/.test(p.technicalSheetUrl||'')?'Synthèse technique Studio':p.technicalSheetLabel==='Fiche fabricant Gessi'&&!p.customTechnicalSheet?'Fiche fabricant Gessi':undefined,
         url:clean(p.technicalSheetUrl,4096),
         file:clean(p.customTechnicalSheet&&p.technicalSheetAsset?.file||'',255),type:'pdf',pages:null});
+      if(p.manufacturer==='Lefroy Brooks'&&Array.isArray(p.lefroyEuroTechnicalSheetUrls)){
+        for(const url of [...new Set(p.lefroyEuroTechnicalSheetUrls)].slice(0,4))
+          if(typeof url==='string'&&/^\/api\/lefroy-specs\/pdf\/[a-f0-9]{64}$/.test(url))
+            docs.push({kind:'sheet',label:'Fiche technique Europe Lefroy Brooks',url,type:'pdf',pages:null});
+      }
       if(p.installationGuideUrl||p.installationGuideAsset?.file)docs.push({kind:'notice',url:clean(p.installationGuideUrl,4096),
         file:clean(p.installationGuideAsset?.file,255),type:'pdf',pages:null});
       for(const doc of docs){
