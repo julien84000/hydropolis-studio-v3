@@ -158,6 +158,13 @@
      continue;
     }
     const officialImage=publicCardVisual(asset), config=id;
+    const drawerBase=id===26&&key==='i catini'&&rows.find(p=>p.id==='139'&&p.catinoDrawerReady===true);
+    if(drawerBase){
+     variants.push({...drawerBase,id:'official-26',studioProductId:'139',catinoOfficialId:26,officialConfigId:26,officialImage,
+      label:'Meuble vasque Catino Ovale avec tiroir',collectionIds:[...new Set([...drawerBase.collectionIds,...collectionIds])],
+      typeIds:[...new Set([...typeIds,...drawerBase.typeIds])],tariffs:[]});
+     continue;
+    }
     if(match)variants.push({...match,id:'official-'+id,studioProductId:match.id,collectionIds,
      typeIds:[...new Set([...typeIds,...match.typeIds])],officialImage,officialConfigId:config});
     else variants.push({id:'official-'+id,label,collectionIds,typeIds,officialImage,
@@ -513,6 +520,10 @@
    const data=catinoTariffs(p,book);if(!data||![data.bowls,data.frames,data.shelves].every(x=>x.length))continue;
    p.catinoOfficialId=data.m.officialId;p.label='Meuble vasque Catino '+data.m.name+' avec tablette';
    p.docs=[...new Set([...p.docs,catinoSheet(data.m),catinoInstall])];
+   if(p.id==='139'){
+    const drawer=catinoTariffs({...p,id:'official-26',studioProductId:'139',catinoOfficialId:26,officialConfigId:26},book);
+    p.catinoDrawerReady=!!drawer&&[drawer.bowls,drawer.frames,drawer.shelves].every(x=>x.length>0);
+   }
   }
   const roundItaca=api.rows.find(p=>p.id==='345'&&p.refs.includes('ITFREEP')&&p.refs.includes('ITFREEC'));
   if(roundItaca){roundItaca.tariffCollection='Itaca';roundItaca.label='Lavabo rond sur pied Itaca';}
@@ -1041,35 +1052,45 @@
   '139':{name:'Ovale',officialId:25,bowl:'CALAO',frame:'CASTO',shelf:'CAPIO',marble:'CAPIOM',prices:[774,988,1103,1463,1181,244,315,833],
    pdf:'CASTO-CAPIO-CAPIOM-CALAOF-CACOL-CACOE-CALAO',excluded:['AV','AN','CM','CN','FU','TP']}
  });
+ // n°33 pp.270,294–295: only the no-hole Ovale with drawer; the sheet
+ // identifies other assemblies separately. RO and RG are not corroborated.
+ const catinoDrawerModel=Object.freeze({...catinoModels['139'],officialId:26,drawer:true});
+ const catinoDrawerLacquer=['TL','AG','AN','AV','BA','BR','CM','PM','MU'];
+ const catinoDrawerWood=Object.freeze({RN:'ROVERE NATURALE',RT:'ROVERE TINTO NOCE',RS:'ROVERE SBIANCATO',EU:'EUCALIPTO'});
  const catinoInstall='https://img.ceramicacielo.it/prodotti-pdf/TM1_istr_i%20catini.pdf';
  const catinoSheet=m=>'https://img.ceramicacielo.it/prodotti-pdf/'+m.pdf+'.pdf';
  const catinoFinishes=Object.freeze({'':'GLOSS WHITE',TL:'TALCO',AG:'AGAVE',AN:'ARENARIA',AV:'AVENA',BA:'BASALTO',BR:'BRINA',CA:'CACAO',CN:'CANAPA',CM:'CEMENTO',CP:'CIPRIA',FN:'FANGO',LV:'LAVAGNA',LN:'LINO',MU:'MUSCHIO',PL:'POLVERE',PM:'POMICE',OL:'OLTREMARE',SM:'SMERALDO',AL:'ALGA',CO:'CORALLO',NI:'NINFEA',AM:'ANEMONE',FU:'FUMO',TP:'TALPA',NM:'MATT BLACK',BZ:'BRUSHED BRONZE',MN:'NERO MARQUINA',AZ:'AZUL NOCHE'});
  const authorizedCatino=new WeakSet();
  function catinoModel(p,b){
-  const m=p&&Object.hasOwn(catinoModels,p.id)?catinoModels[p.id]:null;
-  return m&&pid(p.url)===p.id&&p.typeIds?.includes(15)&&p.collectionIds?.includes('1')&&b?.edition==='2025 / n°33'&&b.currency==='EUR'&&Array.isArray(b.rows)?m:null;
+  const drawer=p?.id==='official-26'&&p.studioProductId==='139'&&p.catinoOfficialId===26&&p.officialConfigId===26;
+  const m=drawer?catinoDrawerModel:p&&Object.hasOwn(catinoModels,p.id)?catinoModels[p.id]:null;
+  return m&&pid(p.url)===(drawer?'139':p.id)&&p.typeIds?.includes(15)&&p.collectionIds?.includes('1')&&b?.edition==='2025 / n°33'&&b.currency==='EUR'&&Array.isArray(b.rows)?m:null;
  }
  function catinoTariffs(p,b){
   const m=catinoModel(p,b);if(!m)return null;
-  const rows=(ref,codes,price)=>codes.flatMap(code=>{
+  const rows=(ref,codes,price,finishes=catinoFinishes)=>codes.flatMap(code=>{
    const exact=b.rows.filter(r=>r.collection==='I Catini'&&r.reference===ref&&clean(r.finishCode)===code);
    if(exact.length!==1)return [];
    const r=exact[0];
-   return r.finish===catinoFinishes[code]&&r.pricingStatus==='public-source'&&r.publicPriceCents===price(code)*100?[r]:[];
+   return r.finish===finishes[code]&&r.pricingStatus==='public-source'&&r.publicPriceCents===price(code)*100?[r]:[];
   });
   const ceramic=['',...plinioCeramic,...plinioColors],q=m.prices;
   return {m,bowls:rows(m.bowl,ceramic,x=>x?q[1]:q[0]),frames:rows(m.frame,['NM','BZ','CM',...plinioColors],x=>x==='BZ'?q[3]:x==='NM'||x==='CM'?q[2]:q[4]),
-   shelves:[...rows(m.shelf,ceramic.filter(x=>!m.excluded.includes(x)),x=>x?q[6]:q[5]),...rows(m.marble,['MN','AZ'],()=>q[7])]};
+   shelves:m.drawer?
+    [...rows('CACOL',[...catinoDrawerLacquer,...plinioColors],x=>catinoDrawerLacquer.includes(x)?1196:1575),
+     ...rows('CACOE',Object.keys(catinoDrawerWood),x=>x==='EU'?1621:1386,catinoDrawerWood)]:
+    [...rows(m.shelf,ceramic.filter(x=>!m.excluded.includes(x)),x=>x?q[6]:q[5]),...rows(m.marble,['MN','AZ'],()=>q[7])]};
  }
  function catinoSelection(p,b,{bowl,frame,shelf},{onAdd,priceBasis,verifiedAddRefs=[]}={}){
   if(typeof onAdd!=='function'||priceBasis!=='HT')return null;
   const data=catinoTariffs(p,b);if(!data)return null;
   const {m,bowls,frames,shelves}=data,rows=[bowls.find(r=>plinioRef(r)===bowl),frames.find(r=>plinioRef(r)===frame),shelves.find(r=>plinioRef(r)===shelf)];
   if(rows.some(r=>!r||!(verifiedAddRefs===true||Array.isArray(verifiedAddRefs)&&verifiedAddRefs.includes(clean(r.reference)+'|i catini'))))return null;
-  const titles=['Vasque Catino '+m.name+' sans trou · mobilier seul, hors fixation au sol, pose et raccordement',
-   'Piètement en acier Catino '+m.name,'Tablette Catino '+m.name+(rows[2].reference===m.marble?' en marbre':' en céramique')];
+  const titles=['Vasque Catino '+m.name+' sans trou · mobilier seul, hors fixation au sol, pose et raccordement'+(m.drawer?' ; siphon compatible tiroir non compris':''),
+   'Piètement en acier Catino '+m.name,m.drawer?'Tiroir Catino Ovale'+(rows[2].reference==='CACOL'?' laqué':' en bois'):
+   'Tablette Catino '+m.name+(rows[2].reference===m.marble?' en marbre':' en céramique')];
   const items=rows.map((r,i)=>Object.freeze({manufacturer:'Ceramica Cielo',reference:plinioRef(r),collection:'I Catini',
-    category:['Lavabo','Piètement','Tablette'][i],productType:i===0?'Lavabo':'Accessoire',designation:titles[i],finish:r.finish,quantity:1,pricingUnit:'piece',
+    category:['Lavabo','Piètement',m.drawer?'Tiroir':'Tablette'][i],productType:i===0?'Lavabo':'Accessoire',designation:titles[i],finish:r.finish,quantity:1,pricingUnit:'piece',
     price:r.publicPriceCents/100,totalPrice:r.publicPriceCents/100,image:'',images:Object.freeze([]),imageSource:'',imageFinishMatch:'missing',
     technicalSheetUrl:catinoSheet(m),manufacturerUrl:i===0?official(p.url):'',pricingStatus:'verified',configuratorType:'cielo-2025'}));
   const selected=Object.freeze({...items[0],cieloComponents:Object.freeze(items.slice(1))});authorizedCatino.add(selected);return selected;
@@ -1077,7 +1098,7 @@
  function renderCatinoAssembly(body,product,book,opts,close){
   const data=catinoTariffs(product,book);if(!data)return;
   const {m,bowls,frames,shelves}=data,p=el('section','','cielo-pedestal cielo-plinio-assembly');body.append(p);
-  p.append(el('h4','Configurer Catino '+m.name+' sans trou, avec tablette'));
+  p.append(el('h4','Configurer Catino '+m.name+' sans trou, avec '+(m.drawer?'tiroir':'tablette')));
   const field=(title,rows,kind=()=>null)=>{
    const label=el('label',title+' '),select=el('select');select.setAttribute('aria-label',title);
    select.add(new Option('Choisir…',''));
@@ -1085,8 +1106,9 @@
    label.append(select);p.append(label);return select;
   };
   const bowl=field('Finition de la vasque',bowls),frame=field('Finition de la structure',frames);
-  const shelf=field('Finition de la tablette',shelves,r=>r.reference===m.marble?'Marbre':'Céramique');
-  p.append(el('p','Mobilier seul : vasque, structure et tablette. Bonde, siphon, robinetterie, pose et fixation au sol optionnelle non compris. Visuel du modèle, non repris au devis.','cielo-finish-note'));
+  const shelf=field(m.drawer?'Finition du tiroir':'Finition de la tablette',shelves,r=>m.drawer?(r.reference==='CACOL'?'Laqué':'Bois'):r.reference===m.marble?'Marbre':'Céramique');
+  p.append(el('p',m.drawer?'Mobilier seul : vasque, structure et tiroir. Bonde, siphon, robinetterie, pose et fixation au sol optionnelle non compris. Cielo recommande un siphon compatible tiroir (SISP, SIFN, SIFCM ou SIFBR). Visuel du modèle, non repris au devis.':
+   'Mobilier seul : vasque, structure et tablette. Bonde, siphon, robinetterie, pose et fixation au sol optionnelle non compris. Visuel du modèle, non repris au devis.','cielo-finish-note'));
   const state=el('p','','cielo-detail-status');state.setAttribute('role','status');p.append(state);
   const summary=el('div','','cielo-prices');p.append(summary);
   function update(){
