@@ -81,7 +81,7 @@
   const controls=el('div','','cielo-modes'),col=el('button','Collections fabricant'),typ=el('button','Types de produits fabricant');
   col.type=typ.type='button';controls.append(col,typ);
   const search=el('input');search.type='search';search.placeholder='Modèle ou collection';search.setAttribute('aria-label','Rechercher un modèle du configurateur officiel');
-  const display=el('div');panel.append(intro,controls,search,display);
+  const display=el('div');panel.append(intro,controls,display);
   let mode='collection',filter=null,active=null,limit=24;
   const image=(file,label)=>{
     const url=publicCardVisual(file);
@@ -130,7 +130,7 @@
   col.onclick=()=>{mode='collection';filter=active=null;limit=24;search.value='';render();};
   typ.onclick=()=>{mode='type';filter=active=null;limit=24;search.value='';render();};
   search.oninput=()=>{active=null;limit=24;render();};
-  panel.addEventListener('toggle',()=>{if(panel.open&&!display.childNodes.length)render();});
+  panel.addEventListener('toggle',()=>{if(panel.open){panel.insertBefore(search,display);if(!display.childNodes.length)render();}else search.remove();});
   return panel;
  }
  function exactDoc(u,ref){const s=official(u,'pdf');return s&&decodeURIComponent(new URL(s).pathname.split('/').pop()).toUpperCase()===ref.toUpperCase()+'.PDF'?s:'';}
@@ -393,14 +393,20 @@
   const api=joinPrices(visualSeed(data,cardsByType,supplemental),book,options.modelPhotos||[]),d=el('dialog','','cielo-catalogue');d.id='cielo-configurator';d.setAttribute('aria-labelledby','cielo-title');
   const top=el('header','','cielo-header'),title=el('h2','Catalogue Ceramica Cielo'),close=el('button','Fermer');title.id='cielo-title';
   close.type='button';close.onclick=()=>d.close();top.append(title,close);d.append(top);
-  d.append(manufacturerPreview('',true));
+  const manufacturerDemo=manufacturerPreview('',true);d.append(manufacturerDemo);
   const modes=el('div','','cielo-modes'),byCollection=el('button','Par collection'),byType=el('button','Par type de produit');
   byCollection.type=byType.type='button';modes.append(byCollection,byType);d.append(modes);
   const search=el('input');search.type='search';search.placeholder='Collection, type, modèle ou référence';search.setAttribute('aria-label','Rechercher chez Cielo');
   const status=el('p');status.setAttribute('role','status');
   const body=el('div');d.append(search,status,body);let mode='collections',group=null,product=null;
   const officialModels=officialGallery(options.officialManifest,api.rows,model=>{product=model;group={search:true};refresh();});
-  if(officialModels)d.insertBefore(officialModels,modes);
+  if(officialModels){
+   d.insertBefore(officialModels,manufacturerDemo);
+   officialModels.addEventListener('toggle',()=>{
+    for(const node of [manufacturerDemo,modes,search,status,body])node.hidden=officialModels.open;
+    if(officialModels.open)manufacturerDemo.open=false;
+   });
+  }
   function refresh(){
    body.replaceChildren();const q=norm(search.value);
    byCollection.setAttribute('aria-pressed',String(mode==='collections'));byType.setAttribute('aria-pressed',String(mode==='types'));
