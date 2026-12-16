@@ -41,3 +41,8 @@
 .cielo-manufacturer-preview summary{cursor:pointer;font-weight:650;color:#294c39}
 .cielo-manufacturer-preview p{margin:.55rem 0 .35rem}
 .cielo-manufacturer-frame-host iframe{display:block;width:100%;height:min(68vh,680px);min-height:320px;border:1px solid #d5dad6;border-radius:.4rem;margin-top:.55rem;background:white}
+
+.cielo-official-gallery{margin:.65rem 0;padding:.65rem .8rem;border:1px solid #d5dad6;border-radius:.65rem;background:#fff;min-width:0}
+.cielo-official-gallery summary{cursor:pointer;font-weight:650;color:#294c39}
+.cielo-official-gallery img{object-fit:contain;max-height:210px;width:100%}
+.cielo-official-gallery input{margin:.5rem 0}
