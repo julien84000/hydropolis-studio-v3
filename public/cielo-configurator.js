@@ -137,7 +137,7 @@
     display.replaceChildren();col.setAttribute('aria-pressed',String(mode==='collection'));typ.setAttribute('aria-pressed',String(mode==='type'));
     const query=norm(search.value);
     if(active){
-      display.append(button('Retour aux résultats fabricant',()=>{active=null;render();}),el('h3',active.label),el('p',active.collection),image(active.image,active.label));
+      display.append(button('← Retour aux résultats fabricant',()=>{active=null;render();}),el('h3',active.label),el('p',active.collection),image(active.image,active.label));
       const match=officialTariffCard(active,studioRows);
       if(match){
         display.append(button('Voir les finitions et tarifs Studio',()=>{panel.open=false;onStudio(match);}));
@@ -469,7 +469,7 @@
     }
    }
    if(group){
-    const back=el('button',product?'Retour aux modèles':'Retour au catalogue');back.type='button';back.onclick=()=>{if(group.search)group=product=null;else if(product)product=null;else group=null;refresh();};body.append(back);
+    const back=el('button',product?(group.search?'← Retour aux résultats':'← Retour aux modèles'):'← Retour au catalogue','studio-conf-back');back.type='button';back.onclick=()=>{if(group.search)group=product=null;else if(product)product=null;else group=null;refresh();};body.append(back);
     if(product){
      body.append(el('h3',product.label));
      if(product.refs.length)body.append(el('p','Référence fabricant : '+product.refs.join(' · ')));
