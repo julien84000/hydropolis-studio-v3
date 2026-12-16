@@ -12,9 +12,8 @@ Point de départ : Hydropolis Studio V11.64.182, inventaire des scripts et style
 | Extension 1 | TDA, Samo | Habillage du conteneur partagé et contrastes des états. Pictogrammes, mesures, compatibilités et conditions commerciales inchangés. |
 | Extension 3 | Vismaravetro, Catalano, Galassia, Treemme | Styles ciblés ; conserver atlas, aides et retours, références de finitions et règles de montage. |
 | À vérifier : robinetterie | Amphora, Coalbrook, Dornbracht, Lefroy Brooks, Zucchetti | Vérifier modèle, finitions, corps/options, fiches, états actifs. Lefroy : coordonner avec son entrée familles et ses références Europe. |
-| À vérifier : sanitaires / généralistes | Sbordoni | Sbordoni a deux parcours. Vérifier que chacun reçoit l’habillage, pas seulement la première entrée. |
-| À vérifier : baignoires / vasques / meubles | Bette, Hidrobox, Naxani, Recor, Sira | Bette et Hidrobox ont plusieurs galeries et variantes ; Naxani sépare la configuration modulaire ; Sira conserve le visuel réel du pigment. |
-| À vérifier : accessoires | Carrodrain | Moteur générique partagé avec Bette/Hidrobox ; conserver les règles propres aux versions LOW/PRO. |
+| Extension 4 | Bette, Carrodrain, Hidrobox matrice, Sbordoni vasques et WC | Habillage visuel du moteur partagé et des deux dialogues Sbordoni. Le configurateur Hidrobox autonome est hors lot. |
+| À vérifier : baignoires / vasques / meubles | Hidrobox autonome, Naxani, Recor, Sira | Hidrobox a plusieurs galeries et variantes autonomes ; Naxani sépare la configuration modulaire ; Sira conserve le visuel réel du pigment. |
 | Extension 2 | Alpi, Clou, Hotbath, Radaway, Sanycces | Styles ciblés ; vérifier encore les variantes de parcours, notamment Sanycces et configurateurs Hotbath de secours. |
 | À inventorier via l’app | Entrées issues du catalogue générique / parcours intégrés à app.js et marques sans module dédié | Ne pas confondre fiche produit, configurateur natif et lien vers un configurateur fabricant. Pas d’affirmation de couverture globale sans vérifier les lanceurs effectifs. |
 
@@ -37,3 +36,5 @@ Nicolazzi ne dispose pas du lanceur ManufacturerGuide dans la base V182 : vérif
 Extension 2 : cinq entrées ouvertes en Chromium (390 et 1200 px, 10/10) à partir des fonctions réelles du catalogue avec données publiques locales et lignes d’essai. Ordre, textes et états des contrôles et les médias déjà affichés comparés avant/après. Aucun changement de logique. Photos fournisseurs non chargées depuis le réseau pendant ces tests.
 
 Extension 3 : quatre entrées ouvertes en Chromium (390 et 1200 px, 8/8) avec la géométrie des dialogues dans le viewport. Les contrôles et les images/recadrages observés sont identiques avant/après, dont les dix pictogrammes d’implantation Vismaravetro (position et image de fond). Aucun changement métier ni écrasement des réglages de galerie.
+
+Extension 4 : cinq entrées ouvertes en Chromium (390 et 1200 px, 10/10) à partir des fonctions réelles, avec données publiques locales. Comparaison avant/après de la liste des contrôles, de leur état, et des médias observés. Pas de modification ou validation exhaustive de Bette/Hidrobox ni des règles Sbordoni.
