@@ -1,0 +1,22 @@
+name: Lefroy fiches Europe
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  lefroy-specs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: node --test tests/lefroy-euro-specs.cjs tests/lefroy-euro-admin.cjs
+
+      - name: Parcours Chromium desktop et mobile (fixtures uniquement)
+        run: |
+          npm install --no-save --package-lock=false playwright@1.66.0
+          npx playwright install --with-deps chromium
+          node tests/lefroy-euro-admin-browser.cjs
+          node tests/lefroy-euro-catalogue-browser.cjs

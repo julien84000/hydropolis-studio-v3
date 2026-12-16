@@ -25,6 +25,7 @@ app.use((req,res,next)=>{res.set("Referrer-Policy","no-referrer");res.set("X-Con
 const smallJsonParser=express.json({limit:"128kb"});
 const largeJsonParser=express.json({limit:"20mb"});
 app.use(async(req,res,next)=>{
+  if(req.method==="PUT"&&["/api/lefroy-specs/manifest","/api/lefroy-specs/restore"].includes(req.path))return next(); // Route-specific authenticated parser.
   const needsLargeBody=(req.method==="POST"&&req.path==="/api/projects") ||
     (req.method==="PUT"&&/^\/api\/projects\/[^/]+$/.test(req.path)) ||
     (req.method==="POST"&&/^\/api\/projects\/[^/]+\/assets\/[^/]+\/(?:technical-sheet|installation-guide)$/.test(req.path));
@@ -613,6 +614,7 @@ require("./wowdesign-price-server").install(app,{requireAuth});
 require("./tile-freight-server").install(app,{requireAuth});
 require("./alpi-private-server").install(app,{requireAuth,requireAdmin,pgPool,dataDir:HYDRO_DATA_DIR,production:process.env.NODE_ENV==="production" || !!process.env.RENDER});
 require("./irsap-catalogue-server").install(app,{requireAuth,requireAdmin,pgPool,dataDir:HYDRO_DATA_DIR,production:process.env.NODE_ENV==="production" || !!process.env.RENDER});
+require("./lefroy-euro-specs-server").install(app,{requireAuth,requireAdmin,pgPool});
 function publicUser(u){
   return {
     id:u.id,name:u.name,username:u.username,role:u.role||"user",
