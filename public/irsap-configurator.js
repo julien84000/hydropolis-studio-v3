@@ -240,8 +240,19 @@ function open({groups,loadRows,swatches={},onAdd}){
       add.textContent=chosen.length?'Ajouter le sèche-serviettes et les accessoires au devis':'Ajouter '+r.reference+' au devis';
      }));
     }
-    if(choicesByFamily.size)detail.append(ecoLabel);
-    add.onclick=async()=>{add.disabled=true;try{if(!await onAdd({...r,accessoryRefs:[...picked.values()].map(v=>v.reference)}))throw Error('Article non ajouté.');d.close();}
+    const bundleChoices=(r.availableAccessoryBundles||[]).filter(b=>b.parts?.length===2&&b.parts.every(part=>part.status==='price-verified'&&part.saleHT>0));
+    let bundleParts=[];
+    if(bundleChoices.length){
+     const addParts=(parts,key)=>parts.reduce((sum,v)=>sum+Math.round((v[key]||0)*100),0);
+     detail.append(options('Passer en mixte',[['','Non, rester en hydraulique'],...bundleChoices.map(b=>[b.id,b.finish+' · '+b.watts+' W · kit + résistance '+euro(addParts(b.parts,'saleHT')/100)+' HT'])],'',id=>{
+      bundleParts=bundleChoices.find(b=>b.id===id)?.parts||[];
+      const eco=addParts([r,...bundleParts],'ecoHT');
+      ecoLabel.textContent=bundleParts.length?'Total configuration : '+euro(addParts([r,...bundleParts],'saleHT')/100)+' HT'+(eco?' · éco-contribution '+euro(eco/100)+' HT à part':''):'';
+      add.textContent=bundleParts.length?'Ajouter le sèche-serviettes et le kit mixte au devis':'Ajouter '+r.reference+' au devis';
+     }));
+    }
+    if(choicesByFamily.size||bundleChoices.length)detail.append(ecoLabel);
+    add.onclick=async()=>{add.disabled=true;try{if(!await onAdd({...r,accessoryRefs:[...picked.values(),...bundleParts].map(v=>v.reference)}))throw Error('Article non ajouté.');d.close();}
      catch(e){status.textContent=e?.message||'Article non ajouté.';add.disabled=false;}};detail.append(add);
    }
   }else if(r.status)detail.append(el('small','Tarif / disponibilité à confirmer'));

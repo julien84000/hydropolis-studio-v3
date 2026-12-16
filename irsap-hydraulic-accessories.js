@@ -14,7 +14,26 @@ const rows=[
  ['VALKITCOPT5050','central','cache-tubes','Kit cache-tubes 50 mm','Chrome',902100,0],
  ['REELETTRASM40','ir','telecommande-ir','Télécommande IR avec support mural','',1056700,1400]
 ].map(([reference,mode,optionType,designation,finish,price4,eco4])=>Object.freeze({reference,mode,optionType,designation,finish,price4,eco4,tariffDate:edition,status:'A'}));
-const byRef=new Map(rows.map(r=>[r.reference,r]));
+// Verified exact REF/B02 ARTICLE from FAB-DIS; watts from the official Novo and Net mixed sheets.
+const conversionRefs=require('./irsap-mixed-conversion-refs.json');
+const conversionRows=['01','50'].flatMap(code=>{
+ const finish=code==='01'?'Blanc':'Chrome';
+ const row=(reference,optionType,designation,price4,eco4)=>Object.freeze({reference,mode:'conversion',optionType,designation,finish,price4,eco4,tariffDate:edition,status:'A'});
+ return [row('VALKITSQMIST'+code,'kit-mixte','Kit robinet thermostatisable équerre pour conversion mixte',2554800,200),
+  ...[300,500,750,800,1000,1200,1500].map(w=>row('ANRE'+String(w).padStart(4,'0')+'GFP'+code,'resistance-ir','Résistance électrique digitale IR '+w+' W',code==='01'?2853200:3015500,9200))];
+});
+const byRef=new Map([...rows,...conversionRows].map(r=>[r.reference,r]));
+function bundleRows(catalogue,p){
+ if(catalogue?.manufacturerEffective!==edition||p?.kind!=='seche-serviettes'||p.energy!=='eau-chaude')return [];
+ const expected=Object.hasOwn(conversionRefs,p.reference)?conversionRefs[p.reference]:null;
+ if(!expected||expected[0]!==p.range||expected[1]!==p.heightMm||expected[2]!==p.widthMm)return [];
+ const watts=expected[3];
+ return ['01','50'].map(code=>({id:code,finish:code==='01'?'Blanc':'Chrome',watts,
+  rows:[byRef.get('VALKITSQMIST'+code),byRef.get('ANRE'+String(watts).padStart(4,'0')+'GFP'+code)]}));
+}
+function bundles(c,p){
+ return bundleRows(c,p).map(({rows,...b})=>({...b,parts:rows.map(publicAccessory)}));
+}
 function lookup(catalogue,reference){
  return catalogue?.manufacturerEffective===edition?byRef.get(reference):undefined;
 }
@@ -38,6 +57,11 @@ function publicAccessory(row){
 function choose(catalogue,p,codes){
  if(!Array.isArray(codes)||codes.length>3)return null;
  if(!codes.length)return [];
+ const sets=bundleRows(catalogue,p);
+ if(sets.length){
+  const found=codes.length===2&&new Set(codes).size===2&&sets.find(b=>b.rows.every(r=>codes.includes(r.reference)));
+  return found?found.rows.map(publicAccessory):null;
+ }
  const allowed=permitted(catalogue,p),seen=new Set(),out=[];
  for(const code of codes){
   const row=allowed.find(a=>a.reference===code);
@@ -46,4 +70,4 @@ function choose(catalogue,p,codes){
  }
  return out;
 }
-module.exports={lookup,permitted,choose,publicAccessory};
+module.exports={lookup,permitted,choose,publicAccessory,bundles};

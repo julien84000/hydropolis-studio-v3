@@ -74,7 +74,8 @@ function sales(catalogue,r,today){
  const {price4,eco4,status,...publicFields}=r;
  const groupPhoto=!r.photo?coverFor(r):'';
  const selections=activeNow?accessories.permitted(catalogue,r).map(accessories.publicAccessory):[];
- return {...publicFields,...(selections.length?{availableAccessories:selections}:{}) ,...(groupPhoto?{photo:groupPhoto,photoMatch:'model-only'}:{}),saleHT:activeNow?price4/10000:null,ecoHT:activeNow?eco4/10000:null,status:activeNow?'price-verified':'consultation-only'};
+ const bundles=activeNow?accessories.bundles(catalogue,r):[];
+ return {...publicFields,...(bundles.length?{availableAccessoryBundles:bundles}:{}),...(selections.length?{availableAccessories:selections}:{}) ,...(groupPhoto?{photo:groupPhoto,photoMatch:'model-only'}:{}),saleHT:activeNow?price4/10000:null,ecoHT:activeNow?eco4/10000:null,status:activeNow?'price-verified':'consultation-only'};
 }
 function adminCosts(catalogue,items,today,terms){
  if(!Array.isArray(items)||!items.length||items.length>200||!terms||!Number.isSafeInteger(terms.discountBasisPoints)||

@@ -14,7 +14,9 @@ const {install}=require('../irsap-catalogue-server');
  const url='http://127.0.0.1:'+server.address().port+'/api/irsap-catalogue';
  const h=(user,type)=>({...user?{Authorization:'Bearer '+user}:{},...type?{'Content-Type':type}:{}});
  const r={reference:'IRSAP-TEST-01',kind:'seche-serviettes',energy:'eau-chaude',range:'Gamme test',designation:'Appareil de test',tariffDate:'2027-01-04',finishCode:'01',finishLabel:'Blanc test',price4:6000000,eco4:300,status:'A',tariffUnitQuantity:1,unit:'EA',powerW:710,powerBasis:'DT50'};
- const body=z.gzipSync(JSON.stringify({schema:'hydropolis-irsap-v1',manufacturerEffective:'2027-01-04',studioEffective:'2026-12-14',rows:[r,{...r,reference:'IRSAP-TEST-02',status:'F'},{...r,reference:'EIG043B50IR01NNN',range:'Ares'},{...r,reference:'EIG043B01IR01NNN',range:'Ares'},{...r,reference:'EIG053G01A403NNN',range:'Ares',energy:'mixte',price4:5034800,eco4:17500},{...r,reference:'EIG053G01A503NNN',range:'Ares',energy:'mixte'}]}));
+ const novo={...r,reference:'NOG040B01IR01NNN',range:'Novo',heightMm:1808,widthMm:400,price4:9450000};
+ const net={...r,reference:'NTS050B01IR01NNN',range:'Net',heightMm:800,widthMm:500};
+ const body=z.gzipSync(JSON.stringify({schema:'hydropolis-irsap-v1',manufacturerEffective:'2027-01-04',studioEffective:'2026-12-14',rows:[r,novo,net,{...net,reference:'NTS050B01IR05NNN'},{...net,reference:'NTS060B01IR01NNN'},{...r,reference:'IRSAP-TEST-02',status:'F'},{...r,reference:'EIG043B50IR01NNN',range:'Ares'},{...r,reference:'EIG043B01IR01NNN',range:'Ares'},{...r,reference:'EIG053G01A403NNN',range:'Ares',energy:'mixte',price4:5034800,eco4:17500},{...r,reference:'EIG053G01A503NNN',range:'Ares',energy:'mixte'}]}));
  try{
   assert.equal((await fetch(url+'/groups')).status,401);
   assert.equal((await fetch(url,{method:'PUT',headers:h('member','application/gzip'),body})).status,403);
@@ -23,6 +25,28 @@ const {install}=require('../irsap-catalogue-server');
   assert.equal(a.status,200);assert.match(a.headers.get('cache-control'),/no-store/);
   const eq=await a.json();assert.equal(eq.saleHT,600);assert.equal(eq.ecoHT,0.03);assert.ok(!('purchaseNetHT' in eq));
   assert.equal((await fetch(url+'/quote?reference=IRSAP-TEST-02',{headers:h('member')})).status,404);
+  const conversion=[['VALKITSQMIST01',255.48,0.02],['ANRE0750GFP01',285.32,0.92]];
+  const q=(reference,parts)=>fetch(url+'/quote?'+new URLSearchParams(parts?{reference,options:parts.join(',')}:{reference}),{headers:h('member')});
+  const base=(await (await q(novo.reference)).json());
+  assert.deepEqual(base.availableAccessoryBundles.map(b=>[b.finish,b.watts,b.parts.length]),[['Blanc',750,2],['Chrome',750,2]]);
+  assert.ok(!base.accessories);
+  const cQuote=await q(novo.reference,conversion.map(x=>x[0]));
+  assert.equal(cQuote.status,200);
+  assert.deepEqual((await cQuote.json()).accessories.map(v=>[v.reference,v.saleHT,v.ecoHT]),conversion);
+  assert.equal((await (await q(net.reference)).json()).availableAccessoryBundles[0].watts,500);
+  const cases=[
+   [novo.reference,['VALKITSQMIST01']],
+   [novo.reference,['ANRE0750GFP01']],
+   [novo.reference,['VALKITSQMIST01','ANRE0750GFP50']],
+   [novo.reference,['VALKITSQMIST01','ANRE0500GFP01']],
+   [novo.reference,['VALKITSQMIST01','VALKITSQMIST01']],
+   ['NTS050B01IR05NNN',['VALKITSQMIST01','ANRE0500GFP01']],
+   ['NTS060B01IR01NNN',['VALKITSQMIST01','ANRE0500GFP01']],
+   ['EIG053G01A403NNN',['VALKITSQMIST01','ANRE0750GFP01']]
+  ];
+  for (const [sku,parts] of cases)assert.equal((await q(sku,parts)).status,400);
+  const costs=await fetch(url+'/purchase',{method:'POST',headers:h('admin','application/json'),body:JSON.stringify({items:conversion.map(([reference])=>({reference,quantity:2}))})});
+  assert.deepEqual(await costs.json(),{netHT:540.80,supplierFreightHT:0});
   const params=new URLSearchParams({reference:'EIG043B50IR01NNN',options:'VALKIT50SQUCU01,VALKITCOPT5050'});
   const selected=await fetch(url+'/quote?'+params,{headers:h('member')});
   assert.equal(selected.status,200);
