@@ -50,3 +50,18 @@ Nicolazzi suit la sélection partagée du catalogue et non un configurateur de m
 Extension spécialistes (base V188) : 5 entrées × 2 largeurs en Chromium avec sources de catalogues locales. Sur Sira, la sélection d’un autre pigment et son aperçu de simulation restent visibles ; sur Amphora, comparer la finition choisie avant et après le chargement de la feuille. Les requêtes d’images fabricant ne sont pas validées par la recette locale. Pas de navigation ajoutée et aucun faux bouton Retour pour les parcours en un écran. Les sous-parcours authentifiés et l’ajout au devis ne sont pas rejoués dans cette recette visuelle.
 
 Extension robinetterie : séance Chromium à 390 et 1200 px sur les deux véritables modules, avec fixtures de catalogue et médias simulés. Comparer sélection et prix, ordre/frappe des champs, statut des boutons, corps/options déjà présents et attributs des images observées. Aucun bouton Retour artificiel ni appel de production.
+
+## Recontrôle des parcours restants après la V200
+
+Inventaire des racines et styles chargés dans `public/index.html`, confronté aux lanceurs réels et aux modules à la base `6eae70126b6e29645fbba2bd65ef851d6b6ebd43`. Une racine incluse dans l’habillage ne vaut pas validation de chacun de ses sous-parcours.
+
+| Parcours restant | Entrée réelle / point à valider | Traitement |
+|---|---|---|
+| Hidrobox autonome | `HydroHidroboxConfigurator.open(p,targetRoomId)` → `#hidroboxGuided`. Distinct de la matrice `#brandConfigurator`. Retour déjà prévu dans le module entre familles, collections et fiches. | Habillage isolé : cartes, boutons réellement actifs, focus et Retour natif ; aucun changement des prises de commandes ou des visuels. |
+| Resigres | Configurateurs et sélection gérés dans `app.js` ; plusieurs rendus sous `#resigresConfigurator` (receveurs, vasques, meubles). | Lot distinct ; vérifier encore le lanceur effectif pour chacun des trois types, le retour choisi et le maintien des contrôles dépendants. |
+| Nicolazzi | Sélecteur catalogue partagé, sans configurateur de marque dédié identifié. | Ne pas retoucher l’ensemble du catalogue pour une marque ; d’abord recetter fiche → finition/poignée → ajout. |
+| Zucchetti | Sélecteur générique `#manufacturerGuidedSelector` ; ne pas assimiler aux spécialistes déjà habillés. | Recetter le choix collection/produit, le retour et la logique de la gamme KOS avant toute modification partagée. |
+| Lefroy Brooks, IRSAP, Cielo | Lots distincts déjà en cours. | Exclus de cette extension. |
+| Sous-parcours secondaires | Hotbath/Alpi/Sanycces et moteur matriciel multi-marques : racines habillées, mais variantes de secours et états optionnels non exhaustivement contrôlés. | Tester chaque variante avant de déclarer la couverture complète ; garder les dialogues fournisseur et documents séparés. |
+
+Recette autonome Hidrobox : `node tests/hidrobox-visual-browser.cjs` (390 et 1440 px, vrai module et ligne de dispatch, aucun accès production). Vérifie le panneau, le retour fiche → collections → familles sans fermeture, le maintien de la source photo et l’absence d’ajout pour une ligne non tarifée. Les prix et visuels distants ne sont pas validés par cette recette.
