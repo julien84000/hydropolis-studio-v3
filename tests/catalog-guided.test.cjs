@@ -72,3 +72,13 @@ test('requête réelle : les deux Ten Ten lavabo laiton poli passent, pas les va
   assert.equal(api.matches(p,filters),ref.endsWith('1233PB'),ref);
  }
 });
+
+test('un critère négatif non pris en charge ne devient jamais un filtre positif',()=>{
+ for(const term of ['robinet pas rétro','robinet sans croisillon','robinet pas industriel','robinet hors Gessi','robinet pas noir et pas brillant']){
+  const parsed=api.parse(term);
+  assert.equal(parsed.valid,false,term);
+  assert.equal(parsed.unsupported,true,term);
+  assert.equal(api.canSend(term),false,term);
+ }
+ assert.deepEqual(api.parse('mitigeur doré mais pas trop brillant').filters.surface,['Brossé','Mat']);
+});

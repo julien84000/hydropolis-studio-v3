@@ -62,3 +62,18 @@ test('palette du prisme, neutres et nuances : seuls les coloris documentés sont
  assert.ok(!api.matches({...fixture,color:'Verde'},blue));
  assert.deepEqual(api.parse('carrelage bleu indigo').filters.tileTone,['Indigo']);
 });
+
+test('les coloris bleus Azul et Azzurro sont recherchables sans fuite de famille ou du classement',()=>{
+ const q=api.parse('carrelage bleu');
+ for(const term of ['azul','azzurro','azzurra']){
+  assert.deepEqual(api.parse('carrelage '+term).filters,q.filters);
+ }
+ const fioranese=require('../public/catalog_fioranese_2025.json').find(p=>p.reference==='M5716R');
+ const marazziBlue=read('catalog_marazzi.json.gz').find(p=>p.reference==='MDTT');
+ assert.ok(fioranese&&marazziBlue);
+ assert.ok(api.matches(fioranese,q.filters));
+ assert.ok(api.matches(marazziBlue,q.filters));
+ assert.ok(!api.matches({...fioranese,category:'Robinetterie'},q.filters));
+ assert.ok(!api.matches({...fioranese,category:'Accessoires de carrelage'},q.filters));
+ assert.ok(!api.matches(fioranese,{...q.filters,tileR:['R10']},{grades:{}}));
+});

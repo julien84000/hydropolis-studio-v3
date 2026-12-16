@@ -11,7 +11,7 @@
  const effects={marbre:'Marbre',pierre:'Pierre',beton:'Béton',bois:'Bois',terrazzo:'Terrazzo',metal:'Métal',tissu:'Tissu'};
  const officialTone={'Marazzi|MANE':'vert','Marazzi|MAF0':'vert'}; // Marazzi Grande Marble Look : Verde Aver et Verde Borgogna.
  const toneLabels={vert:'Vert',bleu:'Bleu',noir:'Noir',blanc:'Blanc',beige:'Beige',gris:'Gris',brun:'Brun',rouge:'Rouge',rose:'Rose',jaune:'Jaune',orange:'Orange',violet:'Violet',indigo:'Indigo',turquoise:'Turquoise',creme:'Crème',ocre:'Ocre',terracotta:'Terracotta',bordeaux:'Bordeaux',anthracite:'Anthracite'};
- const tones={vert:/\b(?:vert(?:e|es|s)?|verde|green)\b/,bleu:/\b(?:bleu(?:e|es|s)?|blu|blue)\b/,noir:/\b(?:noir(?:e|es|s)?|nero|black)\b/,blanc:/\b(?:blanc(?:he|hes|s)?|bianco|white)\b/,beige:/\bbeige\b/,gris:/\b(?:gris|grigia|grigio|grey|gray)\b/,brun:/\b(?:brun(?:e|es|s)?|marron(?:e|es|s)?|brown|marrone)\b/,rouge:/\b(?:rouges?|rosso|red)\b/,rose:/\b(?:roses?|rosa|pink)\b/,jaune:/\b(?:jaunes?|giallo|yellow)\b/,orange:/\b(?:oranges?|arancione)\b/,violet:/\b(?:violet(?:te|tes|s)?|viola|purple)\b/};
+ const tones={vert:/\b(?:vert(?:e|es|s)?|verde|green)\b/,bleu:/\b(?:bleu(?:e|es|s)?|blu|blue|azul|azzurr[oaie])\b/,noir:/\b(?:noir(?:e|es|s)?|nero|black)\b/,blanc:/\b(?:blanc(?:he|hes|s)?|bianco|white)\b/,beige:/\bbeige\b/,gris:/\b(?:gris|grigia|grigio|grey|gray)\b/,brun:/\b(?:brun(?:e|es|s)?|marron(?:e|es|s)?|brown|marrone)\b/,rouge:/\b(?:rouges?|rosso|red)\b/,rose:/\b(?:roses?|rosa|pink)\b/,jaune:/\b(?:jaunes?|giallo|yellow)\b/,orange:/\b(?:oranges?|arancione)\b/,violet:/\b(?:violet(?:te|tes|s)?|viola|purple)\b/};
  Object.assign(tones,{
   indigo:/\b(?:indigo|indaco|anil)\b/,
   turquoise:/\b(?:turquoise|turchese|turquesa)\b/,
