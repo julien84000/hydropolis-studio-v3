@@ -1,0 +1,61 @@
+/* Gessi-inspired style: surface catalogues and TDA/Samo.
+   No dimensions, pictogram styling, product media cropping or navigation changes. */
+:is(dialog.z42-dialog,dialog.tda-dialog) {
+  --studio-conf-ink: #212420;
+  --studio-conf-surface: #f8f8f6;
+  --studio-conf-paper: #fff;
+  --studio-conf-line: #b7bab1;
+  --studio-conf-media: #eeeee9;
+  --studio-conf-active: #282d28;
+  --studio-conf-hover: #3a4339;
+  --studio-conf-focus: #46624e;
+  box-sizing: border-box;
+  background: var(--studio-conf-surface);
+  color: var(--studio-conf-ink);
+  border-radius: 14px;
+  box-shadow: 0 30px 90px #0005;
+}
+:is(dialog.z42-dialog,dialog.tda-dialog)::backdrop {background:#111112bf}
+:is(dialog.z42-dialog,dialog.tda-dialog) :is(button,input,select,a,summary):focus-visible {
+  outline: 3px solid var(--studio-conf-focus);
+  outline-offset: 3px;
+}
+dialog.z42-dialog .z42-head, dialog.tda-dialog > header {
+  border-color: var(--studio-conf-line);
+  background: #eeeee9;
+}
+dialog.z42-dialog .z42-head h2, dialog.tda-dialog > header h2 {
+  color: var(--studio-conf-ink);
+}
+dialog.z42-dialog :is(.z42-model,.z42-field input,.z42-field select,.fl-pill),
+dialog.tda-dialog :is(.tda-card,.tda-nav button,.tda-field input,.tda-field select) {
+  border-color: var(--studio-conf-line);
+  color: var(--studio-conf-ink);
+  background: var(--studio-conf-paper);
+}
+dialog.z42-dialog :is(.z42-model,.z42-cover),
+dialog.tda-dialog .tda-card {
+  border-radius: 10px;
+  box-shadow: 0 2px 6px #21242012;
+}
+dialog.z42-dialog :is(.z42-model img,.z42-model .z42-no-model) {
+  background: var(--studio-conf-media);
+}
+dialog.z42-dialog .z42-cover:hover span {
+  background: linear-gradient(transparent,#212420f2);
+}
+dialog.z42-dialog .fl-pill[aria-pressed=true],
+dialog.tda-dialog .tda-nav button[aria-current]:not(:disabled) {
+  color:#fff;
+  background:var(--studio-conf-active);
+  border-color:var(--studio-conf-active);
+}
+dialog.z42-dialog .z42-model:is(.active,[aria-pressed=true]),
+dialog.tda-dialog .tda-card.chosen {
+  background:#e9ede6;
+  color: var(--studio-conf-ink);
+  border-color:var(--studio-conf-focus);
+  box-shadow: inset 0 0 0 1px var(--studio-conf-focus);
+}
+dialog.z42-dialog .z42-model:hover,
+dialog.tda-dialog .tda-card:hover {border-color:var(--studio-conf-focus)}
