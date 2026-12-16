@@ -142,6 +142,20 @@ const pub=path.resolve(__dirname,'../public');
  assert.ok(await page.evaluate(()=>!JSON.parse(localStorage.getItem('test-project')).selected.some(x=>x.reference==='508')));
  await page.close();
  }
+ await page.locator('#open').click();
+ await page.getByRole('searchbox',{name:'Rechercher chez Cielo',exact:true}).fill('ITFREEP');
+ await page.locator('.cielo-card').filter({hasText:'Lavabo rond sur pied Itaca'}).click();
+ const exit=page.getByRole('combobox',{name:'Sortie d’évacuation'});
+ assert.equal(await page.locator('.cielo-finish').count(),0);
+ await exit.selectOption('mur');assert.equal(await page.locator('.cielo-finish').count(),26);
+ await page.getByRole('button',{name:'GLOSS WHITE · ITFREEP',exact:true}).click();
+ assert.match(await page.locator('.cielo-selected-price').innerText(),/3.?703,00.*HT/);
+ await exit.selectOption('sol');assert.equal(await page.locator('.cielo-finish').count(),26);
+ await page.getByRole('button',{name:'OLTREMARE · ITFREEC OL',exact:true}).click();
+ assert.match(await page.locator('.cielo-selected-price').innerText(),/5.?162,00.*HT/);
+ await page.getByRole('button',{name:'Ajouter ITFREEC OL au devis',exact:true}).click();
+ await page.locator('#cielo-configurator').waitFor({state:'detached'});
+ assert.match(await page.evaluate(()=>JSON.parse(localStorage.getItem('test-project')).selected.at(-1).designation),/sortie sol/);
  console.log('Cielo : tarif compressé, ajout 725 € HT, finition LN, image modèle et fiche conservés sur projet test.');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

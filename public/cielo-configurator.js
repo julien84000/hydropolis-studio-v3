@@ -24,6 +24,7 @@
  // Product-page ids are different from configurator ids, verified via the public manufacturer “configure” link.
  const studioPreviewIds=Object.freeze({
   '59':104, // Shui Comfort 60 × 40
+  '345':855, // Itaca lavabo rond, variante sortie mur
   '347':867, // Itaca WC à poser
   '359':888, // Otis lavabo ovale
   '360':889, // Otis lavabo et colonne lisse
@@ -74,7 +75,7 @@
   const models=collections.flatMap(([collectionId,collection,cover,rows])=>rows.map(([id,label,image])=>({collectionId,collection,id,label,image})));
   const byId=new Map(models.map(row=>[row.id,row]));
   const studioByOfficial=new Map(studioRows.filter(row=>row.tariffs?.length).flatMap(row=>{
-    const id=studioPreviewIds[pid(row.url)];return id?[[id,row]]:[];
+    const id=studioPreviewIds[pid(row.url)];return id===855?[[855,row],[899,row]]:id?[[id,row]]:[];
   }));
   panel.append(el('summary','Tous les modèles du configurateur officiel · '+models.length.toLocaleString('fr-FR')+' modèles'));
   const intro=el('p','Parcourez les collections ou les types de produits. Les tarifs Studio sont accessibles pour les références rapprochées.');
@@ -314,6 +315,8 @@
     .map(r=>[clean(r.reference)+'|'+norm(r.collection),r]));
 
   matchWcModels(api);
+  const roundItaca=api.rows.find(p=>p.id==='345'&&p.refs.includes('ITFREEP')&&p.refs.includes('ITFREEC'));
+  if(roundItaca){roundItaca.tariffCollection='Itaca';roundItaca.label='Lavabo rond sur pied Itaca';}
   const known=pricingIndex(book);
   // Pricing PDF n°33, printed p.614: LGVA white, Excel line missing.
   if(book?.edition==='2025 / n°33'&&known.has('LGVS|le giare')&&!known.has('LGVA|le giare'))known.set('LGVA|le giare',[{
@@ -372,6 +375,10 @@
   if(Object.hasOwn(glossColors,n))return {group:'Brillant',color:glossColors[n]};
   return {group:n&&n!=='N/A'&&n!=='N/C'?'Autres finitions':'Sans finition précisée',color:''};
  }
+ function itacaRoundDrain(row){
+  if(norm(row?.collection)!=='itaca')return '';
+  return /^ITFREEP(?:N)?$/.test(row.reference)?'mur':/^ITFREEC(?:N)?$/.test(row.reference)?'sol':'';
+ }
  function quoteSelection(product,row,{onAdd,priceBasis,verifiedAddRefs=[]}={}){
   if(typeof onAdd!=='function'||priceBasis!=='HT'||!product?.tariffs?.includes(row)||
     row.pricingStatus!=='public-source'||!(verifiedAddRefs===true||verifiedAddRefs.includes(clean(row.reference)+'|'+norm(row.collection)))||!Number.isSafeInteger(row.publicPriceCents)||row.publicPriceCents<=0)return null;
@@ -381,7 +388,7 @@
   const pdf=(product.docs||[]).map(u=>exactDoc(u,row.reference)).find(Boolean);
   const typeGroups=groups.filter(g=>g[1].some(([id])=>product.typeIds?.includes(id))).map(g=>g[0]);
   const category=typeGroups.includes('Vasques')?'Lavabo':typeGroups.includes('WC et bidets')?'WC':product.typeIds?.includes(17)?'Receveur de douche':product.typeIds?.includes(8)?'Baignoire':typeGroups[0]||'Article';
-  return {manufacturer:'Ceramica Cielo',reference:code,collection:clean(row.collection),category,productType:typeGroups[0]||'Article',designation:[clean(row.designation)||product.label,clean(row.finish)].filter(Boolean).join(' · '),
+  return {manufacturer:'Ceramica Cielo',reference:code,collection:clean(row.collection),category,productType:typeGroups[0]||'Article',designation:[itacaRoundDrain(row)?'Lavabo rond sur pied Itaca, sortie '+itacaRoundDrain(row):clean(row.designation)||product.label,clean(row.finish)].filter(Boolean).join(' · '),
     finish:clean(row.finish),quantity:1,pricingUnit:'piece',price:row.publicPriceCents/100,totalPrice:row.publicPriceCents/100,pricingStatus:'verified',configuratorType:'cielo-2025',
     manufacturerUrl:official(product.url),imageSource:img?'Photo fabricant du modèle · finition illustrative':'',image:img,images:img?[img]:[],imageFinishMatch:img?'model-only':'missing',
     ...(pdf?{technicalSheetUrl:pdf,technicalSheetLabel:'Fiche technique fabricant du modèle'}:{})};
@@ -475,8 +482,11 @@
         selection.append(add);
        }
       }
+      function showFinishes(rows){
+      picker.replaceChildren();buttons.length=0;selection.replaceChildren(summary);
+      summary.textContent='Choisissez une finition pour afficher la référence et le prix.';
       const bucket=new Map();
-      for(const row of product.tariffs){const chip=finishChip(row.finish);if(!bucket.has(chip.group))bucket.set(chip.group,[]);bucket.get(chip.group).push({row,chip});}
+      for(const row of rows){const chip=finishChip(row.finish);if(!bucket.has(chip.group))bucket.set(chip.group,[]);bucket.get(chip.group).push({row,chip});}
       for(const groupName of ['Mat','Brillant','Autres finitions','Sans finition précisée']){
        const items=bucket.get(groupName);if(!items)continue;
        const section=el('fieldset','','cielo-finish-group');
@@ -489,12 +499,22 @@
         const component=product.wcNote ? (row.reference.startsWith('SMCM')?'Réservoir':'Cuvette')+' · ' : '';
         btn.append(el('span',component+name));btn.onclick=()=>select(row,btn);
         buttons.push(btn);choices.append(btn);
-        if(product.tariffs.length===1)select(row,btn);
+        if(rows.length===1)select(row,btn);
        }
        section.append(choices);picker.append(section);
       }
-      body.append(label,picker);
-      if(buttons.some(b=>b.querySelector('.cielo-finish-dot')))body.append(el('p','Teintes indicatives à l’écran.','cielo-finish-note'));
+      }
+      body.append(label);
+      if(product.id==='345'&&product.tariffs.some(r=>itacaRoundDrain(r)==='mur')&&product.tariffs.some(r=>itacaRoundDrain(r)==='sol')){
+       const outlet=el('select');outlet.setAttribute('aria-label','Sortie d’évacuation');outlet.add(new Option('Choisir la sortie',''));outlet.add(new Option('Au mur','mur'));outlet.add(new Option('Au sol','sol'));
+       const field=el('label','Sortie d’évacuation ');field.append(outlet);body.append(field);
+       outlet.onchange=()=>{
+        if(outlet.value)showFinishes(product.tariffs.filter(r=>itacaRoundDrain(r)===outlet.value));
+        else{picker.replaceChildren();selection.replaceChildren(summary);summary.textContent='Choisissez d’abord la sortie d’évacuation.';}
+       };
+       summary.textContent='Choisissez d’abord la sortie d’évacuation.';
+      }else showFinishes(product.tariffs);
+      body.append(picker,el('p','Teintes indicatives à l’écran.','cielo-finish-note'));
       body.append(selection);
       status.textContent=options.priceBasis==='HT'&&typeof options.onAdd==='function'?'Seules les références et finitions dont le prix est vérifié sont ajoutables.':'Tarif public importé. La validation du devis reste désactivée.';
      }else status.textContent='Pas de prix rapproché pour ce modèle · consultation uniquement.';
