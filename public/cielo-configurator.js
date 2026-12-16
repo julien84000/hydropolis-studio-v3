@@ -329,11 +329,60 @@
   const item=Object.freeze({...picked,cieloSeat:Object.freeze({...seat})});authorizedWc.add(item);return item;
  }
  function isVerifiedWcComposition(item){return !!item&&authorizedWc.has(item);}
+ // Cielo n°33: same manufacturer technical-sheet reference + exact workbook collection.
+ // A native model can appear in more than one manufacturer collection. Keep both
+ // cards without letting the first visible alias consume the other card's tariff.
+ // Separate black codes are included only on cards listing glossy black.
+ const reviewedStandaloneCards=[
+  [["265","281"],"I Catini","CALAT45","CALAT45N","Vasque ronde à poser Catino 45"],
+  [["264","282"],"I Catini","CALAO55","","Vasque ovale à poser Catino 55"],
+  [["266","283"],"I Catini","CALAO65","CALAO65N","Vasque ovale à poser Catino 65"],
+  [["324"],"Le Bacinelle","BATO30","","Vasque à poser Tino Mini 30"],
+  [["82","214"],"Shui","SHBA40","SHBA40N","Vasque à poser Shui Ø40 sans trop-plein",["214"]],
+  [["83","215"],"Shui","SHBA45","SHBA45N","Vasque à poser Shui Ø45 sans trop-plein",["215"]],
+  [["81","216"],"Shui","SHBA","SHBAN","Vasque à poser Shui avec trop-plein",["216"]],
+  [["232","132"],"Le Bacinelle","BAECO","BAECON","Vasque ovale à poser Eco 62"],
+  [["233","224"],"Le Bacinelle","BAECO58","BAECO58N","Vasque ovale à poser Eco 58"],
+  [["234","133"],"Le Bacinelle","BAERA","BAERAN","Vasque ronde à poser Era Ø45"],
+  [["235","225"],"Le Bacinelle","BAERA40","BAERA40N","Vasque ronde à poser Era Ø40"],
+  [["236"],"Le Bacinelle","HALAT45","HALAT45N","Vasque à poser Handy 45"],
+  [["301"],"Theo","THLAT","THLATN","Vasque ronde à poser Theo"],
+  [["321","268"],"Mare","MRLAT","","Vasque ronde à poser Mare 45"],
+  [["302"],"Theo","THLAO","THLAON","Vasque ovale à poser Theo"],
+  [["322","269"],"Mare","MRLAO","","Vasque ovale à poser Mare 60"],
+  [["136"],"Le Bacinelle","BATA","BATAN","Vasque à poser Tina, H. 26 cm"],
+  [["270"],"Mare","MRLAR","","Vasque rectangulaire à poser Mare 60"],
+  [["8"],"Le Giare","LGLA60","","Vasque à poser Le Giare 60"],
+  [["42"],"Enjoy","EJLASIT","","Vasque ronde semi-encastrée Enjoy"],
+  [["44"],"Enjoy","EJLASIQ","","Vasque carrée semi-encastrée Enjoy"],
+  [["45"],"Enjoy","EJLASPT","","Vasque ronde sous plan Enjoy"],
+  [["46"],"Enjoy","EJLASPO","","Vasque ovale sous plan Enjoy"],
+  [["318"],"Arcadia","SPALX","","Armoire de toilette avec miroir Alex"],
+  [["180"],"Arcadia","SPSB","","Armoire de toilette avec miroir Simple Box"],
+  [["181"],"Arcadia","SPSTB","","Armoire de toilette avec miroir Simple Tall Box"],
+  [["154"],"Arcadia","POSPL","","Miroir Polifemo avec éclairage LED et interrupteur"],
+  [["178"],"Arcadia","SPEOML","","Miroir Eos-C avec éclairage LED"]
+ ];
+ function matchReviewedStandaloneCards(api,edition){
+  if(edition!=='2025 / n°33')return;
+  const byId=new Map(api.rows.map(p=>[p.id,p]));
+  for(const [ids,collection,ref,blackRef,label,blackIds] of reviewedStandaloneCards){
+   const doc='https://img.ceramicacielo.it/prodotti-pdf/'+ref+'.pdf';
+   for(const id of ids){
+    const p=byId.get(id);
+    if(!p||pid(p.url)!==id||!p.typeIds.some(t=>(collection==='Arcadia'?[21,22]:[2,4]).includes(t)))continue;
+    p.refs=[ref,...blackRef&&(!blackIds||blackIds.includes(id))?[blackRef]:[]];
+    p.tariffCollection=collection;p.label=label;
+    p.docs=[...new Set([...p.docs,doc])];
+   }
+  }
+ }
  function joinPrices(api,book,modelPhotos=[]){
   const photos=new Map(modelPhotos.filter(r=>r.match==='model-only'&&cataloguePhotoPath(r.image)&&Number.isInteger(r.pdfPage)&&r.pdfPage>0)
     .map(r=>[clean(r.reference)+'|'+norm(r.collection),r]));
 
   matchWcModels(api);
+  matchReviewedStandaloneCards(api,book?.edition);
   const roundItaca=api.rows.find(p=>p.id==='345'&&p.refs.includes('ITFREEP')&&p.refs.includes('ITFREEC'));
   if(roundItaca){roundItaca.tariffCollection='Itaca';roundItaca.label='Lavabo rond sur pied Itaca';}
   const known=pricingIndex(book);
@@ -412,6 +461,122 @@
     manufacturerUrl:official(product.url),imageSource:img?'Photo fabricant du modèle · finition illustrative':'',image:img,images:img?[img]:[],imageFinishMatch:img?'model-only':'missing',
     ...(pdf?{technicalSheetUrl:pdf,technicalSheetLabel:'Fiche technique fabricant du modèle'}:{})};
  }
+ const itacaPedestalSheet='https://img.ceramicacielo.it/prodotti-pdf/ITLAO-ITCOLC-ITCOLP.pdf';
+ const itacaPedestalInstall='https://img.ceramicacielo.it/prodotti-pdf/CC03_istr_Itaca_Lavabo%20e%20colonna.pdf';
+ const itacaPedestalCeramic={
+  ITLAO:[8290,8315],ITLAOTR:[8316,8341],ITCOLC:[8342,8367],ITCOLP:[8368,8393]
+ };
+ const itacaPedestalParts={
+  ITFI:[8394,'Itaca','Support de fixation vasque-colonne'],
+  PROTIB:[6269,'Ricambi e accessori','Rallonge et opercule'],
+  SHFRSI:[6279,'Ricambi e accessori','Siphon d’évacuation au sol']
+ };
+ const authorizedPedestal=new WeakSet();
+ function itacaPedestalRows(product,book){
+  if(product?.id!=='344'||pid(product.url)!=='344'||book?.edition!=='2025 / n°33'||!Array.isArray(book.rows))return null;
+  const valid=r=>r.pricingStatus==='public-source'&&Number.isSafeInteger(r.publicPriceCents)&&r.publicPriceCents>0;
+  const ceramics={},parts={};
+  for(const [key,[first,last]] of Object.entries(itacaPedestalCeramic)){
+   const entries=book.rows.filter(r=>r.workbookRow>=first&&r.workbookRow<=last&&r.collection==='Itaca'&&valid(r)&&
+    (r.reference===key||r.reference===key+'N'&&!r.finishCode&&r.finish==='GLOSS BLACK')&&!!r.finish);
+   const counts=new Map();
+   for(const r of entries){const finish=clean(r.finish);counts.set(finish,(counts.get(finish)||0)+1);}
+   ceramics[key]=new Map(entries.filter(r=>counts.get(clean(r.finish))===1).map(r=>[clean(r.finish),r]));
+  }
+  for(const [key,[index,collection]] of Object.entries(itacaPedestalParts)){
+   const entries=book.rows.filter(r=>r.workbookRow===index&&r.collection===collection&&r.reference===key&&valid(r));
+   if(entries.length===1)parts[key]=entries[0];
+  }
+  return {ceramics,parts};
+ }
+ function itacaPedestalFinishes(product,book,drain,overflow){
+  const data=itacaPedestalRows(product,book);
+  if(!data||!['mur','sol'].includes(drain)||typeof overflow!=='boolean')return [];
+  const bowl=data.ceramics[overflow?'ITLAOTR':'ITLAO'],column=data.ceramics[drain==='mur'?'ITCOLP':'ITCOLC'];
+  if(!data.parts.PROTIB||!(drain==='mur'?data.parts.ITFI:data.parts.SHFRSI))return [];
+  return [...bowl].filter(([finish,r])=>column.has(finish)&&clean(column.get(finish).finishCode)===clean(r.finishCode)).map(([finish])=>finish);
+ }
+ function itacaPedestalSelection(product,book,{drain,overflow,finish},{onAdd,priceBasis,verifiedAddRefs=[]}={}){
+  if(typeof onAdd!=='function'||priceBasis!=='HT'||!itacaPedestalFinishes(product,book,drain,overflow).includes(finish))return null;
+  const {ceramics,parts}=itacaPedestalRows(product,book);
+  const accessibility=drain==='mur'?'mur':'sol';
+  const lines=[
+   [ceramics[overflow?'ITLAOTR':'ITLAO'].get(finish),'Vasque ovale Itaca '+(overflow?'avec':'sans')+' trop-plein','Lavabo'],
+   [ceramics[drain==='mur'?'ITCOLP':'ITCOLC'].get(finish),'Colonne Itaca, sortie au '+accessibility,'Colonne'],
+   [parts.PROTIB,itacaPedestalParts.PROTIB[2],'Accessoire'],
+   [drain==='mur'?parts.ITFI:parts.SHFRSI,itacaPedestalParts[drain==='mur'?'ITFI':'SHFRSI'][2],'Accessoire']
+  ];
+  if(!lines.every(([r])=>verifiedAddRefs===true||verifiedAddRefs.includes(clean(r.reference)+'|'+norm(r.collection))))return null;
+  const img=official(product.image,'image')||cataloguePhotoPath(product.image);
+  const records=lines.map(([r,label,category],i)=>Object.freeze({
+   manufacturer:'Ceramica Cielo',reference:[r.reference,r.finishCode].map(clean).filter(Boolean).join(' '),
+   collection:r.collection,category,productType:i===0?'Vasques':'Composant',
+   designation:label+(i<2?' · '+r.finish:''),finish:clean(r.finish),quantity:1,pricingUnit:'piece',
+   price:r.publicPriceCents/100,totalPrice:r.publicPriceCents/100,pricingStatus:'verified',configuratorType:'cielo-2025',
+   manufacturerUrl:official(product.url),image:i===0?img:'',images:i===0&&img?[img]:[],
+   imageSource:i===0&&img?'Visuel du modèle · finition non illustrée':'',imageFinishMatch:i===0&&img?'model-only':'missing',
+   ...(i===0?{technicalSheetUrl:itacaPedestalSheet,technicalSheetLabel:'Fiche technique fabricant du modèle'}:{})
+  }));
+  const item=Object.freeze({...records[0],cieloComponents:Object.freeze(records.slice(1))});
+  authorizedPedestal.add(item);
+  return item;
+ }
+ function isVerifiedItacaPedestalComposition(item){return !!item&&authorizedPedestal.has(item);}
+ function renderItacaPedestal(body,status,product,book,options,close){
+  const block=el('section','','cielo-pedestal');body.append(block);
+  block.append(el('h4','Configurer le lavabo sur colonne'));
+  const field=(title,choices)=>{
+   const label=el('label',title+' '),control=el('select');control.setAttribute('aria-label',title);
+   for(const [key,name] of choices)control.add(new Option(name,key));
+   label.append(control);block.append(label);return control;
+  };
+  const drain=field('Sortie d’évacuation',[['','Choisir la sortie'],['mur','Au mur'],['sol','Au sol']]);
+  const overflow=field('Trop-plein',[['','Choisir le trop-plein'],['non','Sans trop-plein'],['oui','Avec trop-plein']]);
+  const picker=el('div','','cielo-finish-picker'),details=el('div','','cielo-prices');block.append(picker,details);
+  const install=link(itacaPedestalInstall,'Notice de montage','pdf');if(install)block.append(install);
+  const note=el('p','Visuel du modèle · finition non illustrée. Bonde et autres éléments de pose non compris.','cielo-finish-note');block.append(note);
+  let selectionFinish='';
+  function render(){
+   const finishes=overflow.value?itacaPedestalFinishes(product,book,drain.value,overflow.value==='oui'):[];
+   if(!finishes.includes(selectionFinish))selectionFinish='';
+   picker.replaceChildren();details.replaceChildren();
+   if(!drain.value||!overflow.value){
+    details.append(el('p','Choisissez la sortie d’évacuation et le trop-plein.'));return;
+   }
+   if(!finishes.length){
+    details.append(el('p','Tarif fabricant non vérifié pour cette configuration.'));return;
+   }
+   for(const groupName of ['Mat','Brillant','Autres finitions','Sans finition précisée']){
+    const values=finishes.filter(f=>finishChip(f).group===groupName);if(!values.length)continue;
+    const group=el('fieldset','','cielo-finish-group'),grid=el('div','','cielo-finish-grid');
+    group.append(el('legend',groupName),grid);
+    for(const f of values){
+     const chip=finishChip(f),btn=el('button','','cielo-finish');btn.type='button';
+     btn.setAttribute('aria-pressed',String(f===selectionFinish));
+     if(chip.color){const mark=el('span','','cielo-finish-dot');mark.style.setProperty('--swatch',chip.color);mark.setAttribute('aria-hidden','true');btn.append(mark);}
+     btn.append(el('span',f));btn.onclick=()=>{selectionFinish=f;render();[...picker.querySelectorAll('button')].find(x=>x.textContent===f)?.focus();};
+     grid.append(btn);
+    }
+    picker.append(group);
+   }
+   if(!selectionFinish){details.append(el('p','Choisissez une finition.'));return;}
+   const item=itacaPedestalSelection(product,book,{drain:drain.value,overflow:overflow.value==='oui',finish:selectionFinish},options);
+   if(!item){details.append(el('p','Tarif fabricant non vérifié pour cette configuration.'));return;}
+   const rows=[item,...item.cieloComponents],amount=rows.reduce((sum,r)=>sum+Math.round(r.price*100),0);
+   const summary=el('p','Total de la configuration : '+eur(amount)+' HT','cielo-selected-price');
+   summary.setAttribute('aria-live','polite');details.append(summary);
+   const list=el('ul');for(const r of rows)list.append(el('li',r.reference+' · '+r.designation+' · '+eur(Math.round(r.price*100))+' HT'));
+   details.append(list);
+   const add=el('button','Ajouter la configuration au devis','cielo-add');add.type='button';
+   add.onclick=async()=>{
+    const controls=[drain,overflow,...picker.querySelectorAll('button'),add];controls.forEach(c=>c.disabled=true);
+    try{if(!await options.onAdd(item))throw Error('Configuration non ajoutée.');close();}
+    catch(error){status.textContent=error?.message||'Configuration non ajoutée.';controls.forEach(c=>c.disabled=false);}
+   };
+   details.append(add);
+  }
+  drain.onchange=overflow.onchange=render;render();
+ }
  function open(data,cardsByType,book,supplemental,options={}){
 
   document.querySelector('#cielo-configurator')?.close();
@@ -451,7 +616,9 @@
      for(const u of product.docs){const doc=link(u,'Fiche technique · '+new URL(u).pathname.split('/').pop().replace(/\.pdf$/i,''),'pdf');if(doc)details.append(doc);}
      if(details.childElementCount)details.prepend(technicalLabel);
      if(product.wcNote)body.append(el('p',product.wcNote,'cielo-finish-note'));
-     if(product.tariffs?.length){
+     if(itacaPedestalRows(product,book)){
+      const detailStatus=el('p','','cielo-detail-status');detailStatus.setAttribute('role','status');body.append(detailStatus);renderItacaPedestal(body,detailStatus,product,book,options,()=>d.close());
+     }else if(product.tariffs?.length){
       const label=el('h4','Tarif public Cielo'+(options.priceBasis==='HT'?' HT':'')+' · édition 2025');
       const picker=el('div','','cielo-finish-picker'), selection=el('div','','cielo-prices');
       const detailStatus=el('p','','cielo-detail-status');detailStatus.setAttribute('role','status');
@@ -628,5 +795,5 @@
   const officialManifest=await fetch('/cielo-official-configurator-catalogue.json',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).catch(()=>null);
   return open(data,cards,book,supplemental,{priceBasis:'HT',verifiedAddRefs:true,modelPhotos,officialManifest,onAdd});
  }
- return {open,openStudio,browseCatalogue,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection,finishChip,wcOptions,isVerifiedWcComposition,manufacturerPreviewUrl,officialTariffCard,browseModels};
+ return {open,openStudio,browseCatalogue,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection,finishChip,wcOptions,isVerifiedWcComposition,manufacturerPreviewUrl,officialTariffCard,browseModels,itacaPedestalFinishes,itacaPedestalSelection,isVerifiedItacaPedestalComposition};
 });

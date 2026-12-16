@@ -3552,6 +3552,8 @@ function addCieloToProject(p,roomId,projectId){
     !Number.isFinite(p.price)||p.price<=0||p.totalPrice!==p.price||p.quantity!==1)throw Error("Tarif HT Cielo non vérifié.");
   if(p.cieloSeat&&!window.HydroCieloConfigurator?.isVerifiedWcComposition?.(p))
     throw Error("Abattant Cielo non vérifié. Aucun article ajouté.");
+  if(p.cieloComponents&&(!window.HydroCieloConfigurator?.isVerifiedItacaPedestalComposition?.(p)||p.cieloSeat))
+    throw Error("Composition Cielo non vérifiée. Aucun article ajouté.");
   const row=createSelectedProductRecord(p,roomId);
   if(!row)throw Error("Impossible d’ajouter cet article Cielo.");
   const src=p.image||"";
@@ -3568,8 +3570,15 @@ function addCieloToProject(p,roomId,projectId){
       remoteImageUrl:"",remoteImages:[],imageFinishMatch:"missing",imageSource:"",imageStatus:""});
     records.push(seat);
   }
+  for(const component of p.cieloComponents||[]){
+    const child=createSelectedProductRecord(component,roomId,row.id);
+    if(!child)throw Error("Composant Cielo indisponible. Aucun article ajouté.");
+    Object.assign(child,{quantityPerParent:1,image:"",pdfImage:"",images:[],pdfImages:[],
+      remoteImageUrl:"",remoteImages:[],imageFinishMatch:"missing",imageSource:"",imageStatus:""});
+    records.push(child);
+  }
   const ids=commitSelectedRecords(records,{showProject:true});
-  if(ids.length===records.length)toast("Cielo "+row.reference+(p.cieloSeat?" et son abattant ajoutés au projet.":" ajouté au projet."));
+  if(ids.length===records.length)toast("Cielo "+row.reference+(p.cieloComponents?" et ses composants ajoutés au projet.":p.cieloSeat?" et son abattant ajoutés au projet.":" ajouté au projet."));
   return ids[0]||null;
 }
 
