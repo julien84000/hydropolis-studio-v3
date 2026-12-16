@@ -43,7 +43,10 @@
   if(/\b(?:annees? (?:19)?30|art deco)\b/.test(q))f.style=['Rétro'];
   if(/\b(?:laiton|brass)\s+(?:bross\w*|brushed)\b|\bbrushed brass\b/.test(q))f.finishLabel=['Laiton brossé'];
   if(/\b(pas|non|sans)\s+(trop\s+)?(brillant\w*|poli\w*)\b/.test(q))f.surface=['Brossé','Mat'];
-  if(/\b(pas|non|sans)\s+(trop\s+)?(encastr\w*|apparent\w*|noir\w*|chrome\w*|dor\w*|bross\w*|mat|laiton|bronze|cuivre|nickel|inox)\b/.test(q))return {filters:{},valid:false};
+  // Do not turn an exclusion into a positive criterion. The only supported
+  // negative expression is the existing "pas / non / sans brillant".
+  const unsupportedNegation=q.replace(/\b(?:pas|non|sans)\s+(?:trop\s+)?(?:brillant\w*|poli\w*)\b/g,' ');
+  if(/\b(?:pas|non|sans|hors|sauf|ni|eviter|exclur\w*)\b/.test(unsupportedNegation))return {filters:{},valid:false,unsupported:true};
   const b=q.match(/(?:moins de|jusqu a|max(?:imum)?|budget(?: de)?|sous)\s*(\d{1,5}(?:[.,]\d{1,2})?)\s*(?:€|eur\b|euros?\b)/);
   if(b&&Number(b[1].replace(',','.'))>0)f.budget=Number(b[1].replace(',','.'));
   const maker=brands.find(x=>(' '+q+' ').includes(' '+norm(x)+' '));if(maker)f.brand=[maker];

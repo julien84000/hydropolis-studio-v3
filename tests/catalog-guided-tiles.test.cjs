@@ -62,3 +62,55 @@ test('palette du prisme, neutres et nuances : seuls les coloris documentés sont
  assert.ok(!api.matches({...fixture,color:'Verde'},blue));
  assert.deepEqual(api.parse('carrelage bleu indigo').filters.tileTone,['Indigo']);
 });
+
+test('les coloris bleus Azul et Azzurro sont recherchables sans fuite de famille ou du classement',()=>{
+ const q=api.parse('carrelage bleu');
+ for(const term of ['azul','azzurro','azzurra']){
+  assert.deepEqual(api.parse('carrelage '+term).filters,q.filters);
+ }
+ const fioranese=require('../public/catalog_fioranese_2025.json').find(p=>p.reference==='M5716R');
+ const marazziBlue=read('catalog_marazzi.json.gz').find(p=>p.reference==='MDTT');
+ assert.ok(fioranese&&marazziBlue);
+ assert.ok(api.matches(fioranese,q.filters));
+ assert.ok(api.matches(marazziBlue,q.filters));
+ assert.ok(!api.matches({...fioranese,category:'Robinetterie'},q.filters));
+ assert.ok(!api.matches({...fioranese,category:'Accessoires de carrelage'},q.filters));
+ assert.ok(!api.matches(fioranese,{...q.filters,tileR:['R10']},{grades:{}}));
+});
+
+test('plinthes, marches et peintures Florim séparées des carreaux bleus sans supprimer les variantes à la pièce',()=>{
+ const rows=[...read('catalog_florim.json.gz'),...read('catalog_cedit.json.gz')];
+ const field=api.parse('carreaux bleus');
+ const kits=[
+  ['plinthe bleue','Plinthe',['781378','781370','770295','770291','770262','770258']],
+  ['marche bleue','Marche',['781394','781386','770270','770266']],
+  ['peinture bleue','Peinture',['754552','757930','754536']]
+ ];
+ for(const [query,label,refs] of kits){
+  const q=api.parse(query);
+  assert.deepEqual(q.filters.tilePart,[label]);
+  for(const reference of refs){
+   const p=rows.find(p=>p.reference===reference);
+   assert.ok(p,reference);
+   assert.ok(!api.matches(p,field.filters),reference);
+   assert.ok(api.matches(p,q.filters),reference);
+  }
+  assert.ok(!api.matches(rows.find(p=>p.reference==='781634'),q.filters));
+ }
+ for(const ref of ['781634','786065','770286'])assert.ok(api.matches(rows.find(p=>p.reference===ref),field.filters),ref);
+ const format=api.parse('plinthe bleue 4,6 × 120 cm').filters;
+ assert.ok(api.matches(rows.find(p=>p.reference==='781378'),format));
+ assert.ok(!api.matches(rows.find(p=>p.reference==='770295'),format));
+ const coded={manufacturer:'Florim',reference:'TEMOIN',category:'Carrelage',variantName:'Blue',format:'BS 4,6X120'};
+ assert.ok(!api.matches(coded,field.filters));
+ assert.ok(api.matches(coded,api.parse('plinthe bleue').filters));
+});
+test('marbre vert 120 × 120 R10 : exigence conjointe de couleur variante, effet collection, format et même SKU',()=>{
+ const q=api.parse('marbre vert 120 × 120 R10').filters;
+ const p={manufacturer:'Florim',reference:'TEST-R10',category:'Carrelage',collection:'TEST-MARBLE',variantName:'Verde',format:'120 × 120 cm'};
+ const context={grades:{'Florim|TEST-R10':'R10','Florim|TEST-R11':'R11'},manifests:{Florim:{collections:[{brand:'Florim',label:'TEST-MARBLE',effects:['marbre']}]}}};
+ assert.ok(api.matches(p,q,context));
+ const real=read('catalog_florim.json.gz').find(p=>p.reference==='793695');
+ assert.ok(real&&api.matches(real,q,{grades,manifests}));
+ for(const bad of [{reference:'TEST-R11'},{reference:'SANS-CLASSE'},{variantName:'Bianco'},{variantName:''},{format:'120×278 cm'},{collection:'TEST-PIERRE'},{category:'Robinetterie'},{designation:'Battiscopa Verde'}])assert.ok(!api.matches({...p,...bad},q,context),JSON.stringify(bad));
+});
