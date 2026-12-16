@@ -389,16 +389,25 @@
   [["180"],"Arcadia","SPSB","","Armoire de toilette avec miroir Simple Box"],
   [["181"],"Arcadia","SPSTB","","Armoire de toilette avec miroir Simple Tall Box"],
   [["154"],"Arcadia","POSPL","","Miroir Polifemo avec éclairage LED et interrupteur"],
-  [["178"],"Arcadia","SPEOML","","Miroir Eos-C avec éclairage LED"]
+  [["178"],"Arcadia","SPEOML","","Miroir Eos-C avec éclairage LED"],
+  [["311"],"Theo","THSPDX","","Miroir Theo droit",null,[21]],
+  [["312"],"Theo","THSPSX","","Miroir Theo gauche",null,[21]],
+  [["313"],"Theo","THSPR","","Miroir rectangulaire Theo",null,[21]],
+  [["190"],"I Catini","CASPO","","Miroir ovale Catino",null,[22]],
+  [["209"],"I Narcisi","NASC","","Sac à linge Narciso en cuir",null,[25]],
+  [["339"],"Filo","FISPCGLDXS","","Miroir-armoire Filo LED, côtés miroir, droite",null,[21],"FISPCGLDXS-FISPCGLSXS"],
+  [["340"],"Filo","FISPCGLSXS","","Miroir-armoire Filo LED, côtés miroir, gauche",null,[21],"FISPCGLDXS-FISPCGLSXS"],
+  [["341"],"Filo","FISPCGLDXL","","Miroir-armoire Filo LED, côtés laqués, droite",null,[21],"FISPCGLDXL-FISPCGLSXL"],
+  [["342"],"Filo","FISPCGLSXL","","Miroir-armoire Filo LED, côtés laqués, gauche",null,[21],"FISPCGLDXL-FISPCGLSXL"]
  ];
  function matchReviewedStandaloneCards(api,edition){
   if(edition!=='2025 / n°33')return;
   const byId=new Map(api.rows.map(p=>[p.id,p]));
-  for(const [ids,collection,ref,blackRef,label,blackIds] of reviewedStandaloneCards){
-   const doc='https://img.ceramicacielo.it/prodotti-pdf/'+ref+'.pdf';
+  for(const [ids,collection,ref,blackRef,label,blackIds,types,technicalName=ref] of reviewedStandaloneCards){
+   const doc='https://img.ceramicacielo.it/prodotti-pdf/'+technicalName+'.pdf';
    for(const id of ids){
     const p=byId.get(id);
-    if(!p||pid(p.url)!==id||!p.typeIds.some(t=>(collection==='Arcadia'?[21,22]:[2,4]).includes(t)))continue;
+    if(!p||pid(p.url)!==id||!p.typeIds.some(t=>(types||(collection==='Arcadia'?[21,22]:[2,4])).includes(t)))continue;
     p.refs=[ref,...blackRef&&(!blackIds||blackIds.includes(id))?[blackRef]:[]];
     p.tariffCollection=collection;p.label=label;
     p.docs=[...new Set([...p.docs,doc])];

@@ -29,6 +29,8 @@ jobs:
       - run: node tests/cielo-arcadia-bath-assemblies.cjs
       - run: node tests/cielo-arcadia-bath-assemblies-browser.cjs
       - run: node tests/cielo-standalone-card-tariffs.cjs
+      - run: node tests/cielo-next-standalone-card-tariffs.cjs
+      - run: node tests/cielo-next-standalone-card-tariffs-browser.cjs
       - run: node tests/compare-public-prices.cjs
       - run: node tests/sira-t008-stage.cjs
       - run: node tests/sira-t008-live.cjs
