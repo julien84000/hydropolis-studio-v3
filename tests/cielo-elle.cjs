@@ -25,3 +25,15 @@ test('Elle excludes workbook collision, mirror frames, drilled models, wrong wid
  const book={...b,rows:b.rows.map(r=>r.workbookRow===1242?{...r,publicPriceCents:1}:r)};
  assert.equal(pick('195','EKLAOSF','ELSTO NM',opts,book),null);
 });
+
+test('Elle mirror is a fourth priced component, and requires its own correctly paired structure',()=>{
+ const p=(id,ceramic,frame,book=b)=>C.elleSelection(product(id),book,{ceramic,frame,mirror:'avec'},opts);
+ assert.deepEqual(lines(p('195','EKLAOSF','ELSTOSP NM')),[['EKLAOSF',739],['ELP70',281],['ELSTOSP NM',582],['ELSPO NM',1338]]);
+ assert.deepEqual(lines(p('194','ELLATSF TL','ELSTTSP NM')),[['ELLATSF TL',832],['ELP50 TL',247],['ELSTTSP NM',504],['ELSPT NM',621]]);
+ assert.deepEqual(lines(p('194','ELLATSF TL','ELSTTSP SM')),[['ELLATSF TL',832],['ELP50 TL',247],['ELSTTSP SM',546],['ELSPT SM',649]]);
+ assert.equal(p('195','EKLAOSF','ELSTO CM'),null);
+ assert.equal(pick('194','ELLATSF TL','ELSTTSP NM'),null);
+ assert.equal(p('195','EKLAOSF','ELSTOSP CM'),null);
+ assert.equal(p('195','EKLAOSF','ELSTOSP NM',{...b,rows:b.rows.filter(r=>!(r.reference==='ELSPO'&&r.finishCode==='NM'))}),null);
+ for(const id of ['194','195']){const x=C.elleTariffs(product(id),b,'avec');assert.equal(x.frames.length,id==='194'?11:10);assert.equal(x.paired.size,id==='194'?11:10);}
+});
