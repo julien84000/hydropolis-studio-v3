@@ -16,7 +16,8 @@ const {install}=require('../irsap-catalogue-server');
  const r={reference:'IRSAP-TEST-01',kind:'seche-serviettes',energy:'eau-chaude',range:'Gamme test',designation:'Appareil de test',tariffDate:'2027-01-04',finishCode:'01',finishLabel:'Blanc test',price4:6000000,eco4:300,status:'A',tariffUnitQuantity:1,unit:'EA',powerW:710,powerBasis:'DT50'};
  const novo={...r,reference:'NOG040B01IR01NNN',range:'Novo',heightMm:1808,widthMm:400,price4:9450000};
  const net={...r,reference:'NTS050B01IR01NNN',range:'Net',heightMm:800,widthMm:500};
- const body=z.gzipSync(JSON.stringify({schema:'hydropolis-irsap-v1',manufacturerEffective:'2027-01-04',studioEffective:'2026-12-14',rows:[r,novo,net,{...net,reference:'NTS050B01IR05NNN'},{...net,reference:'NTS060B01IR01NNN'},{...r,reference:'IRSAP-TEST-02',status:'F'},{...r,reference:'EIG043B50IR01NNN',range:'Ares'},{...r,reference:'EIG043B01IR01NNN',range:'Ares'},{...r,reference:'EIG053G01A403NNN',range:'Ares',energy:'mixte',price4:5034800,eco4:17500},{...r,reference:'EIG053G01A503NNN',range:'Ares',energy:'mixte'}]}));
+ const xilo={...r,reference:'XOG060B01IR01NNN',range:'Xilo',heightMm:1744,widthMm:606};
+ const body=z.gzipSync(JSON.stringify({schema:'hydropolis-irsap-v1',manufacturerEffective:'2027-01-04',studioEffective:'2026-12-14',rows:[r,novo,net,xilo,{...xilo,reference:'X2G060B01IR01NNN'},{...net,reference:'NTS050B01IR05NNN'},{...net,reference:'NTS060B01IR01NNN'},{...r,reference:'IRSAP-TEST-02',status:'F'},{...r,reference:'EIG043B50IR01NNN',range:'Ares'},{...r,reference:'EIG043B01IR01NNN',range:'Ares'},{...r,reference:'EIG053G01A403NNN',range:'Ares',energy:'mixte',price4:5034800,eco4:17500},{...r,reference:'EIG053G01A503NNN',range:'Ares',energy:'mixte'}]}));
  try{
   assert.equal((await fetch(url+'/groups')).status,401);
   assert.equal((await fetch(url,{method:'PUT',headers:h('member','application/gzip'),body})).status,403);
@@ -34,7 +35,12 @@ const {install}=require('../irsap-catalogue-server');
   assert.equal(cQuote.status,200);
   assert.deepEqual((await cQuote.json()).accessories.map(v=>[v.reference,v.saleHT,v.ecoHT]),conversion);
   assert.equal((await (await q(net.reference)).json()).availableAccessoryBundles[0].watts,500);
+  const xiloQuote=await q(xilo.reference,['VALKITSQMIST50','ANRE1200GFP50']);
+  assert.equal(xiloQuote.status,200);
+  assert.deepEqual((await xiloQuote.json()).accessories.map(v=>[v.reference,v.saleHT,v.ecoHT]),[['VALKITSQMIST50',255.48,0.02],['ANRE1200GFP50',301.55,0.92]]);
   const cases=[
+   [xilo.reference,['VALKITSQMIST50','ANRE1500GFP50']],
+   ['X2G060B01IR01NNN',['VALKITSQMIST50','ANRE1200GFP50']],
    [novo.reference,['VALKITSQMIST01']],
    [novo.reference,['ANRE0750GFP01']],
    [novo.reference,['VALKITSQMIST01','ANRE0750GFP50']],
