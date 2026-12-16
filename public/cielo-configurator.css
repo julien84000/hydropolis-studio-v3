@@ -36,3 +36,8 @@
 .cielo-wc-options select{display:block;width:100%;max-width:100%;min-width:0;border:1px solid #c9c4b8;border-radius:8px;padding:.65rem;background:#fff;color:#272620;font:inherit;}
 .cielo-wc-options .cielo-wc-total{font-weight:700;margin-top:.65rem}
 .cielo-wc-options .cielo-wc-total:empty{display:none}
+
+.cielo-manufacturer-preview{margin:.65rem 0;padding:.65rem .8rem;border:1px solid #d5dad6;border-radius:.65rem;background:#f8faf8;min-width:0}
+.cielo-manufacturer-preview summary{cursor:pointer;font-weight:650;color:#294c39}
+.cielo-manufacturer-preview p{margin:.55rem 0 .35rem}
+.cielo-manufacturer-frame-host iframe{display:block;width:100%;height:min(68vh,680px);min-height:320px;border:1px solid #d5dad6;border-radius:.4rem;margin-top:.55rem;background:white}
