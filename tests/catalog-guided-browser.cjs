@@ -89,7 +89,9 @@ let browser;
    const bad=[
     {reference:'4808STCBLUA1',category:'Lavabo',designation:'Batteria lavabo bocca SMALL Wash basin mixer without waste SMALL',finish:'Blue'},
     {reference:'4807EXTBLUA1',category:'Lavabo',designation:'Parte esterna batteria lavabo a parete senza scarico',finish:'Blue'},
-    {reference:'4801/5BLU',category:'Lavabo',designation:'Piastra per batteria lavabo / bidet flush plate',finish:'Blue'}
+    {reference:'4801/5BLU',category:'Lavabo',designation:'Piastra per batteria lavabo / bidet flush plate',finish:'Blue'},
+    {reference:'4803/2TCBLU',category:'Lavabo',designation:'Bocca lavabo Large Washbasin spout Large',finish:'Blue'},
+    {reference:'5568BBLU',category:'Lavabo',designation:'Sifone colonna per lavabo 1” 1/4 senza piletta 1” 1/4 column-trap without pillar',finish:'Blue'}
    ];
    return {bad:bad.filter(r=>api.matches({...r,manufacturer:'Nicolazzi'},q)),badRows:guidedLastRows.filter(row=>row.manufacturer==='Nicolazzi'||/\b(?:mixer|mitigeur|batteria|flush plate)\b/i.test(row.designation))};
   });
