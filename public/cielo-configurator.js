@@ -53,6 +53,8 @@
  // Itaca: manufacturer model gallery #42, technical product pages 343/345/346/347/348/349.
  // Otis: manufacturer model gallery #41, technical product pages 359/362/363/364/365.
  const studioTariffLinks=Object.freeze({
+  69:['172','Arcadia',['DABAT']],
+  70:['174','Arcadia',['FEBAT']],
   104:['59','Shui Comfort',['SHCOLAR60']],
   853:['343','Itaca',['ITLAO']],
   1046:['343','Itaca',['ITLAOTR']],
@@ -383,6 +385,7 @@
 
   matchWcModels(api);
   matchReviewedStandaloneCards(api,book?.edition);
+  matchBathAssemblyCards(api);
   const roundItaca=api.rows.find(p=>p.id==='345'&&p.refs.includes('ITFREEP')&&p.refs.includes('ITFREEC'));
   if(roundItaca){roundItaca.tariffCollection='Itaca';roundItaca.label='Lavabo rond sur pied Itaca';}
   const known=pricingIndex(book);
@@ -448,6 +451,7 @@
   return /^ITFREEP(?:N)?$/.test(row.reference)?'mur':/^ITFREEC(?:N)?$/.test(row.reference)?'sol':'';
  }
  function quoteSelection(product,row,{onAdd,priceBasis,verifiedAddRefs=[]}={}){
+  if(row?.collection==='Arcadia'&&['DABAT','FEBAT'].includes(row.reference))return null;
   if(typeof onAdd!=='function'||priceBasis!=='HT'||!product?.tariffs?.includes(row)||
     row.pricingStatus!=='public-source'||!(verifiedAddRefs===true||verifiedAddRefs.includes(clean(row.reference)+'|'+norm(row.collection)))||!Number.isSafeInteger(row.publicPriceCents)||row.publicPriceCents<=0)return null;
   const code=[row.reference,row.finishCode].map(clean).filter(Boolean).join(' ');
@@ -577,6 +581,103 @@
   }
   drain.onchange=overflow.onchange=render;render();
  }
+ // Manufacturer sheets DABAT / FEBAT state SHCOMEC is required, not included.
+ // Product page, manufacturer configurator and tariff reference are separate IDs.
+ const bathAssemblyModels=Object.freeze({
+  '172':{ref:'DABAT',officialId:69,label:'Baignoire îlot Dafne en Solid Surface',size:'130 × 80 × 55 cm',start:433},
+  '174':{ref:'FEBAT',officialId:70,label:'Baignoire îlot Febe en Solid Surface',size:'140 × 80 × 57 cm',start:443}
+ });
+ const bathFinishes=Object.freeze([
+  ['BI','MATT WHITE'],['AN','ARENARIA'],['BR','BRINA'],['AG','AGAVE'],['AV','AVENA'],
+  ['BA','BASALTO'],['CM','CEMENTO'],['LN','LINO'],['LV','LAVAGNA'],['PM','POMICE']
+ ]);
+ const bathWasteReference='SHCOMEC';
+ function bathAssemblyModel(product){
+  const id=product?.studioProductId||product?.id,model=bathAssemblyModels[id];
+  if(!model||pid(product.url)!==id||!product.typeIds?.includes(8)||
+     (product.officialConfigId!==undefined&&product.officialConfigId!==model.officialId))return null;
+  return model;
+ }
+ function matchBathAssemblyCards(api){
+  for(const p of api.rows){
+   const model=bathAssemblyModel(p);if(!model)continue;
+   p.refs=[model.ref];p.tariffCollection='Arcadia';p.label=model.label;p.sizeNote=model.size;
+   p.docs=[...new Set([...p.docs,'https://img.ceramicacielo.it/prodotti-pdf/'+model.ref+'.pdf'])];
+  }
+ }
+ function exactBathTariffs(product,book){
+  const model=bathAssemblyModel(product);
+  if(!model||book?.edition!=='2025 / n°33'||book?.currency!=='EUR'||!Array.isArray(book.rows))return null;
+  const good=r=>r.pricingStatus==='public-source'&&Number.isSafeInteger(r.publicPriceCents)&&r.publicPriceCents>0;
+  const waste=book.rows.filter(r=>r.reference===bathWasteReference&&r.collection==='Ricambi e accessori'&&!clean(r.finishCode));
+  if(waste.length!==1||!good(waste[0])||waste[0].workbookRow!==6278||waste[0].finish!=='N/A')return null;
+  const choices=new Map();
+  bathFinishes.forEach(([code,name],i)=>{
+   const rows=book.rows.filter(r=>r.reference===model.ref&&r.collection==='Arcadia'&&r.finishCode===code);
+   if(rows.length===1&&good(rows[0])&&rows[0].workbookRow===model.start+i&&rows[0].finish===name)
+    choices.set(code,rows[0]);
+  });
+  return {model,waste:waste[0],choices};
+ }
+ const authorizedBathAssembly=new WeakSet();
+ function isVerifiedCieloComponents(item){return isVerifiedItacaPedestalComposition(item)||!!item&&authorizedBathAssembly.has(item);}
+ function bathAssemblySelection(product,book,finishCode,{onAdd,priceBasis,verifiedAddRefs=[]}={}){
+  if(typeof onAdd!=='function'||priceBasis!=='HT')return null;
+  const data=exactBathTariffs(product,book),bath=data?.choices.get(finishCode);
+  if(!bath)return null;
+  const check=r=>verifiedAddRefs===true||verifiedAddRefs.includes(clean(r.reference)+'|'+norm(r.collection));
+  if(!check(bath)||!check(data.waste))return null;
+  const img=official(product.image,'image')||cataloguePhotoPath(product.image);
+  const base=(r)=>({
+   manufacturer:'Ceramica Cielo',reference:[r.reference,r.finishCode].map(clean).filter(Boolean).join(' '),
+   collection:r.collection,quantity:1,pricingUnit:'piece',price:r.publicPriceCents/100,totalPrice:r.publicPriceCents/100,
+   pricingStatus:'verified',configuratorType:'cielo-2025'
+  });
+  const part=Object.freeze({...base(data.waste),category:'Accessoire',productType:'Composant',
+   designation:'Vidage siphonné obligatoire pour baignoire',finish:'',image:'',images:Object.freeze([]),
+   imageSource:'',imageFinishMatch:'missing'});
+  const item=Object.freeze({...base(bath),category:'Baignoire',productType:'Baignoires et receveurs',
+   designation:data.model.label+' · '+bath.finish,finish:bath.finish,manufacturerUrl:official(product.url),
+   image:img,images:Object.freeze(img?[img]:[]),imageSource:img?'Visuel du modèle · finition non illustrée':'',
+   imageFinishMatch:img?'model-only':'missing',technicalSheetUrl:'https://img.ceramicacielo.it/prodotti-pdf/'+data.model.ref+'.pdf',
+   technicalSheetLabel:'Fiche technique fabricant du modèle',cieloComponents:Object.freeze([part])});
+  authorizedBathAssembly.add(item);return item;
+ }
+ function renderBathAssembly(body,product,book,options,close){
+  const block=el('section','','cielo-bath-assembly');
+  const choices=exactBathTariffs(product,book)?.choices;
+  const caption=el('h4','Baignoire et vidage obligatoire');
+  const picker=el('fieldset','','cielo-finish-group'),grid=el('div','','cielo-finish-grid'),output=el('div','','cielo-prices');
+  const message=el('p','','cielo-detail-status');message.setAttribute('role','status');
+  block.append(caption,picker,output,message);body.append(block);
+  if(!choices?.size){picker.hidden=true;message.textContent='Tarif de la baignoire et du vidage non vérifié.';return;}
+  picker.append(el('legend','Finition'),grid);
+  output.append(el('p','Choisissez une finition pour afficher le prix de l’ensemble.'));
+  for(const [code,row] of choices){
+   const chip=finishChip(row.finish),button=el('button','','cielo-finish');button.type='button';
+   button.setAttribute('aria-pressed','false');button.setAttribute('aria-label',row.finish+' · '+row.reference+' '+code);
+   if(chip.color){const mark=el('span','','cielo-finish-dot');mark.style.setProperty('--swatch',chip.color);
+    mark.setAttribute('aria-hidden','true');button.append(mark);}
+   button.append(el('span',row.finish));grid.append(button);
+   button.onclick=()=>{
+    for(const node of grid.children)node.setAttribute('aria-pressed',String(node===button));
+    const data=exactBathTariffs(product,book),item=bathAssemblySelection(product,book,code,options);
+    const total=el('p','Total baignoire + vidage : '+eur(row.publicPriceCents+data.waste.publicPriceCents)+' HT','cielo-selected-price');
+    total.setAttribute('aria-live','polite');
+    const parts=el('ul');
+    parts.append(el('li',row.reference+' '+code+' · Baignoire · '+eur(row.publicPriceCents)+' HT'),
+     el('li',bathWasteReference+' · Vidage obligatoire · '+eur(data.waste.publicPriceCents)+' HT'));
+    output.replaceChildren(total,parts);
+    if(!item)return;
+    const add=el('button','Ajouter la baignoire et son vidage au devis','cielo-add');add.type='button';output.append(add);
+    add.onclick=async()=>{
+     const controls=[...grid.children,add];controls.forEach(b=>b.disabled=true);
+     try{if(!await options.onAdd(item))throw Error('Ensemble non ajouté.');close();}
+     catch(e){message.textContent=e?.message||'Ensemble non ajouté.';controls.forEach(b=>b.disabled=false);}
+    };
+   };
+  }
+ }
  function open(data,cardsByType,book,supplemental,options={}){
 
   document.querySelector('#cielo-configurator')?.close();
@@ -616,6 +717,11 @@
      for(const u of product.docs){const doc=link(u,'Fiche technique · '+new URL(u).pathname.split('/').pop().replace(/\.pdf$/i,''),'pdf');if(doc)details.append(doc);}
      if(details.childElementCount)details.prepend(technicalLabel);
      if(product.wcNote)body.append(el('p',product.wcNote,'cielo-finish-note'));
+     if(bathAssemblyModel(product)){
+      renderBathAssembly(body,product,book,options,()=>d.close());
+      if(details.childElementCount)body.append(details);if(own)body.append(own);
+      return;
+     }
      if(itacaPedestalRows(product,book)){
       const detailStatus=el('p','','cielo-detail-status');detailStatus.setAttribute('role','status');body.append(detailStatus);renderItacaPedestal(body,detailStatus,product,book,options,()=>d.close());
      }else if(product.tariffs?.length){
@@ -795,5 +901,5 @@
   const officialManifest=await fetch('/cielo-official-configurator-catalogue.json',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).catch(()=>null);
   return open(data,cards,book,supplemental,{priceBasis:'HT',verifiedAddRefs:true,modelPhotos,officialManifest,onAdd});
  }
- return {open,openStudio,browseCatalogue,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection,finishChip,wcOptions,isVerifiedWcComposition,manufacturerPreviewUrl,officialTariffCard,browseModels,itacaPedestalFinishes,itacaPedestalSelection,isVerifiedItacaPedestalComposition};
+ return {open,openStudio,browseCatalogue,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection,finishChip,wcOptions,isVerifiedWcComposition,manufacturerPreviewUrl,officialTariffCard,browseModels,itacaPedestalFinishes,itacaPedestalSelection,isVerifiedItacaPedestalComposition,bathAssemblySelection,isVerifiedCieloComponents};
 });
