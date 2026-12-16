@@ -20,7 +20,9 @@ const {install}=require('../irsap-catalogue-server');
  const kart={...r,reference:'KAE050B01IR01NNN',range:'Kart',heightMm:1757,widthMm:500};
  const kart2={...kart,reference:'KDE050B01IR01NNN'};
  const rigo={...r,reference:'RIM052B01IR01NNN',range:'Rigo',heightMm:985,widthMm:520};
- const body=z.gzipSync(JSON.stringify({schema:'hydropolis-irsap-v1',manufacturerEffective:'2027-01-04',studioEffective:'2026-12-14',rows:[r,novo,net,xilo,kart,kart2,rigo,{...rigo,reference:'RIS052B01IR01NNN',heightMm:373},{...kart,reference:'KAE050B01IR05NNN'},{...xilo,reference:'X2G060B01IR01NNN'},{...net,reference:'NTS050B01IR05NNN'},{...net,reference:'NTS060B01IR01NNN'},{...r,reference:'IRSAP-TEST-02',status:'F'},{...r,reference:'EIG043B50IR01NNN',range:'Ares'},{...r,reference:'EIG043B01IR01NNN',range:'Ares'},{...r,reference:'EIG053G01A403NNN',range:'Ares',energy:'mixte',price4:5034800,eco4:17500},{...r,reference:'EIG053G01A503NNN',range:'Ares',energy:'mixte'}]}));
+ const funky={...r,reference:'YRG060B01IR01NNN',range:'Funky_S',heightMm:1842,widthMm:600};
+ const quadre={...r,reference:'QSE048B01IR01NNN',range:'Quadre',heightMm:1818,widthMm:480};
+ const body=z.gzipSync(JSON.stringify({schema:'hydropolis-irsap-v1',manufacturerEffective:'2027-01-04',studioEffective:'2026-12-14',rows:[r,novo,net,funky,quadre,xilo,kart,kart2,rigo,{...rigo,reference:'RIS052B01IR01NNN',heightMm:373},{...kart,reference:'KAE050B01IR05NNN'},{...xilo,reference:'X2G060B01IR01NNN'},{...net,reference:'NTS050B01IR05NNN'},{...net,reference:'NTS060B01IR01NNN'},{...r,reference:'IRSAP-TEST-02',status:'F'},{...r,reference:'EIG043B50IR01NNN',range:'Ares'},{...r,reference:'EIG043B01IR01NNN',range:'Ares'},{...r,reference:'EIG053G01A403NNN',range:'Ares',energy:'mixte',price4:5034800,eco4:17500},{...r,reference:'EIG053G01A503NNN',range:'Ares',energy:'mixte'}]}));
  try{
   assert.equal((await fetch(url+'/groups')).status,401);
   assert.equal((await fetch(url,{method:'PUT',headers:h('member','application/gzip'),body})).status,403);
@@ -48,7 +50,13 @@ const {install}=require('../irsap-catalogue-server');
   }
   assert.equal((await q(rigo.reference,['VALKITSQMIST01','ANRE0750GFP01'])).status,200);
   assert.ok(!(await (await q('RIS052B01IR01NNN')).json()).availableAccessoryBundles);
+  const side=await q(funky.reference,['VALKITSQMISTS50','ANRE1000GFP50']);
+  assert.equal(side.status,200);
+  assert.deepEqual((await side.json()).accessories.map(v=>[v.reference,v.saleHT,v.ecoHT]),[['VALKITSQMISTS50',255.48,0.02],['ANRE1000GFP50',301.55,0.92]]);
+  assert.equal((await q(quadre.reference,['VALKITSQMIST01','ANRE0800GFP01'])).status,200);
   const cases=[
+   [funky.reference,['VALKITSQMIST50','ANRE1000GFP50']],
+   [quadre.reference,['VALKITSQMISTS01','ANRE0800GFP01']],
    ['RIS052B01IR01NNN',['VALKITSQMIST01','ANRE0750GFP01']],
    ['KAE050B01IR05NNN',['VALKITSQMIST01','ANRE1000GFP01']],
    [rigo.reference,['VALKITSQMIST01','ANRE1000GFP01']],

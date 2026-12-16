@@ -14,22 +14,23 @@ const rows=[
  ['VALKITCOPT5050','central','cache-tubes','Kit cache-tubes 50 mm','Chrome',902100,0],
  ['REELETTRASM40','ir','telecommande-ir','Télécommande IR avec support mural','',1056700,1400]
 ].map(([reference,mode,optionType,designation,finish,price4,eco4])=>Object.freeze({reference,mode,optionType,designation,finish,price4,eco4,tariffDate:edition,status:'A'}));
-// Verified exact REF/B02 ARTICLE from FAB-DIS; watts from the official Novo, Net, Xilo, Kart and Rigo mixed sheets.
+// Verified exact REF/B02 ARTICLE from FAB-DIS; watts from the official French mixed conversion tables for each named family.
 const conversionRefs=require('./irsap-mixed-conversion-refs.json');
 const conversionRows=['01','50'].flatMap(code=>{
  const finish=code==='01'?'Blanc':'Chrome';
  const row=(reference,optionType,designation,price4,eco4)=>Object.freeze({reference,mode:'conversion',optionType,designation,finish,price4,eco4,tariffDate:edition,status:'A'});
  return [row('VALKITSQMIST'+code,'kit-mixte','Kit robinet thermostatisable équerre pour conversion mixte',2554800,200),
-  ...[300,500,750,800,1000,1200,1500].map(w=>row('ANRE'+String(w).padStart(4,'0')+'GFP'+code,'resistance-ir','Résistance électrique digitale IR '+w+' W',code==='01'?2853200:3015500,9200))];
+  row('VALKITSQMISTS'+code,'kit-mixte','Kit équerre thermostatisable pour conversion mixte (modèle asymétrique)',2554800,200),
+  ...[300,400,500,600,750,800,1000,1200,1500].map(w=>row('ANRE'+String(w).padStart(4,'0')+'GFP'+code,'resistance-ir','Résistance électrique digitale IR '+w+' W',code==='01'?2853200:3015500,9200))];
 });
 const byRef=new Map([...rows,...conversionRows].map(r=>[r.reference,r]));
 function bundleRows(catalogue,p){
  if(catalogue?.manufacturerEffective!==edition||p?.kind!=='seche-serviettes'||p.energy!=='eau-chaude')return [];
  const expected=Object.hasOwn(conversionRefs,p.reference)?conversionRefs[p.reference]:null;
  if(!expected||expected[0]!==p.range||expected[1]!==p.heightMm||expected[2]!==p.widthMm)return [];
- const watts=expected[3];
+ const watts=expected[3], kitPrefix=expected[4]==='side'?'VALKITSQMISTS':'VALKITSQMIST';
  return ['01','50'].map(code=>({id:code,finish:code==='01'?'Blanc':'Chrome',watts,
-  rows:[byRef.get('VALKITSQMIST'+code),byRef.get('ANRE'+String(watts).padStart(4,'0')+'GFP'+code)]}));
+  rows:[byRef.get(kitPrefix+code),byRef.get('ANRE'+String(watts).padStart(4,'0')+'GFP'+code)]}));
 }
 function bundles(c,p){
  return bundleRows(c,p).map(({rows,...b})=>({...b,parts:rows.map(publicAccessory)}));
