@@ -1,0 +1,60 @@
+/* Gessi-inspired visual layer for Naxani, Recor, Sira and Amphora.
+   Product media, options, step order and rules stay in the original modules. */
+:is(.nax-modal,#recorGuidedConfigurator,#siraTariffModal,.amphora-overlay) {
+  --studio-conf-ink: #212420;
+  --studio-conf-surface: #f8f8f6;
+  --studio-conf-paper: #fff;
+  --studio-conf-line: #b7bab1;
+  --studio-conf-media: #eeeee9;
+  --studio-conf-active: #282d28;
+  --studio-conf-focus: #46624e;
+  background: #111112bf;
+}
+.nax-modal .nax-shell,
+#recorGuidedConfigurator .recor-guided-dialog,
+#siraTariffModal .v1153-modal,
+.amphora-overlay .amphora-shell {
+  box-sizing: border-box;
+  background: var(--studio-conf-surface);
+  color: var(--studio-conf-ink);
+  border-radius: 14px;
+  box-shadow: 0 30px 90px #0005;
+}
+.nax-modal .nax-header,
+.amphora-overlay .amphora-head {
+  background: var(--studio-conf-ink);
+  color: #fff;
+}
+:is(.nax-modal,.amphora-overlay) :is(.nax-header,.amphora-head) h2 {color:#fff}
+:is(.nax-modal,#recorGuidedConfigurator,#siraTariffModal,.amphora-overlay)
+  :is(button,input,select,a,summary):focus-visible {
+  outline: 3px solid var(--studio-conf-focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px var(--studio-conf-paper);
+}
+.nax-modal .nax-card,
+#recorGuidedConfigurator :is(.recor-cat,.recor-model),
+#siraTariffModal .sira-model,
+.amphora-overlay :is(.amphora-tile,.amphora-finish) {
+  background: var(--studio-conf-paper);
+  border-color: var(--studio-conf-line);
+  border-radius: 10px;
+}
+.nax-modal .nax-card.active,
+.nax-modal .nax-nav button.selected,
+#recorGuidedConfigurator :is(.recor-cat,.recor-model).active,
+#siraTariffModal .sira-model[aria-pressed=true],
+.amphora-overlay :is(.amphora-tile,.amphora-finish,.amphora-cats button).active {
+  background: #e9ede6;
+  color: var(--studio-conf-ink);
+  border-color: var(--studio-conf-focus);
+  box-shadow: inset 0 0 0 1px var(--studio-conf-focus);
+}
+.nax-modal button.nax-add:not(:disabled),
+#recorGuidedConfigurator button.recor-add-btn:not(:disabled),
+#siraTariffModal button.sira-add:not(:disabled),
+.amphora-overlay button.amphora-add:not(:disabled) {
+  background: var(--studio-conf-active);
+  border-color: var(--studio-conf-active);
+  color: #fff;
+}
