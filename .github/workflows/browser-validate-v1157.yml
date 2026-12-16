@@ -25,6 +25,7 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: node tests/cielo-wc-accessoires.cjs
+      - run: node --test tests/nicolazzi-retailer-links.test.cjs
       - run: node --test tests/catalog-guided.test.cjs tests/catalog-guided-tiles.test.cjs tests/catalog-interpret.test.cjs
       - name: Save Hidrobox PDF parity audit
         if: always()
