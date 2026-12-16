@@ -11,7 +11,8 @@ Inventaire initial relevé sur Hydropolis Studio V11.64.182, à partir des scrip
 | Extension 1 | 41zero42, Florim, CEDIT, Marazzi, Fioranese, WOW Design | Deux moteurs, six entrées ; styles des cartes, champs et états actifs. Galerie, recadrage des images et contrôles inchangés. |
 | Extension 1 | TDA, Samo | Habillage du conteneur partagé et contrastes des états. Pictogrammes, mesures, compatibilités et conditions commerciales inchangés. |
 | Extension 3 | Vismaravetro, Catalano, Galassia, Treemme | Styles ciblés ; conserver atlas, aides et retours, références de finitions et règles de montage. |
-| À vérifier : robinetterie | Coalbrook, Dornbracht, Lefroy Brooks, Zucchetti | Vérifier modèle, finitions, corps/options, fiches, états actifs. Lefroy : coordonner avec son entrée familles et ses références Europe. |
+| Extension robinetterie | Dornbracht, Coalbrook | Habillage des dialogues spécialistes, contrastes, cartes, sélection et focus ; photos, recherche, prix et règles de montage inchangés. |
+| À vérifier : robinetterie | Lefroy Brooks, Zucchetti | Lefroy : coordonner avec son entrée familles et ses références Europe. Zucchetti conserve son parcours générique actuel. |
 | Extension 4 | Bette, Carrodrain, Hidrobox matrice, Sbordoni vasques et WC | Habillage visuel du moteur partagé et des deux dialogues Sbordoni. Le configurateur Hidrobox autonome est hors lot. |
 | Extension spécialistes | Naxani (catalogue et modulaire), Recor, Sira, Amphora | Conteneurs, cartes, états sélectionnés et boutons harmonisés. Séquence de navigation et état des options inchangés. |
 | À vérifier : baignoires / vasques / meubles | Hidrobox autonome | Plusieurs galeries et variantes autonomes nécessitent une recette séparée. |
@@ -47,3 +48,5 @@ Chromium a vérifié 24 points d’entrée à 390 et 1200 px, soit 48 ouvertures
 Nicolazzi suit la sélection partagée du catalogue et non un configurateur de marque dédié dans la base inventoriée. Une retouche du catalogue générique doit faire l’objet d’un lot distinct avec test du parcours réel ; ce lot ne promet pas ce changement.
 
 Extension spécialistes (base V188) : 5 entrées × 2 largeurs en Chromium avec sources de catalogues locales. Sur Sira, la sélection d’un autre pigment et son aperçu de simulation restent visibles ; sur Amphora, comparer la finition choisie avant et après le chargement de la feuille. Les requêtes d’images fabricant ne sont pas validées par la recette locale. Pas de navigation ajoutée et aucun faux bouton Retour pour les parcours en un écran. Les sous-parcours authentifiés et l’ajout au devis ne sont pas rejoués dans cette recette visuelle.
+
+Extension robinetterie : séance Chromium à 390 et 1200 px sur les deux véritables modules, avec fixtures de catalogue et médias simulés. Comparer sélection et prix, ordre/frappe des champs, statut des boutons, corps/options déjà présents et attributs des images observées. Aucun bouton Retour artificiel ni appel de production.

@@ -1,0 +1,63 @@
+/* Dornbracht and Coalbrook: Studio visual vocabulary, without changing
+   product media, search, selection states, or commercial controls. */
+:is(.dornbracht-modal, #coalbrookConfig) {
+  --atelier-ink: #212420;
+  --atelier-surface: #f8f8f6;
+  --atelier-paper: #fff;
+  --atelier-line: #b7bab1;
+  --atelier-active: #282d28;
+  --atelier-focus: #46624e;
+  --atelier-selected: #e9ede6;
+  background: #111112bf;
+}
+.dornbracht-modal .dornbracht-shell,
+#coalbrookConfig .coalbrook-modal {
+  border-radius: 14px;
+  background: var(--atelier-surface);
+  color: var(--atelier-ink);
+  box-shadow: 0 30px 90px #0005;
+}
+.dornbracht-modal .galassia-top,
+#coalbrookConfig .coalbrook-modal-head {
+  background: var(--atelier-ink);
+  color: #fff;
+}
+.dornbracht-modal .galassia-top :is(h2,p),
+#coalbrookConfig .coalbrook-modal-head :is(h2,p) {color:#fff}
+.dornbracht-modal .galassia-eyebrow,
+#coalbrookConfig .coalbrook-eyebrow {color:#e5e9df}
+.dornbracht-modal .galassia-close,
+#coalbrookConfig .coalbrook-close {
+  background: var(--atelier-paper);
+  border-color: var(--atelier-line);
+  color: var(--atelier-ink);
+}
+.dornbracht-modal :is(.galassia-family,.galassia-model,.dornbracht-finish-tile,.dornbracht-body-option),
+#coalbrookConfig :is(.coalbrook-model-tile,.coalbrook-product-card,.coalbrook-plan-tile,.coalbrook-rough,.coalbrook-top-choice) {
+  background: var(--atelier-paper);
+  border-color: var(--atelier-line);
+  border-radius: 10px;
+}
+.dornbracht-modal :is(.galassia-family,.galassia-model,.dornbracht-finish-tile,.dornbracht-body-option).active,
+#coalbrookConfig :is(.coalbrook-model-tile,.coalbrook-plan-tile)[aria-pressed=true] {
+  background: var(--atelier-selected);
+  color: var(--atelier-ink);
+  border-color: var(--atelier-focus);
+  box-shadow: inset 0 0 0 1px var(--atelier-focus);
+}
+#coalbrookConfig .coalbrook-swatch[aria-pressed=true] {border-color: var(--atelier-focus)}
+:is(.dornbracht-modal,#coalbrookConfig) :is(button,input,select,a):focus-visible {
+  outline: 3px solid var(--atelier-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--atelier-paper);
+}
+.dornbracht-modal button.dornbracht-add:not(:disabled),
+#coalbrookConfig button.coalbrook-add:not(:disabled) {
+  background: var(--atelier-active);
+  border-color: var(--atelier-active);
+  color: #fff;
+}
+.dornbracht-modal .dornbracht-body-option:not(:disabled) small,
+#coalbrookConfig :is(.coalbrook-field,.coalbrook-reference,.coalbrook-properties dt,.coalbrook-technical-alert,.coalbrook-modal-foot span) {
+  color: #4f584e;
+}
