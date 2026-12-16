@@ -14,7 +14,7 @@ const rows=[
  ['VALKITCOPT5050','central','cache-tubes','Kit cache-tubes 50 mm','Chrome',902100,0],
  ['REELETTRASM40','ir','telecommande-ir','Télécommande IR avec support mural','',1056700,1400]
 ].map(([reference,mode,optionType,designation,finish,price4,eco4])=>Object.freeze({reference,mode,optionType,designation,finish,price4,eco4,tariffDate:edition,status:'A'}));
-// Verified exact REF/B02 ARTICLE from FAB-DIS; watts from the official Novo, Net and Xilo mixed sheets.
+// Verified exact REF/B02 ARTICLE from FAB-DIS; watts from the official Novo, Net, Xilo, Kart and Rigo mixed sheets.
 const conversionRefs=require('./irsap-mixed-conversion-refs.json');
 const conversionRows=['01','50'].flatMap(code=>{
  const finish=code==='01'?'Blanc':'Chrome';
