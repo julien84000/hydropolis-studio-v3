@@ -30,6 +30,8 @@ jobs:
       - run: node tests/cielo-plinio-browser.cjs
       - run: node --test tests/cielo-elle.cjs
       - run: node tests/cielo-elle-browser.cjs
+      - run: node --test tests/cielo-catino.cjs
+      - run: node tests/cielo-catino-browser.cjs
       - run: node --test tests/cielo-bidets-exacts.cjs
       - run: node tests/cielo-bidets-browser.cjs
       - run: node tests/cielo-verified-official-simple-models.cjs
