@@ -244,6 +244,7 @@
    // Conflicting paired Talpa/Talco prices in Excel vs printed tariff p. 555.
    if(r.reference==='SMBSP'&&((r.workbookRow===7383&&r.finishCode==='TP')||(r.workbookRow===7384&&r.finishCode==='TL')))
     return [{...r,pricingStatus:'needs-review'}];
+   if(r.reference==='KALSTRSF'&&r.workbookRow===9720&&!clean(r.finishCode)&&r.finish==='GLOSS WHITE')return [{...r,pricingStatus:'needs-review'}];
    if(samePomice&&r===duplicate)return [];
    // Correct only the rows confirmed by Itaca and I Catini palettes n°33.
    const paletteFix=paletteCorrections.get(r.workbookRow);
@@ -499,6 +500,7 @@
    p.docs=[...new Set([...p.docs,lucSheet(rule)])];
   }
   matchBathAssemblyCards(api);
+  for(const p of api.rows)if(kantoModel(p,book)){p.label='Vasque Kanto avec tablette en céramique';p.docs=[...new Set([...p.docs,kantoSheet])];}
   const roundItaca=api.rows.find(p=>p.id==='345'&&p.refs.includes('ITFREEP')&&p.refs.includes('ITFREEC'));
   if(roundItaca){roundItaca.tariffCollection='Itaca';roundItaca.label='Lavabo rond sur pied Itaca';}
   const known=pricingIndex(book);
@@ -760,8 +762,91 @@
   });
   return {model,waste:waste[0],choices};
  }
+ const kantoSheet='https://img.ceramicacielo.it/prodotti-pdf/KALS_KALSSF_KAML.pdf';
+ const kantoBowl={KALS:['Monotrou, sans trop-plein',9642],KALSSF:['Sans trou, sans trop-plein',9694],KALSTR:['Monotrou, avec trop-plein',9668],KALSTRSF:['Sans trou, avec trop-plein',9720]};
+ const kantoPlumbing={chrome:['Chrome','PIL01','SISP',13700],mat:['Noir mat','PIL01NM','SIFN',20000],bronze:['Bronze / siphon bronze brossé','PIL01BR','SIFBR',22700],cemento:['Cemento','PIL01CM','SIFCM',20000]};
+ const authorizedKanto=new WeakSet();
+ function kantoModel(product,book){return product?.id==='369'&&pid(product.url)==='369'&&product.typeIds.includes(15)&&book?.edition==='2025 / n°33'&&book.currency==='EUR'&&Array.isArray(book.rows);}
+ function kantoRows(product,book,reference){
+  if(!kantoModel(product,book)||!Object.hasOwn(kantoBowl,reference))return null;
+  const start=kantoBowl[reference][1];
+  const good=r=>r.pricingStatus==='public-source'&&Number.isSafeInteger(r.publicPriceCents)&&r.publicPriceCents>0;
+  const filter=(base,from,white,other)=>book.rows.filter(r=>r.collection==='Kanto'&&r.workbookRow>=from&&r.workbookRow<from+26&&good(r)&&
+   (r.reference===base||(r.reference===base+'N'&&!r.finishCode&&r.finish==='GLOSS BLACK'))&&
+   r.publicPriceCents===(r.finish==='GLOSS WHITE'?white:other));
+  const bowl=filter(reference,start,37100,50500),shelf=filter('KAML',9746,32600,40400);
+  const support=book.rows.filter(r=>r.collection==='Kanto'&&r.reference==='KAFI'&&r.finishCode==='NM'&&r.finish==='NERO'&&r.workbookRow===9772&&r.publicPriceCents===17000&&good(r));
+  if(support.length!==1)return null;
+  const choices=new Map();
+  for(const a of bowl){
+   if(bowl.filter(r=>r.finish===a.finish).length!==1)continue;
+   const b=shelf.filter(r=>r.finish===a.finish&&clean(r.finishCode)===clean(a.finishCode));
+   if(b.length===1)choices.set(a.finish,[a,b[0]]);
+  }
+  return {choices,support:support[0]};
+ }
+ function kantoPlumbingRows(book,finish,finishCode,key){
+  const pair=Object.hasOwn(kantoPlumbing,key)?kantoPlumbing[key]:null;if(!pair)return null;
+  const exact=(base,code,expectedFinish,amount)=>book.rows.filter(r=>r.collection==='Ricambi e accessori'&&r.reference===base&&clean(r.finishCode)===code&&r.finish===expectedFinish&&r.pricingStatus==='public-source'&&Number.isSafeInteger(r.publicPriceCents)&&r.publicPriceCents>0&&(amount===undefined||r.publicPriceCents===amount));
+  const white=finish==='GLOSS WHITE',black=finish==='GLOSS BLACK';
+  const drains=exact(pair[1]+(white?'B':black?'N':''),white||black?'':finishCode,finish);
+  const siphons=exact(pair[2],'',key==='mat'?'MATT BLACK':key==='bronze'?'BRUSHED BRONZE':key==='cemento'?'CEMENTO':'CHROME',pair[3]);
+  if(drains.length!==1||siphons.length!==1)return null;
+  return [drains[0],siphons[0]];
+ }
+ function kantoSelection(product,book,{reference,finish,plumbing},{onAdd,priceBasis,verifiedAddRefs=[]}={}){
+  if(typeof onAdd!=='function'||priceBasis!=='HT'||typeof plumbing!=='string')return null;
+  const data=kantoRows(product,book,reference),chosen=data?.choices.get(finish);if(!chosen)return null;
+  const fittings=plumbing==='sans'?[]:kantoPlumbingRows(book,finish,clean(chosen[0].finishCode),plumbing);
+  if(!fittings)return null;
+  const rows=[...chosen,data.support,...fittings];
+  if(rows.some(r=>!(verifiedAddRefs===true||verifiedAddRefs.includes(clean(r.reference)+'|'+norm(r.collection)))))return null;
+  const image=official(product.image,'image')||cataloguePhotoPath(product.image);
+  const titles=['Vasque suspendue Kanto · '+kantoBowl[reference][0],'Tablette Kanto en céramique','Support de fixation de la tablette Kanto','Bonde Kanto · corps '+(kantoPlumbing[plumbing]?.[0].split(' / ')[0]||'')+' · clapet céramique '+finish,'Siphon compatible Kanto'];
+  const item=(r,i)=>Object.freeze({manufacturer:'Ceramica Cielo',reference:[r.reference,r.finishCode].map(clean).filter(Boolean).join(' '),
+   collection:r.collection,category:['Lavabo','Tablette','Accessoire','Bonde','Siphon'][i],productType:i===0?'Lavabo':i===1?'Tablette':'Accessoire',
+   designation:titles[i],finish:i===2?'Noir mat':i===4?r.finish:r.finish,quantity:1,pricingUnit:'piece',price:r.publicPriceCents/100,totalPrice:r.publicPriceCents/100,
+   image:i===0?image:'',images:Object.freeze(i===0&&image?[image]:[]),imageSource:i===0&&image?'manufacturer':'',imageFinishMatch:i===0&&image?'model-only':'missing',
+   technicalSheetUrl:i<3?kantoSheet:'',manufacturerUrl:i===0?official(product.url):'',pricingStatus:'verified',configuratorType:'cielo-2025'});
+  const selected=Object.freeze({...item(rows[0],0),cieloComponents:Object.freeze(rows.slice(1).map((r,i)=>item(r,i+1)))});
+  authorizedKanto.add(selected);return selected;
+ }
+ function renderKantoAssembly(body,product,book,options,close){
+  const p=el('section','','cielo-pedestal');body.append(p);
+  p.append(el('h4','Configurer la vasque Kanto avec tablette'));
+  const field=(title,choices)=>{
+   const label=el('label',title+' '),control=el('select');control.setAttribute('aria-label',title);
+   for(const [key,name] of choices)control.add(new Option(name,key));label.append(control);p.append(label);return control;
+  };
+  const bowl=field('Vasque',[['','Choisir la vasque'],...Object.entries(kantoBowl).map(([k,v])=>[k,v[0]])]);
+  const finish=field('Finition coordonnée',[]);
+  const plumbing=field('Bonde et siphon',[]);
+  const detail=el('div','','cielo-prices');p.append(detail);
+  const status=el('p','','cielo-detail-status');status.setAttribute('role','status');p.append(status);
+  p.append(el('p','Support de tablette chiffré séparément et compris dans cet ensemble. Robinetterie non comprise. Visuel du modèle · finition non illustrée.','cielo-finish-note'));
+  const refill=(x,items)=>{const prev=x.value;x.replaceChildren(...items.map(([v,n])=>new Option(n,v)));if(items.some(([v])=>v===prev))x.value=prev;};
+  function update(){
+   const data=kantoRows(product,book,bowl.value),choices=data?.choices||new Map();
+   refill(finish,[['','Choisir la finition'],...[...choices.keys()].map(x=>[x,x])]);
+   const pair=choices.get(finish.value);
+   refill(plumbing,[['','Choisir le raccordement'],...(pair?[['sans','Sans bonde ni siphon'],...Object.entries(kantoPlumbing).filter(([key])=>kantoPlumbingRows(book,finish.value,clean(pair[0].finishCode),key)).map(([key,v])=>[key,v[0]])]:[])]);
+   detail.replaceChildren();status.textContent=bowl.value==='KALSTRSF'?'Blanc brillant : tarif de la vasque à confirmer.':'';
+   const picked=kantoSelection(product,book,{reference:bowl.value,finish:finish.value,plumbing:plumbing.value},options);
+   if(!picked)return;
+   const lines=[picked,...picked.cieloComponents], list=el('div','','cielo-wc-options');
+   for(const line of lines)list.append(el('p',line.designation+' · '+line.reference+' · '+eur(Math.round(line.price*100))+' HT'));
+   list.append(el('p','Total : '+eur(lines.reduce((acc,r)=>acc+Math.round(r.price*100),0))+' HT','cielo-wc-total'));
+   const add=el('button',plumbing.value==='sans'?'Ajouter l’ensemble sans raccordement':'Ajouter l’ensemble au devis','cielo-add');
+   add.type='button';add.onclick=async()=>{add.disabled=bowl.disabled=finish.disabled=plumbing.disabled=true;
+    try{if(!await options.onAdd(picked))throw Error('Ensemble non ajouté.');close();}
+    catch(e){status.textContent=e?.message||'Ensemble non ajouté.';add.disabled=bowl.disabled=finish.disabled=plumbing.disabled=false;}
+   };
+   detail.append(list,add);
+  }
+  bowl.onchange=finish.onchange=plumbing.onchange=update;update();
+ }
  const authorizedBathAssembly=new WeakSet();
- function isVerifiedCieloComponents(item){return isVerifiedItacaPedestalComposition(item)||!!item&&authorizedBathAssembly.has(item);}
+ function isVerifiedCieloComponents(item){return isVerifiedItacaPedestalComposition(item)||!!item&&(authorizedBathAssembly.has(item)||authorizedKanto.has(item));}
  function bathAssemblySelection(product,book,finishCode,{onAdd,priceBasis,verifiedAddRefs=[]}={}){
   if(typeof onAdd!=='function'||priceBasis!=='HT')return null;
   const data=exactBathTariffs(product,book),bath=data?.choices.get(finishCode);
@@ -870,6 +955,8 @@
      }
      if(itacaPedestalRows(product,book)){
       const detailStatus=el('p','','cielo-detail-status');detailStatus.setAttribute('role','status');body.append(detailStatus);renderItacaPedestal(body,detailStatus,product,book,options,()=>d.close());
+     }else if(kantoModel(product,book)){
+      renderKantoAssembly(body,product,book,options,()=>d.close());
      }else if(product.tariffs?.length){
       const label=el('h4','Tarif public Cielo'+(options.priceBasis==='HT'?' HT':'')+' · édition 2025');
       const picker=el('div','','cielo-finish-picker'), selection=el('div','','cielo-prices');
@@ -1066,5 +1153,5 @@
   const officialManifest=await fetch('/cielo-official-configurator-catalogue.json',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).catch(()=>null);
   return open(data,cards,book,supplemental,{priceBasis:'HT',verifiedAddRefs:true,modelPhotos,officialManifest,onAdd,initialReference});
  }
- return {open,openStudio,browseCatalogue,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection,finishChip,wcOptions,isVerifiedWcComposition,manufacturerPreviewUrl,officialTariffCard,browseModels,itacaPedestalFinishes,itacaPedestalSelection,isVerifiedItacaPedestalComposition,bathAssemblySelection,isVerifiedCieloComponents,bidetDrainRequired,bidetOptions,withBidetDrain,isVerifiedBidetComposition};
+ return {open,openStudio,browseCatalogue,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection,finishChip,wcOptions,isVerifiedWcComposition,manufacturerPreviewUrl,officialTariffCard,browseModels,itacaPedestalFinishes,itacaPedestalSelection,isVerifiedItacaPedestalComposition,bathAssemblySelection,isVerifiedCieloComponents,bidetDrainRequired,bidetOptions,withBidetDrain,isVerifiedBidetComposition,kantoSelection};
 });
