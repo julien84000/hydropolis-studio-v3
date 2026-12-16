@@ -24,6 +24,7 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright@1.55.0
       - run: echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
       - run: node tests/cielo-33-review.cjs
+      - run: node tests/cielo-urinal-subtotals.cjs
       - run: node --test tests/cielo-bidets-exacts.cjs
       - run: node tests/cielo-bidets-browser.cjs
       - run: node tests/cielo-verified-official-simple-models.cjs

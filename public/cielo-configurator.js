@@ -423,6 +423,9 @@
  // cards without letting the first visible alias consume the other card's tariff.
  // Separate black codes are included only on cards listing glossy black.
  const reviewedStandaloneCards=[
+  [["244","404"],"Era","EROR","","Urinoir suspendu Era",null,[6]],
+  [["31"],"Orinatoi","ORBLM","ORBLMN","Urinoir suspendu Mini Ball",null,[6]],
+
   [["265","281"],"I Catini","CALAT45","CALAT45N","Vasque ronde à poser Catino 45"],
   [["264","282"],"I Catini","CALAO55","","Vasque ovale à poser Catino 55"],
   [["266","283"],"I Catini","CALAO65","CALAO65N","Vasque ovale à poser Catino 65"],
@@ -563,7 +566,19 @@
   if(norm(row?.collection)!=='itaca')return '';
   return /^ITFREEP(?:N)?$/.test(row.reference)?'mur':/^ITFREEC(?:N)?$/.test(row.reference)?'sol':'';
  }
+ const urinalCode=ref=>/^(?:EROR|ORBLMN?)(?:\s|$)/.test(clean(ref));
+ function urinalSubtotals(product,row,prices){
+  if(!product?.tariffs?.includes(row)||!urinalCode(row.reference)||row.pricingStatus!=='public-source'||!Number.isSafeInteger(row.publicPriceCents)||row.publicPriceCents<=0)return [];
+  const era=['244','404'].includes(product.id)&&row.reference==='EROR'&&row.collection==='Era';
+  const mini=product.id==='31'&&/^ORBLMN?$/.test(row.reference)&&row.collection==='Orinatoi';
+  if(!era&&!mini)return [];
+  return (era?[['ORKITERB','MATT WHITE',13400]]:[['ORKITBB','MATT WHITE',11200],['ORKITBC','CHROME',11600]]).flatMap(([reference,finish,expected])=>{
+   const eligible=(prices.get(reference+'|ricambi e accessori')||[]).filter(r=>r.finish===finish&&!r.finishCode&&r.pricingStatus==='public-source'&&r.publicPriceCents===expected);
+   return eligible.length===1?[{reference,finish:finish==='CHROME'?'Chrome':'Blanc mat',kitCents:expected,totalCents:row.publicPriceCents+expected}]:[];
+  });
+ }
  function quoteSelection(product,row,{onAdd,priceBasis,verifiedAddRefs=[]}={}){
+  if(urinalCode(row?.reference))return null;
   if(row?.collection==='Arcadia'&&['DABAT','FEBAT'].includes(row.reference))return null;
   if(typeof onAdd!=='function'||priceBasis!=='HT'||!product?.tariffs?.includes(row)||
     row.pricingStatus!=='public-source'||!(verifiedAddRefs===true||verifiedAddRefs.includes(clean(row.reference)+'|'+norm(row.collection)))||!Number.isSafeInteger(row.publicPriceCents)||row.publicPriceCents<=0)return null;
@@ -888,6 +903,14 @@
         photoNote.textContent='Photo fabricant · éclairage à '+luc.side+'.';
         summary.textContent=luc.designation+' · '+row.reference+' · '+eur(row.publicPriceCents)+(options.priceBasis==='HT'?' HT':'');
        }
+       if(urinalCode(row.reference)){
+        const list=el('div','','cielo-wc-options');
+        list.append(el('p','Sous-total cuve + kit obligatoire, hors commande de chasse et flexible ½″. Configuration complète non chiffrée, ajout au devis indisponible.'));
+        if(options.priceBasis==='HT'){
+         for(const kit of urinalSubtotals(product,row,prices))list.append(el('p',kit.reference+' · '+kit.finish+' · kit '+eur(kit.kitCents)+' HT · sous-total '+eur(kit.totalCents)+' HT'));
+        }
+        selection.append(list);return;
+       }
        const picked=quoteSelection(product,row,options);
        if(picked){
         const bidet=bidetOptions(product,row,prices);
@@ -1039,8 +1062,8 @@
      const quote=quoteSelection(product,row,options);
      const image=official(product.image,'image')||cataloguePhotoPath(product.image);
      const doc=(product.docs||[]).map(u=>exactDoc(u,row.reference)).find(Boolean)||'';
-     if(!quote&&row.pricingStatus!=='needs-review')return [];
-     const displayed=quote??{reference:[row.reference,row.finishCode].map(clean).filter(Boolean).join(' '),designation:clean(row.designation)||product.label,
+     if(!quote&&row.pricingStatus!=='needs-review'&&!urinalCode(row.reference))return [];
+     const displayed=quote??{reference:[row.reference,row.finishCode].map(clean).filter(Boolean).join(' '),designation:(urinalCode(row.reference)?product.label:clean(row.designation))||product.label,
       collection:clean(row.collection),finish:clean(row.finish),category:'Article',productType:'Article',
       manufacturerUrl:official(product.url),technicalSheetUrl:doc,image,imageFinishMatch:image?'model-only':'missing',pricingStatus:'consultation-only'};
      const types=product.typeIds.map(id=>groups.flatMap(g=>g[1]).find(([n])=>n===id)?.[1]).filter(Boolean);
@@ -1066,5 +1089,5 @@
   const officialManifest=await fetch('/cielo-official-configurator-catalogue.json',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).catch(()=>null);
   return open(data,cards,book,supplemental,{priceBasis:'HT',verifiedAddRefs:true,modelPhotos,officialManifest,onAdd,initialReference});
  }
- return {open,openStudio,browseCatalogue,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection,finishChip,wcOptions,isVerifiedWcComposition,manufacturerPreviewUrl,officialTariffCard,browseModels,itacaPedestalFinishes,itacaPedestalSelection,isVerifiedItacaPedestalComposition,bathAssemblySelection,isVerifiedCieloComponents,bidetDrainRequired,bidetOptions,withBidetDrain,isVerifiedBidetComposition};
+ return {open,openStudio,browseCatalogue,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection,finishChip,wcOptions,isVerifiedWcComposition,manufacturerPreviewUrl,officialTariffCard,browseModels,itacaPedestalFinishes,itacaPedestalSelection,isVerifiedItacaPedestalComposition,bathAssemblySelection,isVerifiedCieloComponents,bidetDrainRequired,bidetOptions,withBidetDrain,isVerifiedBidetComposition,urinalSubtotals};
 });
