@@ -59,3 +59,9 @@
 :is(.cielo-catalogue,.irsap-dialog) :is(.cielo-finish-dot,.irsap-color-chip,.irsap-swatch img) {
   box-shadow: 0 0 0 2px var(--studio-conf-paper);
 }
+:is(.cielo-catalogue,.irsap-dialog) .studio-conf-back {
+  min-height: 44px;
+  max-width: 100%;
+  margin-bottom: .65rem;
+  font-weight: 650;
+}
