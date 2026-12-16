@@ -443,6 +443,8 @@
     })).sort((a,b)=>Number(!!b.image)-Number(!!a.image)||a.collection.localeCompare(b.collection,'fr')||a.reference.localeCompare(b.reference));
    }
   }
+  // Same verified rows as the normal brand grid; predicate is local only.
+  if(typeof filters.guidedMatch==='function')return {rows:browseIndex.filter(filters.guidedMatch).map(({search,...row})=>row)};
   const terms=searchNorm(filters.q).split(' ').filter(Boolean),facets=Object.fromEntries(browseFields.map(f=>[f,new Set()])),found=[];
   for(const row of browseIndex){
    if(filters.exact==='1' ? row.reference.toUpperCase()!==filters.q.trim().toUpperCase() : !terms.every(q=>row.search.includes(q)))continue;
