@@ -2657,8 +2657,8 @@ function renderCatalog(){
    }).join("");
    const manufacturerGuideActive=window.HydroManufacturerGuide?.isSupported?.(fs.manufacturer);
    const manufacturerGuideLauncher=manufacturerGuideActive?`<section class="manufacturer-guide-launcher">
-     <div><span class="eyebrow">${esc(fs.manufacturer)} · CATALOGUE VISUEL</span><h3>Parcourir les collections du fabricant</h3><p>${fs.manufacturer==="Gessi"?"Univers → collection → famille → produit → finition. Navigation inspirée de Gessi Area Pro.":"Collection → espace → modèle → finition. Références et prix du catalogue existant."}</p></div>
-     <button class="btn primary manufacturer-guide-open" type="button">Explorer les collections</button>
+     <div><span class="eyebrow">${esc(fs.manufacturer)} · CATALOGUE VISUEL</span><h3>${fs.manufacturer==="Lefroy Brooks"?"Configurateur Lefroy Brooks":"Parcourir les collections du fabricant"}</h3><p>${fs.manufacturer==="Lefroy Brooks"?"Robinetterie, lavabos et WC : choisissez votre famille.":fs.manufacturer==="Gessi"?"Univers → collection → famille → produit → finition. Navigation inspirée de Gessi Area Pro.":"Collection → espace → modèle → finition. Références et prix du catalogue existant."}</p></div>
+     <button class="btn primary manufacturer-guide-open" type="button">${fs.manufacturer==="Lefroy Brooks"?"Ouvrir le configurateur":"Explorer les collections"}</button>
    </section>`:"";
    const recorLauncher=fs.manufacturer==='Recor'?'<section class="manufacturer-guide-launcher">'+
      '<div><span class="eyebrow">RECOR · CATALOGUE 2026</span><h3>Configurer les baignoires Recor</h3>'+
@@ -2745,14 +2745,13 @@ function renderCatalog(){
      const roomId=$("#targetRoom")?.value||state.rooms[0]?.id||"";
      guide.open(null,roomId,button.dataset.hidroboxCategory||"").catch(e=>{console.error("[Hidrobox navigation]",e);alert("Impossible d’ouvrir Hidrobox : "+(e.message||String(e)));});
    }));
-   results.querySelector(".manufacturer-guide-open")?.addEventListener("click",()=>{
-     const brand=fs.manufacturer;
+   const openManufacturerGuide=(brand,launcher)=>{
      const rows=[...catalogIndex.maker(brand)];
      const keys=new Set(rows.map(productKey));
      for(const p of serverSearchRows)if(p.manufacturer===brand&&!keys.has(productKey(p))){rows.push(p);keys.add(productKey(p));}
-     window.HydroManufacturerGuide?.open?.(brand,rows,$("#targetRoom")?.value||state.rooms[0]?.id||"",
-       (p,gessiChoice)=>{
-         const room=$("#targetRoom")?.value||state.rooms[0]?.id||"";
+     const openingRoom=$("#targetRoom")?.value||state.rooms[0]?.id||"";
+     const onAdd=(p,gessiChoice)=>{
+         const room=brand==="Lefroy Brooks"?openingRoom:($("#targetRoom")?.value||state.rooms[0]?.id||"");
          // Legacy Resigres/Vismara/TDA addCatalogProduct wrappers discard 4th argument.
          // Preserve the configured Hotbath collection by using the canonical addProduct path.
          if(p.manufacturer==='Gessi')return addProduct(p.reference,room,"",productKey(p),"",gessiChoice);
@@ -2761,8 +2760,12 @@ function renderCatalog(){
          return p.manufacturer==='Hotbath'
            ?addProduct(p.reference,room,"",productKey(p),p.hotbathSelectedCollection||"",p)
            :addCatalogProduct(p.reference,room,productKey(p));
-       });
-   });
+     };
+     if(brand==='Lefroy Brooks'&&window.HydroLefroyFamilies)return window.HydroLefroyFamilies.open({rows,roomId:openingRoom,onAdd,launcher});
+     return window.HydroManufacturerGuide?.open?.(brand,rows,openingRoom,onAdd);
+   };
+   window.openLefroyCatalogFamilies=(launcher)=>openManufacturerGuide("Lefroy Brooks",launcher);
+   results.querySelector(".manufacturer-guide-open")?.addEventListener("click",event=>openManufacturerGuide(fs.manufacturer,event.currentTarget));
    if(results.querySelector('.sbordoni-launch-actions')){const docs=document.createElement('button');docs.type='button';docs.className='btn ghost';docs.textContent='Fiches techniques';docs.onclick=()=>window.HydroSbordoniDocuments?.open();results.querySelector('.sbordoni-launch-actions').appendChild(docs);}
    results.querySelector(".sbordoni-launch-basin")?.addEventListener("click",()=>window.HydroSbordoniConfigurator?.open?.({collection:fs.collection},$("#targetRoom")?.value||state.rooms[0]?.id||""));
    results.querySelector(".sbordoni-launch-wc")?.addEventListener("click",()=>window.HydroSbordoniWCConfigurator?.open?.({collection:fs.collection},$("#targetRoom")?.value||state.rooms[0]?.id||""));
