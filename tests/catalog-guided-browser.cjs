@@ -62,6 +62,18 @@ let browser;
   await input.fill('je veux un mélangeur style industriel 3 trous en laiton');await input.press('Enter');
   await p.waitForFunction(()=>document.querySelector('#catalogGuidedStatus').textContent.includes('Groq')&&['TH1233PB','TL1233PB'].every(ref=>guidedLastRows?.some(row=>row.reference===ref)));
   await p.unroute('**/api/catalog/interpret');
+  let leakedNegation=0;
+  await p.route('**/api/catalog/interpret',route=>{leakedNegation++;return route.abort();});
+  for(const term of ['robinet pas rétro','robinet sans croisillon']){
+   await input.fill(term);await input.press('Enter');
+   assert.match(await p.locator('#resultCount').innerText(),/préciser/i);
+   assert.equal(await p.locator('#results .v11-product-card').count(),0);
+  }
+  assert.equal(leakedNegation,0);
+  await p.unroute('**/api/catalog/interpret');
+  await input.fill('carrelage azul');await input.press('Enter');
+  await p.waitForFunction(()=>['M5716R','MDTT'].every(ref=>guidedLastRows?.some(row=>row.reference===ref)));
+  assert.match(await p.locator('[data-guided-clear=tileTone]').innerText(),/Bleu/);
   await input.fill('je veux un carrelage 120x120 cm effet marbre vert R9');await input.press('Enter');
   await p.locator('[data-guided-clear=tileTone]').waitFor();
   assert.match(await p.locator('[data-guided-clear=tileTone]').innerText(),/Vert/);
@@ -102,6 +114,9 @@ let browser;
    assert.equal(await blueCard.locator('.catalog-thumb img').count(),0);
    assert.match(await blueCard.locator('.photo-missing').innerText(),/finition non vérifiée/);
   }
+  await input.fill('WC blanc');await input.press('Enter');
+  await p.waitForFunction(()=>guidedLastRows?.some(row=>row.manufacturer==='Catalano'&&row.reference==='0111460001'));
+  assert.ok(!(await p.evaluate(()=>guidedLastRows.some(row=>row.reference==='0118501001'))));
   await input.fill('Mitigeur de Jean Dupont 15 rue du Moulin');await input.press('Enter');
   assert.match(await p.locator('#resultCount').innerText(),/préciser/);
   assert.equal(fallback,1);
