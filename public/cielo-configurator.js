@@ -351,11 +351,60 @@
   const item=Object.freeze({...picked,cieloSeat:Object.freeze({...seat})});authorizedWc.add(item);return item;
  }
  function isVerifiedWcComposition(item){return !!item&&authorizedWc.has(item);}
+ // Cielo n°33: same manufacturer technical-sheet reference + exact workbook collection.
+ // A native model can appear in more than one manufacturer collection. Keep both
+ // cards without letting the first visible alias consume the other card's tariff.
+ // Separate black codes are included only on cards listing glossy black.
+ const reviewedStandaloneCards=[
+  [["265","281"],"I Catini","CALAT45","CALAT45N","Vasque ronde à poser Catino 45"],
+  [["264","282"],"I Catini","CALAO55","","Vasque ovale à poser Catino 55"],
+  [["266","283"],"I Catini","CALAO65","CALAO65N","Vasque ovale à poser Catino 65"],
+  [["324"],"Le Bacinelle","BATO30","","Vasque à poser Tino Mini 30"],
+  [["82","214"],"Shui","SHBA40","SHBA40N","Vasque à poser Shui Ø40 sans trop-plein",["214"]],
+  [["83","215"],"Shui","SHBA45","SHBA45N","Vasque à poser Shui Ø45 sans trop-plein",["215"]],
+  [["81","216"],"Shui","SHBA","SHBAN","Vasque à poser Shui avec trop-plein",["216"]],
+  [["232","132"],"Le Bacinelle","BAECO","BAECON","Vasque ovale à poser Eco 62"],
+  [["233","224"],"Le Bacinelle","BAECO58","BAECO58N","Vasque ovale à poser Eco 58"],
+  [["234","133"],"Le Bacinelle","BAERA","BAERAN","Vasque ronde à poser Era Ø45"],
+  [["235","225"],"Le Bacinelle","BAERA40","BAERA40N","Vasque ronde à poser Era Ø40"],
+  [["236"],"Le Bacinelle","HALAT45","HALAT45N","Vasque à poser Handy 45"],
+  [["301"],"Theo","THLAT","THLATN","Vasque ronde à poser Theo"],
+  [["321","268"],"Mare","MRLAT","","Vasque ronde à poser Mare 45"],
+  [["302"],"Theo","THLAO","THLAON","Vasque ovale à poser Theo"],
+  [["322","269"],"Mare","MRLAO","","Vasque ovale à poser Mare 60"],
+  [["136"],"Le Bacinelle","BATA","BATAN","Vasque à poser Tina, H. 26 cm"],
+  [["270"],"Mare","MRLAR","","Vasque rectangulaire à poser Mare 60"],
+  [["8"],"Le Giare","LGLA60","","Vasque à poser Le Giare 60"],
+  [["42"],"Enjoy","EJLASIT","","Vasque ronde semi-encastrée Enjoy"],
+  [["44"],"Enjoy","EJLASIQ","","Vasque carrée semi-encastrée Enjoy"],
+  [["45"],"Enjoy","EJLASPT","","Vasque ronde sous plan Enjoy"],
+  [["46"],"Enjoy","EJLASPO","","Vasque ovale sous plan Enjoy"],
+  [["318"],"Arcadia","SPALX","","Armoire de toilette avec miroir Alex"],
+  [["180"],"Arcadia","SPSB","","Armoire de toilette avec miroir Simple Box"],
+  [["181"],"Arcadia","SPSTB","","Armoire de toilette avec miroir Simple Tall Box"],
+  [["154"],"Arcadia","POSPL","","Miroir Polifemo avec éclairage LED et interrupteur"],
+  [["178"],"Arcadia","SPEOML","","Miroir Eos-C avec éclairage LED"]
+ ];
+ function matchReviewedStandaloneCards(api,edition){
+  if(edition!=='2025 / n°33')return;
+  const byId=new Map(api.rows.map(p=>[p.id,p]));
+  for(const [ids,collection,ref,blackRef,label,blackIds] of reviewedStandaloneCards){
+   const doc='https://img.ceramicacielo.it/prodotti-pdf/'+ref+'.pdf';
+   for(const id of ids){
+    const p=byId.get(id);
+    if(!p||pid(p.url)!==id||!p.typeIds.some(t=>(collection==='Arcadia'?[21,22]:[2,4]).includes(t)))continue;
+    p.refs=[ref,...blackRef&&(!blackIds||blackIds.includes(id))?[blackRef]:[]];
+    p.tariffCollection=collection;p.label=label;
+    p.docs=[...new Set([...p.docs,doc])];
+   }
+  }
+ }
  function joinPrices(api,book,modelPhotos=[]){
   const photos=new Map(modelPhotos.filter(r=>r.match==='model-only'&&cataloguePhotoPath(r.image)&&Number.isInteger(r.pdfPage)&&r.pdfPage>0)
     .map(r=>[clean(r.reference)+'|'+norm(r.collection),r]));
 
   matchWcModels(api);
+  matchReviewedStandaloneCards(api,book?.edition);
   const roundItaca=api.rows.find(p=>p.id==='345'&&p.refs.includes('ITFREEP')&&p.refs.includes('ITFREEC'));
   if(roundItaca){roundItaca.tariffCollection='Itaca';roundItaca.label='Lavabo rond sur pied Itaca';}
   const known=pricingIndex(book);
