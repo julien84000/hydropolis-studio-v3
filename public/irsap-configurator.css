@@ -17,3 +17,10 @@
 .irsap-range-section{margin:1rem 0 1.3rem;padding-top:.75rem;border-top:1px solid #d5cec2}
 .irsap-range-section h3{margin:0 0 .45rem;font-weight:650;font-size:1.04rem}
 .irsap-range-section .irsap-gallery{margin:.45rem 0}
+
+/* Desktop uses the same compact, step-by-step flow as the phone. */
+@media(min-width:800px){
+ #irsap-configurator{width:min(720px,92vw);padding:1.5rem}
+ #irsap-configurator .irsap-gallery{grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr))}
+ #irsap-configurator .irsap-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

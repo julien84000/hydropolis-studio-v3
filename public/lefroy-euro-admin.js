@@ -58,21 +58,23 @@ function open(request,validSession){
  const el=(tag,t='')=>{const e=root.document.createElement(tag);e.textContent=t;return e;};
  const title=el('h2','Fiches Europe Lefroy Brooks'),hint=el('p','Sélectionnez le dossier préparé, non compressé. Vérifier ne transmet aucun PDF. Seule l’activation rend les fiches disponibles.');
  const input=el('input');input.type='file';input.setAttribute('webkitdirectory','');input.setAttribute('directory','');input.multiple=true;input.setAttribute('aria-label','Dossier Lefroy Brooks à importer');
+ const flat=el('input');flat.type='file';flat.multiple=true;flat.accept='.pdf,.json';flat.setAttribute('aria-label','Inventaire et PDF Lefroy Brooks à importer');
  const check=el('button','Vérifier le dossier'),stage=el('button','Transférer sans activer'),activate=el('button','Activer les fiches'),restore=el('button','Rétablir l’inventaire précédent'),close=el('button','Fermer');
  for(const b of [check,stage,activate,restore,close]){b.type='button';b.className=b===activate?'btn primary':'btn ghost';}
  const info=el('div');info.setAttribute('aria-label','Aperçu de l’inventaire');const status=el('p');status.setAttribute('role','status');
  let state=null,selection=null,staged=false,busy=false;
  const alive=()=>d.isConnected&&validSession();
- function update(){input.disabled=close.disabled=busy;check.disabled=busy||!input.files.length;stage.disabled=busy||!selection||staged;activate.disabled=busy||!selection||!staged;restore.disabled=busy||!state?.canRestore;}
+ function update(){input.disabled=flat.disabled=close.disabled=busy;check.disabled=busy||!(input.files.length||flat.files.length);stage.disabled=busy||!selection||staged;activate.disabled=busy||!selection||!staged;restore.disabled=busy||!state?.canRestore;}
  function list(label,items){const out=el('details');out.append(el('summary',label));const ul=el('ul');for(const str of items)ul.append(el('li',str));out.append(ul);return out;}
  async function task(fn){if(busy||!alive())return;busy=true;update();try{await fn();}catch(e){if(alive())status.textContent=e.message||'Action non confirmée.';}finally{busy=false;if(alive())update();}}
  const get=()=>request(BASE+'/admin');
  const same=async()=>{const active=await get();if(!alive())throw Error('Session expirée.');if(active.revision!==state.revision){selection=null;staged=false;state=active;info.replaceChildren();throw Error('L’inventaire actif a changé. Vérifiez de nouveau le dossier.');}};
- input.onchange=()=>{selection=null;staged=false;info.replaceChildren();status.textContent='';update();};
+ const selected=()=>{selection=null;staged=false;info.replaceChildren();status.textContent='';update();};
+ input.onchange=()=>{flat.value='';selected();};flat.onchange=()=>{input.value='';selected();};
  check.onclick=()=>task(async()=>{
   selection=null;staged=false;info.replaceChildren();
   status.textContent='Vérification locale des PDF et références…';
-  const possible=await verify([...input.files],root.crypto?.subtle);
+  const possible=await verify([...(flat.files.length?flat.files:input.files)],root.crypto?.subtle);
   if(!alive())return;const active=await get();if(!alive())return;
   selection=possible;state=active;
   const c=compare(active,possible),nr=Object.keys(possible.references).length,os=new Set(Object.values(possible.orderReferences)).size;
@@ -99,18 +101,18 @@ function open(request,validSession){
   const r=await request(BASE+'/manifest',{method:'PUT',body:JSON.stringify({expectedRevision:state.revision,references:selection.references,orderReferences:selection.orderReferences})});
   if(!alive())return;
   if(!SHA.test(r.revision||'')||r.pdfs!==selection.pdfs.size||r.references!==Object.keys(selection.references).length)throw Error('Activation non confirmée. Vérifiez l’inventaire actif avant toute autre action.');
-  selection=null;staged=false;state=await get();if(!alive())return;void root.HydroLefroyEuroSpecs?.load({fresh:true});info.replaceChildren();input.value='';status.textContent=r.pdfs+' fiches actives · '+r.references+' références. Rouvrez le configurateur Lefroy Brooks pour les afficher.';
+  selection=null;staged=false;state=await get();if(!alive())return;void root.HydroLefroyEuroSpecs?.load({fresh:true});info.replaceChildren();input.value=flat.value='';status.textContent=r.pdfs+' fiches actives · '+r.references+' références. Rouvrez le configurateur Lefroy Brooks pour les afficher.';
  });
  restore.onclick=()=>task(async()=>{
   if(!state?.canRestore||!root.confirm('Rétablir l’inventaire précédent ? Les références du dernier import ne seront plus actives.'))return;
   const expect=state.revision;
   await request(BASE+'/restore',{method:'PUT',body:JSON.stringify({expectedRevision:expect})});
   if(!alive())return;
-  state=await get();if(!alive())return;void root.HydroLefroyEuroSpecs?.load({fresh:true});selection=null;staged=false;info.replaceChildren();input.value='';status.textContent=Object.keys(state.references||{}).length?'Inventaire précédent rétabli.':'État initial rétabli : aucune fiche Europe active.';
+  state=await get();if(!alive())return;void root.HydroLefroyEuroSpecs?.load({fresh:true});selection=null;staged=false;info.replaceChildren();input.value=flat.value='';status.textContent=Object.keys(state.references||{}).length?'Inventaire précédent rétabli.':'État initial rétabli : aucune fiche Europe active.';
  });
  close.onclick=()=>d.close();d.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
  d.addEventListener('close',()=>d.remove(),{once:true});
- d.append(title,hint,input,check,info,stage,activate,restore,close,status);root.document.body.append(d);update();d.showModal();
+ d.append(title,hint,input,el('p','Ou sélectionner l’inventaire et ses PDF préparés en une seule fois.'),flat,check,info,stage,activate,restore,close,status);root.document.body.append(d);update();d.showModal();
  task(async()=>{state=await get();});
 }
 const api={manifest,verify,compare,open};

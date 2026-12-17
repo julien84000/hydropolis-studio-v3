@@ -161,3 +161,9 @@ body.v12-ui .v12-menu-toggle{background:#fff;color:#232a32}
  body.v12-ui .sidebar,body.v12-ui .v12-menu-toggle{display:none!important}
  body.v12-ui .v11-topbar{display:none!important}
 }
+
+/* Keep the account details readable when administrators have extra actions. */
+body.v12-ui #userBox{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:8px}
+body.v12-ui #userBox .user-box-main b{color:#262c33}
+body.v12-ui #userBox .user-box-main small{color:#575f67;overflow-wrap:anywhere}
+body.v12-ui #userBox button.tiny{justify-self:start;max-width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;background:#fff;border-color:#cdd3da;color:#38414a!important}
