@@ -2,18 +2,36 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const dir=path.resolve(__dirname,'../public');
 const rows=JSON.parse(z.gunzipSync(fs.readFileSync(dir+'/catalog_ritmonio.json.gz'))).filter(p=>['PR50AL201','PR50JB201','PM0000B','PM00404','PM00405'].includes(p.base));
+const media=fs.readFileSync(dir+'/ritmonio-official-media.json','utf8');
 const app=fs.readFileSync(dir+'/app.js','utf8').match(/function launchRitmonioConfigurator\(seed,roomId\)\{[\s\S]+?(?=\nfunction launchTreemmeConfigurator)/)[0];
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
  try{for(const width of [390,1440]){
   const p=await browser.newPage({viewport:{width,height:900}});
   await p.route('**/*',r=>r.abort());
+  await p.route('https://studio.test/',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><title>Recette Ritmonio</title>'}));
+  await p.route('https://studio.test/ritmonio-official-media.json',r=>r.fulfill({contentType:'application/json',body:media}));
+  await p.route('https://www.ritmonio.it/wp-content/uploads/**',r=>r.fulfill({contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jf5sAAAAASUVORK5CYII=','base64')}));
+  await p.goto('https://studio.test/');
   await p.setContent('<!doctype html><title>Recette Ritmonio</title>');
   await p.addScriptTag({path:dir+'/ritmonio-configurator.js'});
   await p.evaluate(rows=>Object.assign(window,{catalogIndex:{maker:()=>rows},transactions:[],calls:0,toast:()=>{},createSelectedProductRecord:(p,room,parent)=>({...p,room,parent,id:'item-'+(++window.calls)}),commitSelectedRecords:records=>window.transactions.push(records)}),rows);
   await p.addScriptTag({content:app+';launchRitmonioConfigurator(null,"fixture-room");'});
   await p.locator('[data-collection="DOT316"]').click();
+  const collection=p.locator('[data-collection="DOT316"] img');
+  assert.match(await collection.getAttribute('src',{timeout:8000}),/2019\/02\/SFN_4380/);
+  const a=await p.locator('.ritmonio-rail').boundingBox();
+  const b=await p.locator('.ritmonio-content').boundingBox();
+  assert.ok(width>700?a.x+a.width<b.x:a.y+a.height<b.y);
+  const art=p.locator('[data-model="PR50AL201"] img');
+  assert.match(await art.getAttribute('src'),/imagesiso\/ISO_PR50AL201\+PM0000B\.png$/);
+  await p.waitForFunction(()=>document.querySelector('[data-model="PR50AL201"] img')?.naturalWidth>0);
   await p.locator('[data-family="Lavabo"]').click();
+  await p.locator('[data-search]').fill('PR50AL201');
+  assert.equal(await p.locator('[data-model]').count(),1);
+  await p.locator('[data-model="PR50AL201"]').click();
+  await p.locator('[data-back]').click();
+  assert.equal(await p.locator('[data-search]').inputValue(),'PR50AL201');
   await p.locator('[data-model="PR50AL201"]').click();
   await p.locator('[data-finish="PR50AL201INOX"]').click();
   const preview=await p.locator('dialog section').innerText();
