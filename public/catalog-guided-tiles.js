@@ -60,6 +60,9 @@
   if(/\b(?:vasque|baignoire|paroi|receveur|mitigeur|lavabo|wc|caniveau)\b/.test(q))return null;
   const levels=[...new Set([...q.matchAll(/\br(9|10|11|12|13)\b/g)].map(m=>'R'+m[1]))];
   const sizes=[...q.matchAll(/(\d{1,4}(?:[.,]\d+)?)\s*[x×]\s*(\d{1,4}(?:[.,]\d+)?)\s*(mm|cm|m)?\b/g)];
+  const sides=[...q.matchAll(/\b(\d{1,4}(?:[.,]\d+)?)\s*(cm|m)\b/g)].filter(m=>!sizes.some(s=>m.index>=s.index&&m.index<s.index+s[0].length));
+  const side=sides[0], sideCm=side?num(side[1])*(side[2]==='m'?100:1):null;
+  if(sides.length>1||(side&&sizes.length)||side&&(sideCm<=0||sideCm>400))return {valid:false};
   const thick=[...q.matchAll(/\b(\d{1,2}(?:[.,]\d+)?)\s*mm\b/g)].filter(m=>!sizes.some(s=>m.index>=s.index&&m.index<s.index+s[0].length));
   const effect=Object.keys(effects).filter(e=>new RegExp('\\b'+e+'\\w*\\b').test(q));
   const neg=/(?:\bsans\b|\bpas\b|\bnon\b|\bhors\b|\bau moins\b|\bau maximum\b|\bminimum\b|\bmaximum\b|\bentre\b)/.test(q);
@@ -70,15 +73,16 @@
   if(s&&(![num(s[1]),num(s[2])].every(x=>Number.isFinite(x)&&x>0&&x*k<=400)))return {valid:false};
   if(!s&&/\d\s*[x×]\s*\d/.test(q))return {valid:false};
   if((!levels.length&&/\bantiderap\w*\b/.test(q))||/\b(?:marbre naturel|vrai marbre|pierre naturelle)\b/.test(q))return {valid:false};
-  const leftover=[...Object.values(tones),...Object.values(partWords)].reduce((s,re)=>s.replace(new RegExp(re.source,'g'),' '),[...sizes,...thick].reduce((t,m)=>t.replace(m[0],' '),q))
+  const leftover=[...Object.values(tones),...Object.values(partWords)].reduce((s,re)=>s.replace(new RegExp(re.source,'g'),' '),[...sizes,...sides,...thick].reduce((t,m)=>t.replace(m[0],' '),q))
    .replace(/\b(?:r(?:9|10|11|12|13))\b/g,' ')
    .replace(new RegExp(Object.values(makerNames).map(re=>re.source).join('|'),'g'),' ')
-   .replace(/\b(?:je|veux|voudrais|cherche|recherche|souhaite|un|une|du|de|des|d|le|la|en|pour|et|avec|tres|plutot|assez|effet|imitation|format|finition|epaisseur|classement|ton|teinte|couleur|carrelages?|carreaux|carreau|gres|cerame|dalles?|marbr\w*|pierre|beton|bois|terrazzo|metal|tissu|vein\w*|vert\w*|verde|green|bleu\w*|blu|blue|noir\w*|nero|black|blanc\w*|bianco|white|beige|gris|grigia|grigio|grey|gray|mat|mate|mats|brillant|brillante|poli\w*|antiderap\w*)\b/g,' ')
+   .replace(/\b(?:je|veux|voudrais|cherche|recherche|souhaite|un|une|du|de|des|d|le|la|en|pour|et|avec|tres|plutot|assez|effet|imitation|format|finition|epaisseur|classement|ton|teinte|couleur|cote|carrelages?|carreaux|carreau|gres|cerame|dalles?|marbr\w*|pierre|beton|bois|terrazzo|metal|tissu|vein\w*|vert\w*|verde|green|bleu\w*|blu|blue|noir\w*|nero|black|blanc\w*|bianco|white|beige|gris|grigia|grigio|grey|gray|mat|mate|mats|brillant|brillante|poli\w*|antiderap\w*)\b/g,' ')
    .replace(/[\s.,;:!?ʼ'’«»()-]/g,'');
   if(leftover)return {valid:false};
   const filters={family:['Carrelage']};
   if(makers[0])filters.tileMaker=makers;
   if(parts[0])filters.tilePart=[partLabels[parts[0]]];
+  if(side)filters.tileSide=[Number(sideCm.toFixed(5))+' cm'];
   if(s)filters.tileFormat=[canonical(num(s[1])*k,num(s[2])*k)];
   if(levels[0])filters.tileR=levels;
   if(thick[0])filters.tileThickness=[num(thick[0][1])+' mm'];
@@ -91,7 +95,7 @@
   }
   return {valid:true,filters,preferredTone:knownTone[0]||'',preferredVein:/\b(?:vein\w*|veinage)\b/.test(q)};
  }
- const labels={family:'Famille',tilePart:'Type de pièce',tileMaker:'Marque',tileFormat:'Format',tileR:'Antidérapance',tileThickness:'Épaisseur',tileEffect:'Effet',tileFinish:'Finition',tileTone:'Couleur'};
+ const labels={family:'Famille',tilePart:'Type de pièce',tileMaker:'Marque',tileFormat:'Format',tileSide:'Un côté de',tileR:'Antidérapance',tileThickness:'Épaisseur',tileEffect:'Effet',tileFinish:'Finition',tileTone:'Couleur'};
  const format=(product)=>{
   let raw=norm(product.format);
   if(productPart(product)&&['Florim','CEDIT'].includes(product.manufacturer))raw=raw.replace(/^(?:bs|gr(?:\s+an(?:\s+(?:dx|sx))?)?|elle(?:\s+an)?|qr(?:\s+an)?|toro(?:\s+tondo)?)\s+/, '');
@@ -128,6 +132,7 @@
     case 'tilePart':return partLabels[part]===value;
     case 'family':return value==='Carrelage';
     case 'tileFormat':return format(p)===value;
+    case 'tileSide':return format(p).replace(/ cm$/,'').split(' × ').some(x=>x+' cm'===value);
     case 'tileR':return Object.hasOwn(grades,id)&&grades[id]===value;
     case 'tileThickness':{const raw=p.florimThickness??p.thickness,m=String(raw??'').trim().match(/^(\d+(?:[.,]\d+)?)\s*(?:mm)?$/i);return !!m&&num(m[1])+' mm'===value;}
     case 'tileTone':return toneMatches(p,value);
