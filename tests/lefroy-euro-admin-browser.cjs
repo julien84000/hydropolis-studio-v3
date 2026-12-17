@@ -45,10 +45,17 @@ server.stderr.on('data',d=>log+=d);server.stdout.on('data',d=>log+=d);
   p.on('dialog',x=>x.accept());await p.addInitScript(token=>localStorage.setItem('hydropolis-auth-token',token),c.token);
   await p.goto(base,{waitUntil:'domcontentloaded'});
   if(width<800)await p.locator('.v12-menu-toggle').click();
+  const account = await p.locator('#userBox').evaluate(e=>{ const a=e.querySelector('.user-box-main').getBoundingClientRect();return [...e.querySelectorAll('button')].map(b=>({separate:b.getBoundingClientRect().top>=a.bottom,within:b.getBoundingClientRect().right<=e.getBoundingClientRect().right}));});
+  assert.ok(account.length>=2&&account.every(x=>x.separate&&x.within),'Account buttons must sit below the profile and stay inside the sidebar');
   await p.locator('#lefroyEuroAdminOpen').first().click({timeout:30000});
   const d=p.locator('#lefroyEuroAdmin'),s=d.getByRole('status');
   const b=name=>d.getByRole('button',{name,exact:true});
-  await d.getByLabel('Dossier Lefroy Brooks à importer').setInputFiles(upload);
+  if(width===1440){
+   await d.getByLabel('Inventaire et PDF Lefroy Brooks à importer').setInputFiles([
+    {name:'manifest.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({...manifest,files:{[sha]:'one.pdf'}}))},
+    {name:'one.pdf',mimeType:'application/pdf',buffer:bytes}
+   ]);
+  }else await d.getByLabel('Dossier Lefroy Brooks à importer').setInputFiles(upload);
   const tc=transfers,ac=activations,rc=restores;
   await b('Vérifier le dossier').click();
   await s.getByText(/Vérifié/).waitFor();assert.equal(transfers,tc);assert.equal(activations,ac);
