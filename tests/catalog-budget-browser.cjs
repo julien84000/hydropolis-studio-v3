@@ -21,6 +21,7 @@ let browser;
   await p.evaluate(()=>showView('catalog'));
   const input=p.locator('#catalogGuidedInput');
   assert.ok(await input.isVisible());
+  await p.route('**/api/catalogue-prices/marazzi',r=>r.fulfill({json:{period:'2027',prices:{'Marazzi|MEN3':4999}}}));
   let calls=0;
   await p.route('**/api/catalog/interpret',route=>{calls++;return route.fulfill({status:503,json:{error:'test'}})});
   for(const ai of [false,true]){
@@ -41,6 +42,11 @@ let browser;
     await p.waitForFunction(()=>!guidedRequest&&/Recherche locale/.test(document.querySelector('#catalogGuidedStatus').textContent),null,{timeout:90000});
     const rows=await p.evaluate(()=>guidedLastRows.map(r=>[r.guidedScopedMaker?r.price:r.manufacturer==='Treemme'&&r.internalReference?Number(r.price)+Number(r.internalPrice):catalogDisplayPrice(r),r.pricingUnit]));
     console.log(width,ai,q,rows.length);
+    if(sqm&&q.startsWith('carrelage bleu')){
+      const shown=await p.locator('#results article .price').allTextContents();
+      assert.ok(shown.some(x=>/49[,.]99/.test(x)),JSON.stringify(shown));
+      assert.ok(shown.every(x=>x.includes('HT')&&x.includes('/m²')));
+    }
     if(!min){assert.equal(rows.length,13);continue}
     assert.ok(await p.locator('[data-guided-clear=budget]').isVisible());
     if(!max)assert.equal(rows.length,0);
