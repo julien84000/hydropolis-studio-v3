@@ -31,5 +31,7 @@ jobs:
       - run: node --test tests/tile-configurator-color.test.cjs
       - run: node tests/nicolazzi-guide.cjs
       - run: node tests/nicolazzi-guide-browser.cjs
+      - run: node --test tests/ritmonio-configurator.test.cjs
+      - run: node tests/ritmonio-configurator-browser.cjs
       - run: node tests/exact-brand-cards.cjs
       - run: node tests/cielo-irsap-normal-browser.cjs

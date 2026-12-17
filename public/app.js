@@ -2639,6 +2639,7 @@ function renderCatalog(){
    const clouLauncher=(fs.manufacturer==='Clou'||(!fs.manufacturer&&/^clou\b/i.test(String(q).trim())))?'<section class="galassia-launcher"><div><span class="eyebrow">CLOU · TARIF 2027</span><h3>Explorer les familles Clou</h3></div><button type="button" class="clou-open">Configurer Clou</button></section>':"";
    const carrodrainLauncher=(/^Carrodrain$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^carrodrain\b/i.test(String(q).trim())))?`<section class="galassia-launcher"><div><span class="eyebrow">CARRODRAIN · CONFIGURATEUR</span><h3>Choisir un caniveau Carrodrain</h3><p>Famille → modèle → LOW/PRO → longueur → finition. Le corps et le siphon sont inclus dans le kit.</p></div><button type="button" class="carrodrain-open">Configurer Carrodrain</button></section>`:"";
    const treemmeActive=fs.manufacturer==="Treemme"||(!fs.manufacturer&&/^treemme\b/i.test(String(q).trim()));
+   const ritmonioLauncher=(fs.manufacturer==="Ritmonio"||(!fs.manufacturer&&/^ritmonio\b/i.test(String(q).trim())))?'<section class="galassia-launcher"><div><h3>Explorer les collections Ritmonio</h3><p>Collection, famille, modèle, finition et corps d’encastrement.</p></div><button class="btn primary ritmonio-open" type="button">Configurer Ritmonio</button></section>':'';
    const treemmeLauncher=treemmeActive?`<section class="galassia-launcher treemme-launcher"><div><span class="eyebrow">TREEMME · CONFIGURATEUR</span><h3>Explorer les collections Treemme</h3><p>Catalogue général et sélection inox 2026. Vérifiez la finition, les options et les corps avant d’ajouter au devis.</p></div><button type="button" class="treemme-open">Configurer Treemme</button></section>`:"";
    const catalanoActive=/^Catalano$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^catalano\b/i.test(String(q).trim()));
    const catalanoLauncher=catalanoActive?`<section class="galassia-launcher catalano-launcher"><div><span class="eyebrow">CATALANO · CONFIGURATEUR VISUEL</span><h3>Explorer les collections Catalano</h3><p>Collection → famille → modèle → finition. Pour les WC : abattant assorti et kit de fixation à sélectionner selon la pose.</p></div><button type="button" class="catalano-open">Configurer Catalano</button></section>`:"";
@@ -2674,7 +2675,7 @@ function renderCatalog(){
      '<div><span class="eyebrow">RECOR · CATALOGUE 2026</span><h3>Configurer les baignoires Recor</h3>'+
      '<p>Famille → modèle → dimensions → pieds → couleur RAL ou matière → vidage. Photos et plans techniques officiels.</p></div>'+
      '<button class="btn primary recor-explorer-open" type="button">Explorer les collections Recor</button></section>':'';
-   results.innerHTML=sanyccesLauncher+clouLauncher+samoLauncher+carrodrainLauncher+fioraneseLauncher+wowLauncher+marazziLauncher+florimLauncher+zero42Launcher+treemmeLauncher+recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+alpiLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||(sanyccesActive?"":`<div class="empty">Aucun résultat.</div>`));
+   results.innerHTML=sanyccesLauncher+clouLauncher+samoLauncher+carrodrainLauncher+fioraneseLauncher+wowLauncher+marazziLauncher+florimLauncher+zero42Launcher+ritmonioLauncher+treemmeLauncher+recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+alpiLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||(sanyccesActive?"":`<div class="empty">Aucun résultat.</div>`));
    const scopedGuidedCards=visibleRows.filter(p=>p.guidedScopedMaker==="Ceramica Cielo");
    if(scopedGuidedCards.length){
     if(!productCards)results.querySelector(":scope > .empty")?.remove();
@@ -2701,6 +2702,7 @@ function renderCatalog(){
    results.querySelector(".marazzi-open")?.addEventListener("click",()=>launchFlorim(null,$("#targetRoom")?.value||state.rooms[0]?.id||"","Marazzi"));
    results.querySelector(".florim-open")?.addEventListener("click",()=>launchFlorim(null,$("#targetRoom")?.value||state.rooms[0]?.id||"",fs.manufacturer));
    results.querySelector(".zero42-open")?.addEventListener("click",()=>launchZero42(null,$("#targetRoom")?.value||state.rooms[0]?.id||""));
+   results.querySelector(".ritmonio-open")?.addEventListener("click",()=>launchRitmonioConfigurator(null,$("#targetRoom")?.value||state.rooms[0]?.id||""));
    results.querySelector(".treemme-open")?.addEventListener("click",()=>launchTreemmeConfigurator(null,$("#targetRoom")?.value||state.rooms[0]?.id||""));
    results.querySelector(".recor-explorer-open")?.addEventListener("click",()=>{
      const room=$("#targetRoom")?.value||state.rooms[0]?.id||"";
@@ -3657,6 +3659,7 @@ function addCatalogProduct(ref,roomId,key="",selectedCollection=""){
   const targetRoomId=normalizedRoomId(roomId);
   if(isSurfaceConfigurator(p.manufacturer)){launchFlorim(p,targetRoomId);return;}
   if(p.manufacturer==="41zero42"){launchZero42(p,targetRoomId);return;}
+  if(p.manufacturer==="Ritmonio"){launchRitmonioConfigurator(p,targetRoomId);return;}
   if(p.manufacturer==="Treemme"){launchTreemmeConfigurator(p,targetRoomId);return;}
   if(p.manufacturer==="Clou"){
     try{return addClouToProject(p,targetRoomId,cloud.currentProjectId);}
@@ -3762,6 +3765,24 @@ function launchZero42(seed,roomId){
     },roomId);
     if(!configured)return false;
     commitSelectedRecords([configured]);return true;
+  }});
+}
+function launchRitmonioConfigurator(seed,roomId){
+  const app=window.HydroRitmonioConfigurator;
+  if(!app){toast("Configurateur Ritmonio indisponible.");return;}
+  return app.open(catalogIndex.maker("Ritmonio"),{seed,onAdd:selection=>{
+    const verified=app.configuration(catalogIndex.maker("Ritmonio"),selection.p.reference,selection.body?.reference);
+    if(verified.error){toast(verified.error);return false;}
+    const model=createSelectedProductRecord(verified.p,roomId);
+    if(!model)return false;
+    const records=[model];
+    if(verified.body){
+      const part=createSelectedProductRecord({...verified.body,requiredRoughIn:true},roomId,model.id);
+      if(!part)return false;
+      part.accessoryFor=model.id;
+      records.push(part);
+    }
+    commitSelectedRecords(records,{showProject:true});return true;
   }});
 }
 function launchTreemmeConfigurator(seed,roomId){
