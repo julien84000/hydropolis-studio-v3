@@ -50,7 +50,7 @@
   if(pose.length>1||m.length>1||t.length>1||f.length>1)return {valid:false,unsupported:true};
   const tail=[...found,...pose,...m,...t,...f].reduce((s,[,re])=>s.replace(new RegExp(re.source,'g'),' '),q)
    .replace(/\b(?:je|veux|voudrais|cherche|recherche|souhaite|un|une|du|de|des|la|le|en|pour|salle|bain|bains|couleur|finition|essence)\b/g,'').replace(/[\s.,!?]+/g,'');
-  if(tail)return {valid:false,unsupported:true};
+  if(tail)return {valid:false,unsupported:true,...(/^[0-9]+(mm|cm|m)$/.test(tail)?{unverified:true}:{})};
   const filters={bathFamily:[found[0][0]]};
   if(pose.length)filters.bathPose=[pose[0][0]];
   if(m.length)filters.bathMaterial=[m[0][0]];
