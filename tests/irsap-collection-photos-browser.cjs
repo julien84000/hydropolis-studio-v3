@@ -13,7 +13,7 @@ const covers=require("../public/irsap-collection-covers.json").map(x=>({...x,sup
    for(const [kind,label] of [["seche-serviettes","Sèche-serviettes"],["radiateurs","Radiateurs"]]){
     await page.getByRole("button",{name:label,exact:true}).click();
     for(const mode of [...new Set(covers.filter(x=>x.kind===kind).flatMap(x=>x.supportedEnergy))]){
-     await page.getByLabel("Mode de chauffage").selectOption(mode);
+     await page.locator('.irsap-mode-card[data-mode="'+mode+'"]').click();
      const cards=page.locator(".irsap-card");
      const expected=covers.filter(x=>x.kind===kind&&x.supportedEnergy.includes(mode));
      assert.equal(await cards.count(),expected.length);
