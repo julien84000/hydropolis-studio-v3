@@ -6,13 +6,13 @@ const a=C.joinPrices(C.visualSeed(json('cielo-evidence-seed'),json('cielo-cards-
 const model=id=>a.rows.find(p=>p.id===id),opts={onAdd(){},priceBasis:'HT',verifiedAddRefs:true};
 const select=(id,bowl,frame,shelf,o=opts,book=b)=>C.catinoSelection(model(id),book,{bowl,frame,shelf},o);
 const lines=p=>[p,...p.cieloComponents].map(r=>[r.reference,r.price]);
-test('Catino maps only verified Tondo and Ovale shelf compositions',()=>{
+test('Catino retains verified no-hole Tondo and Ovale shelf compositions',()=>{
  const browse=C.browseModels(a,json('cielo-official-configurator-catalogue'));
  for(const [id,officialId] of [['138',24],['139',25]]){
   const cards=browse.rows.filter(p=>p.officialConfigId===officialId);
   assert.equal(cards.length,1);assert.equal(cards[0].id,id);
  }
- assert.equal(browse.rows.find(p=>p.officialConfigId===27).catinoOfficialId,undefined);
+ assert.equal(browse.rows.find(p=>p.officialConfigId===27).id,'official-27');
  assert.equal(browse.officialCount,json('cielo-official-configurator-catalogue').collections.flatMap(c=>c[3]).length);
 });
 test('Catino exact three components, verified link and pricing',()=>{
