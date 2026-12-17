@@ -3,7 +3,13 @@
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const valid=p=>p?.manufacturer==='Ritmonio'&&Number.isFinite(p.price)&&p.price>0&&p.reference;
- const photo=p=>/^(?:PR)[A-Z0-9]{5,14}$/.test(p?.base||'')?'https://www.ritmonio.it/wp-content/uploads/products/attachments/images/'+p.base+'.jpg':'';
+ const uploads='https://www.ritmonio.it/wp-content/uploads/';
+ const mediaURL=(path,prefix='')=>typeof path==='string'&&/^[a-z0-9_/.+%-]+\.(?:jpg|jpeg|png|webp)$/i.test(path)&&!path.includes('..')?uploads+prefix+path:'';
+ let mediaRequest;
+ function loadMedia(){
+  if(!mediaRequest)mediaRequest=fetch('/ritmonio-official-media.json').then(r=>{if(!r.ok)throw Error('Visuels Ritmonio indisponibles');return r.json();}).catch(()=>{mediaRequest=null;return {};});
+  return mediaRequest;
+ }
  function configuration(rows,reference,bodyRef){
   const variants=rows.filter(p=>valid(p)&&p.reference===reference);
   const p=variants[0];
@@ -23,42 +29,89 @@
    if(!p.collection||!p.base||!p.reference)continue;
    if(!coll.has(p.collection))coll.set(p.collection,[]);
    coll.get(p.collection).push(p);
-   const k=[p.collection,p.category,p.base].join('|');
+   const k=[p.collection,p.category||'Autres',p.base].join('|');
    if(!models.has(k))models.set(k,[]);models.get(k).push(p);
    if(!families.has(p.collection))families.set(p.collection,new Set());families.get(p.collection).add(p.category||'Autres');
    refs.set(p.reference,p);
   }
   const dialog=document.createElement('dialog');dialog.className='ritmonio-dialog';
   if(!document.getElementById('ritmonio-style')){
-  const style=document.createElement('style');style.id='ritmonio-style';style.textContent='.ritmonio-dialog{width:min(980px,95vw);max-height:92vh;border:0;border-radius:16px;padding:24px;color:#221f1c;background:#faf8f4}.ritmonio-dialog::backdrop{background:#19171599}.ritmonio-head,.ritmonio-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.ritmonio-head button:last-child{margin-left:auto}.ritmonio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:12px}.ritmonio-grid button{background:white;color:#221f1c;border:1px solid #dad5cb;border-radius:12px;text-align:left;padding:12px;overflow-wrap:anywhere}.ritmonio-grid button[aria-pressed=true]{border:2px solid #221f1c}.ritmonio-grid img:not([hidden]){display:block;object-fit:contain;width:100%;height:90px;margin-bottom:6px}.ritmonio-dialog small{display:block;margin-top:6px}.ritmonio-dialog .ritmonio-add{background:#282521;color:white;border:0;border-radius:8px;padding:12px}.ritmonio-dialog .ritmonio-add:disabled{opacity:.6}';document.head.append(style);}
-  let c=seed?.collection||'',f=seed?.category||'',m=seed?.base||'',ref=seed?.reference||'',body='',search='',limit=48;
-  const opts=(items,which,label,cover)=>items.slice(0,limit).map(item=>{const p=cover?.(item);const img=photo(p);return '<button type="button" data-' + which+'="'+esc(item)+'">'+(img?'<img src="'+esc(img)+'" alt="" hidden loading="lazy">':'')+esc(label?.(item)||item)+'</button>';}).join('');
-  function render(){
-   let items,which,label,cover;
-   const current=models.get([c,f,m].join('|'))||[];
-   if(!c){items=[...coll.keys()];which='collection';cover=x=>coll.get(x).find(photo);}
-   else if(!f){items=[...(families.get(c)||[])];which='family';cover=x=>coll.get(c).find(p=>p.category===x&&photo(p));}
-   else if(!m){items=[...new Set(coll.get(c).filter(p=>p.category===f).map(p=>p.base))];which='model';cover=x=>models.get([c,f,x].join('|'))?.[0];label=x=>x+' · '+(cover(x)?.designation||'');}
-   else {items=current.map(p=>p.reference);which='finish';label=x=>{const p=refs.get(x);return (p.finish||'Finition non renseignée')+' · '+x+' · '+(valid(p)?money(p.price)+' HT':'Tarif à confirmer');};}
-   const selection=ref?configuration(rows,ref,body):null;
-   const filtered=items.filter(x=>norm(label?.(x)||x).includes(norm(search)));
-   dialog.innerHTML='<header class="ritmonio-head">'+(c?'<button type="button" data-back>← Retour</button>':'')+'<h2>Configurer Ritmonio</h2><button type="button" data-close>Fermer</button></header><p>'+esc([c,f,m].filter(Boolean).join(' / ')||'Collections')+'</p><label>Rechercher <input type="search" data-search value="'+esc(search)+'"></label><div class="ritmonio-grid">'+opts(filtered,which,label,cover)+'</div>'+(filtered.length>limit?'<button type="button" data-more>Afficher plus</button>':'')+(selection?'<section><h3>'+esc(ref)+'</h3>'+((selection.bodies||[]).length>1?'<label>Corps obligatoire <select data-body><option value="">Choisir</option>'+selection.bodies.map(p=>'<option '+(p.reference===body?'selected':'')+'>'+esc(p.reference)+'</option>').join('')+'</select></label>':'')+(selection.error?'<p>'+esc(selection.error)+'</p>':(selection.body?'<p>Corps obligatoire : '+esc(selection.body.reference)+' · '+money(selection.body.price)+' HT</p>':'')+'<p>Total : '+money(selection.total)+' HT</p>')+'<button type="button" class="ritmonio-add" data-add '+(selection.error?'disabled':'')+'>Ajouter au projet</button></section>':'');
+   const style=document.createElement('style');style.id='ritmonio-style';style.textContent=`
+   .ritmonio-dialog{box-sizing:border-box;width:min(1180px,96vw);max-height:92dvh;border:0;border-radius:20px;padding:20px;color:#221f1c;background:#faf8f4;overflow:auto}
+   .ritmonio-dialog::backdrop{background:#19171599}
+   .ritmonio-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+   .ritmonio-head h2,.ritmonio-content h3{margin:0}
+   .ritmonio-layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:20px;align-items:start}
+   .ritmonio-rail{min-width:0;border-right:1px solid #ded7ca;padding-right:12px}
+   .ritmonio-rail h3{margin:0 0 8px;font-size:1rem}
+   .ritmonio-collections{display:grid;gap:8px;max-height:72dvh;overflow:auto;overscroll-behavior:contain;padding:2px 6px 6px 2px}
+   .ritmonio-dialog button{background:#fff;color:#25211b;border:1px solid #dad5cb;border-radius:10px;padding:9px;min-height:36px;font:inherit;cursor:pointer}
+   .ritmonio-dialog button[aria-pressed=true]{border-color:#61492c;box-shadow:inset 0 0 0 1px #61492c;background:#faf2e4}
+   .ritmonio-dialog button:focus-visible{outline:2px solid #674821;outline-offset:2px}
+   .ritmonio-collections button{text-align:left;padding:6px;display:grid;grid-template-columns:58px minmax(0,1fr);gap:8px;align-items:center;font-size:.81rem;overflow-wrap:anywhere}
+   .ritmonio-media{background:#eee9e0;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;min-width:0;height:112px;border-radius:7px;overflow:hidden;color:#514b43;font-size:.72rem;text-align:center;margin-bottom:6px}
+   .ritmonio-media img{width:100%;height:100%;min-height:0;object-fit:contain;display:block;background:white}
+   .ritmonio-collections .ritmonio-media{height:48px;margin:0}
+   .ritmonio-collections img{object-fit:cover}
+   .ritmonio-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+   .ritmonio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
+   .ritmonio-grid button{text-align:left;overflow-wrap:anywhere}
+   .ritmonio-grid small,.ritmonio-dialog label{display:block;margin-top:5px}
+   .ritmonio-dialog input{box-sizing:border-box;display:block;width:100%;padding:8px;margin:4px 0 0}
+   .ritmonio-dialog .ritmonio-add{background:#282521;color:white;padding:11px 15px}
+   .ritmonio-dialog .ritmonio-add:disabled{opacity:.55;cursor:not-allowed}
+   @media(max-width:680px){.ritmonio-dialog{padding:12px}.ritmonio-layout{grid-template-columns:minmax(0,1fr);gap:12px}.ritmonio-rail{border:0;padding:0}.ritmonio-collections{display:flex;overflow-x:auto;max-height:none}.ritmonio-collections button{display:block;flex:0 0 105px}.ritmonio-collections .ritmonio-media{height:54px;margin-bottom:4px}.ritmonio-grid{grid-template-columns:repeat(auto-fill,minmax(133px,1fr));}.ritmonio-media{height:90px}}
+   `;document.head.append(style);
   }
-  dialog.addEventListener('load',e=>{if(e.target.tagName==='IMG')e.target.hidden=false;},true);
+  let c=coll.has(seed?.collection)?seed.collection:[...coll.keys()][0]||'',f=seed?.category||'',m=seed?.base||'',mCategory=f||'Autres',ref=seed?.reference||'',body='',search='',limit=48,media={};
+  if(!models.has([c,mCategory,m].join('|'))){m='';ref='';}
+  const categories=()=>[...(families.get(c)||[])];
+  const cards=(list,key,selected,markup)=>list.map(item=>'<button type="button" data-'+key+'="'+esc(item)+'" aria-pressed="'+(item===selected)+'">'+markup(item)+'</button>').join('');
+  const picture=(src,compact=false)=>'<span class="ritmonio-media">'+(src?'<img src="'+esc(src)+'" alt="" loading="lazy" decoding="async">':'<span>'+(compact?'—':'Photo non disponible')+'</span>')+'</span>';
+  function render(){
+   const prev=dialog.querySelector('.ritmonio-collections');
+   const scroll=prev?[prev.scrollLeft,prev.scrollTop]:[0,0];
+   const productRows=coll.get(c)||[], modelRows=models.get([c,mCategory,m].join('|'))||[];
+   const selectedModels=new Map();
+   for(const p of productRows){if((!f||(p.category||'Autres')===f)&&!selectedModels.has(p.base))selectedModels.set(p.base,p);}
+   const shown=[...selectedModels].filter(([base,p])=>norm([base,p.designation,p.category].join(' ')).includes(norm(search)));
+   const finishes=[...new Set(modelRows.map(p=>p.reference))];
+   const selection=ref?configuration(rows,ref,body):null;
+   const source=media[c]||{};
+   const collectionCards=cards([...coll.keys()],'collection',c,x=>picture(mediaURL(media[x]?.cover),true)+'<span>'+esc(x)+'</span>');
+   const familyCards=cards(['',...categories()],'family',f,x=>esc(x||'Tous les articles'));
+   const modelURL=base=>mediaURL(source.models?.[base],'products/attachments/');
+   const modelCards=cards(shown.slice(0,limit).map(([base])=>base),'model',m,x=>picture(modelURL(x))+'<b>'+esc(x)+'</b><small>'+esc(selectedModels.get(x)?.designation)+'</small>');
+   const finishCards=cards(finishes,'finish',ref,x=>{const p=refs.get(x);return '<b>'+esc(p.finish||'Finition non renseignée')+'</b><small>'+esc(x)+' · '+(valid(p)?money(p.price)+' HT':'Tarif à confirmer')+'</small>';});
+   dialog.innerHTML='<header class="ritmonio-head"><h2>Configurer Ritmonio</h2><button type="button" data-close>Fermer</button></header>'+
+   '<div class="ritmonio-layout"><aside class="ritmonio-rail" aria-label="Collections Ritmonio"><h3>Collections</h3><div class="ritmonio-collections">'+collectionCards+'</div></aside>'+
+   '<div class="ritmonio-content"><h3>'+esc(c||'Aucune collection disponible')+'</h3>'+
+   (m?'<div class="ritmonio-controls"><button type="button" data-back>← Retour aux articles</button></div><b>'+esc(m)+'</b><p>'+esc(modelRows[0]?.designation)+'</p>'+picture(modelURL(m))+'<small>Visuel du modèle · finition illustrée indicative</small><div class="ritmonio-grid">'+finishCards+'</div>':
+   '<div class="ritmonio-controls" aria-label="Familles de produits">'+familyCards+'</div><label>Rechercher un article <input type="search" data-search value="'+esc(search)+'"></label><div class="ritmonio-grid">'+modelCards+'</div>'+
+   (shown.length>limit?'<button type="button" data-more>Afficher plus</button>':'')+(!shown.length?'<p>Aucun article correspondant.</p>':''))+
+   (selection?'<section><h3>'+esc(ref)+'</h3>'+((selection.bodies||[]).length>1?'<label>Corps obligatoire <select data-body><option value="">Choisir</option>'+selection.bodies.map(p=>'<option '+(p.reference===body?'selected':'')+'>'+esc(p.reference)+'</option>').join('')+'</select></label>':'')+(selection.error?'<p>'+esc(selection.error)+'</p>':(selection.body?'<p>Corps obligatoire : '+esc(selection.body.reference)+' · '+money(selection.body.price)+' HT</p>':'')+'<p>Total : '+money(selection.total)+' HT</p>')+'<button type="button" class="ritmonio-add" data-add '+(selection.error?'disabled':'')+'>Ajouter au projet</button></section>':'')+'</div></div>';
+   const rail=dialog.querySelector('.ritmonio-collections');[rail.scrollLeft,rail.scrollTop]=scroll;
+  }
+  dialog.addEventListener('error',e=>{if(e.target.tagName==='IMG'){const parent=e.target.parentNode;parent.textContent=parent.closest('aside')?'—':'Photo non disponible';}},true);
   dialog.addEventListener('click',e=>{
    const b=e.target.closest('button');if(!b)return;
    const k=b.dataset;
    if('close'in k)return dialog.close();
    if('add'in k){const x=configuration(rows,ref,body);if(!x.error&&onAdd?.(x)!==false)dialog.close();return;}
    if('more'in k){limit+=48;render();return;}
-   if('back'in k){if(ref)ref='';else if(m)m='';else if(f)f='';else c='';body='';}
-   if(k.collection)c=k.collection;if(k.family)f=k.family;if(k.model)m=k.model;if(k.finish){ref=k.finish;body='';}
-   search='';limit=48;render();
+   if('back'in k){m=ref=body='';}
+   if('collection'in k){if(c!==k.collection){c=k.collection;f=m=ref=body=search='';limit=48;}}
+   if('family'in k){f=k.family;m=ref=body=search='';limit=48;}
+   if(k.model){m=k.model;mCategory=coll.get(c).find(p=>p.base===m&&(!f||(p.category||'Autres')===f))?.category||'Autres';ref=body='';}
+   if(k.finish){ref=k.finish;body='';}
+   render();
+   const key=Object.keys(k)[0];
+   if(['collection','family','finish'].includes(key))[...dialog.querySelectorAll('button[data-'+key+']')].find(x=>x.dataset[key]===k[key])?.focus({preventScroll:true});
   });
   dialog.addEventListener('change',e=>{if(e.target.hasAttribute('data-body')){body=e.target.value;render();}});
   dialog.addEventListener('input',e=>{if(e.target.hasAttribute('data-search')){search=e.target.value;limit=48;render();const i=dialog.querySelector('[data-search]');i.focus();i.setSelectionRange(search.length,search.length);}});
   dialog.addEventListener('close',()=>dialog.remove(),{once:true});
-  document.body.append(dialog);render();dialog.showModal();return dialog;
+  document.body.append(dialog);render();dialog.showModal();loadMedia().then(value=>{if(!dialog.open)return;media=value||{};if(!dialog.contains(document.activeElement)||document.activeElement?.hasAttribute('data-close'))render();else {const focus=document.activeElement, key=Object.keys(focus.dataset)[0], value=key&&focus.dataset[key];render();if(key)[...dialog.querySelectorAll('[data-'+key+']')].find(x=>x.dataset[key]===value)?.focus({preventScroll:true});}});return dialog;
  }
  const api={open,configuration};
  if(typeof module==='object')module.exports=api;if(root)root.HydroRitmonioConfigurator=api;
