@@ -2515,6 +2515,13 @@ function manufacturerGridPage(maker,search,results,count){
 let catalogGuidedFilters=null, guidedRequest=null, guidedSource="local", guidedKind="tap", guidedPreferences={}, guidedTiles=null;
 let guidedTileEvidence, guidedBathRows=[], guidedBathPartial=false;
 const bathGuided=window.HydroCatalogGuidedBath;
+let guidedSanycces;
+function guidedSanyccesIndex(){
+ return guidedSanycces??=fetch("/sanycces-catalogue.json").then(response=>{
+   if(!response.ok)throw Error("Sanycces indisponible");
+   return response.json();
+ }).then(data=>window.SanyccesConfigurator.indexModels(data.models)).catch(error=>{guidedSanycces=null;throw error;});
+}
 function tileEvidence(){
  return guidedTileEvidence||=(async()=>{
   const read=async file=>{try{const r=await fetch("/"+file);return r.ok?await r.json():{};}catch{return {};}};
@@ -2532,7 +2539,7 @@ function paintCatalogGuided(rows){
  const status=$("#catalogGuidedStatus");
  status.textContent=!catalogReady?"Chargement des catalogues…":rows.length
    ? (guidedSource==="groq"?"Critères interprétés avec Groq":"Recherche locale")+" · résultats issus du catalogue."
-   : (guidedSource==="groq"?"Critères interprétés avec Groq":"Recherche locale")+" · aucune référence ne correspond à tous les critères.";
+   : (guidedSource==="groq"?"Critères interprétés avec Groq":"Recherche locale")+" · aucun résultat exact.";
  if(guidedKind==="tile"&&rows.length&&(guidedPreferences.preferredTone||guidedPreferences.preferredVein))status.textContent+=" · Teinte et veinage à confirmer sur le visuel."
  for(const [k,id] of [["style","Style"],["tone","Tone"],["surface","Surface"]]){
    const select=$("#catalogGuided"+id), values=catalogGuidedFilters[k]||[];
@@ -2591,7 +2598,7 @@ function renderCatalog(){
     rows=guidedLastRows;
    }else rows=[...merged.values()];
    paintCatalogGuided(rows);
-   if(count)count.textContent=`${rows.length} résultat${rows.length>1?"s":""}${!catalogGuidedFilters&&serverSearchRows.length?" · multi-sources":""}`;
+   if(count)count.textContent=catalogGuidedFilters&&catalogReady&&!rows.length?"Aucun résultat exact":`${rows.length} résultat${rows.length>1?"s":""}${!catalogGuidedFilters&&serverSearchRows.length?" · multi-sources":""}`;
    const room=roomById($("#targetRoom")?.value)||state.rooms[0];
    const sbordoniActive=/^Sbordoni$/i.test(fs.manufacturer) || (!fs.manufacturer && /^sbordoni\b/i.test(String(q).trim()));
    const hidroboxActive=/^Hidrobox$/i.test(fs.manufacturer)||(!fs.manufacturer&&/^hidrobox\b/i.test(String(q).trim()));
@@ -2676,10 +2683,10 @@ function renderCatalog(){
      '<p>Famille → modèle → dimensions → pieds → couleur RAL ou matière → vidage. Photos et plans techniques officiels.</p></div>'+
      '<button class="btn primary recor-explorer-open" type="button">Explorer les collections Recor</button></section>':'';
    results.innerHTML=sanyccesLauncher+clouLauncher+samoLauncher+carrodrainLauncher+fioraneseLauncher+wowLauncher+marazziLauncher+florimLauncher+zero42Launcher+ritmonioLauncher+treemmeLauncher+recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+alpiLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||(sanyccesActive?"":`<div class="empty">Aucun résultat.</div>`));
-   const scopedGuidedCards=visibleRows.filter(p=>p.guidedScopedMaker==="Ceramica Cielo");
+   const scopedGuidedCards=visibleRows.filter(p=>p.guidedScopedMaker);
    if(scopedGuidedCards.length){
     if(!productCards)results.querySelector(":scope > .empty")?.remove();
-    appendManufacturerCards(results,"Ceramica Cielo",scopedGuidedCards,room,cloud.currentProjectId,cloud.token,{exactColorOnly:!!catalogGuidedFilters?.bathColor?.length});
+    for(const row of scopedGuidedCards)appendManufacturerCards(results,row.guidedScopedMaker,[row],room,cloud.currentProjectId,cloud.token,{exactColorOnly:!!catalogGuidedFilters?.bathColor?.length});
    }
    results.querySelector(".sanycces-open")?.addEventListener("click",()=>{
      const room=roomById($("#targetRoom")?.value)||state.rooms[0];
@@ -7475,12 +7482,33 @@ if(guidedAPI){
    let bath=tile?null:bathGuided?.parse(query);
    let parsed=tile?(tile.valid?tile:{valid:false,unsupported:true}):bath||guidedAPI.parse(query), source="local";
    let scopedBath=[],partialBath=false;
-   if(bath?.valid&&window.HydroCieloConfigurator?.browseCatalogue){
+   if(bath?.valid){
      const request=new AbortController();guidedRequest=request;
      $("#catalogGuidedStatus").textContent="Vérification des références du catalogue…";
      try{
-       const p=await window.HydroCieloConfigurator.browseCatalogue({guidedMatch:row=>bathGuided.matches({...row,manufacturer:"Ceramica Cielo"},bath.filters)});
-       scopedBath=p.rows.map(row=>({...row,manufacturer:"Ceramica Cielo",guidedScopedMaker:"Ceramica Cielo"}));
+       const family=bath.filters.bathFamily[0];
+       const add=(maker,rows)=>{for(const row of rows)scopedBath.push({...row,manufacturer:maker,guidedScopedMaker:maker});};
+       if(family==="Sèche-serviettes"){
+         if(cloud.token&&window.HydroIrsap){
+           const session=cloud.token;
+           for(let page=0;;page++){
+             const params=new URLSearchParams({category:"Sèche-serviettes",page});
+             const data=await apiFetch("/api/irsap-catalogue/browse?"+params,{cache:"no-store",signal:request.signal});
+             if(session!==cloud.token||guidedRequest!==request)return;
+             add("IRSAP",data.rows.filter(row=>bathGuided.matches({...row,manufacturer:"IRSAP",designation:row.category,finish:row.finish?.label||row.finish},bath.filters)));
+             if(!data.rows.length||(page+1)*data.limit>=data.total)break;
+           }
+         }else partialBath=true;
+       }else{
+         const jobs=[async()=>{
+           const p=await window.HydroCieloConfigurator.browseCatalogue({guidedMatch:row=>bathGuided.matches({...row,manufacturer:"Ceramica Cielo"},bath.filters)});
+           add("Ceramica Cielo",p.rows);
+         },async()=>{
+           const index=await guidedSanyccesIndex();
+           for(const {refs} of index)add("Sanycces",refs.filter(row=>bathGuided.matches(row,bath.filters)));
+         }];
+         partialBath=(await Promise.allSettled(jobs.map(job=>job()))).some(x=>x.status==="rejected");
+       }
      }catch{partialBath=true;}
      if(guidedRequest!==request)return;
      guidedRequest=null;
