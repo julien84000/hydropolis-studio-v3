@@ -143,3 +143,16 @@ test('une marque demandée filtre les coloris des six catalogues réels',()=>{
  assert.deepEqual(greens.tileR,['R10']);
  assert.equal(rows.filter(p=>api.matches(p,greens,{grades,manifests})).length,0);
 });
+
+test('une dimension exprimée seule filtre un côté, sans inventer un format carré',()=>{
+ const parsed=api.parse('carrelage marbre bleu 120 cm');
+ assert.deepEqual(parsed,{valid:true,filters:{family:['Carrelage'],tileSide:['120 cm'],tileEffect:['marbre'],tileTone:['Bleu']},preferredTone:'bleu',preferredVein:false});
+ assert.deepEqual(api.parse('carrelage marbre bleu côté 1,20 m').filters,parsed.filters);
+ assert.equal(api.parse('carrelage marbre bleu 120 cm ou 60 cm').valid,false);
+ assert.equal(api.parse('carrelage marbre bleu 120 × 120 cm').filters.tileSide,undefined);
+ const p={manufacturer:'Marazzi',reference:'TEMOIN-BLEU',category:'Carrelage',collection:'Marbre-test',variantName:'Blu',format:'60 × 120 cm'};
+ const opts={manifests:{Marazzi:{collections:[{brand:'Marazzi',label:'Marbre-test',effects:['marbre']}]}}};
+ assert.ok(api.matches(p,parsed.filters,opts));
+ assert.ok(api.matches({...p,format:'120 × 278 cm'},parsed.filters,opts));
+ for(const bad of [{format:'60 × 60 cm'},{format:'1200 × 1200 cm'},{variantName:'Bianco'},{collection:'Autre'},{category:'Robinetterie'}])assert.ok(!api.matches({...p,...bad},parsed.filters,opts),JSON.stringify(bad));
+});
