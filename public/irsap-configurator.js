@@ -153,10 +153,25 @@ function open({groups,loadRows,swatches={},onAdd}){
   const mine=++request;main.replaceChildren();status.textContent='';
   for(const [id,p] of Object.entries(pills))p.setAttribute('aria-pressed',String(kind===id));
   if(!selected){
-   main.append(options('Mode de chauffage',[['','Choisir…'],...modeOrder.filter(mode=>browseGroups(groups,kind,mode).length).map(mode=>[mode,mode==='ventile'?'Ventilé · gamme dédiée':energies[mode]])],energy,v=>{energy=v;section='';reset();render();}));
+   const modes=el('div','','irsap-mode-grid');modes.setAttribute('role','group');modes.setAttribute('aria-label','Mode de chauffage');
+   const iconPaths={
+    'eau-chaude':'M12 2.5C9.4 6.1 5 10 5 14a7 7 0 0 0 14 0c0-4-4.4-7.9-7-11.5Z',
+    electrique:'M13.5 2 5 13h6l-.5 9L19 10h-6l.5-8Z',
+    mixte:'M8 3C6 6 3.5 9 3.5 12a4.5 4.5 0 0 0 9 0C12.5 9 10 6 8 3ZM18 4l-3.5 8H19l-2 8 5-10h-4l1-6',
+    ventile:'M12 12a1.2 1.2 0 1 0 0 .1M12 9c-5-7 6-7 3 0l-2 2m2 2c8-1 3 8-2 4l-1-3m-2 0c-3 7-9-1-3-3l3 1'
+   };
+   for(const mode of modeOrder.filter(m=>browseGroups(groups,kind,m).length)){
+    const btn=el('button','','irsap-mode-card');btn.type='button';btn.dataset.mode=mode;btn.setAttribute('aria-pressed',String(energy===mode));
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+    const stroke=document.createElementNS('http://www.w3.org/2000/svg','path');stroke.setAttribute('d',iconPaths[mode]);svg.append(stroke);
+    btn.append(svg,el('span',mode==='ventile'?'Ventilé · gamme dédiée':energies[mode]));
+    btn.onclick=()=>{energy=mode;section='';reset();render();main.querySelector('.irsap-mode-card[aria-pressed=true]')?.focus();};modes.append(btn);
+   }
+   main.append(modes);
    main.append(link(sources[kind],'Voir la gamme officielle'));
    if(!energy){status.textContent='Choisissez d’abord le mode de chauffage.';return;}
-   const back=el('button','← Retour aux modes de chauffage','studio-conf-back');back.type='button';back.onclick=()=>{energy='';section='';reset();render();main.querySelector('select')?.focus();};main.prepend(back);
+   const back=el('button','← Retour aux modes de chauffage','studio-conf-back');back.type='button';back.onclick=()=>{energy='';section='';reset();render();main.querySelector('.irsap-mode-card')?.focus();};main.prepend(back);
    for(const lane of browseSections(groups,kind,energy)){
     const row=el('section','','irsap-range-section');
     if(lane.label)row.append(el('h3',lane.label));
@@ -187,7 +202,39 @@ function open({groups,loadRows,swatches={},onAdd}){
   const placeholder=[['','Choisir…']];
   const tracked=scoped.map(r=>configurationOption(r,section));
   const named=tracked.filter(Boolean),variations=[...new Set(named.map(x=>x.value))];
-  if(named.length===tracked.length&&variations.length>1&&named.every(x=>x.label===named[0].label)){
+  const separate= named.length===tracked.length&&variations.length>1&&named.every(x=>x.label===named[0].label);
+  if(!size||!power){
+   const models=new Map();
+   for(const r of scoped){
+    const option=separate?configurationOption(r,section):null;
+    if(configuration&&option?.value!==configuration)continue;
+    const key=JSON.stringify([option?.value||'',dimKey(r),powerKey(r)]);
+    const old=models.get(key);
+    if(!old||(!official(old.r.photo,'image')&&official(r.photo,'image')))models.set(key,{r,option});
+   }
+   const gallery=el('section','','irsap-format-gallery');
+   gallery.setAttribute('aria-label','Formats et puissances disponibles');
+   gallery.append(el('h4','Formats et puissances disponibles'));
+   const grid=el('div','','irsap-format-grid');
+   const sorted=[...models.values()].sort((a,b)=>(a.r.heightMm||Infinity)-(b.r.heightMm||Infinity)||(a.r.widthMm||Infinity)-(b.r.widthMm||Infinity)||(a.r.powerW||Infinity)-(b.r.powerW||Infinity));
+   for(const {r,option} of sorted){
+    const card=el('button','','irsap-format-card');card.type='button';
+    const u=official(r.photo,'image');
+    const empty=()=>el('span','Photo indisponible','irsap-format-no-photo');
+    if(u){
+     const im=el('img');im.src=u;im.alt='';im.loading='lazy';
+     im.addEventListener('error',()=>im.replaceWith(empty()),{once:true});card.append(im);
+    }else if(section!=='horizontal'&&official(selected.cover?.byEnergy?.[energy]?.image||selected.cover?.image,'image'))photo(card,selected);
+    else card.append(empty());
+    card.append(el('strong',selected.name),el('span',r.designation),el('span',dimensionLabel(r)),el('strong',powerLabel(r)));
+    if(option)card.append(el('span',option.label+' : '+option.value));
+    if(u||card.querySelector('img'))card.append(el('small','Photo de gamme ou de finition indicative'));
+    card.onclick=async()=>{if(option)configuration=option.value;size=dimKey(r);power=powerKey(r);finish='';reference='';await render();main.querySelector('select[aria-label="Finition"]')?.focus();};
+    grid.append(card);
+   }
+   gallery.append(grid);main.append(gallery);
+  }
+  if(separate){
    controls.append(options(named[0].label,placeholder.concat(variations.map(x=>[x,x])),configuration,v=>{configuration=v;size='';power='';finish='';reference='';render();}));
    if(!configuration){status.textContent='Choisissez '+(named[0].label==='Collecteur'?'le côté du collecteur.':'le raccordement.');return;}
    scoped=scoped.filter(r=>configurationOption(r,section)?.value===configuration);

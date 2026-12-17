@@ -27,12 +27,12 @@ const rows=[
  await p.evaluate(({groups,rows})=>document.querySelector('#open').onclick=()=>HydroIrsap.open({groups,loadRows:g=>rows.filter(r=>r.kind===g.kind&&r.range===g.name),onAdd:async r=>(window.choice=r,true)}),{groups,rows});
  await p.locator('#open').click();
  assert.equal(await p.locator('.irsap-card').count(),0);
- await p.getByLabel('Mode de chauffage').selectOption('electrique');
+ await p.locator('.irsap-mode-card[data-mode="'+'electrique'+'"]').click();
  await p.getByRole('button',{name:'QA',exact:false}).first().click();
  await p.getByLabel('Dimensions').selectOption('1200x500');
- assert.match(await p.getByLabel('Puissance').innerText(),/500 W/);
- assert.doesNotMatch(await p.getByLabel('Puissance').innerText(),/1000 W/);
- await p.getByLabel('Puissance').selectOption('500|W');
+ assert.match(await p.getByLabel('Puissance',{exact:true}).innerText(),/500 W/);
+ assert.doesNotMatch(await p.getByLabel('Puissance',{exact:true}).innerText(),/1000 W/);
+ await p.getByLabel('Puissance',{exact:true}).selectOption('500|W');
  assert.doesNotMatch(await p.getByLabel('Finition',{exact:true}).innerText(),/Noir/);
  await p.getByLabel('Finition',{exact:true}).selectOption('01');
  assert.equal(await p.getByRole('button',{name:/Ajouter/}).count(),0);
@@ -40,9 +40,9 @@ const rows=[
  await p.getByRole('button',{name:'Ajouter QA002 au devis'}).click();
  const saved=await p.evaluate(()=>window.choice);assert.equal(saved.reference,'QA002');assert.equal(saved.saleHT,120);assert.equal(saved.ecoHT,2);
  await p.locator('#irsap-configurator').waitFor({state:'detached'});await p.locator('#open').click();await p.getByRole('button',{name:'Radiateurs',exact:true}).click();
- await p.getByLabel('Mode de chauffage').selectOption('ventile');
+ await p.locator('.irsap-mode-card[data-mode="'+'ventile'+'"]').click();
  await p.getByRole('button',{name:'QA Ventilé',exact:false}).first().click();await p.getByLabel('Dimensions').selectOption('1200x500');
- assert.match(await p.getByLabel('Puissance').innerText(),/ΔT 50 °C/);await p.close();
+ assert.match(await p.getByLabel('Puissance',{exact:true}).innerText(),/ΔT 50 °C/);await p.close();
  }
  }finally{await browser.close();}
  console.log('IRSAP : chauffage → gamme → H × l → W selon régime → finition → référence exacte, desktop et mobile.');

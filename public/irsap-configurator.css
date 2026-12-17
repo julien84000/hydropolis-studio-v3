@@ -24,3 +24,15 @@
  #irsap-configurator .irsap-gallery{grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr))}
  #irsap-configurator .irsap-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+#irsap-configurator .irsap-format-gallery{margin:.85rem 0 1.15rem}
+#irsap-configurator .irsap-format-gallery h4{margin:0 0 .65rem}
+#irsap-configurator .irsap-format-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(155px,100%),1fr));gap:.75rem}
+#irsap-configurator .irsap-format-card{display:flex;flex-direction:column;align-items:flex-start;gap:.32rem;text-align:left;overflow-wrap:anywhere;min-width:0}
+#irsap-configurator .irsap-format-card img,#irsap-configurator .irsap-format-no-photo{display:grid;place-items:center;aspect-ratio:4/3;width:100%;object-fit:contain;background:#eeede7;border-radius:6px}
+#irsap-configurator .irsap-format-card small{color:#535954;font-size:.73rem}
+#irsap-configurator .irsap-format-card:hover{border-color:#46624e}
+@media(min-width:800px){#irsap-configurator:has(.irsap-format-gallery){width:min(980px,94vw)}}
+#irsap-configurator .irsap-mode-grid{display:flex;flex-wrap:wrap;gap:.65rem;margin:.75rem 0}
+#irsap-configurator .irsap-mode-card{display:flex;align-items:center;gap:.55rem;min-height:44px;padding:.65rem .85rem}
+#irsap-configurator .irsap-mode-card svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
