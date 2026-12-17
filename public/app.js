@@ -7495,8 +7495,9 @@ if(guidedAPI){
              const params=new URLSearchParams({category:"Sèche-serviettes",page});
              const data=await apiFetch("/api/irsap-catalogue/browse?"+params,{cache:"no-store",signal:request.signal});
              if(session!==cloud.token||guidedRequest!==request)return;
-             add("IRSAP",data.rows.filter(row=>bathGuided.matches({...row,manufacturer:"IRSAP",designation:row.category,finish:row.finish?.label||row.finish},bath.filters)));
+             add("IRSAP",data.rows.filter(row=>row.category==="Sèche-serviettes"&&bathGuided.matches({...row,manufacturer:"IRSAP",designation:row.category,finish:row.finish?.label||row.finish},bath.filters)));
              if(!data.rows.length||(page+1)*data.limit>=data.total)break;
+             if(!(data.limit>0)||data.page!==page)throw Error("Pagination IRSAP incomplète");
            }
          }else partialBath=true;
        }else{
@@ -7543,6 +7544,12 @@ if(guidedAPI){
    }
    if(!parsed.valid){
      leaveCatalogGuided();renderCatalog();
+     if(bath?.unverified){
+       $("#results").innerHTML='<div class="empty">Aucun résultat exact. Critère non vérifiable dans le catalogue.</div>';
+       $("#resultCount").textContent="Aucun résultat exact";
+       $("#catalogGuidedStatus").textContent="Critère non vérifiable. Consulte la fiche fabricant.";
+       return;
+     }
      $("#results").innerHTML='<div class="empty">Recherche à préciser. Aucun produit n’a été sélectionné.</div>';
      $("#resultCount").textContent="Recherche à préciser";
      $("#catalogGuidedStatus").textContent=parsed.unsupported?"Un critère ne peut pas être vérifié ici. Vérifie les dimensions, les sorties et les options dans le configurateur.":"Pour l’instant, décris une robinetterie : par exemple « robinet lavabo noir mat ».";
