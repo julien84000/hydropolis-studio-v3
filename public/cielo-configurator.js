@@ -158,11 +158,11 @@
      continue;
     }
     const officialImage=publicCardVisual(asset), config=id;
-    const drawerBase=id===26&&key==='i catini'&&rows.find(p=>p.id==='139'&&p.catinoDrawerReady===true);
-    if(drawerBase){
-     variants.push({...drawerBase,id:'official-26',studioProductId:'139',catinoOfficialId:26,officialConfigId:26,officialImage,
-      label:'Meuble vasque Catino Ovale avec tiroir',collectionIds:[...new Set([...drawerBase.collectionIds,...collectionIds])],
-      typeIds:[...new Set([...typeIds,...drawerBase.typeIds])],tariffs:[]});
+    const ovaleBase=key==='i catini'&&rows.find(p=>p.id==='139'&&p.catinoOvaleReady?.includes(id));
+    if(ovaleBase){
+     variants.push({...catinoOvaleCard(ovaleBase,id),officialImage,
+      collectionIds:[...new Set([...ovaleBase.collectionIds,...collectionIds])],
+      typeIds:[...new Set([...typeIds,...ovaleBase.typeIds])],tariffs:[]});
      continue;
     }
     if(match)variants.push({...match,id:'official-'+id,studioProductId:match.id,collectionIds,
@@ -521,8 +521,10 @@
    p.catinoOfficialId=data.m.officialId;p.label='Meuble vasque Catino '+data.m.name+' avec tablette';
    p.docs=[...new Set([...p.docs,catinoSheet(data.m),catinoInstall])];
    if(p.id==='139'){
-    const drawer=catinoTariffs({...p,id:'official-26',studioProductId:'139',catinoOfficialId:26,officialConfigId:26},book);
-    p.catinoDrawerReady=!!drawer&&[drawer.bowls,drawer.frames,drawer.shelves].every(x=>x.length>0);
+    p.catinoOvaleReady=[26,27,28].filter(id=>{
+     const variant=catinoTariffs(catinoOvaleCard(p,id),book);
+     return !!variant&&[variant.bowls,variant.frames,variant.shelves].every(x=>x.length>0);
+    });
    }
   }
   const roundItaca=api.rows.find(p=>p.id==='345'&&p.refs.includes('ITFREEP')&&p.refs.includes('ITFREEC'));
@@ -1052,9 +1054,20 @@
   '139':{name:'Ovale',officialId:25,bowl:'CALAO',frame:'CASTO',shelf:'CAPIO',marble:'CAPIOM',prices:[774,988,1103,1463,1181,244,315,833],
    pdf:'CASTO-CAPIO-CAPIOM-CALAOF-CACOL-CACOE-CALAO',excluded:['AV','AN','CM','CN','FU','TP']}
  });
- // n°33 pp.270,294–295: only the no-hole Ovale with drawer; the sheet
- // identifies other assemblies separately. RO and RG are not corroborated.
- const catinoDrawerModel=Object.freeze({...catinoModels['139'],officialId:26,drawer:true});
+ // n°33 pp.269–271,294–295: the monotrou CALAOF is delivered with one
+ // hole, prepared for three. CALAO remains exclusive to the no-hole cards.
+ const catinoOvaleVariants=Object.freeze({
+  26:Object.freeze({...catinoModels['139'],officialId:26,drawer:true}),
+  27:Object.freeze({...catinoModels['139'],officialId:27,bowl:'CALAOF',drilled:true}),
+  28:Object.freeze({...catinoModels['139'],officialId:28,bowl:'CALAOF',drilled:true,drawer:true})
+ });
+ function catinoOvaleCard(p,id){
+  const m=catinoOvaleVariants[id];
+  return {...p,id:'official-'+id,studioProductId:'139',catinoOfficialId:id,officialConfigId:id,
+   label:'Meuble vasque Catino Ovale '+(m.drilled?'monotrou ':'')+'avec '+(m.drawer?'tiroir':'tablette')};
+ }
+ const catinoHoles=m=>m.drilled?'monotrou, prédisposé à trois':'sans trou';
+ // RO and RG are not corroborated by the finish chart and exact workbook labels.
  const catinoDrawerLacquer=['TL','AG','AN','AV','BA','BR','CM','PM','MU'];
  const catinoDrawerWood=Object.freeze({RN:'ROVERE NATURALE',RT:'ROVERE TINTO NOCE',RS:'ROVERE SBIANCATO',EU:'EUCALIPTO'});
  const catinoInstall='https://img.ceramicacielo.it/prodotti-pdf/TM1_istr_i%20catini.pdf';
@@ -1062,9 +1075,10 @@
  const catinoFinishes=Object.freeze({'':'GLOSS WHITE',TL:'TALCO',AG:'AGAVE',AN:'ARENARIA',AV:'AVENA',BA:'BASALTO',BR:'BRINA',CA:'CACAO',CN:'CANAPA',CM:'CEMENTO',CP:'CIPRIA',FN:'FANGO',LV:'LAVAGNA',LN:'LINO',MU:'MUSCHIO',PL:'POLVERE',PM:'POMICE',OL:'OLTREMARE',SM:'SMERALDO',AL:'ALGA',CO:'CORALLO',NI:'NINFEA',AM:'ANEMONE',FU:'FUMO',TP:'TALPA',NM:'MATT BLACK',BZ:'BRUSHED BRONZE',MN:'NERO MARQUINA',AZ:'AZUL NOCHE'});
  const authorizedCatino=new WeakSet();
  function catinoModel(p,b){
-  const drawer=p?.id==='official-26'&&p.studioProductId==='139'&&p.catinoOfficialId===26&&p.officialConfigId===26;
-  const m=drawer?catinoDrawerModel:p&&Object.hasOwn(catinoModels,p.id)?catinoModels[p.id]:null;
-  return m&&pid(p.url)===(drawer?'139':p.id)&&p.typeIds?.includes(15)&&p.collectionIds?.includes('1')&&b?.edition==='2025 / n°33'&&b.currency==='EUR'&&Array.isArray(b.rows)?m:null;
+  const id=p?.officialConfigId;
+  const variant=Number.isSafeInteger(id)&&Object.hasOwn(catinoOvaleVariants,id)&&p.id==='official-'+id&&p.studioProductId==='139'&&p.catinoOfficialId===id;
+  const m=variant?catinoOvaleVariants[id]:p&&Object.hasOwn(catinoModels,p.id)?catinoModels[p.id]:null;
+  return m&&pid(p.url)===(variant?'139':p.id)&&p.typeIds?.includes(15)&&p.collectionIds?.includes('1')&&b?.edition==='2025 / n°33'&&b.currency==='EUR'&&Array.isArray(b.rows)?m:null;
  }
  function catinoTariffs(p,b){
   const m=catinoModel(p,b);if(!m)return null;
@@ -1086,7 +1100,7 @@
   const data=catinoTariffs(p,b);if(!data)return null;
   const {m,bowls,frames,shelves}=data,rows=[bowls.find(r=>plinioRef(r)===bowl),frames.find(r=>plinioRef(r)===frame),shelves.find(r=>plinioRef(r)===shelf)];
   if(rows.some(r=>!r||!(verifiedAddRefs===true||Array.isArray(verifiedAddRefs)&&verifiedAddRefs.includes(clean(r.reference)+'|i catini'))))return null;
-  const titles=['Vasque Catino '+m.name+' sans trou · mobilier seul, hors fixation au sol, pose et raccordement'+(m.drawer?' ; siphon compatible tiroir non compris':''),
+  const titles=['Vasque Catino '+m.name+' '+catinoHoles(m)+' · mobilier seul, hors fixation au sol, pose et raccordement'+(m.drawer?' ; siphon compatible tiroir non compris':''),
    'Piètement en acier Catino '+m.name,m.drawer?'Tiroir Catino Ovale'+(rows[2].reference==='CACOL'?' laqué':' en bois'):
    'Tablette Catino '+m.name+(rows[2].reference===m.marble?' en marbre':' en céramique')];
   const items=rows.map((r,i)=>Object.freeze({manufacturer:'Ceramica Cielo',reference:plinioRef(r),collection:'I Catini',
@@ -1098,7 +1112,8 @@
  function renderCatinoAssembly(body,product,book,opts,close){
   const data=catinoTariffs(product,book);if(!data)return;
   const {m,bowls,frames,shelves}=data,p=el('section','','cielo-pedestal cielo-plinio-assembly');body.append(p);
-  p.append(el('h4','Configurer Catino '+m.name+' sans trou, avec '+(m.drawer?'tiroir':'tablette')));
+  p.append(el('h4','Configurer Catino '+m.name+' '+catinoHoles(m)+', avec '+(m.drawer?'tiroir':'tablette')));
+  if(m.drilled)p.append(el('p','Livré avec un trou de robinetterie, prédisposé à trois. Aucun perçage supplémentaire ni trop-plein compris.','cielo-finish-note'));
   const field=(title,rows,kind=()=>null)=>{
    const label=el('label',title+' '),select=el('select');select.setAttribute('aria-label',title);
    select.add(new Option('Choisir…',''));

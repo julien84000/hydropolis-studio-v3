@@ -7,10 +7,10 @@ const manifest=json('cielo-official-configurator-catalogue'),browse=C.browseMode
 const model=id=>browse.rows.find(p=>p.officialConfigId===id),opts={onAdd(){},priceBasis:'HT',verifiedAddRefs:true};
 const select=(id,bowl,frame,shelf,o=opts,book=b)=>C.catinoSelection(model(id),book,{bowl,frame,shelf},o);
 const lines=p=>[p,...p.cieloComponents].map(r=>[r.reference,r.price]);
-test('Only official Catino #26 gains a separate drawer assembly; #25 and #28 stay intact',()=>{
+test('Official Catino #26 retains its own no-hole drawer assembly',()=>{
  for(const id of [24,25,26,27,28])assert.equal(browse.rows.filter(p=>p.officialConfigId===id).length,1,id);
  assert.equal(model(26).id,'official-26');assert.equal(model(26).studioProductId,'139');
- assert.equal(model(25).id,'139');assert.equal(model(28).catinoOfficialId,undefined);
+ assert.equal(model(25).id,'139');assert.equal(model(28).id,'official-28');
  assert.equal(browse.officialCount,manifest.collections.flatMap(c=>c[3]).length);
  const d=C.catinoTariffs(model(26),b);
  assert.deepEqual([d.bowls.length,d.frames.length,d.shelves.filter(r=>r.reference==='CACOL').length,d.shelves.filter(r=>r.reference==='CACOE').length],[25,11,17,4]);

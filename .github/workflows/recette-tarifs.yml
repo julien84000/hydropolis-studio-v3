@@ -34,6 +34,8 @@ jobs:
       - run: node tests/cielo-catino-browser.cjs
       - run: node --test tests/cielo-catino-drawer.cjs
       - run: node tests/cielo-catino-drawer-browser.cjs
+      - run: node --test tests/cielo-catino-mono.cjs
+      - run: node tests/cielo-catino-mono-browser.cjs
       - run: node --test tests/cielo-bidets-exacts.cjs
       - run: node tests/cielo-bidets-browser.cjs
       - run: node tests/cielo-verified-official-simple-models.cjs
