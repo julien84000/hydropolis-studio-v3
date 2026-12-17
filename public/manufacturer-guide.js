@@ -223,7 +223,7 @@ function finishTiles(brand,variants,active,base,media){
   }).join('')+'</div>';
 }
 function isSupported(brand){return BRANDS.includes(brand)}
-function open(brand,rows,roomId,onAdd){
+function open(brand,rows,roomId,onAdd,options={}){
  if(!isSupported(brand))return;
  if(brand==='Gessi')return root.HydroGessiAreaPro?.open?.(rows,roomId,onAdd);
  const source=Array.isArray(rows)?rows.filter(p=>p?.manufacturer===brand):[];
@@ -348,13 +348,16 @@ function open(brand,rows,roomId,onAdd){
     }else onAdd(selected);
     close()}catch(err){alert('Impossible d’ajouter la référence : '+(err?.message||String(err)))}};
  }
- function close(){overlay?.remove();root.removeEventListener('keydown',keyListener);}
+ function dispose(){overlay?.remove();root.removeEventListener('keydown',keyListener);}
+ function close(){dispose();options.onClose?.();}
  function keyListener(e){if(e.key==='Escape')close();}
  overlay=document.createElement('div');
  overlay.className='mg-overlay';overlay.id='manufacturerGuidedSelector';
- overlay.innerHTML='<div class="mg-dialog" role="dialog" aria-modal="true" aria-label="Configurateur '+esc(brand)+'"><div class="mg-header"><span class="mg-brand">'+esc(brand)+'</span><button class="mg-close" type="button" aria-label="Fermer">×</button></div><div class="mg-content"></div></div>';
+ overlay.innerHTML='<div class="mg-dialog" role="dialog" aria-modal="true" aria-label="Configurateur '+esc(brand)+'"><div class="mg-header"><span class="mg-brand">'+esc(brand)+'</span>'+(options.onBack?'<button class="btn ghost lf-family-back" type="button">← Toutes les familles</button>':'')+'<button class="mg-close" type="button" aria-label="Fermer">×</button></div><div class="mg-content"></div></div>';
  document.body.appendChild(overlay);
  overlay.querySelector('.mg-close').onclick=close;
+ const familiesBack=overlay.querySelector('.lf-family-back');
+ if(familiesBack){familiesBack.onclick=()=>{dispose();options.onBack();};familiesBack.focus();}
  overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
  root.addEventListener('keydown',keyListener);
  render();
@@ -363,5 +366,5 @@ function open(brand,rows,roomId,onAdd){
   if(brand==='Lefroy Brooks'){const name=collection?.name;groups=groupProducts(lefroyGuideRows(source,media),brand);collection=name?groups.find(g=>g.name===name)||collection:null;}render()});
  return state;
 }
-root.HydroManufacturerGuide={isSupported,open,displayCollection,modelBase,groupProducts,groupModels,findCollectionVisual,findModelVisual,finishTiles,getMedia,lefroyGuideRows};
+root.HydroManufacturerGuide={isSupported,open,openLefroyFamily:(rows,roomId,onAdd,options)=>open('Lefroy Brooks',rows,roomId,onAdd,options),displayCollection,modelBase,groupProducts,groupModels,findCollectionVisual,findModelVisual,finishTiles,getMedia,lefroyGuideRows};
 })(window);

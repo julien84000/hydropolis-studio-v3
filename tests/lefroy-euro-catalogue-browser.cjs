@@ -30,7 +30,26 @@ let browser,log='';server.stderr.on('data',d=>log+=d);server.stdout.on('data',d=
   await page.goto(base,{waitUntil:'domcontentloaded'});
   await page.locator('#manufacturerFilter option[value="Lefroy Brooks"]').waitFor({state:'attached',timeout:45000});
   await page.evaluate(()=>{showView('catalog');document.querySelector('#manufacturerFilter').value='Lefroy Brooks';document.querySelector('#manufacturerFilter').dispatchEvent(new Event('change'));});
-  await page.locator('#results .manufacturer-guide-open').click();
+  const launcher=page.locator('#results .manufacturer-guide-open');
+  await launcher.click();
+  const chooser=page.locator('dialog.lf-family-dialog');
+  assert.deepEqual(await chooser.locator('button[data-lf-family] strong').allTextContents(),['Robinetterie','Lavabos','WC','Bidets']);
+  assert.equal(await page.locator('.lf-launcher:visible,.lf-direct-catalog-entry:visible').count(),0,'One visible brand launcher');
+  assert.equal(await chooser.evaluate(el=>el.scrollWidth>el.clientWidth+1),false);
+  for(const kind of ['basin','wc','bidet']){
+   const choice=chooser.locator('[data-lf-family="'+kind+'"]');
+   await choice.click();
+   const guided=page.locator('#lefroyGuidedOverlay');
+   await guided.locator('.lf-kind button.selected[value="'+kind+'"]').waitFor();
+   assert.match(await guided.locator('.lf-total').innerText(),/HT/);
+   await guided.getByRole('button',{name:'← Toutes les familles',exact:true}).click();
+   await chooser.waitFor();
+   assert.equal(await choice.evaluate(el=>el===document.activeElement),true,'Back restores family focus');
+   assert.equal(await guided.count(),0);
+  }
+  await chooser.getByRole('button',{name:/Robinetterie/}).click();
+  await page.locator('#manufacturerGuidedSelector').getByRole('button',{name:'← Toutes les familles',exact:true}).click();
+  await chooser.getByRole('button',{name:/Robinetterie/}).click();
   const modal=page.locator('#manufacturerGuidedSelector');
   const go=(dest,value)=>modal.locator('[data-go="'+dest+'"][data-value="'+value+'"]');
   await go('collection','Components').click();

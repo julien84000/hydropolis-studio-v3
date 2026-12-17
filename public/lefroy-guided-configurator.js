@@ -84,19 +84,20 @@ function pickDefault(set,products){
  return {basin:firstAvailable(set,products),finish:'CP',seat:set.seats?.[0]||'',lever:set.levers?.[0]||'',
    chain:set.chains?.[0]||'',brackets:set.brackets?.[0]||'',waste:'',trap:'',extension:false,mounting:false,rod:''};
 }
-function open(initial,roomId){
+function open(initial,roomId,options={}){
  if(modal)modal.remove();
  const products=rows();
  if(!products.length){alert('Chargement du tarif Lefroy Brooks en cours : réessayez après chargement du catalogue.');return;}
  let euroSpecs={};
- const starting=model.initialSet(initial)||model.BASINS[0];
+ const starting=model.initialSet(initial)||(options.kind&&model.group(options.kind)[0])||model.BASINS[0];
  const state={kind:starting.type,collection:starting.collection,slug:starting.slug,
    choice:pickDefault(starting,products),roomId:roomId||document.querySelector('#targetRoom')?.value||''};
  const el=document.createElement('div');
  el.className='lf-overlay';el.id='lefroyGuidedOverlay';
  el.addEventListener('click',ev=>{if(ev.target===el)close();});
  document.body.appendChild(el);modal=el;
- function close(){el.remove();if(modal===el)modal=null;document.removeEventListener('keydown',escapeKey);}
+ function dispose(){el.remove();if(modal===el)modal=null;document.removeEventListener('keydown',escapeKey);}
+ function close(){dispose();options.onClose?.();}
  function escapeKey(ev){if(ev.key==='Escape')close();}
  document.addEventListener('keydown',escapeKey);
  function current(){return getSet(state.slug);}
@@ -126,10 +127,12 @@ function open(initial,roomId){
      btn.addEventListener('click',()=>{resetSet(btn.dataset.lfSet);render();});
    });
    el.querySelector('.lf-close')?.addEventListener('click',close);
+   el.querySelector('.lf-family-back')?.addEventListener('click',()=>{dispose();options.onBack();});
    el.querySelector('.lf-cancel')?.addEventListener('click',close);
    el.querySelector('.lf-confirm')?.addEventListener('click',commit);
  }
  function render(){
+   const keepBackFocus=el.contains(document.activeElement)&&document.activeElement?.classList.contains('lf-family-back');
    const set=current();if(!set)return;
    const choices=state.choice;
    const currentCollections=[...new Set(model.group(state.kind).map(s=>s.collection))];
@@ -186,7 +189,7 @@ function open(initial,roomId){
      '<strong>'+(p.item?euros(p.item.price)+' HT':'Prix indisponible')+'</strong></div>'
    ).join('');
    el.innerHTML='<section class="lf-modal" role="dialog" aria-modal="true" aria-label="Configurateur Lefroy Brooks">'+
-    '<header class="lf-head"><div><small>HYDROPOLIS STUDIO · LEFROY BROOKS · TARIF EUR 2026</small><h2>Explorer les collections</h2><p>Compositions certifiées par le site fabricant · prix publics HT du tarif Hydropolis.</p></div><button class="lf-close" type="button" aria-label="Fermer">×</button></header>'+
+    '<header class="lf-head"><div><small>HYDROPOLIS STUDIO · LEFROY BROOKS · TARIF EUR 2026</small><h2>Explorer les collections</h2><p>Compositions certifiées par le site fabricant · prix publics HT du tarif Hydropolis.</p></div>'+(options.onBack?'<button class="btn ghost lf-family-back" type="button">← Toutes les familles</button>':'')+'<button class="lf-close" type="button" aria-label="Fermer">×</button></header>'+
     '<nav class="lf-kind" aria-label="Type de sanitaire">'+
     [['basin','Lavabos · 21'],['wc','WC · 9'],['bidet','Bidets · 3']].map(([key,label])=>
       '<button type="button" data-lf="kind" value="'+key+'" class="'+(state.kind===key?'selected':'')+'">'+e(label)+'</button>').join('')+'</nav>'+
@@ -212,6 +215,7 @@ function open(initial,roomId){
      const kind=b.value;state.kind=kind;resetSet(model.group(kind)[0].slug);render();
    }));
    selectChanges();
+   if(keepBackFocus)el.querySelector('.lf-family-back')?.focus();
  }
  async function commit(){
    // Do not persist a configuration before the official image index is ready.
@@ -264,6 +268,8 @@ function open(initial,roomId){
  render();
  loadMedia().then(()=>{if(modal===el&&document.contains(el))render();});
  root.HydroLefroyEuroSpecs?.load().then(refs=>{if(modal===el&&document.contains(el)){euroSpecs=refs;render();}});
+ el.querySelector('.lf-family-back')?.focus();
+ return true;
 }
 function launch(initial,roomId){open(initial||null,roomId);}
 /* Reuse verified manufacturer files to populate missing individual catalogue images.
@@ -324,39 +330,29 @@ function missingCatalogPhotos(){
  }catch{}
  return {catalog:count,project:projects};
 }
-function directCatalogEntry(){
- const host=document.querySelector('#results .manufacturer-guide-launcher');
- if(!host||document.querySelector('#manufacturerFilter')?.value!=='Lefroy Brooks')return;
- const previous=host.querySelector('.manufacturer-guide-open');
- if(previous)previous.textContent='Explorer toute la robinetterie';
- if(host.querySelector('.lf-direct-catalog-entry'))return;
- const block=document.createElement('div');
- block.className='lf-direct-catalog-entry';
- block.innerHTML='<div><strong>Configurateur sanitaire Lefroy Brooks 2026</strong><small>21 lavabos · 9 WC · 3 bidets · accessoires obligatoires, tarifs HT et photos officielles</small></div><button type="button" class="lf-direct-catalog-button">Configurer lavabos, WC et bidets</button>';
- block.querySelector('button').addEventListener('click',()=>launch(null,document.querySelector('#targetRoom')?.value||''));
- host.prepend(block);
-}
 function attach(){
  const catalog=document.querySelector('#view-catalog');
  if(!catalog)return;
  const card=document.createElement('section');
  card.className='lf-launcher';
- card.innerHTML='<div><small>LEFROY BROOKS · CÉRAMIQUE 2026</small><h3>Explorer les collections Lefroy Brooks</h3><p>21 lavabos · 9 WC · 3 bidets · composants obligatoires et photos fabricant.</p></div><button type="button" class="lf-launch-button">Explorer les collections</button>';
+ card.innerHTML='<div><small>LEFROY BROOKS</small><h3>Configurateur Lefroy Brooks</h3><p>Robinetterie, lavabos, WC et bidets : choisissez votre famille.</p></div><button type="button" class="lf-launch-button">Ouvrir le configurateur</button>';
  const search=catalog.querySelector('.search-card');
  if(search)search.appendChild(card);else catalog.prepend(card);
- card.querySelector('.lf-launch-button').addEventListener('click',()=>launch(null,document.querySelector('#targetRoom')?.value||''));
- // The main catalogue is reconstructed through a lexical renderCatalog() function.
- // Observe its direct children, not the nested CTA, so every filter/brand update restores the sanitary entry.
+ card.querySelector('.lf-launch-button').addEventListener('click',event=>{
+   if(typeof root.openLefroyCatalogFamilies==='function')root.openLefroyCatalogFamilies(event.currentTarget);
+   else launch(null,document.querySelector('#targetRoom')?.value||'');
+ });
+ // Refresh the contextual search shortcut when the main catalogue is rebuilt.
  const resultsHost=document.querySelector('#results');
  if(resultsHost){
-   const observer=new MutationObserver(()=>{directCatalogEntry();visibility();});
+   const observer=new MutationObserver(visibility);
    observer.observe(resultsHost,{childList:true});
  }
  function visibility(){
    const maker=document.querySelector('#manufacturerFilter')?.value;
    const query=document.querySelector('#searchInput')?.value||'';
    const on=maker==='Lefroy Brooks'||(!maker&&/^lefroy(\s|$)/i.test(query.trim()));
-   card.hidden=!on;
+   card.hidden=maker==='Lefroy Brooks'||!on;
    if(on)document.querySelectorAll('#results button.add').forEach(btn=>{
      const ref=btn.dataset.ref;
      const product=rows().find(p=>p.reference===ref);
@@ -365,7 +361,7 @@ function attach(){
  }
  const previous=window.renderCatalog;
  if(typeof previous==='function'){
-   window.renderCatalog=function(){const res=previous.apply(this,arguments);const x=missingCatalogPhotos();if(x.catalog)previous.apply(this,arguments);if(x.project){saveState();renderRooms();}visibility();directCatalogEntry();return res;};
+   window.renderCatalog=function(){const res=previous.apply(this,arguments);const x=missingCatalogPhotos();if(x.catalog)previous.apply(this,arguments);if(x.project){saveState();renderRooms();}visibility();return res;};
  }
  document.addEventListener('click',event=>{
    const button=event.target.closest?.('#results button.add');
@@ -378,7 +374,6 @@ function attach(){
  document.querySelector('#manufacturerFilter')?.addEventListener('change',visibility);
  document.querySelector('#searchInput')?.addEventListener('input',visibility);
  visibility();
- directCatalogEntry();
  loadMedia().then(()=>{const added=missingCatalogPhotos();if(added.project){saveState();renderRooms();}if(added.catalog&&typeof window.renderCatalog==='function')window.renderCatalog();}).catch(err=>console.warn('[Lefroy media index]',err));
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',attach,{once:true});else attach();
