@@ -2,7 +2,9 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.HydroCatalogGuidedBath=api;})(typeof window==='undefined'?null:window,function(){
  'use strict';
  const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[-’']/g,' ').trim();
+ const poses={'Îlot':/\b(?:ilot|pose libre|autoportante|freestanding)\b/,Suspendu:/\b(?:suspendu[es]*|sospes[oa]|wall hung)\b/};
  const families={
+  Bidet:/\bbidets?\b/,
   'Meuble lavabo':/\b(?:meubles?(?:\s+(?:sous\s+)?(?:lavabos?|vasques?))?|vanity|vanities)\b/,
   'Vasque':/\b(?:vasques?|lavabos?|washbasins?|basins?|lavab[oi])\b/,
   'Baignoire':/\b(?:baignoires?|bathtubs?|bath tubs?|vasca|vasche)\b/,
@@ -39,10 +41,13 @@
   const matchRe=(dictionary)=>Object.entries(dictionary).filter(([,re])=>re.test(q));
   const m=matchRe(materials),t=matchRe(tones),f=matchRe(surfaces);
   if(m.length>1||t.length>1||f.length>1)return {valid:false,unsupported:true};
-  const tail=[...found,...m,...t,...f].reduce((s,[,re])=>s.replace(new RegExp(re.source,'g'),' '),q)
+  const pose=matchRe(poses);
+  if(pose.length>1)return {valid:false,unsupported:true};
+  const tail=[...found,...pose,...m,...t,...f].reduce((s,[,re])=>s.replace(new RegExp(re.source,'g'),' '),q)
    .replace(/\b(?:je|veux|voudrais|cherche|recherche|souhaite|un|une|du|de|des|la|le|en|pour|salle|bain|bains|couleur|finition|essence)\b/g,'').replace(/[\s.,!?]+/g,'');
   if(tail)return {valid:false,unsupported:true};
   const filters={bathFamily:[found[0][0]]};
+  if(pose.length)filters.bathPose=[pose[0][0]];
   if(m.length)filters.bathMaterial=[m[0][0]];
   if(t.length)filters.bathColor=[t[0][0]];
   if(f.length)filters.bathSurface=[f[0][0]];
@@ -52,6 +57,13 @@
   if(!p?.reference||!filters.bathFamily?.[0])return false;
   const category=norm([p.category,p.productType].filter(Boolean).join(' '));
   const name=norm(p.designation),tag=filters.bathFamily[0];
+  if(tag==='Bidet'&&(!/^bidet\b/.test(name)||families.WC.test(name)||!/bidet|wc|sanitari|toilet/.test(category)))return false;
+  const pose=filters.bathPose?.[0];
+  if(pose){
+   const evidence=norm([p.collection,p.installation,p.productType,name].join(' '));
+   if(!poses[pose]?.test(evidence)||/\b(?:encastr\w*|a poser|au sol|a terra)\b/.test(evidence))return false;
+   if(tag==='Baignoire'&&(!/bain|bath|vasc/.test(category)||! /^(baignoire|vasca|bathtub)\b/.test(name)))return false;
+  }
   const noAccessory=/\b(?:accessoire\w*|kit|visserie|bonde|vidage|siphon|fixation|caisson lateral|demi colonne|pieces detachees|abattant|seat|complement|plateau seul)\b/;
   // In robinetterie, « Lavabo » is a usage, not the identity of the article.
   const identity=norm([p.category,p.productType,p.designation,p.originalDescription,p.originalDescriptionIT].filter(Boolean).join(' '));
@@ -89,5 +101,5 @@
   const isCieloBlue=p.manufacturer==='Ceramica Cielo'&&/\boltremare\b/.test(finish);
   return !tone||tones[tone]?.test(finish)||(tone==='Bleu'&&isCieloBlue);
  }
- return {parse,matches,labels:{bathFamily:'Famille',bathMaterial:'Matière',bathColor:'Couleur',bathSurface:'Aspect'}};
+ return {parse,matches,labels:{bathPose:"Pose",bathFamily:'Famille',bathMaterial:'Matière',bathColor:'Couleur',bathSurface:'Aspect'}};
 });

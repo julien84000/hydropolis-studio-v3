@@ -1,0 +1,60 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const {spawn}=require('node:child_process'),{chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const data=fs.mkdtempSync(path.join(os.tmpdir(),'hydro-guided-')),origin='http://127.0.0.1:10311';
+const server=spawn(process.execPath,['server.js'],{cwd:path.resolve(__dirname,'..'),env:{...process.env,PORT:'10311',HYDRO_DATA_DIR:data,DATABASE_URL:'',GROQ_API_KEY:'',HYDRO_CATALOG_GROQ:'0'},stdio:'ignore'});
+let browser;
+(async()=>{
+ let ready=false;
+ for(let i=0;i<200;i++){try{if((await fetch(origin+'/api/auth/status')).ok){ready=true;break}}catch{}await new Promise(r=>setTimeout(r,100));}
+ assert.ok(ready,'serveur local prêt');
+ const {token}=await (await fetch(origin+'/api/auth/setup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Concepteur témoin',username:'guide-demo',password:'isolated-guided-test'})})).json();
+ assert.ok(token);
+ browser=await chromium.launch({headless:true,args:['--no-sandbox'],...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
+ for(const width of [1440,390]){
+  const p=await browser.newPage({viewport:{width,height:950},isMobile:width===390,hasTouch:width===390,serviceWorkers:'block'});
+  const errors=[];p.on('pageerror',e=>errors.push(e.message));
+  await p.addInitScript(t=>localStorage.setItem('hydropolis-auth-token',t),token);
+  await p.route(url=>url.origin!==origin,route=>route.abort());
+  await p.goto(origin,{waitUntil:'domcontentloaded'});
+  await p.waitForFunction(()=>window.HydroCatalogGuided&&typeof catalogReady!=='undefined'&&catalogReady,{},{timeout:90000});
+  await p.evaluate(()=>showView('catalog'));
+  const input=p.locator('#catalogGuidedInput');
+  assert.ok(await input.isVisible());
+  let calls=0;
+  await p.route('**/api/catalog/interpret',route=>{calls++;return route.fulfill({status:503,json:{error:'test'}})});
+  for(const ai of [false,true]){
+   await p.locator('#catalogGuidedAi').setChecked(ai);
+   for(const [q,min,max,sqm] of [
+    ['mitigeur noir mat moins de 500 €',1,49999],
+    ['baignoire îlot blanche jusqu’à 1 500 €',1,150000],
+    ['bidet suspendu blanc 400 € max',1,40000],
+    ['carrelage bleu à moins de 60 €/m²',1,5999,true],
+    ['carreau effet pierre gris r10 à 50 euros /m2',1,5000,true],
+    ['mitigeur entre 800 et 1 200 €',80000,120000],
+    ['bidet suspendu blanc 0 € max',1,0],
+    ['carrelage marbre bleu 120 cm']
+   ]){
+    await input.fill(q);
+    await p.evaluate(()=>document.querySelector('#catalogGuidedStatus').textContent='');
+    await input.press('Enter');
+    await p.waitForFunction(()=>!guidedRequest&&/Recherche locale/.test(document.querySelector('#catalogGuidedStatus').textContent),null,{timeout:90000});
+    const rows=await p.evaluate(()=>guidedLastRows.map(r=>[r.guidedScopedMaker?r.price:r.manufacturer==='Treemme'&&r.internalReference?Number(r.price)+Number(r.internalPrice):catalogDisplayPrice(r),r.pricingUnit]));
+    console.log(width,ai,q,rows.length);
+    if(!min){assert.equal(rows.length,13);continue}
+    assert.ok(await p.locator('[data-guided-clear=budget]').isVisible());
+    if(!max)assert.equal(rows.length,0);
+    if(q.startsWith('mitigeur noir'))assert.ok(rows.length);
+    for(const [price,unit] of rows){
+     assert.ok(Number.isFinite(price)&&Math.round(price*100)>=min&&Math.round(price*100)<=max);
+     if(sqm)assert.equal(unit,'sqm');
+    }
+    await p.locator('[data-guided-clear=budget]').click();
+    assert.equal(await p.locator('[data-guided-clear=budget]').count(),0);
+   }
+   assert.equal(calls>0,ai);
+  }
+  assert.deepEqual(errors,[]);
+  await p.close();
+ }
+})().catch(err=>{console.error(err);process.exitCode=1;}).finally(async()=>{await browser?.close();server.kill();fs.rmSync(data,{recursive:true,force:true});});
