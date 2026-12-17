@@ -4,8 +4,9 @@
  */
 (function(root){
 'use strict';
-const BRANDS=['Zucchetti','Hotbath','Lefroy Brooks','Gessi'];
+const BRANDS=['Zucchetti','Hotbath','Lefroy Brooks','Gessi','Nicolazzi'];
 const OFFICIAL={
+  Nicolazzi:'https://www.nicolazzi.it/en/',
   Zucchetti:'https://www.zucchettidesign.it/en/products',
   Hotbath:'https://hotbath.it/fr/home',
   'Lefroy Brooks':'https://uk.lefroybrooks.com/'
@@ -60,7 +61,7 @@ function groupProducts(rows,brand){
    if(!indexed.has(name))indexed.set(name,[]);
    indexed.get(name).push(p);
  }
- const weight=x=>{const i=ORDER[brand].indexOf(x);return i<0?1000:i};
+ const weight=x=>{const i=(ORDER[brand]||[]).indexOf(x);return i<0?1000:i};
  return [...indexed].sort((a,b)=>weight(a[0])-weight(b[0])||a[0].localeCompare(b[0],'fr')).map(([name,products])=>({name,products}));
 }
 function groupModels(rows){
@@ -114,6 +115,13 @@ function lefroyGuideRows(source,media){
 function subtypeLabel(p){
  const named=typeLabel(p);
  if(named)return named;
+ if(p.manufacturer==='Nicolazzi'){
+  const d=String(p.designation||p.originalDescription||'');
+  if(/\b(?:encastr[ée]|incasso|built.in|concealed)\b/i.test(d))return 'À encastrer';
+  if(/\b(?:wall.mounted|mural|a parete)\b/i.test(d))return 'Montage mural';
+  if(/\b(?:deck.mounted|sur plage|su piano|da piano)\b/i.test(d))return 'Montage sur plage';
+  return '';
+ }
  if(p.manufacturer!=='Lefroy Brooks')return '';
  const d=String(p.designation||'').toLowerCase();
  if(/\b(wall[\s-]?mounted|mural|encastr[eé])\b/.test(d))return 'Montage mural / encastré';
@@ -121,7 +129,7 @@ function subtypeLabel(p){
  return '';
 }
 const validPrice=p=>!p?.officialOnly&&Number.isFinite(Number(p?.totalPrice??p?.price))&&Number(p?.totalPrice??p?.price)>0;
-let mediaPromise=null, lefroyTapPromise=null;
+let mediaPromise=null, lefroyTapPromise=null, nicolazziMediaPromise=null;
 async function getMedia(brand){
  if(!mediaPromise){
    let failed=false;
@@ -139,6 +147,13 @@ async function getMedia(brand){
      if(failed)mediaPromise=null;
      return {collections,hotbath,lefroy,lefroyCatalogue};
    });
+ }
+ if(brand==='Nicolazzi'){
+   if(!nicolazziMediaPromise)nicolazziMediaPromise=fetch('/nicolazzi_pdf_index.json',{cache:'force-cache'})
+    .then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()})
+    .catch(()=>{nicolazziMediaPromise=null;return {models:{}}});
+   const [shared,nicolazzi]=await Promise.all([mediaPromise,nicolazziMediaPromise]);
+   return {...shared,nicolazzi};
  }
  if(brand!=='Lefroy Brooks')return mediaPromise;
  if(!lefroyTapPromise)lefroyTapPromise=fetch('/lefroy-tap-official-index.json?v=1',{cache:'force-cache'})
@@ -160,6 +175,12 @@ function findCollectionVisual(brand,name,media){
  return {image:safeUrl(img),url:typeof data==='string'?OFFICIAL[brand]:safeUrl(data?.url)||OFFICIAL[brand]};
 }
 function findModelVisual(brand,p,base,media){
+ if(brand==='Nicolazzi'){
+  const code=String(base||'').trim();
+  const entry=Object.hasOwn(media?.nicolazzi?.models||{},code)?media.nicolazzi.models[code]:null;
+  if(entry&&/^image\//.test(entry.mime||''))return {image:'/api/nicolazzi-pdf-asset?base='+encodeURIComponent(code),caption:'Catalogue officiel Nicolazzi · finition illustrative',match:'model'};
+  return {image:'',caption:'Visuel fabricant du modèle non disponible',match:'missing'};
+ }
  const rawBase=String(base||'').trim(), upper=rawBase.toUpperCase().replace(/\s+/g,'').replace(/_/g,'-');
  const reduced=upper.replace(/[^A-Z0-9]/g,'');
  const dict=brand==='Hotbath'
@@ -215,10 +236,12 @@ function finishTiles(brand,variants,active,base,media){
    const record=brand==='Lefroy Brooks'?lefroyModelRecord(base,media):null;
    const fallbackExact=finish?(safeUrl(media?.collections?.finishModels?.[brand]?.[nrm(base).toUpperCase()]?.[finish]) ||
      (brand==='Lefroy Brooks'?(safeUrl(media?.lefroy?.finishes?.[nrm(base).toUpperCase()]?.[finish])||safeUrl(media?.lefroyCatalogue?.finishes?.[nrm(base).toUpperCase()]?.[finish])):'')):'';
-   const exact=record?safeUrl(record?.finishes?.[finish]):fallbackExact;
+   const exact=brand==='Nicolazzi'?'':record?safeUrl(record?.finishes?.[finish]):fallbackExact;
+   const swatch=brand==='Nicolazzi'&&typeof supplierFinishSwatchInfo==='function'?supplierFinishSwatchInfo(p):null;
+   const finishSample=/^data:image\/webp;base64,[A-Za-z0-9+/=]+$/.test(swatch?.swatchUrl||'')?swatch.swatchUrl:'';
    const pressed=p.reference===active;
    return '<button type="button" class="mg-visual-finish'+(pressed?' is-current':'')+'" data-mg-finish="'+esc(p.reference)+'" aria-pressed="'+pressed+'">'+
-    (exact?'<img src="'+esc(record?.finishes?.[finish]?lefroySizedImage(exact,300):exact)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="mg-finish-image-missing" aria-hidden="true">Finition à confirmer sur photo</span>')+
+    (finishSample?'<img src="'+esc(finishSample)+'" alt="Échantillon de finition" loading="lazy">':exact?'<img src="'+esc(record?.finishes?.[finish]?lefroySizedImage(exact,300):exact)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="mg-finish-image-missing" aria-hidden="true">Finition à confirmer sur photo</span>')+
     '<span>'+esc(p.finish||p.finishCode||'Standard')+'</span><small>'+esc(p.reference)+(p.officialOnly?' · Non tarifé':'')+'</small></button>';
   }).join('')+'</div>';
 }
@@ -268,8 +291,8 @@ function open(brand,rows,roomId,onAdd,options={}){
      header=collection.name+' · '+category;
      const subgroups=[...new Set(filtered().map(subtypeLabel).filter(Boolean))];
      if(subgroups.length>1){
-       const choices=[{name:'Tous les modèles',key:'',action:'subcategory',note:'Voir toute la catégorie',image:brand==='Lefroy Brooks'?filtered().map(p=>visibleModelImage(p)).find(Boolean):''},
-         ...subgroups.sort().map(n=>{const rows=filtered().filter(p=>subtypeLabel(p)===n);return {name:n,key:n,action:'subcategory',note:groupModels(rows).length+' modèles',image:brand==='Lefroy Brooks'?rows.map(p=>visibleModelImage(p)).find(Boolean):''}})];
+       const choices=[{name:'Tous les modèles',key:'',action:'subcategory',note:'Voir toute la catégorie',image:['Lefroy Brooks','Nicolazzi'].includes(brand)?filtered().map(p=>visibleModelImage(p)).find(Boolean):''},
+         ...subgroups.sort().map(n=>{const rows=filtered().filter(p=>subtypeLabel(p)===n);return {name:n,key:n,action:'subcategory',note:groupModels(rows).length+' modèles',image:['Lefroy Brooks','Nicolazzi'].includes(brand)?rows.map(p=>visibleModelImage(p)).find(Boolean):''}})];
        content=tiles(choices,'mg-subcategories');
      }else{stage='models';return render();}
    }else if(stage==='models'){
