@@ -41,4 +41,5 @@ jobs:
       - run: node tests/cielo-studio-quote-browser.cjs
       - run: node tests/catalog-guided-browser.cjs
       - run: node tests/hidrobox-visual-browser.cjs
+      - run: node tests/resigres-visual-browser.cjs
       - run: npm run test:browser
