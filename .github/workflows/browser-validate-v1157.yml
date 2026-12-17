@@ -40,4 +40,5 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node tests/cielo-studio-quote-browser.cjs
       - run: node tests/catalog-guided-browser.cjs
+      - run: node tests/hidrobox-visual-browser.cjs
       - run: npm run test:browser
