@@ -127,3 +127,47 @@
  }
  return {parse,matches,labels,choices,validateInterpretation,canSend};
 });
+
+/* Budget public HT, indépendant du moteur de famille et de l'interprétation distante. */
+(function(api){
+ const amount=String.raw`(\d{1,3}(?: \d{3})+|\d+)([,.]\d{1,2})?`;
+ const currency='(?:€|euros?\\b|eur\\b)';
+ const pattern=new RegExp("(?:(?:à|\\ba) )?(?:(entre) "+amount+" *(?:"+currency+" *)?et |(moins de|jusqu['’ ]à|jusqu a|sous|max(?:imum)?|budget(?: de)?) )?"+amount+" *"+currency+" *(?:ht\\b *)?(/ *m[²2]|par m[²2])? *(max(?:imum)?\\b)? *(?:ht\\b)?","i");
+ const cents=(n,d)=>Number(n.replaceAll(' ',''))*100+Number((d||'').slice(1).padEnd(2,'0'));
+ function split(raw){
+  const text=raw.replace(/\s+/g,' ').trim();
+  const m=pattern.exec(text);
+  if(!m)return /€|\beuros?\b|\beur\b/i.test(text)?{invalid:true}:{query:raw};
+  const query=text.replace(m[0],' ').replace(/\s+/g,' ').trim();
+  const min=m[1]?cents(m[2],m[3]):0,max=cents(m[5],m[6]);
+  if(!Number.isSafeInteger(max)||min>max||/€|\beuros?\b|\beur\b|\bttc\b|\/\s*m[²2]/i.test(query)||
+     /[\d.,]$/.test(text.slice(0,m.index).trimEnd())&&/[\d.,]/.test(text[m.index-1]||''))return {invalid:true};
+  return {query,limit:{min,max,strict:/moins de|sous/i.test(m[4]||''),sqm:!!m[7],text:m[0].trim()}};
+ }
+ function label(b){
+  const fmt=n=>(n/100).toLocaleString('fr-FR',{maximumFractionDigits:2});
+  return (b.min?fmt(b.min)+' – ':b.strict?'< ':'≤ ')+fmt(b.max)+' € HT'+(b.sqm?'/m²':'');
+ }
+ function eligible(p,b,display){
+  if(!b)return true;
+  if(!p.reference||b.sqm&&p.pricingUnit!=='sqm'||p.fromPrice||p.provisional||p.priceProvisional||
+     p.configurationRequired||p.mandatoryOptionsUnpriced||p.requiresConfiguration||
+     ['Vismaravetro','Samo'].includes(p.manufacturer)||
+     /ttc/i.test([p.taxBasis,p.priceBasis,p.priceType,p.priceUnit].join(' '))||
+     p.internalReference&&!(Number(p.internalPrice)>0)||
+     p.pricingStatus&&!['verified','manufacturer-authenticated','pdf'].includes(p.pricingStatus))return false;
+  const price=p.guidedScopedMaker?p.price:display(p);
+  if(p.guidedScopedMaker&&p.pricingStatus!=='verified')return false;
+  const value=Math.round(price*100);
+  return Number.isFinite(price)&&value>0&&value>=b.min&&(b.strict?value<b.max:value<=b.max);
+ }
+ function priced(p,tables){
+  const brand=p.manufacturer;
+  const source=({'Florim':'florim','CEDIT':'florim','Marazzi':'marazzi','WOW Design':'wowdesign','41zero42':'41zero42'})[brand];
+  if(!source)return p;
+  const cents=tables[source]?.[source==='41zero42'?p.reference:brand+'|'+p.reference];
+  if(!Number.isSafeInteger(cents)||cents<=0)return null;
+  return {...p,price:cents/100,totalPrice:cents/100,pricingStatus:'verified'};
+ }
+ api.budgetFilter={split,label,eligible,priced};
+})(typeof module==='object'&&module.exports?module.exports:window.HydroCatalogGuided);
