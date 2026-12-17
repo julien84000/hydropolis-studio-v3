@@ -50,7 +50,18 @@ test('Cielo et Sanycces, variantes chargées à la demande',async t=>{
  for(const source of [cielo,refs])console.log(source.length,[2,7,8,9].map(i=>source.filter(r=>match(i,r)).length));
 });
 const extra=['bette','hidrobox','carrodrain'].flatMap(maker=>JSON.parse(require('node:zlib').gunzipSync(Buffer.from(read('brand-data/'+maker+'-catalog-01.b64').toString(),'base64'))));
-const all=rows.concat(extra);
+const sandbox={window:{}};
+for(const name of ['naxani-2026-catalog','naxani-2026-enhancements','naxani-wood-finishes-2026','radaway-official-catalog','radaway-extended-catalog']){
+ require('node:vm').runInNewContext(read(name+'.js').toString(),sandbox);
+}
+sandbox.window.HydroNaxaniEnhancements.annotate(sandbox.window.HydroNaxani2026.rows);
+sandbox.window.HydroNaxaniWoodFinishes.annotate(sandbox.window.HydroNaxani2026.rows);
+const all=rows.concat(extra,sandbox.window.HydroNaxani2026.rows,sandbox.window.HydroRadawayCatalog.rows);
+test('Naxani, meuble et matière inchangés',()=>{
+ const hits=sandbox.window.HydroNaxani2026.rows.filter(r=>match(4,r));
+ assert.ok(hits.some(r=>r.reference==='505304'));
+ assert.ok(!hits.some(r=>r.reference==='505373'));
+});
 const index=require('../public/catalog-index.js').create(all);
 const table=[];
 for(const category of [...new Set(all.map(r=>r.category))].sort()){
