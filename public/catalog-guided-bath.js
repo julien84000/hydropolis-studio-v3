@@ -2,7 +2,15 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.HydroCatalogGuidedBath=api;})(typeof window==='undefined'?null:window,function(){
  'use strict';
  const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[-’']/g,' ').trim();
+ const poses={
+  'Îlot':/\b(?:ilot|pose libre|autoportantes?|free ?standing|libera installazione)\b/,
+  Suspendu:/\b(?:suspendu[es]*|sospes[oa]|wall (?:hung|mounted))\b/,
+  'À poser':/\b(?:a poser|au sol|a terra|floor standing)\b/,
+  Encastrée:/\b(?:a encastrer|encastre[es]*|built in|da incasso)\b/
+ };
  const families={
+  Bidet:/\bbidets?\b/,
+  'Sèche-serviettes':/\b(?:seche ?serviettes?|towel warmers?|scaldasalviette)\b/,
   'Meuble lavabo':/\b(?:meubles?(?:\s+(?:sous\s+)?(?:lavabos?|vasques?))?|vanity|vanities)\b/,
   'Vasque':/\b(?:vasques?|lavabos?|washbasins?|basins?|lavab[oi])\b/,
   'Baignoire':/\b(?:baignoires?|bathtubs?|bath tubs?|vasca|vasche)\b/,
@@ -38,11 +46,13 @@
   if(found.length!==1||/\b(?:sans|pas|ou|hors|avec|minimum|maximum)\b/.test(q))return {valid:false,unsupported:true};
   const matchRe=(dictionary)=>Object.entries(dictionary).filter(([,re])=>re.test(q));
   const m=matchRe(materials),t=matchRe(tones),f=matchRe(surfaces);
-  if(m.length>1||t.length>1||f.length>1)return {valid:false,unsupported:true};
-  const tail=[...found,...m,...t,...f].reduce((s,[,re])=>s.replace(new RegExp(re.source,'g'),' '),q)
+  const pose=matchRe(poses);
+  if(pose.length>1||m.length>1||t.length>1||f.length>1)return {valid:false,unsupported:true};
+  const tail=[...found,...pose,...m,...t,...f].reduce((s,[,re])=>s.replace(new RegExp(re.source,'g'),' '),q)
    .replace(/\b(?:je|veux|voudrais|cherche|recherche|souhaite|un|une|du|de|des|la|le|en|pour|salle|bain|bains|couleur|finition|essence)\b/g,'').replace(/[\s.,!?]+/g,'');
   if(tail)return {valid:false,unsupported:true};
   const filters={bathFamily:[found[0][0]]};
+  if(pose.length)filters.bathPose=[pose[0][0]];
   if(m.length)filters.bathMaterial=[m[0][0]];
   if(t.length)filters.bathColor=[t[0][0]];
   if(f.length)filters.bathSurface=[f[0][0]];
@@ -56,7 +66,21 @@
   // In robinetterie, « Lavabo » is a usage, not the identity of the article.
   const identity=norm([p.category,p.productType,p.designation,p.originalDescription,p.originalDescriptionIT].filter(Boolean).join(' '));
   const tapsAndParts=/\b(?:robinet\w*|robinett\w*|rubinett\w*|taps?|faucets?|mixers?|mitigeur\w*|melangeur\w*|miscelator\w*|batteria|batterie|thermosta\w*|cartucc\w*|cartouche\w*|piastr\w*|placche\w*|flush plates?|soap dispensers?|spouts?|bocca|becs?|sifon\w*|siphon\w*|traps?|plaque de commande|corps d encastrement|raccord\w*)\b/;
+  const tub=tag==='Baignoire';
+  const bidet=tag==='Bidet';
+  const towel=tag==='Sèche-serviettes';
   if(tapsAndParts.test(identity))return false;
+  if(bidet&&(!/^(?:bidet|wall hung bidet)\b/.test(name)||families.WC.test(name)||!/(?:bidet|wc|sanitari|toilet)/.test(category)))return false;
+  if(towel&&(!/^(?:radiateur )?(?:seche ?serviettes?|towel warmer|scaldasalviette)\b/.test(name)||
+     !(/radiateur|chauffage|seche ?serviette/.test(category)||p.kind==='seche-serviettes'||
+       (p.manufacturer==='Dornbracht'&&category==='autres'))))return false;
+  const pose=filters.bathPose?.[0];
+  if(pose){
+   if(tub&&(!/bain|bath|vasc/.test(category)||! /^(?:baignoire|bathtub|vasca|free ?standing bath)\b/.test(name)))return false;
+   const evidence=norm([p.installation,p.mounting,p.productType,p.collection,name].join(' '));
+   const documented=Object.keys(poses).filter(k=>poses[k].test(evidence));
+   if(documented.length!==1||documented[0]!==pose)return false;
+  }
   // Generic "Article" rows can describe a showroom display or a spare named for
   // its compatible basin. Match the part wording, not the basin it mentions.
   const auxiliary=/^(?:display for|framework for|(?:lateral )?(?:(?:right|left) )?towel rails? for|(?:[a-z0-9]+ )?(?:steel frame(?: mini)? for|double washbasin frame|washbasin painted steel framework))\b|\bdrain with ceramic cap for\b/;
@@ -76,18 +100,21 @@
   // with "Sanitari..." and labels certain verified toilet bowls "Vaso ...".
   const galassiaWc=tag==='WC'&&p.manufacturer==='Galassia'&&p.officialStructureVerified===true&&
    /^sanitari\b/.test(norm(p.manufacturerFamily))&&/^vaso\s+(?:sospeso|a terra|con (?:scarico|cassetta))\b/.test(norm(p.manufacturerModel));
-  if(!galassiaWc&&!families[tag].test(category)&&!families[tag].test(name))return false;
+  if(!galassiaWc&&!towel&&!families[tag].test(category)&&!families[tag].test(name))return false;
   const mat=filters.bathMaterial?.[0],tone=filters.bathColor?.[0];
   if(mat&&!materials[mat]?.test(norm([p.naWood,p.material,p.finish].filter(Boolean).join(' '))))return false;
   const finish=norm([p.finish,p.color,p.colour,p.variantName].filter(Boolean).join(' '));
   const surface=filters.bathSurface?.[0];
   if(surface){
-   const exact=Object.keys(surfaces).filter(k=>surfaces[k].test(norm(p.finish)));
+   const exact=Object.keys(surfaces).filter(k=>surfaces[k].test(finish));
    if(exact.length!==1||exact[0]!==surface)return false;
   }
   // Cielo's own Le Acque swatch: Oltremare is dark blue (e.g. SHCOLAR60 technical sheet).
   const isCieloBlue=p.manufacturer==='Ceramica Cielo'&&/\boltremare\b/.test(finish);
-  return !tone||tones[tone]?.test(finish)||(tone==='Bleu'&&isCieloBlue);
+  if(!tone)return true;
+  const colors=Object.keys(tones).filter(k=>tones[k].test(finish));
+  if(isCieloBlue&&!colors.includes('Bleu'))colors.push('Bleu');
+  return colors.length===1&&colors[0]===tone;
  }
- return {parse,matches,labels:{bathFamily:'Famille',bathMaterial:'Matière',bathColor:'Couleur',bathSurface:'Aspect'}};
+ return {parse,matches,labels:{bathPose:'Pose',bathFamily:'Famille',bathMaterial:'Matière',bathColor:'Couleur',bathSurface:'Aspect'}};
 });
