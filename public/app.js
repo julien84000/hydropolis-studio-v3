@@ -2566,7 +2566,7 @@ function paintCatalogGuided(rows){
      select.value=values[0]||"";
    }
  }
- if(guidedKind==="bath"&&guidedBathPartial)status.textContent+=" · Une partie du catalogue n’a pas pu être vérifiée.";
+ if(guidedBathPartial)status.textContent+=" · Une partie du catalogue n’a pas pu être vérifiée.";
  const chips=$("#catalogGuidedCriteria");
  if(guidedBudget&&guidedPriceTables.partial)status.textContent+=" · Certains tarifs sont indisponibles.";
  const markup=(guidedBudget?'<button type="button" data-guided-clear="budget">Budget '+esc(budgetAPI.label(guidedBudget))+' ×</button>':"")+Object.entries(catalogGuidedFilters).filter(([k])=>!["style","tone","surface"].includes(k)).map(([k,v])=>`<button type="button" data-guided-clear="${esc(k)}" aria-label="Retirer le filtre ${esc(api.labels[k])}">${esc(api.labels[k])} : ${esc(Array.isArray(v)?v.join(" ou "):euro(v))} ×</button>`).join("");
@@ -2603,7 +2603,7 @@ function renderCatalog(){
    if(catalogGuidedFilters){
     if(guidedLastLength!==CATALOG.length||guidedLastSignature!==guidedSignature||!guidedLastRows){
      const tile=window.HydroCatalogGuidedTiles;
-     guidedLastRows=guidedKind==="all"?CATALOG.filter(p=>matches(p,guidedWords)):guidedKind==="tile"
+     guidedLastRows=guidedKind==="all"?[...CATALOG.filter(p=>matches(p,guidedWords)),...guidedBathRows]:guidedKind==="tile"
       ? CATALOG.filter(p=>tile.matches(p,catalogGuidedFilters,guidedTiles)).sort((a,b)=>tile.score(b,guidedPreferences)-tile.score(a,guidedPreferences))
       : guidedKind==="bath" ? [...CATALOG.filter(p=>bathGuided.matches(p,catalogGuidedFilters)),...guidedBathRows] : CATALOG.filter(p=>window.HydroCatalogGuided.matches(p,catalogGuidedFilters,p=>p.manufacturer==="Treemme"&&p.internalReference?Number(p.price)+Number(p.internalPrice):catalogDisplayPrice(p)));
      if(guidedBudget)guidedLastRows=guidedLastRows.map(p=>budgetAPI.priced(p,guidedPriceTables)).filter(p=>p&&budgetAPI.eligible(p,guidedBudget,guidedPublicPrice));
@@ -2697,10 +2697,10 @@ function renderCatalog(){
      '<p>Famille → modèle → dimensions → pieds → couleur RAL ou matière → vidage. Photos et plans techniques officiels.</p></div>'+
      '<button class="btn primary recor-explorer-open" type="button">Explorer les collections Recor</button></section>':'';
    results.innerHTML=sanyccesLauncher+clouLauncher+samoLauncher+carrodrainLauncher+fioraneseLauncher+wowLauncher+marazziLauncher+florimLauncher+zero42Launcher+ritmonioLauncher+treemmeLauncher+recorLauncher+coalbrookLauncher+galassiaLauncher+radawayLauncher+amphoraLauncher+dornbrachtLauncher+naxaniLauncher+betteLauncher+catalanoLauncher+alpiLauncher+hidroboxLauncher+sbordoniLauncher+manufacturerGuideLauncher+(productCards||(sanyccesActive?"":`<div class="empty">Aucun résultat.</div>`));
-   const scopedGuidedCards=visibleRows.filter(p=>p.guidedScopedMaker==="Ceramica Cielo");
+   const scopedGuidedCards=visibleRows.filter(p=>p.guidedScopedMaker);
    if(scopedGuidedCards.length){
     if(!productCards)results.querySelector(":scope > .empty")?.remove();
-    appendManufacturerCards(results,"Ceramica Cielo",scopedGuidedCards,room,cloud.currentProjectId,cloud.token,{exactColorOnly:!!catalogGuidedFilters?.bathColor?.length});
+    for(const item of scopedGuidedCards)appendManufacturerCards(results,item.guidedScopedMaker,[item],room,cloud.currentProjectId,cloud.token,{exactColorOnly:!!catalogGuidedFilters?.bathColor?.length});
    }
    results.querySelector(".sanycces-open")?.addEventListener("click",()=>{
      const room=roomById($("#targetRoom")?.value)||state.rooms[0];
@@ -7499,13 +7499,38 @@ if(guidedAPI){
    const general=!!money.limit&&!tile&&!bath&&!parsed.valid&&!/\b(?:mitigeur|robinet\w*|sans|pas|ou|hors)\b/i.test(query);
    if(general)parsed={valid:true,filters:{}};
    let scopedBath=[],partialBath=false;
-   if(bath?.valid&&window.HydroCieloConfigurator?.browseCatalogue){
+   if((bath?.valid||general)&&window.HydroCieloConfigurator?.browseCatalogue){
      const request=new AbortController();guidedRequest=request;
      $("#catalogGuidedStatus").textContent="Vérification des références du catalogue…";
      try{
-       const p=await window.HydroCieloConfigurator.browseCatalogue({guidedMatch:row=>bathGuided.matches({...row,manufacturer:"Ceramica Cielo"},bath.filters)});
+       const p=await window.HydroCieloConfigurator.browseCatalogue({guidedMatch:row=>general?matches({...row,manufacturer:"Ceramica Cielo"},query):bathGuided.matches({...row,manufacturer:"Ceramica Cielo"},bath.filters)});
        scopedBath=p.rows.map(row=>({...row,manufacturer:"Ceramica Cielo",guidedScopedMaker:"Ceramica Cielo"}));
      }catch{partialBath=true;}
+     if(money.limit&&guidedRequest===request){
+       try{
+         const response=await fetch("/sanycces-catalogue.json",{signal:request.signal});
+         const {models}=await response.json();
+         for(const group of window.SanyccesConfigurator.indexModels(models)){
+           for(const variant of group.refs){
+             const row={...variant,manufacturer:"Sanycces",guidedScopedMaker:"Sanycces"};
+             if(general?matches(row,query):bathGuided.matches(row,bath.filters))scopedBath.push(row);
+           }
+         }
+       }catch{partialBath=true;}
+       if(general&&cloud.token&&window.HydroIrsap){
+         try{
+           for(let page=0;;page++){
+             const params=new URLSearchParams({page,q:query});
+             const data=await apiFetch("/api/irsap-catalogue/browse?"+params,{cache:"no-store",signal:request.signal});
+             for(const item of data.rows){
+               if(item.status==="price-verified")scopedBath.push({...item,manufacturer:"IRSAP",guidedScopedMaker:"IRSAP",price:item.saleHT,pricingStatus:"verified"});
+             }
+             if(!data.rows.length||(page+1)*data.limit>=data.total)break;
+             if(data.page!==page||!(data.limit>0))throw Error("Pagination incomplète");
+           }
+         }catch{partialBath=true;}
+       }
+     }
      if(guidedRequest!==request)return;
      guidedRequest=null;
    }
