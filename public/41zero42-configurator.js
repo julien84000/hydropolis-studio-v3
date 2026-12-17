@@ -4,6 +4,8 @@
  if(root)root.HydroZero42=api;
 })(typeof window==='object'?window:null,function(){
  'use strict';
+ const shades=()=>typeof module==='object'?require('./catalog-guided-tiles.js'):window.HydroCatalogGuidedTiles;
+ const tone=p=>shades()?.toneLabel(p)||'';
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const ord=(a,b)=>a.localeCompare(b,'fr',{numeric:true});
@@ -27,7 +29,7 @@
   }
   return '';
  }
- const matches=(p,format,finish)=>(!format||p.format===format)&&(!finish||(finishOf(p)||'Non renseignée')===finish);
+ const matches=(p,format,finish,color)=>(!format||p.format===format)&&(!finish||(finishOf(p)||'Non renseignée')===finish)&&(!color||shades()?.toneMatches(p,color));
  const link=v=>{try{const u=new URL(v);return u.protocol==='https:'&&['www.41zero42.com','cdn.41zero42.com'].includes(u.hostname)&&!u.username&&!u.password?u.href:''}catch{return ''}};
  function quote(p,value,cents){
   const q=Number(value);
@@ -49,8 +51,8 @@
   const rows=articles.filter(x=>x.manufacturer==='41zero42');
   const el=document.createElement('dialog');el.id='zero42-configurator';el.className='z42-dialog';el.setAttribute('aria-label','Configurateur 41zero42');
   document.querySelector('#zero42-configurator')?.close();
-  const st={covers:null,models:null,mediaError:false,prices:null,pricePending:true,collection:seed?.collection||'',format:seed?.format||'',finish:'',ref:seed?.reference||'',filter:'',amount:'',safety:false};
-  const getRow=()=>rows.find(r=>r.reference===st.ref&&r.collection===st.collection&&matches(r,st.format,st.finish));
+  const st={covers:null,models:null,mediaError:false,prices:null,pricePending:true,collection:seed?.collection||'',format:seed?.format||'',finish:'',color:'',ref:seed?.reference||'',filter:'',amount:'',safety:false};
+  const getRow=()=>rows.find(r=>r.reference===st.ref&&r.collection===st.collection&&matches(r,st.format,st.finish,st.color));
   const facets=(a,get,cur)=>[...new Set([...a.map(get),cur].filter(Boolean))].sort(ord).map(v=>[v,v]);
   const select=(name,label,vals,current,empty)=>`<label class="z42-field">${label}<select data-z42="${name}"><option value="">${empty}</option>${vals.map(([v,t])=>`<option value="${esc(v)}"${current===v?' selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
   function compute(){const p=getRow();const q=p?.pricingUnit==="sqm"&&st.safety?(window.HydroFlorim?.surfaceTarget(st.amount,true)??NaN):st.amount;return quote(p,q,st.prices?.prices?.[p?.reference]);}
@@ -66,9 +68,9 @@
    const collection=st.covers?.find(c=>c.name===st.collection);
    const scoped=rows.filter(r=>r.collection===st.collection);
    const base=st.collection?scoped:rows;
-   const filters=select('format','Format',facets(base,r=>r.format,st.format),st.format,'Tous les formats')+select('finish','Finition',facets(base,r=>finishOf(r)||'Non renseignée',st.finish),st.finish,'Toutes les finitions');
-   const choices=scoped.filter(r=>matches(r,st.format,st.finish)).sort((a,b)=>ord(a.variantName,b.variantName)||ord(a.format,b.format));
-   const cards=(st.covers||[]).filter(c=>norm(c.name).includes(norm(st.filter))&&(!(st.format||st.finish)||rows.some(r=>r.collection===c.name&&matches(r,st.format,st.finish)))).map(c=>`<button class="z42-cover${c.wide?' z42-wide':''}" type="button" data-collection="${esc(c.name)}"><img src="${photo(c.image)}" alt="" loading="lazy" decoding="async"><span>${esc(c.name)}</span></button>`).join('');
+   const filters=select('format','Format',facets(base,r=>r.format,st.format),st.format,'Tous les formats')+select('finish','Finition',facets(base,r=>finishOf(r)||'Non renseignée',st.finish),st.finish,'Toutes les finitions')+select('color','Couleur',facets(base,tone,st.color),st.color,'Toutes les couleurs');
+   const choices=scoped.filter(r=>matches(r,st.format,st.finish,st.color)).sort((a,b)=>ord(a.variantName,b.variantName)||ord(a.format,b.format));
+   const cards=(st.covers||[]).filter(c=>norm(c.name).includes(norm(st.filter))&&(!(st.format||st.finish||st.color)||rows.some(r=>r.collection===c.name&&matches(r,st.format,st.finish,st.color)))).map(c=>`<button class="z42-cover${c.wide?' z42-wide':''}" type="button" data-collection="${esc(c.name)}"><img src="${photo(c.image)}" alt="" loading="lazy" decoding="async"><span>${esc(c.name)}</span></button>`).join('');
    const p=getRow();
    const modelImg=r=>modelPhoto(st.models?.[r?.reference]?.image);
    const preview=p&&modelImg(p);
@@ -78,7 +80,7 @@
    const modelGrid=`<section class="z42-models" aria-label="Modèles de la collection"><h4>Modèles <span>${choices.length}</span></h4><div class="z42-model-grid">${modelCards}</div></section>`;
    const status=!st.covers?(st.mediaError?'Les collections n’ont pas pu être chargées.':'Chargement des collections…'):!cards?'Aucune collection ne correspond.':'';
    el.innerHTML=`<header class="z42-head"><div><p>HYDROPOLIS STUDIO / SURFACES</p><h2>41zero42<span>.</span></h2></div><button type="button" class="btn ghost" data-close-z42 autofocus>Fermer</button></header>
-   <div class="z42-content">${!st.collection?`<div class="z42-intro"><div><h3>Les collections</h3><p>Choisissez une ambiance pour découvrir ses formats, décors et références.</p></div><label class="z42-field">Rechercher une collection <input data-z42="filter" type="search" value="${esc(st.filter)}" placeholder="Biscuit, Tapí, Peperino…"></label></div><div class="fl-filters">${filters}${st.format||st.finish?'<button type="button" class="btn ghost" data-clear-z42>Effacer format et finition</button>':''}</div><div class="z42-grid">${cards}</div>${status?`<p role="status">${status}</p>`:''}`:
+   <div class="z42-content">${!st.collection?`<div class="z42-intro"><div><h3>Les collections</h3><p>Choisissez une ambiance pour découvrir ses formats, décors et références.</p></div><label class="z42-field">Rechercher une collection <input data-z42="filter" type="search" value="${esc(st.filter)}" placeholder="Biscuit, Tapí, Peperino…"></label></div><div class="fl-filters">${filters}${st.format||st.finish||st.color?'<button type="button" class="btn ghost" data-clear-z42>Effacer les filtres</button>':''}</div><div class="z42-grid">${cards}</div>${status?`<p role="status">${status}</p>`:''}`:
    `<button class="btn ghost" type="button" data-back-z42>‹ Toutes les collections</button>
    <div class="z42-model-heading"><h3>${esc(st.collection)}</h3>
    ${filters}
@@ -104,7 +106,7 @@
    const b=ev.target.closest('button');
    if(!b)return;
    if(b.matches('[data-close-z42]'))el.close();
-   if(b.matches('[data-clear-z42]')){st.format='';st.finish='';st.ref='';st.amount='';rerender('[data-z42="format"]');}
+   if(b.matches('[data-clear-z42]')){st.format='';st.finish='';st.color='';st.ref='';st.amount='';rerender('[data-z42="format"]');}
    if(b.matches('[data-back-z42]')){st.collection='';st.ref='';st.amount='';rerender('[data-z42="filter"]');}
    if(b.dataset.collection){st.collection=b.dataset.collection;st.ref='';st.amount='';rerender('[data-z42="format"]');}
    if(b.dataset.z42Model&&rows.some(r=>r.collection===st.collection&&r.reference===b.dataset.z42Model)){st.ref=b.dataset.z42Model;st.amount='';rerender('[data-z42="ref"]');el.querySelector('.z42-content')?.scrollTo(0,0);}
@@ -124,7 +126,7 @@
   el.addEventListener('change',ev=>{
    const k=ev.target.dataset.z42;
    if(k==='safety'){st.safety=ev.target.checked;amountChanged();return;}
-   if(k==='format'||k==='finish'){st[k]=ev.target.value;st.ref='';st.amount='';rerender('[data-z42="'+k+'"]');}
+   if(k==='format'||k==='finish'||k==='color'){st[k]=ev.target.value;st.ref='';st.amount='';rerender('[data-z42="'+k+'"]');}
    if(ev.target.dataset.z42==='ref'){st.ref=ev.target.value;st.amount='';rerender('[data-z42="ref"]');}
   });
   el.addEventListener('close',()=>el.remove(),{once:true});

@@ -28,5 +28,6 @@ jobs:
       - run: node tests/cielo-irsap-normal-catalogue.cjs
       - run: node tests/exact-brand-project.cjs
       - run: node tests/irsap-guided-browser.cjs
+      - run: node --test tests/tile-configurator-color.test.cjs
       - run: node tests/exact-brand-cards.cjs
       - run: node tests/cielo-irsap-normal-browser.cjs

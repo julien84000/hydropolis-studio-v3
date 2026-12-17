@@ -151,5 +151,5 @@
   tileThickness:[3,6,9,10,12,20].map(x=>x+' mm'),
   tileTone:Object.values(toneLabels),tileFinish:['Mat','Brillant / poli'],tileR:['R9','R10','R11','R12','R13']
  };
- return {parse,matches,score,labels,effects,choices};
+ return {parse,matches,score,labels,effects,choices,toneMatches,toneLabel:p=>toneLabels[productTone(p)]||""};
 });
