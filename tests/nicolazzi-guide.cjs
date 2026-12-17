@@ -1,0 +1,17 @@
+const vm=require('node:vm'),fs=require('node:fs'),z=require('node:zlib'),assert=require('node:assert/strict');
+const path=require('node:path');
+const repo=process.argv[2]||process.cwd();
+const src=process.argv[3]||path.join(repo,'public/manufacturer-guide.js');
+const read=f=>fs.readFileSync(path.join(repo,'public',f));
+const window={};
+vm.runInNewContext(fs.readFileSync(src,'utf8'),{window});
+const g=window.HydroManufacturerGuide,j=JSON.parse(z.gunzipSync(read('catalog_nicolazzi.json.gz')));
+assert.ok(g.isSupported('Nicolazzi'));assert.ok(g.groupProducts(j,'Nicolazzi').length>10);
+const rows=g.groupModels(j).find(x=>x.base==='4808STC..A1').variants;
+const exact=rows.find(x=>x.finishCode==='NL');
+assert.equal(exact.reference,'4808STCNLA1');assert.equal(exact.price,550);
+const model=g.findModelVisual('Nicolazzi',exact,exact.base,{nicolazzi:JSON.parse(read('nicolazzi_pdf_index.json'))});
+assert.equal(model.match,'model');assert.match(model.image,/^\/api\/nicolazzi-pdf-asset/);
+assert.equal(g.findModelVisual('Nicolazzi',{image:'https://retailer.example/product.webp'},'absent',{}).image,'');
+assert.match(g.finishTiles('Nicolazzi',rows,exact.reference,exact.base,{}),/data-mg-finish="4808STCNLA1" aria-pressed="true"/);
+console.log('Nicolazzi: navigation, modèle, nickel poli exact, prix tarifaire et photo officielle.');
