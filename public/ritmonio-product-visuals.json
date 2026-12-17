@@ -1,0 +1,21 @@
+{
+  "Diametro35 Cross": {
+    "PR53AB202": {
+      "render": "images/PR53AB202.jpg",
+      "swatches": ["CRL","IX","CRB","BLX","DOR","GOX","CHX","BRX","C03","C04","F31","F32","F33","F34","F36","F37"]
+    }
+  },
+  "Diametro35 Inox Concrete": {
+    "E0BA0123C": {
+      "render": "images/E0BA0123CICM.jpg",
+      "swatches": ["INOX","ICM"],
+      "handleSwatches": ["ICM"]
+    }
+  },
+  "DOT316": {
+    "PR50AL201": {
+      "render": "images/PR50AL201+PM0000B.jpg",
+      "swatches": ["INOX","IBX","F44"]
+    }
+  }
+}
