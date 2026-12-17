@@ -151,6 +151,18 @@
    for(const [id,label,asset] of models){
     const match=officialTariffCard({id,collection:name,label},rows);
     const typeIds=[...(tags.get(id)||[])],collectionIds=[collection.id];
+    const spec=noveltyCompositions['official-'+id], single=noveltyStandalone[id], entry=spec||single;
+    if(entry){
+     const wanted=(spec?spec[2].join(' '):single[1]).split(' ');
+     const tariffs=rows.flatMap(p=>p.tariffs).filter(r=>r.sourceEdition===newEdit&&r.collection===entry[0]&&wanted.includes(r.reference));
+     if(tariffs.length){
+      const newCollection=byCollection.get(norm(entry[0]));
+      variants.push({id:'official-'+id,label:spec?spec[1]:label,collectionIds:[...new Set([...collectionIds,newCollection?.id].filter(Boolean))],
+       typeIds:[...new Set([...typeIds,...(spec?[15,20]:[single[2]])])],officialImage:id===1188?'':publicCardVisual(asset),officialConfigId:id,
+       image:'',url:'',refs:[...new Set(tariffs.map(r=>r.reference))],docs:[],tariffs,gallery:[]});
+      continue;
+     }
+    }
     const assembled=rows.find(p=>p.catinoOfficialId===id&&norm(name)==='i catini');
     if(assembled){
      assembled.officialConfigId=id;
@@ -181,7 +193,7 @@
   }
   const pricedRefs=new Set(variants.flatMap(p=>p.tariffs.map(r=>r.reference+'|'+norm(r.collection))));
   const visible=rows.filter(p=>!covered.has(p.id)&&!(p.id.startsWith('tarif-')&&p.tariffs.length&&
-    p.tariffs.every(r=>pricedRefs.has(r.reference+'|'+norm(r.collection)))));
+    p.id!=='tarif-TEBAT|teti'&&p.tariffs.every(r=>pricedRefs.has(r.reference+'|'+norm(r.collection)))));
   for(const type of types){
    const model=variants.find(p=>p.typeIds.includes(type.id)&&p.officialImage);
    if(model)type.officialImage=model.officialImage;
@@ -268,10 +280,117 @@
    return [{...r,finishCode:rule[3]||null,pricingStatus:'public-source'}];
   });
  }
+ // ISalone 2026 supplement. References are kept separate from the n°33 row indexes.
+ const newEdit='ISalone 2026', newTetiUrl='https://www.ceramicacielo.it/en/products/bathtubs%2Band%2Bshower%2Btrays/bath%2Btubs/teti%2Bbathtub%2Bin%2Bsolid%2Bsurface/418';
+ const newTetiPhoto='https://img.ceramicacielo.it/prodotti/20260610-9259-teti1.webp';
+ const newTetiSheet='https://img.ceramicacielo.it/prodotti-pdf/TEBAT.pdf';
+ const noveltyCompositions=Object.freeze({
+  'official-1156':['I Catini','Catino Rectangulaire 80 avec tiroir',['CALAR80 CALAR80SF','CASTR80','CACR80L CACR80E']],
+  'official-1157':['I Catini','Catino Rectangulaire 80 avec tablette',['CALAR80 CALAR80SF','CASTR80','CAPIR80L CAPIR80E CAPIR80M']],
+  'official-1142':['Ares','Meuble vasque Ares',['ASLAI ASLAICOLOR ASLAIN ASLAISF ASLAISFCOLOR ASLAISFN','ASMTL ASMTE']],
+  'official-1145':['Ermes','Meuble vasque Ermes',['EMLAI EMLAICOLOR EMLAIN EMLAISF EMLAISFCOLOR EMLAISFN','EMMTL EMMTE']],
+  'official-1154':['Enea','Meuble vasque Enea 100',['ENLS100 ENLS100COLOR ENLS100N ENLS100SF ENLS100SFCOLOR ENLS100SFN','ENMS100E ENMS100L']],
+  'official-1155':['Enea','Meuble vasque Enea Side 130',['ENLS130 ENLS130COLOR ENLS130N ENLS130SF ENLS130SFCOLOR ENLS130SFN','ENMS130E ENMS130L']],
+  'official-1150':['Teseo','Vasque Teseo 75 avec étagère',['TSLS75 TSLS75N TSLS75SF TSLS75SFN','TSM75 TSM75COLOR TSM75N']],
+  'official-1151':['Teseo','Vasque Teseo 140 avec étagère',['TSLS140 TSLS140N TSLS140SF TSLS140SFN','TSM140 TSM140COLOR TSM140N']],
+  'tarif-TEBAT|teti':['Teti','Baignoire îlot Teti en Solid Surface',['TEBAT','SHCOMEC']]
+ });
+ // Exact pairings checked against the product names and tariff references, not numeric guesses.
+ const noveltyStandalone=Object.freeze({
+  1146:['Teseo','TSLS75 TSLS75N TSLS75SF TSLS75SFN',1],
+  1147:['Teseo','TSLS140 TSLS140N TSLS140SF TSLS140SFN',1],
+  1152:['Enea','ENLS100 ENLS100COLOR ENLS100N ENLS100SF ENLS100SFCOLOR ENLS100SFN',1],
+  1153:['Enea','ENLS130 ENLS130COLOR ENLS130N ENLS130SF ENLS130SFCOLOR ENLS130SFN',1],
+  1158:['Orfeo','SPORL',22],1159:['Ettore','SPETL SPETLN',22],1160:['Sirio','SPSICL',21],1161:['Orfeo','SPORCL',21],
+  1182:['Enea','ENSPC30L',21],1183:['Enea','ENSPC30L2FL',21],1184:['Enea','ENSPC30LDXL',21],1185:['Enea','ENSPC30LSXL',21],
+  1186:['Enea','ENSPC50L',21],1187:['Enea','ENSPC50L2FL',21],1188:['Enea','ENSPC50LDXL',21],1189:['Enea','ENSPC50LSXL',21]
+ });
+ const noveltyAccessory=new Set(['ENPL130','TSPS140','TSPS75']);
+ const noveltyDirect=new Set([...Object.values(noveltyStandalone).flatMap(m=>m[1].split(' ')),...noveltyAccessory]);
+ const noveltyCatalogueType=r=>r.reference==='TEBAT'?8:noveltyAccessory.has(r.reference)?24:
+  Object.values(noveltyStandalone).find(m=>m[0]===r.collection&&m[1].split(' ').includes(r.reference))?.[2]||null;
+ function noveltyRows(book){
+  const n=book?.novelties;
+  if(n?.edition!==newEdit||n.currency!=='EUR'||!Array.isArray(n.rows))return [];
+  const existing=new Set((book.rows||[]).map(r=>[r.collection,r.reference,r.finishCode||''].join('|')));
+  const keys=new Map();
+  for(const a of n.rows){
+   if(!Array.isArray(a)||a.length!==10)continue;
+   const [collection,reference,finishCode,finish,designation,publicPriceCents,dimensionsCm,netKg,sourceRow,conflictingEan]=a;
+   if(!collection||!/^[A-Z0-9._/-]+$/.test(reference)||typeof finishCode!=='string'||!designation||
+      !Number.isSafeInteger(publicPriceCents)||publicPriceCents<=0||!Number.isSafeInteger(sourceRow)||sourceRow<2)continue;
+   const key=[collection,reference,finishCode].join('|');
+   if(existing.has(key))continue; // a supplement never silently overrides the general tariff
+   if(!keys.has(key))keys.set(key,[]);
+   keys.get(key).push({collection,reference,finishCode:finishCode||null,finish,designation,publicPriceCents,dimensionsCm,netKg,
+    sourceEdition:newEdit,sourceRow,pricingStatus:conflictingEan?'needs-review':'public-source'});
+  }
+  return [...keys.values()].flatMap(list=>list.length===1?list:[]);
+ }
+ function noveltyParts(product,book){
+  const spec=noveltyCompositions[product?.id];if(!spec)return null;
+  const [collection,label,codes]=spec;
+  const prices=pricingIndex(book);
+  return {collection,label,parts:codes.map(c=>c.split(' ').flatMap(ref=>{
+   if(ref==='SHCOMEC'){
+    const waste=prices.get('SHCOMEC|ricambi e accessori')||[];
+    return waste.length===1&&waste[0].publicPriceCents===13500&&waste[0].pricingStatus==='public-source'?waste:[];
+   }
+   return (prices.get(ref+'|'+norm(collection))||[]).filter(r=>r.sourceEdition===newEdit&&r.pricingStatus==='public-source');
+  }))};
+ }
+ const authorizedNovelty=new WeakSet();
+ function noveltySelection(product,book,refs,{onAdd,priceBasis,verifiedAddRefs=[]}={}){
+  if(typeof onAdd!=='function'||priceBasis!=='HT'||!Array.isArray(refs))return null;
+  const data=noveltyParts(product,book);
+  if(!data||refs.length!==data.parts.length)return null;
+  const rows=data.parts.map((a,i)=>a.find(r=>plinioRef(r)===refs[i]));
+  if(rows.some(r=>!r||!(verifiedAddRefs===true||verifiedAddRefs.includes(r.reference+'|'+norm(r.collection)))))return null;
+  // Do not export catalogue thumbnails as the selected finish.
+  const items=rows.map((r,i)=>{
+   const bath=r.reference==='TEBAT', waste=r.reference==='SHCOMEC';
+   const category=i===0?(bath?'Baignoire':'Lavabo'):waste?'Accessoire':r.reference==='CASTR80'?'Piètement':/^CAPIR|^TSM/.test(r.reference)?'Tablette':'Meubles';
+   return Object.freeze({manufacturer:'Ceramica Cielo',reference:plinioRef(r),collection:r.collection,category,productType:i===0?(bath?'Baignoires et receveurs':'Vasques'):'Accessoire',
+    designation:waste?'Vidage siphonné obligatoire Teti':[r.designation,r.finish].filter(Boolean).join(' · '),finish:waste?'':r.finish,quantity:1,pricingUnit:'piece',price:r.publicPriceCents/100,
+    totalPrice:r.publicPriceCents/100,pricingStatus:'verified',configuratorType:'cielo-2025',image:'',images:Object.freeze([]),imageFinishMatch:'missing',
+    ...(bath?{technicalSheetUrl:newTetiSheet,technicalSheetLabel:'Fiche technique fabricant du modèle',manufacturerUrl:newTetiUrl}:{})});
+  });
+  const result=Object.freeze({...items[0],cieloComponents:Object.freeze(items.slice(1))});authorizedNovelty.add(result);return result;
+ }
+ function renderNoveltyAssembly(body,product,book,options,close){
+  const data=noveltyParts(product,book);if(!data)return;
+  const block=el('section','','cielo-pedestal cielo-isalone-assembly'), output=el('div','','cielo-prices'), status=el('p','','cielo-detail-status');
+  status.setAttribute('role','status');body.append(block);
+  block.append(el('h4','Configurer '+data.label),el('p','Tarif public HT · Nouveautés ISalone 2026','cielo-finish-note'));
+  const bath=data.collection==='Teti', catino=data.collection==='I Catini';
+  const labels=bath?['Finition de la baignoire','Vidage obligatoire']:catino?['Vasque et perçage','Finition de la structure',product.id==='official-1156'?'Finition du tiroir':'Finition de la tablette']:
+   ['Vasque et perçage',data.collection==='Teseo'?'Finition de l’étagère':'Finition du meuble'];
+  const selects=data.parts.map((rows,i)=>{
+   const field=el('label',labels[i]+' '),s=el('select');s.setAttribute('aria-label',labels[i]);s.add(new Option('Choisir…',''));
+   for(const r of rows)s.add(new Option([plinioRef(r),r.reference==='SHCOMEC'?'Vidage obligatoire':i===0&&!bath?(/SF(?:COLOR|N)?$/.test(r.reference)?'Sans trou':'Percé')+' · '+r.finish:r.finish,eur(r.publicPriceCents)+' HT'].filter(Boolean).join(' · '),plinioRef(r)));
+   if(rows.length===1)s.value=plinioRef(rows[0]);
+   field.append(s);block.append(field);return s;
+  });
+  block.append(el('p',bath?'Baignoire et vidage compris dans le calcul ; accessoires et pose non compris.':
+   'Mobilier seul. Robinetterie, bonde, siphon et pose non compris. Le visuel n’est pas repris au devis tant que la finition exacte n’est pas vérifiée.','cielo-finish-note'),output,status);
+  function update(){
+   output.replaceChildren();status.textContent='';
+   const picked=noveltySelection(product,book,selects.map(s=>s.value),options);if(!picked)return;
+   const items=[picked,...picked.cieloComponents];
+   for(const item of items)output.append(el('p',item.reference+' · '+item.designation+' · '+eur(Math.round(item.price*100))+' HT'));
+   output.append(el('p','Total : '+eur(items.reduce((a,x)=>a+Math.round(x.price*100),0))+' HT','cielo-wc-total'));
+   const add=el('button','Ajouter les '+items.length+' éléments au devis','cielo-add');add.type='button';
+   add.onclick=async()=>{add.disabled=true;selects.forEach(s=>s.disabled=true);
+    try{if(!await options.onAdd(picked))throw Error('Éléments non ajoutés.');close();}
+    catch(e){status.textContent=e?.message||'Éléments non ajoutés.';add.disabled=false;selects.forEach(s=>s.disabled=false);}
+   };output.append(add);
+  }
+  selects.forEach(s=>s.onchange=update);update();
+ }
  function pricingIndex(book){
   if(book?.currency!=='EUR'||!Array.isArray(book.rows))return new Map();
   const out=new Map();
-  for(const r of reviewedRows(book)){
+  for(const r of [...reviewedRows(book),...noveltyRows(book)]){
    if(!clean(r.reference)||!clean(r.collection)||!Number.isSafeInteger(r.publicPriceCents)||r.publicPriceCents<=0)continue;
    const k=[clean(r.reference),norm(r.collection)].join('|');
    if(!out.has(k))out.set(k,[]);
@@ -575,8 +694,9 @@
    const expectedTraySheet=norm(rec.collection)==='sessanta'?'https://img.ceramicacielo.it/prodotti-pdf/PD6.pdf':'https://img.ceramicacielo.it/prodotti-pdf/PD3NEW.pdf';
    const traySheet=isVerifiedTray&&official(modelPhoto.technicalSheet,'pdf')===expectedTraySheet?expectedTraySheet:'';
    api.rows.push({id:'tarif-'+k,refs:[rec.reference],label:rec.designation||rec.reference,
-    collectionIds:[c.id],typeIds:isVerifiedTray?[17]:[],url:'',image:modelPhoto?.image||'',
-    docs:traySheet?[traySheet]:[],tariffs,gallery:[],modelPhoto});
+    collectionIds:[c.id],typeIds:isVerifiedTray?[17]:rec.sourceEdition===newEdit&&noveltyCatalogueType(rec)?[noveltyCatalogueType(rec)]:[],
+    url:rec.reference==='TEBAT'&&rec.sourceEdition===newEdit?newTetiUrl:'',image:rec.reference==='TEBAT'&&rec.sourceEdition===newEdit?newTetiPhoto:modelPhoto?.image||'',
+    docs:traySheet?[traySheet]:rec.reference==='TEBAT'&&rec.sourceEdition===newEdit?[newTetiSheet]:[],tariffs,gallery:[],modelPhoto});
   }
   return api;
  }
@@ -596,6 +716,7 @@
   return /^ITFREEP(?:N)?$/.test(row.reference)?'mur':/^ITFREEC(?:N)?$/.test(row.reference)?'sol':'';
  }
  function quoteSelection(product,row,{onAdd,priceBasis,verifiedAddRefs=[]}={}){
+  if(row?.sourceEdition===newEdit&&(!noveltyDirect.has(row.reference)||noveltyCompositions[product?.id]))return null;
   if(row?.collection==='Arcadia'&&['DABAT','FEBAT'].includes(row.reference))return null;
   if(typeof onAdd!=='function'||priceBasis!=='HT'||!product?.tariffs?.includes(row)||
     row.pricingStatus!=='public-source'||!(verifiedAddRefs===true||verifiedAddRefs.includes(clean(row.reference)+'|'+norm(row.collection)))||!Number.isSafeInteger(row.publicPriceCents)||row.publicPriceCents<=0)return null;
@@ -1151,7 +1272,7 @@
   bowl.onchange=frame.onchange=shelf.onchange=update;update();
  }
  const authorizedBathAssembly=new WeakSet();
- function isVerifiedCieloComponents(item){return isVerifiedItacaPedestalComposition(item)||!!item&&(authorizedBathAssembly.has(item)||authorizedKanto.has(item)||authorizedPlinio.has(item)||authorizedElle.has(item)||authorizedCatino.has(item));}
+ function isVerifiedCieloComponents(item){return isVerifiedItacaPedestalComposition(item)||!!item&&(authorizedBathAssembly.has(item)||authorizedKanto.has(item)||authorizedPlinio.has(item)||authorizedElle.has(item)||authorizedCatino.has(item)||authorizedNovelty.has(item));}
  function bathAssemblySelection(product,book,finishCode,{onAdd,priceBasis,verifiedAddRefs=[]}={}){
   if(typeof onAdd!=='function'||priceBasis!=='HT')return null;
   const data=exactBathTariffs(product,book),bath=data?.choices.get(finishCode);
@@ -1253,6 +1374,11 @@
       const fix=product.bidetEvidence.wallHung?'Fixations du bidet incluses. Étriers muraux 508 et protection PAA non ajoutés automatiquement.':'Fixation au sol 52L non ajoutée automatiquement : à confirmer selon la pose.';
       body.append(el('p',fix+' '+(product.bidetEvidence.requiresDrain?'Bonde obligatoire à sélectionner.':'Bonde et robinetterie non compris.'),'cielo-finish-note'));
      }
+     if(noveltyParts(product,book)){
+      renderNoveltyAssembly(body,product,book,options,()=>d.close());
+      if(details.childElementCount)body.append(details);if(own)body.append(own);
+      return;
+     }
      if(bathAssemblyModel(product)){
       renderBathAssembly(body,product,book,options,()=>d.close());
       if(details.childElementCount)body.append(details);if(own)body.append(own);
@@ -1269,7 +1395,7 @@
      }else if(kantoModel(product,book)){
       renderKantoAssembly(body,product,book,options,()=>d.close());
      }else if(product.tariffs?.length){
-      const label=el('h4','Tarif public Cielo'+(options.priceBasis==='HT'?' HT':'')+' · édition 2025');
+      const label=el('h4','Tarif public Cielo'+(options.priceBasis==='HT'?' HT':'')+(product.tariffs.some(r=>r.sourceEdition===newEdit)?' · Nouveautés ISalone 2026':' · édition 2025'));
       const picker=el('div','','cielo-finish-picker'), selection=el('div','','cielo-prices');
       const detailStatus=el('p','','cielo-detail-status');detailStatus.setAttribute('role','status');
       const summary=el('p',product.tariffs.length>1?'Choisissez une finition pour afficher la référence et le prix.':'','cielo-selected-price');
@@ -1417,7 +1543,8 @@
     return new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).json();
    };
    studioData=Promise.all([read('/cielo-evidence-seed.json'),read('/cielo-cards-by-type.json'),read('/cielo-public-prices.json.gz',true),
-    read('/cielo-model-codes-extra.json'),read('/cielo-pdf-model-photos.json')]).catch(e=>{studioData=null;throw e;});
+    read('/cielo-model-codes-extra.json'),read('/cielo-pdf-model-photos.json'),read('/cielo-isalone-2026.json')])
+    .then(([d,c,b,s,p,novelties])=>[d,c,{...b,novelties},s,p]).catch(e=>{studioData=null;throw e;});
   }
   return studioData;
  }
@@ -1437,10 +1564,12 @@
      const quote=quoteSelection(product,row,options);
      const image=official(product.image,'image')||cataloguePhotoPath(product.image);
      const doc=(product.docs||[]).map(u=>exactDoc(u,row.reference)).find(Boolean)||'';
-     if(!quote&&row.pricingStatus!=='needs-review')return [];
+     if(!quote&&row.pricingStatus!=='needs-review'&&row.sourceEdition!==newEdit)return [];
      const displayed=quote??{reference:[row.reference,row.finishCode].map(clean).filter(Boolean).join(' '),designation:clean(row.designation)||product.label,
       collection:clean(row.collection),finish:clean(row.finish),category:'Article',productType:'Article',
-      manufacturerUrl:official(product.url),technicalSheetUrl:doc,image,imageFinishMatch:image?'model-only':'missing',pricingStatus:'consultation-only'};
+      manufacturerUrl:official(product.url),technicalSheetUrl:doc,image,imageFinishMatch:image?'model-only':'missing',pricingStatus:'consultation-only',
+      ...(row.sourceEdition===newEdit&&row.pricingStatus==='public-source'?{price:row.publicPriceCents/100, isaloneUnitPrice:true,
+        ...(row.reference==='TEBAT'?{pricingStatus:'configuration-required',category:'Baignoire'}:{})}:{})};
      const types=product.typeIds.map(id=>groups.flatMap(g=>g[1]).find(([n])=>n===id)?.[1]).filter(Boolean);
      return [{...displayed,...(quote&&bidetDrainRequired(quote.reference)?{pricingStatus:'configuration-required'}:{}),productType:types.length===1?types[0]:displayed.productType,search:searchNorm([displayed.reference,displayed.designation,displayed.collection,displayed.finish,displayed.category,...types].join(' '))}];
     })).sort((a,b)=>Number(!!b.image)-Number(!!a.image)||a.collection.localeCompare(b.collection,'fr')||a.reference.localeCompare(b.reference));
@@ -1464,5 +1593,5 @@
   const officialManifest=await fetch('/cielo-official-configurator-catalogue.json',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).catch(()=>null);
   return open(data,cards,book,supplemental,{priceBasis:'HT',verifiedAddRefs:true,modelPhotos,officialManifest,onAdd,initialReference});
  }
- return {open,openStudio,browseCatalogue,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection,finishChip,wcOptions,isVerifiedWcComposition,manufacturerPreviewUrl,officialTariffCard,browseModels,itacaPedestalFinishes,itacaPedestalSelection,isVerifiedItacaPedestalComposition,bathAssemblySelection,isVerifiedCieloComponents,bidetDrainRequired,bidetOptions,withBidetDrain,isVerifiedBidetComposition,kantoSelection,plinioTariffs,plinioSelection,elleTariffs,elleSelection,catinoTariffs,catinoSelection};
+ return {open,openStudio,browseCatalogue,visualSeed,official,pid,exactDoc,groups,pricingIndex,joinPrices,quoteSelection,finishChip,wcOptions,isVerifiedWcComposition,manufacturerPreviewUrl,officialTariffCard,browseModels,noveltyRows,noveltyParts,noveltySelection,itacaPedestalFinishes,itacaPedestalSelection,isVerifiedItacaPedestalComposition,bathAssemblySelection,isVerifiedCieloComponents,bidetDrainRequired,bidetOptions,withBidetDrain,isVerifiedBidetComposition,kantoSelection,plinioTariffs,plinioSelection,elleTariffs,elleSelection,catinoTariffs,catinoSelection};
 });

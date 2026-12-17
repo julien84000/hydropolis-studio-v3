@@ -70,3 +70,8 @@
 .cielo-plinio-assembly label {display:grid;gap:.35rem;margin-bottom:.65rem}
 .cielo-plinio-assembly select {display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;padding:.55rem;border:1px solid #c9c4b8;border-radius:8px;background:#fff;color:#272620;font:inherit}
 .cielo-plinio-assembly .cielo-wc-options p {overflow-wrap:anywhere}
+.cielo-isalone-assembly{min-width:0}
+.cielo-isalone-assembly label{display:grid;grid-template-columns:minmax(0,1fr);gap:.3rem;margin:.5rem 0}
+.cielo-isalone-assembly select{box-sizing:border-box;min-width:0;width:100%;max-width:100%;min-height:44px}
+.cielo-isalone-assembly .cielo-prices{display:grid;grid-template-columns:minmax(0,1fr)}
+.cielo-isalone-assembly .cielo-prices p{margin:0;overflow-wrap:anywhere}

@@ -2393,6 +2393,9 @@ function appendManufacturerCards(results,maker,rows,room,projectId,auth,{exactCo
    const heat=maker==="IRSAP",sany=maker==="Sanycces";
    const price=heat?r.saleHT:r.price,verified=(heat?r.status==="price-verified":r.pricingStatus==="verified")&&Number.isFinite(price)&&price>0;
    const needsCieloConfiguration=maker==="Ceramica Cielo"&&r.pricingStatus==="configuration-required"&&Number.isFinite(price)&&price>0;
+   const cieloComponentPrice=maker==="Ceramica Cielo"&&r.isaloneUnitPrice===true&&Number.isFinite(price)&&price>0;
+   const cieloTeti=needsCieloConfiguration&&/^TEBAT(?: |$)/.test(r.reference);
+
    const photo=exactColorOnly&&!["exact","exact-reference-and-finish"].includes(r.imageFinishMatch)?"":heat?window.HydroIrsap.official(r.photo,"image"):r.image;
    const links=heat?window.HydroIrsap.documentLinks(r):[...(r.technicalSheetUrl?[{url:r.technicalSheetUrl,label:"Fiche technique",external:true}]:[]),...(r.manufacturerUrl?[{url:r.manufacturerUrl,label:"Fiche fabricant",external:true}]:[])];
    const exact=heat&&r.photoMatch==="exact-reference-and-finish"||sany&&r.imageFinishMatch==="exact";
@@ -2402,9 +2405,9 @@ function appendManufacturerCards(results,maker,rows,room,projectId,auth,{exactCo
     (heat&&r.powerW?'<div class="meta">'+esc(window.HydroIrsap.powerLabel(r))+'</div>':'')+
     '<div class="manufacturer-tools v11-resource-tools">'+links.map(({url,label})=>'<a class="source-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>').join("")+'</div>'+
     (photo?'<div class="photo-status">'+(exact?'Photo de la finition exacte':'Photo du modèle · finition illustrative')+'</div>':'')+'</div>'+
-    '<div class="price-box"><small class="v11-price-label">Prix public</small><div class="price">'+(needsCieloConfiguration?euro(price)+' HT · bidet seul':verified?(r.fromPrice?"Dès ":"")+euro(price)+' HT':sany?"Tarif à confirmer":"À confirmer")+'</div>'+
+    '<div class="price-box"><small class="v11-price-label">Prix public</small><div class="price">'+(needsCieloConfiguration?euro(price)+(cieloTeti?' HT · baignoire seule':' HT · bidet seul'):cieloComponentPrice?euro(price)+' HT · composant':verified?(r.fromPrice?"Dès ":"")+euro(price)+' HT':sany?"Tarif à confirmer":"À confirmer")+'</div>'+
     (heat&&verified&&r.ecoHT>0?'<div class="internal">Éco-contribution : '+euro(r.ecoHT)+' HT à part</div>':'')+
-    (needsCieloConfiguration?'<button class="btn primary add" type="button">Configurer la bonde</button>':sany?'<button class="btn primary add" type="button">Voir le modèle</button>':verified&&room&&(!heat||projectId)?'<button class="btn primary add" type="button">Ajouter au projet</button>':'')+'</div>';
+    (needsCieloConfiguration?'<button class="btn primary add" type="button">'+(cieloTeti?'Configurer la baignoire':'Configurer la bonde')+'</button>':sany?'<button class="btn primary add" type="button">Voir le modèle</button>':verified&&room&&(!heat||projectId)?'<button class="btn primary add" type="button">Ajouter au projet</button>':'')+'</div>';
    const article=document.createElement("article");article.className="result v11-product-card";article.dataset.reference=r.reference;article.innerHTML=html;results.append(article);
    const img=article.querySelector("img");if(img)img.onerror=()=>{img.parentElement.parentElement.innerHTML='<div class="photo-missing">Visuel à vérifier</div>';article.querySelector(".photo-status")?.remove();};
    const add=article.querySelector(".add");if(add)add.onclick=async()=>{
