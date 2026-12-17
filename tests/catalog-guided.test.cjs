@@ -82,3 +82,48 @@ test('un critère négatif non pris en charge ne devient jamais un filtre positi
  }
  assert.deepEqual(api.parse('mitigeur doré mais pas trop brillant').filters.surface,['Brossé','Mat']);
 });
+
+
+test('sanitaires : l’aspect mat ou brillant est strict et renseigné sur la variante',async()=>{
+ const fs=require('node:fs/promises'),path=require('node:path');
+ const bath=require('../public/catalog-guided-bath');
+ const matte=bath.parse('WC blanc mat');
+ assert.deepEqual(matte.filters,{bathFamily:['WC'],bathColor:['Blanc'],bathSurface:['Mat']});
+ const g=require('../public/catalog_galassia.json');
+ const ref=(rows,id)=>rows.find(x=>x.reference===id);
+ assert.ok(bath.matches(ref(g,'7813MT'),matte.filters));
+ assert.ok(!bath.matches(ref(g,'7813'),matte.filters));
+ const galassia=require('../public/galassia-tree');
+ const tree=require('../public/galassia/official-tree.json');
+ const actual=galassia.enrich({...ref(g,'7813MT')},tree);
+ assert.equal(actual.category,'Sanitari sospesi');
+ assert.match(actual.manufacturerModel,/^Vaso sospeso/);
+ assert.ok(bath.matches(actual,matte.filters));
+ assert.ok(!bath.matches({...actual,officialStructureVerified:false},matte.filters));
+ assert.ok(!bath.matches({...actual,manufacturerFamily:'Accessori'},matte.filters));
+ assert.ok(!bath.matches({...actual,manufacturerModel:'Vaso decorativo'},matte.filters));
+ const prior=global.fetch;
+ try{
+  global.fetch=async u=>new Response(await fs.readFile(path.join(__dirname,'../public',u)));
+  const c=require('../public/cielo-configurator');
+  const rows=(await c.browseCatalogue({guidedMatch:p=>!!p.reference})).rows.map(x=>({...x,manufacturer:'Ceramica Cielo'}));
+  const tests=[
+   ['WC blanc mat',['83/E'],[]],
+   ['receveur blanc mat',['PDCA106'],['PDR10070']],
+   ['vasque blanche brillante',['ITPILFREENM'],['TILA']],
+   ['vasque noire mate',['ERPL45 NM','ERPLDX NM','ERST100 NM','NAST NM','NASTD NM','NASTM NM','MIST NM','SWST NM','CALAO55 N'],[]]
+  ];
+  for(const [query,excluded,included] of tests){
+   const parsed=bath.parse(query);assert.ok(parsed.valid,query);
+   for(const id of [...excluded,...included])assert.ok(ref(rows,id),id);
+   for(const id of excluded)assert.ok(!bath.matches(ref(rows,id),parsed.filters),id);
+   for(const id of included)assert.ok(bath.matches(ref(rows,id),parsed.filters),id);
+  }
+ }finally{global.fetch=prior;}
+ for(const q of ['WC blanc pas mat','WC blanc mat ou brillant','WC blanc satiné','vasque sans bonde'])assert.equal(bath.parse(q).valid,false,q);
+ const bowl={reference:'VASQUE-TEST',designation:'Vasque noire',category:'Vasque',color:'Noir'};
+ const q=bath.parse('vasque noire mate').filters;
+ assert.ok(!bath.matches(bowl,q));
+ assert.ok(!bath.matches({...bowl,finish:'Noir mat / brillant'},q));
+ assert.ok(bath.matches({...bowl,finish:'Black matte'},q));
+});
