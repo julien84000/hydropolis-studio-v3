@@ -24,6 +24,11 @@
   Orange:/\b(?:orange|arancione)\b/,Violet:/\b(?:violet(?:te)?|purple|viola)\b/,
   Brun:/\b(?:brun(?:e)?|marron|brown)\b/
  };
+ // The variant's documented surface, not a property inferred from its colour.
+ const surfaces={
+  Mat:/\b(?:mat(?:e|es|s)?|matt|matte|opac[oa])\b/,
+  Brillant:/\b(?:brillant(?:e|es|s)?|glossy?|lucid[oa])\b/
+ };
  function parse(raw){
   const q=norm(raw);
   if(/\b(?:mitigeurs?|melangeurs?|robinet\w*|carrelage\w*|thermostati\w*|caniveaux?)\b/.test(q))return null;
@@ -32,14 +37,15 @@
   if(!found.length)return null;
   if(found.length!==1||/\b(?:sans|pas|ou|hors|avec|minimum|maximum)\b/.test(q))return {valid:false,unsupported:true};
   const matchRe=(dictionary)=>Object.entries(dictionary).filter(([,re])=>re.test(q));
-  const m=matchRe(materials),t=matchRe(tones);
-  if(m.length>1||t.length>1)return {valid:false,unsupported:true};
-  const tail=[...found,...m,...t].reduce((s,[,re])=>s.replace(new RegExp(re.source,'g'),' '),q)
+  const m=matchRe(materials),t=matchRe(tones),f=matchRe(surfaces);
+  if(m.length>1||t.length>1||f.length>1)return {valid:false,unsupported:true};
+  const tail=[...found,...m,...t,...f].reduce((s,[,re])=>s.replace(new RegExp(re.source,'g'),' '),q)
    .replace(/\b(?:je|veux|voudrais|cherche|recherche|souhaite|un|une|du|de|des|la|le|en|pour|salle|bain|bains|couleur|finition|essence)\b/g,'').replace(/[\s.,!?]+/g,'');
   if(tail)return {valid:false,unsupported:true};
   const filters={bathFamily:[found[0][0]]};
   if(m.length)filters.bathMaterial=[m[0][0]];
   if(t.length)filters.bathColor=[t[0][0]];
+  if(f.length)filters.bathSurface=[f[0][0]];
   return {valid:true,filters};
  }
  function matches(p,filters){
@@ -51,6 +57,10 @@
   const identity=norm([p.category,p.productType,p.designation,p.originalDescription,p.originalDescriptionIT].filter(Boolean).join(' '));
   const tapsAndParts=/\b(?:robinet\w*|robinett\w*|rubinett\w*|taps?|faucets?|mixers?|mitigeur\w*|melangeur\w*|miscelator\w*|batteria|batterie|thermosta\w*|cartucc\w*|cartouche\w*|piastr\w*|placche\w*|flush plates?|soap dispensers?|spouts?|bocca|becs?|sifon\w*|siphon\w*|traps?|plaque de commande|corps d encastrement|raccord\w*)\b/;
   if(tapsAndParts.test(identity))return false;
+  // Generic "Article" rows can describe a showroom display or a spare named for
+  // its compatible basin. Match the part wording, not the basin it mentions.
+  const auxiliary=/^(?:display for|framework for|(?:lateral )?(?:(?:right|left) )?towel rails? for|(?:[a-z0-9]+ )?(?:steel frame(?: mini)? for|double washbasin frame|washbasin painted steel framework))\b|\bdrain with ceramic cap for\b/;
+  if(auxiliary.test(name))return false;
   if(noAccessory.test(category)||/^(?:bonde|siphon|kit|jeu|fixation|abattant|compl[eé]ment|demi colonne|plateau)\b/.test(name))return false;
   // Some feeds group bidets and toilets under "WC". The actual item wins
   // over the broad category; WC lavants with a bidet function remain WC.
@@ -62,13 +72,22 @@
    if(families['Meuble lavabo'].test(category)||/\b(?:bidet|colonne seule|pedestal only|sans lavabo)\b/.test(name))return false;
    if(!families.Vasque.test(name)&&!(p.manufacturer==='Ceramica Cielo'&&/^lavabo\b/.test(category)))return false;
   }
-  if(!families[tag].test(category)&&!families[tag].test(name))return false;
+  // The official Galassia tree replaces the French tariff category "WC"
+  // with "Sanitari..." and labels certain verified toilet bowls "Vaso ...".
+  const galassiaWc=tag==='WC'&&p.manufacturer==='Galassia'&&p.officialStructureVerified===true&&
+   /^sanitari\b/.test(norm(p.manufacturerFamily))&&/^vaso\s+(?:sospeso|a terra|con (?:scarico|cassetta))\b/.test(norm(p.manufacturerModel));
+  if(!galassiaWc&&!families[tag].test(category)&&!families[tag].test(name))return false;
   const mat=filters.bathMaterial?.[0],tone=filters.bathColor?.[0];
   if(mat&&!materials[mat]?.test(norm([p.naWood,p.material,p.finish].filter(Boolean).join(' '))))return false;
   const finish=norm([p.finish,p.color,p.colour,p.variantName].filter(Boolean).join(' '));
+  const surface=filters.bathSurface?.[0];
+  if(surface){
+   const exact=Object.keys(surfaces).filter(k=>surfaces[k].test(norm(p.finish)));
+   if(exact.length!==1||exact[0]!==surface)return false;
+  }
   // Cielo's own Le Acque swatch: Oltremare is dark blue (e.g. SHCOLAR60 technical sheet).
   const isCieloBlue=p.manufacturer==='Ceramica Cielo'&&/\boltremare\b/.test(finish);
   return !tone||tones[tone]?.test(finish)||(tone==='Bleu'&&isCieloBlue);
  }
- return {parse,matches,labels:{bathFamily:'Famille',bathMaterial:'Matière',bathColor:'Couleur'}};
+ return {parse,matches,labels:{bathFamily:'Famille',bathMaterial:'Matière',bathColor:'Couleur',bathSurface:'Aspect'}};
 });

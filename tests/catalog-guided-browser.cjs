@@ -146,6 +146,19 @@ let browser;
   await input.fill('WC blanc');await input.press('Enter');
   await p.waitForFunction(()=>guidedLastRows?.some(row=>row.manufacturer==='Catalano'&&row.reference==='0111460001'));
   assert.ok(!(await p.evaluate(()=>guidedLastRows.some(row=>row.reference==='0118501001'))));
+  for(const [query,maker,ref,avoid] of [
+   ['WC blanc mat','Galassia','7813MT',['7813','83/E','0118501001']],
+   ['receveur blanc mat','Ceramica Cielo','PDR10070',['PDCA106']],
+   ['vasque blanche brillante','Ceramica Cielo','TILA',['ITPILFREENM']]
+  ]){
+   await input.fill(query);await input.press('Enter');
+   await p.waitForFunction(([expected,sku])=>document.querySelector('[data-guided-clear=bathSurface]')&&guidedLastRows?.some(row=>row.manufacturer===expected&&row.reference===sku),[maker,ref]);
+   assert.equal(await p.evaluate(bad=>guidedLastRows.some(row=>bad.includes(row.reference)),avoid),false,query);
+  }
+  for(const q of ['WC blanc pas mat','WC blanc mat ou brillant']){
+   await input.fill(q);await input.press('Enter');
+   assert.match(await p.locator('#resultCount').innerText(),/préciser/i);
+  }
   await input.fill('Mitigeur de Jean Dupont 15 rue du Moulin');await input.press('Enter');
   assert.match(await p.locator('#resultCount').innerText(),/préciser/);
   assert.equal(fallback,1);
