@@ -373,11 +373,13 @@
     const fallbackVariant = group => group?.variants.find(row => row.finishCode === 'CR' && exactPhoto(row)) ||
       group?.variants.find(row=>exactPhoto(row)) || group?.variants.find(row=>row.finishCode==='CR') || group?.variants[0];
     const collectionCover = name => gallery.collections?.[COLLECTIONS[norm(name)]?.[1]] || {};
+    const displaySource=src=>window.HydroAlpiProjectVisual?.displaySource?.(src)||src;
     function retryOfficialImages(){
       for(const img of content.querySelectorAll('img[data-alpi-remote]:not([data-alpi-wired])')){
         img.dataset.alpiWired='1';
         const onError=()=>{
           const path=trustedUrl(img.dataset.alpiRemote);
+          if(path && img.getAttribute('src')!==path && !img.dataset.proxied){img.src=path;return;}
           if(path&&!img.dataset.proxied){img.dataset.proxied='1';img.src='/api/image-proxy?url='+encodeURIComponent(path);return;}
           if(img.closest('.alpi-collection-card')){img.hidden=true;return;}
           const parent=img.parentElement;
@@ -401,7 +403,7 @@
         '<div class="alpi-collections">'+names.map(name=>{
           const cover=trustedUrl(collectionCover(name).image);
           return '<button type="button" data-open-collection="'+esc(name)+'" class="alpi-collection-card">'+
-            (cover?'<img loading="lazy" decoding="async" data-alpi-remote="'+esc(cover)+'" alt="Visuel de collection '+esc(displayCollection(name))+'" src="'+esc(cover)+'">':
+            (cover?'<img loading="lazy" decoding="async" data-alpi-remote="'+esc(cover)+'" alt="Visuel de collection '+esc(displayCollection(name))+'" src="'+esc(displaySource(cover))+'">':
              '<span class="alpi-collection-placeholder">'+esc(displayCollection(name).slice(0,2).toUpperCase())+'</span>')+
             '<span class="alpi-collection-title"><strong>'+esc(displayCollection(name))+'</strong><small>'+counts.get(name)+' modèle(s)</small></span></button>';
         }).join('')+'</div>';
@@ -574,7 +576,7 @@
         const visual=isDetail?api?.view(candidate):null;
         const picture=displayPhoto(row,group);
         const photo=visual?.scope==='simulation'?{image:visual.src,kind:'simulation',reference:row.reference}:
-          isDetail&&visual?.src&&picture&&['exact','model'].includes(picture.kind)&&picture.match!=='official-facade-preview'?{...picture,image:visual.src}:picture;
+          isDetail&&visual?.src&&picture&&['exact','model'].includes(picture.kind)&&picture.match!=='official-facade-preview'?{...picture,image:visual.src, original:visual.original}:picture;
         if(isDetail){
           const box=content.querySelector('.alpi-detail-visual-mode');
           if(box)box.innerHTML=api?.supports(candidate)?`<div class="hotbath-photo-tabs" role="group" aria-label="Visuel du modèle Alpi">
@@ -592,7 +594,7 @@
             photo.match==='supplier-pdf-model'?'Catalogue Alpi · finition illustrative (p. '+photo.printedPage+')':
             photo.kind==='drawing'?'Dessin fabricant · aperçu indicatif ('+photo.reference+')':
             'Visuel fabricant · finition ou variante indicative ('+photo.reference+')';
-          node.innerHTML = `<img src="${esc(photo.image)}" data-alpi-remote="${esc(photo.image)}" alt="${esc(note)}" ${node.dataset.photoMode==='detail'?'fetchpriority="high"':'loading="lazy"'} decoding="async"><small>${esc(note)}</small>`;
+          node.innerHTML = `<img src="${esc(displaySource(photo.image))}" data-alpi-remote="${esc(photo.original||photo.image)}" alt="${esc(note)}" ${node.dataset.photoMode==='detail'?'fetchpriority="high"':'loading="lazy"'} decoding="async"><small>${esc(note)}</small>`;
         } else {
           node.dataset.loadedImage = '';
           node.innerHTML = `<span>${photoStatus==='loading'||photoStatus==='idle'?'Chargement du visuel exact…':photoStatus==='unavailable'?'Index photo indisponible · prix et finition conservés':'Pas de photo officielle non ambiguë pour '+esc(row?.reference || 'cette référence')}</span>`;

@@ -35,7 +35,7 @@ const nap=ms=>new Promise(r=>setTimeout(r,ms));
   await page.locator('.alpi-configurator-open').click();
   const cover=page.locator('[data-open-collection=PORTOFINO] img');
   await cover.waitFor();
-  assert.match(await cover.getAttribute('src'),/portofino-600x600/);
+  assert.match(await cover.getAttribute('data-alpi-remote'),/portofino-600x600/);
   await page.locator('[data-open-collection=PORTOFINO]').click();
   await page.locator('.alpi-search').fill('PO177');
   await page.locator('[data-open-model$="|PO177"]').click();
@@ -64,14 +64,14 @@ const nap=ms=>new Promise(r=>setTimeout(r,ms));
   for(const [i,suffix] of suffixes.entries()){
     const pic=columns.nth(i).locator('img');
     await pic.scrollIntoViewIfNeeded();
-    assert.match(await pic.getAttribute('src'),new RegExp('LO41RM'+suffix+'_F-200x600.jpg$'));
+    assert.match(await pic.getAttribute('data-alpi-remote'),new RegExp('LO41RM'+suffix+'_F-200x600.jpg$'));
     await pic.evaluate(el=>el.decode());
     assert((await pic.boundingBox()).height>40);
   }
   await page.locator('[data-alpi-family=""]').click();
   await page.locator('.alpi-search').fill('LO41L163D');
   const london = page.locator('.alpi-model-card').filter({has:page.locator('[data-open-model$="|LO41L163D"]')});
-  assert.match(await london.locator('img').getAttribute('src'),/LO41L163D_F-400x600.jpg$/);
+  assert.match(await london.locator('img').getAttribute('data-alpi-remote'),/LO41L163D_F-400x600.jpg$/);
   await london.locator('[data-open-model]').click();
   assert.match(await page.locator('.alpi-photo-detail').innerText(),/indicative.*LO ELV163D CR/);
   assert.match(await page.locator('.alpi-price-panel').innerText(),/LO41L163DCR/);

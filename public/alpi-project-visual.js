@@ -25,10 +25,14 @@ const simulationCopies=Object.freeze({
  'https://alpirubinetterie.com/wp-content/uploads/2022/08/LO41100_F-1-400x600.jpg':'/alpi-model-media/lo41100-cr.webp',
  'https://alpirubinetterie.com/wp-content/uploads/2022/08/LO89163_F-400x600.jpg':'/alpi-model-media/lo89163-cr.webp'
 });
+const bundled=typeof module==='object'&&module.exports?require('./alpi-official-media-index'):root?.HydroAlpiOfficialMedia||{};
+const bundledPath=/^\/alpi-official-media\/[0-9a-f]{20}\.webp$/;
+const originals=new Map(Object.entries(bundled).map(([remote,local])=>[local,remote]));
+function displaySource(value){const src=source(value);return localCopies[src]||bundled[src]||simulationCopies[src]||src;}
 function alpi(row){return row?.manufacturer==='Alpi';}
 function source(value){
  if(typeof value!=='string'||value.length>800)return '';
- if(/^\/alpi-pdf-media\/[a-z\d]+\.webp$/.test(value)||Object.values(simulationCopies).includes(value))return value;
+ if(/^\/alpi-pdf-media\/[a-z\d]+\.webp$/.test(value)||Object.values(simulationCopies).includes(value)||(bundledPath.test(value)&&originals.has(value)))return value;
  try{
   const u=new URL(value);
   return u.protocol==='https:'&&u.hostname==='alpirubinetterie.com'&&!u.port&&!u.username&&!u.password&&!u.search&&!u.hash
@@ -48,7 +52,7 @@ function supports(p){
  return alpi(p)&&!p.customImage&&p.imageFinishMatch==='model-only'&&!!source(p.image)&&
    !/(?:MBO|MNO|MTL)$/.test(p.reference||'')&&Object.hasOwn(targets,targetCode(p.finishCode));
 }
-function simulationSource(value){const src=source(value);return simulationCopies[src]||src;}
+function simulationSource(value){const src=source(value);return simulationCopies[src]||bundled[src]||src;}
 function urlFor(p){
  return supports(p)?'/api/alpi-finish-simulation?source='+encodeURIComponent(simulationSource(p.image))+'&finish='+encodeURIComponent(targetCode(p.finishCode)):'';
 }
@@ -60,7 +64,7 @@ function view(p){
  if(p.alpiVisualMode==='simulation'&&supports(p))return {src:urlFor(p),original:src,caption:'Simulation de finition · rendu indicatif non contractuel',scope:'simulation'};
  const exact=p.imageFinishMatch==='exact';
  // Start with the same direct image as the catalogue grid. Proxying is only a fallback.
- return {src,original:src,caption:exact?'Photo fabricant · finition exacte':'Photo du modèle · finition illustrative',scope:exact?'exact':'model'};
+ return {src:displaySource(src),original:src,caption:exact?'Photo fabricant · finition exacte':'Photo du modèle · finition illustrative',scope:exact?'exact':'model'};
 }
 function setMode(p,mode){
  if(!alpi(p)||!['photo','simulation'].includes(mode)||(mode==='simulation'&&!supports(p)))return false;
@@ -69,7 +73,7 @@ function setMode(p,mode){
 }
 const pending=new Set();
 function fallbackUrl(value){
- const trusted=source(value);
+ const trusted=source(originals.get(value)||value);
  return trusted.startsWith('https://')?'/api/image-proxy?url='+encodeURIComponent(trusted):'';
 }
 function mount(selected,save,refresh){
@@ -122,5 +126,5 @@ function mount(selected,save,refresh){
   }
  }
 }
-return {alpi,source,simulationSource,targets,targetCode,photoFields,view,fallbackUrl,supports,urlFor,setMode,mount};
+return {alpi,source,displaySource,simulationSource,targets,targetCode,photoFields,view,fallbackUrl,supports,urlFor,setMode,mount};
 });

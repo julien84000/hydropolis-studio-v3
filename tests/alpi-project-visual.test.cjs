@@ -66,8 +66,9 @@ test('London chrome detail keeps the same working manufacturer URL as its catalo
  const card=api.displayPhoto(row,group),detail=media.view({...row,...api.projectPhoto(row,group)});
  assert.equal(card.kind,'exact');
  assert.equal(detail.scope,'exact');
- assert.match(detail.src,/^https:\/\/alpirubinetterie\.com\/.*LO41100_F/);
- assert.equal(detail.src,card.image);
+ assert.match(detail.src,/^\/alpi-(official|model)-media\/.*\.webp$/);
+ assert.equal(detail.src,media.displaySource(card.image));
+ assert.equal(detail.original,card.image);
  assert.match(media.fallbackUrl(detail.src),/^\/api\/image-proxy\?url=/);
  assert.equal(media.fallbackUrl('/api/alpi-finish-simulation?source=a'),'');
 });
@@ -81,7 +82,8 @@ test('London POR simulation uses local copies while project photos keep the manu
   const group=groups.find(g=>g.variants.some(x=>x.reference===row.reference));
   const configured={...row,...api.projectPhoto(row,group)};
   assert(media.supports(configured));
-  assert.match(media.view(configured).src,/^https:\/\/alpirubinetterie\.com\//);
+  assert.match(configured.image,/^https:\/\/alpirubinetterie\.com\//);
+  assert.match(media.view(configured).src,/^\/alpi-(official|model)-media\/.*\.webp$/);
   const sim=new URL(media.urlFor(configured),'http://localhost');
   const copy='/alpi-model-media/'+base.toLowerCase()+'-cr.webp';
   assert.equal(sim.searchParams.get('source'),copy);
@@ -89,4 +91,25 @@ test('London POR simulation uses local copies while project photos keep the manu
   const result=await renderHotbathFinish(fs.readFileSync(require.resolve('../public'+copy)),media.targets.POR);
   assert(result.ok&&result.count>20000);
  }
+});
+
+test('Bundled Alpi media are real WebP, match the manufacturer URL and preserve the original',()=>{
+ const index=require('../public/alpi-official-media-index');
+ const {createHash}=require('node:crypto');
+ assert(Object.keys(index).length>=50);
+ for(const [remote,copy] of Object.entries(index)){
+  assert.equal(media.source(remote),remote);
+  assert.equal(copy,'/alpi-official-media/'+createHash('sha256').update(remote).digest('hex').slice(0,20)+'.webp');
+  const bytes=fs.readFileSync(require.resolve('../public'+copy));
+  assert.equal(bytes.toString('ascii',0,4),'RIFF');
+  assert.equal(bytes.toString('ascii',8,12),'WEBP');
+ }
+ const [remote,copy]=Object.entries(index).find(([url])=>!url.includes('LO41100_')&&!url.includes('LO89163_')&&!url.includes('LG14600_'));
+ const saved={manufacturer:'Alpi',image:remote,imageFinishMatch:'model-only',finishCode:'BR'};
+ const view=media.view(saved);
+ assert.equal(view.src,copy);
+ assert.equal(view.original,remote);
+ assert.equal(media.simulationSource(saved.image),copy);
+ assert.equal(media.source('/alpi-official-media/00000000000000000000.webp'),'');
+ assert.equal(media.view({...saved,customImage:true}).src,remote);
 });

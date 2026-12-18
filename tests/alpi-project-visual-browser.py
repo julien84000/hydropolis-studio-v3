@@ -17,36 +17,40 @@ with tempfile.TemporaryDirectory() as work:
    auth=request('/api/auth/setup',{'name':'Test Alpi','username':'isolated-alpi','password':'isolated-alpi-finish-smoke'})
    with sync_playwright() as pw:
     browser=pw.chromium.launch(headless=True,executable_path=os.getenv('HYDRO_CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
-    page=browser.new_page(service_workers='block',viewport={'width':1250,'height':920})
+    page=browser.new_page(service_workers='block',viewport={'width':int(os.getenv('HYDRO_ALPI_VIEWPORT','1250')),'height':920})
     page.add_init_script('localStorage.setItem("hydropolis-auth-token",'+json.dumps(auth['token'])+')')
     page.goto(ORIGIN,wait_until='domcontentloaded')
     page.wait_for_function("() => typeof catalogIndex!=='undefined' && catalogIndex.maker('Alpi').length===4646",timeout=35000)
     assert page.get_by_text('Importer les conditions Alpi',exact=True).count()==0
-    # Match the user's grid-to-details failure: the manufacturer's image works;
-    # requesting the application proxy first would fail, even though the tile is fine.
-    london_path=Path(os.environ['HYDRO_ALPI_LONDON_IMAGE'])
-    page.route('https://alpirubinetterie.com/**/LO41100_F*', lambda route:route.fulfill(status=200,content_type='image/jpeg',body=london_path.read_bytes()))
-    page.route('**/api/image-proxy?**LO41100_F*', lambda route:route.fulfill(status=502,body='proxy unavailable for this regression test'))
+    # Manufacturer and proxy are unavailable; the reference must still display.
+    page.route('https://alpirubinetterie.com/**', lambda route:route.abort())
+    page.route('**/api/image-proxy?**', lambda route:route.fulfill(status=502,body='proxy unavailable'))
     page.evaluate("""() => {
       showView('catalog');document.querySelector('#manufacturerFilter').value='Alpi';renderCatalog();
     }""")
     page.locator('.alpi-configurator-open').click()
     page.locator('[data-open-collection="LONDON"]').click()
-    page.locator('.alpi-search').fill('LO41100CR')
+    page.locator('.alpi-search').fill('LOE892CR')
     tile=page.locator('.alpi-model-card').first
     tile_img=tile.locator('img')
     tile_img.wait_for()
     tile_src=tile_img.get_attribute('src')
-    assert tile_src.startswith('https://alpirubinetterie.com/') and 'LO41100_F' in tile_src
+    assert re.match(r'^/alpi-(official|model)-media/.*\.webp$',tile_src)
+    tile_img.evaluate('img => img.decode()')
     tile.locator('[data-open-model]').click()
     detail=page.locator('.alpi-photo-detail img')
     detail.wait_for()
     page.wait_for_function("() => {const img=document.querySelector('.alpi-photo-detail img');return img?.complete&&img.naturalWidth>0;}")
     assert detail.get_attribute('src')==tile_src
-    assert '867,08' in page.locator('.alpi-price-panel').inner_text()
+    assert 'LOE892CR' in page.locator('.alpi-price-panel').inner_text(), page.locator('.alpi-price-panel').inner_text()
     page.locator('[data-alpi-finish="BR"]').click()
+    assert '521,52' in page.locator('.alpi-price-panel').inner_text()
+    assert 'LOE892BR' in page.locator('.alpi-price-panel').inner_text()
     assert detail.get_attribute('src')==tile_src
     assert page.get_by_role('button',name='Simuler finition',exact=True).is_visible()
+    page.get_by_role('button',name='Simuler finition',exact=True).click()
+    page.wait_for_function("""() => {const img=document.querySelector('.alpi-photo-detail img');return img?.src.includes('finish=BR')&&img.complete&&img.naturalWidth>0;}""")
+    assert 'non contractuel' in page.locator('.alpi-photo-detail').inner_text()
     page.locator('.alpi-close').click()
     page.evaluate("""() => {
       const row=catalogIndex.maker('Alpi').find(p=>p.reference==='LG14600POI');
