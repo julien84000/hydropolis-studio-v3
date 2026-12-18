@@ -54,7 +54,7 @@ function mount(selected,save,refresh){
     button.setAttribute('aria-pressed',String(active));
     if(mode==='simulation'&&!resolver.supports(p)){
       button.disabled=true;
-      button.title='Disponible pour les photos fabricant du même modèle sur fond neutre avec une finition prise en charge';
+      button.title=visual.scope==='exact'?'La photo montre déjà la finition sélectionnée.':'Disponible pour les photos fabricant du même modèle sur fond neutre avec une finition prise en charge';
     }
     button.onclick=async()=>{
       if(pending.has(p.id))return;

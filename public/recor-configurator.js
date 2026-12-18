@@ -288,6 +288,16 @@ function open(args={}){
   const dx=(w-pw)/2,dy=(h-ph)/2;
   ctx.drawImage(image,dx,dy,pw,ph);
   const chosen=paintColor();if(!chosen)return;
+  // Carlton's curated primary photo is a lifestyle view with a red bath.
+  // Never apply the generic screen-space trapezoid to this model.
+  const carlton=model==='CARLTON';
+  const carltonPrimary=carlton&&index===0&&image.naturalWidth===900&&image.naturalHeight===900;
+  const showOriginal=()=>{
+   canvas.dataset.previewUnavailable='true';
+   const hint=dlg.querySelector('.recor-preview-hint');
+   if(hint)hint.textContent='Simulation non disponible pour cette vue. Photo d’origine conservée.';
+  };
+  if(carlton&&!carltonPrimary){showOriginal();return;}
   // Photograph-based indicative exterior tint. Preserve near-white enamel,
   // the background and the separate accessories; do not claim exact RAL.
   try{
@@ -295,11 +305,12 @@ function open(args={}){
    const img=source.data,r=parseInt(chosen.slice(1,3),16),g=parseInt(chosen.slice(3,5),16),
     b=parseInt(chosen.slice(5,7),16);
    const x0=Math.max(0,Math.floor(dx)),x1=Math.min(w,Math.ceil(dx+pw));
-   const y0=Math.max(0,Math.floor(dy+ph*.36)),y1=Math.min(h,Math.ceil(dy+ph*.83));
+   const y0=Math.max(0,Math.floor(dy+ph*(carltonPrimary ? .63 : .36))),y1=Math.min(h,Math.ceil(dy+ph*(carltonPrimary ? .85 : .83)));
    const bgAt=(x,y)=>{const a=(y*w+x)*4;return [img[a],img[a+1],img[a+2]]};
    const corners=[bgAt(x0,Math.max(0,Math.floor(dy+8))),bgAt(Math.max(x0,x1-8),Math.max(0,Math.floor(dy+8)))];
    const bg=corners[0].map((v,i)=>(v+corners[1][i])/2);
    const material=M.materialFromText(state.material||state.finishMode);
+   let changed=0;
    for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){
     const i=(y*w+x)*4,rr=img[i],gg=img[i+1],bb=img[i+2];
     const light=(rr+gg+bb)/3;
@@ -308,6 +319,17 @@ function open(args={}){
     // Paint the outside shell, including light cast-iron surfaces. Keep the
     // white inner enamel (upper opening), feet and surrounding room untouched.
     const localX=(x-dx)/pw;
+    if(carltonPrimary){
+     if(localX<.15||localX>.85||rr-gg<13||rr-bb<10)continue;
+     // Neutral pixels on this exact view are the rim, feet or surroundings.
+     const shade=.52+.65*light/255;
+     const strength=Math.min(.99,.78+Math.max(0,rr-gg-13)/100);
+     img[i]=Math.round(rr*(1-strength)+r*shade*strength);
+     img[i+1]=Math.round(gg*(1-strength)+g*shade*strength);
+     img[i+2]=Math.round(bb*(1-strength)+b*shade*strength);
+     changed++;
+     continue;
+    }
     if(span<.43||span>.81||localX<.10||localX>.92)continue;
     const shellBand=(span-.43)/.38;
     // Approximate the taper of a cast-iron bath exterior. In near-white
@@ -331,12 +353,14 @@ function open(args={}){
     img[i+1]=Math.max(0,Math.min(255,gg*(1-strength)+(g*shade+shine+texture)*strength));
     img[i+2]=Math.max(0,Math.min(255,bb*(1-strength)+(b*shade+shine+texture)*strength));
    }
+   if(carltonPrimary&&changed<200){showOriginal();return;}
    ctx.putImageData(source,0,0);
   }catch(e){
    // If the official manufacturer's image is CORS-tainted, pixel access is
    // forbidden by the browser. A clipped, indicative exterior-colour layer
    // still makes the requested RAL visible without touching the feet.
    // This is deliberately a model-level mock-up, not an exact paint proof.
+   if(carlton){showOriginal();return;}
    if(M.isRal(state.finishMode)&&state.photoIndex===0){
     ctx.save();
     ctx.beginPath();
@@ -355,7 +379,7 @@ function open(args={}){
  }
  function capture(){
   const canvas=dlg.querySelector('.recor-preview-canvas');
-  try{return canvas&&canvas.toDataURL('image/jpeg',.83)||''}catch{return ''}
+  try{return canvas&&!canvas.dataset.previewUnavailable&&canvas.toDataURL('image/jpeg',.83)||''}catch{return ''}
  }
  async function confirm(){
   const {main,foot,waste}=current();

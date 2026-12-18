@@ -9,7 +9,7 @@ const img=createCanvas(900,900),ctx=img.getContext('2d');
 ctx.fillStyle='#eceae6';ctx.fillRect(0,0,900,900);
 ctx.fillStyle='#282729';ctx.beginPath();ctx.moveTo(115,390);ctx.lineTo(785,390);ctx.lineTo(700,715);ctx.lineTo(210,715);ctx.closePath();ctx.fill();
 ctx.fillStyle='#f9f9f9';ctx.beginPath();ctx.ellipse(450,390,350,62,0,0,Math.PI*2);ctx.fill();
-const png=img.toBuffer('image/png');
+let png=img.toBuffer('image/png');
 let server,browser;
 (async()=>{
  server=http.createServer((req,res)=>{
@@ -27,7 +27,7 @@ let server,browser;
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const base='http://127.0.0.1:'+server.address().port;
  try{
-  browser=await chromium.launch({headless:true});
+  browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_BIN?{executablePath:process.env.CHROMIUM_BIN,args:['--no-sandbox']}:{})});
   const page=await browser.newPage({viewport:{width:1440,height:1050}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base,{waitUntil:'domcontentloaded'});
@@ -90,6 +90,30 @@ let server,browser;
   assert.equal(saved.purchase,455.29+16.15);
   assert.ok(saved.preview.startsWith('data:image/jpeg;base64,'),'Saved preview should contain selected colour');
   assert.deepEqual(errors,[],'Browser JS errors');
+  // Carlton: mimic the curated studio-lifestyle crop with a burgundy shell,
+  // enamel, feet and a coloured prop outside the product area.
+  ctx.fillStyle='#eee9e4';ctx.fillRect(0,0,900,900);
+  ctx.fillStyle='#7d2838';ctx.fillRect(150,575,600,175);ctx.fillRect(470,390,90,90);
+  ctx.fillStyle='#ffffff';ctx.fillRect(145,555,610,35);ctx.fillRect(220,685,65,123);
+  png=img.toBuffer('image/png');
+  if(await dialog.count())await dialog.locator('.recor-close').click();
+  await page.evaluate(items=>{
+   const initial=items.find(p=>p.category==='Bain'&&window.HydroRecorModel.modelCode(p)==='CARLTON');
+   window.HydroRecorConfigurator.open({rows:items,initial,roomId:'room-recor',onAdd:()=>{}});
+  },rows);
+  const points=()=>page.evaluate(()=>{
+   const c=document.querySelector('.recor-preview-canvas'),ctx=c.getContext('2d',{willReadFrequently:true});
+   const from=(x,y)=>Array.from(ctx.getImageData(Math.round(115+x*510/900),Math.round(y*510/900),1,1).data);
+   return [from(450,650),from(510,450),from(450,567),from(245,725),from(115,700)];
+  });
+  await page.waitForFunction(()=>{const c=document.querySelector('.recor-preview-canvas');return c?.getContext('2d').getImageData(370,368,1,1).data[0]===125;});
+  const carltonOriginal=await points();
+  await dialog.locator('[data-recor-select="finishMode"]').selectOption('ral-classic');
+  await dialog.locator('.recor-ral').fill('RAL 5003');
+  await page.waitForFunction(()=>{const c=document.querySelector('.recor-preview-canvas'),d=c?.getContext('2d').getImageData(370,368,1,1).data;return d&&d[2]>d[0];});
+  const carltonRepainted=await points();
+  assert.notDeepEqual(carltonRepainted[0],carltonOriginal[0]);
+  assert.deepEqual(carltonRepainted.slice(1),carltonOriginal.slice(1),'Keep wall, white enamel, feet and the background unmodified');
   console.log('Recor RAL Classic / RAL Design: photo recolored, priced, and saved with white bath.');
  }finally{await browser?.close();await new Promise(resolve=>server.close(resolve))}
 })().catch(e=>{console.error(e);process.exitCode=1});
