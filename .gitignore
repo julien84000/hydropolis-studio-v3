@@ -10,3 +10,6 @@ test-results/
 
 /public/treemme/drawings/
 /public/41zero42/models/
+
+# Alpi manufacturer WebP copies materialized from verified packs.
+/public/alpi-official-media/
