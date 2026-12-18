@@ -22,7 +22,8 @@
   return source&&target?{source,target}:null;
  }
  function simulationUrl(c){
-  return simulationInput(c)?'/api/treemme-finish-simulation/'+c.reference:'';
+  const spec=simulationInput(c);
+  return spec?'/api/treemme-finish-simulation/'+c.reference+(spec.source==='/treemme/media/it3601ccpvzz.webp'?'?rev=2':''):'';
  }
  function imageUrl(u){
   try{

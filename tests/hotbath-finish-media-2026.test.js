@@ -27,6 +27,9 @@ test('Exact finish is preserved; otherwise a model-accurate generic photo is sel
    image:cbImage,imageFinishMatch:'exact',hotbathPhotoOriginal:cbImage};
  assert.equal(media.view(exact).scope,'exact');
  assert.match(media.view(exact).caption,/finition exacte/);
+ assert.equal(media.supports(exact),false);
+ assert.equal(media.setMode(exact,'simulation'),false);
+ assert.equal(media.view({...exact,hotbathVisualMode:'simulation'}).src,cbImage);
  const generic={manufacturer:'Hotbath',base:'CB003C',reference:'CB003C.GN',finishCode:'GN',
    image:other,imageFinishMatch:'exact',collection:'Cobber'};
  const view=media.view(generic);
@@ -62,13 +65,20 @@ test('Simulation is a reversible, project-serialized view choice; original price
  assert.equal(media.setMode(saved,'other'),false);
 });
 
-test('All nine RAY finishes including IX TB BGP map to the simulation endpoint',()=>{
+test('RAY preserves exact photos and can simulate supported finishes on an illustrative photo',()=>{
  const p={manufacturer:'Hotbath',base:'RARH50-1',reference:'RARH50-1EXT.IX',finishCode:'IX'};
  media.registerMedia({byCollection:{Ray:{'RARH50-1':ray.models['RARH50-1'].photo}}});
  for(const f of ['IX','CR','GN','WH','TB','BBP','BCP','MBP','BGP']){
   p.reference='RARH50-1EXT.'+f;p.finishCode=f;
-  assert.equal(media.supports(p),true,f);
-  assert.match(media.urlFor(p),new RegExp('finish='+f+'$'));
+  const view=media.view(p);
+  assert(['exact','model'].includes(view.scope),f);
+  if(view.scope==='exact'){
+   assert.equal(media.supports(p),false,f);
+   assert.equal(media.urlFor(p),'',f);
+  }else{
+   assert.equal(media.supports(p),true,f);
+   assert.match(media.urlFor(p),new RegExp('finish='+f+'$'));
+  }
  }
  const server=fs.readFileSync(path.join(__dirname,'../server.js'),'utf8');
  for(const f of ['IX','TB','BGP'])assert.match(server,new RegExp(f+':\\{rgb:'));

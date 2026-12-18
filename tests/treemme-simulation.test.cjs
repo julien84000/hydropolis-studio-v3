@@ -15,7 +15,7 @@ test('Treemme photo catalogue Romantica par référence complète, sans manette 
 test('Simulation Treemme uniquement sur photo vérifiée du même modèle ; photo exacte et photo manuelle prioritaires',()=>{
  const p=row('IT3601DZPVZZ');a.equal(p.imageFinishMatch,'model-only');
  a.equal(p.treemmeImageReference,'IT3601CCPVZZ');
- a.equal(media.simulationUrl(p),'/api/treemme-finish-simulation/IT3601DZPVZZ');
+ a.equal(media.simulationUrl(p),'/api/treemme-finish-simulation/IT3601DZPVZZ?rev=2');
  a.equal(media.simulationUrl(row('IT3601CCPVZZ')),'');
  a.equal(media.simulationUrl({...p,treemmeImageComposition:media.composition(row('IT3607CCPVZZ'))}),'');
  a.equal(media.simulationUrl({...p,treemmeHandleCode:'K2'}),'');
@@ -37,6 +37,11 @@ test('Endpoint bounded reference-only; renders an actual image and refuses unkno
   a.equal(p.status,200);a.match(p.headers.get('content-type'),/^image\/png/);
   const buffer=Buffer.from(await p.arrayBuffer());
   a.equal(buffer.subarray(1,4).toString(),'PNG');a.ok(buffer.length>500);
+  const {createCanvas,loadImage}=require('@napi-rs/canvas');
+  async function pixels(data,x,y){const picture=await loadImage(data),c=createCanvas(picture.width,picture.height);const ctx=c.getContext('2d');ctx.drawImage(picture,0,0);return [...ctx.getImageData(x,y,1,1).data];}
+  const source=fs.readFileSync(path.join(dir,'treemme/media/it3601ccpvzz.webp'));
+  for(const [x,y] of [[180,37],[207,135],[5,5]])a.deepEqual(await pixels(buffer,x,y),await pixels(source,x,y));
+  a.notDeepEqual(await pixels(buffer,175,84),await pixels(source,175,84));
   a.deepEqual(buffer,Buffer.from(await (await fetch(base+'IT3601DZPVZZ')).arrayBuffer()));
  }finally{server.closeAllConnections();await new Promise(r=>server.close(r));}
 });

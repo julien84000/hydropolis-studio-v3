@@ -3,7 +3,15 @@ const fs=require('node:fs/promises'),path=require('node:path');
 const {gunzip}=require('node:zlib'),{promisify}=require('node:util');
 const unzip=promisify(gunzip);
 const media=require('./public/treemme-media');
-const {renderHotbathFinish}=require('./hotbath-finish-render');
+const {renderReviewedMetalFinish}=require('./reviewed-metal-finish');
+const romanticaPhoto='/treemme/media/it3601ccpvzz.webp';
+const romanticaMaterialProfile=Object.freeze({
+ width:339,height:370,sha256:'ece98ec11b71c62ada47719ee3f8905a0b6374ffe0f28778f175bf57ef23515e',
+ keep:[
+  [[132,35],[140,28],[156,26],[178,24],[197,24],[210,25],[217,28],[218,41],[213,45],[191,48],[171,51],[143,51],[133,48]],
+  [[198,123],[207,120],[214,123],[217,128],[218,147],[214,151],[197,149],[197,134]]
+ ]
+});
 function install(app,{publicDir,safeRemoteGet,requestLimit}){
  let indexPromise,worker=null,queued=0;
  const cache=new Map(),pending=new Map();
@@ -32,7 +40,7 @@ function install(app,{publicDir,safeRemoteGet,requestLimit}){
     if(!/^image\/(?:png|jpeg|webp)/i.test(String(r.headers['content-type']||'')))throw Error('Source non image');
     data=Buffer.from(r.data);
    }
-   const result=await renderHotbathFinish(data,spec.target);
+   const result=await renderReviewedMetalFinish(data,spec.target,spec.source===romanticaPhoto?romanticaMaterialProfile:null);
    if(result.ok&&result.bytes.length<=1024*1024){
     cache.set(ref,result.bytes);bytesCached+=result.bytes.length;
     while(cache.size>32||bytesCached>8*1024*1024){const old=cache.keys().next().value;bytesCached-=cache.get(old).length;cache.delete(old);}

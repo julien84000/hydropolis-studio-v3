@@ -144,7 +144,7 @@ function original(p){
 }
 function simulationSource(p){
  const o=original(p);
- return o&&!p.customImage?originalRemote(o.src):'';
+ return o?.scope==='model'&&!p.customImage?originalRemote(o.src):'';
 }
 function supports(p){
  return hotbath(p)&&SUPPORTED.has(finish(p))&&!!simulationSource(p);
