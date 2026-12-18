@@ -54,7 +54,7 @@ function supports(p){
 }
 function simulationSource(value){const src=source(value);return simulationCopies[src]||bundled[src]||src;}
 function urlFor(p){
- return supports(p)?'/api/alpi-finish-simulation?source='+encodeURIComponent(simulationSource(p.image))+'&finish='+encodeURIComponent(targetCode(p.finishCode)):'';
+ return supports(p)?'/api/alpi-finish-simulation?source='+encodeURIComponent(simulationSource(p.image))+'&finish='+encodeURIComponent(targetCode(p.finishCode))+'&rev=2':'';
 }
 function view(p){
  if(!alpi(p))return null;

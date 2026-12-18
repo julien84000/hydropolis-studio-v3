@@ -71,7 +71,7 @@ function recolor(data,mask,target){
  }
  return count;
 }
-async function renderHotbathFinish(bytes,target,graphics){
+async function renderHotbathFinish(bytes,target,graphics,recolorPixels=recolor){
  if(!target||!Array.isArray(target.rgb)||!bytes?.length)throw Error('Missing image or finish');
  const {createCanvas,loadImage}=graphics||await import('@napi-rs/canvas');
  const img=await loadImage(bytes);
@@ -81,7 +81,7 @@ async function renderHotbathFinish(bytes,target,graphics){
  ctx.clearRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);
  const frame=ctx.getImageData(0,0,w,h),prepared=prepareMask(frame.data,w,h);
  if(!prepared.mask)return {ok:false,reason:prepared.reason,mode:prepared.mode};
- const n=recolor(frame.data,prepared.mask,target);
+ const n=recolorPixels(frame.data,prepared.mask,target,w,h,prepared.mode);
  if(n<Math.max(5,w*h*.002))return {ok:false,reason:'no-safe-product-pixels',mode:prepared.mode};
  ctx.putImageData(frame,0,0);
  return {ok:true,mode:prepared.mode,count:n,bytes:await canvas.encode('png')};

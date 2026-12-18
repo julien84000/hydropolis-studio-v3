@@ -19,7 +19,7 @@ test('Le Grand POI keeps the exact model chrome photograph but never claims the 
  assert.match(photo.alpiPhotoReference.replace(/\s/g,''),/^LG14600CR$/);
  assert(!media.photoFields({kind:'model',match:'official-facade-preview',image:photo.image}).image);
  const row={...chosen,...photo};assert(media.supports(row));assert.equal(media.view(row).scope,'model');
- assert(media.setMode(row,'simulation'));assert.match(media.view(row).src,/finish=POI$/);
+ assert(media.setMode(row,'simulation'));assert.match(media.view(row).src,/finish=POI&rev=2$/);
  assert.match(media.view(row).caption,/non contractuel/);
  assert.equal(row.image,photo.image);assert.equal(row.price,chosen.price);
  assert.equal(row.reference,chosen.reference);assert.equal(row.finishCode,'POI');
@@ -112,4 +112,37 @@ test('Bundled Alpi media are real WebP, match the manufacturer URL and preserve 
  assert.equal(media.simulationSource(saved.image),copy);
  assert.equal(media.source('/alpi-official-media/00000000000000000000.webp'),'');
  assert.equal(media.view({...saved,customImage:true}).src,remote);
+});
+
+test('London bronze tints chrome reflections without colouring white hand showers or the studio backdrop',async()=>{
+ const {renderAlpiFinish}=require('../alpi-finish-render');
+ const {renderHotbathFinish}=require('../hotbath-finish-render');
+ const {createCanvas,loadImage}=require('@napi-rs/canvas');
+ async function frame(bytes){
+  const img=await loadImage(bytes),c=createCanvas(img.width,img.height),ctx=c.getContext('2d');
+  ctx.drawImage(img,0,0);
+  return ctx.getImageData(0,0,img.width,img.height).data;
+ }
+ const source='/alpi-official-media/b804d61daaf4ada7b18e.webp';
+ const bytes=fs.readFileSync(require.resolve('../public'+source));
+ const original=await frame(bytes);
+ const old=await frame((await renderHotbathFinish(bytes,media.targets.BR)).bytes);
+ const rendered=await renderAlpiFinish(bytes,media.targets.BR,source);
+ assert(rendered.ok);
+ const result=await frame(rendered.bytes);
+ const pixel=(data,x,y)=>Array.from(data.subarray((y*400+x)*4,(y*400+x)*4+4));
+ for(const [x,y] of [[15,15],[390,590],[220,162],[232,116]])assert.deepEqual(pixel(result,x,y),pixel(original,x,y));
+ let neutralChrome=0,converted=0;
+ for(let y=245;y<514;y++)for(let x=174;x<210;x++){
+  const p=pixel(old,x,y),v=pixel(result,x,y);
+  if(p[0]>=226&&Math.max(...p.slice(0,3))-Math.min(...p.slice(0,3))<=4 && v[0]-v[2]>=15 && v[0]<=225){converted++;}
+  if(p[0]>=226&&Math.max(...p.slice(0,3))-Math.min(...p.slice(0,3))<=4)neutralChrome++;
+ }
+ assert(converted>=1500&&converted<neutralChrome);
+ const other=await renderAlpiFinish(bytes,media.targets.BR,'/alpi-official-media/unreviewed.webp');
+ assert.deepEqual(await frame(other.bytes),old);
+ const london='/alpi-model-media/lo41100-cr.webp',second=fs.readFileSync(require.resolve('../public'+london));
+ const gold=await renderAlpiFinish(second,media.targets.POR,london);
+ assert(gold.ok);
+ assert.deepEqual(pixel(await frame(gold.bytes),208,128),pixel(await frame(second),208,128));
 });
