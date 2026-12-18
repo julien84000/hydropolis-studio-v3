@@ -3552,7 +3552,7 @@ function addCieloToProject(p,roomId,projectId){
     !Number.isFinite(p.price)||p.price<=0||p.totalPrice!==p.price||p.quantity!==1)throw Error("Tarif HT Cielo non vérifié.");
   if(p.cieloSeat&&!window.HydroCieloConfigurator?.isVerifiedWcComposition?.(p))
     throw Error("Abattant Cielo non vérifié. Aucun article ajouté.");
-  if(p.cieloComponents&&(!window.HydroCieloConfigurator?.isVerifiedItacaPedestalComposition?.(p)||p.cieloSeat))
+  if(p.cieloComponents&&(!window.HydroCieloConfigurator?.isVerifiedCieloComponents?.(p)||p.cieloSeat))
     throw Error("Composition Cielo non vérifiée. Aucun article ajouté.");
   const row=createSelectedProductRecord(p,roomId);
   if(!row)throw Error("Impossible d’ajouter cet article Cielo.");
