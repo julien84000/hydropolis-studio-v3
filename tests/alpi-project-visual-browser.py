@@ -52,6 +52,16 @@ with tempfile.TemporaryDirectory() as work:
     page.wait_for_function("""() => {const img=document.querySelector('.alpi-photo-detail img');return img?.src.includes('finish=BR')&&img.complete&&img.naturalWidth>0;}""")
     assert 'non contractuel' in page.locator('.alpi-photo-detail').inner_text()
     page.locator('.alpi-close').click()
+    page.locator('.alpi-configurator-open').click()
+    page.locator('[data-open-collection="LONDON"]').click()
+    page.locator('.alpi-search').fill('LO41804')
+    page.locator('[data-open-model$="|LO41804"]').click()
+    page.locator('[data-alpi-finish="BR"]').click()
+    assert '4 243,18' in page.locator('.alpi-price-panel').inner_text().replace('\xa0','\u202f')
+    page.get_by_role('button',name='Simuler finition',exact=True).click()
+    page.wait_for_function("""() => {const img=document.querySelector('.alpi-photo-detail img');return img?.src.includes('b804d61daaf4ada7b18e.webp')&&img.src.includes('finish=BR&rev=2')&&img.complete&&img.naturalWidth===400;}""")
+    assert 'non contractuel' in page.locator('.alpi-photo-detail').inner_text()
+    page.locator('.alpi-close').click()
     page.evaluate("""() => {
       const row=catalogIndex.maker('Alpi').find(p=>p.reference==='LG14600POI');
       const room=state.rooms[0].id;

@@ -3,8 +3,8 @@ const fs=require('node:fs/promises');
 const path=require('node:path');
 const axios=require('axios');
 const media=require('./public/alpi-project-visual');
-const {renderHotbathFinish}=require('./hotbath-finish-render');
-function install(app,{assertPublicHttpUrl,readRemote,render=renderHotbathFinish}={}){
+const {renderAlpiFinish}=require('./alpi-finish-render');
+function install(app,{assertPublicHttpUrl,readRemote,render=renderAlpiFinish}={}){
  let busy=false;
  const cache=new Map();
  let bytesCached=0;
@@ -29,7 +29,7 @@ function install(app,{assertPublicHttpUrl,readRemote,render=renderHotbathFinish}
     if(!/^image\/(?:png|jpeg|webp|avif)\b/i.test(String(r.headers['content-type']||'')))return res.status(415).json({error:'Ressource non image'});
     bytes=Buffer.from(r.data);
    }
-   const out=await render(bytes,target);
+   const out=await render(bytes,target,src);
    if(!out.ok)return res.status(422).json({error:'Simulation indisponible sur cette photo · photo d’origine conservée.'});
    if(out.bytes.length<=1024*1024){
      while((bytesCached+out.bytes.length>5*1024*1024||cache.size>=30)&&cache.size){
