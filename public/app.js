@@ -2396,7 +2396,10 @@ function appendManufacturerCards(results,maker,rows,room,projectId,auth,{exactCo
    const cieloComponentPrice=maker==="Ceramica Cielo"&&r.isaloneUnitPrice===true&&Number.isFinite(price)&&price>0;
    const cieloTeti=needsCieloConfiguration&&/^TEBAT(?: |$)/.test(r.reference);
 
-   const photo=exactColorOnly&&!["exact","exact-reference-and-finish"].includes(heat?r.photoMatch:r.imageFinishMatch)?"":heat?window.HydroIrsap.official(r.photo,"image"):r.image;
+   // An official IRSAP model photo is useful even in a colour-filtered search,
+   // provided it is not shown as the selected finish.
+   const photo=heat?window.HydroIrsap.official(r.photo,"image"):
+    exactColorOnly&&!["exact","exact-reference-and-finish"].includes(r.imageFinishMatch)?"":r.image;
    const links=heat?window.HydroIrsap.documentLinks(r):[...(r.technicalSheetUrl?[{url:r.technicalSheetUrl,label:"Fiche technique",external:true}]:[]),...(r.manufacturerUrl?[{url:r.manufacturerUrl,label:"Fiche fabricant",external:true}]:[])];
    const exact=heat&&r.photoMatch==="exact-reference-and-finish"||sany&&r.imageFinishMatch==="exact";
    const html=(photo?'<div class="catalog-thumb"><div class="product-visual-frame"><img class="catalog-cached-image" loading="lazy" decoding="async" alt="" src="'+esc(photo)+'"></div></div>':'<div class="catalog-thumb"><div class="photo-missing">'+(exactColorOnly?"Photo de cette finition non vérifiée":"Visuel à vérifier")+'</div></div>')+
@@ -2802,7 +2805,8 @@ function renderCatalog(){
    if(results.querySelector('.sbordoni-launch-actions')){const docs=document.createElement('button');docs.type='button';docs.className='btn ghost';docs.textContent='Fiches techniques';docs.onclick=()=>window.HydroSbordoniDocuments?.open();results.querySelector('.sbordoni-launch-actions').appendChild(docs);}
    results.querySelector(".sbordoni-launch-basin")?.addEventListener("click",()=>window.HydroSbordoniConfigurator?.open?.({collection:fs.collection},$("#targetRoom")?.value||state.rooms[0]?.id||""));
    results.querySelector(".sbordoni-launch-wc")?.addEventListener("click",()=>window.HydroSbordoniWCConfigurator?.open?.({collection:fs.collection},$("#targetRoom")?.value||state.rooms[0]?.id||""));
-   results.querySelectorAll(".add").forEach(b=>b.onclick=()=>{try{addCatalogProduct(b.dataset.ref,$("#targetRoom")?.value||state.rooms[0]?.id||"",b.dataset.key||"")}catch(e){alert(`Impossible d’ajouter cet article : ${e.message||"erreur inconnue"}`)}});
+   // Only bind static catalogue buttons here; manufacturer cards own their quote/add action.
+   results.querySelectorAll(".add[data-ref]").forEach(b=>b.onclick=()=>{try{addCatalogProduct(b.dataset.ref,$("#targetRoom")?.value||state.rooms[0]?.id||"",b.dataset.key||"")}catch(e){alert(`Impossible d’ajouter cet article : ${e.message||"erreur inconnue"}`)}});
    $$(".lookup-photo",results).forEach(b=>b.onclick=()=>lookupCatalogPhoto(b.dataset.ref,b,b.dataset.key||""));
    $$(".hotbath-web-photo",results).forEach(b=>b.onclick=()=>useHotbathWebImageForCatalog(b.dataset.ref,b,b.dataset.key||""));
    $$(".compare-toggle",results).forEach(b=>b.onclick=()=>toggleCompare(b.dataset.key));
