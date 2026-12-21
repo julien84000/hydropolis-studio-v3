@@ -251,3 +251,19 @@ test('5mm : rendu officiel du thermostat 7286 et conservation de son corps',()=>
  });
  a.notDeepEqual(...images);
 });
+
+test('3.6 : deux finitions officielles du 3DA5, corps et prix préservés',()=>{
+ const rows=structuredClone(model);
+ media.hydrate(rows,payload);
+ const refs=['RWIT3DA50341','RWIT3DA50441'];
+ const images=refs.map(ref=>{
+  const row=rows.find(p=>p.reference===ref);
+  a.equal(row.imageFinishMatch,'exact');a.equal(row.treemmeImageKind,'render');
+  a.equal(cfg.priceFor(row).total,1085);
+  a.equal(cfg.priceFor(row).body.reference,'RWIT51A5ZZ01');
+  a.equal(media.projectImage(row,row).src,row.image);
+  a.match(row.image,new RegExp(ref.toLowerCase()+'\\.webp$'));
+  return fs.readFileSync(path.join(dir,row.image));
+ });
+ a.notDeepEqual(...images);
+});
