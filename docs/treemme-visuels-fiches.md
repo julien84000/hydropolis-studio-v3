@@ -54,3 +54,11 @@ générés sont stockés dans les packs WebP existants ; le chargeur contrôle l
 empreintes avant de les installer. Les fichiers déjà disponibles, références,
 prix et corps d'encastrement restent inchangés. Les 12 rendus rejetés des deux
 configurations IT6577 ne sont pas inclus.
+
+### V11.64.240 : troisième lot 5mm
+
+102 rendus fabricant supplémentaires pour 17 modèles de mitigeurs et
+thermostatiques. Vérification du modèle et du code complet dans le
+configurateur officiel, puis vérification des octets après reconstitution
+des packs. Exemple : RWIT 28C2 03 03 et RWIT 28C2 04 03, 896 € HT
+avec le corps RWIT 22A2 ZZ 01. Aucun prix, lien de corps ou projet modifié.

@@ -222,3 +222,16 @@ test('Second 5mm batch ships exact per-reference renders through the installer',
  a.equal(cfg.priceFor(bronze).total,1499);
  a.equal(cfg.priceFor(bronze).body.reference,'RWIT2851ZZ98');
 });
+
+test('5mm : rendus directs 28C2 en bronze et or, sans changer les données d’achat',()=>{
+  const bronze=model.find(p=>p.reference==='RWIT28C20303');
+  const gold=model.find(p=>p.reference==='RWIT28C20403');
+  for(const row of [bronze,gold]){
+    a.equal(row.internalReference,'RWIT22A2ZZ01');
+    a.equal(row.price+row.internalPrice,896);
+  }
+  const b=payload.variants[bronze.reference], g=payload.variants[gold.reference];
+  a.equal(b.kind,'render'); a.equal(g.kind,'render');
+  a.match(b.image,/rwit28c20303\.webp$/); a.match(g.image,/rwit28c20403\.webp$/);
+  a.notEqual(b.image,g.image);
+});
