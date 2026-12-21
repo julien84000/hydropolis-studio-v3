@@ -412,3 +412,16 @@ test('TAG# Tonda et Filo gardent le rendu exact, le total et l’article dans le
    a.notDeepEqual(...images);
  }
 });
+
+test('TAG# Quadra conserve la bonne finition et 255,15 € HT dans le projet',()=>{
+ const rows=structuredClone(model);
+ media.hydrate(rows,payload);
+ const pics=['IT1Z01SZZZZZ','IT1Z01DDZZZZ'].map(ref=>{
+   const row=rows.find(p=>p.reference===ref);
+   a.equal(row.collection,'TAG# Quadra'); a.equal(row.imageFinishMatch,'exact'); a.equal(row.treemmeImageKind,'render');
+   a.equal(cfg.priceFor(row).total,255.15); a.equal(cfg.priceFor(row).body,null);
+   a.equal(media.projectImage(row,row).src,'/treemme/media/'+ref.toLowerCase()+'.webp');
+   return fs.readFileSync(path.join(dir,row.image));
+ });
+ a.notDeepEqual(...pics);
+});
