@@ -188,6 +188,49 @@
       ...(technical?{technicalSheetUrl:technical,technicalSheetLabel:"Fiche technique fabricant du modèle"}:{}),
       ...(drawing?{drawingUrl:drawing,drawingType:/\.png$/i.test(drawing)?"image":"",drawingLabel:"Plan coté fabricant du modèle"}:{})};
   }
+  // Standard panels: manufacturer price list pp. 69, 77, 90 and 91.
+  const showerSideGroups={
+    slim:[[70,67.5,69,303,312,440],[80,77.5,79,349,358,505],[90,87.5,89,373,382,541],[100,97.5,99,396,405,574]],
+    style:[[70,67,69,328,328,344],[75,73,75,339,339,356],[80,77,79,346,346,363],[90,87,89,368,368,387],[100,97,99,450,450,472]],
+    inline:[[30,28,30,289,289,303],[40,38,40,303,303,318],[50,48,50,346,346,363]]
+  };
+  const decimal=n=>n.toLocaleString("fr-FR");
+  const widthLabel=(lo,hi)=>decimal(lo)+"–"+decimal(hi)+" cm";
+  function standardShowerGroups(id,ref,profile){
+    if(id==="single-fixed-panel")return [{key:"wing",kind:"wing",title:"Aile pivotante",required:false}];
+    if(["slim-pivot-door","slim-sliding-door"].includes(id)){
+      if(id==="slim-sliding-door"&&!/^MP152/.test(ref))return [];
+      return [{key:"side",kind:"slim",title:"Panneau de retour",required:/^MP152/.test(ref)}];
+    }
+    if(["style-pivot-door","style-sliding-door"].includes(id)&&["NB","MG"].includes(profile)){
+      const groups=[{key:"side",kind:"style",title:"Panneau de retour",required:false}];
+      if(id==="style-pivot-door")groups.unshift({key:"inline",kind:"inline",title:"Panneau fixe en ligne",required:false});
+      return groups;
+    }
+    return [];
+  }
+  function standardShowerChoices(group,profile){
+    if(group.kind==="wing")return [{reference:"MP90530P"+profile,width:"30 cm",price:profile==="CR"?221:profile==="BM"?342:468,page:26}];
+    return showerSideGroups[group.kind].map(([n,lo,hi,a,b,c])=>{
+      const code=group.kind==="inline"?"MP102"+n:(group.kind==="slim"?"MP150":"MP100")+String(n).padStart(3,"0")+"L";
+      return {reference:code+profile,width:widthLabel(lo,hi),price:group.kind==="slim"?(profile==="CR"?a:profile==="BM"?b:c):(profile==="NB"?a:c),
+        page:group.kind==="inline"?90:group.kind==="style"?91:69};
+    });
+  }
+  function standardShowerOptions(id,profile){
+    if(id==="style-sliding-door")return [
+      {ref:profile==="NB"?"MPACC014":"MPACC024",price:profile==="NB"?122:129,page:85,label:"Profilé d’extension coulissante +2 cm (2 × 200 cm)"},
+      {ref:"MPACC009",price:89,page:85,label:"Fermeture amortie"}
+    ];
+    if(id==="style-pivot-door")return [{ref:profile==="NB"?"MPACC015":"MPACC025",price:profile==="NB"?117:122,page:88,label:"Profilé d’extension pivotante +2 cm (2 × 200 cm)"}];
+    return [];
+  }
+  function showerPart(main,fields){
+    return {manufacturer:"Sanycces",collection:main.collection,category:"Douche",productType:"Parois de douche",finish:main.finish,
+      quantity:1,pricingUnit:"piece",pricingStatus:"verified",configuratorType:"sanycces-2026",manufacturerUrl:main.manufacturerUrl,
+      image:"",images:[],imageFinishMatch:"missing",...(main.technicalSheetUrl?{technicalSheetUrl:main.technicalSheetUrl,technicalSheetLabel:"Fiche technique de l’ensemble"}:{}),
+      ...fields,totalPrice:fields.price};
+  }
   // Keep the manufacturer's main reference and each priced accessory separate.
   function quoteBundle(models,id,ref,selection={}){
     const variant=models.find(m=>m.id===id)?.variants?.find(v=>v.ref===ref);
@@ -217,14 +260,48 @@
       main.sanyccesVariant[key]=variant[key];
       main.price+=variant[key];main.totalPrice=main.price;
     }
+    const profile=String(variant.finish||"").slice(0,2);
+    const groups=standardShowerGroups(id,ref,profile), allowed=standardShowerOptions(id,profile);
+    if(groups.length||allowed.length){
+      main.standardShower={};
+      const hasSide=Boolean(selection.shower?.side);
+      const n=Number(ref.match(/^(?:MP100|MP101|MP151)(\d{3})/)?.[1]);
+      if(hasSide&&Number.isFinite(n)){
+        const bounds=id==="style-sliding-door"?[n-4,n-2]:id==="style-pivot-door"?[n-4.2,n-2.2]:[n-2,n-1];
+        main.designation+=" · Porte avec retour : cote de pose A1 "+widthLabel(...bounds)+" (voir plan)";
+      }
+      for(const group of groups){
+        const picked=String(selection.shower?.[group.key]||"");
+        if(!picked){if(group.required)return null;continue;}
+        const verified=standardShowerChoices(group,profile).find(x=>x.reference===picked);
+        if(!verified)return null;
+        main.standardShower[group.key]=picked;
+        records.push(showerPart(main,{reference:picked,designation:group.title+" · Largeur "+verified.width+" · H 200 cm · Verre transparent · "+main.finish,
+          price:verified.price,sanyccesVariant:{model:id,priceSource:{pdf:"SHOWER ENCLOSURES_E_2026.pdf",page:verified.page}}}));
+      }
+      const extras=[...new Set(selection.shower?.options||[])];
+      for(const ref of extras){
+        const item=allowed.find(row=>row.ref===ref);
+        if(!item)return null;
+        records.push(showerPart(main,{reference:ref,designation:item.label,price:item.price,
+          sanyccesVariant:{model:id,priceSource:{pdf:"SHOWER ENCLOSURES_E_2026.pdf",page:item.page}}}));
+      }
+      if(extras.length)main.standardShower.options=extras;
+    }
     return records;
   }
   function validBundle(models,records){
     if(!Array.isArray(records)||records.length<2)return false;
     const main=records[0],x=main.sanyccesVariant;
     if(!x)return false;
+    if(main.sanyccesCustom?.tariffKey){
+      const c=customAssembly(main.sanyccesCustom.tariffKey,main.sanyccesCustom);
+      if(!c||!([x.model,x.model==="single-combi-door-shower-enclosure"?"single-combi-to-wall":""].includes(main.sanyccesCustom.tariffKey)))return false;
+      const want=[[c.main.ref,c.main.total],...(c.addOn?[[c.addOn.ref,c.addOn.total]]:[]),...c.options.map(o=>[o.ref,o.price*o.qty])];
+      return want.length===records.length&&want.every(([ref,price],i)=>records[i].reference===ref&&records[i].price===price);
+    }
     const expected=quoteBundle(models,x.model,main.reference,{
-      reverseHT:!!x.reverseHT,accessory:records.some(r=>r.reference==='RAC00012SS')
+      reverseHT:!!x.reverseHT,accessory:records.some(r=>r.reference==='RAC00012SS'),shower:main.standardShower
     });
     return expected?.length===records.length&&expected.every((r,i)=>r.reference===records[i].reference&&r.price===records[i].price);
   }
@@ -287,9 +364,23 @@
       const cubo=product.collection==="Cubo"&&code.match(/^(?:MDU|MDB|TDU|TDB)002(KS|K)?$/);
       if(cubo)return {title:kitLabel(cubo[1]),detail:"",icon:"kit",code};
       const fixed=product.id==="single-fixed-panel"&&code.match(/^(MP905(070|080|090|100|110|120|130|140)) · transparent$/);
-      if(fixed)return {title:"Largeur "+(Number(fixed[2])-1)+"–"+Number(fixed[2])+" cm",detail:"Verre transparent",icon:"ruler",code:fixed[1]};
+      if(fixed)return {title:"Largeur "+(Number(fixed[2])-1)+"–"+Number(fixed[2])+" cm · hauteur 200 cm",detail:"Verre transparent",icon:"ruler",code:fixed[1]};
       const pivot=product.id==="style-pivot-door"&&code.match(/^(MP101(070|080|090|100)) · transparent$/);
-      if(pivot)return {title:"Largeur nominale "+Number(pivot[2])+" cm",detail:"Verre transparent",icon:"ruler",code:pivot[1]};
+      if(pivot){
+        const n=Number(pivot[2]), passage=({70:43,80:53,90:60,100:67})[n];
+        return {title:"Largeur nominale "+n+" cm",detail:"Verre transparent · pose "+widthLabel(n-4,n)+" · H 200 cm · avec retour "+widthLabel(n-4.2,n-2.2)+" · passage "+passage+" cm",icon:"ruler",code:pivot[1]};
+      }
+      const styleSliding=product.id==="style-sliding-door"&&code.match(/^(MP100(1[0-8]0)) · transparent$/);
+      if(styleSliding){
+        const n=Number(styleSliding[2]);
+        return {title:"Largeur "+widthLabel(n-3.5,n+.5)+" · hauteur 200 cm",detail:"Verre transparent · avec retour "+widthLabel(n-4,n-2),icon:"ruler",code:styleSliding[1]};
+      }
+      const slimLateral=product.id==="slim-sliding-door"&&code.match(/^(MP152(09[2468]|1[0-7][02468]|180)) · pour latéral$/);
+      if(slimLateral){
+        const n=Number(slimLateral[2]);
+        return {title:"Pour retour · largeur porte "+widthLabel(n-2.5,n-.5)+" · hauteur 200 cm",
+          detail:"Verre transparent · choisir aussi le panneau de retour",icon:"ruler",code:slimLateral[1]};
+      }
       const slimPivot=product.id==="slim-pivot-door"&&code.match(/^(MP151(09[2468]|1[0-3][02468]|140)) · transparent$/);
       if(slimPivot){
         const max=Number(slimPivot[2]);
@@ -337,6 +428,12 @@
   const singleCustomProfiles=["CR Chromé","BM Noir mat","MG Metal gun","RM Métal brut","NB Nickel brossé","BG Doré brossé","RG Doré rose brossé"];
   const slimCustomGlasses=singlePlainGlasses.filter(label=>!["Miroir","Decor"].includes(label));
   const singleCustomTariffs=Object.freeze({
+    "custom-MP920L-low":{"page":46,"heights":[150],"minH":0,"profiles":[111,144,222,222,222,222,222],"glass":["Transparent","Fumé","Coffee","Ice","Ice Fume","Ice Coffee","Miroir","Decor"],"rows":[[30,40,[265],[0,133,133,133,318,318,318,212]],[40,50,[314],[0,157,157,157,377,377,377,251]],[50,60,[334],[0,167,167,167,401,401,401,267]],[60,70,[385],[0,193,193,193,462,462,462,308]],[70,80,[424],[0,212,212,212,509,509,509,339]],[80,90,[444],[0,222,222,222,533,533,533,355]],[90,100,[492],[0,246,246,246,590,590,590,394]],[100,110,[531],[0,266,266,266,637,637,637,425]],[110,120,[559],[0,280,280,280,671,671,671,447]],[120,130,[598],[0,299,299,299,718,718,718,478]],[130,140,[645],[0,323,323,323,774,774,774,516]]],"ref":"MP920L"},
+    "single-shower-enclosure-for-bathtubs":{"page":52,"heights":[150],"minH":100,"profiles":[128,150,194,194,194,194,194],"glass":["Transparent","Decor","Fumé","Coffee","Ice","Ice Fume","Ice Coffee","Miroir","Flute"],"rows":[[70,85,[397],[0,199,199,199,476,476,476,476,318]],[85,100,[450],[0,225,225,225,540,540,540,540,360]]],"ref":"MP910"},
+    "single-combi-to-wall":{"page":39,"heights":[200],"minH":150,"profiles":[333,416,749,749,749,749,749],"glass":["Transparent","Fumé","Coffee","Ice","Ice Fume","Ice Coffee","Miroir","Decor"],"rows":[[100,110,[643],[0,268,268,268,643,643,643,429]],[110,120,[666],[0,278,278,278,666,666,666,444]],[120,130,[712],[0,297,297,297,712,712,712,474]],[130,140,[755],[0,315,315,315,755,755,755,503]],[140,150,[776],[0,324,324,324,776,776,776,518]],[150,160,[830],[0,346,346,346,830,830,830,554]],[160,170,[874],[0,364,364,364,874,874,874,582]],[170,180,[900],[0,375,375,375,900,900,900,600]]],"ref":"MP926","barIncluded":true},
+    "custom-MP905L":{"page":42,"heights":[200,240,300],"minH":150,"profiles":[89,111,139,139,139,139,139],"glass":["Transparent","Fumé","Coffee","Ice","Ice Fume","Ice Coffee","Miroir","Flute","Decor"],"rows":[[30,40,[318,424,477],[0,133,133,133,318,318,318,318,212]],[40,50,[377,502,565],[0,157,157,157,377,377,377,377,251]],[50,60,[401,534,601],[0,167,167,167,401,401,401,401,267]],[60,70,[462,616,693],[0,193,193,193,462,462,462,462,308]],[70,80,[509,678,763],[0,212,212,212,509,509,509,509,339]],[80,90,[533,710,799],[0,222,222,222,533,533,533,533,355]],[90,100,[590,787,886],[0,246,246,246,590,590,590,590,394]],[100,110,[637,850,956],[0,266,266,266,637,637,637,637,425]],[110,120,[671,894,1006],[0,280,280,280,671,671,671,671,447]],[120,130,[718,957,1076],[0,299,299,299,718,718,718,718,478]],[130,140,[774,1032,1161],[0,323,323,323,774,774,774,774,516]]],"ref":"MP905L"},
+    "custom-MP920L":{"page":46,"heights":[200],"minH":150,"profiles":[111,144,222,222,222,222,222],"glass":["Transparent","Fumé","Coffee","Ice","Ice Fume","Ice Coffee","Miroir","Decor"],"rows":[[30,40,[318],[0,133,133,133,318,318,318,212]],[40,50,[377],[0,157,157,157,377,377,377,251]],[50,60,[401],[0,167,167,167,401,401,401,267]],[60,70,[462],[0,193,193,193,462,462,462,308]],[70,80,[509],[0,212,212,212,509,509,509,339]],[80,90,[533],[0,222,222,222,533,533,533,355]],[90,100,[590],[0,246,246,246,590,590,590,394]],[100,110,[637],[0,266,266,266,637,637,637,425]],[110,120,[671],[0,280,280,280,671,671,671,447]],[120,130,[718],[0,299,299,299,718,718,718,478]],[130,140,[774],[0,323,323,323,774,774,774,516]]],"ref":"MP920L"},
+    "custom-MP905P":{"page":31,"heights":[200],"minH":150,"profiles":[117,139,183,183,183,183,183],"glass":["Transparent","Fumé","Coffee","Ice","Ice Fume","Ice Coffee","Miroir","Flute","Decor"],"rows":[[30,45,[300],[0,125,125,125,300,300,300,300,200]]],"ref":"MP905P","inclusiveMinimum":true},
     "slim-pivot-door":{ref:"MP151",page:79,heights:[200],minH:150,glass:slimCustomGlasses,profiles:[472,500,583,583,583,583,583],rows:[[90,100,[764],[0,319,319,319,764,764]],[100,110,[776],[0,324,324,324,776,776]],[110,120,[802],[0,334,334,334,802,802]],[120,130,[848],[0,354,354,354,848,848]],[130,140,[937],[0,391,391,391,937,937]]]},
     "slim-sliding-door":{ref:"MP150",page:71,heights:[200],minH:150,glass:slimCustomGlasses,profiles:[416,444,527,527,527,527,527],rows:[[90,100,[715],[0,298,298,298,715,715]],[100,110,[742],[0,309,309,309,742,742]],[110,120,[791],[0,330,330,330,791,791]],[120,130,[816],[0,340,340,340,816,816]],[130,140,[907],[0,378,378,378,907,907]],[140,150,[956],[0,399,399,399,956,956]],[150,160,[980],[0,409,409,409,980,980]],[160,170,[1032],[0,430,430,430,1032,1032]],[170,180,[1081],[0,451,451,451,1081,1081]]]},
 
@@ -364,11 +461,32 @@
     {label:"Barre parallèle · paroi de 100 cm max.",maxWidth:100,refs:["MPACC006","MPACC010","MPACC016","MPACC026","MPACC017","MPACC018","MPACC019"],prices:[122,167,178,178,178,178,178]},
     {label:"Profilé pour plafond",refs:singleCustomProfiles.map(x=>"MPACC033"+x.slice(0,2)),prices:[89,111,139,139,139,139,139]}
   ];
-  function singleCustomPrice(id,{width,height,glass,profile,fixation=null}){
-    if(!Object.hasOwn(singleCustomTariffs,id))return null;
-    const t=singleCustomTariffs[id];
-    if(!Number.isFinite(width)||!Number.isFinite(height)||height<t.minH)return null;
-    const row=t.rows.find(([from,to])=>width>from&&width<=to);
+  const slimReturnRows=[[318,133],[377,157],[401,167],[462,193],[509,212],[533,222],[590,246],[637,266],[671,280]];
+  const customSlimReturn={ref:"MP150L",page:72,heights:[200],minH:150,profiles:[111,139,167,167,167,167,167],glass:slimCustomGlasses,
+    rows:slimReturnRows.map(([b,g],i)=>[30+i*10,40+i*10,[b],[0,g,g,g,b,b]])};
+  const customTariff=id=>id==="custom-MP150L"?customSlimReturn:singleCustomTariffs[id];
+  const customMounts={
+    "single-fixed-panel":[["custom-MP905P","Avec aile pivotante MP905P"],["custom-MP905L","Avec panneau de retour MP905L"]],
+    "single-swing-door-shower-enclosure":[["custom-MP920L","Avec panneau de retour MP920L"],["custom-MP920L-low","Avec retour sur muret MP920L"]],
+    "single-combi-door-shower-enclosure":[["custom-MP905L","Avec panneau de retour MP905L"]],
+    "single-combi-to-wall":[["custom-MP920L","Avec panneau de retour MP920L"],["custom-MP920L-low","Avec retour sur muret MP920L"]],
+    "slim-sliding-door":[["custom-MP150L","Avec panneau de retour MP150L"]],
+    "slim-pivot-door":[["custom-MP150L","Avec panneau de retour MP150L"]]
+  };
+  function widthBounds(t,index,withSide=false){
+    const row=t.rows[index];
+    if(withSide&&t.ref==="MP150")return [row[0]-.5,row[1]-.5];
+    if(withSide&&t.ref==="MP151")return [index===0?90:row[0]-1,row[1]-1];
+    return row.slice(0,2);
+  }
+  function customWidthRow(t,width,withSide=false){
+    return t.rows.findIndex((_,i)=>{const [lo,hi]=widthBounds(t,i,withSide);return (width>lo||i===0&&t.inclusiveMinimum&&width===lo)&&width<=hi;});
+  }
+  function singleCustomPrice(id,{width,height,glass,profile,fixation=null,withSide=false}){
+    if(id!=="custom-MP150L"&&!Object.hasOwn(singleCustomTariffs,id))return null;
+    const t=customTariff(id);
+    if(!Number.isFinite(width)||!Number.isFinite(height)||height<=0||height<t.minH)return null;
+    const row=t.rows[customWidthRow(t,width,withSide)];
     const h=t.heights.findIndex(max=>height<=max), g=t.glass.indexOf(glass), p=singleCustomProfiles.indexOf(profile);
     if(!row||h<0||g<0||p<0||(glass==="Flute"&&height>=240))return null;
     const fixing=Number.isInteger(fixation)?singleFixations[fixation]:null;
@@ -379,13 +497,70 @@
     const [,,base,glasses]=row;
     const parts={base:base[h],glass:glasses[g],profile:t.profiles[p],fixing:t.ref==="MP905"?fixing.prices[p]:0};
     return {ref:t.ref,page:t.page,parts,total:Object.values(parts).reduce((sum,value)=>sum+value,0),
-      fixingRef:t.ref==="MP905"?fixing.refs[p]:"",fixingLabel:t.ref==="MP905"?fixing.label:t.barIncluded||t.ref==="MP935"||t.ref==="MP940"?"Fixation incluse":""};
+      fixingRef:t.ref==="MP905"?fixing.refs[p]:"",fixingLabel:t.ref==="MP905"?fixing.label:t.ref==="MP935"||t.ref==="MP940"?fixingForCentral(width):t.barIncluded?"Barre de fixation incluse":""};
   }
-  function renderSingleCustom(host,model,onAdd){
-    const t=singleCustomTariffs[model.id], fixed=t.ref==="MP905";
+  function fixingForCentral(width){
+    if(!Number.isFinite(width))return "";
+    return width<=200?"Barre de fixation 200 cm incluse":"Barres articulées de 100 cm max. incluses";
+  }
+  function customDimensionText(t){
+    const from=t.rows[0][0],to=t.rows.at(-1)[1];
+    return "Largeur A : plus de "+from+" cm, jusqu’à "+to+" cm · hauteur H : "+t.minH+" à "+t.heights.at(-1)+" cm.";
+  }
+  function customShowerOptions(ref,side){
+    const map={
+      MP905:[[0],false,["ESCOTEREC"]],
+      MP920:[[1],true,side?[]:["ESCOTEANG"]],
+      MP930:[[2],false,[]],
+      MP925:[[1],true,side?[]:["ESCOTEREC","ESCOTEANG"]],
+      MP926:[[1],true,["ESCOTEREC"]],
+      MP935:[[1],true,["ESCOTEREC","ESCOTEANG"]],
+      MP940:[[2],false,["ESCOTEREC","ESCOTEANG"]],
+      MP910:[[0],false,["ESCOTEANG","ESCOTECUR"]],
+      MP150:[[1],false,[]],MP151:[[1],false,[]]
+    };
+    const [hole,opening,cuts]=map[ref]||[[0],false,[]], menu=[];
+    if(hole[0])menu.push(["drilling","Perçage du verre",[{key:"GLASSHOLE",ref:"GLASSHOLE",qty:hole[0],price:56,label:hole[0]===2?"Deux perçages · plan à fournir":"Un perçage · plan à fournir"}]]);
+    if(opening&&side!=="custom-MP920L-low"){
+      const ids=["MP925","MP935"].includes(ref)?["MPACC040","MPACC043"]:side?["MPACC039","MPACC042"]:["MPACC038","MPACC041"];
+      menu.push(["opening","Ouverture à 180°",ids.map((x,i)=>({key:x,ref:x,qty:1,price:28,label:(i===0?"Transparent":"Noir")}))]);
+    }
+    const cutNames={ESCOTEREC:"Droite",ESCOTEANG:"D’angle",ESCOTECUR:"Courbe"};
+    if(cuts.length)menu.push(["cut","Découpe du verre",cuts.map(x=>({key:x,ref:x,qty:1,price:67,label:cutNames[x]+" · plan à fournir"}))]);
+    return menu;
+  }
+  function customAssembly(id,selection){
+    const side=selection.side||"";
+    if(side&&!(customMounts[id]||[]).some(([key])=>key===side))return null;
+    const lowWall=side==="custom-MP920L-low";
+    const main=singleCustomPrice(id,{...selection,withSide:!!side});
+    if(!main)return null;
+    const options=[];
+    for(const [key,value] of Object.entries(selection.extras||{})){
+      if(!value)continue;
+      const verified=customShowerOptions(main.ref,side).find(x=>x[0]===key)?.[2].find(x=>x.key===value);
+      if(!verified)return null;
+      options.push(verified);
+    }
+    let addOn=null;
+    if(side){
+      if(id==="single-fixed-panel"&&![0,1].includes(selection.fixation))return null;
+      addOn=singleCustomPrice(side,{...selection,width:selection.sideWidth,height:lowWall?selection.sideHeight:selection.height});
+      if(lowWall&&!(selection.sideHeight<selection.height))return null;
+      if(!addOn)return null;
+      const profile=singleCustomProfiles.indexOf(selection.profile);
+      const fixing=main.ref==="MP905"&&addOn.ref==="MP905L"?singleFixations[2]:main.ref==="MP920"?singleFixations[0]:null;
+      addOn.fixingRef=fixing?.refs[profile]||"";
+      addOn.fixingLabel=fixing?.label||"";
+      if(fixing){addOn.parts.fixing=fixing.prices[profile];addOn.total+=fixing.prices[profile];}
+    }
+    return {main,addOn,options,total:main.total+(addOn?.total||0)+options.reduce((sum,o)=>sum+o.price*o.qty,0)};
+  }
+  function renderSingleCustom(host,model,onAdd,id=model.id){
+    const t=customTariff(id), fixed=t.ref==="MP905";
     const details=el("details","","sanycces-single-custom");
     details.open=!model.variants?.length;
-    details.append(el("summary","Sur mesure · choix du verre"),el("p","Tarif public HT du fabricant, hors découpe, perçage et options d’ouverture."));
+    details.append(el("summary","Sur mesure · choix du verre"),el("p","Tarif public HT du fabricant. Les options tarifées s’ajoutent uniquement si tu les sélectionnes."));
     const controls=el("div","","sanycces-choice-fields");
     const dimensions=el("div","","sanycces-custom-dimensions");
     function number(label,min,max){
@@ -393,8 +568,62 @@
       input.type="number";input.step="any";input.min=min;input.max=max;input.placeholder=min+" à "+max;
       wrap.append(input);dimensions.append(wrap);return input;
     }
-    const width=number("Largeur de pose A (cm)",t.rows[0][0],t.rows.at(-1)[1]),height=number("Hauteur H (cm)",t.minH,t.heights.at(-1));
-    controls.append(dimensions);
+    const minW=t.rows[0][0],maxW=t.rows.at(-1)[1],maxH=t.heights.at(-1);
+    const width=number("Largeur de pose A (cm)",minW,maxW),height=number("Hauteur H (cm)",t.minH,maxH);
+    const central=t.ref==="MP935"||t.ref==="MP940";
+    const mounts=customMounts[id]||[], hasMounts=mounts.length>0;
+    const mount=el("select");mount.setAttribute("aria-label","Montage");
+    mount.add(new Option("Sans panneau ou aile supplémentaire",""));
+    mounts.forEach(([key,label])=>mount.add(new Option(label,key)));
+    const mountLabel=el("label","Montage");mountLabel.append(mount);
+    if(hasMounts)controls.append(mountLabel);
+    const sideBox=el("label","Largeur du panneau ou de l’aile (cm)"),sideInput=el("input");
+    sideInput.type="number";sideInput.step="any";sideInput.setAttribute("aria-label","Largeur du panneau ou de l’aile (cm)");
+    sideBox.hidden=true;sideBox.append(sideInput);
+    const sideHeightBox=el("label","Hauteur du verre sur le muret (cm)"),sideHeightInput=el("input");
+    sideHeightInput.type="number";sideHeightInput.step="any";sideHeightInput.max=150;sideHeightInput.setAttribute("aria-label","Hauteur du verre sur le muret (cm)");
+    sideHeightBox.hidden=true;sideHeightBox.append(sideHeightInput);
+    const lowWallNote=el("p","Sur muret : joint ballon à la place du joint magnétique, fermeture non totalement étanche. Mesures et plan à valider avant commande.","sanycces-photo-note");
+    lowWallNote.hidden=true;
+    const rangeWrap=el("label","Tranches de largeur du fabricant","sanycces-custom-range");
+    const range=el("select");range.setAttribute("aria-label","Tranches de largeur du fabricant");
+    function fillRanges(){
+      range.replaceChildren(new Option("Toutes les tranches",""));
+      t.rows.forEach((_,i)=>{const [lo,hi]=widthBounds(t,i,!!mount.value);
+        range.add(new Option(widthLabel(lo,hi)+(central?(hi<=200?" · fixation jusqu’à 200 cm":" · barres articulées"):""),String(i)));
+      });
+    }
+    fillRanges();
+    rangeWrap.append(range);
+    const dimensionsHelp=el("p",customDimensionText(t),"sanycces-photo-note");
+    const fittingHelp=el("p",central?"Jusqu’à 200 cm : barre de fixation. Au-delà : barres articulées de 100 cm max.":"","sanycces-photo-note");
+    controls.append(rangeWrap,dimensions,sideBox,sideHeightBox,lowWallNote,dimensionsHelp);
+    if(central)controls.append(fittingHelp);
+    if(t.ref==="MP940"||t.ref==="MP930")controls.append(el("small","La fiche et le tarif divergent sur le passage utile de la porte. Cote à confirmer avant commande.","sanycces-photo-note"));
+    const variants=el("details","","sanycces-shower-tech-variants");
+    const matrix=el("table"),head=el("thead"),body=el("tbody"),header=el("tr");
+    for(const text of ["Largeur de pose","Hauteur","Montage"]){const th=el("th",text);th.scope="col";header.append(th);}
+    head.append(header);matrix.append(head,body);variants.append(el("summary","Voir toutes les tranches du fabricant"),matrix);controls.append(variants);
+    function fillMatrix(){
+      body.replaceChildren();
+      t.rows.forEach((_,i)=>{
+        const [lo,hi]=widthBounds(t,i,!!mount.value),line=el("tr");
+        const button=el("button",widthLabel(lo,hi));button.type="button";button.onclick=()=>{range.value=String(i);range.onchange();};
+        const cell=el("td");cell.append(button);line.append(cell,el("td",t.minH+"–"+maxH+" cm"),
+          el("td",central?fixingForCentral(hi):mount.value?"Porte / paroi avec complément":"Selon configuration"));
+        body.append(line);
+      });
+    }
+    fillMatrix();
+    range.onchange=()=>{
+      if(range.value!==""){
+        const [lo,hi]=widthBounds(t,Number(range.value),!!mount.value);
+        if(!(width.valueAsNumber>lo&&width.valueAsNumber<=hi))width.value="";
+        width.placeholder="Plus de "+lo+" à "+hi+" cm";
+        width.focus();
+      }else width.placeholder="Plus de "+minW+" à "+maxW+" cm";
+      refresh();
+    };
     let glass="",profile="";
     function palette(title,labels,choose){
       const group=el("fieldset","","sanycces-choice-field");
@@ -412,6 +641,31 @@
       singleFixations.forEach((f,i)=>select.add(new Option(f.label,String(i))));
       wrap.append(select);controls.append(wrap);fix=select;
     }
+    const extrasUI=el("div","","sanycces-choice-fields"),extrasState={};
+    function fillExtras(){
+      extrasUI.replaceChildren();
+      for(const key of Object.keys(extrasState))delete extrasState[key];
+      for(const [key,label,options] of customShowerOptions(t.ref,mount.value)){
+        const wrap=el("label",label), select=el("select");select.setAttribute("aria-label",label);select.add(new Option("Sans option",""));
+        options.forEach(x=>select.add(new Option(x.label+" · "+x.ref+" · +"+x.price*x.qty+" € HT",x.key)));
+        select.onchange=()=>{extrasState[key]=select.value;refresh();};
+        wrap.append(select);extrasUI.append(wrap);
+      }
+    }
+    fillExtras();controls.append(extrasUI);
+    mount.onchange=()=>{
+      sideBox.hidden=!mount.value;sideInput.value="";sideHeightInput.value="";sideHeightBox.hidden=lowWallNote.hidden=mount.value!=="custom-MP920L-low";
+      const side=mount.value&&customTariff(mount.value);
+      if(side){
+        sideInput.min=side.rows[0][0];sideInput.max=side.rows.at(-1)[1];
+        sideInput.placeholder=sideInput.min+" à "+sideInput.max;
+      }
+      const [lo]=widthBounds(t,0,!!mount.value),[,hi]=widthBounds(t,t.rows.length-1,!!mount.value);
+      width.min=lo;width.max=hi;width.placeholder=lo+" à "+hi;
+      width.parentElement.firstChild.textContent=mount.value&&t.ref.startsWith("MP15")?"Largeur de pose A1 (cm)":"Largeur de pose A (cm)";
+      dimensionsHelp.textContent=mount.value&&t.ref.startsWith("MP15")?"Cote A1 avec retour : plus de "+decimal(lo)+" à "+decimal(hi)+" cm. Hauteur commune de "+t.minH+" à "+maxH+" cm.":customDimensionText(t);
+      fillRanges();fillMatrix();fillExtras();refresh();
+    };
     const output=el("p","","sanycces-choice-price");output.setAttribute("aria-live","polite");
     const btn=el("button","Ajouter la paroi au devis","sanycces-add");btn.type="button";btn.hidden=!onAdd;btn.disabled=true;
     const result=el("div","","sanycces-custom-result");
@@ -420,33 +674,59 @@
     function refresh(){
       glassUI.select(glass);profileUI.select(profile);
       const w=width.valueAsNumber,h=height.valueAsNumber;
-      const selection={width:w,height:h,glass,profile,fixation:fix?.value?Number(fix.value):null};
-      const price=singleCustomPrice(model.id,selection);
+      const row=customWidthRow(t,w,!!mount.value);
+      if(Number.isFinite(w))range.value=row<0?"":String(row);
+      if(central)fittingHelp.textContent=row>=0?fixingForCentral(w):"Jusqu’à 200 cm : barre de fixation. Au-delà : barres articulées de 100 cm max.";
+      const invalidWidth=Number.isFinite(w)&&row<0;
+      const invalidHeight=Number.isFinite(h)&&(h<t.minH||h>maxH);
+      width.setAttribute("aria-invalid",String(invalidWidth));height.setAttribute("aria-invalid",String(invalidHeight));
+      const selection={width:w,height:h,glass,profile,fixation:fix?.value?Number(fix.value):null,
+        side:mount.value,sideWidth:sideInput.valueAsNumber,sideHeight:sideHeightInput.valueAsNumber,extras:{...extrasState}};
+      const assembly=customAssembly(id,selection),price=assembly?.main;
       btn.disabled=!price;btn.onclick=null;
       if(!price){
-        output.textContent=glass==="Flute"&&h>=240?"Flute non disponible à cette hauteur."
+        output.textContent=invalidWidth||invalidHeight?[
+            invalidWidth?"Largeur "+w+" cm hors tarif : plus de "+minW+" à "+maxW+" cm.":"",
+            invalidHeight?"Hauteur "+h+" cm hors tarif : "+t.minH+" à "+maxH+" cm.":""
+          ].filter(Boolean).join(" ")
+          :glass==="Flute"&&h>=240?"Flute non disponible à cette hauteur."
           :t.ref==="MP940"&&glass==="Decor"?"Decor sur double porte : perçages à confirmer avant chiffrage."
+          :mount.value&&fixed&&fix?.value&&!["0","1"].includes(fix.value)?"Avec un retour ou une aile, choisir une barre de fixation articulée."
           :fix?.value==="2"&&w>100?"La barre parallèle est limitée à une largeur de 100 cm."
+          :mount.value==="custom-MP920L-low"?"Renseigne la largeur et la hauteur du retour sur muret, dans sa plage de 150 cm maximum.":mount.value?"Vérifie la largeur du panneau et la hauteur commune selon la fiche."
           :Number.isFinite(w)&&Number.isFinite(h)&&glass&&profile&&(!fixed||fix?.value)?"Dimensions hors plage tarifée."
           :"Renseigne les dimensions, le vitrage, le profil"+(fixed?" et la fixation.":".");
         return;
       }
       const {parts,total}=price;
-      output.textContent=price.ref+" · "+money(total)+" HT (base "+money(parts.base)+" + verre "+money(parts.glass)+" + profil "+money(parts.profile)+(fixed?" + fixation "+money(parts.fixing):price.fixingLabel?" · fixation incluse":"")+")";
+      output.textContent=price.ref+" · "+money(total)+" HT (base "+money(parts.base)+" + verre "+money(parts.glass)+" + profil "+money(parts.profile)+(fixed?" + fixation "+money(parts.fixing):price.fixingLabel?" · "+price.fixingLabel:"")+")"+
+        (assembly.addOn?" + "+assembly.addOn.ref+" "+money(assembly.addOn.total):"")+
+        (assembly.options.length?" + options "+money(assembly.options.reduce((sum,o)=>sum+o.price*o.qty,0)):"")+
+        (assembly.total!==total?" · Total "+money(assembly.total)+" HT":"");
       btn.onclick=async()=>{
         btn.disabled=true;
         const image=safeLink(model.image,"drawings"), technical=model.documents?.find(d=>d.label==="Fiche technique"&&safeLink(d.href,"documents"))?.href;
         const finish=glass+" · "+profile;
-        const designation=[model.title,"Sur mesure",w+" × "+h+" cm","Verre "+glass,"Profil "+profile,price.fixingRef?price.fixingLabel+" ("+price.fixingRef+")":price.fixingLabel].filter(Boolean).join(" · ");
+        const designation=[id==="single-combi-to-wall"?"Single · Porte Combi murale":model.title,"Sur mesure",w+" × "+h+" cm","Verre "+glass,"Profil "+profile,price.fixingRef?price.fixingLabel+" ("+price.fixingRef+")":price.fixingLabel].filter(Boolean).join(" · ");
         const product={manufacturer:"Sanycces",reference:price.ref,collection:model.collection,category:"Douche",productType:model.family,
           designation,finish,quantity:1,pricingUnit:"piece",price:total,totalPrice:total,pricingStatus:"verified",configuratorType:"sanycces-2026",
           manufacturerUrl:safeLink(model.source),image,images:image?[image]:[],imageSource:image?"Photo fabricant du modèle · finition illustrative":"",
           imageFinishMatch:image?"model-only":"missing",sanyccesVariant:{model:model.id,priceSource:{pdf:"SHOWER ENCLOSURES_E_2026.pdf",page:price.page}},
-          sanyccesCustom:{...selection,parts,fixingRef:price.fixingRef},...(technical?{technicalSheetUrl:technical,technicalSheetLabel:"Fiche technique fabricant du modèle"}:{})};
-        try{await onAdd?.(product);}catch(error){output.textContent=error.message||"Impossible d’ajouter la paroi.";}finally{btn.disabled=false;}
+          sanyccesCustom:{...selection,tariffKey:id,parts,fixingRef:price.fixingRef},...(technical?{technicalSheetUrl:technical,technicalSheetLabel:"Fiche technique fabricant du modèle"}:{})};
+        const children=[];
+        if(assembly.addOn){
+          const a=assembly.addOn,sideH=selection.side==="custom-MP920L-low"?selection.sideHeight:h;
+          children.push(showerPart(product,{reference:a.ref,designation:[a.ref==="MP905P"?"Aile pivotante":selection.side==="custom-MP920L-low"?"Panneau de retour sur muret":"Panneau de retour",decimal(selection.sideWidth)+" × "+decimal(sideH)+" cm",finish,
+            a.fixingRef? a.fixingLabel+" ("+a.fixingRef+")":""].filter(Boolean).join(" · "),price:a.total,
+            sanyccesVariant:{model:model.id,priceSource:{pdf:"SHOWER ENCLOSURES_E_2026.pdf",page:a.page}},
+            sanyccesCustom:{width:selection.sideWidth,height:sideH,glass,profile,parts:a.parts,fixingRef:a.fixingRef}}));
+        }
+        for(const o of assembly.options)children.push(showerPart(product,{reference:o.ref,designation:o.qty>1?o.label+" ("+o.qty+" × "+o.price+" € HT)":o.label,price:o.price*o.qty,
+          sanyccesVariant:{model:model.id,priceSource:{pdf:"SHOWER ENCLOSURES_E_2026.pdf",page:price.page}}}));
+        try{await onAdd?.(children.length?[product,...children]:product);}catch(error){output.textContent=error.message||"Impossible d’ajouter la paroi.";}finally{btn.disabled=false;}
       };
     }
-    width.oninput=height.oninput=refresh;if(fix)fix.onchange=refresh;refresh();
+    width.oninput=height.oninput=sideInput.oninput=sideHeightInput.oninput=refresh;if(fix)fix.onchange=refresh;refresh();
     return details;
   }
   function slimPricingTabs(info,custom,standard){
@@ -508,7 +788,7 @@
         select.onchange=()=>choose(i,select.value,false);
         return select;
       });
-      const extras=el("div"),values={};
+      const extras=el("div","",product.family==="Parois de douche"?"sanycces-shower-extras":""),values={};
       row.after(extras);
       function update(){
         selects.forEach((select,i)=>{
@@ -544,13 +824,31 @@
         function refreshPrice(){
           const bundle=chosen&&quoteBundle(models,product.id,chosen.ref,values);
           const total=bundle?.reduce((sum,x)=>sum+x.price,0);
-          output.textContent=!chosen?"Choisissez les options pour voir la référence.":!bundle?"Référence ou option à confirmer":
+          const needsSide=chosen&&/^MP152/.test(chosen.ref)&&!values.shower?.side;
+          output.textContent=!chosen?"Choisissez les options pour voir la référence.":!bundle?(needsSide?"Choisir aussi le panneau de retour pour chiffrer l’ensemble.":"Référence ou option à confirmer"):
             (optionLine(product,chosen).length?optionLine(product,chosen).join(" · ")+" — ":"")+priceText(chosen)+bundle.slice(1).map(x=>" + "+x.reference+" · "+x.price+" € HT").join("")+
             (total!==chosen.price?" — Total "+total.toLocaleString("fr-FR")+" € HT":"");
           add.hidden=!bundle||!canQuote(product.id,chosen.ref);
           add.onclick=bundle?()=>requestQuote(product.id,chosen.ref,add,values):null;
         }
         if(chosen){
+          for(const group of standardShowerGroups(product.id,chosen.ref,chosen.finish?.slice(0,2))){
+            const label=el("label",group.title),select=el("select");
+            select.setAttribute("aria-label",group.title);
+            select.add(new Option(group.required?"Choisir un panneau de retour":"Sans "+group.title.toLowerCase(),""));
+            standardShowerChoices(group,chosen.finish?.slice(0,2)).forEach(x=>select.add(new Option("Largeur "+x.width+" · H 200 cm · "+x.price+" € HT · "+x.reference,x.reference)));
+            select.onchange=()=>{(values.shower??={})[group.key]=select.value;refreshPrice();};
+            label.append(select);extras.append(label);
+          }
+          for(const option of standardShowerOptions(product.id,chosen.finish?.slice(0,2))){
+            const label=el("label"),input=el("input");input.type="checkbox";
+            label.append(input,document.createTextNode(option.label+" · "+option.ref+" · +"+option.price+" € HT"));
+            input.onchange=()=>{
+              const selections=values.shower??={};
+              selections.options=(selections.options||[]).filter(ref=>ref!==option.ref);
+              if(input.checked)selections.options.push(option.ref);refreshPrice();
+            };extras.append(label);
+          }
           for(const [key,label] of [['reverseHT','Commande à gauche'],['cutHT','Découpe sur mesure · joindre le plan'],['accessory','Raccord inox']]){
             if(!chosen[key])continue;
             const input=el("input"),wrap=el("label");input.type="checkbox";
@@ -835,12 +1133,22 @@
         info.append(el("p",[r.collection,r.family].filter(Boolean).join(" · "),"sanycces-eyebrow"),el("h3",r.title));
         if(r.dimensions||r.installation)info.append(el("p",[r.dimensions,r.installation].filter(Boolean).join(" · ")));
         if(r.finishes?.length&&!Object.hasOwn(singleCustomTariffs,r.id))info.append(el("p","Finitions au catalogue : "+r.finishes.join(", ")));
+        if(r.collection==="Style"&&r.family==="Parois de douche")info.append(el("p","Verre transparent uniquement · hauteur 200 cm. Dimensions de la porte et des panneaux indiquées séparément.","sanycces-photo-note"));
         let custom;
         if(Object.hasOwn(singleCustomTariffs,r.id)){
-          custom=renderSingleCustom(info,r,typeof onAdd==="function"?async record=>{
+          const addCustom=typeof onAdd==="function"?async record=>{
             if(!await onAdd(record))throw Error("La paroi n’a pas été ajoutée.");
             d.close();
-          }:null);
+          }:null;
+          if(r.id==="single-combi-door-shower-enclosure"){
+            const wrap=el("label","Type de pose"),select=el("select");
+            select.setAttribute("aria-label","Type de pose");
+            select.add(new Option("Combi MP925",""));select.add(new Option("Combi mural MP926","wall"));
+            wrap.append(select);info.append(wrap);
+            custom=renderSingleCustom(info,r,addCustom);
+            const wall=renderSingleCustom(info,r,addCustom,"single-combi-to-wall");wall.hidden=true;
+            select.onchange=()=>{custom.hidden=!!select.value;wall.hidden=!select.value;};
+          }else custom=renderSingleCustom(info,r,addCustom);
         }
         if(illustratedOptions[r.id]){
           const host=el("div"), indicator=el("p","Chargement des options illustrées…");host.append(indicator);info.append(host);
@@ -865,7 +1173,16 @@
         } else if(r.variants?.length){
           const standard=renderChoices(info,r,requestQuote,canQuote,showFinishPhoto,models);
           standard.open=true;
-          if(custom&&r.collection==="Slim")slimPricingTabs(info,custom,standard);
+          if(custom&&(r.collection==="Slim"||r.id==="single-fixed-panel"))slimPricingTabs(info,custom,standard);
+        }
+        else if(r.id==="single-side-panel-for-a-shower-door"){
+          info.append(el("h4","Le retour se configure avec la porte"),el("p","MP920L avec MP920 ou MP926 · MP905L avec MP925 ou MP905. Porte et retour ont la même hauteur en pleine hauteur. Pour un muret bas, sélectionne le montage prévu dans le configurateur de la porte ; joint non totalement étanche et plan à confirmer."));
+          const links=el("div","","sanycces-row");
+          for(const [id,label] of [["single-swing-door-shower-enclosure","Configurer avec la porte en niche"],["single-combi-door-shower-enclosure","Configurer avec la Combi ou la Combi murale"],["single-fixed-panel","Configurer avec la paroi fixe"]]){
+            const parent=models.find(x=>x.id===id);if(!parent)continue;
+            const button=el("button",label);button.type="button";button.onclick=()=>{detail?.remove();detail=null;showProduct(parent,origin);};links.append(button);
+          }
+          info.append(links);
         }
         else if(!Object.hasOwn(singleCustomTariffs,r.id)){
           const hasPhotos=(r.finishes||[]).some(finish=>exactFinishPhoto(r,finish));
@@ -909,7 +1226,7 @@
       close.focus({preventScroll:true});
     } catch { status.textContent="Le catalogue Sanycces n’a pas pu être chargé. Fermez puis rouvrez le configurateur."; }
   }
-  const api={open,browseCatalogue,browseRows,indexModels,applyFinishMedia,optionDescription,dunaOptionTable,applyDunaCatalog,filter,safeLink,matchingVariants,quoteRecord,quoteBundle,singleCustomPrice,validBundle,validateSelection:records=>!!loadedModels&&validBundle(loadedModels,records)};
+  const api={open,browseCatalogue,browseRows,indexModels,applyFinishMedia,optionDescription,dunaOptionTable,applyDunaCatalog,filter,safeLink,matchingVariants,quoteRecord,quoteBundle,singleCustomPrice,customAssembly,validBundle,validateSelection:records=>!!loadedModels&&validBundle(loadedModels,records)};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   if(root)root.SanyccesConfigurator=api;
 })(typeof window==="undefined"?null:window);

@@ -173,3 +173,11 @@
 
 .sanycces-config .sanycces-slim-modes {margin-top:12px}
 .sanycces-config .sanycces-slim-modes button[aria-pressed=true] {border-color:#31503e;background:#edf2eb;font-weight:700}
+
+.sanycces-config .sanycces-custom-range select {width:100%;min-width:0}
+.sanycces-config .sanycces-single-custom [aria-invalid=true] {border-color:#a13425;color:#80261b}
+.sanycces-config .sanycces-shower-extras label {display:block;margin:7px 0}
+.sanycces-config .sanycces-shower-extras label select {display:block;width:100%;margin-top:5px}
+.sanycces-config .sanycces-shower-tech-variants table {width:100%;border-collapse:collapse;font-size:.84rem;margin:6px 0}
+.sanycces-config .sanycces-shower-tech-variants :is(th,td) {text-align:left;padding:5px;border-bottom:1px solid #d6d6c6}
+.sanycces-config .sanycces-shower-tech-variants td button {padding:4px 6px}
