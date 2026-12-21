@@ -311,3 +311,17 @@ test('Appia : deux finitions du 3C52 conservent le visuel, le corps et le total'
  });
  a.notDeepEqual(...images);
 });
+
+test('Appia : les finitions du 364 sont distinctes et transmises au projet',()=>{
+ const rows=structuredClone(model);
+ media.hydrate(rows,payload);
+ const images=['ITRTBR364SZ','ITRTBR364DD'].map(ref=>{
+   const row=rows.find(p=>p.reference===ref);
+   a.equal(row.collection,'Appia');
+   a.equal(row.imageFinishMatch,'exact'); a.equal(row.treemmeImageKind,'render');
+   a.equal(cfg.priceFor(row).total,3094.35); a.equal(cfg.priceFor(row).body,null);
+   a.equal(media.projectImage(row,row).src,'/treemme/media/'+ref.toLowerCase()+'.webp');
+   return fs.readFileSync(path.join(dir,row.image));
+ });
+ a.notDeepEqual(...images);
+});
