@@ -4,7 +4,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
 const catalogue=require("../public/sanycces-catalogue.json"), cfg=require("../public/sanycces-configurator");
 const pool=catalogue.models.filter(m=>m.collection==="Pool");
 const media=require("../public/sanycces-finish-media.json");
-const poolMedia=media.filter(row=>pool.some(m=>m.id===row.modelId)&&row.photos["NB Inox brossé"]&&row.photos["RM Raw Metal"]);
+const poolMedia=media.filter(row=>pool.some(m=>m.id===row.modelId)&&row.photos["NB Inox brossé"]?.image&&row.photos["RM Raw Metal"]?.image);
 assert.equal(poolMedia.length,17);
 assert.ok(poolMedia.every(row=>row.photos["NB Inox brossé"].image!==row.photos["RM Raw Metal"].image));
 const round=poolMedia.find(row=>row.modelId==="pool-2").photos, plate=poolMedia.find(row=>row.modelId==="loop-9").photos;

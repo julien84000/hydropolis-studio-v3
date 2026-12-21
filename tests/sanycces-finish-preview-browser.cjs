@@ -48,7 +48,7 @@ for(const [ref,price,img] of [['WCM50454BM',639,'BM'],['WCM50454WM',639,'WM'],['
   assert.ok((await page.locator('.sanycces-main-photo img').getAttribute('src')).endsWith('WCSH001BM.png'));
   await page.getByRole('button',{name:'Choisir NB Nickel brossé',exact:true}).click();
   assert.ok((await page.locator('.sanycces-main-photo img').getAttribute('src')).endsWith('WCSH001NB.png'));
-  assert.equal(await page.getByRole('button',{name:'Ajouter au devis',exact:true}).count(),0);
+  assert.match(await page.locator('.sanycces-info').innerText(),/WCSH001NB.*292,00.*HT/);
   await page.getByRole('button',{name:'Choisir RM Métal brut',exact:true}).click();
   assert.match(await page.locator('.sanycces-detail-photos').innerText(),/finition non vérifiée/);
   assert.ok(!(await page.locator('.sanycces-main-photo img').getAttribute('src')).endsWith('WCSH001NB.png'));
