@@ -16,11 +16,32 @@ const media=require("../public/sanycces-finish-media.json");
    return route.fulfill({contentType:"image/svg+xml",body:"<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'/>"});
   });
   await p.goto("https://studio.test/");
+  // Tabler's Reboot floats legends and clears only the immediate sibling.
+  // On the finish axis that sibling is a hidden options grid.
+  await p.addStyleTag({content:"legend{float:inline-start;width:100%;padding:0}legend+*{clear:left}"});
   await p.addStyleTag({path:require.resolve("../public/sanycces-configurator.css")});
+  await p.addStyleTag({path:require.resolve("../public/configurator-visual-rollout-2.css")});
   await p.addScriptTag({path:require.resolve("../public/sanycces-configurator.js")});
   const open=id=>p.evaluate(modelId=>SanyccesConfigurator.open("",{modelId,onAdd:r=>{window.saved=r;return true;}}),id);
   const info=p.locator(".sanycces-info");
   const cards=info.locator(".sanycces-variant-card");
+  await open("dedal-basin-mixer");
+  await cards.filter({hasText:"MNO555"}).click();
+  const swatch=p.getByRole("button",{name:"Choisir BM Noir mat",exact:true});
+  await swatch.waitFor();
+  const layout=await swatch.evaluate(button=>{
+    const field=button.closest("fieldset");
+    const box=el=>el.getBoundingClientRect();
+    const legend=box(field.querySelector("legend")), grid=box(button.parentElement), bounds=box(field);
+    return {
+      below:grid.top>=legend.bottom-1,
+      aligned:Math.abs(grid.left-legend.left)<=1,
+      inside:[...button.parentElement.querySelectorAll("button:not([hidden])")].every(el=>box(el).left>=bounds.left-1&&box(el).right<=bounds.right+1)
+    };
+  });
+  assert.deepEqual(layout,{below:true,aligned:true,inside:true},"Les pastilles Dedal doivent rester sous Finition, sans découpe ("+width+" px)");
+  await swatch.click();
+  assert.match(await info.locator(".sanycces-choice-price").innerText(),/MNO555BM.*305/);
   await open("dedal-wall-mounted-basin-mixer-o");
   await cards.first().waitFor();
   assert.equal(await cards.count(),6);

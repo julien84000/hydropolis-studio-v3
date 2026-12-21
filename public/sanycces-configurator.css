@@ -136,7 +136,8 @@
 
 .sanycces-config .sanycces-choice-fields {display:grid;min-width:0;gap:12px}
 .sanycces-config .sanycces-choice-field {border:0;padding:0;margin:0;min-width:0}
-.sanycces-config .sanycces-choice-field legend {margin-bottom:5px;font-weight:700;color:#21382b}
+/* Tabler floats legends; the finish axis has a hidden first sibling. */
+.sanycces-config .sanycces-choice-field legend {float:none;width:auto;padding:0;margin-bottom:5px;font-weight:700;color:#21382b}
 .sanycces-config .sanycces-choice-field select {width:100%;margin-top:5px;font-size:.86rem}
 .sanycces-config .sanycces-choice-field .sanycces-swatch-block h4 {display:none}
 .sanycces-config .sanycces-variant-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
