@@ -443,3 +443,21 @@ test('W-Smart transmet le rendu exact, le total et le corps compatible au projet
    a.notDeepEqual(...images);
  }
 });
+
+test('Band conserve les finitions exactes et le prix catalogue dans le projet',()=>{
+ const rows=structuredClone(model);
+ media.hydrate(rows,payload);
+ for(const [refs,total] of [
+   [['IT5Z0101ZZZZ','IT5Z0103ZZZZ'],276],
+   [['IT5Z0401ZZZZ','IT5Z0403ZZZZ'],252],
+ ]) {
+   const images=refs.map(ref=>{
+     const row=rows.find(p=>p.reference===ref);
+     a.equal(row.collection,'Band');a.equal(row.imageFinishMatch,'exact');a.equal(row.treemmeImageKind,'render');
+     a.equal(cfg.priceFor(row).total,total);a.equal(cfg.priceFor(row).body,null);
+     a.equal(media.projectImage(row,row).src,'/treemme/media/'+ref.toLowerCase()+'.webp');
+     return fs.readFileSync(path.join(dir,row.image));
+   });
+   a.notDeepEqual(...images);
+ }
+});
