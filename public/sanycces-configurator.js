@@ -136,8 +136,8 @@
   // Pool is made from brushed or Raw Metal stainless steel 316L. The NB
   // finish's commercial name remains “Nickel brushed” in Sanycces documentation.
   const poolSamples=Object.freeze({
-    "NB Inox brossé":"https://sanycces.es/wp-content/themes/sanycces/images/image_706.jpg",
-    "RM Raw Metal":"https://sanycces.es/wp-content/themes/sanycces/images/image_705.jpg"
+    "NB Inox brossé":"https://sanycces.es/wp-content/themes/sanycces/images/image_914.jpg",
+    "RM Raw Metal":"https://sanycces.es/wp-content/themes/sanycces/images/image_913.jpg"
   });
   function exactFinishPhoto(model, finish){
     return safeLink(model.finishMedia?.[finish]?.image,"drawings");
