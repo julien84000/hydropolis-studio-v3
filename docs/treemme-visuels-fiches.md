@@ -78,3 +78,8 @@ vérifiable dans le visualiseur restent hors du lot, de même qu'IT6577.
 confirmation du modèle, de la finition et de la référence produit complète.
 Exemple RWIT 3DA5 03 41 et RWIT 3DA5 04 41 : 1 085 € HT avec le corps
 RWIT 51A5 ZZ 01. Les références, le chiffrage et les documents restent inchangés.
+
+### V11.64.243 : deuxième lot 3.6 et 3.6+
+72 rendus fabricant supplémentaires pour 12 modèles indexés. Après ce lot, 245
+références ont un visuel exact dans cette famille selon le catalogue et ses liens
+actuels. Le cheminement du devis, les références et les prix sont inchangés.

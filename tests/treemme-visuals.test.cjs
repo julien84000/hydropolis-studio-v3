@@ -267,3 +267,17 @@ test('3.6 : deux finitions officielles du 3DA5, corps et prix préservés',()=>{
  });
  a.notDeepEqual(...images);
 });
+
+test('3.6 : deuxième lot, finitions 3DA3 et corps conservés au projet',()=>{
+ const rows=structuredClone(model);
+ media.hydrate(rows,payload);
+ const images=['RWIT3DA30341','RWIT3DA30441'].map(ref=>{
+   const row=rows.find(p=>p.reference===ref);
+   a.equal(row.imageFinishMatch,'exact'); a.equal(row.treemmeImageKind,'render');
+   a.equal(cfg.priceFor(row).total,912); a.equal(cfg.priceFor(row).body.reference,'RWIT22A2ZZ01');
+   a.equal(media.projectImage(row,row).src,row.image);
+   a.equal(row.image,'/treemme/media/'+ref.toLowerCase()+'.webp');
+   return fs.readFileSync(path.join(dir,row.image));
+ });
+ a.notDeepEqual(...images);
+});
