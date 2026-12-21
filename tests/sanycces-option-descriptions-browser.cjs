@@ -92,7 +92,28 @@ const media=require("../public/sanycces-finish-media.json");
   await list.waitFor();
   assert.equal(await cards.count(),0);
   assert.match(await list.locator('option[value="MP150092 · transparent"]').innerText(),/Largeur 90–92 cm/);
+  assert.match(await list.locator('option[value="MP150180 · transparent"]').innerText(),/Largeur 178–180 cm · hauteur 200 cm/);
   assert.doesNotMatch(await list.locator('option[value="MP152092 · pour latéral"]').innerText(),/90–92 cm/);
+  await open("slim-pivot-door");
+  const mode=info.getByRole("group",{name:"Type de vitrage et dimensions"});
+  const standard=info.getByLabel("Version / dimension",{exact:true});
+  await standard.waitFor();
+  assert.match(await standard.locator('option[value="MP151100 · transparent"]').innerText(),/Largeur 98–100 cm · hauteur 200 cm.*cote A1 : 98–99 cm/);
+  await standard.selectOption("MP151100 · transparent");
+  await info.getByRole("button",{name:"Choisir CR Chromé",exact:true}).click();
+  assert.match(await info.locator("details:not([hidden]) .sanycces-choice-price").innerText(),/MP151100CR.*641/);
+  await mode.getByRole("button",{name:"Sur mesure · choix du verre",exact:true}).click();
+  const customSlim=info.locator(".sanycces-single-custom");
+  assert.equal(await standard.isVisible(),false);
+  await customSlim.getByLabel("Largeur de pose A (cm)",{exact:true}).fill("100");
+  await customSlim.getByLabel("Hauteur H (cm)",{exact:true}).fill("200");
+  assert.equal(await customSlim.locator('button[aria-label="Choisir Miroir"]').count(),0);
+  await customSlim.getByRole("button",{name:"Choisir Ice Fume",exact:true}).click();
+  await customSlim.getByRole("button",{name:"Choisir CR Chromé",exact:true}).click();
+  await customSlim.getByRole("button",{name:"Ajouter la paroi au devis"}).click();
+  const savedSlim=await p.evaluate(()=>window.saved);
+  assert.equal(savedSlim.reference,"MP151");assert.equal(savedSlim.price,2000);
+  assert.equal(savedSlim.finish,"Ice Fume · CR Chromé");
   for(const [model,ref,w,glass,total] of [
    ["single-fixed-panel","MP905","130","Fumé",1228],
    ["single-swing-door-shower-enclosure","MP920","90","Ice Fume",1361],

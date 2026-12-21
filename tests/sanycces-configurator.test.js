@@ -126,3 +126,15 @@ test("Tarif Single 2026 p. 33/35/37 : portes en niche et Combi",()=>{
  assert.equal(f(combi,{...q,width:180,glass:"Ice Coffee",profile:"BG Doré brossé"}).total,2549);
  assert.equal(f(combi,{...q,width:180.1}),null);
 });
+
+test("Tarif Slim sur mesure p.71/79 et cotes standard pivot p.76",()=>{
+ const {singleCustomPrice:f,optionDescription}=require("../public/sanycces-configurator.js");
+ const q={width:100,height:200,glass:"Ice Fume",profile:"CR Chromé"};
+ assert.equal(f("slim-pivot-door",q).total,2000);
+ assert.equal(f("slim-sliding-door",{...q,glass:"Fumé"}).total,1429);
+ assert.equal(f("slim-pivot-door",{...q,width:140.01}),null);
+ assert.equal(f("slim-pivot-door",{...q,glass:"Miroir"}),null);
+ assert.deepEqual(optionDescription({id:"slim-pivot-door"},"Version / dimension","MP151140 · transparent"),{
+  title:"Largeur 138–140 cm · hauteur 200 cm",detail:"Verre transparent · cote A1 : 138–139 cm (voir plan)",icon:"ruler",code:"MP151140"
+ });
+});
