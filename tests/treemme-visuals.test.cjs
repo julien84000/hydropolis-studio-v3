@@ -192,3 +192,33 @@ test('Treemme 5mm maps the 44 verified new finishes to exact distinct renders',(
  a.equal(cfg.priceFor(bronze).body.reference,'RWIT2551ZZ11');
  a.equal(media.projectImage(bronze,bronze).src,'/treemme/media/rwit25510310.webp');
 });
+
+test('Second 5mm batch ships exact per-reference renders through the installer',()=>{
+ const members=require('../treemme-photo-packs/members.json');
+ const refs=Object.keys(members).filter(key=>members[key][0]>=2&&members[key][0]<=12);
+ a.equal(refs.length,164);
+ const rows=structuredClone(model);
+ media.hydrate(rows,payload);
+ const scoped=rows.filter(p=>refs.includes(p.reference.toLowerCase()));
+ a.equal(scoped.length,164);
+ const groups=new Map();
+ for(const p of scoped){
+  const k=p.reference.toLowerCase();
+  a.equal(p.imageFinishMatch,'exact',p.reference);
+  a.equal(p.treemmeImageKind,'render');
+  a.equal(p.treemmeImageReference,p.reference);
+  a.equal(p.image,'/treemme/media/'+k+'.webp');
+  const bytes=fs.readFileSync(path.join(dir,p.image));
+  const check=require('node:crypto').createHash('sha256').update(bytes).digest('hex');
+  a.equal(check,members[k][3]);
+  const key=payload.viewers[p.reference].model;
+  const seen=groups.get(key)||new Set();
+  a.ok(!seen.has(check));
+  seen.add(check); groups.set(key,seen);
+  a.equal(media.projectImage(p,p).src,p.image);
+ }
+ a.equal(groups.size,28);
+ const bronze=rows.find(p=>p.reference==='RWIT28520396');
+ a.equal(cfg.priceFor(bronze).total,1499);
+ a.equal(cfg.priceFor(bronze).body.reference,'RWIT2851ZZ98');
+});
