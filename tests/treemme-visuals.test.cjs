@@ -161,3 +161,34 @@ test('The supported Bliss PVD combinations use unique manufacturer renders per m
  a.equal(groups.size,20);
  for(const seen of groups.values())a.equal(seen.size,6);
 });
+test('Treemme 5mm maps the 44 verified new finishes to exact distinct renders',()=>{
+ const rows=structuredClone(model);
+ media.hydrate(rows,payload);
+ const refs=new Set([
+  'IT2515085FZZ', 'IT2515095FZZ', 'IT2516015NZZ', 'IT2516035NZZ', 'IT2516045NZZ', 'IT2516065NZZ',
+  'IT2516085NZZ', 'IT2516095NZZ', 'IT2811015MZZ', 'IT2811035MZZ', 'IT2811045MZZ', 'IT2811065MZZ',
+  'IT2811085MZZ', 'IT2811095MZZ', 'IT2818015MZZ', 'IT2818035MZZ', 'IT2818045MZZ', 'IT2818065MZZ',
+  'IT2818085MZZ', 'IT2818095MZZ', 'RWIT25510110', 'RWIT25510310', 'RWIT25510410', 'RWIT25510610',
+  'RWIT25510810', 'RWIT25510910', 'RWIT25520110', 'RWIT25520310', 'RWIT25520410', 'RWIT25520610',
+  'RWIT25520810', 'RWIT25520910', 'RWIT28510196', 'RWIT28510197', 'RWIT28510396', 'RWIT28510397',
+  'RWIT28510496', 'RWIT28510497', 'RWIT28510696', 'RWIT28510697', 'RWIT28510896', 'RWIT28510897',
+  'RWIT28510996', 'RWIT28510997',
+ ]);
+ const scoped=rows.filter(p=>refs.has(p.reference));
+ a.equal(scoped.length,44);
+ const seen=new Set();
+ for(const p of scoped){
+  a.equal(p.imageFinishMatch,'exact',p.reference);
+  a.equal(p.treemmeImageReference,p.reference);
+  a.equal(p.image,'/treemme/media/'+p.reference.toLowerCase()+'.webp');
+  const asset=fs.readFileSync(path.join(dir,p.image));
+  a.equal(asset.subarray(8,12).toString(),'WEBP');
+  const key=payload.viewers[p.reference].model+'|'+asset.toString('base64');
+  a.ok(!seen.has(key),p.reference+' is not a repeated image of the same model');
+  seen.add(key);
+ }
+ const bronze=rows.find(p=>p.reference==='RWIT25510310');
+ a.equal(cfg.priceFor(bronze).total,1583);
+ a.equal(cfg.priceFor(bronze).body.reference,'RWIT2551ZZ11');
+ a.equal(media.projectImage(bronze,bronze).src,'/treemme/media/rwit25510310.webp');
+});
