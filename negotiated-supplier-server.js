@@ -1,5 +1,6 @@
 "use strict";
 
+const {readSanyccesPurchaseTerms}=require("./sanycces-purchase-server");
 const route="/api/supplier-purchase/estimate";
 const blocked=new Set(["marazzi","whitebirk","whitebird","irsap","clou","florim","cedit","alpi","41zero42","treemme","recor","vismaravetro","samo","radaway"]);
 const validKey=/^[\p{L}\p{N}][\p{L}\p{N} &.'’_/-]{0,99}$/u;
@@ -135,8 +136,25 @@ function estimate(items,rules,catalano,cielo=new Map()){
  });
  return {status:"ok",rows};
 }
+// The estimates already round each net line as the margin panel does.
+// Use their sum for the grouped supplier order, not a second rounded discount.
+function sanyccesOrder(items,rows,terms){
+ if(terms.thresholdBasis!=="net"||terms.freeShippingThreshold===null)return null;
+ const selected=items.flatMap((item,i)=>norm(item.manufacturer)==="sanycces"?[rows[i]]:[]);
+ if(!selected.length)return null;
+ const thresholdCents=Math.round(terms.freeShippingThreshold*100);
+ if(selected.some(row=>row.status!=="estimated"))return {thresholdCents,netCents:null,freightCents:null,status:"pending"};
+ const netCents=selected.reduce((sum,row)=>sum+row.totalCents,0);
+ const freightCents=netCents>=thresholdCents?0:terms.belowThresholdShipping===null?null:Math.round(terms.belowThresholdShipping*100);
+ return {thresholdCents,netCents,freightCents,status:netCents>=thresholdCents?"franco":freightCents===null?"pending":"priced"};
+}
 function install(app,{requireAuth,requireAdmin,env=process.env}){
- const rules=readTerms(env.HYDRO_NEGOTIATED_SUPPLIER_TERMS);
+ const sanyccesTerms=readSanyccesPurchaseTerms(env);
+ let rules=readTerms(env.HYDRO_NEGOTIATED_SUPPLIER_TERMS);
+ if(sanyccesTerms.discountPercent!==null){
+  rules??=new Map();
+  rules.set("sanycces",{type:"uniform",discountPpm:Math.round(sanyccesTerms.discountPercent*10000)});
+ }
  const categories=rules?.has("catalano")?catalanoClasses(require("./public/catalog_catalano.json")):new Map();
  const cielo=rules?.has("ceramica cielo")?loadCieloClasses():new Map();
  const privateResponse=(_req,res,next)=>{
@@ -144,6 +162,10 @@ function install(app,{requireAuth,requireAdmin,env=process.env}){
  };
  app.post(route,privateResponse,requireAuth,requireAdmin,(req,res)=>{
   const out=estimate(req.body?.items,rules,categories,cielo);
+  if(out.status==="ok"&&sanyccesTerms.discountPercent!==null){
+   const sanycces=sanyccesOrder(req.body.items,out.rows,sanyccesTerms);
+   if(sanycces)out.sanyccesOrder=sanycces;
+  }
   res.status(out.status==="invalid"?400:out.status==="not-configured"?503:200).json(out);
  });
 }

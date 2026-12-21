@@ -70,7 +70,7 @@ assert.equal(estimate([item("Ceramica Cielo",{reference:"CABATBZ BR",collection:
   req.user={role:req.get("authorization")==="Bearer isolated-admin"?"admin":"member"};next();
  };
  const requireAdmin=(req,res,next)=>req.user?.role==="admin"?next():res.sendStatus(403);
- install(app,{requireAuth,requireAdmin,env});
+ install(app,{requireAuth,requireAdmin,env:{...env,SANYCCES_DISCOUNT_PERCENT:"50",SANYCCES_FRANCO_EUR:"400",SANYCCES_FRANCO_BASIS:"net"}});
  const srv=app.listen(0,"127.0.0.1");
  try{
   await new Promise(resolve=>srv.once("listening",resolve));
@@ -82,6 +82,21 @@ assert.equal(estimate([item("Ceramica Cielo",{reference:"CABATBZ BR",collection:
    if(status===200)assert.deepEqual(await res.json(),{status:"ok",rows:[{index:0,status:"estimated",unitCents:8766,totalCents:17532}]});
    else assert.doesNotMatch(await res.text(),/8766|123400|Sanycces/);
   }
+  const post=async(items,user="isolated-admin")=>{
+   const res=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json",authorization:"Bearer "+user},body:JSON.stringify({items})});
+   return res;
+  };
+  const tany=(cents,quantity=1)=>item("Sanycces",{catalogUnitCents:cents,quantity});
+  const noFranco=await (await post([tany(39999,2),rows[0]])).json();
+  assert.equal(noFranco.rows[0].unitCents,20000);
+  assert.equal(noFranco.sanyccesOrder.status,"franco");
+  const before=await (await post([tany(79998),rows[0]])).json();
+  assert.deepEqual(before.sanyccesOrder,{thresholdCents:40000,netCents:39999,freightCents:null,status:"pending"});
+  const at=await (await post([tany(30000),tany(50000),rows[0]])).json();
+  assert.deepEqual(at.sanyccesOrder,{thresholdCents:40000,netCents:40000,freightCents:0,status:"franco"});
+  const unknown=await (await post([tany(100000),tany(0)])).json();
+  assert.deepEqual(unknown.sanyccesOrder,{thresholdCents:40000,netCents:null,freightCents:null,status:"pending"});
+  assert.equal((await post([tany(80000)],"isolated-member")).status,403);
   console.log("Conditions privées : validation, priorité des catégories, refus membre/anonyme et aucun cache.");
  }finally{srv.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});
