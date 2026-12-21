@@ -14,15 +14,23 @@ let browser;
  for(const width of [1440,390]){
   const p=await browser.newPage({viewport:{width,height:950},isMobile:width===390,hasTouch:width===390,serviceWorkers:'block'});
   const errors=[];p.on('pageerror',e=>errors.push(e.message));
-  await p.addInitScript(t=>localStorage.setItem('hydropolis-auth-token',t),token);
+  const {project}=await (await fetch(origin+'/api/projects',{method:'POST',
+    headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
+    body:JSON.stringify({name:'Projet recherche '+width,data:{project:{name:'Projet recherche '+width},rooms:[{id:'r-qa',title:'Salle de bains QA',manual:[]}],selected:[]}})
+  })).json();
+  assert.ok(project?.id);
+  await p.addInitScript(({token,id})=>{localStorage.setItem('hydropolis-auth-token',token);localStorage.setItem('hydropolis-last-project',id);},{token,id:project.id});
   await p.route(url=>url.origin!==origin,route=>route.abort());
   await p.goto(origin,{waitUntil:'domcontentloaded'});
   await p.waitForFunction(()=>window.HydroCatalogGuided&&typeof catalogReady!=='undefined'&&catalogReady,{},{timeout:90000});
+  await p.waitForFunction(id=>cloud.currentProjectId===id&&!cloud.loadingProject,project.id,{timeout:30000});
   await p.evaluate(()=>showView('catalog'));
   const input=p.locator('#catalogGuidedInput');
   assert.ok(await input.isVisible());
   await p.route('**/api/catalogue-prices/marazzi',r=>r.fulfill({json:{period:'2027',prices:{'Marazzi|MEN3':4999}}}));
-  const irsapBase={kind:'seche-serviettes',category:'Sèche-serviettes',range:'QA',collection:'QA',designation:'Sèche-serviettes QA',energy:'electrique',powerW:500,powerBasis:'W',status:'price-verified',finish:{label:'Noir mat'}};
+  const photo='https://www.irsap.com/resources/demo-qa.png';
+  await p.route(photo,r=>r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100"/></svg>'}));
+  const irsapBase={photo,photoMatch:'model-only',ecoHT:1.75,kind:'seche-serviettes',category:'Sèche-serviettes',range:'QA',collection:'QA',designation:'Sèche-serviettes QA',energy:'electrique',powerW:500,powerBasis:'W',status:'price-verified',finish:{label:'Noir mat'}};
   const irsapRows=[
     {...irsapBase,reference:'QA-IRSAP-MAT-450',saleHT:450},
     {...irsapBase,reference:'QA-IRSAP-MAT-600',saleHT:600},
@@ -34,6 +42,13 @@ let browser;
     const rows=irsapRows.filter(row=>!params.get('finish')||row.finish.label===params.get('finish'));
     const page=Number(params.get('page'));
     return r.fulfill({json:{total:rows.length,page,limit:1,rows:rows.slice(page,page+1),facets:{finish:['Noir mat','Noir brillant']}}});
+  });
+  let quoteCalls=0;
+  await p.route('**/api/irsap-catalogue/quote?*',r=>{
+    const ref=new URL(r.request().url()).searchParams.get('reference');
+    quoteCalls++;
+    assert.equal(ref,'QA-IRSAP-MAT-450');
+    return r.fulfill({json:irsapRows[0]});
   });
   let calls=0;
   await p.route('**/api/catalog/interpret',route=>{calls++;return route.fulfill({status:503,json:{error:'test'}})});
@@ -65,7 +80,19 @@ let browser;
     assert.ok(await p.locator('[data-guided-clear=budget]').isVisible());
     if(!max)assert.equal(rows.length,0);
     if(q.startsWith('sèche-serviettes')){
-     assert.equal(await p.locator('[data-reference=QA-IRSAP-MAT-450]').count(),1);
+     const card=p.locator('[data-reference=QA-IRSAP-MAT-450]');
+     assert.equal(await card.count(),1);
+     assert.match(await card.locator('.photo-status').textContent(),/finition illustrative/);
+     await card.locator('img').scrollIntoViewIfNeeded();
+     await p.waitForFunction(()=>document.querySelector('[data-reference=QA-IRSAP-MAT-450] img')?.naturalWidth>0);
+     if(!ai){
+      await card.getByRole('button',{name:'Ajouter au projet'}).click();
+      await p.waitForFunction(()=>state.selected.some(x=>x.reference==='QA-IRSAP-MAT-450'));
+      assert.equal(quoteCalls,1);
+      const records=await p.evaluate(()=>state.selected.map(x=>[x.reference,x.roomId,x.price,x.irsapEcoHT,x.imageFinishMatch]));
+      assert.deepEqual(records,[['QA-IRSAP-MAT-450','r-qa',450,1.75,'model-only']]);
+      await p.evaluate(()=>showView('catalog'));
+     }
      assert.equal(await p.locator('[data-reference=QA-IRSAP-MAT-600], [data-reference=QA-IRSAP-BRILLANT]').count(),0);
     }
     if(q.startsWith('mitigeur noir'))assert.ok(rows.length);
