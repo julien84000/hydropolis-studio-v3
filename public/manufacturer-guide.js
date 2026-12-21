@@ -129,7 +129,21 @@ function subtypeLabel(p){
  return '';
 }
 const validPrice=p=>!p?.officialOnly&&Number.isFinite(Number(p?.totalPrice??p?.price))&&Number(p?.totalPrice??p?.price)>0;
-let mediaPromise=null, lefroyTapPromise=null, nicolazziMediaPromise=null;
+let mediaPromise=null, lefroyTapPromise=null, nicolazziMediaPromise=null, zucchettiMediaPromise=null;
+function zucchettiAsset(value){
+ const url=safeUrl(value);
+ return /^https:\/\/assets\.zucchettidesign\.it\/uploads\/[^?#]+\.(?:jpe?g|png|webp)$/i.test(url)?url:'';
+}
+function zucchettiRecord(media,base,reference){
+ const key=String(base||'').trim().toUpperCase(),sku=String(reference||'').trim().replace(/\s+/g,'').toUpperCase();
+ const old=media?.zucchetti?.models?.[key], newer=media?.zucchettiLive?.[key];
+ const staticRow=Object.hasOwn(old?.variants||{},sku)?old.variants[sku]:null;
+ const liveRow=Object.hasOwn(newer?.variants||{},sku)?newer.variants[sku]:null;
+ const swatch=zucchettiAsset(liveRow?.swatch)||zucchettiAsset(staticRow?.swatch);
+ return {image:zucchettiAsset(liveRow?.image)||zucchettiAsset(staticRow?.image),swatch,
+   source:safeUrl(newer?.source)||safeUrl(old?.source)};
+}
+
 async function getMedia(brand){
  if(!mediaPromise){
    let failed=false;
@@ -147,6 +161,13 @@ async function getMedia(brand){
      if(failed)mediaPromise=null;
      return {collections,hotbath,lefroy,lefroyCatalogue};
    });
+ }
+ if(brand==='Zucchetti'){
+   if(!zucchettiMediaPromise)zucchettiMediaPromise=fetch('/zucchetti-finish-media.json',{cache:'force-cache'})
+    .then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()})
+    .catch(()=>{zucchettiMediaPromise=null;return {models:{}}});
+   const [shared,zucchetti]=await Promise.all([mediaPromise,zucchettiMediaPromise]);
+   return {...shared,zucchetti};
  }
  if(brand==='Nicolazzi'){
    if(!nicolazziMediaPromise)nicolazziMediaPromise=fetch('/nicolazzi_pdf_index.json',{cache:'force-cache'})
@@ -181,6 +202,10 @@ function findModelVisual(brand,p,base,media){
   if(entry&&/^image\//.test(entry.mime||''))return {image:'/api/nicolazzi-pdf-asset?base='+encodeURIComponent(code),caption:'Catalogue officiel Nicolazzi · finition illustrative',match:'model'};
   return {image:'',caption:'Visuel fabricant du modèle non disponible',match:'missing'};
  }
+ if(brand==='Zucchetti'){
+  const exact=zucchettiRecord(media,base,p?.reference);
+  if(exact.image)return {image:exact.image,caption:'Photographie fabricant de la référence et de la finition',match:'exact'};
+ }
  const rawBase=String(base||'').trim(), upper=rawBase.toUpperCase().replace(/\s+/g,'').replace(/_/g,'-');
  const reduced=upper.replace(/[^A-Z0-9]/g,'');
  const dict=brand==='Hotbath'
@@ -212,7 +237,7 @@ function findModelVisual(brand,p,base,media){
  const finishCode=String(p?.finishCode||'').replace(/[^a-z0-9]/gi,'');
  const finishPattern=finishCode?new RegExp('(?:[._-])'+finishCode+'(?:[._-]|$)','i'):null;
  const filename=owned.split('?')[0].split('/').pop()||'';
- const exactImage=owned&&(/\b(exact|référence précise|finish-specific)\b/i.test(exactFlag)
+ const exactImage=brand!=='Zucchetti'&&owned&&(/\b(exact|référence précise|finish-specific)\b/i.test(exactFlag)
    ||(finishCode&&finishPattern.test(filename)&&filename.toUpperCase().includes(reduced)));
  if(exactImage)return {image:owned,caption:'Visuel catalogue de la finition sélectionnée',match:'exact'};
  if(official)return {image:official,caption:'Photographie officielle du modèle · finition illustrative',match:'model'};
@@ -236,12 +261,15 @@ function finishTiles(brand,variants,active,base,media){
    const record=brand==='Lefroy Brooks'?lefroyModelRecord(base,media):null;
    const fallbackExact=finish?(safeUrl(media?.collections?.finishModels?.[brand]?.[nrm(base).toUpperCase()]?.[finish]) ||
      (brand==='Lefroy Brooks'?(safeUrl(media?.lefroy?.finishes?.[nrm(base).toUpperCase()]?.[finish])||safeUrl(media?.lefroyCatalogue?.finishes?.[nrm(base).toUpperCase()]?.[finish])):'')):'';
-   const exact=brand==='Nicolazzi'?'':record?safeUrl(record?.finishes?.[finish]):fallbackExact;
+   const zucc=brand==='Zucchetti'?zucchettiRecord(media,base,p.reference):null;
+   const exact=brand==='Nicolazzi'?'':zucc?zucc.image:record?safeUrl(record?.finishes?.[finish]):fallbackExact;
+   const zuccCode=finish||(String(p.finish||'').trim().toLowerCase()==='chromé'?'CROMO':'');
+   const zuccSwatch=zucc?.swatch||(zucc&&zuccCode?zucchettiAsset(media?.zucchetti?.swatches?.[zuccCode]):'');
    const swatch=brand==='Nicolazzi'&&typeof supplierFinishSwatchInfo==='function'?supplierFinishSwatchInfo(p):null;
    const finishSample=/^data:image\/webp;base64,[A-Za-z0-9+/=]+$/.test(swatch?.swatchUrl||'')?swatch.swatchUrl:'';
    const pressed=p.reference===active;
    return '<button type="button" class="mg-visual-finish'+(pressed?' is-current':'')+'" data-mg-finish="'+esc(p.reference)+'" aria-pressed="'+pressed+'">'+
-    (finishSample?'<img src="'+esc(finishSample)+'" alt="Échantillon de finition" loading="lazy">':exact?'<img src="'+esc(record?.finishes?.[finish]?lefroySizedImage(exact,300):exact)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="mg-finish-image-missing" aria-hidden="true">Finition à confirmer sur photo</span>')+
+    (!exact&&zuccSwatch?'<img src="'+esc(zuccSwatch)+'" alt="Échantillon fabricant (pas une photo du produit)" title="Échantillon fabricant · photo du produit non vérifiée" loading="lazy" decoding="async" onerror="this.remove()">':finishSample?'<img src="'+esc(finishSample)+'" alt="Échantillon de finition" loading="lazy">':exact?'<img src="'+esc(record?.finishes?.[finish]?lefroySizedImage(exact,300):exact)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="mg-finish-image-missing" aria-hidden="true">Finition à confirmer sur photo</span>')+
     '<span>'+esc(p.finish||p.finishCode||'Standard')+'</span><small>'+esc(p.reference)+(p.officialOnly?' · Non tarifé':'')+'</small></button>';
   }).join('')+'</div>';
 }
@@ -252,6 +280,22 @@ function open(brand,rows,roomId,onAdd,options={}){
  const source=Array.isArray(rows)?rows.filter(p=>p?.manufacturer===brand):[];
  let stage='collections',collection=null,category='',subcategory='',model=null,finishRef='',modelSearch='',modelPage=0,media={collections:{collections:{},models:{}},hotbath:{models:{},collections:{}}},overlay;
  let euroSpecs={};
+ const zucchettiLive=Object.create(null),zucchettiPending=new Set(),zucchettiFailed=new Set();
+ const loadSelectedZucchetti=()=>{
+  const base=String(model?.base||'').trim().toUpperCase();
+  if(brand!=='Zucchetti'||stage!=='finish'||!base||zucchettiPending.has(base)||zucchettiFailed.has(base)||
+    Object.hasOwn(zucchettiLive,base)||typeof apiFetch!=='function')return;
+  if(model.variants.every(x=>zucchettiRecord(media,base,x.reference).image))return;
+  zucchettiPending.add(base);
+  apiFetch('/api/zucchetti-finish-media?base='+encodeURIComponent(base)).then(result=>{
+   if(result?.variants&&typeof result.variants==='object')zucchettiLive[base]=result;
+   else zucchettiFailed.add(base);
+  }).catch(()=>zucchettiFailed.add(base)).finally(()=>{
+   zucchettiPending.delete(base);
+   if(overlay?.isConnected&&stage==='finish'&&String(model?.base).toUpperCase()===base)render();
+  });
+ };
+ if(brand==='Zucchetti')media.zucchettiLive=zucchettiLive;
  const state={brand,rows:source,roomId,media};
  let groups=groupProducts(source,brand);
  const visibleModelImage=(p,w=500)=>{const v=findModelVisual(brand,p,modelBase(p),media);return v.officialTap?lefroySizedImage(v.image,w):v.image;};
@@ -337,6 +381,7 @@ function open(brand,rows,roomId,onAdd,options={}){
        '<button type="button" class="btn primary" id="mgAdd" '+(validPrice(selected)?'':'disabled')+'>Ajouter au projet</button></div></section>';
    }
    overlay.querySelector('.mg-content').innerHTML='<div class="mg-section-head"><h2>'+esc(header)+'</h2><small>Visuels fabricants · références et prix issus du catalogue Hydropolis</small></div>'+breadcrumb()+content;
+   loadSelectedZucchetti();
    if(brand==='Lefroy Brooks'&&selected)root.HydroLefroyEuroSpecs?.renderButtons(overlay.querySelector('.mg-euro-specs'),[selected],euroSpecs);
    overlay.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{
      const next=b.dataset.step;
@@ -368,6 +413,9 @@ function open(brand,rows,roomId,onAdd,options={}){
     if(brand==='Lefroy Brooks'&&lefroyModelRecord(model.base,media)) {
      const v=findModelVisual(brand,selected,model.base,media);
      onAdd({...selected,...(v.image?{remoteImageUrl:v.image,imageSource:v.caption,imageFinishMatch:v.match}:{})});
+    }else if(brand==='Zucchetti'){
+     const v=zucchettiRecord(media,model.base,selected.reference);
+     onAdd({...selected,...(v.image?{zucchettiExactPhoto:v.image}:{})});
     }else onAdd(selected);
     close()}catch(err){alert('Impossible d’ajouter la référence : '+(err?.message||String(err)))}};
  }
@@ -386,6 +434,7 @@ function open(brand,rows,roomId,onAdd,options={}){
  render();
  if(brand==='Lefroy Brooks')root.HydroLefroyEuroSpecs?.load().then(refs=>{if(overlay.isConnected){euroSpecs=refs;render();}});
  getMedia(brand).then(m=>{if(!overlay.isConnected)return;media=m;state.media=m;
+  if(brand==='Zucchetti')media.zucchettiLive=zucchettiLive;
   if(brand==='Lefroy Brooks'){const name=collection?.name;groups=groupProducts(lefroyGuideRows(source,media),brand);collection=name?groups.find(g=>g.name===name)||collection:null;}render()});
  return state;
 }

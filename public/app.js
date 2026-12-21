@@ -2792,6 +2792,7 @@ function renderCatalog(){
          // Preserve the configured Hotbath collection by using the canonical addProduct path.
          if(p.manufacturer==='Gessi')return addProduct(p.reference,room,"",productKey(p),"",gessiChoice);
          if(p.manufacturer==='Lefroy Brooks'&&!p.officialOnly)return addProduct(p.reference,room,"",productKey(p),"",p);
+         if(p.manufacturer==='Zucchetti'&&p.zucchettiExactPhoto)return addProduct(p.reference,room,"",productKey(p),"",p);
          if(p.manufacturer==='Naxani'&&p.naxaniAssembly)return addNaxaniConfigured(p,room);
          return p.manufacturer==='Hotbath'
            ?addProduct(p.reference,room,"",productKey(p),p.hotbathSelectedCollection||"",p)
@@ -3146,7 +3147,7 @@ function commitSelectedRecords(records,{showProject=false}={}){
     const isRitmonio=/^Ritmonio$/i.test(item.manufacturer||"");
     // A grouped Sbordoni result already owns its exact catalogue composition image.
     // Do not replace it with a generic manufacturer lookup.
-    if(item.configuratorType!=="tda-2026-tariff" && item.manufacturer!=="41zero42" && item.configuratorType!=="florim-2027" && item.configuratorType!=="marazzi-2027" && item.configuratorType!=="wowdesign-2026" && !item.recorConfiguration && !item.lefroyGuidedConfiguration && !item.lefroyGuidedChild && !item.lefroyOfficialTapImage && !item.sbordoniGrouped && !item.sbordoniWCConfiguration && !item.sbordoniWCConfigurationAccessory && !(item.siraConfiguration && item.image) && item.manufacturer!=="Whitebirk" && item.manufacturer!=="Sanycces" && item.manufacturer!=="Ceramica Cielo" && item.manufacturer!=="Galassia" && !(item.manufacturer==="Vismaravetro" && item.image && item.imageFinishMatch==="collection-only") && !(item.manufacturer==="Hidrobox" && item.hidroboxConfiguration?.officialConfiguratorImage))enqueueSelectedImageSearch(item);
+    if(item.configuratorType!=="tda-2026-tariff" && item.manufacturer!=="41zero42" && item.configuratorType!=="florim-2027" && item.configuratorType!=="marazzi-2027" && item.configuratorType!=="wowdesign-2026" && !item.recorConfiguration && !item.lefroyGuidedConfiguration && !item.lefroyGuidedChild && !item.lefroyOfficialTapImage && !item.zucchettiOfficialFinishImage && !item.sbordoniGrouped && !item.sbordoniWCConfiguration && !item.sbordoniWCConfigurationAccessory && !(item.siraConfiguration && item.image) && item.manufacturer!=="Whitebirk" && item.manufacturer!=="Sanycces" && item.manufacturer!=="Ceramica Cielo" && item.manufacturer!=="Galassia" && !(item.manufacturer==="Vismaravetro" && item.image && item.imageFinishMatch==="collection-only") && !(item.manufacturer==="Hidrobox" && item.hidroboxConfiguration?.officialConfiguratorImage))enqueueSelectedImageSearch(item);
     if(isRitmonio && !item.technicalSheetUrl){
       fetchRitmonioDocuments(item).then(docs=>{
         if(docs?.technicalSheet?.url){saveState();renderRooms();}
@@ -3867,6 +3868,13 @@ async function addProduct(ref,roomId,parentId="",key="",selectedCollection="",ch
       Object.assign(record,{image:url,images:[url],pdfImage:url,pdfImages:[url],remoteImageUrl:lefroyChoice.remoteImageUrl,
         imageSource:lefroyChoice.imageSource,imageStatus:lefroyChoice.imageSource,imageFinishMatch:'exact',lefroyOfficialTapImage:true});
     }
+  }
+  if(record.manufacturer==='Zucchetti'&&chosenPhoto?.reference===record.reference&&
+     /^https:\/\/assets\.zucchettidesign\.it\/uploads\/[^?#]+\.(?:png|jpe?g|webp)$/i.test(chosenPhoto.zucchettiExactPhoto||'')){
+    const photo=chosenPhoto.zucchettiExactPhoto,url='/api/image-proxy?url='+encodeURIComponent(photo);
+    Object.assign(record,{image:url,images:[url],pdfImage:url,pdfImages:[url],remoteImageUrl:photo,remoteImages:[photo],
+      imageSource:'Photographie fabricant de la référence et de la finition',imageStatus:'Photo fabricant · finition exacte',
+      imageFinishMatch:'exact',zucchettiOfficialFinishImage:true});
   }
   if(record.manufacturer==='Lefroy Brooks'&&window.HydroLefroyEuroSpecs){
     const token=cloud.token,project=cloud.currentProjectId;
