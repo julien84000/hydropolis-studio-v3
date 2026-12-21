@@ -10,8 +10,23 @@ for(const m of models){
   assert.ok(!refs.has(v.ref),v.ref);refs.set(v.ref,m.id);
   const key=JSON.stringify(v.options);
   assert.ok(!choices.has(key),key);choices.add(key);
-  const result=api.quoteBundle(models,m.id,v.ref,{shade:'RAL 9010'});
+  const selection={shade:'RAL 9010'};
+  const requiresSlimReturn=m.id==='slim-sliding-door'&&/^MP152/.test(v.ref);
+  if(requiresSlimReturn){
+   const profile=v.finish.slice(0,2);
+   assert.equal(api.quoteBundle(models,m.id,v.ref,selection),null,v.ref+' requires a return');
+   const wrongProfile=profile==='CR'?'BM':'CR';
+   assert.equal(api.quoteBundle(models,m.id,v.ref,{...selection,shower:{side:'MP150070L'+wrongProfile}}),null,v.ref+' rejects a mismatched return');
+   selection.shower={side:'MP150070L'+profile};
+  }
+  const result=api.quoteBundle(models,m.id,v.ref,selection);
+  assert.ok(result,v.ref+' must have a verified bundle');
   assert.equal(result[0].price,v.price);
+  if(requiresSlimReturn){
+   assert.equal(result.length,2);
+   assert.equal(result[1].reference,selection.shower.side);
+   assert.ok(api.validBundle(models,result),v.ref+' plus matching return');
+  }
   assert.equal(result[0].finish.startsWith(v.finish),true);
   if(v.body){
    assert.equal(result[1].reference,v.body);

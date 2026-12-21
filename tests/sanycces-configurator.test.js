@@ -138,3 +138,36 @@ test("Tarif Slim sur mesure p.71/79 et cotes standard pivot p.76",()=>{
   title:"Largeur 138–140 cm · hauteur 200 cm",detail:"Verre transparent · cote A1 : 138–139 cm (voir plan)",icon:"ruler",code:"MP151140"
  });
 });
+
+test("Compositions des parois standard : retour compatible ou chiffrage bloqué",()=>{
+ const {quoteBundle,validBundle}=require("../public/sanycces-configurator.js");
+ const q=(id,ref,selection)=>quoteBundle(catalogue.models,id,ref,selection);
+ const slim="slim-sliding-door";
+ assert.equal(q(slim,"MP152092CR"),null);
+ assert.equal(q(slim,"MP152092CR",{shower:{side:"MP150070LNB"}}),null);
+ const side=q(slim,"MP152092CR",{shower:{side:"MP150070LCR"}});
+ assert.deepEqual(side.map(x=>[x.reference,x.price]),[["MP152092CR",595],["MP150070LCR",303]]);
+ assert.equal(validBundle(catalogue.models,side),true);
+ assert.equal(validBundle(catalogue.models,[side[0],{...side[1],price:304}]),false);
+ const style=q("style-pivot-door","MP101070NB",{shower:{side:"MP100070LNB",inline:"MP10230NB",options:["MPACC015"]}});
+ assert.deepEqual(style.map(x=>[x.reference,x.price]),[["MP101070NB",611],["MP10230NB",289],["MP100070LNB",328],["MPACC015",117]]);
+ assert.equal(validBundle(catalogue.models,style),true);
+ assert.equal(q("single-fixed-panel","MP905070CR",{shower:{wing:"MP90530PCR"}})[1].price,221);
+});
+
+test("Sur mesure : options et montage vérifiés, sans transposer les cotes",()=>{
+ const {customAssembly:f}=require("../public/sanycces-configurator.js");
+ const q={width:200,height:200,glass:"Transparent",profile:"CR Chromé"};
+ const double="double-swing-door-with-fixed-panels", swing="single-swing-door-shower-enclosure";
+ assert.equal(f(double,{...q,extras:{drilling:"GLASSHOLE"}}).total,1982);
+ assert.equal(f(double,{...q,width:250,height:210}),null);
+ assert.equal(f(double,{...q,glass:"Decor"}),null);
+ assert.match(f(double,{...q,width:200.1}).main.fixingLabel,/100 cm/);
+ assert.equal(f("single-shower-enclosure-for-bathtubs",{...q,width:85,height:140,glass:"Decor"}).total,724);
+ assert.deepEqual(f("single-combi-to-wall",{...q,width:120,side:"custom-MP920L",sideWidth:80}).addOn.parts,{base:509,glass:0,profile:111,fixing:0});
+ assert.equal(f(swing,{...q,width:90,side:"custom-MP920L-low",sideWidth:80,sideHeight:120}).addOn.total,657);
+ assert.equal(f(swing,{...q,width:90,side:"custom-MP920L-low",sideWidth:80,sideHeight:120,extras:{opening:"MPACC039"}}),null);
+ assert.equal(f("single-fixed-panel",{...q,width:130,side:"custom-MP905P",sideWidth:35,fixation:3}),null);
+ const c=f("slim-pivot-door",{...q,width:99,side:"custom-MP150L",sideWidth:80,glass:"Ice Fume"});
+ assert.equal(c.total,3129);
+});
