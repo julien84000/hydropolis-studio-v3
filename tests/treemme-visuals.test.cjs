@@ -425,3 +425,21 @@ test('TAG# Quadra conserve la bonne finition et 255,15 € HT dans le projet',()
  });
  a.notDeepEqual(...pics);
 });
+
+test('W-Smart transmet le rendu exact, le total et le corps compatible au projet',()=>{
+ const rows=structuredClone(model);
+ media.hydrate(rows,payload);
+ for(const [refs,total,body] of [
+   [['RWIT5C86SZ01','RWIT5C86DD01'],1495.2,'RWIT5C86ZZ30'],
+   [['RWIT2705SZ74','RWIT2705DD74'],283.5,null],
+ ]){
+   const images=refs.map(ref=>{
+     const row=rows.find(p=>p.reference===ref);
+     a.equal(row.collection,'W-Smart');a.equal(row.imageFinishMatch,'exact');a.equal(row.treemmeImageKind,'render');
+     a.equal(cfg.priceFor(row).total,total);a.equal(cfg.priceFor(row).body?.reference??null,body);
+     a.equal(media.projectImage(row,row).src,'/treemme/media/'+ref.toLowerCase()+'.webp');
+     return fs.readFileSync(path.join(dir,row.image));
+   });
+   a.notDeepEqual(...images);
+ }
+});
