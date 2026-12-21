@@ -120,3 +120,6 @@ Les prix, références et liens vers les corps d'encastrement sont inchangés.
 Tonda. Les 65 références Filo et 187 Tonda ont un visuel exact dans
 le catalogue. Le découpage des fichiers accepte désormais les parties
 numérotées jusqu'à 999 ; les contrôles d'intégrité sont inchangés.
+
+### V11.64.251 · TAG# Quadra
+120 rendus officiels contrôlés, par finition et référence complète, sur 10 modèles. Le catalogue Quadra atteint 130 références illustrées exactement, sans référence restante à rapprocher dans cet audit. Les tarifs et références sont inchangés.
