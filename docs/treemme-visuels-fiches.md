@@ -109,3 +109,8 @@ modèle confirmé restent à contrôler. Les prix et références sont inchangé
 plus. Watt compte 143 références avec un visuel exact, X-Change 171.
 La manette de rechange RWIT 22A2 NL 90 reste sans visuel exact confirmé.
 Les prix, références et liens vers les corps d'encastrement sont inchangés.
+
+### V11.64.249 : premier lot TAG# Tonda
+156 rendus officiels supplémentaires pour 13 modèles. 175 références ont
+maintenant un rendu exact ; douze finitions d'un modèle restent à vérifier.
+Les prix, références et liens vers les corps d'encastrement sont inchangés.
