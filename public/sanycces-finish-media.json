@@ -954,5 +954,243 @@
         "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_702.jpg"
       }
     }
+  },
+  {
+    "modelId": "pool-3",
+    "source": "https://sanycces.es/producto/pool-monomando-exento-lavabo/",
+    "photos": {
+      "NB Inox brossé": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-LAVABO-EXENTO.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_914.jpg"
+      },
+      "RM Raw Metal": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-LAVABO-EXENTO-RM.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_913.jpg"
+      }
+    }
+  },
+  {
+    "modelId": "pool-thermostatic-shower-column",
+    "source": "https://sanycces.es/producto/pool-columna-de-ducha-termostatica/",
+    "photos": {
+      "NB Inox brossé": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_COLUMNA-DE-DUCHA-TERMOSTATICA.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_914.jpg"
+      },
+      "RM Raw Metal": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_COLUMNA-DE-DUCHA-TERMOSTATICA-RM.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_913.jpg"
+      }
+    }
+  },
+  {
+    "modelId": "pool_mixer-shower-column",
+    "source": "https://sanycces.es/producto/pool_columna-de-ducha-monomando/",
+    "photos": {
+      "NB Inox brossé": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_COLUMNA-DE-DUCHA-MONOMANDO.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_914.jpg"
+      },
+      "RM Raw Metal": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_COLUMNA-DE-DUCHA-MONOMANDO-RM.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_913.jpg"
+      }
+    }
+  },
+  {
+    "modelId": "pool-outdoor-shower-mixer",
+    "source": "https://sanycces.es/producto/pool-ducha-de-exterior/",
+    "photos": {
+      "NB Inox brossé": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_DUCHA-DE-EXTERIOR.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_914.jpg"
+      },
+      "RM Raw Metal": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_DUCHA-DE-EXTERIOR-RM.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_913.jpg"
+      }
+    }
+  },
+  {
+    "modelId": "pool-ceiling-shower-head",
+    "source": "https://sanycces.es/producto/pool-rociador-de-ducha-a-techo/",
+    "photos": {
+      "NB Inox brossé": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_ROCIADOR-A-TECHO.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_914.jpg"
+      },
+      "RM Raw Metal": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_ROCIADOR-A-TECHO-rm.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_913.jpg"
+      }
+    }
+  },
+  {
+    "modelId": "pool_wall-mounted-shower-head",
+    "source": "https://sanycces.es/producto/pool_rociador-de-ducha_pared/",
+    "photos": {
+      "NB Inox brossé": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_ROCIADOR-A-PARED.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_914.jpg"
+      },
+      "RM Raw Metal": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_ROCIADOR-A-PARED-rm.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_913.jpg"
+      }
+    }
+  },
+  {
+    "modelId": "pool-horizontal-wall-mounted-thermostatic-shower-mixer",
+    "source": "https://sanycces.es/producto/pool-termostatico-ducha-mural-horizontal-2/",
+    "photos": {
+      "NB Inox brossé": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_TERMOSTATICO-DE-DUCHA-MURAL-2.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_914.jpg"
+      },
+      "RM Raw Metal": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_TERMOSTATICO-DE-DUCHA-MURAL-2-rm.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_913.jpg"
+      }
+    }
+  },
+  {
+    "modelId": "pool-horizontal_wall-mounted-_thermostatic_shower_mixer_2-3_ways",
+    "source": "https://sanycces.es/producto/pool-termostaticoducha_mural_horizontal/",
+    "photos": {
+      "NB Inox brossé": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_TERMOSTATICO-DE-DUCHA-MURAL.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_914.jpg"
+      },
+      "RM Raw Metal": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_TERMOSTATICO-DE-DUCHA-MURAL-rm.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_913.jpg"
+      }
+    }
+  },
+  {
+    "modelId": "pool_horizontal_wall-mounted_2_ways",
+    "source": "https://sanycces.es/producto/pool-monomando-ducha-horizontal/",
+    "photos": {
+      "NB Inox brossé": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-DE-DUCHA-MURAL.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_914.jpg"
+      },
+      "RM Raw Metal": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-DE-DUCHA-MURAL-RM.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_913.jpg"
+      }
+    }
+  },
+  {
+    "modelId": "pool_wallmounted_bathtub_spout",
+    "source": "https://sanycces.es/producto/pool_cano_banera/",
+    "photos": {
+      "NB Inox brossé": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_CANO-BANERA.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_914.jpg"
+      },
+      "RM Raw Metal": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_CANO-BANERA-RM.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_913.jpg"
+      }
+    }
+  },
+  {
+    "modelId": "pool-2",
+    "source": "https://sanycces.es/producto/pool-monomando-lavabo-mural/",
+    "photos": {
+      "NB Inox brossé": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-MURAL.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_914.jpg"
+      },
+      "RM Raw Metal": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-MURAL-rm.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_913.jpg"
+      }
+    }
+  },
+  {
+    "modelId": "loop-9",
+    "source": "https://sanycces.es/producto/pool-monomando-de-lavabo-mural-con-placa/",
+    "photos": {
+      "NB Inox brossé": {
+        "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_POOL_MONOMANDO-MURAL-CON-PLACA.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_914.jpg"
+      },
+      "RM Raw Metal": {
+        "image": "https://sanycces.es/wp-content/uploads/2025/01/SANYCCES_POOL_MONOMANDO-MURAL-CON-PLACA-RM.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_913.jpg"
+      }
+    }
+  },
+  {
+    "modelId": "pool_deckmounted_mixer_bathtub",
+    "source": "https://sanycces.es/producto/pool-monomando-borde-banera/",
+    "photos": {
+      "NB Inox brossé": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_GRIFERIA-BORDE-BANERA.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_914.jpg"
+      },
+      "RM Raw Metal": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_GRIFERIA-BORDE-BANERA-RM.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_913.jpg"
+      }
+    }
+  },
+  {
+    "modelId": "pool_monomando_lavabo",
+    "source": "https://sanycces.es/producto/pool_monomando_lavabo/",
+    "photos": {
+      "NB Inox brossé": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-LAVABO.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_914.jpg"
+      },
+      "RM Raw Metal": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-LAVABO-RM.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_913.jpg"
+      }
+    }
+  },
+  {
+    "modelId": "pool_monomando_alto_lavabo",
+    "source": "https://sanycces.es/producto/pool_monomando_alto_lavabo/",
+    "photos": {
+      "NB Inox brossé": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-LAVABO-ALTO.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_914.jpg"
+      },
+      "RM Raw Metal": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-LAVABO-ALTO-RM.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_913.jpg"
+      }
+    }
+  },
+  {
+    "modelId": "pool_freestanding_bathtub_faucet",
+    "source": "https://sanycces.es/producto/pool_griferia_pie_banera/",
+    "photos": {
+      "NB Inox brossé": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-BANARA-EXENTO.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_914.jpg"
+      },
+      "RM Raw Metal": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-BANARA-EXENTO-RM.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_913.jpg"
+      }
+    }
+  },
+  {
+    "modelId": "pool_bidet_mixer",
+    "source": "https://sanycces.es/producto/pool/",
+    "photos": {
+      "NB Inox brossé": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-BIDET.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_914.jpg"
+      },
+      "RM Raw Metal": {
+        "image": "https://sanycces.es/wp-content/uploads/2026/04/SANYCCES_POOL_MONOMANDO-BIDET-rm.png",
+        "swatch": "https://sanycces.es/wp-content/themes/sanycces/images/image_913.jpg"
+      }
+    }
   }
 ]
