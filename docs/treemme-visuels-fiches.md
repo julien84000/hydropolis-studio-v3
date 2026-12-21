@@ -114,3 +114,9 @@ Les prix, références et liens vers les corps d'encastrement sont inchangés.
 156 rendus officiels supplémentaires pour 13 modèles. 175 références ont
 maintenant un rendu exact ; douze finitions d'un modèle restent à vérifier.
 Les prix, références et liens vers les corps d'encastrement sont inchangés.
+
+### V11.64.250 : TAG# Filo et complément Tonda
+72 rendus supplémentaires : 60 sur cinq modèles Filo, 12 sur un modèle
+Tonda. Les 65 références Filo et 187 Tonda ont un visuel exact dans
+le catalogue. Le découpage des fichiers accepte désormais les parties
+numérotées jusqu'à 999 ; les contrôles d'intégrité sont inchangés.

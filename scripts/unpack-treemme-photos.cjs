@@ -9,7 +9,7 @@ fs.mkdirSync(dest,{recursive:true});
 const bins=new Map();
 for(const [id,[part,offset,length,hash]] of Object.entries(entries)){
  if(!/^[a-z0-9][a-z0-9-]{3,55}$/.test(id)||!/^[a-f0-9]{64}$/.test(hash)||
-  ![part,offset,length].every(Number.isSafeInteger)||part<0||part>99||offset<0||length<16||length>100_000)
+  ![part,offset,length].every(Number.isSafeInteger)||part<0||part>999||offset<0||length<16||length>100_000)
   throw Error('Invalid Treemme photo member');
  if(!bins.has(part))bins.set(part,fs.readFileSync(path.join(packs,'part-'+String(part).padStart(2,'0')+'.bin')));
  const b=bins.get(part).subarray(offset,offset+length);
