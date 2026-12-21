@@ -38,7 +38,12 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
    await page.evaluate(()=>{
     const room=state.rooms[0].id;
     HydroManufacturerGuide.open('Zucchetti',catalogIndex.maker('Zucchetti'),room,
-      p=>addProduct(p.reference,room,'',productKey(p),'',p));
+      (p,finishChoice)=>{
+        const photo=finishChoice?.zucchettiExactPhoto;
+        if(!photo)throw Error('Le guide doit transmettre la photo fabricant de la finition choisie.');
+        window.__zucchettiOriginalRow=catalogIndex.maker('Zucchetti').includes(p);
+        return addProduct(p.reference,room,'',productKey(p),'',{...p,zucchettiExactPhoto:photo});
+      });
    });
    const dialog=page.locator('#manufacturerGuidedSelector');
    await dialog.locator('[data-go="collection"][data-value="Pan S"]').click();
@@ -56,10 +61,15 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
    await dialog.locator('[data-mg-finish="ZPA418.N6"]').click();
    assert.equal(await dialog.locator('.mg-detail .mg-photo img').getAttribute('src'),seed.models.ZPA418.variants['ZPA418.N6'].image);
    await dialog.locator('[data-mg-finish="ZPA418.P31"]').click();
+   const salvia=seed.models.ZPA418.variants['ZPA418.V7'].image;
+   await dialog.locator('[data-mg-finish="ZPA418.V7"]').click();
+   assert.equal(await dialog.locator('.mg-detail .mg-photo img').getAttribute('src'),salvia);
+   await dialog.locator('[data-mg-finish="ZPA418.P31"]').click();
    const before=await page.evaluate(()=>state.selected.length);
    await dialog.locator('#mgAdd').click();
    await page.waitForFunction(n=>state.selected.length===n+1,before);
    const item=await page.evaluate(()=>state.selected.at(-1));
+   assert.equal(await page.evaluate(()=>window.__zucchettiOriginalRow),true);
    assert.equal(item.reference,'ZPA418.P31');
    assert.equal(item.price,620);
    assert.equal(item.remoteImageUrl,gold);
