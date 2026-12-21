@@ -54,6 +54,18 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
    await dialog.locator('[data-go="model"][data-value="ZPA418"]').click();
    const gold=seed.models.ZPA418.variants['ZPA418.P31'].image;
    await dialog.locator('[data-mg-finish="ZPA418.P31"] img').waitFor();
+   for(const [ref,name] of [['ZPA418.P31',/British Gold/],['ZPA418.N6',/\S/],['ZPA418.V7',/Salvia/i]]){
+    const tile=dialog.locator('[data-mg-finish="'+ref+'"]');
+    assert.match(await tile.locator('.mg-finish-name').innerText(),name);
+    await tile.scrollIntoViewIfNeeded();
+    assert.ok(await tile.evaluate(card=>{
+     const image=card.querySelector('img'),label=card.querySelector('.mg-finish-name'),ref=card.querySelector('small');
+     const c=card.getBoundingClientRect(), l=label.getBoundingClientRect(), i=image.getBoundingClientRect(), r=ref.getBoundingClientRect();
+     const hit=document.elementFromPoint(l.x+l.width/2,l.y+l.height/2);
+     return l.height>0&&l.top>=i.bottom-1&&l.bottom<=r.top+1&&r.bottom<=c.bottom&&card.contains(hit);
+    }),ref+" : libellé et référence lisibles sous le visuel, sans chevauchement ("+width+" px)");
+   }
+
    await dialog.locator('[data-mg-finish="ZPA418.P31"]').click();
    assert.equal(await dialog.locator('.mg-detail .mg-photo img').getAttribute('src'),gold);
    assert.match(await dialog.locator('.mg-price').innerText(),/620,00.*HT/);
@@ -75,6 +87,29 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
    assert.equal(item.remoteImageUrl,gold);
    assert.equal(item.imageFinishMatch,'exact');
    assert.equal(item.zucchettiOfficialFinishImage,true);
+   // Reproduce the dense Veloce grid from the reported screenshot. Use its
+   // real catalogue labels, with a stub image to check layout rather than CDN.
+   const veloce=await page.evaluate(photo=>{
+    const rows=catalogIndex.maker('Zucchetti').filter(p=>p.base==='ZVE523');
+    const variants=Object.fromEntries(rows.map(p=>[p.reference,{image:photo}]));
+    const grid=HydroManufacturerGuide.finishTiles('Zucchetti',rows,'ZVE523.P30G4','ZVE523',{zucchettiLive:{ZVE523:{variants}}});
+    const host=document.createElement('div');
+    host.className='mg-overlay';
+    host.style.cssText='display:block;width:min(94vw,630px);padding:0;background:white;z-index:99999';
+    host.innerHTML=grid;document.body.append(host);
+    return rows.length;
+   },gold);
+   assert.ok(veloce>=20);
+   const vTile=page.locator('.mg-overlay [data-mg-finish="ZVE523.P30G4"]');
+   await vTile.scrollIntoViewIfNeeded();
+   assert.match(await vTile.locator('.mg-finish-name').innerText(),/British Gold PVD.*Decor/);
+   assert.equal(await vTile.locator('small').innerText(),'ZVE523.P30G4');
+   assert.ok(await vTile.evaluate(card=>{
+    const el=card.querySelector('.mg-finish-name'), r=el.getBoundingClientRect();
+    const cardBox=card.getBoundingClientRect(), image=card.querySelector('img')?.getBoundingClientRect();
+    return r.height>0&&image&&r.top>=image.bottom&&r.bottom<cardBox.bottom&&
+      card.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+   }),'Veloce : le nom reste visible dans la carte pendant le défilement');
    assert.deepEqual(errors,[]);
    await page.close();
   }

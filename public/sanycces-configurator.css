@@ -151,3 +151,17 @@
 .sanycces-config .sanycces-variant-card .sanycces-variant-code {font-family:ui-monospace,monospace;font-size:.74rem;color:#486051}
 .sanycces-config .sanycces-choice-price {overflow-wrap:anywhere}
 @media(max-width:425px){.sanycces-config .sanycces-variant-grid {grid-template-columns:minmax(0,1fr)}}
+
+/* Three independent viewing windows on the supplied 599 × 178 manufacturer strip. */
+.sanycces-config .sanycces-info .sanycces-variant-card--dedal {
+ grid-template-columns:74px minmax(0,1fr);align-items:center;
+}
+.sanycces-config .sanycces-dedal-handle {
+ position:relative;display:block;width:74px;height:45px;justify-self:center;overflow:hidden;border-radius:4px;
+}
+.sanycces-config .sanycces-dedal-handle img {
+ position:absolute;top:-6px;left:var(--dedal-image-left);width:209.65px;height:62.3px;max-width:none;display:block;
+}
+.sanycces-config .sanycces-dedal-handle[data-handle="fluted"] {width:45px;--dedal-image-left:-4px;}
+.sanycces-config .sanycces-dedal-handle[data-handle="diamond"] {width:45px;--dedal-image-left:-59.5px;}
+.sanycces-config .sanycces-dedal-handle[data-handle="pin"] {--dedal-image-left:-117px;}

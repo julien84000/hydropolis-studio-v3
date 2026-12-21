@@ -11,6 +11,7 @@ const media=require("../public/sanycces-finish-media.json");
    const u=new URL(route.request().url());
    if(u.pathname==="/sanycces-catalogue.json")return route.fulfill({json:catalogue});
    if(u.pathname==="/sanycces-finish-media.json")return route.fulfill({json:media});
+   if(u.pathname==="/sanycces-ui/dedal-manettes.png")return route.fulfill({path:require.resolve("../public/sanycces-ui/dedal-manettes.png")});
    if(u.pathname.endsWith(".json"))return route.fulfill({json:[]});
    if(u.origin==="https://studio.test")return route.fulfill({contentType:"text/html; charset=utf-8",body:"<meta charset='utf-8'>"});
    return route.fulfill({contentType:"image/svg+xml",body:"<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'/>"});
@@ -45,7 +46,7 @@ const media=require("../public/sanycces-finish-media.json");
   await open("dedal-wall-mounted-basin-mixer-o");
   await cards.first().waitFor();
   assert.equal(await cards.count(),6);
-  assert.equal(await cards.locator("svg").count(),6);
+  assert.equal(await cards.locator(".sanycces-dedal-handle img").count(),6);
   const labels=await cards.allTextContents();
   for(const label of labels)assert.match(label,/Bec 19 cm/);
   assert.match(labels.join(" "),/Moletée diamant.*Rosaces.*Stries verticales.*Levier à tige.*Plaque unique/s);
@@ -57,6 +58,27 @@ const media=require("../public/sanycces-finish-media.json");
   assert.deepEqual(saved.map(r=>[r.reference,r.price]),[["MEN055S19RG",389],["MEN000",169]]);
   assert.deepEqual(saved[0].sanyccesVariant.options,["MEN055S19"]);
   assert.match(saved[0].designation,/Plissé.*Bec 19 cm.*Plaque unique/);
+  for(const [model,base] of [["horizontal-wall-mounted-thermostatic-2-ways-shower-mixer","TH5"],["wall-mounted-shower-mixer-2-ways","MH2D"],["dedal-wall-mounted-shower-mixer-o","MH2D"]]){
+   await open(model);
+   await cards.first().waitFor();
+   assert.equal(await cards.count(),6);
+   const suffix=model==="dedal-wall-mounted-shower-mixer-o"?"O":"";
+   for(const [code,marker,label] of [["555","diamond","Moletée diamant"],["055","fluted","Stries verticales"],["005","pin","Levier à tige"]]){
+    for(const kit of ["","K"]){
+     const key=(kit?"Kit · ":"")+base+code+suffix+kit;
+     const card=info.locator('.sanycces-variant-card[data-option-value="'+key+'"]');
+     assert.ok((await card.innerText()).includes(label+" · "+(kit?"Version avec kit":"Version de base")));
+     const icon=card.locator('[data-handle="'+marker+'"] img');
+     const dimensions=await icon.evaluate(async img=>{await img.decode();return [img.naturalWidth,img.naturalHeight];});
+     assert.deepEqual(dimensions,[599,178]);
+    }
+   }
+   if(base==="TH5"){
+    await info.locator('.sanycces-variant-card[data-option-value="Kit · TH5005K"]').click();
+    await p.getByRole("button",{name:"Choisir CR Chromé",exact:true}).click();
+    assert.match(await info.locator(".sanycces-choice-price").innerText(),/TH5005CRK.*1[\s\u202f]?093/);
+   }
+  }
   await open("loop-exposed-shower-thermostatic-mixer");
   await cards.first().waitFor();
   assert.match(await cards.filter({hasText:"TDU011KS"}).innerText(),/Commande Loop K\s+Kit douchette · flexible silicone/);
