@@ -296,3 +296,18 @@ test('Hedó : deux finitions du 09A2 conservent le visuel, le corps et le total'
  });
  a.notDeepEqual(...images);
 });
+
+test('Appia : deux finitions du 3C52 conservent le visuel, le corps et le total',()=>{
+ const rows=structuredClone(model);
+ media.hydrate(rows,payload);
+ const images=['RWIT3C52SZ50','RWIT3C52DD50'].map(ref=>{
+   const row=rows.find(p=>p.reference===ref);
+   a.equal(row.collection,'Appia');
+   a.equal(row.imageFinishMatch,'exact'); a.equal(row.treemmeImageKind,'render');
+   a.equal(cfg.priceFor(row).total,1277.4); a.equal(cfg.priceFor(row).body.reference,'RWIT3A60ZZ02');
+   a.equal(media.projectImage(row,row).src,row.image);
+   a.equal(row.image,'/treemme/media/'+ref.toLowerCase()+'.webp');
+   return fs.readFileSync(path.join(dir,row.image));
+ });
+ a.notDeepEqual(...images);
+});

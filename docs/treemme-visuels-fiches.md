@@ -88,3 +88,8 @@ actuels. Le cheminement du devis, les références et les prix sont inchangés.
 243 rendus officiels supplémentaires pour 27 modèles. L'audit du catalogue
 Hedó compte désormais 270 références avec un visuel de finition exact.
 Les prix, les références et les corps d'encastrement restent inchangés.
+
+### V11.64.245 : premier lot Appia
+207 rendus fabricant supplémentaires pour 23 modèles. L'audit identifie
+235 références avec un visuel de finition exact et 45 variantes à contrôler.
+Les prix, références et liens vers les corps d'encastrement restent inchangés.
