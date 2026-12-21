@@ -253,7 +253,7 @@ function findModelVisual(brand,p,base,media){
 /* Shared Gessi-style visual finish selector. Only proven exact-finish images are shown
  * inside finish tiles; representative model photos remain on the main visual only. */
 function finishTiles(brand,variants,active,base,media){
- return '<div class="mg-visual-finishes" role="group" aria-label="Choisir la finition et la référence">'+
+ return '<div class="mg-visual-finishes'+(brand==='Zucchetti'?' mg-visual-finishes--zucchetti':'')+'" role="group" aria-label="Choisir la finition et la référence">'+
   (variants||[]).map(p=>{
    // Verified model+finish associations only: never trust a generic catalogue
    // image, filename heuristic or unverified imageSource flag for a finish tile.
@@ -270,7 +270,7 @@ function finishTiles(brand,variants,active,base,media){
    const pressed=p.reference===active;
    return '<button type="button" class="mg-visual-finish'+(pressed?' is-current':'')+'" data-mg-finish="'+esc(p.reference)+'" aria-pressed="'+pressed+'">'+
     (!exact&&zuccSwatch?'<img src="'+esc(zuccSwatch)+'" alt="Échantillon fabricant (pas une photo du produit)" title="Échantillon fabricant · photo du produit non vérifiée" loading="lazy" decoding="async" onerror="this.remove()">':finishSample?'<img src="'+esc(finishSample)+'" alt="Échantillon de finition" loading="lazy">':exact?'<img src="'+esc(record?.finishes?.[finish]?lefroySizedImage(exact,300):exact)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="mg-finish-image-missing" aria-hidden="true">Finition à confirmer sur photo</span>')+
-    '<span>'+esc(p.finish||p.finishCode||'Standard')+'</span><small>'+esc(p.reference)+(p.officialOnly?' · Non tarifé':'')+'</small></button>';
+    '<span class="mg-finish-name">'+esc(p.finish||p.finishCode||'Standard')+'</span><small>'+esc(p.reference)+(p.officialOnly?' · Non tarifé':'')+'</small></button>';
   }).join('')+'</div>';
 }
 function isSupported(brand){return BRANDS.includes(brand)}

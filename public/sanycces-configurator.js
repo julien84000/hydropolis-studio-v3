@@ -233,10 +233,21 @@
     return [x.ref,x.finish,print].filter(Boolean).join(" · ");
   }
   const handleLabels=Object.freeze({
-    "555":{title:"Commande Dedal",detail:"Moletée diamant",icon:"diamond"},
-    "055":{title:"Commande Dedal Plissé",detail:"Stries verticales",icon:"fluted"},
-    "005":{title:"Commande Dedal Pin",detail:"Levier à tige",icon:"pin"}
+    "555":{title:"Commande Dedal",detail:"Moletée diamant",handle:"diamond"},
+    "055":{title:"Commande Dedal Plissé",detail:"Stries verticales",handle:"fluted"},
+    "005":{title:"Commande Dedal Pin",detail:"Levier à tige",handle:"pin"}
   });
+  const dedalShowerFamilies=Object.freeze({
+    "horizontal-wall-mounted-thermostatic-2-ways-shower-mixer":/^TH5(555|055|005)(K)?$/,
+    "wall-mounted-shower-mixer-2-ways":/^MH2D(555|055|005)(K)?$/,
+    "dedal-wall-mounted-shower-mixer-o":/^MH2D(555|055|005)O(K)?$/
+  });
+  function dedalHandleVisual(handle){
+    const view=el("span","","sanycces-dedal-handle");
+    view.dataset.handle=handle;view.setAttribute("aria-hidden","true");
+    const img=el("img");img.alt="";img.src="/sanycces-ui/dedal-manettes.png";
+    view.append(img);return view;
+  }
   const mountingLabel=k=>k==="R"?"Rosaces séparées":"Plaque unique";
   function optionDescription(product,axis,raw){
     const value=String(raw||"").trim(),code=value.replace(/^Kit\s*·\s*/i,""),details=[];
@@ -250,6 +261,11 @@
       }
       const dedal=product.collection==="Dedal"&&code.match(/^(?:MNO|MOA|MEX|MBD|BNBB|BNEX)(555|055|005)$/);
       if(dedal)return {...handleLabels[dedal[1]],code:value};
+      const shower=product.collection==="Dedal"&&Object.hasOwn(dedalShowerFamilies,product.id)&&code.match(dedalShowerFamilies[product.id]);
+      if(shower){
+        const h=handleLabels[shower[1]];
+        return {...h,detail:h.detail+" · "+(shower[2]?"Version avec kit":"Version de base"),code:value};
+      }
       const poolWall=(product.id==="pool-2"||product.id==="loop-9")&&code.match(/^MEN006(R|S)(14|18)SS$/);
       if(poolWall)return {title:"Bec "+poolWall[2]+" cm",detail:mountingLabel(poolWall[1]),icon:"ruler",code:value};
       const loopWall=(product.id==="loop-wall-mounted-basin-mixer"||product.id==="loop-wall-mounted-mixer")&&code.match(/^MEN(001|011)(R|S)(14|18)$/);
@@ -378,7 +394,8 @@
             const text=el("span");text.append(el("strong",d.title));
             if(d.detail)text.append(el("small",d.detail));
             if(d.code)text.append(el("small",d.code,"sanycces-variant-code"));
-            b.append(choiceIcon(d.icon),text);target.append(b);
+            if(d.handle)b.classList.add("sanycces-variant-card--dedal");
+            b.append(d.handle?dedalHandleVisual(d.handle):choiceIcon(d.icon),text);target.append(b);
             b.onclick=()=>choose(i,value,true);
           });
         });

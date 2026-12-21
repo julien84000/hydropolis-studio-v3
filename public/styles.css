@@ -3152,6 +3152,14 @@ main{background:transparent}
 .mg-visual-finish small{font-size:10px;color:#777;overflow-wrap:anywhere}
 .mg-visual-finish[aria-pressed="true"]{border:2px solid #3b5940;background:#eef2e9;padding:9px 6px}
 .mg-visual-finish:focus-visible{outline:2px solid #3b5940;outline-offset:2px}
+/* Keep each Zucchetti caption inside its card, even in a scrollable grid
+   with many finished references and long names. */
+.mg-visual-finishes--zucchetti{grid-auto-rows:max-content;align-content:start}
+.mg-visual-finishes--zucchetti .mg-visual-finish{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;justify-items:center;min-height:0;white-space:normal}
+.mg-visual-finishes--zucchetti .mg-visual-finish>img{display:block;height:64px;min-width:0}
+.mg-visual-finishes--zucchetti .mg-finish-name{display:block;max-width:100%;font-weight:650;font-size:12px;color:#2d382e}
+.mg-visual-finishes--zucchetti .mg-visual-finish>small{display:block;max-width:100%;line-height:1.35;color:#515a50}
+
 @media(max-width:720px){
  .mg-overlay{padding:0}
  .mg-overlay .mg-dialog{height:100dvh;max-height:none;border-radius:0}
