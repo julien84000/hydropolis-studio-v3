@@ -415,7 +415,7 @@ function open(brand,rows,roomId,onAdd,options={}){
      onAdd({...selected,...(v.image?{remoteImageUrl:v.image,imageSource:v.caption,imageFinishMatch:v.match}:{})});
     }else if(brand==='Zucchetti'){
      const v=zucchettiRecord(media,model.base,selected.reference);
-     onAdd(v.image ? {...selected,zucchettiExactPhoto:v.image} : selected);
+     onAdd(selected,v.image?{zucchettiExactPhoto:v.image}:undefined);
     }else onAdd(selected);
     close()}catch(err){alert('Impossible d’ajouter la référence : '+(err?.message||String(err)))}};
  }

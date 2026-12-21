@@ -178,7 +178,7 @@
     const category={"Baignoires":"Bain","Vasques":"Lavabo","WC et bidets":"WC","Accessoires":"Accessoires","Robinetterie":"Robinetterie","Parois de douche":"Douche","Receveurs de douche":"Douche"}[model.family]||null;
     if(!category)return null;
     const options=(v.options||[]).filter(x=>x!==v.finish);
-    const title=[model.title,...options,v.finish].filter(Boolean).join(" · ");
+    const title=[model.title,...optionLine(model,v),v.finish].filter(Boolean).join(" · ");
     const drawing=doc("Plan coté"), technical=Object.hasOwn(verifiedTechnicalCopies,modelId)?verifiedTechnicalCopies[modelId]:doc("Fiche technique");
     return {manufacturer:"Sanycces",reference:v.ref,collection:model.collection,category,productType:model.family,
       designation:title, finish:v.finish,quantity:1,pricingUnit:"piece",price:v.price,totalPrice:v.price,
@@ -232,6 +232,82 @@
     const print=Number.isFinite(x.price)?x.price.toLocaleString("fr-FR",{style:"currency",currency:"EUR"})+" HT":"Tarif non vérifié";
     return [x.ref,x.finish,print].filter(Boolean).join(" · ");
   }
+  const handleLabels=Object.freeze({
+    "555":{title:"Commande Dedal",detail:"Moletée diamant",icon:"diamond"},
+    "055":{title:"Commande Dedal Plissé",detail:"Stries verticales",icon:"fluted"},
+    "005":{title:"Commande Dedal Pin",detail:"Levier à tige",icon:"pin"}
+  });
+  const mountingLabel=k=>k==="R"?"Rosaces séparées":"Plaque unique";
+  function optionDescription(product,axis,raw){
+    const value=String(raw||"").trim(),code=value.replace(/^Kit\s*·\s*/i,""),details=[];
+    const kit=code!==value;
+    if(axis==="Version / dimension"){
+      // Only decode the specific code families documented in Sanycces drawings.
+      const dedalWall=product.id==="dedal-wall-mounted-basin-mixer-o"&&code.match(/^MEN(555|055|005)(R|S)19$/);
+      if(dedalWall){
+        const h=handleLabels[dedalWall[1]];
+        return {...h,detail:[h.detail,"Bec 19 cm",mountingLabel(dedalWall[2])].join(" · "),code:value};
+      }
+      const dedal=product.collection==="Dedal"&&code.match(/^(?:MNO|MOA|MEX|MBD|BNBB|BNEX)(555|055|005)$/);
+      if(dedal)return {...handleLabels[dedal[1]],code:value};
+      const poolWall=(product.id==="pool-2"||product.id==="loop-9")&&code.match(/^MEN006(R|S)(14|18)SS$/);
+      if(poolWall)return {title:"Bec "+poolWall[2]+" cm",detail:mountingLabel(poolWall[1]),icon:"ruler",code:value};
+      const loopWall=(product.id==="loop-wall-mounted-basin-mixer"||product.id==="loop-wall-mounted-mixer")&&code.match(/^MEN(001|011)(R|S)(14|18)$/);
+      if(loopWall)return {title:(loopWall[1]==="011"?"Commande Loop K":"Commande Loop"),
+        detail:"Bec "+loopWall[3]+" cm · "+mountingLabel(loopWall[2]),icon:loopWall[1]==="011"?"fluted":"pin",code:value};
+      const loop=product.collection==="Loop · Loop K"&&code.match(/^(COMO|COTE|TDB|TDU|ME[12]|TEHV|TH2D|TE3|T13|MDB|MH2D|MDU|MEX|BNBB|MOA|BNEX|MBD|MNO|WCSH)(001|011)(KS|K|S)?$/);
+      function kitLabel(suffix){
+        return suffix==="KS"?"Kit douchette · flexible silicone":suffix==="K"?"Kit douchette · flexible PVC":"Sans kit douchette";
+      }
+      if(loop){
+        const [,family,control,suffix]=loop;
+        if(family==="TDU"||family==="TDB")details.push(kitLabel(suffix));
+        else if((family==="MH2D"||family==="TH2D")&&(!suffix||suffix==="S"))
+          details.push("Douchette incluse · flexible "+(suffix==="S"?"silicone":"PVC")+" 1,5 m");
+        else if(kit)details.push("Version avec kit");
+        else if(suffix)details.push("Équipement : voir fiche fabricant");
+        return {title:control==="011"?"Commande Loop K":"Commande Loop",detail:details.join(" · "),icon:"pin",code:value};
+      }
+      const cubo=product.collection==="Cubo"&&code.match(/^(?:MDU|MDB|TDU|TDB)002(KS|K)?$/);
+      if(cubo)return {title:kitLabel(cubo[1]),detail:"",icon:"kit",code};
+      const fixed=product.id==="single-fixed-panel"&&code.match(/^(MP905(070|080|090|100|110|120|130|140)) · transparent$/);
+      if(fixed)return {title:"Largeur "+(Number(fixed[2])-1)+"–"+Number(fixed[2])+" cm",detail:"Verre transparent",icon:"ruler",code:fixed[1]};
+      const pivot=product.id==="style-pivot-door"&&code.match(/^(MP101(070|080|090|100)) · transparent$/);
+      if(pivot)return {title:"Largeur nominale "+Number(pivot[2])+" cm",detail:"Verre transparent",icon:"ruler",code:pivot[1]};
+      const slim=product.id==="slim-sliding-door"&&code.match(/^(MP150(09[2468]|1[0-7][02468]|180)) · transparent$/);
+      if(slim&&Number(slim[2])<=140)return {title:"Largeur "+(Number(slim[2])-2)+"–"+Number(slim[2])+" cm",detail:"Verre transparent",icon:"ruler",code:slim[1]};
+      const glass=code.match(/^([A-Z0-9]+) · (transparent|pour latéral)$/i);
+      if(glass)return {title:glass[2]==="transparent"?"Verre transparent":"Version pour panneau latéral",detail:"",icon:"panel",code:glass[1]};
+      if(kit)return {title:"Version avec kit",detail:"Composition : voir fiche fabricant",icon:"kit",code};
+    }
+    const descriptive=/\d\s*(?:×|x|cm|mm)\b/i.test(value)||!(/^[A-Z0-9._/-]{4,}$/.test(value));
+    const icon=/côté|position/i.test(axis)?"side":/dimension|diamètre/i.test(axis)&&descriptive?"ruler":/hydromassage/i.test(axis)?"waves":/tablier|tablette/i.test(axis)?"panel":"variant";
+    return {title:value,detail:"",icon,code:""};
+  }
+  const optionIcons={
+    diamond:"M4 8h13v9H4z M7 8v9 M10 8v9 M13 8v9 M16 8v9 M5 10l10 5 M5 15l10-5 M17 12h3",
+    fluted:"M4 7h13v10H4z M7 7v10 M10 7v10 M13 7v10 M17 12h4",
+    pin:"M5 8h11v9H5z M16 12h5 M19 12v8",
+    ruler:"M3 9h18v7H3z M6 9v4 M9 9v2 M12 9v4 M15 9v2 M18 9v4",
+    side:"M3 12h18 M3 12l4-4 M3 12l4 4 M21 12l-4-4 M21 12l-4 4",
+    waves:"M3 8c2-3 4 3 6 0s4 3 6 0 4 3 6 0 M3 15c2-3 4 3 6 0s4 3 6 0 4 3 6 0",
+    panel:"M5 5h14v14H5z M9 5v14 M12 11h4",
+    kit:"M5 5h6v6H5z M13 5h6v6h-6z M5 13h6v6H5z M13 13h6v6h-6z",
+    variant:"M5 8h14 M5 12h14 M5 16h14 M9 6v4 M16 10v4 M11 14v4"
+  };
+  function choiceIcon(kind){
+    const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg"),path=document.createElementNS(ns,"path");
+    svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("aria-hidden","true");svg.setAttribute("focusable","false");
+    path.setAttribute("d",optionIcons[kind]||optionIcons.variant);svg.append(path);return svg;
+  }
+  const visibleAxis=axis=>axis==="Version / dimension"?"Choisir la version":axis;
+  function optionLine(product,v){
+    return (v.options||[]).flatMap((value,i)=>{
+      if(!value||value===v.finish)return [];
+      const d=optionDescription(product,product.choiceAxes?.[i],value);
+      return [[d.title,d.detail].filter(Boolean).join(" · ")];
+    });
+  }
   function renderChoices(card, product, requestQuote, canQuote, onFinish,models) {
     const details=el("details"), summary=el("summary",product.choiceAxes?.length?"Configurer ce modèle":"Références et finitions du tarif");
     details.append(summary);
@@ -256,16 +332,26 @@
         details.append(row);
       });
     } else {
-      const row=el("div","","sanycces-row"), selections=product.choiceAxes.map(()=>""), output=el("p","Choisissez les options pour voir la référence.");
+      const row=el("div","","sanycces-choice-fields"), selections=product.choiceAxes.map(()=>""), output=el("p","Choisissez les options pour voir la référence.","sanycces-choice-price");
       output.setAttribute("aria-live","polite");const add=el("button","Ajouter au devis","sanycces-add");add.type="button";add.hidden=true;
       details.append(row,output,add);
       const finishAxis=product.choiceAxes.indexOf("Finition");
-      const swatches=finishAxis>=0&&(product.choiceAxes.length===1||product.collection==="Pool"||!!product.finishMedia)
-       ?finishSwatches({...product,finishes:[]},label=>{selections[finishAxis]=label;selections.fill("",finishAxis+1);update();},true):null;
-      if(swatches)row.before(swatches.element);
+      function choose(i,value,restoreFocus){
+        if(!value||value!==selections[i]){
+          selections[i]=value;selections.fill("",i+1);update();
+          if(restoreFocus)tiles[i]?.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+        }
+      }
+      const swatches=finishAxis>=0?finishSwatches({...product,finishes:[]},
+        label=>choose(finishAxis,label,false),true):null;
+      const tiles=[];
       const selects=product.choiceAxes.map((axis,i)=>{
-        const select=el("select");select.setAttribute("aria-label",axis);row.append(select);
-        select.onchange=()=>{selections[i]=select.value;selections.fill("",i+1);update();};
+        const field=el("fieldset","","sanycces-choice-field"),legend=el("legend",visibleAxis(axis));
+        const select=el("select");select.setAttribute("aria-label",axis);
+        const tileGroup=el("div","","sanycces-variant-grid");
+        field.append(legend,tileGroup,select);row.append(field);tiles.push(tileGroup);
+        if(i===finishAxis&&swatches)field.insertBefore(swatches.element,select);
+        select.onchange=()=>choose(i,select.value,false);
         return select;
       });
       const extras=el("div"),values={};
@@ -274,11 +360,27 @@
         selects.forEach((select,i)=>{
           const available=matchingVariants(product.variants,selections.slice(0,i));
           const choices=[...new Set(available.map(r=>r.options?.[i]).filter(Boolean))];
-          select.replaceChildren(new Option(product.choiceAxes[i],""));
-          choices.forEach(value=>select.add(new Option(value,value)));
-          if(!selections[i]&&product.finishMedia&&i!==finishAxis&&choices.length===1&&(!i||selections[i-1]))
+          const axis=product.choiceAxes[i];
+          select.replaceChildren(new Option(axis,""));
+          choices.forEach(value=>{
+            const d=optionDescription(product,axis,value);
+            select.add(new Option([d.title,d.detail,d.code].filter(Boolean).join(" · "),value));
+          });
+          if(!selections[i]&&i!==finishAxis&&choices.length===1&&(!i||selections[i-1]))
             selections[i]=choices[0];
           select.value=selections[i];select.disabled=i>0&&!selections[i-1];
+          const target=tiles[i];target.replaceChildren();
+          const showTiles=i!==finishAxis&&choices.length>1&&choices.length<=8&&!select.disabled;
+          target.hidden=!showTiles;
+          if(showTiles)choices.forEach(value=>{
+            const d=optionDescription(product,axis,value),b=el("button","","sanycces-variant-card");
+            b.type="button";b.setAttribute("aria-pressed",String(selections[i]===value));b.dataset.optionValue=value;
+            const text=el("span");text.append(el("strong",d.title));
+            if(d.detail)text.append(el("small",d.detail));
+            if(d.code)text.append(el("small",d.code,"sanycces-variant-code"));
+            b.append(choiceIcon(d.icon),text);target.append(b);
+            b.onclick=()=>choose(i,value,true);
+          });
         });
         const rows=matchingVariants(product.variants,selections);
         const chosen=selections.every(Boolean)&&rows.length===1?rows[0]:null;
@@ -288,7 +390,7 @@
           const bundle=chosen&&quoteBundle(models,product.id,chosen.ref,values);
           const total=bundle?.reduce((sum,x)=>sum+x.price,0);
           output.textContent=!chosen?"Choisissez les options pour voir la référence.":!bundle?"Référence ou option à confirmer":
-            priceText(chosen)+bundle.slice(1).map(x=>" + "+x.reference+" · "+x.price+" € HT").join("")+
+            (optionLine(product,chosen).length?optionLine(product,chosen).join(" · ")+" — ":"")+priceText(chosen)+bundle.slice(1).map(x=>" + "+x.reference+" · "+x.price+" € HT").join("")+
             (total!==chosen.price?" — Total "+total.toLocaleString("fr-FR")+" € HT":"");
           add.hidden=!bundle||!canQuote(product.id,chosen.ref);
           add.onclick=bundle?()=>requestQuote(product.id,chosen.ref,add,values):null;
@@ -641,7 +743,7 @@
       close.focus({preventScroll:true});
     } catch { status.textContent="Le catalogue Sanycces n’a pas pu être chargé. Fermez puis rouvrez le configurateur."; }
   }
-  const api={open,browseCatalogue,browseRows,indexModels,applyFinishMedia,dunaOptionTable,applyDunaCatalog,filter,safeLink,matchingVariants,quoteRecord,quoteBundle,validBundle,validateSelection:records=>!!loadedModels&&validBundle(loadedModels,records)};
+  const api={open,browseCatalogue,browseRows,indexModels,applyFinishMedia,optionDescription,dunaOptionTable,applyDunaCatalog,filter,safeLink,matchingVariants,quoteRecord,quoteBundle,validBundle,validateSelection:records=>!!loadedModels&&validBundle(loadedModels,records)};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   if(root)root.SanyccesConfigurator=api;
 })(typeof window==="undefined"?null:window);

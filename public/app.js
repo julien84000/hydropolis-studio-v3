@@ -2792,7 +2792,7 @@ function renderCatalog(){
          // Preserve the configured Hotbath collection by using the canonical addProduct path.
          if(p.manufacturer==='Gessi')return addProduct(p.reference,room,"",productKey(p),"",gessiChoice);
          if(p.manufacturer==='Lefroy Brooks'&&!p.officialOnly)return addProduct(p.reference,room,"",productKey(p),"",p);
-         if(p.manufacturer==='Zucchetti'&&p.zucchettiExactPhoto)return addProduct(p.reference,room,"",productKey(p),"",p);
+         if(p.manufacturer==='Zucchetti'&&gessiChoice?.zucchettiExactPhoto)return addProduct(p.reference,room,"",productKey(p),"",{...p,zucchettiExactPhoto:gessiChoice.zucchettiExactPhoto});
          if(p.manufacturer==='Naxani'&&p.naxaniAssembly)return addNaxaniConfigured(p,room);
          return p.manufacturer==='Hotbath'
            ?addProduct(p.reference,room,"",productKey(p),p.hotbathSelectedCollection||"",p)
