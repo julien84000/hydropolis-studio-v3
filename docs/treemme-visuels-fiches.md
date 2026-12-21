@@ -98,3 +98,8 @@ Les prix, références et liens vers les corps d'encastrement restent inchangés
 45 rendus fabricant supplémentaires pour cinq modèles de douche. L'audit
 du catalogue Appia compte désormais 280 références avec un visuel de finition
 exact et aucun candidat restant. Les prix et les références sont inchangés.
+
+### V11.64.247 : premier lot X-Change
+144 rendus fabricant supplémentaires pour 18 modèles. 163 références ont
+désormais un rendu exact ; huit variantes d'un modèle et une référence sans
+modèle confirmé restent à contrôler. Les prix et références sont inchangés.

@@ -325,3 +325,17 @@ test('Appia : les finitions du 364 sont distinctes et transmises au projet',()=>
  });
  a.notDeepEqual(...images);
 });
+
+test('X-Change : deux finitions officielles du 7252, corps et prix préservés',()=>{
+ const rows=structuredClone(model);
+ media.hydrate(rows,payload);
+ const images=['RWIT7252SZ50','RWIT7252DZ50'].map(ref=>{
+   const row=rows.find(p=>p.reference===ref);
+   a.equal(row.collection,'X-Change');
+   a.equal(row.imageFinishMatch,'exact'); a.equal(row.treemmeImageKind,'render');
+   a.equal(cfg.priceFor(row).total,653.7); a.equal(cfg.priceFor(row).body.reference,'RWIT3A60ZZ02');
+   a.equal(media.projectImage(row,row).src,'/treemme/media/'+ref.toLowerCase()+'.webp');
+   return fs.readFileSync(path.join(dir,row.image));
+ });
+ a.notDeepEqual(...images);
+});
