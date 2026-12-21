@@ -29,3 +29,14 @@ test('familles et poses',()=>{
  assert.deepEqual(bath.parse(split('baignoire îlot blanche jusqu’à 1 500 €').query).filters,{bathFamily:['Baignoire'],bathPose:['Îlot'],bathColor:['Blanc']});
  assert.equal(split('carrelage marbre bleu 120 cm').limit,undefined);
 });
+test('sèche-serviettes : famille, finition exacte et plafond HT sur la même référence',()=>{
+ const {query,limit}=split('sèche-serviettes noir mat 500 € max');
+ const {filters}=bath.parse(query);
+ assert.deepEqual(filters,{bathFamily:['Sèche-serviettes'],bathColor:['Noir'],bathSurface:['Mat']});
+ const model={reference:'83304979-33',manufacturer:'Dornbracht',category:'Autres',designation:'Sèche-serviettes',finish:'Noir mat',price:500};
+ assert.ok(bath.matches(model,filters)&&eligible(model,limit,r=>r.price));
+ for(const patch of [{finish:'Chrome'},{finish:'Noir brillant'},{finish:'Noir mat / Blanc'},{finish:'Noir'},{designation:'Kit pour sèche-serviettes'},{designation:'Radiateur décoratif'}])
+   assert.ok(!bath.matches({...model,...patch},filters));
+ assert.ok(!eligible({...model,price:501},limit,r=>r.price));
+ assert.ok(bath.matchesFinish({finish:'Black matt'},filters));
+});

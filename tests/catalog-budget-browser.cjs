@@ -22,6 +22,19 @@ let browser;
   const input=p.locator('#catalogGuidedInput');
   assert.ok(await input.isVisible());
   await p.route('**/api/catalogue-prices/marazzi',r=>r.fulfill({json:{period:'2027',prices:{'Marazzi|MEN3':4999}}}));
+  const irsapBase={kind:'seche-serviettes',category:'Sèche-serviettes',range:'QA',collection:'QA',designation:'Sèche-serviettes QA',energy:'electrique',powerW:500,powerBasis:'W',status:'price-verified',finish:{label:'Noir mat'}};
+  const irsapRows=[
+    {...irsapBase,reference:'QA-IRSAP-MAT-450',saleHT:450},
+    {...irsapBase,reference:'QA-IRSAP-MAT-600',saleHT:600},
+    {...irsapBase,reference:'QA-IRSAP-BRILLANT',saleHT:450,finish:{label:'Noir brillant'}}
+  ];
+  await p.route('**/api/irsap-catalogue/browse?*',r=>{
+    const params=new URL(r.request().url()).searchParams;
+    if(params.get('category')!=='Sèche-serviettes')return r.continue();
+    const rows=irsapRows.filter(row=>!params.get('finish')||row.finish.label===params.get('finish'));
+    const page=Number(params.get('page'));
+    return r.fulfill({json:{total:rows.length,page,limit:1,rows:rows.slice(page,page+1),facets:{finish:['Noir mat','Noir brillant']}}});
+  });
   let calls=0;
   await p.route('**/api/catalog/interpret',route=>{calls++;return route.fulfill({status:503,json:{error:'test'}})});
   for(const ai of [false,true]){
@@ -30,6 +43,7 @@ let browser;
     ['mitigeur noir mat moins de 500 €',1,49999],
     ['baignoire îlot blanche jusqu’à 1 500 €',1,150000],
     ['bidet suspendu blanc 400 € max',1,40000],
+    ['sèche-serviettes noir mat 500 € max',1,50000],
     ['carrelage bleu à moins de 60 €/m²',1,5999,true],
     ['carreau effet pierre gris r10 à 50 euros /m2',1,5000,true],
     ['mitigeur entre 800 et 1 200 €',80000,120000],
@@ -50,6 +64,10 @@ let browser;
     if(!min){assert.equal(rows.length,13);continue}
     assert.ok(await p.locator('[data-guided-clear=budget]').isVisible());
     if(!max)assert.equal(rows.length,0);
+    if(q.startsWith('sèche-serviettes')){
+     assert.equal(await p.locator('[data-reference=QA-IRSAP-MAT-450]').count(),1);
+     assert.equal(await p.locator('[data-reference=QA-IRSAP-MAT-600], [data-reference=QA-IRSAP-BRILLANT]').count(),0);
+    }
     if(q.startsWith('mitigeur noir'))assert.ok(rows.length);
     for(const [price,unit] of rows){
      assert.ok(Number.isFinite(price)&&Math.round(price*100)>=min&&Math.round(price*100)<=max);

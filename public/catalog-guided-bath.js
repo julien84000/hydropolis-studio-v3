@@ -2,8 +2,9 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.HydroCatalogGuidedBath=api;})(typeof window==='undefined'?null:window,function(){
  'use strict';
  const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[-’']/g,' ').trim();
- const poses={'Îlot':/\b(?:ilot|pose libre|autoportante|freestanding)\b/,Suspendu:/\b(?:suspendu[es]*|sospes[oa]|wall hung)\b/};
+ const poses={'Îlot':/\b(?:ilot|pose libre|autoportant(?:e|es|s)?|free ?standing)\b/,Suspendu:/\b(?:suspendu[es]*|sospes[oa]|wall (?:hung|mounted))\b/};
  const families={
+  'Sèche-serviettes':/\b(?:seche ?serviettes?|towel warmers?|scaldasalviette)\b/,
   Bidet:/\bbidets?\b/,
   'Meuble lavabo':/\b(?:meubles?(?:\s+(?:sous\s+)?(?:lavabos?|vasques?))?|vanity|vanities)\b/,
   'Vasque':/\b(?:vasques?|lavabos?|washbasins?|basins?|lavab[oi])\b/,
@@ -42,7 +43,7 @@
   const m=matchRe(materials),t=matchRe(tones),f=matchRe(surfaces);
   if(m.length>1||t.length>1||f.length>1)return {valid:false,unsupported:true};
   const pose=matchRe(poses);
-  if(pose.length>1)return {valid:false,unsupported:true};
+  if(pose.length>1||(found[0][0]==='Sèche-serviettes'&&(pose.length||m.length)))return {valid:false,unsupported:true};
   const tail=[...found,...pose,...m,...t,...f].reduce((s,[,re])=>s.replace(new RegExp(re.source,'g'),' '),q)
    .replace(/\b(?:je|veux|voudrais|cherche|recherche|souhaite|un|une|du|de|des|la|le|en|pour|salle|bain|bains|couleur|finition|essence)\b/g,'').replace(/[\s.,!?]+/g,'');
   if(tail)return {valid:false,unsupported:true};
@@ -58,6 +59,11 @@
   const category=norm([p.category,p.productType].filter(Boolean).join(' '));
   const name=norm(p.designation),tag=filters.bathFamily[0];
   if(tag==='Bidet'&&(!/^bidet\b/.test(name)||families.WC.test(name)||!/bidet|wc|sanitari|toilet/.test(category)))return false;
+  if(tag==='Sèche-serviettes'&&(
+    !/^(?:radiateur )?(?:seche ?serviettes?|towel warmer|scaldasalviette)\b/.test(name)||
+    !(/\b(?:radiateurs?|chauffage|seche ?serviettes?)\b/.test(category)||
+      (p.manufacturer==='Dornbracht'&&category==='autres'))
+  ))return false;
   const pose=filters.bathPose?.[0];
   if(pose){
    const evidence=norm([p.collection,p.installation,p.productType,name].join(' '));
@@ -89,17 +95,24 @@
   const galassiaWc=tag==='WC'&&p.manufacturer==='Galassia'&&p.officialStructureVerified===true&&
    /^sanitari\b/.test(norm(p.manufacturerFamily))&&/^vaso\s+(?:sospeso|a terra|con (?:scarico|cassetta))\b/.test(norm(p.manufacturerModel));
   if(!galassiaWc&&!families[tag].test(category)&&!families[tag].test(name))return false;
-  const mat=filters.bathMaterial?.[0],tone=filters.bathColor?.[0];
+  const mat=filters.bathMaterial?.[0];
   if(mat&&!materials[mat]?.test(norm([p.naWood,p.material,p.finish].filter(Boolean).join(' '))))return false;
+  return matchesFinish(p,filters);
+ }
+ function matchesFinish(p,filters){
+  const tone=filters.bathColor?.[0];
   const finish=norm([p.finish,p.color,p.colour,p.variantName].filter(Boolean).join(' '));
   const surface=filters.bathSurface?.[0];
   if(surface){
-   const exact=Object.keys(surfaces).filter(k=>surfaces[k].test(norm(p.finish)));
+   const exact=Object.keys(surfaces).filter(k=>surfaces[k].test(finish));
    if(exact.length!==1||exact[0]!==surface)return false;
   }
   // Cielo's own Le Acque swatch: Oltremare is dark blue (e.g. SHCOLAR60 technical sheet).
   const isCieloBlue=p.manufacturer==='Ceramica Cielo'&&/\boltremare\b/.test(finish);
-  return !tone||tones[tone]?.test(finish)||(tone==='Bleu'&&isCieloBlue);
+  if(!tone)return true;
+  const colors=Object.keys(tones).filter(k=>tones[k].test(finish));
+  if(isCieloBlue&&!colors.includes('Bleu'))colors.push('Bleu');
+  return colors.length===1&&colors[0]===tone;
  }
- return {parse,matches,labels:{bathPose:"Pose",bathFamily:'Famille',bathMaterial:'Matière',bathColor:'Couleur',bathSurface:'Aspect'}};
+ return {parse,matches,matchesFinish,labels:{bathPose:"Pose",bathFamily:'Famille',bathMaterial:'Matière',bathColor:'Couleur',bathSurface:'Aspect'}};
 });
