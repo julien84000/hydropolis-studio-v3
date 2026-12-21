@@ -34,3 +34,9 @@ Les cinq références de pièces de rechange 8200 illustrées seulement par un p
 ## 11.64.236 : rendus directs Bliss
 
 Les six finitions PVD de chacun des modèles `RWIT1E60…50` (Bliss 219), `RWIT1E52…50` et `RWIT1E40…01` utilisent des captures du configurateur officiel, pas une recoloration. Modèle, matière et référence affichée ont été rapprochés du catalogue avant export, puis les six images distinctes par modèle ont été enregistrées en WebP. Les originaux inox sont conservés. Prix, corps, plans et documents restent inchangés. Le rendu suit la référence dans le projet et les exports ; le bouton de simulation reste réservé aux autres photos compatibles.
+
+## 11.64.237 : toutes les variantes PVD Bliss avec modèle 3D référencé
+
+Les 102 rendus suivants couvrent 17 modèles supplémentaires en six PVD. Avec le lot précédent, les 120 combinaisons PVD Bliss ayant un lien 3D exact dans Studio montrent le rendu correspondant. Le relevé n'inclut pas les références auxquelles aucun modèle 3D n'a encore été rapproché. Les images déjà exactes et les données de chiffrage sont conservées.
+
+`scripts/capture-treemme-official.cjs` est une aide hors production, avec Playwright et Sharp installés dans un environnement de travail distinct ; Studio ne les installe pas au démarrage. Utiliser `--audit` sans navigateur, puis `--collection <nom> --limit <1–30> --out <dossier>` pour un lot. Le rendu est contrôlé sur le modèle/les options et le code produit affiché avant d'être sauvegardé. Vérifier visuellement les produits du lot puis utiliser `--apply --out <dossier>` pour incorporer les seuls rendus toujours compatibles avec le catalogue courant. Contrôler le diff, tester et déployer par lot. Un accès limité par le fabricant arrête la collecte ; aucun contournement.

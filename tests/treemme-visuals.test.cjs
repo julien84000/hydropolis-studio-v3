@@ -138,3 +138,26 @@ test('The two related Bliss models each have six exact non-substituted PVD views
  }
  a.equal(images.size,12);
 });
+test('The supported Bliss PVD combinations use unique manufacturer renders per model',()=>{
+ const rows=structuredClone(model);
+ media.hydrate(rows,payload);
+ const scoped=rows.filter(p=>p.collection==='Bliss'&&p.treemmeTariff==='inox-2026'&&
+  /^(01|03|04|06|08|09)$/.test(p.finishCode)&&payload.viewers[p.reference]);
+ a.equal(scoped.length,120);
+ const groups=new Map();
+ for(const p of scoped){
+  a.equal(p.treemmeImageKind,'render',p.reference);
+  a.equal(p.imageFinishMatch,'exact',p.reference);
+  a.equal(p.treemmeImageReference,p.reference);
+  a.equal(p.image,'/treemme/media/'+p.reference.toLowerCase()+'.webp');
+  const bytes=fs.readFileSync(path.join(dir,p.image));
+  a.equal(bytes.subarray(8,12).toString(),'WEBP');
+  a.equal(payload.viewers[p.reference].finish,'PVD'+p.finishCode);
+  const key=payload.viewers[p.reference].model;
+  const seen=groups.get(key)||new Set();
+  a.ok(!seen.has(bytes.toString('base64')),p.reference+' is not a duplicated finish');
+  seen.add(bytes.toString('base64'));groups.set(key,seen);
+ }
+ a.equal(groups.size,20);
+ for(const seen of groups.values())a.equal(seen.size,6);
+});
