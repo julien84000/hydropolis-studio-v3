@@ -235,3 +235,19 @@ test('5mm : rendus directs 28C2 en bronze et or, sans changer les données d’a
   a.match(b.image,/rwit28c20303\.webp$/); a.match(g.image,/rwit28c20403\.webp$/);
   a.notEqual(b.image,g.image);
 });
+
+test('5mm : rendu officiel du thermostat 7286 et conservation de son corps',()=>{
+ const rows=structuredClone(model);
+ media.hydrate(rows,payload);
+ const refs=['RWIT72860385','RWIT72860485'];
+ const images=refs.map(ref=>{
+  const row=rows.find(p=>p.reference===ref);
+  a.equal(row.imageFinishMatch,'exact');a.equal(row.treemmeImageKind,'render');
+  a.equal(cfg.priceFor(row).total,551);
+  a.equal(cfg.priceFor(row).body.reference,'RWIT7286ZZ70');
+  a.equal(media.projectImage(row,row).src,row.image);
+  a.match(row.image,new RegExp(ref.toLowerCase()+'\\.webp$'));
+  return fs.readFileSync(path.join(dir,row.image));
+ });
+ a.notDeepEqual(...images);
+});
