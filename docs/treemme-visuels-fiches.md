@@ -126,3 +126,6 @@ numérotées jusqu'à 999 ; les contrôles d'intégrité sont inchangés.
 
 ### V11.64.252 · W-Smart
 49 rendus officiels contrôlés, par finition et référence complète, sur 5 modèles. W-Smart compte 55 références illustrées exactement. Pour 11 références, aucune association officielle n’a été confirmée : elles ne reçoivent pas de rendu de substitution présenté comme exact. Aucun changement de prix ni de référence.
+
+### V11.64.253 · Band
+60 rendus fabricant supplémentaires contrôlés pour dix modèles. Band compte 73 références au visuel exact. Pour les 18 références sans source vérifiée, une photo d'une autre finition n'est pas considérée comme exacte. Tarifs et références inchangés.
