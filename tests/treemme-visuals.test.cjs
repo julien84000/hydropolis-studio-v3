@@ -94,3 +94,47 @@ test('Bliss 176 non-viewer PVD variants map to the official swatch and the exact
  const allPvd=rows.filter(p=>p.treemmeTariff==='inox-2026'&&/^(01|03|04|06|08|09)$/.test(p.finishCode));
  a.equal(allPvd.length,1476);for(const p of allPvd)a.ok(p.treemmeOfficialSwatch,p.reference);
 });
+test('Bliss 219 switches between seven verified views and carries the exact render into the project',()=>{
+ const rows=structuredClone(model);
+ media.hydrate(rows,payload);
+ const scoped=rows.filter(p=>/^RWIT1E60(?:0[134689]|IS)50$/.test(p.reference));
+ a.equal(scoped.length,7);
+ const images=new Set();
+ for(const p of scoped){
+  a.equal(p.imageFinishMatch,'exact',p.reference);
+  a.equal(p.treemmeImageReference,p.reference);
+  a.equal(media.simulationUrl(p),'');
+  if(p.finishCode==='IS')continue;
+  a.equal(p.treemmeImageKind,'render');
+  a.equal(p.image,'/treemme/media/'+p.reference.toLowerCase()+'.webp');
+  const bytes=fs.readFileSync(path.join(dir,p.image));
+  a.equal(bytes.subarray(8,12).toString(),'WEBP');
+  images.add(bytes.toString('base64'));
+ }
+ a.equal(images.size,6);
+ const bronze=scoped.find(p=>p.finishCode==='03');
+ a.equal(bronze.price,921);
+ a.equal(cfg.priceFor(bronze).total,1098);
+ a.equal(cfg.priceFor(bronze).body.reference,'RWIT3A60ZZ02');
+ const project={manufacturer:'Treemme',reference:bronze.reference,quantity:1};
+ a.equal(media.applyProjectImage(project,bronze),true);
+ a.equal(project.pdfImage,bronze.image);
+ a.equal(media.projectImage(project,scoped.find(p=>p.finishCode==='04')).src,'');
+});
+test('The two related Bliss models each have six exact non-substituted PVD views',()=>{
+ const rows=structuredClone(model);
+ media.hydrate(rows,payload);
+ const scoped=rows.filter(p=>/^RWIT1E(?:52(?:0[134689])50|40(?:0[134689])01)$/.test(p.reference));
+ a.equal(scoped.length,12);
+ const images=new Set();
+ for(const p of scoped){
+  a.equal(p.treemmeImageKind,'render',p.reference);
+  a.equal(p.imageFinishMatch,'exact',p.reference);
+  a.equal(p.treemmeImageReference,p.reference);
+  a.equal(p.image,'/treemme/media/'+p.reference.toLowerCase()+'.webp');
+  const bytes=fs.readFileSync(path.join(dir,p.image));
+  a.equal(bytes.subarray(8,12).toString(),'WEBP');
+  images.add(bytes.toString('base64'));
+ }
+ a.equal(images.size,12);
+});

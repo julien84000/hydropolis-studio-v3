@@ -30,3 +30,7 @@ Les photos recadrées viennent du catalogue fabricant fourni. Une référence av
 L’export technique utilise désormais les champs `drawings` du manifeste et les recadrages statiques WebP du catalogue. Ce sont des plans cotés, pas des fiches complètes. Les fiches fabricant et notices existantes ainsi que les plans ajoutés manuellement sont conservés. Les images rangées dans les packs ne contiennent ni tableau de prix ni pages entières du catalogue.
 
 Les cinq références de pièces de rechange 8200 illustrées seulement par un pictogramme constructeur sont signalées comme telles et sans simulation. La ligne importée `ITRTBR394SZ64` est isolée : la page 615 imprime `IT RTBR 394 SZ` puis le prix 640,00 €, pas un suffixe « 64 ». Ne pas associer un visuel de substitution à ce code ni modifier ce tarif dans cette mise à jour des médias.
+
+## 11.64.236 : rendus directs Bliss
+
+Les six finitions PVD de chacun des modèles `RWIT1E60…50` (Bliss 219), `RWIT1E52…50` et `RWIT1E40…01` utilisent des captures du configurateur officiel, pas une recoloration. Modèle, matière et référence affichée ont été rapprochés du catalogue avant export, puis les six images distinctes par modèle ont été enregistrées en WebP. Les originaux inox sont conservés. Prix, corps, plans et documents restent inchangés. Le rendu suit la référence dans le projet et les exports ; le bouton de simulation reste réservé aux autres photos compatibles.
