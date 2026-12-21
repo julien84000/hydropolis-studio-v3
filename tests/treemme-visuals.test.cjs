@@ -461,3 +461,21 @@ test('Band conserve les finitions exactes et le prix catalogue dans le projet',(
    a.notDeepEqual(...images);
  }
 });
+
+test('W-Touch conserve le rendu exact, le total et le corps compatible dans le projet',()=>{
+ const rows=structuredClone(model);
+ media.hydrate(rows,payload);
+ for(const [refs,total,body] of [
+   [['RWIT1B86SZ01','RWIT1B86DD01'],1860.6,'RWIT1B86ZZ30'],
+   [['RWIT1B98SZ01','RWIT1B98DD01'],2914.8,'RWIT1B98ZZ30'],
+ ]) {
+   const images=refs.map(ref=>{
+     const row=rows.find(p=>p.reference===ref);
+     a.equal(row.collection,'W-Touch');a.equal(row.imageFinishMatch,'exact');a.equal(row.treemmeImageKind,'render');
+     a.equal(cfg.priceFor(row).total,total);a.equal(cfg.priceFor(row).body?.reference,body);
+     a.equal(media.projectImage(row,row).src,'/treemme/media/'+ref.toLowerCase()+'.webp');
+     return fs.readFileSync(path.join(dir,row.image));
+   });
+   a.notDeepEqual(...images);
+ }
+});

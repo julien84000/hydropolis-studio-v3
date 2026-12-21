@@ -129,3 +129,6 @@ numérotées jusqu'à 999 ; les contrôles d'intégrité sont inchangés.
 
 ### V11.64.253 · Band
 60 rendus fabricant supplémentaires contrôlés pour dix modèles. Band compte 73 références au visuel exact. Pour les 18 références sans source vérifiée, une photo d'une autre finition n'est pas considérée comme exacte. Tarifs et références inchangés.
+
+### V11.64.254 · W-Touch
+110 rendus officiels contrôlés, par finition et référence complète, sur 11 modèles. W-Touch totalise 122 références au visuel exact. Pour les 10 références sans source vérifiée, aucun rendu d'une finition voisine n'est annoncé comme exact. Tarifs, corps compatibles et références inchangés.
