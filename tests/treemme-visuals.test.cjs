@@ -339,3 +339,22 @@ test('X-Change : deux finitions officielles du 7252, corps et prix préservés',
  });
  a.notDeepEqual(...images);
 });
+
+test('Watt et X-Change : les nouveaux rendus exacts suivent la finition jusqu’au projet',()=>{
+ const rows=structuredClone(model);
+ media.hydrate(rows,payload);
+ for(const [refs,collection,body,total] of [
+   [['RWIT2B86SZ01','RWIT2B86DD01'],'Watt','RWIT2B86ZZ30',1828.05],
+   [['RWIT72D6SZ01','RWIT72D6DZ01'],'X-Change','RWIT7AD5ZZ01',499.25],
+ ]){
+   const images=refs.map(ref=>{
+     const row=rows.find(p=>p.reference===ref);
+     a.equal(row.collection,collection);
+     a.equal(row.imageFinishMatch,'exact'); a.equal(row.treemmeImageKind,'render');
+     a.equal(cfg.priceFor(row).total,total); a.equal(cfg.priceFor(row).body.reference,body);
+     a.equal(media.projectImage(row,row).src,'/treemme/media/'+ref.toLowerCase()+'.webp');
+     return fs.readFileSync(path.join(dir,row.image));
+   });
+   a.notDeepEqual(...images);
+ }
+});
