@@ -71,3 +71,10 @@ la finition et le modèle figurant dans le visualiseur. Exemple : RWIT 7286
 03 85 et RWIT 7286 04 85 restent à 551 € HT avec RWIT 7286 ZZ 70.
 Les variantes de deux modèles qui n'ont pas affiché de combinaison
 vérifiable dans le visualiseur restent hors du lot, de même qu'IT6577.
+
+### V11.64.242 : premiers rendus 3.6 et 3.6+
+
+138 rendus fabricant supplémentaires pour 23 modèles, capturés seulement après
+confirmation du modèle, de la finition et de la référence produit complète.
+Exemple RWIT 3DA5 03 41 et RWIT 3DA5 04 41 : 1 085 € HT avec le corps
+RWIT 51A5 ZZ 01. Les références, le chiffrage et les documents restent inchangés.
