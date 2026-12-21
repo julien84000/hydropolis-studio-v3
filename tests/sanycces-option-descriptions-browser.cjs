@@ -1,0 +1,56 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
+const catalogue=require("../public/sanycces-catalogue.json");
+const media=require("../public/sanycces-finish-media.json");
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:["--no-sandbox"]});
+ try{for(const width of [390,1440]){
+  const p=await browser.newPage({viewport:{width,height:900}});
+  await p.route("**/*",route=>{
+   const u=new URL(route.request().url());
+   if(u.pathname==="/sanycces-catalogue.json")return route.fulfill({json:catalogue});
+   if(u.pathname==="/sanycces-finish-media.json")return route.fulfill({json:media});
+   if(u.pathname.endsWith(".json"))return route.fulfill({json:[]});
+   if(u.origin==="https://studio.test")return route.fulfill({contentType:"text/html; charset=utf-8",body:"<meta charset='utf-8'>"});
+   return route.fulfill({contentType:"image/svg+xml",body:"<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'/>"});
+  });
+  await p.goto("https://studio.test/");
+  await p.addStyleTag({path:require.resolve("../public/sanycces-configurator.css")});
+  await p.addScriptTag({path:require.resolve("../public/sanycces-configurator.js")});
+  const open=id=>p.evaluate(modelId=>SanyccesConfigurator.open("",{modelId,onAdd:r=>{window.saved=r;return true;}}),id);
+  const info=p.locator(".sanycces-info");
+  const cards=info.locator(".sanycces-variant-card");
+  await open("dedal-wall-mounted-basin-mixer-o");
+  await cards.first().waitFor();
+  assert.equal(await cards.count(),6);
+  assert.equal(await cards.locator("svg").count(),6);
+  const labels=await cards.allTextContents();
+  for(const label of labels)assert.match(label,/Bec 19 cm/);
+  assert.match(labels.join(" "),/Moletée diamant.*Rosaces.*Stries verticales.*Levier à tige.*Plaque unique/s);
+  await cards.filter({hasText:"MEN055S19"}).click();
+  assert.equal(await cards.filter({hasText:"MEN055S19"}).getAttribute("aria-pressed"),"true");
+  await p.getByRole("button",{name:"Choisir RG Doré rose brossé",exact:true}).click();
+  await p.getByRole("button",{name:"Ajouter au devis",exact:true}).click();
+  const saved=await p.evaluate(()=>window.saved);
+  assert.deepEqual(saved.map(r=>[r.reference,r.price]),[["MEN055S19RG",389],["MEN000",169]]);
+  assert.deepEqual(saved[0].sanyccesVariant.options,["MEN055S19"]);
+  assert.match(saved[0].designation,/Plissé.*Bec 19 cm.*Plaque unique/);
+  await open("loop-exposed-shower-thermostatic-mixer");
+  await cards.first().waitFor();
+  assert.match(await cards.filter({hasText:"TDU011KS"}).innerText(),/Commande Loop K\s+Kit douchette · flexible silicone/);
+  assert.match(await cards.filter({hasText:/TDU001$/}).innerText(),/Sans kit douchette/);
+  await open("style-pivot-door");
+  await cards.first().waitFor();
+  assert.equal(await cards.count(),4);
+  assert.match(await cards.first().innerText(),/Largeur nominale 70 cm\s+Verre transparent\s+MP101070/);
+  await open("slim-sliding-door");
+  const list=info.getByLabel("Version / dimension",{exact:true});
+  await list.waitFor();
+  assert.equal(await cards.count(),0);
+  assert.match(await list.locator('option[value="MP150092 · transparent"]').innerText(),/Largeur 90–92 cm/);
+  assert.doesNotMatch(await list.locator('option[value="MP152092 · pour latéral"]').innerText(),/90–92 cm/);
+  await p.close();
+ }}finally{await browser.close();}
+ console.log("Libellés, pictogrammes, choix exact et prix inchangés : Dedal, Loop et parois sur mobile et ordinateur.");
+})().catch(err=>{console.error(err);process.exitCode=1;});

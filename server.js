@@ -611,6 +611,7 @@ require("./bette-exact-purchase-server").install(app,{requireAuth,requireAdmin})
 require("./geodis-client-freight").install(app,{requireAuth});
 require("./samo-purchase-server").install(app,{requireAuth,requireAdmin});
 require("./clou-media-server").install(app,{requireAuth,axios,limit:requestLimit(24,60*1000,"clou-media")});
+require("./zucchetti-finish-server").install(app,{requireAuth,axios,limit:requestLimit(24,60*1000,"zucchetti-finish-media")});
 require("./wowdesign-price-server").install(app,{requireAuth});
 require("./tile-freight-server").install(app,{requireAuth});
 require("./alpi-private-server").install(app,{requireAuth,requireAdmin,pgPool,dataDir:HYDRO_DATA_DIR,production:process.env.NODE_ENV==="production" || !!process.env.RENDER});

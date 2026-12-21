@@ -1,0 +1,1422 @@
+{
+  "version": 1,
+  "source": "https://www.zucchettidesign.it/en/finishings",
+  "swatches": {
+    "CROMO": "https://assets.zucchettidesign.it/uploads/_webp600/2062065/cromoliscio.webp",
+    "C8": "https://assets.zucchettidesign.it/uploads/_webp600/2062096/C8LISCIO.webp",
+    "C3": "https://assets.zucchettidesign.it/uploads/_webp600/2062093/C3.webp",
+    "C50": "https://assets.zucchettidesign.it/uploads/_webp600/2062100/C50.webp",
+    "C51": "https://assets.zucchettidesign.it/uploads/_webp600/2062102/C51.webp",
+    "N6": "https://assets.zucchettidesign.it/uploads/_webp600/2062117/N6.webp",
+    "J3": "https://assets.zucchettidesign.it/uploads/_webp600/3309196/J3.webp",
+    "K7": "https://assets.zucchettidesign.it/uploads/_webp600/3309192/K7.webp",
+    "R6": "https://assets.zucchettidesign.it/uploads/_webp600/3309200/R6.webp",
+    "V7": "https://assets.zucchettidesign.it/uploads/_webp600/3309184/V7.webp",
+    "V8": "https://assets.zucchettidesign.it/uploads/_webp600/3309188/V8.webp",
+    "P21": "https://assets.zucchettidesign.it/uploads/_webp600/2223938/P21_2023-09-11-141710_toao.webp",
+    "P31": "https://assets.zucchettidesign.it/uploads/_webp600/2062120/P31_2023-06-26-093358_sajw.webp",
+    "P41": "https://assets.zucchettidesign.it/uploads/_webp600/2062123/P41.webp",
+    "P91": "https://assets.zucchettidesign.it/uploads/_webp600/2062144/P91_2023-06-26-094700_nrtw.webp",
+    "P81": "https://assets.zucchettidesign.it/uploads/_webp600/2399508/P81_2023-12-14-145700_pzul.webp",
+    "P60": "https://assets.zucchettidesign.it/uploads/_webp600/3832245/P60.webp",
+    "P30": "https://assets.zucchettidesign.it/uploads/_webp600/3826356/P30.webp",
+    "P80": "https://assets.zucchettidesign.it/uploads/_webp600/3855751/P80.webp",
+    "P90": "https://assets.zucchettidesign.it/uploads/_webp600/3855756/P90.webp",
+    "X": "https://assets.zucchettidesign.it/uploads/_webp600/2062138/X_2023-06-26-094557_zmvd.webp",
+    "XP21": "https://assets.zucchettidesign.it/uploads/_webp600/2223933/XP21_2023-09-11-141514_fntn.webp",
+    "XP31": "https://assets.zucchettidesign.it/uploads/_webp600/2062135/XP31_2023-06-26-094535_vfzy.webp",
+    "XP41": "https://assets.zucchettidesign.it/uploads/_webp600/2062132/XP41_2023-06-26-094510_ibmx.webp",
+    "XP91": "https://assets.zucchettidesign.it/uploads/_webp600/2062129/XP91_2023-06-26-094432_rqmr.webp",
+    "XP81": "https://assets.zucchettidesign.it/uploads/_webp600/2062126/XP81_2023-06-26-094413_lvgc.webp",
+    "XS": "https://assets.zucchettidesign.it/uploads/_webp600/3310185/XS_2024-07-22-140357_istt.webp",
+    "XSP21": "https://assets.zucchettidesign.it/uploads/_webp600/3310190/XSP21.webp",
+    "XSP31": "https://assets.zucchettidesign.it/uploads/_webp600/3310199/XSP31.webp",
+    "XSP41": "https://assets.zucchettidesign.it/uploads/_webp600/3310371/XSP41.webp",
+    "XSP91": "https://assets.zucchettidesign.it/uploads/_webp600/3310382/XSP91.webp",
+    "XSP81": "https://assets.zucchettidesign.it/uploads/_webp600/3310387/XSP81_2024-07-22-145720_vwwv.webp"
+  },
+  "models": {
+    "ZOX5515": {
+      "source": "https://www.zucchettidesign.it/en/products/zox5515",
+      "variants": {
+        "ZOX5515.X": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3996798/ZOX5515.X.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49474/X.webp"
+        },
+        "ZOX5515.XP21": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3996803/ZOX5515.XP21.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2116880/XP21-swatch.webp"
+        },
+        "ZOX5515.XP31": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3996804/ZOX5515.XP31.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49477/XP31.webp"
+        },
+        "ZOX5515.XP41": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3996805/ZOX5515.XP41.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49480/XP41.webp"
+        },
+        "ZOX5515.XP81": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3996806/ZOX5515.XP81.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49483/XP81.webp"
+        },
+        "ZOX5515.XP91": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3996807/ZOX5515.XP91.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49486/XP91.webp"
+        }
+      }
+    },
+    "ZVE5348": {
+      "source": "https://www.zucchettidesign.it/en/products/zve5348",
+      "variants": {
+        "ZVE5348": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3885732/ZVE5348.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48395/Finiture-CROMO.webp"
+        },
+        "ZVE5348.G4": {
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673858/G4.webp"
+        },
+        "ZVE5348.G5": {
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673859/G5.webp"
+        },
+        "ZVE5348.C3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3885737/ZVE5348.C3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48398/Finiture-C3.webp"
+        },
+        "ZVE5348.C3G4": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3885738/ZVE5348.C3G4.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673856/C3G4.webp"
+        },
+        "ZVE5348.C3G5": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3885740/ZVE5348.C3G5.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673857/C3G5.webp"
+        },
+        "ZVE5348.P30": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3885746/ZVE5348.P30.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3831298/P30_2025-12-15-140944_wwzc.webp"
+        },
+        "ZVE5348.P30G4": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3885747/ZVE5348.P30G4.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3926916/P30G4_2026-01-19-143255_rwcb.webp"
+        },
+        "ZVE5348.P30G5": {
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3926670/P30G5_2026-01-19-143208_msap.webp"
+        },
+        "ZVE5348.P31": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3885751/ZVE5348.P31.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49468/P31.webp"
+        },
+        "ZVE5348.P31G4": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3885752/ZVE5348.P31G4.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673860/P31G4.webp"
+        },
+        "ZVE5348.P31G5": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3885754/ZVE5348.P31G5.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673861/P31G5.webp"
+        },
+        "ZVE5348.P60": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3885756/ZVE5348.P60.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/96132/P60.webp"
+        },
+        "ZVE5348.P60G4": {
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673862/P60G4.webp"
+        },
+        "ZVE5348.P60G5": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3885759/ZVE5348.P60G5.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673863/P60G5.webp"
+        },
+        "ZVE5348.P80": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3885761/ZVE5348.P80.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3672734/P80.webp"
+        },
+        "ZVE5348.P80G4": {
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673864/P80G4.webp"
+        },
+        "ZVE5348.P80G5": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3885764/ZVE5348.P80G5.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673865/P80G5.webp"
+        },
+        "ZVE5348.P81": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3885766/ZVE5348.P81.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2399507/P81.webp"
+        },
+        "ZVE5348.P81G4": {
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673866/P81G4.webp"
+        },
+        "ZVE5348.P81G5": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3885769/ZVE5348.P81G5.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673867/P81G5.webp"
+        },
+        "ZVE5348.P90": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3885771/ZVE5348.P90.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2062090/P70.webp"
+        },
+        "ZVE5348.P90G4": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3885772/ZVE5348.P90G4.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673868/P90G4.webp"
+        },
+        "ZVE5348.P90G5": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3885774/ZVE5348.P90G5.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673869/P90G5.webp"
+        },
+        "ZVE5348.P91": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3885776/ZVE5348.P91.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49471/P91.webp"
+        },
+        "ZVE5348.P91G4": {
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673870/P91G4.webp"
+        },
+        "ZVE5348.P91G5": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3885779/ZVE5348.P91G5.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673871/P91G5.webp"
+        }
+      }
+    },
+    "ZSL5343": {
+      "source": "https://www.zucchettidesign.it/en/products/zsl5343",
+      "variants": {
+        "ZSL5343.X": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3298987/ZSL5343.X.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49474/X.webp"
+        },
+        "ZSL5343.XP21": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3298992/ZSL5343.XP21.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2116880/XP21-swatch.webp"
+        },
+        "ZSL5343.XP31": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3298993/ZSL5343.XP31.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49477/XP31.webp"
+        },
+        "ZSL5343.XP41": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3298994/ZSL5343.XP41.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49480/XP41.webp"
+        },
+        "ZSL5343.XP81": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3298995/ZSL5343.XP81.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49483/XP81.webp"
+        },
+        "ZSL5343.XP91": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3298996/ZSL5343.XP91.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49486/XP91.webp"
+        },
+        "ZSL5343.XS": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3298997/ZSL5343.XS.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257689/XS_2024-07-11-112813_etjq.webp"
+        },
+        "ZSL5343.XSP21": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3298998/ZSL5343.XSP21.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257669/Swatch_XSP21_2024-07-11-112558_eppj.webp"
+        },
+        "ZSL5343.XSP31": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3298999/ZSL5343.XSP31.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257672/Swatch_XSP31_2024-07-11-112613_tmmr.webp"
+        },
+        "ZSL5343.XSP41": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3299000/ZSL5343.XSP41.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257675/Swatch_XSP41_2024-07-11-112628_yojc.webp"
+        },
+        "ZSL5343.XSP81": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3299001/ZSL5343.XSP81.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3113601/Swatch_XSP81.webp"
+        },
+        "ZSL5343.XSP91": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3299002/ZSL5343.XSP91.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257686/Swatch_XSP91_2024-07-11-112801_xrys.webp"
+        }
+      }
+    },
+    "ZIS1400": {
+      "source": "https://www.zucchettidesign.it/en/products/zis1400",
+      "variants": {
+        "ZIS1400": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2227806/ZIS1400.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48395/Finiture-CROMO.webp"
+        },
+        "ZIS1400.C3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2227813/ZIS1400.C3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48398/Finiture-C3.webp"
+        },
+        "ZIS1400.C50": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2227814/ZIS1400.C50.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48412/Finiture-C50.webp"
+        },
+        "ZIS1400.C51": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2227815/ZIS1400.C51.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48415/Finiture-C51.webp"
+        },
+        "ZIS1400.N6": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2227817/ZIS1400.N6.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48424/Finiture-N6.webp"
+        },
+        "ZIS1400.P31": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2227818/ZIS1400.P31.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49468/P31.webp"
+        },
+        "ZIS1400.P91": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2227819/ZIS1400.P91.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49471/P91.webp"
+        },
+        "ZIS1400.P21": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3354422/ZIS1400.P21.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2223938/P21_2023-09-11-141710_toao.webp"
+        }
+      }
+    },
+    "ZHL760": {
+      "source": "https://www.zucchettidesign.it/en/products/zhl760",
+      "variants": {
+        "ZHL760.X": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2316754/ZHL760.X.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49474/X.webp"
+        },
+        "ZHL760.XG2": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2316758/ZHL760.XG2.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49474/X.webp"
+        },
+        "ZHL760.XG3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2316761/ZHL760.XG3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49474/X.webp"
+        },
+        "ZHL760.XP31": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2316766/ZHL760.XP31.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49477/XP31.webp"
+        },
+        "ZHL760.XP31G2": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2316767/ZHL760.XP31G2.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49477/XP31.webp"
+        },
+        "ZHL760.XP31G3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2316768/ZHL760.XP31G3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49477/XP31.webp"
+        },
+        "ZHL760.XP41": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2316769/ZHL760.XP41.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49480/XP41.webp"
+        },
+        "ZHL760.XP41G2": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2316770/ZHL760.XP41G2.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49480/XP41.webp"
+        },
+        "ZHL760.XP41G3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2316771/ZHL760.XP41G3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49480/XP41.webp"
+        },
+        "ZHL760.XP81": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2316772/ZHL760.XP81.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49483/XP81.webp"
+        },
+        "ZHL760.XP81G2": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2316773/ZHL760.XP81G2.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49483/XP81.webp"
+        },
+        "ZHL760.XP81G3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2316774/ZHL760.XP81G3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49483/XP81.webp"
+        },
+        "ZHL760.XP91": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2316775/ZHL760.XP91.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49486/XP91.webp"
+        },
+        "ZHL760.XP91G2": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2316776/ZHL760.XP91G2.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49486/XP91.webp"
+        },
+        "ZHL760.XP91G3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2316777/ZHL760.XP91G3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49486/XP91.webp"
+        },
+        "ZHL760.XP21": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2316763/ZHL760.XP21.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2116880/XP21-swatch.webp"
+        },
+        "ZHL760.XP21G2": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2316764/ZHL760.XP21G2.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2116880/XP21-swatch.webp"
+        },
+        "ZHL760.XP21G3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2316765/ZHL760.XP21G3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2116880/XP21-swatch.webp"
+        }
+      }
+    },
+    "ZMM5507": {
+      "source": "https://www.zucchettidesign.it/en/products/zmm5507",
+      "variants": {
+        "ZMM5507": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2077147/ZMM5507.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48395/Finiture-CROMO.webp"
+        },
+        "ZMM5507.C3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2077154/ZMM5507.C3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48398/Finiture-C3.webp"
+        },
+        "ZMM5507.C50": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2077157/ZMM5507.C50.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48412/Finiture-C50.webp"
+        },
+        "ZMM5507.C51": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2077158/ZMM5507.C51.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48415/Finiture-C51.webp"
+        },
+        "ZMM5507.C8": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2077159/ZMM5507.C8.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48402/Finiture-C8.webp"
+        },
+        "ZMM5507.P31": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3331806/ZMM5507.P31.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49468/P31.webp"
+        },
+        "ZMM5507.P81": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3331807/ZMM5507.P81.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2399507/P81.webp"
+        },
+        "ZMM5507.N6": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/4076909/ZMM5507.N6.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48424/Finiture-N6.webp"
+        },
+        "ZMM5507.P30": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/4076910/ZMM5507.P30.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3831298/P30_2025-12-15-140944_wwzc.webp"
+        }
+      }
+    },
+    "ZAL406": {
+      "source": "https://www.zucchettidesign.it/en/products/zal406",
+      "variants": {
+        "ZAL406": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2602343/ZAL406.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48395/Finiture-CROMO.webp"
+        },
+        "ZAL406.P21": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3371092/ZAL406.P21.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2223938/P21_2023-09-11-141710_toao.webp"
+        },
+        "ZAL406.P31": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3371093/ZAL406.P31.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49468/P31.webp"
+        },
+        "ZAL406.P30": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/4091788/ZAL406.P30.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3831298/P30_2025-12-15-140944_wwzc.webp"
+        },
+        "ZAL406.P60": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/4091790/ZAL406.P60.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/96132/P60.webp"
+        }
+      }
+    },
+    "ZIN693": {
+      "source": "https://www.zucchettidesign.it/en/products/zin693",
+      "variants": {
+        "ZIN693": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2487432/ZIN693.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48395/Finiture-CROMO.webp"
+        },
+        "ZIN693.C3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2487433/ZIN693.C3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48398/Finiture-C3.webp"
+        },
+        "ZIN693.C50": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2487436/ZIN693.C50.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48412/Finiture-C50.webp"
+        },
+        "ZIN693.C51": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2487437/ZIN693.C51.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48415/Finiture-C51.webp"
+        },
+        "ZIN693.C8": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2487438/ZIN693.C8.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48402/Finiture-C8.webp"
+        },
+        "ZIN693.N6": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/4107011/ZIN693.N6.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48424/Finiture-N6.webp"
+        }
+      }
+    },
+    "Z95240": {
+      "source": "https://www.zucchettidesign.it/en/products/z95240",
+      "variants": {
+        "Z95240": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3784358/Z95240.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48395/Finiture-CROMO.webp"
+        },
+        "Z95240.C50": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3784364/Z95240.C50.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48412/Finiture-C50.webp"
+        },
+        "Z95240.C51": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3784365/Z95240.C51.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48415/Finiture-C51.webp"
+        },
+        "Z95240.C8": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3784366/Z95240.C8.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48402/Finiture-C8.webp"
+        },
+        "Z95240.J3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3784367/Z95240.J3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257657/Swatch_J3_2024-07-11-112447_vvot.webp"
+        },
+        "Z95240.K7": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3784368/Z95240.K7.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257654/Swatch_K7_2024-07-11-112418_uizy.webp"
+        },
+        "Z95240.N6": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3784369/Z95240.N6.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48424/Finiture-N6.webp"
+        },
+        "Z95240.P30": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3784370/Z95240.P30.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3831298/P30_2025-12-15-140944_wwzc.webp"
+        },
+        "Z95240.P60": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3784371/Z95240.P60.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/96132/P60.webp"
+        },
+        "Z95240.P80": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3784372/Z95240.P80.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3672734/P80.webp"
+        },
+        "Z95240.P90": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3784373/Z95240.P90.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2062090/P70.webp"
+        },
+        "Z95240.R6": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3784374/Z95240.R6.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257660/Swatch_R6_2024-07-11-112507_bxwe.webp"
+        },
+        "Z95240.V7": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3784375/Z95240.V7.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257663/Swatch_V7_2024-07-11-112521_qjnn.webp"
+        },
+        "Z95240.V8": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3784376/Z95240.V8.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257666/Swatch_V8_2024-07-11-112536_kzch.webp"
+        },
+        "Z95240.X": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3784377/Z95240.X.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49474/X.webp"
+        },
+        "Z95240.XP21": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3784378/Z95240.XP21.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2116880/XP21-swatch.webp"
+        },
+        "Z95240.XP31": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3784379/Z95240.XP31.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49477/XP31.webp"
+        },
+        "Z95240.XP41": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3784381/Z95240.XP41.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49480/XP41.webp"
+        },
+        "Z95240.XP81": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3784382/Z95240.XP81.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49483/XP81.webp"
+        },
+        "Z95240.XP91": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3784384/Z95240.XP91.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49486/XP91.webp"
+        },
+        "Z95240.XS": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3784386/Z95240.XS.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257689/XS_2024-07-11-112813_etjq.webp"
+        },
+        "Z95240.XSP21": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3784387/Z95240.XSP21.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257669/Swatch_XSP21_2024-07-11-112558_eppj.webp"
+        },
+        "Z95240.XSP31": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3784388/Z95240.XSP31.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257672/Swatch_XSP31_2024-07-11-112613_tmmr.webp"
+        },
+        "Z95240.XSP41": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3784389/Z95240.XSP41.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257675/Swatch_XSP41_2024-07-11-112628_yojc.webp"
+        },
+        "Z95240.XSP81": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3784390/Z95240.XSP81.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3113601/Swatch_XSP81.webp"
+        },
+        "Z95240.XSP91": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3784391/Z95240.XSP91.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257686/Swatch_XSP91_2024-07-11-112801_xrys.webp"
+        }
+      }
+    },
+    "Z95264": {
+      "source": "https://www.zucchettidesign.it/en/products/z95264",
+      "variants": {
+        "Z95264": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3918709/Z95264.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48395/Finiture-CROMO.webp"
+        },
+        "Z95264.C50": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3918716/Z95264.C50.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48412/Finiture-C50.webp"
+        },
+        "Z95264.C51": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3918717/Z95264.C51.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48415/Finiture-C51.webp"
+        },
+        "Z95264.C8": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3918718/Z95264.C8.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48402/Finiture-C8.webp"
+        },
+        "Z95264.J3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3918719/Z95264.J3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257657/Swatch_J3_2024-07-11-112447_vvot.webp"
+        },
+        "Z95264.K7": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3918720/Z95264.K7.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257654/Swatch_K7_2024-07-11-112418_uizy.webp"
+        },
+        "Z95264.N6": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3918721/Z95264.N6.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48424/Finiture-N6.webp"
+        },
+        "Z95264.P30": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3918722/Z95264.P30.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3831298/P30_2025-12-15-140944_wwzc.webp"
+        },
+        "Z95264.P60": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3918723/Z95264.P60.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/96132/P60.webp"
+        },
+        "Z95264.P80": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3918724/Z95264.P80.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3672734/P80.webp"
+        },
+        "Z95264.P90": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3918725/Z95264.P90.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2062090/P70.webp"
+        },
+        "Z95264.R6": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3918726/Z95264.R6.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257660/Swatch_R6_2024-07-11-112507_bxwe.webp"
+        },
+        "Z95264.V7": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3918727/Z95264.V7.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257663/Swatch_V7_2024-07-11-112521_qjnn.webp"
+        },
+        "Z95264.V8": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3918728/Z95264.V8.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257666/Swatch_V8_2024-07-11-112536_kzch.webp"
+        },
+        "Z95264.X": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3918729/Z95264.X.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49474/X.webp"
+        },
+        "Z95264.XP21": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3918730/Z95264.XP21.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2116880/XP21-swatch.webp"
+        },
+        "Z95264.XP31": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3918731/Z95264.XP31.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49477/XP31.webp"
+        },
+        "Z95264.XP41": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3918732/Z95264.XP41.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49480/XP41.webp"
+        },
+        "Z95264.XP81": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3918733/Z95264.XP81.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49483/XP81.webp"
+        },
+        "Z95264.XP91": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3918734/Z95264.XP91.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49486/XP91.webp"
+        },
+        "Z95264.XS": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3918735/Z95264.XS.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257689/XS_2024-07-11-112813_etjq.webp"
+        },
+        "Z95264.XSP21": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3918736/Z95264.XSP21.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257669/Swatch_XSP21_2024-07-11-112558_eppj.webp"
+        },
+        "Z95264.XSP31": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3918737/Z95264.XSP31.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257672/Swatch_XSP31_2024-07-11-112613_tmmr.webp"
+        },
+        "Z95264.XSP41": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3918738/Z95264.XSP41.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257675/Swatch_XSP41_2024-07-11-112628_yojc.webp"
+        },
+        "Z95264.XSP81": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3918739/Z95264.XSP81.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3113601/Swatch_XSP81.webp"
+        },
+        "Z95264.XSP91": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3918740/Z95264.XSP91.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257686/Swatch_XSP91_2024-07-11-112801_xrys.webp"
+        }
+      }
+    },
+    "ZIS1421": {
+      "source": "https://www.zucchettidesign.it/en/products/zis1421",
+      "variants": {
+        "ZIS1421": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2228262/ZIS1421.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48395/Finiture-CROMO.webp"
+        },
+        "ZIS1421.C3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2228269/ZIS1421.C3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48398/Finiture-C3.webp"
+        },
+        "ZIS1421.C50": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2228270/ZIS1421.C50.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48412/Finiture-C50.webp"
+        },
+        "ZIS1421.C51": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2228271/ZIS1421.C51.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48415/Finiture-C51.webp"
+        },
+        "ZIS1421.N6": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2228273/ZIS1421.N6.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48424/Finiture-N6.webp"
+        },
+        "ZIS1421.P31": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2228274/ZIS1421.P31.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49468/P31.webp"
+        },
+        "ZIS1421.P91": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2228275/ZIS1421.P91.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49471/P91.webp"
+        },
+        "ZIS1421.P21": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3354882/ZIS1421.P21.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2223938/P21_2023-09-11-141710_toao.webp"
+        }
+      }
+    },
+    "ZPA551": {
+      "source": "https://www.zucchettidesign.it/en/products/zpa551",
+      "variants": {
+        "ZPA551": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3269635/ZPA551.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48395/Finiture-CROMO.webp"
+        },
+        "ZPA551.C3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3269641/ZPA551.C3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48398/Finiture-C3.webp"
+        },
+        "ZPA551.C51": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3269642/ZPA551.C51.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48415/Finiture-C51.webp"
+        }
+      }
+    },
+    "ZPA419": {
+      "source": "https://www.zucchettidesign.it/en/products/zpa419",
+      "variants": {
+        "ZPA419": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/4168276/ZPA419_2026-06-23-094605_qiqc.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48395/Finiture-CROMO.webp"
+        },
+        "ZPA419.C3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3268026/ZPA419.C3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48398/Finiture-C3.webp"
+        },
+        "ZPA419.C51": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3268027/ZPA419.C51.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48415/Finiture-C51.webp"
+        },
+        "ZPA419.J3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3268028/ZPA419.J3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257657/Swatch_J3_2024-07-11-112447_vvot.webp"
+        },
+        "ZPA419.K7": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3268029/ZPA419.K7.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257654/Swatch_K7_2024-07-11-112418_uizy.webp"
+        },
+        "ZPA419.N6": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3268030/ZPA419.N6.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48424/Finiture-N6.webp"
+        },
+        "ZPA419.P21": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3268031/ZPA419.P21.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2223938/P21_2023-09-11-141710_toao.webp"
+        },
+        "ZPA419.P31": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3268032/ZPA419.P31.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49468/P31.webp"
+        },
+        "ZPA419.P81": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3268033/ZPA419.P81.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2399507/P81.webp"
+        },
+        "ZPA419.R6": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3268034/ZPA419.R6.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257660/Swatch_R6_2024-07-11-112507_bxwe.webp"
+        },
+        "ZPA419.V7": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3268035/ZPA419.V7.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257663/Swatch_V7_2024-07-11-112521_qjnn.webp"
+        },
+        "ZPA419.V8": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3268036/ZPA419.V8.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257666/Swatch_V8_2024-07-11-112536_kzch.webp"
+        }
+      }
+    },
+    "ZGL5266": {
+      "source": "https://www.zucchettidesign.it/en/products/zgl5266",
+      "variants": {
+        "ZGL5266": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2073514/ZGL5266.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48395/Finiture-CROMO.webp"
+        },
+        "ZGL5266.C3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2073518/ZGL5266.C3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48398/Finiture-C3.webp"
+        },
+        "ZGL5266.N6": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/4099645/ZGL5266.N6.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48424/Finiture-N6.webp"
+        }
+      }
+    },
+    "ZTD672": {
+      "source": "https://www.zucchettidesign.it/en/products/ztd672",
+      "variants": {
+        "ZTD672": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2080893/ZTD672.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48395/Finiture-CROMO.webp"
+        },
+        "ZTD672.C3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2080900/ZTD672.C3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48398/Finiture-C3.webp"
+        },
+        "ZTD672.N6": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/4112054/ZTD672.N6.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48424/Finiture-N6.webp"
+        }
+      }
+    },
+    "ZBR308": {
+      "source": "https://www.zucchettidesign.it/en/products/zbr308",
+      "variants": {
+        "ZBR308": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2072457/ZBR308.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48395/Finiture-CROMO.webp"
+        },
+        "ZBR308.C3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2072461/ZBR308.C3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48398/Finiture-C3.webp"
+        },
+        "ZBR308.N6": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/4116286/ZBR308.N6.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48424/Finiture-N6.webp"
+        }
+      }
+    },
+    "ZKK672": {
+      "source": "https://www.zucchettidesign.it/en/products/zkk672",
+      "variants": {
+        "ZKK672": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2075543/ZKK672.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48395/Finiture-CROMO.webp"
+        },
+        "ZKK672.C3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2075550/ZKK672.C3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48398/Finiture-C3.webp"
+        },
+        "ZKK672.N6": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/4113917/ZKK672.N6.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48424/Finiture-N6.webp"
+        }
+      }
+    },
+    "ZAD510": {
+      "source": "https://www.zucchettidesign.it/en/products/zad510",
+      "variants": {
+        "ZAD510": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2070733/ZAD510.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48395/Finiture-CROMO.webp"
+        },
+        "ZAD510.C8": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3927626/ZAD510.C8.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48402/Finiture-C8.webp"
+        },
+        "ZAD510.C3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2070739/ZAD510.C3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48398/Finiture-C3.webp"
+        },
+        "ZAD510.C50": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2070741/ZAD510.C50.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48412/Finiture-C50.webp"
+        },
+        "ZAD510.C51": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2070742/ZAD510.C51.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48415/Finiture-C51.webp"
+        },
+        "ZAD510.N6": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2070745/ZAD510.N6.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48424/Finiture-N6.webp"
+        },
+        "ZAD510.P21": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3927629/ZAD510.P21.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2223938/P21_2023-09-11-141710_toao.webp"
+        },
+        "ZAD510.P31": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2070746/ZAD510.P31.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49468/P31.webp"
+        },
+        "ZAD510.P81": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3927635/ZAD510.P81.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2399507/P81.webp"
+        },
+        "ZAD510.P91": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2070747/ZAD510.P91.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49471/P91.webp"
+        }
+      }
+    },
+    "ZP6725": {
+      "source": "https://www.zucchettidesign.it/en/products/zp6725",
+      "variants": {
+        "ZP6725": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/1071523/ZP6725.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48395/Finiture-CROMO.webp"
+        },
+        "ZP6725.C3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2467709/ZP6725.C3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48398/Finiture-C3.webp"
+        },
+        "ZP6725.C50": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2467712/ZP6725.C50.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48412/Finiture-C50.webp"
+        },
+        "ZP6725.C51": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2467713/ZP6725.C51.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48415/Finiture-C51.webp"
+        },
+        "ZP6725.C8": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2467714/ZP6725.C8.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48402/Finiture-C8.webp"
+        },
+        "ZP6725.N6": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2467716/ZP6725.N6.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48424/Finiture-N6.webp"
+        }
+      }
+    },
+    "ZPA418": {
+      "source": "https://www.zucchettidesign.it/en/products/zpa418",
+      "variants": {
+        "ZPA418": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/4167601/ZPA418_2026-06-23-091810_nwzl.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48395/Finiture-CROMO.webp"
+        },
+        "ZPA418.C3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3267801/ZPA418.C3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48398/Finiture-C3.webp"
+        },
+        "ZPA418.C51": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3267802/ZPA418.C51.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48415/Finiture-C51.webp"
+        },
+        "ZPA418.J3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3267803/ZPA418.J3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257657/Swatch_J3_2024-07-11-112447_vvot.webp"
+        },
+        "ZPA418.K7": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3267804/ZPA418.K7.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257654/Swatch_K7_2024-07-11-112418_uizy.webp"
+        },
+        "ZPA418.N6": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3267805/ZPA418.N6.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48424/Finiture-N6.webp"
+        },
+        "ZPA418.P21": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3267806/ZPA418.P21.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2223938/P21_2023-09-11-141710_toao.webp"
+        },
+        "ZPA418.P31": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3267807/ZPA418.P31.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49468/P31.webp"
+        },
+        "ZPA418.P81": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3267808/ZPA418.P81.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2399507/P81.webp"
+        },
+        "ZPA418.R6": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3267809/ZPA418.R6.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257660/Swatch_R6_2024-07-11-112507_bxwe.webp"
+        },
+        "ZPA418.V7": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3267810/ZPA418.V7.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257663/Swatch_V7_2024-07-11-112521_qjnn.webp"
+        },
+        "ZPA418.V8": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3267811/ZPA418.V8.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257666/Swatch_V8_2024-07-11-112536_kzch.webp"
+        }
+      }
+    },
+    "ZOC564": {
+      "source": "https://www.zucchettidesign.it/en/products/zoc564",
+      "variants": {
+        "ZOC564": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2300127/ZOC564.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48395/Finiture-CROMO.webp"
+        },
+        "ZOC564.C50": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2306862/ZOC564.C50.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48412/Finiture-C50.webp"
+        },
+        "ZOC564.C51": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2306863/ZOC564.C51.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48415/Finiture-C51.webp"
+        },
+        "ZOC564.C8": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2306864/ZOC564.C8.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48402/Finiture-C8.webp"
+        },
+        "ZOC564.N6": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2306865/ZOC564.N6.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48424/Finiture-N6.webp"
+        }
+      }
+    },
+    "ZMM418": {
+      "source": "https://www.zucchettidesign.it/en/products/zmm418",
+      "variants": {
+        "ZMM418": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3580887/ZMM418.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48395/Finiture-CROMO.webp"
+        },
+        "ZMM418.C3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3580892/ZMM418.C3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48398/Finiture-C3.webp"
+        },
+        "ZMM418.C50": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3580895/ZMM418.C50.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48412/Finiture-C50.webp"
+        },
+        "ZMM418.C51": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3580896/ZMM418.C51.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48415/Finiture-C51.webp"
+        },
+        "ZMM418.C8": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3580897/ZMM418.C8.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48402/Finiture-C8.webp"
+        },
+        "ZMM418.P31": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3580899/ZMM418.P31.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49468/P31.webp"
+        },
+        "ZMM418.P81": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3580900/ZMM418.P81.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2399507/P81.webp"
+        },
+        "ZMM418.N6": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/4075979/ZMM418.N6.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48424/Finiture-N6.webp"
+        },
+        "ZMM418.P30": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/4075980/ZMM418.P30.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3831298/P30_2025-12-15-140944_wwzc.webp"
+        }
+      }
+    },
+    "ZB1699": {
+      "source": "https://www.zucchettidesign.it/en/products/zb1699",
+      "variants": {
+        "ZB1699": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2552792/ZB1699.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48395/Finiture-CROMO.webp"
+        },
+        "ZB1699.C8": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/2552802/ZB1699.C8.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48402/Finiture-C8.webp"
+        },
+        "ZB1699.P21": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3347641/ZB1699.P21.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2223938/P21_2023-09-11-141710_toao.webp"
+        },
+        "ZB1699.P31": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3347642/ZB1699.P31.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49468/P31.webp"
+        },
+        "ZB1699.P30": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/4015877/ZB1699.P30.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3831298/P30_2025-12-15-140944_wwzc.webp"
+        }
+      }
+    },
+    "ZVE425": {
+      "source": "https://www.zucchettidesign.it/en/products/zve425",
+      "variants": {
+        "ZVE425": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3882374/ZVE425.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48395/Finiture-CROMO.webp"
+        },
+        "ZVE425.G4": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3882384/ZVE425.G4.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673858/G4.webp"
+        },
+        "ZVE425.G5": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3882386/ZVE425.G5.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673859/G5.webp"
+        },
+        "ZVE425.C3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3882379/ZVE425.C3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48398/Finiture-C3.webp"
+        },
+        "ZVE425.C3G4": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3882380/ZVE425.C3G4.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673856/C3G4.webp"
+        },
+        "ZVE425.C3G5": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3882382/ZVE425.C3G5.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673857/C3G5.webp"
+        },
+        "ZVE425.P30": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3882388/ZVE425.P30.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3831298/P30_2025-12-15-140944_wwzc.webp"
+        },
+        "ZVE425.P30G4": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3882389/ZVE425.P30G4.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3926916/P30G4_2026-01-19-143255_rwcb.webp"
+        },
+        "ZVE425.P30G5": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3882391/ZVE425.P30G5.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3926670/P30G5_2026-01-19-143208_msap.webp"
+        },
+        "ZVE425.P31": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3882393/ZVE425.P31.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49468/P31.webp"
+        },
+        "ZVE425.P31G4": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3882394/ZVE425.P31G4.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673860/P31G4.webp"
+        },
+        "ZVE425.P31G5": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3882396/ZVE425.P31G5.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673861/P31G5.webp"
+        },
+        "ZVE425.P60": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3882398/ZVE425.P60.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/96132/P60.webp"
+        },
+        "ZVE425.P60G4": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3882399/ZVE425.P60G4.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673862/P60G4.webp"
+        },
+        "ZVE425.P60G5": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3882401/ZVE425.P60G5.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673863/P60G5.webp"
+        },
+        "ZVE425.P80": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3882403/ZVE425.P80.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3672734/P80.webp"
+        },
+        "ZVE425.P80G4": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3882404/ZVE425.P80G4.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673864/P80G4.webp"
+        },
+        "ZVE425.P80G5": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3882406/ZVE425.P80G5.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673865/P80G5.webp"
+        },
+        "ZVE425.P81": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3882408/ZVE425.P81.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2399507/P81.webp"
+        },
+        "ZVE425.P81G4": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3882409/ZVE425.P81G4.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673866/P81G4.webp"
+        },
+        "ZVE425.P81G5": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3882411/ZVE425.P81G5.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673867/P81G5.webp"
+        },
+        "ZVE425.P90": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3882413/ZVE425.P90.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2062090/P70.webp"
+        },
+        "ZVE425.P90G4": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3882414/ZVE425.P90G4.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673868/P90G4.webp"
+        },
+        "ZVE425.P90G5": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3882416/ZVE425.P90G5.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673869/P90G5.webp"
+        },
+        "ZVE425.P91": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3882418/ZVE425.P91.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49471/P91.webp"
+        },
+        "ZVE425.P91G4": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3882419/ZVE425.P91G4.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673870/P91G4.webp"
+        },
+        "ZVE425.P91G5": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3882421/ZVE425.P91G5.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3673871/P91G5.webp"
+        }
+      }
+    },
+    "ZPA284": {
+      "source": "https://www.zucchettidesign.it/en/products/zpa284",
+      "variants": {
+        "ZPA284": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3601233/ZPA284.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48395/Finiture-CROMO.webp"
+        },
+        "ZPA284.C3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3601238/ZPA284.C3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48398/Finiture-C3.webp"
+        },
+        "ZPA284.C8": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3667554/ZPA284.C8.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48402/Finiture-C8.webp"
+        },
+        "ZPA284.C50": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3667552/ZPA284.C50.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48412/Finiture-C50.webp"
+        },
+        "ZPA284.C51": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3601239/ZPA284.C51.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48415/Finiture-C51.webp"
+        },
+        "ZPA284.N6": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3601240/ZPA284.N6.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48424/Finiture-N6.webp"
+        },
+        "ZPA284.P21": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3601241/ZPA284.P21.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2223938/P21_2023-09-11-141710_toao.webp"
+        },
+        "ZPA284.P31": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3601242/ZPA284.P31.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49468/P31.webp"
+        },
+        "ZPA284.P81": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3601243/ZPA284.P81.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2399507/P81.webp"
+        },
+        "ZPA284.P30": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/4141508/ZPA284.P30.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3831298/P30_2025-12-15-140944_wwzc.webp"
+        }
+      }
+    },
+    "ZHO820": {
+      "source": "https://www.zucchettidesign.it/en/products/zho820",
+      "variants": {
+        "ZHO820": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3541545/ZHO820.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48395/Finiture-CROMO.webp"
+        },
+        "ZHO820.C3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3541550/ZHO820.C3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48398/Finiture-C3.webp"
+        },
+        "ZHO820.C50": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3541553/ZHO820.C50.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48412/Finiture-C50.webp"
+        },
+        "ZHO820.C51": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3541554/ZHO820.C51.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48415/Finiture-C51.webp"
+        },
+        "ZHO820.C8": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3541555/ZHO820.C8.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48402/Finiture-C8.webp"
+        },
+        "ZHO820.J3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3541556/ZHO820.J3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257657/Swatch_J3_2024-07-11-112447_vvot.webp"
+        },
+        "ZHO820.K7": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3541557/ZHO820.K7.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257654/Swatch_K7_2024-07-11-112418_uizy.webp"
+        },
+        "ZHO820.N6": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3541558/ZHO820.N6.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48424/Finiture-N6.webp"
+        },
+        "ZHO820.P21": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3541559/ZHO820.P21.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2223938/P21_2023-09-11-141710_toao.webp"
+        },
+        "ZHO820.P31": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3541560/ZHO820.P31.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49468/P31.webp"
+        },
+        "ZHO820.P41": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3541561/ZHO820.P41.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/96175/P41.webp"
+        },
+        "ZHO820.P81": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3541562/ZHO820.P81.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2399507/P81.webp"
+        },
+        "ZHO820.P91": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3541563/ZHO820.P91.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49471/P91.webp"
+        },
+        "ZHO820.R6": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3541564/ZHO820.R6.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257660/Swatch_R6_2024-07-11-112507_bxwe.webp"
+        },
+        "ZHO820.V7": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3541565/ZHO820.V7.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257663/Swatch_V7_2024-07-11-112521_qjnn.webp"
+        },
+        "ZHO820.V8": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/4130738/ZHO820.V8.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257666/Swatch_V8_2024-07-11-112536_kzch.webp"
+        }
+      }
+    },
+    "ZHO824": {
+      "source": "https://www.zucchettidesign.it/en/products/zho824",
+      "variants": {
+        "ZHO824": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3542927/ZHO824.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48395/Finiture-CROMO.webp"
+        },
+        "ZHO824.C3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3542932/ZHO824.C3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48398/Finiture-C3.webp"
+        },
+        "ZHO824.C50": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3542935/ZHO824.C50.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48412/Finiture-C50.webp"
+        },
+        "ZHO824.C51": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3542936/ZHO824.C51.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48415/Finiture-C51.webp"
+        },
+        "ZHO824.C8": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3542937/ZHO824.C8.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48402/Finiture-C8.webp"
+        },
+        "ZHO824.K7": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3542938/ZHO824.K7.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257654/Swatch_K7_2024-07-11-112418_uizy.webp"
+        },
+        "ZHO824.N6": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3542939/ZHO824.N6.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48424/Finiture-N6.webp"
+        },
+        "ZHO824.P21": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3542940/ZHO824.P21.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2223938/P21_2023-09-11-141710_toao.webp"
+        },
+        "ZHO824.P31": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3542941/ZHO824.P31.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49468/P31.webp"
+        },
+        "ZHO824.P41": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3542942/ZHO824.P41.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/96175/P41.webp"
+        },
+        "ZHO824.P81": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3542943/ZHO824.P81.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2399507/P81.webp"
+        },
+        "ZHO824.P91": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3542944/ZHO824.P91.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49471/P91.webp"
+        },
+        "ZHO824.R6": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3542945/ZHO824.R6.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257660/Swatch_R6_2024-07-11-112507_bxwe.webp"
+        },
+        "ZHO824.V7": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3542946/ZHO824.V7.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257663/Swatch_V7_2024-07-11-112521_qjnn.webp"
+        },
+        "ZHO824.J3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/4131640/ZHO824.J3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257657/Swatch_J3_2024-07-11-112447_vvot.webp"
+        },
+        "ZHO824.V8": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/4131664/ZHO824.V8.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257666/Swatch_V8_2024-07-11-112536_kzch.webp"
+        }
+      }
+    },
+    "ZPA620": {
+      "source": "https://www.zucchettidesign.it/en/products/zpa620",
+      "variants": {
+        "ZPA620": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/4141679/ZPA620.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48395/Finiture-CROMO.webp"
+        }
+      }
+    },
+    "ZHO825": {
+      "source": "https://www.zucchettidesign.it/en/products/zho825",
+      "variants": {
+        "ZHO825": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3543247/ZHO825.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48395/Finiture-CROMO.webp"
+        },
+        "ZHO825.C3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3543252/ZHO825.C3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48398/Finiture-C3.webp"
+        },
+        "ZHO825.C50": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3543255/ZHO825.C50.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48412/Finiture-C50.webp"
+        },
+        "ZHO825.C51": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3543256/ZHO825.C51.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48415/Finiture-C51.webp"
+        },
+        "ZHO825.C8": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3543257/ZHO825.C8.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48402/Finiture-C8.webp"
+        },
+        "ZHO825.J3": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3543258/ZHO825.J3.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257657/Swatch_J3_2024-07-11-112447_vvot.webp"
+        },
+        "ZHO825.K7": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3543259/ZHO825.K7.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257654/Swatch_K7_2024-07-11-112418_uizy.webp"
+        },
+        "ZHO825.N6": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3543260/ZHO825.N6.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/48424/Finiture-N6.webp"
+        },
+        "ZHO825.P21": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3543261/ZHO825.P21.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2223938/P21_2023-09-11-141710_toao.webp"
+        },
+        "ZHO825.P31": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3543262/ZHO825.P31.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49468/P31.webp"
+        },
+        "ZHO825.P41": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3543263/ZHO825.P41.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/96175/P41.webp"
+        },
+        "ZHO825.P81": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3543264/ZHO825.P81.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/2399507/P81.webp"
+        },
+        "ZHO825.P91": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3543265/ZHO825.P91.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/49471/P91.webp"
+        },
+        "ZHO825.R6": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3543266/ZHO825.R6.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257660/Swatch_R6_2024-07-11-112507_bxwe.webp"
+        },
+        "ZHO825.V7": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3543267/ZHO825.V7.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257663/Swatch_V7_2024-07-11-112521_qjnn.webp"
+        },
+        "ZHO825.V8": {
+          "image": "https://assets.zucchettidesign.it/uploads/_jpg1200/3543268/ZHO825.V8.jpg",
+          "swatch": "https://assets.zucchettidesign.it/uploads/_webp600/3257666/Swatch_V8_2024-07-11-112536_kzch.webp"
+        }
+      }
+    }
+  }
+}
