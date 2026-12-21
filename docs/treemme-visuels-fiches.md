@@ -44,3 +44,13 @@ Les 102 rendus suivants couvrent 17 modèles supplémentaires en six PVD. Avec l
 ## 11.64.238 : premiers rendus 5mm
 
 44 rendus fabricant supplémentaires pour huit modèles 5mm. Les photos exactes existantes ont priorité. Les rendus des variantes chocolat/champagne IT 2515 et de six PVD pour plusieurs modèles ont été rattachés par référence intégrale ; exemple RWIT 2551 03 10, total de 1 583 € HT avec son corps RWIT 2551 ZZ 11, sans modification de tarif.
+
+### V11.64.239 : deuxième lot 5mm
+
+164 rendus fabricant supplémentaires, 28 modèles. Les fichiers proviennent du
+visualiseur officiel et ne sont ajoutés que lorsque le modèle, la finition et
+la référence complète concordent avec le catalogue en vigueur. Les éléments
+générés sont stockés dans les packs WebP existants ; le chargeur contrôle leurs
+empreintes avant de les installer. Les fichiers déjà disponibles, références,
+prix et corps d'encastrement restent inchangés. Les 12 rendus rejetés des deux
+configurations IT6577 ne sont pas inclus.
