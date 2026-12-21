@@ -7511,7 +7511,9 @@ if(guidedAPI){
        if(!session||!window.HydroIrsap)partialBath=true;
        else{
          const category="Sèche-serviettes";
-         const browse=params=>apiFetch("/api/irsap-catalogue/browse?"+new URLSearchParams({category,...params}),{cache:"no-store",signal:request.signal});
+         const heatFilters=bath.filters,productType=heatFilters.bathEnergy?.[0],powerW=bathGuided.powerWatts(heatFilters);
+         const scope={category,...(productType?{productType}:{}),...(powerW?{powerW}:{})};
+         const browse=params=>apiFetch("/api/irsap-catalogue/browse?"+new URLSearchParams({...scope,...params}),{cache:"no-store",signal:request.signal});
          const current=()=>guidedRequest===request&&cloud.token===session;
          const first=await browse({page:0});
          if(!current())return;
@@ -7526,7 +7528,7 @@ if(guidedAPI){
              if(!current())return;
              if(data.page!==page||!(data.limit>0)||!Number.isSafeInteger(data.total))throw Error("Pagination IRSAP incomplète");
              for(const item of data.rows){
-               if(item.category===category&&item.status==="price-verified"&&bathGuided.matchesFinish({finish:item.finish?.label},bath.filters))
+               if(item.category===category&&item.status==="price-verified"&&bathGuided.matchesHeat(item,heatFilters)&&bathGuided.matchesFinish({finish:item.finish?.label},bath.filters))
                  scopedBath.push({...item,manufacturer:"IRSAP",guidedScopedMaker:"IRSAP",price:item.saleHT,pricingStatus:"verified"});
              }
              if((page+1)*data.limit>=data.total)break;
