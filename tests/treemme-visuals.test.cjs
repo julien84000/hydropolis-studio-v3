@@ -358,3 +358,17 @@ test('Watt et X-Change : les nouveaux rendus exacts suivent la finition jusqu’
    a.notDeepEqual(...images);
  }
 });
+
+test('TAG# Tonda : deux finitions officielles du 2Z01 suivent l’article au projet',()=>{
+ const rows=structuredClone(model);
+ media.hydrate(rows,payload);
+ const images=['IT2Z01SZZZZZ','IT2Z01DDZZZZ'].map(ref=>{
+   const row=rows.find(p=>p.reference===ref);
+   a.equal(row.collection,'TAG# Tonda');
+   a.equal(row.imageFinishMatch,'exact'); a.equal(row.treemmeImageKind,'render');
+   a.equal(cfg.priceFor(row).total,292.95); a.equal(cfg.priceFor(row).body,null);
+   a.equal(media.projectImage(row,row).src,'/treemme/media/'+ref.toLowerCase()+'.webp');
+   return fs.readFileSync(path.join(dir,row.image));
+ });
+ a.notDeepEqual(...images);
+});
