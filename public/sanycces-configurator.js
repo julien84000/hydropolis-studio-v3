@@ -139,8 +139,9 @@
     "NB Inox brossé":"https://sanycces.es/wp-content/themes/sanycces/images/image_914.jpg",
     "RM Raw Metal":"https://sanycces.es/wp-content/themes/sanycces/images/image_913.jpg"
   });
-  function exactFinishPhoto(model, finish){
-    return safeLink(model.finishMedia?.[finish]?.image,"drawings");
+  function exactFinishPhoto(model, finish, ref){
+    const media=model.finishMedia?.[finish];
+    return safeLink((ref&&media?.byReference?.[ref])||media?.image,"drawings");
   }
   function finishSwatches(model,onSelect,selectable){
     const labels=[...new Set([...(model.finishes||[]),...(model.variants||[]).map(v=>v.finish)].filter(Boolean))];
@@ -160,7 +161,7 @@
       item.append(sample,el("span",label));grid.append(item);controls.push([label,item]);
       if(selectable)item.onclick=()=>onSelect(label);
     }
-    block.append(el("small",model.collection==="Pool"&&labels.some(label=>Object.hasOwn(poolSamples,label))?"Pastilles fabricant · inox 316L. NB est appelé « Nickel brushed » par Sanycces.":model.finishMedia?"Pastilles fabricant.":"Teintes indicatives ; les pastilles ne sont pas des photos du produit.","sanycces-photo-note"));
+    block.append(el("small",model.collection==="Pool"&&labels.some(label=>Object.hasOwn(poolSamples,label))?"Pastilles fabricant · inox 316L. NB est appelé « Nickel brushed » par Sanycces.":labels.some(label=>model.finishMedia?.[label]?.swatch)?"Pastilles du fabricant quand elles sont disponibles ; les autres teintes sont indicatives.":"Teintes indicatives ; les pastilles ne sont pas des photos du produit.","sanycces-photo-note"));
     return {element:block,select(label,available){for(const [name,btn] of controls){btn.setAttribute("aria-pressed",String(name===label));if(available&&btn.tagName==="BUTTON")btn.disabled=!available.includes(name);}}};
   }
   const verifiedTechnicalCopies=Object.freeze({
@@ -171,7 +172,7 @@
     const matches=model?.variants?.filter(v=>v.ref===ref&&v.taxBasis==="HT"&&v.currency==="EUR"&&v.priceSource?.page>0&&Number.isFinite(v.price)&&v.price>0)||[];
     if(matches.length!==1)return null;
     const v=matches[0];
-    const exact=exactFinishPhoto(model,v.finish);
+    const exact=exactFinishPhoto(model,v.finish,v.ref);
     const image=exact||safeLink(model.image,"drawings");
     const doc=(label)=>model.documents?.find(d=>d.label===label&&safeLink(d.href,"documents"))?.href||"";
     const category={"Baignoires":"Bain","Vasques":"Lavabo","WC et bidets":"WC","Accessoires":"Accessoires","Robinetterie":"Robinetterie","Parois de douche":"Douche","Receveurs de douche":"Douche"}[model.family]||null;
@@ -235,6 +236,16 @@
     const details=el("details"), summary=el("summary",product.choiceAxes?.length?"Configurer ce modèle":"Références et finitions du tarif");
     details.append(summary);
     if(!product.choiceAxes?.length) {
+      let swatches;
+      if(onFinish){
+        const selectable=product.variants.some(v=>exactFinishPhoto(product,v.finish,v.ref));
+        swatches=finishSwatches(product,label=>{
+          const refs=product.variants.filter(v=>v.finish===label);
+          onFinish(label,refs.length===1?refs[0].ref:undefined);
+          swatches?.select(label);
+        },selectable);
+        if(swatches)details.append(swatches.element);
+      }
       product.variants.forEach(x=>{
         const row=el("div","","sanycces-row");
         row.append(el("span",priceText(x)));
@@ -249,7 +260,7 @@
       output.setAttribute("aria-live","polite");const add=el("button","Ajouter au devis","sanycces-add");add.type="button";add.hidden=true;
       details.append(row,output,add);
       const finishAxis=product.choiceAxes.indexOf("Finition");
-      const swatches=finishAxis>=0&&(product.choiceAxes.length===1||product.collection==="Pool")
+      const swatches=finishAxis>=0&&(product.choiceAxes.length===1||product.collection==="Pool"||!!product.finishMedia)
        ?finishSwatches({...product,finishes:[]},label=>{selections[finishAxis]=label;selections.fill("",finishAxis+1);update();},true):null;
       if(swatches)row.before(swatches.element);
       const selects=product.choiceAxes.map((axis,i)=>{
@@ -262,8 +273,11 @@
       function update(){
         selects.forEach((select,i)=>{
           const available=matchingVariants(product.variants,selections.slice(0,i));
+          const choices=[...new Set(available.map(r=>r.options?.[i]).filter(Boolean))];
           select.replaceChildren(new Option(product.choiceAxes[i],""));
-          [...new Set(available.map(r=>r.options?.[i]).filter(Boolean))].forEach(value=>select.add(new Option(value,value)));
+          choices.forEach(value=>select.add(new Option(value,value)));
+          if(!selections[i]&&product.finishMedia&&i!==finishAxis&&choices.length===1&&(!i||selections[i-1]))
+            selections[i]=choices[0];
           select.value=selections[i];select.disabled=i>0&&!selections[i-1];
         });
         const rows=matchingVariants(product.variants,selections);
@@ -294,8 +308,8 @@
           }
         }
         refreshPrice();
-        swatches?.select(chosen?.finish,product.collection==="Pool"?selects[finishAxis].disabled?[]:[...selects[finishAxis].options].map(option=>option.value):undefined);
-        onFinish?.(chosen?.finish);
+        swatches?.select(chosen?.finish,finishAxis>=0?(selects[finishAxis].disabled?[]:[...selects[finishAxis].options].map(option=>option.value)):undefined);
+        onFinish?.(chosen?.finish||selections[finishAxis],chosen?.ref);
       }
       update();
     }
@@ -321,11 +335,22 @@
     const byId=new Map(records.filter(r=>safeLink(r.source)&&r.photos&&typeof r.photos==="object").map(r=>[r.modelId,r.photos]));
     for(const model of models){
       const record=byId.get(model.id);if(!record)continue;
-      const verified=Object.fromEntries((model.finishes||[]).flatMap(label=>{
+      const labels=[...new Set([...(model.finishes||[]),...(model.variants||[]).map(v=>v.finish)].filter(Boolean))];
+      const verified=Object.fromEntries(labels.flatMap(label=>{
         const item=record[label],image=safeLink(item?.image,"drawings"),swatch=safeLink(item?.swatch,"drawings");
-        return image?[[label,{image,...(swatch?{swatch}:{})}]]:[];
+        const byReference=Object.fromEntries((model.variants||[]).filter(v=>v.finish===label).flatMap(v=>{
+          const url=safeLink(item?.byReference?.[v.ref],"drawings");
+          return url?[[v.ref,url]]:[];
+        }));
+        return image||swatch||Object.keys(byReference).length?[[label,{...(image?{image}:{}),...(swatch?{swatch}:{}),byReference}]]:[];
       }));
-      model.finishMedia={...model.finishMedia,...verified};
+      if(Object.keys(verified).length){
+        const previous=model.finishMedia||{};
+        // A swatch-only record must not replace an exact embedded product photo.
+        model.finishMedia={...previous,...Object.fromEntries(Object.entries(verified).map(([label,entry])=>[label,{
+          ...previous[label],...entry,byReference:{...previous[label]?.byReference,...entry.byReference}
+        }]))};
+      }
     }
   }
   let loadedModels;
@@ -377,7 +402,8 @@
         technicalSheetUrl:verifiedTechnicalCopies[model.id]||model.documents?.find(d=>d.label==="Fiche technique"&&safeLink(d.href,"documents"))?.href};
       const refs=(model.variants||[]).map(v=>{
         const priced=v.taxBasis==="HT"&&v.currency==="EUR"&&v.priceSource?.page>0&&Number.isFinite(v.price)&&v.price>0;
-        return {...base,reference:v.ref,finish:v.finish,image:exactFinishPhoto(model,v.finish)||base.image,imageFinishMatch:exactFinishPhoto(model,v.finish)?"exact":"model-only",
+        const exact=exactFinishPhoto(model,v.finish,v.ref);
+        return {...base,reference:v.ref,finish:v.finish,image:exact||base.image,imageFinishMatch:exact?"exact":base.image?"model-only":"missing",
           ...(priced?{price:v.price,pricingStatus:"verified"}:{})};
       });
       return {base,refs,finishes:model.finishes||[]};
@@ -537,8 +563,8 @@
         selectPhoto(0);
         const photoNote=el("small",defaultPhotoNote,"sanycces-photo-note");
         gallery.append(photoNote);
-        function showFinishPhoto(finish){
-          const exact=exactFinishPhoto(r,finish);
+        function showFinishPhoto(finish,ref){
+          const exact=exactFinishPhoto(r,finish,ref);
           if(exact){
             visual(focusPhoto,exact,r.title+" · "+finish,true);
             thumbButtons.forEach(b=>b.setAttribute("aria-pressed","false"));
@@ -615,7 +641,7 @@
       close.focus({preventScroll:true});
     } catch { status.textContent="Le catalogue Sanycces n’a pas pu être chargé. Fermez puis rouvrez le configurateur."; }
   }
-  const api={open,browseCatalogue,browseRows,indexModels,dunaOptionTable,applyDunaCatalog,filter,safeLink,matchingVariants,quoteRecord,quoteBundle,validBundle,validateSelection:records=>!!loadedModels&&validBundle(loadedModels,records)};
+  const api={open,browseCatalogue,browseRows,indexModels,applyFinishMedia,dunaOptionTable,applyDunaCatalog,filter,safeLink,matchingVariants,quoteRecord,quoteBundle,validBundle,validateSelection:records=>!!loadedModels&&validBundle(loadedModels,records)};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   if(root)root.SanyccesConfigurator=api;
 })(typeof window==="undefined"?null:window);
