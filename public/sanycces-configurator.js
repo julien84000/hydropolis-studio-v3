@@ -290,8 +290,14 @@
       if(fixed)return {title:"Largeur "+(Number(fixed[2])-1)+"–"+Number(fixed[2])+" cm",detail:"Verre transparent",icon:"ruler",code:fixed[1]};
       const pivot=product.id==="style-pivot-door"&&code.match(/^(MP101(070|080|090|100)) · transparent$/);
       if(pivot)return {title:"Largeur nominale "+Number(pivot[2])+" cm",detail:"Verre transparent",icon:"ruler",code:pivot[1]};
+      const slimPivot=product.id==="slim-pivot-door"&&code.match(/^(MP151(09[2468]|1[0-3][02468]|140)) · transparent$/);
+      if(slimPivot){
+        const max=Number(slimPivot[2]);
+        return {title:"Largeur "+(max-2)+"–"+max+" cm · hauteur 200 cm",
+          detail:"Verre transparent · cote A1 : "+(max-2)+"–"+(max-1)+" cm (voir plan)",icon:"ruler",code:slimPivot[1]};
+      }
       const slim=product.id==="slim-sliding-door"&&code.match(/^(MP150(09[2468]|1[0-7][02468]|180)) · transparent$/);
-      if(slim&&Number(slim[2])<=140)return {title:"Largeur "+(Number(slim[2])-2)+"–"+Number(slim[2])+" cm",detail:"Verre transparent",icon:"ruler",code:slim[1]};
+      if(slim)return {title:"Largeur "+(Number(slim[2])-2)+"–"+Number(slim[2])+" cm · hauteur 200 cm",detail:"Verre transparent",icon:"ruler",code:slim[1]};
       const glass=code.match(/^([A-Z0-9]+) · (transparent|pour latéral)$/i);
       if(glass)return {title:glass[2]==="transparent"?"Verre transparent":"Version pour panneau latéral",detail:"",icon:"panel",code:glass[1]};
       if(kit)return {title:"Version avec kit",detail:"Composition : voir fiche fabricant",icon:"kit",code};
@@ -324,12 +330,16 @@
       return [[d.title,d.detail].filter(Boolean).join(" · ")];
     });
   }
-  // Sanycces SHOWER ENCLOSURES_E_2026.pdf pp. 29/33/35/37/48/50: Single Custom
+  // Sanycces SHOWER ENCLOSURES_E_2026.pdf pp. 29/33/35/37/48/50/71/79: custom pricing
   // is a separate price formula, never a surcharge on the standard references.
   const singleCustomGlasses=["Transparent","Fumé","Coffee","Ice","Ice Fume","Ice Coffee","Miroir","Flute","Decor"];
   const singlePlainGlasses=singleCustomGlasses.filter(label=>label!=="Flute");
   const singleCustomProfiles=["CR Chromé","BM Noir mat","MG Metal gun","RM Métal brut","NB Nickel brossé","BG Doré brossé","RG Doré rose brossé"];
+  const slimCustomGlasses=singlePlainGlasses.filter(label=>!["Miroir","Decor"].includes(label));
   const singleCustomTariffs=Object.freeze({
+    "slim-pivot-door":{ref:"MP151",page:79,heights:[200],minH:150,glass:slimCustomGlasses,profiles:[472,500,583,583,583,583,583],rows:[[90,100,[764],[0,319,319,319,764,764]],[100,110,[776],[0,324,324,324,776,776]],[110,120,[802],[0,334,334,334,802,802]],[120,130,[848],[0,354,354,354,848,848]],[130,140,[937],[0,391,391,391,937,937]]]},
+    "slim-sliding-door":{ref:"MP150",page:71,heights:[200],minH:150,glass:slimCustomGlasses,profiles:[416,444,527,527,527,527,527],rows:[[90,100,[715],[0,298,298,298,715,715]],[100,110,[742],[0,309,309,309,742,742]],[110,120,[791],[0,330,330,330,791,791]],[120,130,[816],[0,340,340,340,816,816]],[130,140,[907],[0,378,378,378,907,907]],[140,150,[956],[0,399,399,399,956,956]],[150,160,[980],[0,409,409,409,980,980]],[160,170,[1032],[0,430,430,430,1032,1032]],[170,180,[1081],[0,451,451,451,1081,1081]]]},
+
     "single-swing-door-shower-enclosure":{ref:"MP920",page:33,heights:[200],minH:150,glass:singlePlainGlasses,profiles:[139,222,444,444,444,444,444],rows:[
       [60,70,[540],[0,225,225,225,540,540,540,360]],
       [70,80,[564],[0,235,235,235,564,564,564,376]],
@@ -437,6 +447,20 @@
       };
     }
     width.oninput=height.oninput=refresh;if(fix)fix.onchange=refresh;refresh();
+    return details;
+  }
+  function slimPricingTabs(info,custom,standard){
+    const row=el("div","","sanycces-slim-modes sanycces-row");
+    row.setAttribute("role","group");row.setAttribute("aria-label","Type de vitrage et dimensions");
+    const standardButton=el("button","Standard · verre transparent"), customButton=el("button","Sur mesure · choix du verre");
+    for(const button of [standardButton,customButton])button.type="button";
+    row.append(standardButton,customButton);info.insertBefore(row,custom);
+    function show(useCustom){
+      standardButton.setAttribute("aria-pressed",String(!useCustom));customButton.setAttribute("aria-pressed",String(useCustom));
+      standard.hidden=useCustom;custom.hidden=!useCustom;
+      (useCustom?custom:standard).open=true;
+    }
+    standardButton.onclick=()=>show(false);customButton.onclick=()=>show(true);show(false);
   }
   function renderChoices(card, product, requestQuote, canQuote, onFinish,models) {
     const details=el("details"), summary=el("summary",product.choiceAxes?.length?"Configurer ce modèle":"Références et finitions du tarif");
@@ -476,7 +500,7 @@
         label=>choose(finishAxis,label,false),true):null;
       const tiles=[];
       const selects=product.choiceAxes.map((axis,i)=>{
-        const field=el("fieldset","","sanycces-choice-field"),legend=el("legend",axis==="Finition"&&product.family==="Parois de douche"?"Finition du profil":visibleAxis(axis));
+        const field=el("fieldset","","sanycces-choice-field"),legend=el("legend",axis==="Finition"&&product.family==="Parois de douche"?"Finition du profil":axis==="Version / dimension"&&product.id==="slim-pivot-door"?"Dimensions de la paroi":visibleAxis(axis));
         const select=el("select");select.setAttribute("aria-label",axis);
         const tileGroup=el("div","","sanycces-variant-grid");
         field.append(legend,tileGroup,select);row.append(field);tiles.push(tileGroup);
@@ -491,7 +515,7 @@
           const available=matchingVariants(product.variants,selections.slice(0,i));
           const choices=[...new Set(available.map(r=>r.options?.[i]).filter(Boolean))];
           const axis=product.choiceAxes[i];
-          select.replaceChildren(new Option(axis,""));
+          select.replaceChildren(new Option(i===0&&product.id==="slim-pivot-door"?"Choisir la largeur de pose (hauteur 200 cm)":axis,""));
           choices.forEach(value=>{
             const d=optionDescription(product,axis,value);
             select.add(new Option([d.title,d.detail,d.code].filter(Boolean).join(" · "),value));
@@ -546,7 +570,7 @@
       }
       update();
     }
-    card.append(details);
+    card.append(details);return details;
   }
   function el(tag, label, cls) { const e=document.createElement(tag); if (label) e.textContent=label; if (cls) e.className=cls; return e; }
   function addLink(parent, url, label, kind) { const href=safeLink(url,kind); if (!href) return; const a=el("a",label); a.href=href; a.target="_blank"; a.rel="noopener noreferrer"; parent.append(a); }
@@ -811,8 +835,9 @@
         info.append(el("p",[r.collection,r.family].filter(Boolean).join(" · "),"sanycces-eyebrow"),el("h3",r.title));
         if(r.dimensions||r.installation)info.append(el("p",[r.dimensions,r.installation].filter(Boolean).join(" · ")));
         if(r.finishes?.length&&!Object.hasOwn(singleCustomTariffs,r.id))info.append(el("p","Finitions au catalogue : "+r.finishes.join(", ")));
+        let custom;
         if(Object.hasOwn(singleCustomTariffs,r.id)){
-          renderSingleCustom(info,r,typeof onAdd==="function"?async record=>{
+          custom=renderSingleCustom(info,r,typeof onAdd==="function"?async record=>{
             if(!await onAdd(record))throw Error("La paroi n’a pas été ajoutée.");
             d.close();
           }:null);
@@ -837,7 +862,11 @@
           }).catch(()=>{
             if(host.isConnected)host.replaceChildren(el("p","Options illustrées indisponibles. Fermez puis rouvrez le configurateur."));
           });
-        } else if(r.variants?.length){ renderChoices(info,r,requestQuote,canQuote,showFinishPhoto,models);info.querySelector("details:last-of-type").open=true; }
+        } else if(r.variants?.length){
+          const standard=renderChoices(info,r,requestQuote,canQuote,showFinishPhoto,models);
+          standard.open=true;
+          if(custom&&r.collection==="Slim")slimPricingTabs(info,custom,standard);
+        }
         else if(!Object.hasOwn(singleCustomTariffs,r.id)){
           const hasPhotos=(r.finishes||[]).some(finish=>exactFinishPhoto(r,finish));
           let palette;

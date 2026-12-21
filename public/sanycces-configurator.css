@@ -170,3 +170,6 @@
 .sanycces-config .sanycces-single-custom .sanycces-custom-dimensions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .sanycces-config .sanycces-single-custom label {display:grid;gap:4px;min-width:0}
 .sanycces-config .sanycces-single-custom input[type=number] {width:100%;min-width:0;padding:7px;border:1px solid #bec5b8;border-radius:4px;background:white}
+
+.sanycces-config .sanycces-slim-modes {margin-top:12px}
+.sanycces-config .sanycces-slim-modes button[aria-pressed=true] {border-color:#31503e;background:#edf2eb;font-weight:700}
