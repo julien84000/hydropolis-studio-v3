@@ -83,3 +83,8 @@ RWIT 51A5 ZZ 01. Les références, le chiffrage et les documents restent inchang
 72 rendus fabricant supplémentaires pour 12 modèles indexés. Après ce lot, 245
 références ont un visuel exact dans cette famille selon le catalogue et ses liens
 actuels. Le cheminement du devis, les références et les prix sont inchangés.
+
+### V11.64.244 : Hedó
+243 rendus officiels supplémentaires pour 27 modèles. L'audit du catalogue
+Hedó compte désormais 270 références avec un visuel de finition exact.
+Les prix, les références et les corps d'encastrement restent inchangés.
