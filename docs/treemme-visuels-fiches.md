@@ -62,3 +62,12 @@ thermostatiques. Vérification du modèle et du code complet dans le
 configurateur officiel, puis vérification des octets après reconstitution
 des packs. Exemple : RWIT 28C2 03 03 et RWIT 28C2 04 03, 896 € HT
 avec le corps RWIT 22A2 ZZ 01. Aucun prix, lien de corps ou projet modifié.
+
+### V11.64.241 : quatrième lot 5mm
+
+150 rendus officiels supplémentaires pour 25 modèles : thermostatiques,
+mitigeurs, douches et accessoires. Vérifiés par le code produit intégral,
+la finition et le modèle figurant dans le visualiseur. Exemple : RWIT 7286
+03 85 et RWIT 7286 04 85 restent à 551 € HT avec RWIT 7286 ZZ 70.
+Les variantes de deux modèles qui n'ont pas affiché de combinaison
+vérifiable dans le visualiseur restent hors du lot, de même qu'IT6577.
