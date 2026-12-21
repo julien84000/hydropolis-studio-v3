@@ -40,3 +40,7 @@ Les six finitions PVD de chacun des modèles `RWIT1E60…50` (Bliss 219), `RWIT1
 Les 102 rendus suivants couvrent 17 modèles supplémentaires en six PVD. Avec le lot précédent, les 120 combinaisons PVD Bliss ayant un lien 3D exact dans Studio montrent le rendu correspondant. Le relevé n'inclut pas les références auxquelles aucun modèle 3D n'a encore été rapproché. Les images déjà exactes et les données de chiffrage sont conservées.
 
 `scripts/capture-treemme-official.cjs` est une aide hors production, avec Playwright et Sharp installés dans un environnement de travail distinct ; Studio ne les installe pas au démarrage. Utiliser `--audit` sans navigateur, puis `--collection <nom> --limit <1–30> --out <dossier>` pour un lot. Le rendu est contrôlé sur le modèle/les options et le code produit affiché avant d'être sauvegardé. Vérifier visuellement les produits du lot puis utiliser `--apply --out <dossier>` pour incorporer les seuls rendus toujours compatibles avec le catalogue courant. Contrôler le diff, tester et déployer par lot. Un accès limité par le fabricant arrête la collecte ; aucun contournement.
+
+## 11.64.238 : premiers rendus 5mm
+
+44 rendus fabricant supplémentaires pour huit modèles 5mm. Les photos exactes existantes ont priorité. Les rendus des variantes chocolat/champagne IT 2515 et de six PVD pour plusieurs modèles ont été rattachés par référence intégrale ; exemple RWIT 2551 03 10, total de 1 583 € HT avec son corps RWIT 2551 ZZ 11, sans modification de tarif.
