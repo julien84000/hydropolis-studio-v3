@@ -110,3 +110,19 @@ test("Single Custom : prix séparés du standard, bonnes tranches et incompatibi
  assert.equal(f("single-fixed-panel",{...q,width:130,glass:"Fumé",fixation:2}),null);
  assert.equal(f("single-fixed-panel",{...q,width:130,glass:"Flute",height:240,fixation:0}),null);
 });
+
+test("Tarif Single 2026 p. 33/35/37 : portes en niche et Combi",()=>{
+ const {singleCustomPrice:f}=require("../public/sanycces-configurator.js");
+ const q={width:90,height:200,glass:"Transparent",profile:"CR Chromé"};
+ const swing="single-swing-door-shower-enclosure", double="single-double-swing-door", combi="single-combi-door-shower-enclosure";
+ assert.equal(f(swing,q).total,750);
+ assert.equal(f(swing,{...q,glass:"Ice Fume"}).total,1361);
+ assert.equal(f(swing,{...q,width:90.01,glass:"Fumé",profile:"BM Noir mat"}).total,1159);
+ assert.equal(f(swing,{...q,glass:"Flute"}),null);
+ assert.equal(f(swing,{...q,height:200.1}),null);
+ assert.equal(f(double,{...q,width:70,glass:"Coffee"}).total,955);
+ assert.equal(f(double,{...q,width:80,profile:"BM Noir mat"}).total,871);
+ assert.equal(f(combi,{...q,width:120}).total,999);
+ assert.equal(f(combi,{...q,width:180,glass:"Ice Coffee",profile:"BG Doré brossé"}).total,2549);
+ assert.equal(f(combi,{...q,width:180.1}),null);
+});

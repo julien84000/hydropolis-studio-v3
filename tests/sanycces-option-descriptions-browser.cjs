@@ -95,6 +95,9 @@ const media=require("../public/sanycces-finish-media.json");
   assert.doesNotMatch(await list.locator('option[value="MP152092 · pour latéral"]').innerText(),/90–92 cm/);
   for(const [model,ref,w,glass,total] of [
    ["single-fixed-panel","MP905","130","Fumé",1228],
+   ["single-swing-door-shower-enclosure","MP920","90","Ice Fume",1361],
+   ["single-double-swing-door","MP930","90","Coffee",1092],
+   ["single-combi-door-shower-enclosure","MP925","120","Transparent",999],
    ["single-central-swing-door","MP935","200","Transparent",1693],
    ["double-swing-door-with-fixed-panels","MP940","200","Transparent",1870]
   ]){
