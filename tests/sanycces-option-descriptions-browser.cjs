@@ -93,6 +93,28 @@ const media=require("../public/sanycces-finish-media.json");
   assert.equal(await cards.count(),0);
   assert.match(await list.locator('option[value="MP150092 · transparent"]').innerText(),/Largeur 90–92 cm/);
   assert.doesNotMatch(await list.locator('option[value="MP152092 · pour latéral"]').innerText(),/90–92 cm/);
+  for(const [model,ref,w,glass,total] of [
+   ["single-fixed-panel","MP905","130","Fumé",1228],
+   ["single-central-swing-door","MP935","200","Transparent",1693],
+   ["double-swing-door-with-fixed-panels","MP940","200","Transparent",1870]
+  ]){
+   await open(model);
+   const custom=info.locator(".sanycces-single-custom");
+   const add=custom.getByRole("button",{name:"Ajouter la paroi au devis"});
+   if(model==="single-fixed-panel")await custom.locator("summary").click();
+   assert.equal(await add.isDisabled(),true);
+   await custom.getByLabel("Largeur de pose A (cm)",{exact:true}).fill(w);
+   await custom.getByLabel("Hauteur H (cm)",{exact:true}).fill("200");
+   await custom.getByRole("button",{name:"Choisir "+glass,exact:true}).click();
+   await custom.getByRole("button",{name:"Choisir CR Chromé",exact:true}).click();
+   if(model==="single-fixed-panel")await custom.getByLabel("Fixation",{exact:true}).selectOption("0");
+   assert.equal(await add.isEnabled(),true);
+   await add.click();
+   const saved=await p.evaluate(()=>window.saved);
+   assert.equal(saved.reference,ref);assert.equal(saved.price,total);
+   assert.equal(saved.sanyccesCustom.width,Number(w));assert.equal(saved.sanyccesCustom.height,200);
+   assert.equal(saved.finish,glass+" · CR Chromé");
+  }
   await p.close();
  }}finally{await browser.close();}
  console.log("Libellés, pictogrammes, choix exact et prix inchangés : Dedal, Loop et parois sur mobile et ordinateur.");

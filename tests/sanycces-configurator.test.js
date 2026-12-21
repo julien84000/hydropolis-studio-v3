@@ -96,3 +96,17 @@ test("standard list contains all models, paginates and resolves exact verified r
  assert.equal(cfg.browseRows(index,{q:"LV301D43WM",exact:"1",finish:"Inconnue"}).total,0);
  assert.ok(cfg.browseRows(index,{q:"Duna"}).rows.some(x=>x.modelId==="duna-step"&&x.price===undefined));
 });
+
+test("Single Custom : prix séparés du standard, bonnes tranches et incompatibilités",()=>{
+ const {singleCustomPrice:f}=require("../public/sanycces-configurator.js");
+ const q={width:200,height:200,glass:"Transparent",profile:"CR Chromé"};
+ assert.equal(f("single-central-swing-door",q).total,1693);
+ assert.equal(f("double-swing-door-with-fixed-panels",q).total,1870);
+ assert.equal(f("double-swing-door-with-fixed-panels",{...q,glass:"Fumé"}).total,2395);
+ assert.equal(f("single-central-swing-door",{...q,width:200.1}).total,1785);
+ assert.equal(f("double-swing-door-with-fixed-panels",{...q,height:200.1}),null);
+ assert.equal(f("double-swing-door-with-fixed-panels",{...q,glass:"Decor"}),null);
+ assert.equal(f("single-fixed-panel",{...q,width:130,glass:"Fumé",fixation:0}).total,1228);
+ assert.equal(f("single-fixed-panel",{...q,width:130,glass:"Fumé",fixation:2}),null);
+ assert.equal(f("single-fixed-panel",{...q,width:130,glass:"Flute",height:240,fixation:0}),null);
+});
