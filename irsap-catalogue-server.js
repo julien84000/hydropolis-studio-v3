@@ -142,6 +142,7 @@ function browseCatalogue(c,filters,today){
  const facets=Object.fromEntries(catalogueFields.map(field=>[field,new Set()]));
  const found=[];
  for(const item of base){
+  if(filters.powerW&&item.row.powerW!==filters.powerW)continue;
   const failed=catalogueFields.filter(field=>filters[field]&&item[field]!==filters[field]);
   if(!failed.length){found.push(item);for(const field of catalogueFields)if(item[field])facets[field].add(item[field]);}
   else if(failed.length===1&&item[failed[0]])facets[failed[0]].add(item[failed[0]]);
@@ -249,6 +250,11 @@ function install(app,{requireAuth,requireAdmin,pgPool,dataDir,production,getTerm
   if(req.query.page!==undefined){
    if(typeof req.query.page!=='string'||!/^\d{1,5}$/.test(req.query.page))return res.status(400).json({error:'Page IRSAP invalide.'});
    filters.page=Number(req.query.page);
+  }
+  if(req.query.powerW!==undefined){
+   if(typeof req.query.powerW!=='string'||!/^[1-9]\d{0,5}$/.test(req.query.powerW)||Number(req.query.powerW)>100000)
+    return res.status(400).json({error:'Puissance IRSAP invalide.'});
+   filters.powerW=Number(req.query.powerW);
   }
   return res.json(browseCatalogue(c,filters,today));
  }));

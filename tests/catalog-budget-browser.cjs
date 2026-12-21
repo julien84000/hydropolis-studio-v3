@@ -34,14 +34,20 @@ let browser;
   const irsapRows=[
     {...irsapBase,reference:'QA-IRSAP-MAT-450',saleHT:450},
     {...irsapBase,reference:'QA-IRSAP-MAT-600',saleHT:600},
-    {...irsapBase,reference:'QA-IRSAP-BRILLANT',saleHT:450,finish:{label:'Noir brillant'}}
+    {...irsapBase,reference:'QA-IRSAP-BRILLANT',saleHT:450,finish:{label:'Noir brillant'}},
+    {...irsapBase,reference:'QA-IRSAP-BLEU-1000',saleHT:1499,powerW:1000,productType:'Électrique',finish:{label:'Bleu colombe'}},
+    {...irsapBase,reference:'QA-IRSAP-BLEU-950',saleHT:1000,powerW:950,productType:'Électrique',finish:{label:'Bleu colombe'}},
+    {...irsapBase,reference:'QA-IRSAP-BLEU-1500',saleHT:1500,powerW:1000,productType:'Électrique',finish:{label:'Bleu colombe'}},
+    {...irsapBase,reference:'QA-IRSAP-HYDRO-1000',saleHT:1000,powerW:1000,energy:'eau-chaude',productType:'Hydraulique',finish:{label:'Bleu colombe'}}
   ];
   await p.route('**/api/irsap-catalogue/browse?*',r=>{
     const params=new URL(r.request().url()).searchParams;
     if(params.get('category')!=='Sèche-serviettes')return r.continue();
-    const rows=irsapRows.filter(row=>!params.get('finish')||row.finish.label===params.get('finish'));
+    const scope=irsapRows.filter(row=>(!params.get('powerW')||row.powerW===Number(params.get('powerW')))&&(!params.get('productType')||row.productType===params.get('productType')));
+    if(params.get('powerW'))assert.equal(params.get('productType'),'Électrique');
+    const rows=scope.filter(row=>!params.get('finish')||row.finish.label===params.get('finish'));
     const page=Number(params.get('page'));
-    return r.fulfill({json:{total:rows.length,page,limit:1,rows:rows.slice(page,page+1),facets:{finish:['Noir mat','Noir brillant']}}});
+    return r.fulfill({json:{total:rows.length,page,limit:1,rows:rows.slice(page,page+1),facets:{finish:[...new Set(scope.map(x=>x.finish.label))]}}});
   });
   let quoteCalls=0;
   await p.route('**/api/irsap-catalogue/quote?*',r=>{
@@ -59,6 +65,7 @@ let browser;
     ['baignoire îlot blanche jusqu’à 1 500 €',1,150000],
     ['bidet suspendu blanc 400 € max',1,40000],
     ['sèche-serviettes noir mat 500 € max',1,50000],
+    ['seche serviette electrique 1000 watts bleu a moins de 1500 euros',1,149999],
     ['carrelage bleu à moins de 60 €/m²',1,5999,true],
     ['carreau effet pierre gris r10 à 50 euros /m2',1,5000,true],
     ['mitigeur entre 800 et 1 200 €',80000,120000],
@@ -94,6 +101,12 @@ let browser;
       await p.evaluate(()=>showView('catalog'));
      }
      assert.equal(await p.locator('[data-reference=QA-IRSAP-MAT-600], [data-reference=QA-IRSAP-BRILLANT]').count(),0);
+    }
+    if(q.includes('1000 watts')){
+     assert.equal(await p.locator('[data-reference=QA-IRSAP-BLEU-1000]').count(),1);
+     assert.equal(await p.locator('[data-reference=QA-IRSAP-BLEU-950], [data-reference=QA-IRSAP-BLEU-1500], [data-reference=QA-IRSAP-HYDRO-1000]').count(),0);
+     assert.equal(rows.length,1);
+     assert.match(await p.locator('[data-guided-clear=bathPower]').textContent(),/1000 W/);
     }
     if(q.startsWith('mitigeur noir'))assert.ok(rows.length);
     for(const [price,unit] of rows){

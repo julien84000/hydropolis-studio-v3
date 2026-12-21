@@ -32,6 +32,13 @@
   Mat:/\b(?:mat(?:e|es|s)?|matt|matte|opac[oa])\b/,
   Brillant:/\b(?:brillant(?:e|es|s)?|glossy?|lucid[oa])\b/
  };
+ const energies={
+  'Électrique':{re:/\b(?:electriques?|electric)\b/,value:'electrique'},
+  'Hydraulique':{re:/\b(?:hydrauliques?|eau chaude|chauffage central)\b/,value:'eau-chaude'},
+  'Mixte':{re:/\b(?:mixtes?|dual fuel)\b/,value:'mixte'},
+  'Ventilé':{re:/\b(?:ventile[es]*|soufflant[es]*)\b/,value:'ventile'}
+ };
+ const power=/\b((?:[1-9]\d{0,2}(?:\s\d{3})+|\d+)(?:[.,]\d+)?)\s*(watts?|w|kilowatts?|kw)\b/g;
  function parse(raw){
   const q=norm(raw);
   if(/\b(?:mitigeurs?|melangeurs?|robinet\w*|carrelage\w*|thermostati\w*|caniveaux?)\b/.test(q))return null;
@@ -44,7 +51,14 @@
   if(m.length>1||t.length>1||f.length>1)return {valid:false,unsupported:true};
   const pose=matchRe(poses);
   if(pose.length>1||(found[0][0]==='Sèche-serviettes'&&(pose.length||m.length)))return {valid:false,unsupported:true};
-  const tail=[...found,...pose,...m,...t,...f].reduce((s,[,re])=>s.replace(new RegExp(re.source,'g'),' '),q)
+  const towel=found[0][0]==='Sèche-serviettes';
+  const energy=towel?Object.entries(energies).filter(([,v])=>v.re.test(q)):[];
+  const powers=towel?[...q.matchAll(power)]:[];
+  if(energy.length>1||powers.length>1)return {valid:false,unsupported:true};
+  const watts=powers.length?Math.round(Number(powers[0][1].replace(/\s/g,'').replace(',','.'))*(powers[0][2].startsWith('k')?1000:1)*1e9)/1e9:null;
+  if(watts!==null&&(!Number.isSafeInteger(watts)||watts<1||watts>100000))return {valid:false,unsupported:true};
+  const baseTail=towel?q.replace(power,' '):q;
+  const tail=[...found,...pose,...m,...t,...f,...energy.map(([k,v])=>[k,v.re])].reduce((s,[,re])=>s.replace(new RegExp(re.source,'g'),' '),baseTail)
    .replace(/\b(?:je|veux|voudrais|cherche|recherche|souhaite|un|une|du|de|des|la|le|en|pour|salle|bain|bains|couleur|finition|essence)\b/g,'').replace(/[\s.,!?]+/g,'');
   if(tail)return {valid:false,unsupported:true};
   const filters={bathFamily:[found[0][0]]};
@@ -52,7 +66,14 @@
   if(m.length)filters.bathMaterial=[m[0][0]];
   if(t.length)filters.bathColor=[t[0][0]];
   if(f.length)filters.bathSurface=[f[0][0]];
+  if(energy.length)filters.bathEnergy=[energy[0][0]];
+  if(watts!==null)filters.bathPower=[watts+' W'];
   return {valid:true,filters};
+ }
+ function powerWatts(filters){return filters.bathPower?.length?parseInt(filters.bathPower[0],10):0;}
+ function matchesHeat(p,filters){
+  const energy=filters.bathEnergy?.[0], watts=powerWatts(filters);
+  return (!energy||p.energy===energies[energy]?.value)&&(!watts||p.powerW===watts);
  }
  function matches(p,filters){
   if(!p?.reference||!filters.bathFamily?.[0])return false;
@@ -97,7 +118,7 @@
   if(!galassiaWc&&!families[tag].test(category)&&!families[tag].test(name))return false;
   const mat=filters.bathMaterial?.[0];
   if(mat&&!materials[mat]?.test(norm([p.naWood,p.material,p.finish].filter(Boolean).join(' '))))return false;
-  return matchesFinish(p,filters);
+  return matchesHeat(p,filters)&&matchesFinish(p,filters);
  }
  function matchesFinish(p,filters){
   const tone=filters.bathColor?.[0];
@@ -114,5 +135,5 @@
   if(isCieloBlue&&!colors.includes('Bleu'))colors.push('Bleu');
   return colors.length===1&&colors[0]===tone;
  }
- return {parse,matches,matchesFinish,labels:{bathPose:"Pose",bathFamily:'Famille',bathMaterial:'Matière',bathColor:'Couleur',bathSurface:'Aspect'}};
+ return {parse,matches,matchesFinish,matchesHeat,powerWatts,labels:{bathPose:"Pose",bathFamily:'Famille',bathMaterial:'Matière',bathColor:'Couleur',bathSurface:'Aspect',bathEnergy:'Énergie',bathPower:'Puissance'}};
 });

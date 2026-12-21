@@ -40,3 +40,31 @@ test('sèche-serviettes : famille, finition exacte et plafond HT sur la même r�
  assert.ok(!eligible({...model,price:501},limit,r=>r.price));
  assert.ok(bath.matchesFinish({finish:'Black matt'},filters));
 });
+test('électricité, puissance et budget de la recherche réelle de Julien',()=>{
+ const {query,limit}=split('seche serviette electrique 1000 watts bleu a moins de 1500 euros');
+ const {filters}=bath.parse(query);
+ assert.deepEqual(filters,{bathFamily:['Sèche-serviettes'],bathColor:['Bleu'],bathEnergy:['Électrique'],bathPower:['1000 W']});
+ for(const watts of ['1000W','1 000 watts','1 000 W','1 kW','1,0 kilowatt'])
+   assert.deepEqual(bath.parse('sèche-serviettes bleu électrique '+watts).filters,filters);
+ for(const term of ['autour de 1000 watts','1000 ou 900 watts','1000 watts 900 watts','0 W','1,5 W'])
+   assert.equal(bath.parse('sèche-serviettes électrique '+term).valid,false);
+ const row={reference:'QA-TEST',manufacturer:'IRSAP',category:'Sèche-serviettes',designation:'Sèche-serviettes',energy:'electrique',powerW:1000,finish:'Bleu colombe mat RAL 5014',price:1499.99};
+ assert.ok(bath.matches(row,filters)&&eligible(row,limit,r=>r.price));
+ for(const patch of [{powerW:950},{powerW:null},{energy:'eau-chaude'},{energy:'mixte'},{finish:'Noir mat'}])
+   assert.ok(!bath.matches({...row,...patch},filters));
+ assert.ok(!eligible({...row,price:1500},limit,r=>r.price));
+});
+test('le catalogue IRSAP filtre les watts exacts avant la pagination et les finitions',()=>{
+ const {browseCatalogue}=require('../irsap-catalogue-server');
+ const common={kind:'seche-serviettes',range:'Test',designation:'Sèche-serviettes',tariffDate:'2026-01-01',status:'A',price4:14000000,eco4:0};
+ const data=new Map();
+ for(let i=0;i<60;i++)data.set('TEST-'+i,{
+    ...common,reference:'TEST-'+i,finish:{label:i>=58?'Bleu colombe':'Noir mat'},
+    powerW:i<58?950:1000,energy:i===58?'eau-chaude':'electrique'
+ });
+ const c={byRef:data,studioEffective:'2026-01-01'};
+ const result=browseCatalogue(c,{category:'Sèche-serviettes',productType:'Électrique',powerW:1000,page:0},'2026-12-21');
+ assert.equal(result.total,1);
+ assert.deepEqual(result.facets.finish,['Bleu colombe']);
+ assert.deepEqual(result.rows.map(r=>r.reference),['TEST-59']);
+});
