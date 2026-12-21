@@ -123,3 +123,6 @@ numérotées jusqu'à 999 ; les contrôles d'intégrité sont inchangés.
 
 ### V11.64.251 · TAG# Quadra
 120 rendus officiels contrôlés, par finition et référence complète, sur 10 modèles. Le catalogue Quadra atteint 130 références illustrées exactement, sans référence restante à rapprocher dans cet audit. Les tarifs et références sont inchangés.
+
+### V11.64.252 · W-Smart
+49 rendus officiels contrôlés, par finition et référence complète, sur 5 modèles. W-Smart compte 55 références illustrées exactement. Pour 11 références, aucune association officielle n’a été confirmée : elles ne reçoivent pas de rendu de substitution présenté comme exact. Aucun changement de prix ni de référence.
