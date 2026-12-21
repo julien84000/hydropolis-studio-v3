@@ -372,3 +372,43 @@ test('TAG# Tonda : deux finitions officielles du 2Z01 suivent l’article au pro
  });
  a.notDeepEqual(...images);
 });
+
+test('Le chargeur reconstitue les parties 99 et 100, et rejette un indice hors borne',()=>{
+ const os=require('node:os'), cp=require('node:child_process'),crypto=require('node:crypto');
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'treemme-pack-'));
+ try{
+   const packs=path.join(root,'treemme-photo-packs'), scripts=path.join(root,'scripts');
+   fs.mkdirSync(packs);fs.mkdirSync(scripts);
+   const script=path.join(scripts,'unpack-treemme-photos.cjs');
+   fs.copyFileSync(path.join(__dirname,'../scripts/unpack-treemme-photos.cjs'),script);
+   const b=fs.readFileSync(path.join(dir,'treemme/media/it3z01szzzzz.webp'));
+   const sha=crypto.createHash('sha256').update(b).digest('hex');
+   for(const i of [99,100])fs.writeFileSync(path.join(packs,'part-'+i+'.bin'),b);
+   const m=path.join(packs,'members.json');
+   fs.writeFileSync(m,JSON.stringify({part99:[99,0,b.length,sha],part100:[100,0,b.length,sha]}));
+   cp.execFileSync(process.execPath,[script]);
+   for(const i of [99,100])a.deepEqual(fs.readFileSync(path.join(root,'public/treemme/media/part'+i+'.webp')),b);
+   fs.writeFileSync(m,JSON.stringify({invalid:[1000,0,b.length,sha]}));
+   const failure=cp.spawnSync(process.execPath,[script],{encoding:'utf8'});
+   a.notEqual(failure.status,0);a.match(failure.stderr,/Invalid Treemme photo member/);
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
+});
+
+test('TAG# Tonda et Filo gardent le rendu exact, le total et l’article dans le projet',()=>{
+ const rows=structuredClone(model);
+ media.hydrate(rows,payload);
+ for(const [refs,collection,total] of [
+   [['IT2Z17SZZZZZ','IT2Z17DDZZZZ'],'TAG# Tonda',936.6],
+   [['IT3Z01SZZZZZ','IT3Z01DDZZZZ'],'TAG# Filo',154.35],
+ ]){
+   const images=refs.map(ref=>{
+     const row=rows.find(p=>p.reference===ref);
+     a.equal(row.collection,collection);
+     a.equal(row.imageFinishMatch,'exact'); a.equal(row.treemmeImageKind,'render');
+     a.equal(cfg.priceFor(row).total,total); a.equal(cfg.priceFor(row).body,null);
+     a.equal(media.projectImage(row,row).src,'/treemme/media/'+ref.toLowerCase()+'.webp');
+     return fs.readFileSync(path.join(dir,row.image));
+   });
+   a.notDeepEqual(...images);
+ }
+});
