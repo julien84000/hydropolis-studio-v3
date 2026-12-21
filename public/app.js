@@ -4575,7 +4575,16 @@ function renderNegotiatedPrivateEstimate(input,privateCosts){
  const status=document.createElement("p");status.setAttribute("role","status");
  status.textContent=privateCosts?.size?"Coûts actualisés pour cette sélection. Aucun changement dans le devis.":
   "Réservé aux administrateurs. Le projet et les prix client ne changent pas.";
- box.append(label,button,status);host.insertAdjacentElement("afterend",box);
+ const sanycces=privateCosts?negotiatedPrivateSnapshot?.sanyccesOrder:null;
+ if(sanycces){
+  const summary=document.createElement("p");
+  const amount=n=>euro(n/100)+" HT";
+  summary.textContent="Sanycces · "+(sanycces.netCents===null?"Achat net à confirmer":"Achat net estimé : "+amount(sanycces.netCents))+
+   " · Franco dès "+amount(sanycces.thresholdCents)+" si commandé ensemble · "+
+   (sanycces.status==="franco"?"Franco atteint":sanycces.status==="priced"?"Port fournisseur : "+amount(sanycces.freightCents):"Port fournisseur à confirmer");
+  box.append(label,button,status,summary);
+ }else box.append(label,button,status);
+ host.insertAdjacentElement("afterend",box);
  button.onclick=async()=>{
   const valid=()=>{const current=negotiatedPrivateInput();return box.isConnected&&current?.token===input.token&&current.signature===input.signature;};
   if(!valid())return;
@@ -4592,7 +4601,11 @@ function renderNegotiatedPrivateEstimate(input,privateCosts){
     if(row.status!=="not-managed"&&!(product.pricingStatus==="user-entered"&&Number.isFinite(product.purchasePrice)&&product.purchasePrice>=0))costs.set(product.id,row.status==="estimated"?row.unitCents/100:null);
    }
    if(!costs.size){status.textContent="Pas de conditions privées configurées pour cette sélection.";return;}
-   negotiatedPrivateSnapshot={token:input.token,signature:input.signature,costs};
+   const order=data.sanyccesOrder;
+   const validCents=x=>Number.isSafeInteger(x)&&x>=0;
+   const sanyccesOrder=order&&["franco","pending","priced"].includes(order.status)&&validCents(order.thresholdCents)&&
+    (order.netCents===null||validCents(order.netCents))&&(order.freightCents===null||validCents(order.freightCents))?order:null;
+   negotiatedPrivateSnapshot={token:input.token,signature:input.signature,costs,sanyccesOrder};
    renderMarginDashboard();
   }catch{if(valid())status.textContent="Conditions fournisseurs indisponibles pour cette sélection.";}
   finally{if(valid())button.disabled=false;}

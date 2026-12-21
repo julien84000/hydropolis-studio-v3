@@ -70,7 +70,7 @@ assert.equal(estimate([item("Ceramica Cielo",{reference:"CABATBZ BR",collection:
   req.user={role:req.get("authorization")==="Bearer isolated-admin"?"admin":"member"};next();
  };
  const requireAdmin=(req,res,next)=>req.user?.role==="admin"?next():res.sendStatus(403);
- install(app,{requireAuth,requireAdmin,env});
+ install(app,{requireAuth,requireAdmin,env:{...env,SANYCCES_DISCOUNT_PERCENT:"50",SANYCCES_FRANCO_EUR:"400",SANYCCES_FRANCO_BASIS:"net"}});
  const srv=app.listen(0,"127.0.0.1");
  try{
   await new Promise(resolve=>srv.once("listening",resolve));
@@ -79,9 +79,25 @@ assert.equal(estimate([item("Ceramica Cielo",{reference:"CABATBZ BR",collection:
   for(const [role,status] of [[undefined,401],["Bearer isolated-member",403],["Bearer isolated-admin",200]]){
    const res=await send(role);assert.equal(res.status,status);
    assert.match(res.headers.get("cache-control"),/private, no-store/);
-   if(status===200)assert.deepEqual(await res.json(),{status:"ok",rows:[{index:0,status:"estimated",unitCents:8766,totalCents:17532}]});
+   if(status===200)assert.deepEqual(await res.json(),{status:"ok",rows:[{index:0,status:"estimated",unitCents:5000,totalCents:10000}],sanyccesOrder:{thresholdCents:40000,netCents:10000,freightCents:null,status:"pending"}});
    else assert.doesNotMatch(await res.text(),/8766|123400|Sanycces/);
   }
+  const post=async(items,user="isolated-admin")=>{
+   const res=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json",authorization:"Bearer "+user},body:JSON.stringify({items})});
+   return res;
+  };
+  const sany=(cents,quantity=1)=>item("Sanycces",{catalogUnitCents:cents,quantity});
+  const roundedFranco=await (await post([sany(39999,2),rows[0]])).json();
+  assert.equal(roundedFranco.rows[0].unitCents,20000);
+  assert.equal(roundedFranco.sanyccesOrder.status,"franco");
+  const before=await (await post([sany(79998),rows[1]])).json();
+  assert.deepEqual(before.sanyccesOrder,{thresholdCents:40000,netCents:39999,freightCents:null,status:"pending"});
+  const at=await (await post([sany(30000),sany(50000),rows[1]])).json();
+  assert.equal(at.rows[2].unitCents,6544);
+  assert.deepEqual(at.sanyccesOrder,{thresholdCents:40000,netCents:40000,freightCents:0,status:"franco"});
+  const unknown=await (await post([sany(100000),sany(0)])).json();
+  assert.deepEqual(unknown.sanyccesOrder,{thresholdCents:40000,netCents:null,freightCents:null,status:"pending"});
+  assert.equal((await post([sany(80000)],"isolated-member")).status,403);
   console.log("Conditions privées : validation, priorité des catégories, refus membre/anonyme et aucun cache.");
  }finally{srv.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});
