@@ -103,3 +103,9 @@ exact et aucun candidat restant. Les prix et les références sont inchangés.
 144 rendus fabricant supplémentaires pour 18 modèles. 163 références ont
 désormais un rendu exact ; huit variantes d'un modèle et une référence sans
 modèle confirmé restent à contrôler. Les prix et références sont inchangés.
+
+### V11.64.248 : Watt et complément X-Change
+130 rendus Watt sur 13 modèles et huit rendus X-Change sur un modèle de
+plus. Watt compte 143 références avec un visuel exact, X-Change 171.
+La manette de rechange RWIT 22A2 NL 90 reste sans visuel exact confirmé.
+Les prix, références et liens vers les corps d'encastrement sont inchangés.
