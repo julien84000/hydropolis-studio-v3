@@ -2396,7 +2396,7 @@ function appendManufacturerCards(results,maker,rows,room,projectId,auth,{exactCo
    const cieloComponentPrice=maker==="Ceramica Cielo"&&r.isaloneUnitPrice===true&&Number.isFinite(price)&&price>0;
    const cieloTeti=needsCieloConfiguration&&/^TEBAT(?: |$)/.test(r.reference);
 
-   const photo=exactColorOnly&&!["exact","exact-reference-and-finish"].includes(r.imageFinishMatch)?"":heat?window.HydroIrsap.official(r.photo,"image"):r.image;
+   const photo=exactColorOnly&&!["exact","exact-reference-and-finish"].includes(heat?r.photoMatch:r.imageFinishMatch)?"":heat?window.HydroIrsap.official(r.photo,"image"):r.image;
    const links=heat?window.HydroIrsap.documentLinks(r):[...(r.technicalSheetUrl?[{url:r.technicalSheetUrl,label:"Fiche technique",external:true}]:[]),...(r.manufacturerUrl?[{url:r.manufacturerUrl,label:"Fiche fabricant",external:true}]:[])];
    const exact=heat&&r.photoMatch==="exact-reference-and-finish"||sany&&r.imageFinishMatch==="exact";
    const html=(photo?'<div class="catalog-thumb"><div class="product-visual-frame"><img class="catalog-cached-image" loading="lazy" decoding="async" alt="" src="'+esc(photo)+'"></div></div>':'<div class="catalog-thumb"><div class="photo-missing">'+(exactColorOnly?"Photo de cette finition non vérifiée":"Visuel à vérifier")+'</div></div>')+
@@ -7499,14 +7499,49 @@ if(guidedAPI){
    const general=!!money.limit&&!tile&&!bath&&!parsed.valid&&!/\b(?:mitigeur|robinet\w*|sans|pas|ou|hors)\b/i.test(query);
    if(general)parsed={valid:true,filters:{}};
    let scopedBath=[],partialBath=false;
-   if((bath?.valid||general)&&window.HydroCieloConfigurator?.browseCatalogue){
+   const towel=bath?.valid&&bath.filters.bathFamily[0]==="Sèche-serviettes";
+   if(towel){
+     const request=new AbortController(),session=cloud.token;guidedRequest=request;
+     $("#catalogGuidedStatus").textContent="Vérification des références du catalogue…";
+     try{
+       if(!session||!window.HydroIrsap)partialBath=true;
+       else{
+         const category="Sèche-serviettes";
+         const browse=params=>apiFetch("/api/irsap-catalogue/browse?"+new URLSearchParams({category,...params}),{cache:"no-store",signal:request.signal});
+         const current=()=>guidedRequest===request&&cloud.token===session;
+         const first=await browse({page:0});
+         if(!current())return;
+         const hasFinish=!!(bath.filters.bathColor?.length||bath.filters.bathSurface?.length);
+         const finishes=hasFinish?first.facets.finish.filter(finish=>bathGuided.matchesFinish({finish},bath.filters)):[""];
+         // Keep interactive lookups bounded; do not silently claim full coverage.
+         let pagesRemaining=24;
+         for(const finish of finishes){
+           for(let page=0;;page++){
+             if(pagesRemaining--<=0){partialBath=true;break;}
+             const data=!finish&&page===0?first:await browse({page,finish});
+             if(!current())return;
+             if(data.page!==page||!(data.limit>0)||!Number.isSafeInteger(data.total))throw Error("Pagination IRSAP incomplète");
+             for(const item of data.rows){
+               if(item.category===category&&item.status==="price-verified"&&bathGuided.matchesFinish({finish:item.finish?.label},bath.filters))
+                 scopedBath.push({...item,manufacturer:"IRSAP",guidedScopedMaker:"IRSAP",price:item.saleHT,pricingStatus:"verified"});
+             }
+             if((page+1)*data.limit>=data.total)break;
+             if(!data.rows.length)throw Error("Page IRSAP vide");
+           }
+         }
+       }
+     }catch{partialBath=true;}
+     if(guidedRequest!==request)return;
+     guidedRequest=null;
+     if(cloud.token!==session)return;
+   }else if((bath?.valid||general)&&window.HydroCieloConfigurator?.browseCatalogue){
      const request=new AbortController();guidedRequest=request;
      $("#catalogGuidedStatus").textContent="Vérification des références du catalogue…";
      try{
        const p=await window.HydroCieloConfigurator.browseCatalogue({guidedMatch:row=>general?matches({...row,manufacturer:"Ceramica Cielo"},query):bathGuided.matches({...row,manufacturer:"Ceramica Cielo"},bath.filters)});
        scopedBath=p.rows.map(row=>({...row,manufacturer:"Ceramica Cielo",guidedScopedMaker:"Ceramica Cielo"}));
      }catch{partialBath=true;}
-     if(money.limit&&guidedRequest===request){
+     if((bath?.valid||money.limit)&&guidedRequest===request){
        try{
          const response=await fetch("/sanycces-catalogue.json",{signal:request.signal});
          const {models}=await response.json();
